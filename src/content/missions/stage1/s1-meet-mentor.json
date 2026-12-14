@@ -1,0 +1,111 @@
+{
+  "id": "s1-meet-mentor",
+  "stage": 1,
+  "day": 1,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Meet your mentor",
+  "title_vi": "Gặp người hướng dẫn",
+  "npc": "linh",
+  "location": "open_space",
+  "vocab": ["mentor", "intern", "senior-developer", "welcome-aboard", "access-badge", "get-stuck"],
+  "xp": 30,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi there! You must be the new intern. I'm Linh, a senior developer here, and I'll be your mentor.",
+      "npcLine_vi": "Chào em! Em chắc là thực tập sinh mới. Chị là Linh, lập trình viên senior ở đây, và chị sẽ là người hướng dẫn của em.",
+      "guide_vi": "Đây là lần gặp đầu tiên. Hãy chào hỏi và thể hiện thái độ tích cực, lịch sự.",
+      "choices": [
+        {
+          "text": "Nice to meet you, Linh! I'm excited to join the team.",
+          "score": 20,
+          "rep": { "team": 2 },
+          "explain_vi": "Câu chào chuẩn, thân thiện và chuyên nghiệp. \"Nice to meet you\" dùng khi gặp ai đó lần đầu, còn \"excited to join\" cho thấy bạn hào hứng.",
+          "next": "laptop"
+        },
+        {
+          "text": "Yes, I am intern. Give me work.",
+          "score": 0,
+          "rep": { "team": -1 },
+          "explain_vi": "Thiếu mạo từ: phải là \"I am an intern\". Ngoài ra \"Give me work\" là câu mệnh lệnh, nghe như đang ra lệnh cho người hướng dẫn mình.",
+          "better": "Yes, I'm the new intern. Nice to meet you!",
+          "retry": true
+        },
+        {
+          "text": "Hello. Nice to meet you too.",
+          "score": 8,
+          "explain_vi": "\"too\" (cũng vậy) chỉ dùng khi người kia đã nói \"Nice to meet you\" trước. Linh chưa nói câu đó nên bỏ \"too\" đi.",
+          "better": "Hello! Nice to meet you, Linh.",
+          "next": "laptop"
+        }
+      ]
+    },
+    {
+      "id": "laptop",
+      "npcLine": "Welcome aboard! First, let's get you set up. Have you received your laptop and access badge yet?",
+      "npcLine_vi": "Chào mừng em gia nhập! Trước tiên, mình chuẩn bị đồ cho em đã. Em đã nhận laptop và thẻ ra vào chưa?",
+      "guide_vi": "Linh hỏi bạn đã nhận laptop và thẻ ra vào (access badge) chưa. Thực tế là bạn chưa nhận.",
+      "choices": [
+        {
+          "text": "Not yet. Where can I get them?",
+          "score": 20,
+          "explain_vi": "\"Not yet\" (chưa) là cách trả lời ngắn, tự nhiên. Sau đó hỏi tiếp để biết bước tiếp theo, rất chủ động!",
+          "next": "tasks"
+        },
+        {
+          "text": "No, I don't received them.",
+          "score": 0,
+          "explain_vi": "Sau \"don't\" động từ phải ở dạng nguyên mẫu. Với câu hỏi \"Have you... yet?\", trả lời tự nhiên nhất là thì hiện tại hoàn thành: \"I haven't received them yet.\"",
+          "better": "Not yet. I haven't received them.",
+          "retry": true
+        },
+        {
+          "text": "Laptop? What laptop?",
+          "score": 4,
+          "explain_vi": "Hỏi lại cộc lốc như vậy dễ khiến người nghe nghĩ bạn không để ý hoặc không quan tâm.",
+          "better": "Not yet. Where can I get them?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "npcLine": "No problem. Please see Ms. Thompson in HR for your laptop and badge. Then ask Raj at the IT Helpdesk to set up your VPN access.",
+      "npcLine_vi": "Không sao. Em đến gặp chị Thompson ở phòng HR để lấy laptop và thẻ. Sau đó nhờ Raj ở IT Helpdesk cài quyền truy cập VPN.",
+      "guide_vi": "Linh giao 2 việc: gặp chị Thompson (HR) lấy laptop và thẻ, rồi nhờ Raj (IT Helpdesk) cài VPN. Hãy xác nhận lại để chắc bạn hiểu đúng.",
+      "choices": [
+        {
+          "text": "Got it. HR for the laptop and badge, then IT for the VPN. Thanks!",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Tuyệt vời! Nhắc lại ngắn gọn (paraphrase) để xác nhận là kỹ năng giao tiếp rất được đánh giá cao ở công ty IT, vì nó giúp tránh hiểu nhầm.",
+          "next": "end"
+        },
+        {
+          "text": "OK.",
+          "score": 10,
+          "explain_vi": "Không sai, nhưng quá ngắn. Nhắc lại việc cần làm sẽ giúp cả hai chắc chắn là đã hiểu đúng.",
+          "better": "Got it. HR for the laptop and badge, then IT for the VPN. Thanks!",
+          "next": "end"
+        },
+        {
+          "text": "Can you do it for me?",
+          "score": 0,
+          "rep": { "team": -2 },
+          "explain_vi": "Nhờ mentor làm thay việc của chính mình ngay ngày đầu sẽ để lại ấn tượng không tốt.",
+          "better": "Sure. I'll go to HR first, then the IT Helpdesk.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Exactly! Come back to me if you get stuck. Good luck on your first day!",
+      "npcLine_vi": "Chính xác! Nếu bị vướng gì thì quay lại tìm chị nhé. Chúc em ngày đầu may mắn!",
+      "guide_vi": "Hoàn thành! Giờ hãy tìm chị Thompson ở khu HR (góc trên bên trái văn phòng).",
+      "end": true
+    }
+  ]
+}

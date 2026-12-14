@@ -172,7 +172,7 @@ Văn phòng công ty phần mềm hiện đại, các khu vực mở dần theo 
 
 ### 5.3 Phong cách đồ họa
 - **Mẫu so sánh:** [`mockups/art-styles.html`](mockups/art-styles.html) vẽ cùng một cảnh bằng **A. Pixel nhìn từ trên xuống** và **B. Isometric 2.5D**, kèm HUD và hộp thoại.
-- **Đề xuất cho MVP: A. Pixel nhìn từ trên xuống**: rẻ, nhiều asset có sẵn, Phaser và Tiled hỗ trợ trực tiếp, dễ nhìn trên điện thoại. Isometric có thể làm ở bản 2.0 nếu game có người chơi, vì nội dung mission tách riêng nên không phải viết lại.
+- ✅ **Đã chốt: A. Pixel nhìn từ trên xuống**: rẻ, nhiều asset có sẵn, Phaser và Tiled hỗ trợ trực tiếp, dễ nhìn trên điện thoại. Isometric có thể làm ở bản 2.0 nếu game có người chơi, vì nội dung mission tách riêng nên không phải viết lại.
 - Chữ trong hội thoại dùng font thường dễ đọc. Font pixel chỉ dùng cho tên NPC và nhãn.
 - Màn hội thoại: **visual novel**, gồm chân dung NPC, khung thoại và các lựa chọn bên dưới.
 - Có chu kỳ sáng, trưa, tối trong ngày làm việc. Văn phòng thay đổi theo mùa và lễ (Tết, Halloween...).
@@ -221,8 +221,8 @@ Lớp hướng dẫn tiếng Việt giảm dần theo stage:
 |---|---|---|
 | Ngôn ngữ | **TypeScript** | An toàn kiểu cho data mission lớn |
 | Build | **Vite** | Nhanh, nhẹ |
-| UI (menu, hội thoại, email, dashboard) | **React** + **Tailwind CSS** | Làm UI dạng app nhanh, responsive dễ |
-| Bản đồ văn phòng | **Phaser 3** (nhúng trong React) | Engine 2D cho web, có sẵn tilemap, camera, touch input |
+| UI (menu, hội thoại, email, dashboard) | **React** + CSS thuần (prototype; có thể chuyển Tailwind sau) | Làm UI dạng app nhanh, responsive dễ |
+| Bản đồ văn phòng | **Phaser 3** (nhúng trong React). Pixel art hiện vẽ bằng code (`src/game/art.ts`), có thể thay bằng asset pack sau | Engine 2D cho web, có sẵn tilemap, camera, touch input |
 | State | **Zustand** | Đơn giản |
 | Lưu tiến trình | **localStorage / IndexedDB** (MVP) → **Supabase** (đăng nhập, sync đa thiết bị, bảng xếp hạng) | Bắt đầu không cần server |
 | Âm thanh/giọng | **Web Speech API** (TTS + nhận diện giọng nói), sau này thay bằng audio thu sẵn hoặc TTS chất lượng cao | Miễn phí, có sẵn trong trình duyệt |
@@ -295,6 +295,10 @@ Mọi mission, hội thoại và từ vựng viết bằng **JSON/YAML**, để 
 | **4. Mở rộng nội dung** | Tuần 9–14 | Stage 4–6, Meeting (listening), Speak Up (mic), Performance Review, Reputation, sự kiện bất ngờ, SRS | Bản Beta |
 | **5. Nhánh PM** | Tuần 15–20 | Stage 7–10, NPC khách hàng, đàm phán, chấm bài viết bằng AI, phòng Director, ending | Bản 1.0 đầy đủ 10 stage |
 | **6. Live ops** | Sau ra mắt | Đăng nhập + sync (Supabase), bảng xếp hạng, sự kiện theo mùa, gói nội dung mới | Duy trì người chơi |
+
+### Tiến độ
+- ✅ **Giai đoạn 1 (Prototype) xong:** văn phòng pixel, di chuyển bằng phím và chạm, hội thoại đọc từ JSON, Day 1 với 5 mission, XP/level, sổ từ vựng, lưu tiến trình, PWA. Chi tiết xem `README.md`.
+- ⏭️ Tiếp theo (Giai đoạn 2): Day 2–5 cho Stage 1 (daily stand-up, đọc ticket Jira, email, small talk), mission dạng email/Slack, ôn từ vựng SRS, Performance Review để lên Fresher.
 
 ### Phạm vi MVP (ưu tiên làm trước)
 - ✅ 1 bản đồ văn phòng (open space, pantry, phòng họp)

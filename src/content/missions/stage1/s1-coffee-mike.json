@@ -1,0 +1,102 @@
+{
+  "id": "s1-coffee-mike",
+  "stage": 1,
+  "day": 1,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Coffee chat with the Tech Lead",
+  "title_vi": "Trò chuyện cà phê với Tech Lead",
+  "npc": "mike",
+  "location": "pantry",
+  "vocab": ["tech-lead", "small-talk", "sprint", "sprint-planning", "all-hands-on-deck"],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "G'day! You're the new intern, right? I'm Mike, the tech lead. How's your first day going so far?",
+      "npcLine_vi": "Chào nhé! Bạn là thực tập sinh mới phải không? Mình là Mike, trưởng nhóm kỹ thuật. Ngày đầu của bạn đến giờ thế nào?",
+      "guide_vi": "Mike là Tech Lead người Úc (\"G'day\" là câu chào kiểu Úc, nghĩa là Good day). Đây là small talk, tức trò chuyện xã giao. Hãy trả lời tự nhiên rồi hỏi lại.",
+      "choices": [
+        {
+          "text": "So far so good, thanks! Everyone's been really helpful. How about you?",
+          "score": 25,
+          "rep": { "team": 3 },
+          "explain_vi": "\"So far so good\" nghĩa là đến giờ vẫn ổn. Hỏi lại \"How about you?\" giúp cuộc trò chuyện tiếp tục, đúng tinh thần small talk.",
+          "next": "busy"
+        },
+        {
+          "text": "Good.",
+          "score": 8,
+          "explain_vi": "Không sai nhưng làm cuộc trò chuyện \"chết\" ngay. Small talk cần thêm một câu và hỏi lại người kia.",
+          "better": "Pretty good, thanks! How about you?",
+          "next": "busy"
+        },
+        {
+          "text": "I am very nervous and I don't know anything.",
+          "score": 10,
+          "explain_vi": "Thành thật là tốt, nhưng câu này hơi tiêu cực khi mới gặp. Có thể nói: \"A bit nervous, but excited!\"",
+          "better": "A bit nervous, but excited! How about you?",
+          "next": "busy"
+        }
+      ]
+    },
+    {
+      "id": "busy",
+      "npcLine": "Flat out, mate! We're in the middle of a sprint, so it's all hands on deck.",
+      "npcLine_vi": "Bận tối mắt luôn! Bọn mình đang giữa sprint nên mọi người đều phải dồn sức.",
+      "guide_vi": "Thành ngữ: \"flat out\" là cực kỳ bận, \"all hands on deck\" là mọi người cùng dồn sức. \"Sprint\" là một chu kỳ làm việc 1–2 tuần trong Agile/Scrum.",
+      "choices": [
+        {
+          "text": "Sounds busy! Let me know if there's anything I can help with.",
+          "score": 25,
+          "rep": { "team": 3 },
+          "explain_vi": "Thể hiện tinh thần sẵn sàng hỗ trợ, điểm cộng lớn với Tech Lead! \"Let me know if...\" là mẫu câu rất phổ biến trong công việc.",
+          "next": "end"
+        },
+        {
+          "text": "Sorry, what's a sprint?",
+          "score": 18,
+          "explain_vi": "Hỏi lại khi không hiểu là thói quen tốt! Đừng ngại hỏi thuật ngữ trong ngày đầu tiên.",
+          "next": "sprint"
+        },
+        {
+          "text": "Why are you on a deck? Is it a ship?",
+          "score": 4,
+          "explain_vi": "\"All hands on deck\" là thành ngữ (gốc từ hàng hải), nghĩa là mọi người cùng làm việc. Không phải ai đang ở trên tàu đâu!",
+          "better": "Sounds busy! Let me know if there's anything I can help with.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "sprint",
+      "npcLine": "Good question! A sprint is a short, fixed period, usually two weeks, where the team commits to finishing a set of tasks. You'll join our sprint planning next week.",
+      "npcLine_vi": "Câu hỏi hay! Sprint là một khoảng thời gian ngắn cố định, thường là hai tuần, trong đó team cam kết hoàn thành một nhóm công việc. Tuần sau bạn sẽ dự buổi sprint planning của bọn mình.",
+      "guide_vi": "Mike giải thích sprint và mời bạn dự \"sprint planning\" (họp lên kế hoạch cho sprint) vào tuần sau.",
+      "choices": [
+        {
+          "text": "Got it, thanks for explaining! I'm looking forward to it.",
+          "score": 22,
+          "rep": { "team": 2 },
+          "explain_vi": "Cảm ơn khi được giải thích và \"look forward to + V-ing/N\" (mong chờ) thể hiện thái độ tích cực.",
+          "next": "end"
+        },
+        {
+          "text": "OK. I will join it next week.",
+          "score": 10,
+          "explain_vi": "Đúng nhưng hơi cứng. Thêm lời cảm ơn khi được giải thích sẽ tự nhiên và thân thiện hơn.",
+          "better": "Thanks for explaining! I'm looking forward to it.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good on ya! Grab a coffee. The machine's a bit temperamental, so just give it a gentle tap.",
+      "npcLine_vi": "Tốt lắm! Lấy ly cà phê đi. Cái máy hơi \"khó tính\", cứ gõ nhẹ vào nó là được.",
+      "guide_vi": "\"Good on ya\" là tiếng lóng Úc, nghĩa là tốt lắm / giỏi lắm. \"Temperamental\" (thất thường) thường dùng để nói đùa về máy móc hay trục trặc.",
+      "end": true
+    }
+  ]
+}

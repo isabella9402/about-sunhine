@@ -1,0 +1,112 @@
+{
+  "id": "s1-hr-laptop",
+  "stage": 1,
+  "day": 1,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Pick up your laptop & badge",
+  "title_vi": "Nhận laptop và thẻ ra vào",
+  "npc": "thompson",
+  "location": "hr",
+  "requires": ["s1-meet-mentor"],
+  "vocab": ["hr", "verify", "security-policy", "log-in"],
+  "xp": 30,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Good morning. How may I help you?",
+      "npcLine_vi": "Chào buổi sáng. Tôi có thể giúp gì cho bạn?",
+      "guide_vi": "Chị Thompson là trưởng phòng HR, cách nói chuyện khá trang trọng. Hãy nói rõ bạn là ai và bạn cần gì.",
+      "choices": [
+        {
+          "text": "Good morning. I'm the new intern on Linh's team. I'm here to pick up my laptop and access badge.",
+          "score": 25,
+          "rep": { "boss": 2 },
+          "explain_vi": "Hoàn hảo: chào, giới thiệu mình là ai, rồi nói mục đích. \"I'm here to...\" (tôi đến đây để...) là mẫu câu rất hữu ích.",
+          "next": "id"
+        },
+        {
+          "text": "Hi. Laptop, please.",
+          "score": 4,
+          "explain_vi": "Quá cộc lốc khi nói chuyện với trưởng phòng HR. Hãy giới thiệu bản thân trước, rồi mới nói yêu cầu.",
+          "better": "Good morning. I'm the new intern. I'm here to pick up my laptop.",
+          "retry": true
+        },
+        {
+          "text": "Good morning. I want take my laptop.",
+          "score": 5,
+          "explain_vi": "Sau \"want\" phải có \"to\": \"I want to...\". Với HR, \"I'd like to...\" hoặc \"I'm here to...\" nghe lịch sự hơn \"I want\".",
+          "better": "Good morning. I'd like to pick up my laptop, please.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "id",
+      "npcLine": "Welcome to the company! Could you show me your ID card so I can verify your identity?",
+      "npcLine_vi": "Chào mừng bạn đến với công ty! Bạn cho tôi xem căn cước để tôi xác minh danh tính nhé?",
+      "guide_vi": "HR cần xác minh danh tính (verify your identity) trước khi giao thiết bị. Hãy đưa căn cước.",
+      "choices": [
+        {
+          "text": "Sure, here you are.",
+          "score": 20,
+          "explain_vi": "\"Here you are\" / \"Here it is\" là câu chuẩn khi đưa đồ cho ai đó.",
+          "next": "sign"
+        },
+        {
+          "text": "Yes, I can show.",
+          "score": 8,
+          "explain_vi": "\"show\" cần tân ngữ: \"I can show you.\" Nhưng tự nhiên nhất khi đưa đồ là \"Sure, here you are.\"",
+          "better": "Sure, here you are.",
+          "next": "sign"
+        },
+        {
+          "text": "Why do you need it?",
+          "score": 0,
+          "rep": { "boss": -2 },
+          "explain_vi": "Xác minh danh tính là quy trình bình thường. Hỏi vặn như vậy nghe thiếu hợp tác.",
+          "better": "Sure, here you are.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "npcLine": "Thank you. Here are your laptop and badge. Please sign this form to confirm you've received them. Also, please read the company's security policy before you log in.",
+      "npcLine_vi": "Cảm ơn bạn. Đây là laptop và thẻ của bạn. Bạn ký vào mẫu này để xác nhận đã nhận đồ nhé. Ngoài ra, hãy đọc chính sách bảo mật của công ty trước khi đăng nhập.",
+      "guide_vi": "Bạn cần ký xác nhận đã nhận đồ (sign the form) và đọc chính sách bảo mật (security policy) trước khi đăng nhập.",
+      "choices": [
+        {
+          "text": "Of course. I'll sign it now and read the security policy before logging in.",
+          "score": 25,
+          "rep": { "boss": 2 },
+          "explain_vi": "Xác nhận đủ cả 2 yêu cầu. Lưu ý: sau giới từ \"before\" dùng V-ing: \"before logging in\".",
+          "next": "end"
+        },
+        {
+          "text": "I will sign. Policy is not important.",
+          "score": 0,
+          "rep": { "boss": -3 },
+          "explain_vi": "Nói chính sách bảo mật \"không quan trọng\" là điều cấm kỵ ở công ty IT. Bảo mật luôn là ưu tiên số 1.",
+          "better": "Of course. I'll sign it and read the security policy.",
+          "retry": true
+        },
+        {
+          "text": "Where should I sign?",
+          "score": 15,
+          "explain_vi": "Câu hỏi hợp lý! Nhưng đừng quên xác nhận là bạn sẽ đọc security policy.",
+          "better": "Of course. I'll sign it now and read the security policy before logging in.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect. Your badge gives you access to the office from 8 a.m. to 8 p.m. Have a great first day!",
+      "npcLine_vi": "Tốt lắm. Thẻ của bạn mở cửa văn phòng từ 8 giờ sáng đến 8 giờ tối. Chúc bạn ngày đầu tốt đẹp!",
+      "guide_vi": "Đã có laptop! Giờ hãy đến IT Helpdesk (góc trên bên phải) gặp Raj để cài VPN.",
+      "end": true
+    }
+  ]
+}

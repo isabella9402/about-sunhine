@@ -1,0 +1,111 @@
+{
+  "id": "s1-it-vpn",
+  "stage": 1,
+  "day": 1,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Get VPN access",
+  "title_vi": "Xin quyền truy cập VPN",
+  "npc": "raj",
+  "location": "it_helpdesk",
+  "requires": ["s1-hr-laptop"],
+  "vocab": ["it-helpdesk", "vpn", "operating-system", "install", "screenshot", "error", "set-up"],
+  "xp": 30,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hey! IT Helpdesk, Raj speaking. What can I do for you?",
+      "npcLine_vi": "Chào! IT Helpdesk, Raj nghe đây. Mình giúp gì được cho bạn?",
+      "guide_vi": "Raj làm ở IT Helpdesk. Hãy mô tả chính xác bạn cần gì: cài VPN trên laptop để truy cập hệ thống nội bộ.",
+      "choices": [
+        {
+          "text": "Hi Raj, I'm a new intern. Could you help me set up VPN access on my laptop?",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Rõ ràng và lịch sự. \"Could you help me...?\" là mẫu câu nhờ vả chuẩn trong môi trường công sở.",
+          "next": "os"
+        },
+        {
+          "text": "My internet is broken.",
+          "score": 0,
+          "explain_vi": "Mô tả sai vấn đề: mạng của bạn không hỏng, bạn cần cài VPN. Báo lỗi sai khiến IT mất thời gian tìm nhầm chỗ.",
+          "better": "Could you help me set up VPN access on my laptop?",
+          "retry": true
+        },
+        {
+          "text": "Hi, I need VPN. Do it now.",
+          "score": 4,
+          "rep": { "team": -2 },
+          "explain_vi": "\"Do it now\" là câu ra lệnh, rất bất lịch sự. Dùng \"Could you...?\" hoặc \"Would you mind...?\" khi nhờ đồng nghiệp.",
+          "better": "Hi, could you help me set up the VPN, please?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "os",
+      "npcLine": "Sure thing. Which operating system are you using, Windows or macOS?",
+      "npcLine_vi": "Được thôi. Bạn đang dùng hệ điều hành nào, Windows hay macOS?",
+      "guide_vi": "Raj hỏi hệ điều hành (operating system) của laptop. Laptop công ty vừa phát chạy Windows 11.",
+      "choices": [
+        {
+          "text": "It's Windows 11.",
+          "score": 20,
+          "explain_vi": "Ngắn gọn, chính xác. Nói rõ phiên bản (version) giúp IT hỗ trợ nhanh hơn.",
+          "next": "install"
+        },
+        {
+          "text": "I am using the Windows.",
+          "score": 8,
+          "explain_vi": "Tên riêng của sản phẩm như Windows, macOS, Linux không dùng \"the\". Nên nói kèm phiên bản: \"I'm using Windows 11.\"",
+          "better": "I'm using Windows 11.",
+          "next": "install"
+        },
+        {
+          "text": "What is operating system?",
+          "score": 5,
+          "explain_vi": "OS (operating system) là từ vựng IT cơ bản: hệ điều hành, ví dụ Windows, macOS, Linux. Laptop của bạn chạy Windows 11.",
+          "better": "It's Windows 11.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "npcLine": "Great. I've just sent you an email with the VPN client installer. Install it, then log in with your company account. If you see an error, send me a screenshot.",
+      "npcLine_vi": "Tốt. Mình vừa gửi bạn email có file cài đặt VPN client. Bạn cài vào, rồi đăng nhập bằng tài khoản công ty. Nếu thấy lỗi thì gửi mình ảnh chụp màn hình nhé.",
+      "guide_vi": "Raj dặn: cài VPN client từ email, đăng nhập bằng tài khoản công ty. Nếu gặp lỗi thì gửi ảnh chụp màn hình (screenshot).",
+      "choices": [
+        {
+          "text": "Thanks! I'll install it now and send you a screenshot if I get any errors.",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Xác nhận đúng hướng dẫn. Cấu trúc \"I'll... if I get...\" là câu điều kiện loại 1, nói về việc có thể xảy ra trong tương lai.",
+          "next": "end"
+        },
+        {
+          "text": "OK, if error I call you.",
+          "score": 8,
+          "explain_vi": "Ý đúng nhưng sai ngữ pháp. Câu điều kiện loại 1: \"If I get an error, I'll call you.\" Và Raj muốn bạn gửi screenshot, không phải gọi điện.",
+          "better": "OK. If I get an error, I'll send you a screenshot.",
+          "next": "end"
+        },
+        {
+          "text": "Can't you install it for me?",
+          "score": 4,
+          "explain_vi": "Raj đã hướng dẫn rõ ràng. Tự làm trước, đến khi gặp lỗi mới nhờ, là cách làm việc chuyên nghiệp.",
+          "better": "Thanks! I'll install it now and let you know if I get any errors.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "You're welcome! And remember: never share your password with anyone, not even IT.",
+      "npcLine_vi": "Không có gì! Và nhớ nhé: không bao giờ chia sẻ mật khẩu cho bất kỳ ai, kể cả bộ phận IT.",
+      "guide_vi": "VPN đã sẵn sàng! Quay lại báo cáo với Linh. Nếu muốn, ghé pantry (góc dưới bên trái) trò chuyện với Mike.",
+      "end": true
+    }
+  ]
+}
