@@ -71,6 +71,8 @@ def collect():
     for v in json.load(open(os.path.join(C, 'vocab.json'), encoding='utf-8')):
         add(voices['narrator'], v['term'])
         add(voices['narrator'], v['example'])
+        for c in v.get('collocations', []):
+            add(voices['narrator'], c)
     for d in json.load(open(os.path.join(C, 'days.json'), encoding='utf-8')):
         add(voices['narrator'], ' '.join(d['email']['body']))
     return items

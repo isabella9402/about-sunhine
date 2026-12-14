@@ -1,3 +1,4 @@
+import { WordDetail } from './WordCard';
 import { useMemo, useState } from 'react';
 import { VOCAB } from '../content';
 import { useGame } from '../store/gameStore';
@@ -45,39 +46,43 @@ function WordList() {
   const vocab = useGame((s) => s.vocab);
   const srs = useGame((s) => s.srs);
   const slow = useGame((s) => s.settings.slowSpeech);
+  const [openId, setOpenId] = useState<string | null>(null);
   if (vocab.length === 0) return <p className="vi">Sổ từ vựng còn trống. Hoàn thành task để thu thập từ vựng IT mới!</p>;
   return (
-    <ul className="vocab-list">
-      {vocab.map((id) => {
-        const v = VOCAB[id];
-        const box = srs[id]?.box ?? 0;
-        return (
-          <li key={id}>
-            <div className="vocab-top">
-              <b>{v.term}</b> <span className="ipa">{v.ipa}</span>
-              {ttsAvailable() && (
-                <button className="mini" onClick={() => speak(v.term, { slow })}>
-                  🔊
-                </button>
-              )}
-              <span className="ipa" style={{ marginLeft: 'auto' }} title="Mức độ ghi nhớ">
-                {'★'.repeat(box)}
-                {'☆'.repeat(4 - box)}
-              </span>
-            </div>
-            <div className="vi">{v.vi}</div>
-            <div className="example">
-              “{v.example}”
-              {ttsAvailable() && (
-                <button className="mini" onClick={() => speak(v.example, { slow })}>
-                  🔊
-                </button>
-              )}
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <p className="vi hint-small">Chạm vào từng từ để xem cụm từ đi kèm và câu ví dụ.</p>
+      <ul className="vocab-list">
+        {vocab.map((id) => {
+          const v = VOCAB[id];
+          const box = srs[id]?.box ?? 0;
+          const open = openId === id;
+          return (
+            <li key={id} className={open ? 'open' : ''}>
+              <div className="vocab-top" onClick={() => setOpenId(open ? null : id)}>
+                <b>{v.term}</b> <span className="ipa">{v.ipa}</span>
+                {ttsAvailable() && (
+                  <button
+                    className="mini"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      speak(v.term, { slow });
+                    }}
+                  >
+                    🔊
+                  </button>
+                )}
+                <span className="ipa" style={{ marginLeft: 'auto' }} title="Mức độ ghi nhớ">
+                  {'★'.repeat(box)}
+                  {'☆'.repeat(4 - box)}
+                </span>
+                <span className="caret">{open ? '▴' : '▾'}</span>
+              </div>
+              {open ? <WordDetail id={id} /> : <div className="vi">{v.vi}</div>}
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 

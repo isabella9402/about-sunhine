@@ -306,3 +306,23 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--gold); color: var(--navy); border: 3px solid var(--navy); padding: 10px; margin: 8px 0;
   font-weight: 800; font-size: 16px;
 }
+
+/* ---------- Thẻ từ vựng ---------- */
+button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; }
+.vocab-earned { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.word-overlay { position: fixed; inset: 0; background: rgba(10, 12, 30, .55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+.word-card { position: relative; background: #fffaf0; color: var(--ink); border: 3px solid var(--navy); box-shadow: 4px 4px 0 rgba(0,0,0,.35); width: min(420px, 100%); max-height: 85vh; overflow: auto; padding: 16px; }
+.word-close { position: absolute; top: 6px; right: 8px; background: none; border: 0; font-size: 18px; cursor: pointer; color: var(--ink); }
+.word-detail { display: flex; flex-direction: column; gap: 6px; }
+.wd-head { display: flex; align-items: center; gap: 8px; }
+.wd-term { font-size: 20px; }
+.wd-vi { font-weight: 600; }
+.wd-sec { margin-top: 6px; }
+.wd-label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #8a7a55; margin-bottom: 4px; }
+.wd-colloc { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.wd-colloc li { background: #fff; border: 2px solid #d8ccaa; padding: 2px 8px; font-size: 13.5px; cursor: pointer; }
+.wd-sub { color: #6b6b6b; font-size: 14px; margin-top: 2px; }
+.vocab-list .vocab-top { cursor: pointer; }
+.vocab-list .caret { color: #8a7a55; margin-left: 4px; }
+.vocab-list li.open .word-detail .wd-head, .vocab-list li.open .word-detail > .ipa { display: none; }
+.hint-small { font-size: 13px; margin: 0 0 6px; }

@@ -1,8 +1,9 @@
+import { VocabChip } from './WordCard';
 import { useState } from 'react';
 import { useGame } from '../store/gameStore';
 import { dayDef, hasNextDay } from '../systems/missions';
 import { levelFromXp } from '../systems/progression';
-import { STAGES, VOCAB, MISSIONS } from '../content';
+import { STAGES, MISSIONS } from '../content';
 import { speak, ttsAvailable } from '../speech/tts';
 
 export function TitleScreen() {
@@ -197,9 +198,7 @@ export function EndOfDay() {
         </div>
         <div className="vocab-earned">
           {dayVocab.map((v) => (
-            <span key={v} className="vocab-chip">
-              {VOCAB[v].term}
-            </span>
+            <VocabChip key={v} id={v} />
           ))}
         </div>
         <div className="next-day">

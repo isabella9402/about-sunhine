@@ -1,5 +1,6 @@
+import { VocabChip } from './WordCard';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { MISSIONS, NPCS, VOCAB } from '../content';
+import { MISSIONS, NPCS } from '../content';
 import type { Choice } from '../content/types';
 import { useGame } from '../store/gameStore';
 import { gradeOf, guideLevelFor, levelFromXp } from '../systems/progression';
@@ -290,9 +291,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
           <div className="vocab-earned">
             <b>📖 New words:</b>{' '}
             {mission.vocab.map((v) => (
-              <span key={v} className="vocab-chip">
-                {VOCAB[v].term}
-              </span>
+              <VocabChip key={v} id={v} />
             ))}
           </div>
           <button className="btn primary wide" onClick={finish}>

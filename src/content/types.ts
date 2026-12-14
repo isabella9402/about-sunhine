@@ -75,6 +75,9 @@ export interface VocabEntry {
   ipa: string;
   vi: string;
   example: string;
+  example_vi?: string;
+  /** Cụm từ thường đi kèm */
+  collocations?: string[];
 }
 
 export interface StageDef {
