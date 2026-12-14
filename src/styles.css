@@ -154,7 +154,8 @@ button { font-family: inherit; cursor: pointer; }
 }
 .choice b { color: var(--gold); }
 .choice .key-hint { margin-left: auto; }
-.choice:hover:not(:disabled) { border-color: var(--gold); }
+@media (hover: hover) { .choice:hover:not(:disabled) { border-color: var(--gold); } }
+.choice:active:not(:disabled) { border-color: var(--gold); }
 .choice:disabled { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
 
 .tip {
@@ -279,7 +280,7 @@ button { font-family: inherit; cursor: pointer; }
   width: 100%; text-align: left; display: flex; gap: 10px; align-items: center;
   background: #fff; border: 2px solid #e6dcc0; padding: 8px 10px; color: var(--ink); font-size: 14px;
 }
-.inbox-item:hover { border-color: var(--navy); }
+@media (hover: hover) { .inbox-item:hover { border-color: var(--navy); } }
 .inbox-item .meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .inbox-item .meta small { color: #6b6253; font-size: 12.5px; }
 .inbox-item .ch { font-size: 22px; flex: none; }

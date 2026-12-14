@@ -29,6 +29,27 @@ if (synth) {
   synth.addEventListener?.('voiceschanged', load);
 }
 
+// iPhone/Safari chỉ cho phát âm thanh nếu lần phát đầu tiên nằm trong một lần chạm.
+// Mở khóa ở lần chạm đầu tiên để câu thoại NPC (phát sau khi nhân vật đi tới) vẫn có tiếng.
+const SILENT = 'data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';
+let unlocked = false;
+function unlock() {
+  if (unlocked) return;
+  unlocked = true;
+  try {
+    audio ??= new Audio();
+    audio.src = SILENT;
+    const a = audio;
+    a.play().then(() => { if (a.src === SILENT) a.pause(); }).catch(() => {});
+    if (synth) synth.speak(new SpeechSynthesisUtterance(''));
+  } catch {
+    /* bỏ qua */
+  }
+}
+if (typeof window !== 'undefined') {
+  for (const ev of ['touchend', 'pointerup', 'keydown']) window.addEventListener(ev, unlock, { once: true, capture: true });
+}
+
 export const ttsAvailable = () => typeof Audio !== 'undefined' || !!synth;
 
 // Xếp hạng giọng hệ thống: giọng neural/online nghe tự nhiên hơn nhiều giọng mặc định.
