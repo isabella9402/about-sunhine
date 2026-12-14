@@ -1,0 +1,108 @@
+{
+  "id": "s1-d3-git-help",
+  "stage": 1,
+  "day": 3,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Ask for help with Git",
+  "title_vi": "Nhờ giúp đỡ về Git",
+  "npc": "jungkook",
+  "location": "open_space",
+  "vocab": [
+    "commit",
+    "push",
+    "pull-request",
+    "commit-message",
+    "ping"
+  ],
+  "xp": 30,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hey! RM told me you're working on your first ticket. Do you need any help with Git?",
+      "npcLine_vi": "Chào! RM bảo bạn đang làm ticket đầu tiên. Bạn có cần giúp gì về Git không?",
+      "guide_vi": "Jungkook (backend dev) rành Git. Bạn đã sửa xong lỗi chính tả nhưng chưa biết cách đẩy code lên (push) và tạo pull request.",
+      "choices": [
+        {
+          "text": "Yes, please! I've fixed the typo, but I'm not sure how to push my changes.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nói rõ mình đã làm được gì và đang vướng ở đâu, giúp người khác hỗ trợ đúng chỗ.",
+          "next": "steps"
+        },
+        {
+          "text": "Yes. Git is very hard, I hate it.",
+          "score": 5,
+          "explain_vi": "Than phiền không giúp giải quyết vấn đề. Hãy nói cụ thể bạn cần giúp gì.",
+          "better": "Yes, please! I'm not sure how to push my changes.",
+          "retry": true
+        },
+        {
+          "text": "I already push code yesterday.",
+          "score": 0,
+          "explain_vi": "Vừa sai sự thật (bạn chưa push), vừa sai thì: phải là \"I pushed\".",
+          "better": "Yes, please! I'm not sure how to push my changes.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "npcLine": "No worries. First, commit your changes with a clear message. Then push your branch and open a pull request on GitHub.",
+      "npcLine_vi": "Không sao. Đầu tiên, commit thay đổi kèm một message rõ ràng. Sau đó push branch lên và mở pull request trên GitHub.",
+      "guide_vi": "Quy trình: commit (lưu thay đổi kèm mô tả) → push (đẩy nhánh lên server) → mở pull request (nhờ review và gộp code). Hãy nhắc lại để xác nhận.",
+      "choices": [
+        {
+          "text": "Got it: commit with a clear message, push the branch, then open a pull request.",
+          "score": 25,
+          "explain_vi": "Nhắc lại đúng thứ tự các bước. Kỹ năng xác nhận (confirm) này cực kỳ hữu ích.",
+          "next": "end"
+        },
+        {
+          "text": "OK, I will push first and commit later.",
+          "score": 4,
+          "explain_vi": "Sai thứ tự: phải commit trước rồi mới push được.",
+          "better": "Got it: commit first, then push, then open a pull request.",
+          "retry": true
+        },
+        {
+          "text": "Sorry, what's a commit message?",
+          "score": 18,
+          "explain_vi": "Hỏi lại thuật ngữ chưa biết là rất tốt!",
+          "next": "msg"
+        }
+      ]
+    },
+    {
+      "id": "msg",
+      "npcLine": "It's a short description of what you changed, like \"Fix typo on login button\". Start it with a verb.",
+      "npcLine_vi": "Đó là một mô tả ngắn về những gì bạn đã thay đổi, ví dụ \"Fix typo on login button\". Bắt đầu bằng một động từ.",
+      "guide_vi": "Commit message ngắn gọn, bắt đầu bằng động từ nguyên mẫu: \"Fix...\", \"Add...\", \"Update...\".",
+      "choices": [
+        {
+          "text": "That makes sense. I'll write \"Fix typo on login button\".",
+          "score": 22,
+          "explain_vi": "Chuẩn. \"That makes sense\" = hợp lý / tôi hiểu rồi.",
+          "next": "end"
+        },
+        {
+          "text": "So I write \"I fixed some things\"?",
+          "score": 6,
+          "explain_vi": "Quá chung chung và không bắt đầu bằng động từ nguyên mẫu. Người đọc không biết bạn đã sửa gì.",
+          "better": "I'll write \"Fix typo on login button\".",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect! Once you open the PR, RM will review it. Ping me if you get stuck.",
+      "npcLine_vi": "Tuyệt! Khi bạn mở PR, RM sẽ review. Bị vướng thì cứ ping mình nhé.",
+      "guide_vi": "PR = pull request. \"Ping me\" = nhắn cho tôi (thường qua Slack). Kiểm tra 💻 Laptop để xem RM review.",
+      "end": true
+    }
+  ]
+}

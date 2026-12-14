@@ -1,0 +1,92 @@
+{
+  "id": "s1-d3-code-review",
+  "stage": 1,
+  "day": 3,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Handle code review feedback",
+  "title_vi": "Xử lý góp ý code review",
+  "npc": "rm",
+  "location": "open_space",
+  "requires": [
+    "s1-d3-git-help"
+  ],
+  "vocab": [
+    "code-review",
+    "feedback",
+    "hard-code",
+    "lgtm",
+    "merge"
+  ],
+  "xp": 35,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "I reviewed your PR. Nice work! Just one comment: please don't hard-code the button text. Use the translation file instead, so we can support other languages.",
+      "npcLine_vi": "Anh đã review PR của em. Làm tốt lắm! Chỉ một góp ý: đừng hard-code chữ trên nút. Hãy dùng file dịch, để mình hỗ trợ được nhiều ngôn ngữ.",
+      "guide_vi": "RM review code (code review): khen, rồi góp ý đừng \"hard-code\" (viết cứng) chữ trên nút mà dùng file dịch (translation file). Hãy tiếp nhận góp ý tích cực.",
+      "choices": [
+        {
+          "text": "Thanks for the feedback! I'll move the text to the translation file and update the PR.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cảm ơn góp ý và nói rõ sẽ làm gì. Đây là cách phản hồi code review chuẩn.",
+          "next": "done"
+        },
+        {
+          "text": "But it works fine. Why change it?",
+          "score": 4,
+          "explain_vi": "RM đã giải thích lý do (hỗ trợ đa ngôn ngữ). Phản bác như vậy nghe phòng thủ, thiếu cầu thị.",
+          "better": "Thanks for the feedback! I'll move the text to the translation file.",
+          "retry": true
+        },
+        {
+          "text": "Sorry, sorry, I'm so bad at this.",
+          "score": 8,
+          "explain_vi": "Không cần xin lỗi quá mức: code review là chuyện bình thường hằng ngày, kể cả với người giỏi.",
+          "better": "Thanks for the feedback! I'll update the PR.",
+          "next": "done"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "npcLine": "Thanks! Let me know when it's ready for another look.",
+      "npcLine_vi": "Cảm ơn em! Sửa xong thì báo anh xem lại nhé.",
+      "guide_vi": "Bạn đã sửa xong và push lên. Hãy báo RM review lại (take another look) một cách lịch sự.",
+      "choices": [
+        {
+          "text": "Done! I've pushed the changes. Could you take another look when you have a moment?",
+          "score": 25,
+          "explain_vi": "\"when you have a moment\" giúp lời nhờ nhẹ nhàng, tôn trọng thời gian người khác.",
+          "next": "end"
+        },
+        {
+          "text": "I fixed. Check again.",
+          "score": 5,
+          "explain_vi": "Cộc lốc và thiếu tân ngữ: \"I've fixed it.\" Hãy dùng \"Could you...?\" khi nhờ review.",
+          "better": "I've fixed it. Could you take another look?",
+          "retry": true
+        },
+        {
+          "text": "It's done, you can merge it now.",
+          "score": 10,
+          "explain_vi": "Hơi vội: quyết định merge là của người review sau khi kiểm tra lại.",
+          "better": "Done! Could you take another look when you have a moment?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "LGTM! Approved and merged. Congrats on your first PR!",
+      "npcLine_vi": "LGTM! Đã duyệt và merge. Chúc mừng PR đầu tiên của em!",
+      "guide_vi": "LGTM = Looks good to me (tôi thấy ổn). \"Merged\" = code của bạn đã được gộp vào nhánh chính. 🎉",
+      "end": true
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { useGame } from '../store/gameStore';
-import { dayDef, isDayComplete, missionsOfDay, nextHint } from '../systems/missions';
+import { channelOf, dayDef, isDayComplete, isMainLike, missionsOfDay, nextHint } from '../systems/missions';
 import { NPCS } from '../content';
 
 /** Danh sách task trong ngày. `compact` = thẻ nhỏ luôn hiện trên bản đồ */
@@ -11,7 +11,7 @@ export default function TaskPanel({ compact = false }: { compact?: boolean }) {
   const endDay = useGame((s) => s.endDay);
 
   const missions = missionsOfDay(day);
-  const main = missions.filter((m) => m.kind === 'main');
+  const main = missions.filter(isMainLike);
   const doneMain = main.filter((m) => completed.includes(m.id)).length;
   const p = { day, completed };
   const hint = nextHint(p);
@@ -54,9 +54,13 @@ export default function TaskPanel({ compact = false }: { compact?: boolean }) {
             <li key={m.id} className={done ? 'done' : locked ? 'locked' : ''}>
               <span className="check">{done ? '✅' : locked ? '🔒' : '⬜'}</span>
               <div>
-                <b>{m.title}</b> <span className={`tag ${m.kind}`}>{m.kind === 'main' ? 'Main' : 'Side'}</span>
+                <b>{m.title}</b>{' '}
+                <span className={`tag ${m.kind === 'side' ? 'side' : 'main'}`}>
+                  {m.kind === 'review' ? 'Review' : m.kind === 'main' ? 'Main' : 'Side'}
+                </span>
                 <div className="sub">
-                  👤 {NPCS[m.npc].name} · +{m.xp} XP{showVi ? ` · ${m.title_vi}` : ''}
+                  {channelOf(m) === 'talk' ? '👤' : channelOf(m) === 'slack' ? '💬' : '📧'} {NPCS[m.npc].name} · +{m.xp} XP
+                  {showVi ? ` · ${m.title_vi}` : ''}
                 </div>
               </div>
             </li>

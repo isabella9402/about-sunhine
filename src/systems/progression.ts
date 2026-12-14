@@ -7,6 +7,13 @@ const ROMAN = ['I', 'II', 'III'];
 /** XP cần để đi từ level L lên L+1 */
 export const xpForLevel = (level: number) => 120 + 40 * level;
 
+/** Tổng XP cần để đạt tới level L (tính từ 0) */
+export const xpToReachLevel = (level: number) => {
+  let sum = 0;
+  for (let l = 0; l < level; l++) sum += xpForLevel(l);
+  return sum;
+};
+
 export interface LevelInfo {
   level: number; // 0..29
   stage: number; // 1..10

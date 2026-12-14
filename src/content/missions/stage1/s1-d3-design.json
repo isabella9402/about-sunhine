@@ -1,0 +1,57 @@
+{
+  "id": "s1-d3-design",
+  "stage": 1,
+  "day": 3,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Give design feedback",
+  "title_vi": "Góp ý thiết kế",
+  "npc": "bank",
+  "location": "open_space",
+  "vocab": [
+    "contrast",
+    "mockup"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hey! You fixed the login button, right? What do you think of the new color in my mockup? Be honest!",
+      "npcLine_vi": "Này! Bạn sửa nút đăng nhập đúng không? Bạn thấy màu mới trong bản mockup của mình thế nào? Nói thật nhé!",
+      "guide_vi": "Bank (designer) hỏi ý kiến về màu nút mới. Bạn thấy chữ trắng trên nền vàng nhạt khó đọc. Hãy góp ý thẳng thắn nhưng khéo léo.",
+      "choices": [
+        {
+          "text": "It looks fresh! But the white text on the light yellow is a bit hard to read. Maybe a darker shade?",
+          "score": 25,
+          "rep": {
+            "team": 3
+          },
+          "explain_vi": "Khen trước, góp ý sau, kèm đề xuất giải pháp. \"a bit\" giúp lời góp ý nhẹ nhàng hơn.",
+          "next": "end"
+        },
+        {
+          "text": "It's ugly.",
+          "score": 0,
+          "explain_vi": "Quá phũ. Góp ý cần cụ thể và tôn trọng công sức người khác.",
+          "better": "It looks fresh, but the text is a bit hard to read.",
+          "retry": true
+        },
+        {
+          "text": "It's perfect!",
+          "score": 10,
+          "explain_vi": "Bank muốn ý kiến thật lòng, và bạn thấy chữ khó đọc. Khen cho qua không giúp sản phẩm tốt hơn.",
+          "better": "It looks fresh! But the text is a bit hard to read.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good point! I'll check the contrast. Thanks for the honest feedback!",
+      "npcLine_vi": "Ý hay! Mình sẽ kiểm tra lại độ tương phản. Cảm ơn góp ý thật lòng nhé!",
+      "guide_vi": "\"Contrast\" là độ tương phản giữa chữ và nền, rất quan trọng để ai cũng đọc được (accessibility).",
+      "end": true
+    }
+  ]
+}

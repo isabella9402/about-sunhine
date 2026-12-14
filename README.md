@@ -22,7 +22,19 @@ npm run build      # build ra thư mục dist/
 | Nói chuyện | Space / E / Enter | Chạm vào nhân vật, hoặc nút 💬 Talk |
 | Chọn câu trả lời | Phím 1 2 3 | Chạm |
 
-## Bản prototype hiện có (Day 1, Stage 1)
+## Nội dung hiện có: Stage 1 (Intern), 5 ngày
+
+| Ngày | Chủ đề | Mission |
+|---|---|---|
+| 1 | Ngày đầu đi làm | Gặp mentor, nhận laptop (HR), cài VPN (IT), cà phê với Tech Lead, báo cáo cuối ngày |
+| 2 | Daily stand-up | Báo cáo Yesterday/Today/Blockers, nhận ticket đầu tiên (Slack), đi ăn trưa |
+| 3 | Pull request đầu tiên | Hỏi về Git, xử lý góp ý code review (Slack), góp ý thiết kế |
+| 4 | Săn lỗi | QA báo bug, trả lời email khách hàng, đổi mật khẩu |
+| 5 | Demo và đánh giá | Demo ở sprint review, **Performance Review → thăng chức Fresher** |
+
+Tổng cộng 16 mission và 66 từ vựng IT. Tin nhắn Slack/email nằm trong 💻 Laptop, từ vựng được ôn theo lịch lặp lại ngắt quãng (☕ Ôn tập trong 📖).
+
+## Tính năng
 
 - Văn phòng pixel gồm HR, open space, IT Helpdesk, pantry, phòng họp và sảnh vào; 9 nhân vật (RM, Jin, Suga, J-Hope, Jimin, V, Jungkook, Bank, Copter).
 - 5 mission hội thoại (4 chính, 1 phụ). Đáp án được xáo trộn mỗi lần, có giải thích tiếng Việt và câu mẫu tốt hơn.

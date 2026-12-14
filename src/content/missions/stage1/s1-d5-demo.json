@@ -1,0 +1,121 @@
+{
+  "id": "s1-d5-demo",
+  "stage": 1,
+  "day": 5,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Demo your work",
+  "title_vi": "Demo kết quả trước team",
+  "npc": "rm",
+  "location": "open_space",
+  "vocab": [
+    "sprint-review",
+    "demo",
+    "share-screen",
+    "device"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "It's sprint review time! Can you give a quick demo of your login button fix to the team?",
+      "npcLine_vi": "Đến giờ sprint review rồi! Em demo nhanh phần sửa nút đăng nhập cho cả team xem nhé?",
+      "guide_vi": "Sprint review: cuối sprint, team trình bày (demo) kết quả đã làm. Hãy mở đầu bài demo rõ ràng, tự tin.",
+      "choices": [
+        {
+          "text": "Sure! Let me share my screen. Today I'll show you the fix for the login button.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Mở đầu chuẩn: chia sẻ màn hình và nói ngay mình sẽ trình bày gì.",
+          "next": "explain"
+        },
+        {
+          "text": "OK, look at my screen, very simple.",
+          "score": 8,
+          "explain_vi": "Câu mệnh lệnh \"look at\" hơi cộc. Hãy giới thiệu nội dung bạn sẽ trình bày.",
+          "better": "Let me share my screen. Today I'll show you the login button fix.",
+          "next": "explain"
+        },
+        {
+          "text": "Can someone else do it? I'm shy.",
+          "score": 5,
+          "explain_vi": "Demo là cơ hội để team thấy đóng góp của bạn. Đừng bỏ lỡ!",
+          "better": "Sure! Let me share my screen.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "npcLine": "Great. What was the problem, and how did you fix it?",
+      "npcLine_vi": "Tốt. Vấn đề là gì và em đã sửa thế nào?",
+      "guide_vi": "Giải thích vấn đề (lỗi chính tả, chữ bị tràn trên mobile khi dùng tiếng Việt) và cách sửa (dùng translation file, sửa CSS để chữ tự xuống dòng).",
+      "choices": [
+        {
+          "text": "The button had a typo, and the text overflowed on mobile in Vietnamese. I moved the text to the translation file and updated the CSS so it wraps nicely.",
+          "score": 30,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Cấu trúc Problem → Solution rõ ràng, dùng thì quá khứ chính xác. \"wrap\" = tự xuống dòng.",
+          "next": "question"
+        },
+        {
+          "text": "There was a problem and now there is no problem.",
+          "score": 5,
+          "explain_vi": "Không có thông tin gì cụ thể. Người nghe muốn biết vấn đề và giải pháp.",
+          "better": "The button had a typo, and the text overflowed on mobile. I fixed both.",
+          "retry": true
+        },
+        {
+          "text": "I changed some code.",
+          "score": 8,
+          "explain_vi": "Quá chung chung cho một buổi demo.",
+          "better": "I moved the text to the translation file and updated the CSS.",
+          "next": "question"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "npcLine": "Nice! Any questions? ...Jimin is asking: \"Did you test it on other devices?\"",
+      "npcLine_vi": "Hay lắm! Có ai hỏi gì không? ...Jimin hỏi: \"Bạn đã test trên các thiết bị khác chưa?\"",
+      "guide_vi": "Jimin hỏi bạn đã kiểm thử trên thiết bị khác chưa. Bạn đã test trên iPhone, Android và máy tính, và V (QA) cũng đã xác nhận.",
+      "choices": [
+        {
+          "text": "Yes, I tested it on iPhone, Android and desktop, and V from QA has verified it too.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Trả lời có bằng chứng cụ thể. Nhắc đến QA đã xác nhận làm câu trả lời đáng tin hơn.",
+          "next": "end"
+        },
+        {
+          "text": "No, but it should work.",
+          "score": 5,
+          "explain_vi": "Thực tế bạn đã test rồi! Và \"it should work\" là câu khiến người nghe lo lắng.",
+          "better": "Yes, I tested it on iPhone, Android and desktop.",
+          "retry": true
+        },
+        {
+          "text": "Yes I test all.",
+          "score": 8,
+          "explain_vi": "Việc đã làm dùng thì quá khứ và cần tân ngữ: \"Yes, I tested it on all devices.\"",
+          "better": "Yes, I tested it on all devices.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Excellent demo! By the way, Jin from HR would like to see you for your performance review. Good luck!",
+      "npcLine_vi": "Demo xuất sắc! À, anh Jin bên HR muốn gặp em cho buổi đánh giá năng lực. Chúc em may mắn!",
+      "guide_vi": "Buổi demo thành công! Giờ hãy đến phòng HR gặp Jin cho buổi Performance Review.",
+      "end": true
+    }
+  ]
+}

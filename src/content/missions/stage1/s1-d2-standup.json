@@ -1,0 +1,117 @@
+{
+  "id": "s1-d2-standup",
+  "stage": 1,
+  "day": 2,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Your first daily stand-up",
+  "title_vi": "Buổi daily stand-up đầu tiên",
+  "npc": "jhope",
+  "location": "pantry",
+  "vocab": [
+    "blocker",
+    "codebase",
+    "repository"
+  ],
+  "xp": 30,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, everyone! Let's start the stand-up. You're new, so just tell us: what did you do yesterday?",
+      "npcLine_vi": "Chào buổi sáng mọi người! Bắt đầu stand-up nhé. Bạn mới vào nên cứ kể: hôm qua bạn đã làm gì?",
+      "guide_vi": "Stand-up gồm 3 ý: Yesterday (hôm qua làm gì), Today (hôm nay làm gì), Blockers (vướng mắc). Hôm qua bạn đã nhận laptop và cài VPN, nên dùng thì quá khứ.",
+      "choices": [
+        {
+          "text": "Yesterday I set up my laptop and got VPN access.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Chuẩn! \"set\" có quá khứ giống nguyên mẫu, \"get\" → \"got\". Ngắn gọn, cụ thể, đúng tinh thần stand-up.",
+          "next": "today"
+        },
+        {
+          "text": "Yesterday I am setting up my laptop.",
+          "score": 0,
+          "explain_vi": "Việc đã xong hôm qua phải dùng thì quá khứ đơn: \"Yesterday I set up my laptop.\"",
+          "better": "Yesterday I set up my laptop and got VPN access.",
+          "retry": true
+        },
+        {
+          "text": "Nothing special.",
+          "score": 4,
+          "explain_vi": "Stand-up cần thông tin cụ thể để cả team nắm tiến độ. Hôm qua bạn đã làm khá nhiều việc đấy!",
+          "better": "Yesterday I set up my laptop and got VPN access.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "npcLine": "Great. And what are you working on today?",
+      "npcLine_vi": "Tốt. Còn hôm nay bạn sẽ làm gì?",
+      "guide_vi": "Hôm nay bạn dự định đọc codebase (toàn bộ mã nguồn dự án) và bắt đầu ticket đầu tiên. Dùng \"I'm going to...\" hoặc \"I'll...\" cho kế hoạch.",
+      "choices": [
+        {
+          "text": "Today I'm going to read through the codebase and start my first ticket.",
+          "score": 25,
+          "explain_vi": "\"be going to\" diễn tả kế hoạch đã định. \"read through\" là đọc lướt một lượt từ đầu đến cuối.",
+          "next": "blockers"
+        },
+        {
+          "text": "Today I will reading the code.",
+          "score": 0,
+          "explain_vi": "Sau \"will\" phải là động từ nguyên mẫu: \"I will read...\", không phải \"will reading\".",
+          "better": "Today I'll read through the codebase.",
+          "retry": true
+        },
+        {
+          "text": "I don't know yet, maybe nothing.",
+          "score": 8,
+          "explain_vi": "Nói \"maybe nothing\" trong stand-up nghe thiếu chủ động. Nếu chưa rõ, hãy nói bạn sẽ hỏi ai.",
+          "better": "I'm not sure yet. I'll check with RM about my first ticket.",
+          "next": "blockers"
+        }
+      ]
+    },
+    {
+      "id": "blockers",
+      "npcLine": "Any blockers?",
+      "npcLine_vi": "Có vướng mắc gì không?",
+      "guide_vi": "Blocker là trở ngại khiến bạn không làm tiếp được. Bạn chưa có quyền truy cập repository (kho mã nguồn) của dự án.",
+      "choices": [
+        {
+          "text": "Yes, one blocker: I don't have access to the code repository yet.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Rất tốt! Báo blocker sớm để team giúp gỡ ngay là thói quen của người làm việc chuyên nghiệp.",
+          "next": "end"
+        },
+        {
+          "text": "Blocker? I don't block anyone.",
+          "score": 4,
+          "explain_vi": "\"Blocker\" ở đây là trở ngại trong công việc, không phải việc bạn \"chặn\" ai đó.",
+          "better": "Yes, I don't have access to the repository yet.",
+          "retry": true
+        },
+        {
+          "text": "No.",
+          "score": 8,
+          "explain_vi": "Bạn đang có trở ngại thật (chưa có quyền truy cập repo). Giấu blocker sẽ khiến bạn mất cả buổi chờ đợi.",
+          "better": "Yes, one blocker: I don't have access to the code repository yet.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Thanks! RM, can you give them repo access after the stand-up? Okay, that's it. Keep it short, folks!",
+      "npcLine_vi": "Cảm ơn! RM, sau stand-up cấp quyền repo cho bạn ấy nhé? Được rồi, vậy thôi. Mọi người họp ngắn gọn nhé!",
+      "guide_vi": "Stand-up thường chỉ khoảng 15 phút. J-Hope đã nhờ RM cấp quyền truy cập repo cho bạn. Hãy kiểm tra 💻 Laptop!",
+      "end": true
+    }
+  ]
+}

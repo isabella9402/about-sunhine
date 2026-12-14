@@ -1,0 +1,119 @@
+{
+  "id": "s1-d2-first-ticket",
+  "stage": 1,
+  "day": 2,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Take your first ticket",
+  "title_vi": "Nhận ticket đầu tiên",
+  "npc": "rm",
+  "location": "open_space",
+  "requires": [
+    "s1-d2-standup"
+  ],
+  "vocab": [
+    "ticket",
+    "estimate",
+    "branch",
+    "typo"
+  ],
+  "xp": 30,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi! I've given you access to the repo. Your first ticket is JIRA-101: \"Fix the typo on the login button\". Can you take it?",
+      "npcLine_vi": "Chào em! Anh đã cấp quyền repo cho em rồi. Ticket đầu tiên của em là JIRA-101: \"Sửa lỗi chính tả trên nút đăng nhập\". Em nhận nhé?",
+      "guide_vi": "RM nhắn Slack giao ticket đầu tiên: sửa lỗi chính tả (typo) trên nút đăng nhập. Hãy nhận việc một cách chuyên nghiệp.",
+      "choices": [
+        {
+          "text": "Sure, I'll take it! Thanks for the repo access.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận việc kèm lời cảm ơn: ngắn, lịch sự, chuyên nghiệp. \"take a ticket\" = nhận một ticket để làm.",
+          "next": "estimate"
+        },
+        {
+          "text": "Ok I take.",
+          "score": 8,
+          "explain_vi": "Thiếu \"will\" và tân ngữ: \"OK, I'll take it.\" Trên Slack có thể ngắn, nhưng vẫn cần đúng ngữ pháp.",
+          "better": "OK, I'll take it. Thanks!",
+          "next": "estimate"
+        },
+        {
+          "text": "A typo? That's too easy for me.",
+          "score": 0,
+          "explain_vi": "Coi thường việc nhỏ là thái độ không tốt. Ticket nhỏ giúp bạn làm quen quy trình của team.",
+          "better": "Sure, I'll take it!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "estimate",
+      "npcLine": "Great. How long do you think it will take?",
+      "npcLine_vi": "Tốt. Em nghĩ sẽ mất bao lâu?",
+      "guide_vi": "RM hỏi ước lượng thời gian (estimate). Sửa chữ thì nhanh, nhưng bạn còn phải làm quen quy trình tạo branch và pull request.",
+      "choices": [
+        {
+          "text": "It should take about two hours, including creating a pull request.",
+          "score": 25,
+          "explain_vi": "Ước lượng hợp lý, có tính cả các bước phụ. \"It should take about...\" là mẫu câu ước lượng rất phổ biến.",
+          "next": "question"
+        },
+        {
+          "text": "Maybe five minutes, it's easy.",
+          "score": 8,
+          "explain_vi": "Ước lượng quá lạc quan. Người mới cần tính thêm thời gian làm quen quy trình, test và review.",
+          "better": "It should take about two hours, including creating a pull request.",
+          "next": "question"
+        },
+        {
+          "text": "I don't know how long it takes.",
+          "score": 5,
+          "explain_vi": "Nếu chưa chắc, vẫn nên đưa ra một con số tạm: \"I'm not sure yet, but I think about two hours.\"",
+          "better": "I'm not sure yet, but I think it'll take about two hours.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "npcLine": "Sounds good. Let me know if you have any questions.",
+      "npcLine_vi": "Nghe ổn đấy. Có câu hỏi gì thì cứ hỏi anh nhé.",
+      "guide_vi": "Bạn chưa rõ nên tạo branch (nhánh code) mới từ nhánh nào. Hãy hỏi lại cho chắc.",
+      "choices": [
+        {
+          "text": "Thanks! Just one question: should I create a new branch from main?",
+          "score": 25,
+          "explain_vi": "Câu hỏi cụ thể, đúng lúc. Hỏi trước khi làm giúp tránh làm sai rồi phải làm lại.",
+          "next": "end"
+        },
+        {
+          "text": "Which branch I should use?",
+          "score": 8,
+          "explain_vi": "Câu hỏi trực tiếp cần đảo trợ động từ: \"Which branch should I use?\"",
+          "better": "Which branch should I use?",
+          "next": "end"
+        },
+        {
+          "text": "No questions.",
+          "score": 10,
+          "explain_vi": "Không sai, nhưng bạn đang thật sự chưa rõ về branch. Hỏi luôn sẽ tiết kiệm thời gian hơn.",
+          "better": "Just one question: should I create a new branch from main?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Yes, please create a feature branch from main and name it fix/login-typo. Good luck!",
+      "npcLine_vi": "Đúng rồi, em tạo một feature branch từ main và đặt tên là fix/login-typo nhé. Chúc may mắn!",
+      "guide_vi": "Feature branch là nhánh riêng để làm một việc, sau đó mới gộp vào main. Tên nhánh thường có dạng loại/mô-tả, ví dụ fix/login-typo.",
+      "end": true
+    }
+  ]
+}

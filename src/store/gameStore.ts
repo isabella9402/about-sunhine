@@ -1,10 +1,18 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { RepKind } from '../content/types';
-import { MISSIONS } from '../content';
+import { DAYS, MISSIONS, STAGES } from '../content';
+import { SUBLEVELS, xpToReachLevel } from '../systems/progression';
 
 export type Screen = 'title' | 'tutorial' | 'email' | 'play' | 'endOfDay';
 export type GuideSetting = 'auto' | 'on' | 'off';
+
+/** Lịch ôn từ vựng kiểu Leitner: box càng cao thì càng lâu mới hỏi lại (tính theo ngày trong game) */
+export interface SrsCard {
+  box: number;
+  due: number;
+}
+export const SRS_INTERVALS = [1, 2, 4, 7, 14];
 
 interface DayStats {
   xp: number;
@@ -19,6 +27,9 @@ export interface GameState {
   // tiến trình (được lưu)
   screen: Screen;
   day: number;
+  /** Cấp bậc hiện tại (1 = Intern). Tăng khi qua Performance Review */
+  stage: number;
+  srs: Record<string, SrsCard>;
   /** Phút trong ngày (09:00 = 540) */
   clock: number;
   xp: number;
@@ -34,7 +45,7 @@ export interface GameState {
   /** NPC đang nói câu "idle" (không có mission) */
   idleNpc: string | null;
   nearNpc: string | null;
-  panel: 'none' | 'tasks' | 'notebook' | 'settings';
+  panel: 'none' | 'tasks' | 'notebook' | 'settings' | 'inbox';
   toasts: { id: number; text: string; kind: 'xp' | 'level' | 'info' }[];
 
   // actions
@@ -46,6 +57,8 @@ export interface GameState {
   recordTranslation: () => void;
   completeMission: (id: string, bonusXp: number) => void;
   endDay: () => void;
+  startNextDay: () => void;
+  reviewWord: (id: string, correct: boolean) => void;
   setPanel: (p: GameState['panel']) => void;
   setSetting: <K extends keyof GameState['settings']>(k: K, v: GameState['settings'][K]) => void;
   toast: (text: string, kind?: 'xp' | 'level' | 'info') => void;
@@ -57,6 +70,8 @@ export interface GameState {
 const initial = {
   screen: 'title' as Screen,
   day: 1,
+  stage: 1,
+  srs: {} as Record<string, SrsCard>,
   clock: 540,
   xp: 0,
   completed: [] as string[],
@@ -110,15 +125,43 @@ export const useGame = create<GameState>()(
 
       completeMission: (id, bonusXp) => {
         const m = MISSIONS[id];
-        set((s) => ({
-          completed: s.completed.includes(id) ? s.completed : [...s.completed, id],
-          vocab: [...new Set([...s.vocab, ...m.vocab])],
-          xp: s.xp + bonusXp,
-          dayStats: { ...s.dayStats, xp: s.dayStats.xp + bonusXp },
-          clock: Math.min(s.clock + 75, 17 * 60),
-        }));
+        const promoted = m.kind === 'review' && get().stage === m.stage && m.stage < STAGES.length;
+        set((s) => {
+          const srs = { ...s.srs };
+          for (const v of m.vocab) if (!srs[v]) srs[v] = { box: 0, due: s.day + 1 };
+          return {
+            completed: s.completed.includes(id) ? s.completed : [...s.completed, id],
+            vocab: [...new Set([...s.vocab, ...m.vocab])],
+            srs,
+            // Thăng chức: bắt đầu lại từ sub-level I của stage mới (XP dư của stage cũ không được cộng dồn)
+            xp: promoted ? xpToReachLevel(m.stage * SUBLEVELS) : s.xp + bonusXp,
+            dayStats: { ...s.dayStats, xp: s.dayStats.xp + bonusXp },
+            clock: Math.min(s.clock + 75, 17 * 60),
+            stage: promoted ? s.stage + 1 : s.stage,
+          };
+        });
         get().toast(`✅ ${m.title}  +${bonusXp} XP`, 'xp');
+        if (promoted) get().toast(`🎉 PROMOTED! Bạn đã lên ${STAGES[m.stage].title}`, 'level');
       },
+
+      startNextDay: () =>
+        set((s) =>
+          DAYS.some((d) => d.day === s.day + 1)
+            ? { day: s.day + 1, clock: 540, dayStats: emptyDayStats(), screen: 'email', panel: 'none' }
+            : {},
+        ),
+
+      reviewWord: (id, correct) =>
+        set((s) => {
+          const card = s.srs[id] ?? { box: 0, due: s.day };
+          const box = correct ? Math.min(card.box + 1, SRS_INTERVALS.length - 1) : 0;
+          const gain = correct ? 5 : 0;
+          return {
+            srs: { ...s.srs, [id]: { box, due: s.day + SRS_INTERVALS[box] } },
+            xp: s.xp + gain,
+            dayStats: { ...s.dayStats, xp: s.dayStats.xp + gain },
+          };
+        }),
 
       endDay: () => set({ screen: 'endOfDay', clock: 17 * 60 + 30, activeMission: null, idleNpc: null }),
       setPanel: (panel) => set((s) => ({ panel: s.panel === panel ? 'none' : panel })),
@@ -134,9 +177,12 @@ export const useGame = create<GameState>()(
       /** Chơi lại ngày hiện tại: bỏ tiến trình của các mission trong ngày nhưng giữ cài đặt */
       resetDay: () =>
         set((s) => {
-          const dayMissions = Object.values(MISSIONS).filter((m) => m.day === s.day).map((m) => m.id);
+          const dayMissions = Object.values(MISSIONS).filter((m) => m.day === s.day);
+          const ids = dayMissions.map((m) => m.id);
+          const undoPromotion = dayMissions.some((m) => m.kind === 'review' && s.completed.includes(m.id));
           return {
-            completed: s.completed.filter((id) => !dayMissions.includes(id)),
+            completed: s.completed.filter((id) => !ids.includes(id)),
+            stage: undoPromotion ? Math.max(1, s.stage - 1) : s.stage,
             xp: Math.max(0, s.xp - s.dayStats.xp),
             dayStats: emptyDayStats(),
             clock: 540,
@@ -152,6 +198,8 @@ export const useGame = create<GameState>()(
       partialize: (s) => ({
         screen: s.screen === 'play' || s.screen === 'endOfDay' ? s.screen : s.screen === 'title' ? 'title' : 'email',
         day: s.day,
+        stage: s.stage,
+        srs: s.srs,
         clock: s.clock,
         xp: s.xp,
         completed: s.completed,

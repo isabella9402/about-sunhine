@@ -1,6 +1,6 @@
 import { useGame, formatClock } from '../store/gameStore';
 import { levelFromXp } from '../systems/progression';
-import { dayDef } from '../systems/missions';
+import { inboxMissions } from '../systems/missions';
 import { NPCS } from '../content';
 import { bus } from '../bus';
 
@@ -12,8 +12,14 @@ export default function Hud() {
   const dialogueOpen = useGame((s) => !!s.activeMission || !!s.idleNpc);
   const setPanel = useGame((s) => s.setPanel);
   const panel = useGame((s) => s.panel);
+  const completed = useGame((s) => s.completed);
+  const vocab = useGame((s) => s.vocab);
+  const srs = useGame((s) => s.srs);
+  const unread = inboxMissions({ day, completed }).length;
+  const due = vocab.filter((v) => (srs[v]?.due ?? day) <= day).length;
 
-  const lv = levelFromXp(xp, dayDef(day).stage);
+  const stage = useGame((s) => s.stage);
+  const lv = levelFromXp(xp, stage);
   const pct = Math.min(100, Math.round((lv.xpInLevel / lv.xpNeeded) * 100));
 
   return (
@@ -27,7 +33,7 @@ export default function Hud() {
             <i style={{ width: `${pct}%` }} />
           </div>
           <div className="xp-text">
-            {lv.xpInLevel}/{lv.xpNeeded} XP{lv.needsReview ? ' · Performance Review sắp mở' : ''}
+            {lv.xpInLevel}/{lv.xpNeeded} XP{lv.needsReview ? ' · Sẵn sàng Performance Review' : ''}
           </div>
         </div>
         <div className="hud-right">
@@ -38,8 +44,11 @@ export default function Hud() {
             <button className={`icon-btn ${panel === 'tasks' ? 'on' : ''}`} onClick={() => setPanel('tasks')} aria-label="Tasks">
               📋
             </button>
+            <button className={`icon-btn ${panel === 'inbox' ? 'on' : ''}`} onClick={() => setPanel('inbox')} aria-label="Laptop">
+              💻{unread > 0 && <span className="badge">{unread}</span>}
+            </button>
             <button className={`icon-btn ${panel === 'notebook' ? 'on' : ''}`} onClick={() => setPanel('notebook')} aria-label="Notebook">
-              📖
+              📖{due > 0 && <span className="badge blue">{due}</span>}
             </button>
             <button className={`icon-btn ${panel === 'settings' ? 'on' : ''}`} onClick={() => setPanel('settings')} aria-label="Settings">
               ⚙️

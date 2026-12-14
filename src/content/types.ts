@@ -30,8 +30,13 @@ export interface Mission {
   id: string;
   stage: number;
   day: number;
-  kind: 'main' | 'side';
+  /** review = Performance Review: hoàn thành sẽ được thăng chức lên stage tiếp theo */
+  kind: 'main' | 'side' | 'review';
   type: 'conversation';
+  /** Kênh giao tiếp: nói trực tiếp với NPC trên bản đồ, hoặc tin nhắn trên laptop (mặc định talk) */
+  channel?: 'talk' | 'slack' | 'email';
+  /** Với email: tiêu đề thư */
+  subject?: string;
   title: string;
   title_vi: string;
   npc: string;

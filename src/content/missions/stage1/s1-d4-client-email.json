@@ -1,0 +1,95 @@
+{
+  "id": "s1-d4-client-email",
+  "stage": 1,
+  "day": 4,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "FW: Will the login fix be in Friday's release?",
+  "title": "Reply to a client question",
+  "title_vi": "Trả lời câu hỏi của khách hàng",
+  "npc": "copter",
+  "location": "open_space",
+  "requires": [
+    "s1-d4-bug"
+  ],
+  "vocab": [
+    "release",
+    "release-notes",
+    "in-progress",
+    "best-regards"
+  ],
+  "xp": 35,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nThe client is asking whether the login button fix will be included in Friday's release. Could you confirm the status?\nThanks,\nCopter",
+      "npcLine_vi": "Chào bạn, khách hàng đang hỏi bản sửa lỗi nút đăng nhập có kịp vào bản phát hành thứ Sáu không. Bạn xác nhận giúp tình trạng nhé? Cảm ơn, Copter",
+      "guide_vi": "Copter (BA) chuyển tiếp (FW = forward) câu hỏi của khách: bản sửa có kịp bản phát hành (release) thứ Sáu không? Bạn sẽ sửa xong hôm nay nên kịp. Trả lời email trang trọng, rõ ràng.",
+      "choices": [
+        {
+          "text": "Hi Copter, yes, the fix is in progress and will be ready for Friday's release. I'll update you once it's merged. Best regards",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Email chuẩn: chào, trả lời thẳng câu hỏi, cam kết cập nhật, kết thư lịch sự với \"Best regards\".",
+          "next": "summary"
+        },
+        {
+          "text": "Yes sure 100% no problem!!!",
+          "score": 5,
+          "explain_vi": "Quá suồng sã cho email công việc, và hứa \"100%\" là rủi ro. Hãy trả lời rõ ràng, chuyên nghiệp.",
+          "better": "Yes, the fix will be ready for Friday's release.",
+          "retry": true
+        },
+        {
+          "text": "I don't know, ask RM.",
+          "score": 4,
+          "explain_vi": "Đẩy việc cho người khác trong khi bạn là người nắm tiến độ rõ nhất.",
+          "better": "Yes, the fix is in progress and will be ready for Friday's release.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "npcLine": "Great, thanks! Could you also send me a one-line summary of the issue for the release notes?",
+      "npcLine_vi": "Tuyệt, cảm ơn! Bạn gửi giúp mình một câu tóm tắt về lỗi này để đưa vào release notes nhé?",
+      "guide_vi": "Release notes là ghi chú phát hành, liệt kê các thay đổi cho khách hàng. Viết một câu ngắn, rõ, dùng thì quá khứ.",
+      "choices": [
+        {
+          "text": "Sure: \"Fixed the login button text overflowing on mobile in Vietnamese.\"",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Ngắn gọn, mô tả rõ lỗi và phạm vi. Release notes thường bắt đầu bằng động từ quá khứ: \"Fixed...\", \"Added...\".",
+          "next": "end"
+        },
+        {
+          "text": "There was a bug and I fixed it.",
+          "score": 8,
+          "explain_vi": "Quá chung chung: khách không biết lỗi gì đã được sửa.",
+          "better": "Fixed the login button text overflowing on mobile in Vietnamese.",
+          "next": "end"
+        },
+        {
+          "text": "Summary: button bad, now good.",
+          "score": 4,
+          "explain_vi": "Không chuyên nghiệp. Release notes được gửi cho khách hàng nên cần viết cẩn thận.",
+          "better": "Fixed the login button text overflowing on mobile.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect, I'll pass this on to the client. Thanks for the quick reply!",
+      "npcLine_vi": "Hoàn hảo, mình sẽ chuyển cho khách. Cảm ơn bạn đã trả lời nhanh!",
+      "guide_vi": "\"pass on\" = chuyển tiếp thông tin. Trả lời email nhanh và rõ giúp bạn ghi điểm với cả khách hàng.",
+      "end": true
+    }
+  ]
+}

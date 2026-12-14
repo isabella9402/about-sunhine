@@ -5,9 +5,10 @@ import Dialogue from './ui/Dialogue';
 import TaskPanel from './ui/TaskPanel';
 import Notebook from './ui/Notebook';
 import Settings from './ui/Settings';
+import Inbox from './ui/Inbox';
 import { EndOfDay, MorningEmail, TitleScreen, Tutorial } from './ui/Screens';
 import { useGame } from './store/gameStore';
-import { availableMissionFor, dayDef } from './systems/missions';
+import { availableMissionFor, channelOf, missionsOfDay } from './systems/missions';
 import { levelFromXp } from './systems/progression';
 import { bus } from './bus';
 
@@ -28,17 +29,22 @@ export default function App() {
     [],
   );
 
+  // Cổng debug cho test tự động (chỉ ở bản dev)
+  useEffect(() => {
+    if (import.meta.env.DEV) Object.assign(window, { __game: useGame, __missions: { missionsOfDay, channelOf } });
+  }, []);
+
   // thông báo lên cấp
   const xp = useGame((s) => s.xp);
-  const day = useGame((s) => s.day);
+  const stage = useGame((s) => s.stage);
   const lastLevel = useRef<number | null>(null);
   useEffect(() => {
-    const lv = levelFromXp(xp, dayDef(day).stage);
+    const lv = levelFromXp(xp, stage);
     if (lastLevel.current !== null && lv.level > lastLevel.current) {
       useGame.getState().toast(`⬆️ LEVEL UP! ${lv.label}`, 'level');
     }
     lastLevel.current = lv.level;
-  }, [xp, day]);
+  }, [xp, stage]);
 
   return (
     <div className="app">
@@ -57,6 +63,7 @@ export default function App() {
               {panel === 'tasks' && <TaskPanel />}
               {panel === 'notebook' && <Notebook />}
               {panel === 'settings' && <Settings />}
+              {panel === 'inbox' && <Inbox />}
             </div>
           )}
           {dialogueOpen && (
@@ -73,7 +80,7 @@ export default function App() {
       {screen === 'endOfDay' && <EndOfDay />}
 
       <div className="toasts">
-        {toasts.map((t) => (
+        {screen === 'play' && toasts.map((t) => (
           <div key={t.id} className={`toast ${t.kind}`}>
             {t.text}
           </div>

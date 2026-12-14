@@ -298,7 +298,8 @@ Mọi mission, hội thoại và từ vựng viết bằng **JSON/YAML**, để 
 
 ### Tiến độ
 - ✅ **Giai đoạn 1 (Prototype) xong:** văn phòng pixel, di chuyển bằng phím và chạm, hội thoại đọc từ JSON, Day 1 với 5 mission, XP/level, sổ từ vựng, lưu tiến trình, PWA. Chi tiết xem `README.md`.
-- ⏭️ Tiếp theo (Giai đoạn 2): Day 2–5 cho Stage 1 (daily stand-up, đọc ticket Jira, email, small talk), mission dạng email/Slack, ôn từ vựng SRS, Performance Review để lên Fresher.
+- ✅ **Stage 1 hoàn chỉnh:** Day 1–5, mission Slack/email (💻 Laptop), ôn từ vựng SRS, Performance Review thăng chức lên Fresher.
+- ⏭️ Tiếp theo: Stage 2 (Fresher), mission nghe (meeting audio), luyện nói (Speak Up). (Kế hoạch cũ: Day 2–5 cho Stage 1 (daily stand-up, đọc ticket Jira, email, small talk), mission dạng email/Slack, ôn từ vựng SRS, Performance Review để lên Fresher.)
 
 ### Phạm vi MVP (ưu tiên làm trước)
 - ✅ 1 bản đồ văn phòng (open space, pantry, phòng họp)

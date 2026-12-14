@@ -1,0 +1,87 @@
+{
+  "id": "s1-d4-bug",
+  "stage": 1,
+  "day": 4,
+  "kind": "main",
+  "type": "conversation",
+  "title": "A bug report from QA",
+  "title_vi": "QA báo lỗi",
+  "npc": "v",
+  "location": "open_space",
+  "vocab": [
+    "bug",
+    "reproduce",
+    "overflow",
+    "qa"
+  ],
+  "xp": 30,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi! I found a bug after your PR was merged. On mobile, the login button text overflows. Could you take a look?",
+      "npcLine_vi": "Chào bạn! Mình tìm thấy một lỗi sau khi PR của bạn được merge. Trên điện thoại, chữ trên nút đăng nhập bị tràn ra ngoài. Bạn xem giúp được không?",
+      "guide_vi": "V (QA) báo lỗi: trên điện thoại chữ ở nút đăng nhập bị tràn (overflow). Hãy tiếp nhận và hỏi các bước tái hiện lỗi (steps to reproduce).",
+      "choices": [
+        {
+          "text": "Thanks for catching that! Could you tell me the steps to reproduce it?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "\"Thanks for catching that\" = cảm ơn đã phát hiện ra. Hỏi steps to reproduce là bước đầu tiên khi sửa bug.",
+          "next": "steps"
+        },
+        {
+          "text": "It's not my bug. It works on my computer.",
+          "score": 0,
+          "explain_vi": "\"It works on my machine\" là câu đổ lỗi kinh điển mà QA rất ghét. Hãy hợp tác tìm hiểu lỗi.",
+          "better": "Thanks for catching that! How can I reproduce it?",
+          "retry": true
+        },
+        {
+          "text": "Oh no. OK.",
+          "score": 8,
+          "explain_vi": "Chưa đủ: bạn cần biết cách tái hiện lỗi thì mới sửa được.",
+          "better": "Thanks for catching that! Could you tell me the steps to reproduce it?",
+          "next": "steps"
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "npcLine": "Sure. Open the login page on an iPhone, switch the language to Vietnamese, and you'll see the text is cut off.",
+      "npcLine_vi": "Được. Mở trang đăng nhập trên iPhone, đổi ngôn ngữ sang tiếng Việt, bạn sẽ thấy chữ bị cắt mất.",
+      "guide_vi": "Lỗi chỉ xảy ra khi dùng tiếng Việt, vì chữ tiếng Việt dài hơn tiếng Anh. Hãy xác nhận đã tái hiện được và hẹn thời gian sửa.",
+      "choices": [
+        {
+          "text": "I can reproduce it now. The Vietnamese text is longer. I'll fix it today and let you know.",
+          "score": 25,
+          "explain_vi": "Xác nhận + nêu nguyên nhân + hẹn thời gian cụ thể. Đây là phản hồi bug mẫu mực.",
+          "next": "end"
+        },
+        {
+          "text": "I will fix tomorrow maybe.",
+          "score": 8,
+          "explain_vi": "Thiếu tân ngữ (\"fix it\") và nghe không chắc chắn. Nên đưa ra cam kết rõ ràng.",
+          "better": "I'll fix it today and let you know.",
+          "next": "end"
+        },
+        {
+          "text": "Why do you test in Vietnamese?",
+          "score": 4,
+          "explain_vi": "App hỗ trợ tiếng Việt thì QA phải test tiếng Việt. Câu hỏi này nghe như đang đổ lỗi cho QA.",
+          "better": "I can reproduce it now. I'll fix it today.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Great, thanks! Please add the bug number, BUG-202, to your commit message.",
+      "npcLine_vi": "Tuyệt, cảm ơn bạn! Nhớ thêm mã lỗi BUG-202 vào commit message nhé.",
+      "guide_vi": "Ghi mã bug vào commit message giúp team dễ tra cứu lịch sử thay đổi.",
+      "end": true
+    }
+  ]
+}

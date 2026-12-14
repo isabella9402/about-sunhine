@@ -1,0 +1,57 @@
+{
+  "id": "s1-d2-lunch",
+  "stage": 1,
+  "day": 2,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Lunch with the team",
+  "title_vi": "Đi ăn trưa cùng team",
+  "npc": "jimin",
+  "location": "open_space",
+  "vocab": [
+    "head-out",
+    "join"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hey, a few of us are going out for pho at lunch. Do you want to join us?",
+      "npcLine_vi": "Này, mấy đứa tụi mình định đi ăn phở trưa nay. Bạn có muốn đi cùng không?",
+      "guide_vi": "Jimin rủ bạn đi ăn trưa. Đây là cơ hội làm quen đồng nghiệp. Hãy nhận lời lịch sự.",
+      "choices": [
+        {
+          "text": "I'd love to! What time are you heading out?",
+          "score": 25,
+          "rep": {
+            "team": 3
+          },
+          "explain_vi": "\"I'd love to\" là cách nhận lời rất tự nhiên. \"head out\" = rời đi, đi ra ngoài.",
+          "next": "end"
+        },
+        {
+          "text": "Yes, I want.",
+          "score": 8,
+          "explain_vi": "\"want\" cần tân ngữ hoặc \"to\": \"Yes, I want to.\" Tự nhiên và lịch sự hơn: \"Yes, I'd love to!\"",
+          "better": "Yes, I'd love to!",
+          "next": "end"
+        },
+        {
+          "text": "No. I eat alone.",
+          "score": 4,
+          "explain_vi": "Từ chối như vậy nghe lạnh lùng. Nếu không đi được, hãy cảm ơn và nêu lý do nhẹ nhàng.",
+          "better": "Thanks, but I brought lunch today. Maybe next time!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Around twelve. We'll meet by the elevator. See you then!",
+      "npcLine_vi": "Khoảng 12 giờ. Tụi mình gặp nhau ở chỗ thang máy nhé. Gặp lại sau!",
+      "guide_vi": "\"See you then\" = hẹn gặp lúc đó. Ăn trưa cùng team là cách nhanh nhất để hòa nhập!",
+      "end": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useGame } from '../store/gameStore';
-import { dayDef } from '../systems/missions';
+import { dayDef, hasNextDay } from '../systems/missions';
 import { levelFromXp } from '../systems/progression';
 import { STAGES, VOCAB, MISSIONS } from '../content';
 import { speak, ttsAvailable } from '../speech/tts';
@@ -152,7 +152,8 @@ export function MorningEmail() {
 export function EndOfDay() {
   const s = useGame();
   const day = dayDef(s.day);
-  const lv = levelFromXp(s.xp, day.stage);
+  const lv = levelFromXp(s.xp, s.stage);
+  const promoted = day.missions.some((id) => MISSIONS[id]?.kind === 'review' && s.completed.includes(id));
   const acc = s.dayStats.answers ? Math.round((s.dayStats.firstTry / s.dayStats.answers) * 100) : 0;
   const dayVocab = [...new Set(day.missions.flatMap((id) => MISSIONS[id]?.vocab ?? []))].filter((v) => s.vocab.includes(v));
   const sideDone = day.missions.filter((id) => MISSIONS[id]?.kind === 'side' && s.completed.includes(id)).length;
@@ -180,6 +181,7 @@ export function EndOfDay() {
             <span>Lần bấm Dịch</span>
           </div>
         </div>
+        {promoted && <div className="promo">🎉 PROMOTED! Chúc mừng bạn đã lên {STAGES[s.stage - 1].title} ({STAGES[s.stage - 1].title_vi})!</div>}
         <div className="eod-level">
           🎖 <b>{lv.label}</b> · {lv.title_vi}
           <div className="rep">
@@ -196,14 +198,23 @@ export function EndOfDay() {
             </span>
           ))}
         </div>
-        <div className="next-day">🔜 {day.next_vi} (sắp ra mắt)</div>
+        <div className="next-day">
+          🔜 {day.next_vi}
+          {hasNextDay(s.day) ? '' : ' (sắp ra mắt)'}
+        </div>
         <div className="row-btns">
           <button className="btn" onClick={() => s.resetDay()}>
             ↺ Chơi lại Day {s.day}
           </button>
-          <button className="btn primary" onClick={() => s.setScreen('play')}>
-            Dạo quanh văn phòng
-          </button>
+          {hasNextDay(s.day) ? (
+            <button className="btn primary" onClick={() => s.startNextDay()}>
+              ▶ Bắt đầu Day {s.day + 1}
+            </button>
+          ) : (
+            <button className="btn primary" onClick={() => s.setScreen('play')}>
+              Dạo quanh văn phòng
+            </button>
+          )}
         </div>
       </div>
     </div>

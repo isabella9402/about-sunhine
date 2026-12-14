@@ -3,7 +3,7 @@ import { MISSIONS, NPCS, VOCAB } from '../content';
 import type { Choice } from '../content/types';
 import { useGame } from '../store/gameStore';
 import { gradeOf, guideLevelFor, levelFromXp } from '../systems/progression';
-import { dayDef, idleLine, isDayComplete } from '../systems/missions';
+import { channelOf, idleLine, isDayComplete } from '../systems/missions';
 import { speak, stopSpeaking, ttsAvailable } from '../speech/tts';
 import Portrait from './Portrait';
 
@@ -24,9 +24,9 @@ export default function Dialogue() {
 
 function useGuide() {
   const xp = useGame((s) => s.xp);
-  const day = useGame((s) => s.day);
+  const stage = useGame((s) => s.stage);
   const setting = useGame((s) => s.settings.guide);
-  return guideLevelFor(levelFromXp(xp, dayDef(day).stage).stage, setting);
+  return guideLevelFor(levelFromXp(xp, stage).stage, setting);
 }
 
 function SpeechTools({ text, lang, onTranslate, translated }: { text: string; lang: string; onTranslate: () => void; translated: boolean }) {
@@ -136,6 +136,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   const [finished, setFinished] = useState(false);
 
   const node = nodes[nodeId];
+  const channel = channelOf(mission);
   // Xáo trộn thứ tự đáp án mỗi khi sang câu mới, để người chơi không đoán theo vị trí A/B/C.
   const order = useMemo(() => {
     const idx = (node.choices ?? []).map((_, i) => i);
@@ -149,7 +150,8 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   // tự đọc câu thoại của NPC khi sang câu mới (nếu bật âm thanh)
   const sound = useGame((s) => s.settings.sound);
   useEffect(() => {
-    if (sound) speak(node.npcLine, { lang: npc.accent, slow });
+    // chỉ tự đọc khi nói chuyện trực tiếp; tin nhắn Slack/email là bài đọc
+    if (sound && channel === 'talk') speak(node.npcLine, { lang: npc.accent, slow });
     setShowVi(false);
     setShowGuide(guide === 'always');
     setTried([]);
@@ -216,11 +218,28 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   return (
     <div className="dialog">
       <div className="mission-title">
-        <span className="px-font">{mission.kind === 'main' ? 'MAIN TASK' : 'SIDE TASK'}</span> {mission.title}
+        <span className="px-font">
+          {mission.kind === 'review' ? 'PERFORMANCE REVIEW' : mission.kind === 'main' ? 'MAIN TASK' : 'SIDE TASK'}
+        </span>{' '}
+        {mission.title}
         <span className="earned">+{earned} XP</span>
       </div>
+      {channel !== 'talk' && (
+        <div className="channel-bar">
+          {channel === 'slack' ? '💬 Slack · Direct message' : '📧 Email'}
+          {channel === 'email' && mission.subject && (
+            <span>
+              · <b>{mission.subject}</b>
+            </span>
+          )}
+        </div>
+      )}
       <Header npcId={mission.npc} />
-      <p className="line">“{node.npcLine}”</p>
+      {channel === 'talk' ? (
+        <p className="line">“{node.npcLine}”</p>
+      ) : (
+        <p className={`line msg ${channel}`}>{node.npcLine}</p>
+      )}
       {showVi && <p className="line-vi">{node.npcLine_vi}</p>}
       <SpeechTools
         text={node.npcLine}
