@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Quest – So sánh phong cách đồ họa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f3f1ec; --ink:#1f2330; --muted:#5d6475; --line:#d9d4c9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { max-width:1100px; margin:0 auto; padding:32px 20px 8px; }
+  h1 { font-size:28px; margin:0 0 6px; }
+  h2 { font-size:22px; margin:40px 0 12px; }
+  header p { color:var(--muted); margin:0; max-width:760px; }
+  main { max-width:1100px; margin:0 auto; padding:0 20px 60px; }
+
+  .compare { display:flex; flex-wrap:wrap; gap:40px; justify-content:center; margin-top:24px; }
+  .col { display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .label { text-align:center; }
+  .label b { display:block; font-size:18px; }
+  .label span { color:var(--muted); font-size:14px; }
+
+  .phone { width:344px; background:#15171c; border-radius:38px; padding:12px; box-shadow:0 18px 40px rgba(0,0,0,.25); }
+  .screen { width:320px; border-radius:28px; overflow:hidden; background:#000; position:relative; }
+  .map { position:relative; width:320px; height:384px; }
+  .map canvas { display:block; width:320px; height:384px; }
+  #pix { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+  /* HUD */
+  .hud { position:absolute; inset:0 0 auto 0; padding:10px; display:flex; flex-direction:column; gap:6px; pointer-events:none; }
+  .hud-row { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+  .task { position:absolute; left:10px; right:10px; bottom:10px; }
+
+  /* ---- PIXEL UI ---- */
+  .px .chip { background:#1b1f3a; color:#fff; border:3px solid #fff; box-shadow:0 0 0 3px #1b1f3a; padding:4px 6px; font-family:"Press Start 2P", monospace; font-size:7px; line-height:1.5; white-space:nowrap; }
+  .px .bar { width:70px; height:8px; background:#3a3f66; margin-top:4px; }
+  .px .bar i { display:block; height:100%; width:45%; background:#7bd389; }
+  .px .task { background:#fff8e1; border:3px solid #1b1f3a; padding:6px 8px; font-size:12px; font-weight:600; }
+  .px .task small { font-family:"Press Start 2P", monospace; font-size:7px; color:#b5651d; display:block; margin-bottom:3px; }
+  .px .dialog { background:#1b1f3a; color:#fff; padding:12px; border-top:4px solid #fff; }
+  .px .who { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+  .px .avatar { width:40px; height:40px; image-rendering:pixelated; border:3px solid #fff; background:#5b6ee1; }
+  .px .name { font-family:"Press Start 2P", monospace; font-size:9px; color:#ffd166; line-height:1.6; }
+  .px .name small { color:#aab; font-size:7px; display:block; }
+  .px .line { font-size:14px; margin:0 0 10px; }
+  .px .choice { display:block; width:100%; text-align:left; background:#2b3160; color:#fff; border:2px solid #8c93d9; padding:7px 9px; margin-bottom:6px; font-size:13px; font-family:inherit; }
+  .px .choice b { color:#ffd166; margin-right:6px; }
+  .px .tip { background:#fff8e1; color:#3b2f12; border:3px dashed #ffd166; padding:8px; font-size:12.5px; margin-top:4px; }
+  .px .tools { display:flex; gap:6px; margin-bottom:8px; }
+  .px .tools span { font-size:11px; background:#2b3160; border:2px solid #8c93d9; padding:3px 6px; }
+
+  /* ---- ISO UI ---- */
+  .iso { font-family:"Nunito", system-ui, sans-serif; }
+  .iso .chip { background:rgba(255,255,255,.92); color:#26304d; border-radius:14px; padding:5px 10px; font-size:11px; font-weight:800; box-shadow:0 4px 12px rgba(0,0,0,.15); }
+  .iso .bar { width:74px; height:6px; border-radius:6px; background:#e3e7f3; margin-top:3px; overflow:hidden; }
+  .iso .bar i { display:block; height:100%; width:45%; background:linear-gradient(90deg,#6c8cff,#9b6cff); }
+  .iso .task { background:rgba(255,255,255,.95); border-radius:14px; padding:8px 12px; font-size:12.5px; font-weight:700; color:#26304d; box-shadow:0 6px 16px rgba(0,0,0,.18); }
+  .iso .task small { display:block; color:#6c8cff; font-size:10px; font-weight:800; letter-spacing:.5px; }
+  .iso .dialog { background:#fff; color:#26304d; padding:14px; border-radius:22px 22px 0 0; margin-top:-18px; position:relative; }
+  .iso .who { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+  .iso .avatar { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#ffd3a5,#fd6585); display:grid; place-items:center; font-size:22px; }
+  .iso .name { font-weight:800; font-size:14px; }
+  .iso .name small { display:block; color:#7b84a0; font-weight:700; font-size:11px; }
+  .iso .line { font-size:14px; margin:0 0 10px; background:#f2f4fb; padding:8px 10px; border-radius:4px 14px 14px 14px; }
+  .iso .choice { display:block; width:100%; text-align:left; background:#fff; color:#26304d; border:2px solid #e1e5f2; border-radius:12px; padding:8px 10px; margin-bottom:6px; font-size:13px; font-family:inherit; font-weight:600; }
+  .iso .choice b { color:#6c8cff; margin-right:6px; }
+  .iso .tip { background:#eef6ff; color:#1d3b66; border-radius:12px; padding:8px 10px; font-size:12.5px; margin-top:4px; border-left:4px solid #6c8cff; }
+  .iso .tools { display:flex; gap:6px; margin-bottom:8px; }
+  .iso .tools span { font-size:11px; font-weight:700; background:#f2f4fb; border-radius:20px; padding:3px 9px; color:#4a5578; }
+
+  .vn { font-style:normal; }
+  .vn-flag { font-weight:700; }
+
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; font-size:14.5px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { background:#26304d; color:#fff; font-weight:600; }
+  td:first-child { font-weight:600; white-space:nowrap; }
+  .win { color:#1a7f37; font-weight:700; }
+  .rec { background:#fff; border-left:6px solid #1a7f37; padding:14px 18px; border-radius:10px; margin-top:16px; }
+  .scroll { overflow-x:auto; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:13.5px; color:var(--muted); margin:6px 0 12px; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .lang-bar { display:flex; height:22px; border-radius:6px; overflow:hidden; min-width:160px; }
+  .lang-bar .v { background:#f4a261; }
+  .lang-bar .e { background:#2a9d8f; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Office Quest: so sánh 2 phong cách đồ họa</h1>
+  <p>Cùng một cảnh ở <b>Stage 1 (Intern), Day 1</b>: mentor Linh hỏi bạn đã cài môi trường lập trình chưa.
+     Hội thoại và mission hoàn toàn bằng tiếng Anh IT. Hộp 💡 màu vàng/xanh là lớp <b>hướng dẫn tiếng Việt</b> dành cho người mới.</p>
+</header>
+
+<main>
+  <div class="compare">
+    <!-- ============ PIXEL ============ -->
+    <div class="col">
+      <div class="label"><b>A. Pixel art nhìn từ trên xuống</b><span>Phong cách cozy retro, ô lưới 16×16</span></div>
+      <div class="phone px">
+        <div class="screen">
+          <div class="map">
+            <canvas id="pix" width="160" height="192"></canvas>
+            <div class="hud">
+              <div class="hud-row">
+                <div class="chip">STAGE 1 · INTERN I<div class="bar"><i></i></div></div>
+                <div class="chip">DAY 1 · 09:15<br>ENERGY 4/5</div>
+              </div>
+            </div>
+            <div class="task"><small>TODAY'S TASK</small>Set up your dev environment (0/3)</div>
+          </div>
+          <div class="dialog">
+            <div class="who">
+              <canvas class="avatar" id="pixAvatar" width="16" height="16"></canvas>
+              <div class="name">LINH<small>MENTOR · SENIOR DEV</small></div>
+            </div>
+            <p class="line">"Morning! Welcome to the team. Have you set up your dev environment yet?"</p>
+            <div class="tools"><span>🔊 Listen</span><span>🐢 0.75x</span><span>🇻🇳 Dịch</span></div>
+            <button class="choice"><b>A</b>Not yet. Could you help me install the VPN client?</button>
+            <button class="choice"><b>B</b>Yes, I already set up it.</button>
+            <button class="choice"><b>C</b>What is dev environment?</button>
+            <div class="tip"><span class="vn-flag">💡 Hướng dẫn:</span> Linh hỏi bạn đã cài đặt <i>môi trường lập trình</i> chưa. Hãy chọn câu <b>lịch sự</b> và <b>đúng ngữ pháp</b>. Bấm 🔊 để nghe lại.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ISOMETRIC ============ -->
+    <div class="col">
+      <div class="label"><b>B. Isometric 2.5D</b><span>Phong cách hiện đại, khối 3D góc nghiêng</span></div>
+      <div class="phone iso">
+        <div class="screen">
+          <div class="map">
+            <canvas id="isoc" width="640" height="768"></canvas>
+            <div class="hud">
+              <div class="hud-row">
+                <div class="chip">Stage 1 · Intern I<div class="bar"><i></i></div></div>
+                <div class="chip">☕ 4/5 · Day 1 · 09:15</div>
+              </div>
+            </div>
+            <div class="task" style="bottom:28px"><small>TODAY'S TASK</small>Set up your dev environment (0/3)</div>
+          </div>
+          <div class="dialog">
+            <div class="who">
+              <div class="avatar">👩‍💻</div>
+              <div class="name">Linh<small>Mentor · Senior Dev</small></div>
+            </div>
+            <p class="line">"Morning! Welcome to the team. Have you set up your dev environment yet?"</p>
+            <div class="tools"><span>🔊 Listen</span><span>🐢 0.75x</span><span>🇻🇳 Dịch</span></div>
+            <button class="choice"><b>A</b>Not yet. Could you help me install the VPN client?</button>
+            <button class="choice"><b>B</b>Yes, I already set up it.</button>
+            <button class="choice"><b>C</b>What is dev environment?</button>
+            <div class="tip"><span class="vn-flag">💡 Hướng dẫn:</span> Linh hỏi bạn đã cài đặt <i>môi trường lập trình</i> chưa. Hãy chọn câu <b>lịch sự</b> và <b>đúng ngữ pháp</b>. Bấm 🔊 để nghe lại.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>So sánh nhanh</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Tiêu chí</th><th>A. Pixel nhìn từ trên xuống</th><th>B. Isometric 2.5D</th></tr>
+    <tr><td>Cảm giác</td><td>Ấm cúng, hoài cổ, "game" rõ ràng</td><td class="win">Hiện đại, chuyên nghiệp, giống văn phòng thật hơn</td></tr>
+    <tr><td>Chi phí làm hình</td><td class="win">Thấp: sprite nhỏ, tự vẽ hoặc chỉnh sửa nhanh</td><td>Cao: mỗi vật thể cần vẽ theo góc nghiêng, nhân vật cần nhiều hướng</td></tr>
+    <tr><td>Asset có sẵn</td><td class="win">Rất nhiều gói pixel office tileset (free và trả phí)</td><td>Ít hơn, thường đắt hơn</td></tr>
+    <tr><td>Hiệu năng trên điện thoại</td><td class="win">Rất nhẹ</td><td>Nhẹ, nhưng ảnh lớn hơn và phải sắp thứ tự vẽ</td></tr>
+    <tr><td>Độ khó lập trình</td><td class="win">Dễ: Phaser và Tiled hỗ trợ sẵn, va chạm theo ô</td><td>Khó hơn: sắp chiều sâu, chạm để đi trên lưới chéo</td></tr>
+    <tr><td>Dễ nhìn trên màn hình nhỏ</td><td class="win">Rõ, tương phản cao</td><td>Vật thể nhỏ hơn, cần zoom</td></tr>
+    <tr><td>Thể hiện thăng tiến (bàn làm việc, phòng riêng)</td><td>Tốt</td><td class="win">Rất đẹp, cảm giác "lên đời" rõ</td></tr>
+    <tr><td>Đối tượng</td><td>Sinh viên, người thích game</td><td class="win">Người đi làm, cảm giác "app học" cao cấp</td></tr>
+  </table>
+  </div>
+
+  <div class="rec">
+    <b>Đề xuất:</b> làm bản chơi được đầu tiên (MVP) bằng <b>A. Pixel nhìn từ trên xuống</b> để ra mắt nhanh và rẻ, kiểm chứng gameplay trước.
+    Phần giao diện hội thoại (hộp thoại, nút chọn) nên dùng chữ thường dễ đọc, chỉ dùng font pixel cho tên và nhãn, vì người chơi đọc rất nhiều tiếng Anh.
+    Nếu game có người chơi, có thể làm lại bằng isometric ở bản 2.0, vì dữ liệu mission tách riêng nên không phải viết lại nội dung.
+  </div>
+
+  <h2>Lớp ngôn ngữ: tiếng Việt hướng dẫn, tiếng Anh để học</h2>
+  <div class="legend"><span><i style="background:#f4a261"></i>Hướng dẫn tiếng Việt</span><span><i style="background:#2a9d8f"></i>Tiếng Anh</span></div>
+  <div class="scroll">
+  <table>
+    <tr><th>Giai đoạn</th><th>Mission, hội thoại, email</th><th>Hướng dẫn và giải thích</th><th>Tỉ lệ</th></tr>
+    <tr><td>Tutorial + Stage 1–2</td><td>100% tiếng Anh IT</td><td>Tiếng Việt <b>luôn hiện</b>: hộp 💡, giải thích sau mỗi lựa chọn, menu, nút Dịch</td><td><div class="lang-bar"><div class="v" style="width:45%"></div><div class="e" style="width:55%"></div></div></td></tr>
+    <tr><td>Stage 3–5</td><td>100% tiếng Anh IT</td><td>Tiếng Việt <b>chỉ hiện khi bấm 💡</b> (tốn ít Energy). Giải thích sau lựa chọn thì song ngữ</td><td><div class="lang-bar"><div class="v" style="width:20%"></div><div class="e" style="width:80%"></div></div></td></tr>
+    <tr><td>Stage 6–8</td><td>100% tiếng Anh IT</td><td>Giải thích bằng tiếng Anh đơn giản. Tiếng Việt chỉ còn trong sổ từ vựng</td><td><div class="lang-bar"><div class="v" style="width:7%"></div><div class="e" style="width:93%"></div></div></td></tr>
+    <tr><td>Stage 9–10</td><td>100% tiếng Anh IT</td><td>Hoàn toàn tiếng Anh, môi trường như công ty nước ngoài</td><td><div class="lang-bar"><div class="e" style="width:100%"></div></div></td></tr>
+  </table>
+  </div>
+  <p style="color:var(--muted);font-size:14px">Người chơi có thể bật lại tiếng Việt bất cứ lúc nào trong Cài đặt, nhưng nội dung mission <b>không bao giờ</b> bị dịch sẵn. Muốn xem nghĩa thì phải chủ động bấm 🇻🇳 Dịch, và việc dịch được ghi lại để tính từ cần ôn.</p>
+</main>
+
+<script>
+/* ================== PIXEL TOP-DOWN ================== */
+(() => {
+  const c = document.getElementById('pix').getContext('2d');
+  const r = (x,y,w,h,col) => { c.fillStyle = col; c.fillRect(x,y,w,h); };
+
+  // floor
+  for (let ty = 2; ty < 12; ty++) for (let tx = 0; tx < 10; tx++) {
+    r(tx*16, ty*16, 16, 16, (tx+ty)%2 ? '#c9a27e' : '#c19a76');
+    r(tx*16, ty*16+7, 16, 1, '#b48a66');
+  }
+  // carpet (meeting area)
+  r(100,150,56,38,'#5b8a72'); r(102,152,52,34,'#6a9c82');
+  // wall
+  r(0,0,160,32,'#e8dcc8'); r(0,30,160,4,'#8a6f52'); r(0,28,160,2,'#a88a6a');
+  // windows
+  const win = x => {
+    r(x,5,40,20,'#2b3a67'); r(x+1,6,38,18,'#ff9e7a'); r(x+1,6,38,8,'#ffc49b');
+    [[3,8],[9,12],[15,6],[22,10],[28,7],[33,11]].forEach(([dx,h]) => r(x+dx, 24-h, 5, h, '#3b3f6b'));
+    r(x+19,5,2,20,'#2b3a67');
+  };
+  win(6); win(114);
+  // kanban board
+  r(56,4,50,22,'#4a4a4a'); r(57,5,48,20,'#f6f6f6');
+  r(72,5,1,20,'#ccc'); r(88,5,1,20,'#ccc');
+  [['#ffd166',59,8],['#ffd166',64,14],['#f28482',59,18],['#f28482',75,8],['#84dcc6',91,8],['#84dcc6',96,14],['#84dcc6',91,18]]
+    .forEach(([col,x,y]) => r(x,y,5,4,col));
+  // clock
+  r(140,0,0,0,'#000');
+
+  // desks
+  const desk = (x,y) => {
+    r(x,y,64,12,'#b98250'); r(x,y+12,64,4,'#7a5230'); r(x,y,64,1,'#d39c66');
+    [[6,0],[38,0]].forEach(([dx]) => {
+      r(x+dx+3,y-9,16,10,'#222'); r(x+dx+4,y-8,14,7,'#4fc3f7'); r(x+dx+5,y-7,5,1,'#b3e5fc');
+      r(x+dx+10,y+1,4,2,'#333'); r(x+dx+3,y+4,16,4,'#d0d0d0');
+    });
+    r(x+28,y+3,4,4,'#fff'); r(x+29,y+4,2,2,'#6b3e1f'); // mug
+  };
+  const chair = (x,y) => { r(x,y,12,9,'#3d3d5c'); r(x+1,y+1,10,3,'#55557a'); };
+  const person = (x,y,hair,shirt,facing='down') => {
+    r(x-1,y+13,10,3,'rgba(0,0,0,.25)');
+    r(x,y+6,8,6,shirt); r(x+1,y+12,2,3,'#2d2d44'); r(x+5,y+12,2,3,'#2d2d44');
+    r(x+1,y,6,6,'#f1c27d');
+    if (facing === 'up') r(x+1,y,6,6,hair);
+    else { r(x+1,y,6,2,hair); r(x+1,y+2,1,2,hair); r(x+6,y+2,1,2,hair); r(x+2,y+3,1,1,'#222'); r(x+5,y+3,1,1,'#222'); }
+  };
+  desk(10,50); desk(86,50); desk(10,96); desk(86,96);
+  [[16,68],[48,68],[92,68],[124,68],[16,114],[124,114]].forEach(([x,y]) => chair(x,y));
+  person(18,64,'#2b2b2b','#e76f51','up');
+  person(94,64,'#8b5a2b','#2a9d8f','up');
+  person(126,110,'#d4a017','#264653','up');
+
+  // plants
+  const plant = (x,y) => {
+    r(x+1,y+8,8,6,'#b5651d'); r(x+1,y+8,8,1,'#d27d2d');
+    r(x,y+2,10,6,'#3a7d44'); r(x+2,y,6,4,'#4caf50'); r(x+1,y+3,2,2,'#66bb6a'); r(x+6,y+1,2,2,'#66bb6a');
+  };
+  plant(2,34); plant(148,34); plant(78,82);
+  // coffee corner
+  r(2,150,44,14,'#8d6e63'); r(2,150,44,2,'#a1887f'); r(2,164,44,3,'#5d4037');
+  r(6,138,12,13,'#424242'); r(8,140,8,4,'#90caf9'); r(9,146,2,2,'#e53935');
+  r(24,140,8,11,'#e0f7fa'); r(25,136,6,5,'#4fc3f7');
+  r(36,146,6,5,'#fff'); r(37,147,4,3,'#6b3e1f');
+  // meeting table
+  r(112,160,32,16,'#d7ccc8'); r(112,176,32,3,'#a1887f');
+  // player & Linh
+  person(70,136,'#1a1a1a','#5b6ee1');
+  person(88,134,'#3b2314','#f4a261');
+  // player marker
+  r(72,126,4,4,'#ffd166'); r(73,130,2,2,'#ffd166');
+  // speech bubble over Linh
+  r(94,122,14,9,'#fff'); r(93,123,16,7,'#fff'); r(96,131,3,2,'#fff');
+  r(97,126,2,2,'#1b1f3a'); r(100,126,2,2,'#1b1f3a'); r(103,126,2,2,'#1b1f3a');
+
+  // pixel avatar for dialog
+  const a = document.getElementById('pixAvatar').getContext('2d');
+  const ar = (x,y,w,h,col) => { a.fillStyle = col; a.fillRect(x,y,w,h); };
+  ar(0,0,16,16,'#5b6ee1');
+  ar(3,2,10,10,'#3b2314'); ar(4,4,8,8,'#f1c27d'); ar(4,4,8,2,'#3b2314');
+  ar(5,7,2,1,'#222'); ar(9,7,2,1,'#222'); ar(7,10,2,1,'#c0392b');
+  ar(3,12,10,4,'#f4a261');
+})();
+
+/* ================== ISOMETRIC ================== */
+(() => {
+  const cv = document.getElementById('isoc');
+  const c = cv.getContext('2d');
+  c.scale(2,2);
+  const TW = 40, TH = 20, OX = 160, OY = 112;
+  const iso = (x,y,z=0) => [OX + (x-y)*TW/2, OY + (x+y)*TH/2 - z];
+  const poly = (pts, fill, stroke) => {
+    c.beginPath(); pts.forEach((p,i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath();
+    c.fillStyle = fill; c.fill(); if (stroke) { c.strokeStyle = stroke; c.lineWidth = .6; c.stroke(); }
+  };
+  const box = (x,y,z,w,d,h,top,left,right) => {
+    poly([iso(x,y+d,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x,y+d,z+h)], left);
+    poly([iso(x+w,y,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x+w,y,z+h)], right);
+    poly([iso(x,y,z+h),iso(x+w,y,z+h),iso(x+w,y+d,z+h),iso(x,y+d,z+h)], top);
+  };
+
+  // background
+  const g = c.createLinearGradient(0,0,0,384); g.addColorStop(0,'#1e2a4a'); g.addColorStop(1,'#2d3b63');
+  c.fillStyle = g; c.fillRect(0,0,320,384);
+
+  const N = 8, WH = 78;
+  // walls
+  poly([iso(0,0,0),iso(N,0,0),iso(N,0,WH),iso(0,0,WH)], '#f1e9dc');
+  poly([iso(0,0,0),iso(0,N,0),iso(0,N,WH),iso(0,0,WH)], '#e2d6c3');
+  poly([iso(0,0,WH),iso(N,0,WH),iso(N,0,WH+5),iso(0,0,WH+5)], '#cbbca5');
+  poly([iso(0,0,WH),iso(0,N,WH),iso(0,N,WH+5),iso(0,0,WH+5)], '#bba98f');
+  // windows on right wall (y=0)
+  [[1,3.2],[4.6,6.8]].forEach(([a,b]) => {
+    poly([iso(a,0,22),iso(b,0,22),iso(b,0,66),iso(a,0,66)], '#2b3a67');
+    const sky = c.createLinearGradient(...iso(a,0,66), ...iso(a,0,22));
+    sky.addColorStop(0,'#ffc49b'); sky.addColorStop(1,'#ff8a7a');
+    poly([iso(a+.08,0,24),iso(b-.08,0,24),iso(b-.08,0,64),iso(a+.08,0,64)], sky);
+    for (let i = 0; i < 6; i++) {
+      const bx = a + .15 + i*(b-a-.3)/6, bh = 10 + ((i*7)%4)*6;
+      poly([iso(bx,0,24),iso(bx+.28,0,24),iso(bx+.28,0,24+bh),iso(bx,0,24+bh)], '#3b3f6b');
+    }
+    const m = (a+b)/2;
+    poly([iso(m-.03,0,22),iso(m+.03,0,22),iso(m+.03,0,66),iso(m-.03,0,66)], '#2b3a67');
+  });
+  // kanban board on left wall (x=0)
+  poly([iso(0,1.4,30),iso(0,4.4,30),iso(0,4.4,64),iso(0,1.4,64)], '#4a4a4a');
+  poly([iso(0,1.5,32),iso(0,4.3,32),iso(0,4.3,62),iso(0,1.5,62)], '#fafafa');
+  const notes = [['#ffd166',1.7,54],['#ffd166',1.9,44],['#f28482',2.6,54],['#f28482',2.7,40],['#84dcc6',3.5,54],['#84dcc6',3.7,46],['#84dcc6',3.5,37]];
+  notes.forEach(([col,y,z]) => poly([iso(0,y,z),iso(0,y+.4,z),iso(0,y+.4,z+6),iso(0,y,z+6)], col));
+  // clock on left wall
+  { const [cx,cy] = iso(0,6.2,56); c.fillStyle='#fff'; c.beginPath(); c.ellipse(cx,cy,6,8,0,0,7); c.fill();
+    c.strokeStyle='#333'; c.lineWidth=1; c.stroke(); c.beginPath(); c.moveTo(cx,cy); c.lineTo(cx,cy-5); c.moveTo(cx,cy); c.lineTo(cx+3,cy+1); c.stroke(); }
+
+  // floor
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++)
+    poly([iso(x,y),iso(x+1,y),iso(x+1,y+1),iso(x,y+1)], (x+y)%2 ? '#d9b48f' : '#d1ab86', '#c49c76');
+  // rug
+  poly([iso(5,5),iso(7.8,5),iso(7.8,7.8),iso(5,7.8)], '#6a9c82');
+  poly([iso(5.2,5.2),iso(7.6,5.2),iso(7.6,7.6),iso(5.2,7.6)], '#7fb196');
+
+  // drawables sorted by depth
+  const items = [];
+  const add = (depth, fn) => items.push({depth, fn});
+
+  const desk = (x,y) => {
+    add(x+y+1, () => {
+      box(x,y,0,2.4,1,14,'#c58c58','#9c6b3f','#7a5230');
+      // monitors
+      [[.3],[1.4]].forEach(([dx]) => {
+        box(x+dx+.25,y+.35,14,.12,.12,5,'#333','#333','#222');
+        box(x+dx,y+.25,19,.7,.12,12,'#2a2a2a','#1a1a1a','#111');
+        poly([iso(x+dx+.06,y+.37,20),iso(x+dx+.64,y+.37,20),iso(x+dx+.64,y+.37,30),iso(x+dx+.06,y+.37,30)], '#4fc3f7');
+        box(x+dx+.05,y+.6,14,.6,.25,1.5,'#e0e0e0','#bdbdbd','#9e9e9e');
+      });
+      box(x+1.1,y+.6,14,.18,.18,4,'#fff','#eee','#ddd');
+    });
+  };
+  const chair = (x,y) => add(x+y+.8, () => {
+    box(x,y,0,.08,.08,8,'#333','#333','#222');
+    box(x-.25,y-.25,8,.6,.6,3,'#55557a','#3d3d5c','#2e2e48');
+    box(x-.25,y+.3,8,.6,.1,12,'#55557a','#3d3d5c','#2e2e48');
+  });
+  const person = (x,y,hair,shirt,back=false) => add(x+y+.9, () => {
+    const [px,py] = iso(x,y,0);
+    c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.ellipse(px,py,9,4.5,0,0,7); c.fill();
+    c.fillStyle = '#2d2d44'; c.fillRect(px-5,py-12,4,12); c.fillRect(px+1,py-12,4,12);
+    c.fillStyle = shirt; c.beginPath(); c.roundRect(px-7,py-28,14,18,5); c.fill();
+    c.fillStyle = '#f1c27d'; c.beginPath(); c.arc(px,py-35,7,0,7); c.fill();
+    c.fillStyle = hair; c.beginPath();
+    if (back) c.arc(px,py-35,7.4,0,7); else c.arc(px,py-36.5,7.4,Math.PI,0);
+    c.fill();
+    if (!back) { c.fillStyle='#222'; c.fillRect(px-3,py-35,1.6,1.8); c.fillRect(px+1.6,py-35,1.6,1.8); }
+  });
+  const plant = (x,y,s=1) => add(x+y+.5, () => {
+    box(x,y,0,.5*s,.5*s,10*s,'#d27d2d','#b5651d','#94531a');
+    const [px,py] = iso(x+.25*s,y+.25*s,10*s);
+    [['#3a7d44',0,-6,9],['#4caf50',-5,-10,6],['#4caf50',5,-11,6],['#66bb6a',0,-15,5]].forEach(([col,dx,dy,rr]) => {
+      c.fillStyle = col; c.beginPath(); c.arc(px+dx*s,py+dy*s,rr*s,0,7); c.fill();
+    });
+  });
+
+  desk(1,1.2); desk(4.4,1.2); desk(1,4);
+  chair(1.6,2.7); chair(5,2.7); chair(1.6,5.5); chair(2.8,2.7);
+  person(1.5,2.6,'#2b2b2b','#e76f51',true);
+  person(4.9,2.6,'#8b5a2b','#2a9d8f',true);
+  // meeting table
+  add(13, () => { box(5.8,6,0,1.4,1,13,'#e6ddd8','#bcaaa4','#a1887f'); });
+  // coffee counter on left wall
+  add(7.6, () => {
+    box(0,6.4,0,.9,1.5,16,'#a1887f','#8d6e63','#6d4c41');
+    box(.1,6.6,16,.6,.5,13,'#555','#424242','#333');
+    box(.1,7.3,16,.5,.4,9,'#e0f7fa','#b2ebf2','#80deea');
+  });
+  plant(.15,.15); plant(7.3,.2); plant(3.8,3.6,.8);
+  person(4.1,5.6,'#1a1a1a','#5b6ee1');
+  person(5.1,5.1,'#3b2314','#f4a261');
+
+  items.sort((a,b) => a.depth - b.depth).forEach(i => i.fn());
+
+  // player marker
+  { const [px,py] = iso(4.1,5.6,0); c.fillStyle='#ffd166';
+    c.beginPath(); c.moveTo(px-5,py-58); c.lineTo(px+5,py-58); c.lineTo(px,py-51); c.closePath(); c.fill(); }
+  // speech bubble
+  { const [px,py] = iso(5.1,5.1,0); c.fillStyle='#fff';
+    c.beginPath(); c.roundRect(px-2,py-70,26,16,8); c.fill();
+    c.beginPath(); c.moveTo(px+2,py-56); c.lineTo(px+8,py-56); c.lineTo(px+1,py-50); c.fill();
+    c.fillStyle='#26304d'; [5,11,17].forEach(dx => { c.beginPath(); c.arc(px+dx,py-62,1.7,0,7); c.fill(); }); }
+})();
+</script>
+</body>
+</html>

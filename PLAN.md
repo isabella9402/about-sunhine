@@ -171,13 +171,36 @@ Văn phòng công ty phần mềm hiện đại, các khu vực mở dần theo 
 > NPC có **nhiều giọng tiếng Anh** (Mỹ, Anh, Úc, Ấn, Nhật...) để người chơi luyện nghe như môi trường outsourcing thật.
 
 ### 5.3 Phong cách đồ họa
-- **Đề xuất:** **2D isometric hoặc pixel art top-down**, ấm áp, kiểu "cozy office". Nhẹ, chạy mượt trên điện thoại, dễ tìm hoặc tự làm asset.
+- **Mẫu so sánh:** [`mockups/art-styles.html`](mockups/art-styles.html) vẽ cùng một cảnh bằng **A. Pixel nhìn từ trên xuống** và **B. Isometric 2.5D**, kèm HUD và hộp thoại.
+- **Đề xuất cho MVP: A. Pixel nhìn từ trên xuống**: rẻ, nhiều asset có sẵn, Phaser và Tiled hỗ trợ trực tiếp, dễ nhìn trên điện thoại. Isometric có thể làm ở bản 2.0 nếu game có người chơi, vì nội dung mission tách riêng nên không phải viết lại.
+- Chữ trong hội thoại dùng font thường dễ đọc. Font pixel chỉ dùng cho tên NPC và nhãn.
 - Màn hội thoại: **visual novel**, gồm chân dung NPC, khung thoại và các lựa chọn bên dưới.
 - Có chu kỳ sáng, trưa, tối trong ngày làm việc. Văn phòng thay đổi theo mùa và lễ (Tết, Halloween...).
 
 ---
 
 ## 6. Thiết kế học tiếng Anh (Learning Design)
+
+### 6.0 Quy tắc ngôn ngữ: tiếng Việt để hướng dẫn, tiếng Anh để học
+Người chơi là người Việt, nên game tách **2 lớp ngôn ngữ**:
+
+| Lớp | Ngôn ngữ | Gồm những gì |
+|---|---|---|
+| **Lớp nội dung (Mission)** | **100% tiếng Anh IT, ở mọi stage** | Lời thoại NPC, lựa chọn trả lời, email, Slack, ticket Jira, tài liệu, audio cuộc họp, tên task |
+| **Lớp hướng dẫn (Guide)** | **Tiếng Việt lúc đầu, giảm dần** | Tutorial, hộp 💡 Hướng dẫn, giải thích đúng/sai, menu, cài đặt, nút 🇻🇳 Dịch |
+
+Lớp hướng dẫn tiếng Việt giảm dần theo stage:
+
+| Giai đoạn | Lớp hướng dẫn |
+|---|---|
+| Tutorial + Stage 1–2 | Tiếng Việt **luôn hiện**: hộp 💡 ở mỗi màn, giải thích chi tiết sau mỗi lựa chọn, menu tiếng Việt |
+| Stage 3–5 | Tiếng Việt **chỉ hiện khi bấm 💡** (tốn chút Energy). Giải thích sau lựa chọn thì song ngữ |
+| Stage 6–8 | Giải thích bằng tiếng Anh đơn giản. Tiếng Việt chỉ còn trong sổ từ vựng |
+| Stage 9–10 | Hoàn toàn tiếng Anh, như môi trường công ty nước ngoài |
+
+- Nội dung mission **không bao giờ dịch sẵn**. Muốn xem nghĩa thì người chơi phải chủ động bấm 🇻🇳 Dịch. Mỗi lần dịch được ghi lại, và câu hoặc từ đó được đưa vào sổ ôn tập (SRS).
+- Người chơi có thể bật lại hướng dẫn tiếng Việt trong Cài đặt bất cứ lúc nào.
+- Trong dữ liệu, mỗi mission có trường `guide_vi` (hướng dẫn) và `explain_vi` (giải thích), tách riêng khỏi nội dung tiếng Anh.
 
 - **Mỗi stage có một "syllabus"**: khoảng 80–120 từ/cụm từ IT và 10–15 mẫu câu giao tiếp, 3–5 điểm ngữ pháp trọng tâm.
   - Intern/Fresher: thì hiện tại, câu hỏi lịch sự (*Could you…?*), từ vựng văn phòng cơ bản.
@@ -232,9 +255,10 @@ Mọi mission, hội thoại và từ vựng viết bằng **JSON/YAML**, để 
       "id": "start",
       "npcLine": null,
       "prompt": "Ticket JIRA-142 says: 'Fix the login thing.' Message Sarah.",
+      "guide_vi": "Ticket viết quá mơ hồ. Hãy nhắn Sarah hỏi lại một cách lịch sự.",
       "choices": [
         { "text": "Hi Sarah, could you clarify which login issue JIRA-142 refers to?", "score": 30, "rep": { "team": 2 }, "next": "good" },
-        { "text": "What login thing? This ticket is bad.", "score": 5, "rep": { "team": -3 }, "feedback": "too_rude", "next": "rude" },
+        { "text": "What login thing? This ticket is bad.", "score": 5, "rep": { "team": -3 }, "feedback": "too_rude", "explain_vi": "Câu này thiếu lịch sự với đồng nghiệp.", "next": "rude" },
         { "text": "Hello, I not understand the ticket.", "score": 0, "feedback": "grammar_do_support", "next": "retry" }
       ]
     }
