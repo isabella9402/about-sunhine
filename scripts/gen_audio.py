@@ -1,7 +1,8 @@
 """Tạo sẵn file giọng đọc (MP3) cho mọi câu tiếng Anh trong game bằng Kokoro TTS.
 
 Cách dùng:
-  pip install kokoro-onnx soundfile
+  pip install kokoro-onnx soundfile misaki num2words spacy
+  pip install en_core_web_sm (wheel từ github.com/explosion/spacy-models)
   # tải kokoro-v1.0.onnx và voices-v1.0.bin từ
   # https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
   python scripts/gen_audio.py --model-dir <thư mục chứa 2 file trên>
@@ -30,21 +31,40 @@ def key(voice: str, text: str) -> str:
 
 
 # Chỉ dùng khi đọc: sửa cách phát âm tên riêng / viết tắt. Không ảnh hưởng tên file.
+# Dạng [chữ](/phiên âm/) là cú pháp của misaki để ép cách đọc đúng.
+NAMES = {
+    'RM': 'ˌɑɹˈɛm', 'Jin': 'ʤˈɪn', 'Suga': 'ʃˈuɡə', 'J-Hope': 'ʤˈA hˈOp', 'Jimin': 'ʤˈimin',
+    'V': 'vˈi', 'Jungkook': 'ʤˈʌŋkˌʊk', 'Bank': 'bˈæŋk', 'Copter': 'kˈɑptəɹ',
+    'IT': 'ˌIˈti', 'HR': 'ˌAʧˈɑɹ', 'QA': 'kjˌuˈA', 'PR': 'pˌiˈɑɹ', 'PRs': 'pˌiˈɑɹz',
+    'LGTM': 'ˌɛlʤˌitˌiˈɛm', 'VPN': 'vˌipˌiˈɛn', 'API': 'ˌApˌiˈI', 'OS': 'ˌOˈɛs', 'CSS': 'sˌiˌɛsˈɛs',
+    '2FA': 'tˈu ˌɛfˈA', 'UI/UX': 'jˌuˈI jˌuˈɛks', 'pho': 'fˈʌ',
+}
 SPOKEN = [
-    (r'\bRM\b', 'R.M.'), (r'\bJ-Hope\b', 'J Hope'), (r'\bV\b', 'Vee'), (r'\bQA\b', 'Q.A.'),
-    (r'\bPRs?\b', lambda m: 'P.R.' + ('s' if m.group(0).endswith('s') else '')),
-    (r'\bLGTM\b', 'L.G.T.M.'), (r'\bUI/UX\b', 'U.I. U.X.'), (r'\bJIRA-101\b', 'Jira one oh one'),
-    (r'\bBUG-202\b', 'bug two oh two'), (r'fix/login-typo', 'fix slash login typo'), (r'\bpho\b', 'fuh'),
-    (r'\bFW:', 'Forwarded:'), (r'\bHR\b', 'H.R.'), (r'\bIT\b', 'I.T.'), (r'\bAPI\b', 'A.P.I.'),
-    (r'\b2FA\b', 'two F.A.'), (r'\bOS\b', 'O.S.'), (r'\bCSS\b', 'C.S.S.'), (r'\bVPN\b', 'V.P.N.'),
+    (r'\bJIRA-101\b', 'Jira one oh one'), (r'\bBUG-202\b', 'bug two oh two'),
+    (r'fix/login-typo', 'fix slash login typo'), (r'\bFW:', 'Forwarded:'),
 ]
+NAME_RE = re.compile(r'(?<![\w-])(' + '|'.join(sorted(map(re.escape, NAMES), key=len, reverse=True)) + r')(?![\w-])')
 
 
 def spoken(text: str) -> str:
     t = text.replace('\n', ' ')
     for pat, rep in SPOKEN:
         t = re.sub(pat, rep, t)
-    return t
+    return NAME_RE.sub(lambda m: f'[{m.group(1)}](/{NAMES[m.group(1)]}/)', t)
+
+
+_g2p = {}
+
+
+def phonemes(text: str, british: bool) -> str:
+    if british not in _g2p:
+        import espeakng_loader
+        from phonemizer.backend.espeak.wrapper import EspeakWrapper
+        EspeakWrapper.set_library(espeakng_loader.get_library_path())
+        EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
+        from misaki import en, espeak
+        _g2p[british] = en.G2P(trf=False, british=british, fallback=espeak.EspeakFallback(british=british))
+    return _g2p[british](spoken(text))[0]
 
 
 def collect():
@@ -91,8 +111,15 @@ def main():
     todo = {k: v for k, v in items.items() if not os.path.exists(os.path.join(OUT, k + '.mp3'))}
     print(f'{len(items)} clips, {len(todo)} to generate', flush=True)
     k = Kokoro(os.path.join(a.model_dir, 'kokoro-v1.0.onnx'), os.path.join(a.model_dir, 'voices-v1.0.bin'))
+    blends = json.load(open(os.path.join(C, 'voices.json'), encoding='utf-8'))['blends']
+
+    def style(voice):
+        mix = blends[voice]
+        return sum(k.get_voice_style(n) * w for n, w in mix.items()), all(n.startswith('b') for n in mix)
+
     for i, (h, (voice, text)) in enumerate(sorted(todo.items())):
-        samples, sr = k.create(spoken(text), voice=voice, speed=1.0, lang='en-gb' if voice.startswith('b') else 'en-us')
+        st, british = style(voice)
+        samples, sr = k.create(phonemes(text, british), voice=st, speed=1.0, is_phonemes=True, sentence_pause=0.3)
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             sf.write(w.name, samples, sr)
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-b:a', a.bitrate,
