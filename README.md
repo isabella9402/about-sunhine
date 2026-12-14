@@ -2,6 +2,8 @@
 
 Game pixel art chạy trên web (PC và điện thoại). Bạn vào vai thực tập sinh ở công ty phần mềm, đi làm mỗi ngày, giao tiếp **100% bằng tiếng Anh chuyên ngành IT**, có **hướng dẫn tiếng Việt** ở giai đoạn đầu, và thăng tiến từ **Intern** lên **Director of Delivery**.
 
+🎮 **Chơi ngay:** https://isabella9402.github.io/about-sunhine/
+
 Thiết kế chi tiết xem ở [`PLAN.md`](PLAN.md). Mẫu so sánh phong cách đồ họa: [`mockups/art-styles.html`](mockups/art-styles.html).
 
 ## Chạy thử
