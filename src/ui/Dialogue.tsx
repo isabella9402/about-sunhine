@@ -4,7 +4,7 @@ import type { Choice } from '../content/types';
 import { useGame } from '../store/gameStore';
 import { gradeOf, guideLevelFor, levelFromXp } from '../systems/progression';
 import { channelOf, idleLine, isDayComplete } from '../systems/missions';
-import { speak, stopSpeaking, ttsAvailable } from '../speech/tts';
+import { PLAYER_VOICE, speak, stopSpeaking, ttsAvailable, voiceForNpc } from '../speech/tts';
 import Portrait from './Portrait';
 
 const GRADE_UI = {
@@ -29,13 +29,13 @@ function useGuide() {
   return guideLevelFor(levelFromXp(xp, stage).stage, setting);
 }
 
-function SpeechTools({ text, lang, onTranslate, translated }: { text: string; lang: string; onTranslate: () => void; translated: boolean }) {
+function SpeechTools({ text, voice, onTranslate, translated }: { text: string; voice: string; onTranslate: () => void; translated: boolean }) {
   const slow = useGame((s) => s.settings.slowSpeech);
   const setSetting = useGame((s) => s.setSetting);
   return (
     <div className="tools">
       {ttsAvailable() && (
-        <button onClick={() => speak(text, { lang, slow })} title="Listen">
+        <button onClick={() => speak(text, { voice, slow })} title="Listen">
           🔊 Listen
         </button>
       )}
@@ -82,7 +82,7 @@ function IdleDialogue({ npcId }: { npcId: string }) {
       {showVi && <p className="line-vi">{line.vi}</p>}
       <SpeechTools
         text={line.en}
-        lang={npc.accent}
+        voice={voiceForNpc(npc.id)}
         translated={showVi}
         onTranslate={() => {
           if (!showVi) recordTranslation();
@@ -151,7 +151,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   const sound = useGame((s) => s.settings.sound);
   useEffect(() => {
     // chỉ tự đọc khi nói chuyện trực tiếp; tin nhắn Slack/email là bài đọc
-    if (sound && channel === 'talk') speak(node.npcLine, { lang: npc.accent, slow });
+    if (sound && channel === 'talk') speak(node.npcLine, { voice: voiceForNpc(npc.id), slow });
     setShowVi(false);
     setShowGuide(guide === 'always');
     setTried([]);
@@ -168,6 +168,8 @@ function MissionDialogue({ missionId }: { missionId: string }) {
       const score = choice.retry ? 0 : firstTry ? choice.score : Math.floor(choice.score / 2);
       recordAnswer(score, firstTry, choice.rep);
       setEarned((e) => e + score);
+      // Đọc to câu trả lời vừa chọn để luyện nghe
+      if (useGame.getState().settings.sound) speak(choice.text, { voice: PLAYER_VOICE, slow: useGame.getState().settings.slowSpeech });
       setFeedback({ choice: { ...choice, score }, index });
     },
     [feedback, tried, recordAnswer],
@@ -243,7 +245,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
       {showVi && <p className="line-vi">{node.npcLine_vi}</p>}
       <SpeechTools
         text={node.npcLine}
-        lang={npc.accent}
+        voice={voiceForNpc(npc.id)}
         translated={showVi}
         onTranslate={() => {
           if (!showVi) recordTranslation();
@@ -273,7 +275,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
             <p className="better">
               ✨ Better: “{feedback.choice.better}”{' '}
               {ttsAvailable() && (
-                <button className="mini" onClick={() => speak(feedback.choice.better!, { slow })}>
+                <button className="mini" onClick={() => speak(feedback.choice.better!, { voice: PLAYER_VOICE, slow })}>
                   🔊
                 </button>
               )}

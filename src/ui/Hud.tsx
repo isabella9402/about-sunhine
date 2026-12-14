@@ -41,6 +41,9 @@ export default function Hud() {
             DAY {day} · {formatClock(clock)}
           </div>
           <div className="hud-buttons">
+            <button className="icon-btn" onClick={() => bus.emit('map-overview')} aria-label="Map overview" title="Xem toàn cảnh">
+              🗺️
+            </button>
             <button className={`icon-btn ${panel === 'tasks' ? 'on' : ''}`} onClick={() => setPanel('tasks')} aria-label="Tasks">
               📋
             </button>

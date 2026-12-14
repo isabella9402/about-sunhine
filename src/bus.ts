@@ -5,7 +5,9 @@ export type BusEvent =
   /** Phaser → React: người chơi muốn nói chuyện với NPC */
   | 'interact'
   /** React → Phaser: yêu cầu nói chuyện với NPC đang ở gần (nút "Talk") */
-  | 'talk-request';
+  | 'talk-request'
+  /** React → Phaser: bật/tắt chế độ xem toàn cảnh bản đồ */
+  | 'map-overview';
 
 const handlers = new Map<BusEvent, Set<Handler>>();
 

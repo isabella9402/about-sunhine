@@ -57,6 +57,10 @@ const TUTORIAL = [
         <br />
         <b>Điện thoại:</b> chạm vào sàn để đi tới đó, chạm vào nhân vật để nói chuyện.
         <br />
+        <b>Xem bản đồ:</b> kéo để nhìn khắp văn phòng, chụm 2 ngón (hoặc lăn chuột) để phóng to/thu nhỏ, bấm 🗺️ để xem toàn cảnh.
+        <br />
+        <b>Luyện nghe:</b> khi chọn câu trả lời, game sẽ đọc to câu đó.
+        <br />
         Nhân vật có dấu <span className="mk main">!</span> đang có task chính, dấu <span className="mk side">…</span> là task phụ.
       </>
     ),

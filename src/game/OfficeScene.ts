@@ -49,6 +49,11 @@ export class OfficeScene extends Phaser.Scene {
   private target!: Phaser.GameObjects.Rectangle;
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private unsub: (() => void)[] = [];
+  // camera: kéo để xem bản đồ, chụm/lăn chuột để zoom
+  private baseZoom = 2;
+  private following = true;
+  private drag: { x: number; y: number; sx: number; sy: number; moved: boolean } | null = null;
+  private pinch: { dist: number; zoom: number } | null = null;
 
   constructor() {
     super('office');
@@ -86,6 +91,7 @@ export class OfficeScene extends Phaser.Scene {
       }),
     );
     this.unsub.push(bus.on('talk-request', () => this.tryTalk()));
+    this.unsub.push(bus.on('map-overview', () => this.toggleOverview()));
     // Hủy đăng ký khi cảnh dừng hoặc game bị hủy (React StrictMode tạo/hủy game 2 lần ở bản dev)
     const cleanup = () => {
       this.unsub.forEach((u) => u());
@@ -211,9 +217,65 @@ export class OfficeScene extends Phaser.Scene {
     });
 
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      const cam = this.cameras.main;
+      const p1 = this.input.pointer1;
+      const p2 = this.input.pointer2;
+      if (p1?.isDown && p2?.isDown) {
+        this.pinch = { dist: Phaser.Math.Distance.Between(p1.x, p1.y, p2.x, p2.y), zoom: cam.zoom };
+        this.drag = null;
+        return;
+      }
+      this.drag = { x: p.x, y: p.y, sx: cam.scrollX, sy: cam.scrollY, moved: false };
+    });
+
+    this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
+      const cam = this.cameras.main;
+      const p1 = this.input.pointer1;
+      const p2 = this.input.pointer2;
+      if (this.pinch && p1?.isDown && p2?.isDown) {
+        const d = Phaser.Math.Distance.Between(p1.x, p1.y, p2.x, p2.y);
+        this.setZoomLevel(this.pinch.zoom * (d / Math.max(1, this.pinch.dist)));
+        return;
+      }
+      if (!this.drag || !p.isDown) return;
+      const dx = p.x - this.drag.x;
+      const dy = p.y - this.drag.y;
+      if (!this.drag.moved && Math.hypot(dx, dy) < 8) return;
+      if (!this.drag.moved) {
+        this.drag.moved = true;
+        this.stopFollowing();
+        this.drag.sx = cam.scrollX;
+        this.drag.sy = cam.scrollY;
+        this.drag.x = p.x;
+        this.drag.y = p.y;
+        return;
+      }
+      cam.setScroll(this.drag.sx - dx / cam.zoom, this.drag.sy - dy / cam.zoom);
+    });
+
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
+      if (this.pinch) {
+        // giữ trạng thái pinch đến khi nhấc hết ngón tay
+        if (!this.input.pointer1?.isDown && !this.input.pointer2?.isDown) this.pinch = null;
+        this.drag = null;
+        return;
+      }
+      const d = this.drag;
+      this.drag = null;
+      if (!d || d.moved) return;
+      this.handleTap(p.worldX, p.worldY);
+    });
+
+    this.input.on('wheel', (_p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
+      this.setZoomLevel(this.cameras.main.zoom * (dy > 0 ? 0.85 : 1.18));
+    });
+  }
+
+  private handleTap(wx: number, wy: number) {
+    {
       if (this.isBlocked()) return;
-      const tx = Math.floor(p.worldX / T);
-      const ty = Math.floor(p.worldY / T);
+      const tx = Math.floor(wx / T);
+      const ty = Math.floor(wy / T);
       if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return;
       // chạm vào NPC (hoặc phần đầu nhân vật ở ô phía trên)
       const npcId = this.npcAt.get(`${tx},${ty}`) ?? this.npcAt.get(`${tx},${ty + 1}`);
@@ -231,7 +293,7 @@ export class OfficeScene extends Phaser.Scene {
         this.pendingNpc = null;
         this.showTarget(goal);
       }
-    });
+    }
   }
 
   private showTarget(t: P | null) {
@@ -313,6 +375,7 @@ export class OfficeScene extends Phaser.Scene {
   }
 
   private step(dir: Dir) {
+    if (!this.following) this.resumeFollowing();
     this.dir = dir;
     const d = DELTA[dir];
     const next = { x: this.tile.x + d.x, y: this.tile.y + d.y };
@@ -370,9 +433,52 @@ export class OfficeScene extends Phaser.Scene {
   }
 
   /* ------------------------------ camera ------------------------------ */
+  /** Zoom vừa khít để thấy toàn bộ văn phòng */
+  private fitZoom() {
+    const { width: w, height: h } = this.scale.gameSize;
+    return Math.min(w / (MAP_W * T), h / (MAP_H * T));
+  }
+
+  private setZoomLevel(z: number) {
+    const zoom = Phaser.Math.Clamp(z, Math.min(this.fitZoom(), this.baseZoom), 6);
+    const cam = this.cameras.main;
+    const mid = cam.midPoint.clone();
+    this.applyZoom(zoom);
+    if (!this.following) cam.centerOn(mid.x, mid.y);
+  }
+
+  private stopFollowing() {
+    if (!this.following) return;
+    this.following = false;
+    this.cameras.main.stopFollow();
+  }
+
+  private resumeFollowing() {
+    this.following = true;
+    this.cameras.main.startFollow(this.player, true, 0.15, 0.15);
+  }
+
+  private toggleOverview() {
+    const cam = this.cameras.main;
+    const fit = Math.min(this.fitZoom(), this.baseZoom);
+    if (cam.zoom > fit + 0.01) {
+      this.stopFollowing();
+      this.applyZoom(fit);
+      cam.centerOn((MAP_W * T) / 2, (MAP_H * T) / 2);
+    } else {
+      this.applyZoom(this.baseZoom);
+      this.resumeFollowing();
+    }
+  }
+
   private onResize() {
     const { width: w, height: h } = this.scale.gameSize;
-    const zoom = Math.max(2, Math.floor(Math.min(w / (T * 20), h / (T * 13))));
+    this.baseZoom = Math.max(2, Math.floor(Math.min(w / (T * 20), h / (T * 13))));
+    this.applyZoom(this.baseZoom);
+  }
+
+  private applyZoom(zoom: number) {
+    const { width: w, height: h } = this.scale.gameSize;
     const cam = this.cameras.main;
     cam.setZoom(zoom);
     const vw = w / zoom;

@@ -1,41 +1,81 @@
-// Đọc tiếng Anh bằng Web Speech API có sẵn trong trình duyệt (miễn phí, chạy offline trên nhiều máy).
-// Mỗi NPC có một giọng (accent) riêng; nếu máy không có giọng đó thì dùng giọng tiếng Anh bất kỳ.
+// Giọng đọc tiếng Anh.
+// 1) Ưu tiên file MP3 thu sẵn bằng Kokoro TTS (giọng tự nhiên, mỗi nhân vật một giọng), tạo bởi scripts/gen_audio.py.
+// 2) Nếu câu chưa có file (ví dụ nội dung mới), dùng giọng có sẵn của trình duyệt, chọn giọng chất lượng cao nhất.
+import manifest from '../content/audio-manifest.json';
+import voices from '../content/voices.json';
 
-let voices: SpeechSynthesisVoice[] = [];
+const available = new Set<string>(manifest as string[]);
+
+export const PLAYER_VOICE = voices.player;
+export const NARRATOR_VOICE = voices.narrator;
+export const voiceForNpc = (npcId: string) => (voices.npc as Record<string, string>)[npcId] ?? NARRATOR_VOICE;
+
+/** FNV-1a 32-bit của "voice|text", giống hàm key() trong scripts/gen_audio.py */
+export function audioKey(voice: string, text: string) {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(`${voice}|${text}`)) {
+    h ^= b;
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
+}
+
+let audio: HTMLAudioElement | null = null;
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
-
-function loadVoices() {
-  if (!synth) return;
-  voices = synth.getVoices();
-}
+let sysVoices: SpeechSynthesisVoice[] = [];
 if (synth) {
-  loadVoices();
-  synth.addEventListener?.('voiceschanged', loadVoices);
+  const load = () => (sysVoices = synth.getVoices());
+  load();
+  synth.addEventListener?.('voiceschanged', load);
 }
 
-export const ttsAvailable = () => !!synth;
+export const ttsAvailable = () => typeof Audio !== 'undefined' || !!synth;
 
-function pickVoice(lang: string) {
-  return (
-    voices.find((v) => v.lang === lang) ??
-    voices.find((v) => v.lang.replace('_', '-').startsWith(lang)) ??
-    voices.find((v) => v.lang.startsWith('en-US')) ??
-    voices.find((v) => v.lang.startsWith('en'))
-  );
+// Xếp hạng giọng hệ thống: giọng neural/online nghe tự nhiên hơn nhiều giọng mặc định.
+const QUALITY = [/natural/i, /neural/i, /online/i, /premium/i, /enhanced/i, /google/i, /samantha|ava|allison|daniel|karen|moira/i];
+function pickSystemVoice(lang: string) {
+  const en = sysVoices.filter((v) => v.lang.replace('_', '-').startsWith('en'));
+  const score = (v: SpeechSynthesisVoice) =>
+    (v.lang.replace('_', '-') === lang ? 10 : 0) +
+    QUALITY.reduce((s, re, i) => (re.test(v.name) ? s + (QUALITY.length - i) * 3 : s), 0) +
+    (v.localService ? 0 : 1);
+  return en.sort((a, b) => score(b) - score(a))[0];
 }
 
-export function speak(text: string, opts: { lang?: string; slow?: boolean } = {}) {
+export interface SpeakOpts {
+  /** Mã giọng Kokoro, ví dụ am_michael (xem src/content/voices.json) */
+  voice?: string;
+  slow?: boolean;
+}
+
+export function speak(text: string, opts: SpeakOpts = {}) {
+  stopSpeaking();
+  const voice = opts.voice ?? NARRATOR_VOICE;
+  const k = audioKey(voice, text);
+  if (available.has(k) && typeof Audio !== 'undefined') {
+    audio ??= new Audio();
+    audio.src = `./audio/${k}.mp3`;
+    audio.playbackRate = opts.slow ? 0.8 : 1;
+    audio.preservesPitch = true;
+    audio.play().catch(() => speakSystem(text, voice, opts.slow));
+    return;
+  }
+  speakSystem(text, voice, opts.slow);
+}
+
+function speakSystem(text: string, voice: string, slow?: boolean) {
   if (!synth) return;
   synth.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  const lang = opts.lang ?? 'en-US';
+  const lang = voice.startsWith('b') ? 'en-GB' : 'en-US';
+  const u = new SpeechSynthesisUtterance(text.replace(/\n/g, ' '));
   u.lang = lang;
-  const v = pickVoice(lang);
+  const v = pickSystemVoice(lang);
   if (v) u.voice = v;
-  u.rate = opts.slow ? 0.75 : 0.95;
+  u.rate = slow ? 0.8 : 1;
   synth.speak(u);
 }
 
 export function stopSpeaking() {
+  if (audio) audio.pause();
   synth?.cancel();
 }
