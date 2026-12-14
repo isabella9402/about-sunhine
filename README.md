@@ -24,7 +24,7 @@ npm run build      # build ra thư mục dist/
 
 ## Bản prototype hiện có (Day 1, Stage 1)
 
-- Văn phòng pixel gồm HR, open space, IT Helpdesk, pantry, phòng họp và sảnh vào; 6 nhân vật.
+- Văn phòng pixel gồm HR, open space, IT Helpdesk, pantry, phòng họp và sảnh vào; 9 nhân vật (RM, Jin, Suga, J-Hope, Jimin, V, Jungkook, Bank, Copter).
 - 5 mission hội thoại (4 chính, 1 phụ). Đáp án được xáo trộn mỗi lần, có giải thích tiếng Việt và câu mẫu tốt hơn.
 - Email buổi sáng, tutorial tiếng Việt, đồng hồ trong ngày, màn tổng kết cuối ngày.
 - XP và level (Intern I → III), uy tín với Team / Boss, sổ từ vựng (24 từ), đọc câu bằng giọng đọc của trình duyệt (mỗi nhân vật một giọng).

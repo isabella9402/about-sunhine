@@ -104,18 +104,21 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'screen', x: 20, y: 11, fw: 3 },
   { art: 'meetingTable', x: 19, y: 12, fw: 4, fh: 2 },
   { art: 'stool', x: 18, y: 12 },
-  { art: 'stool', x: 18, y: 13 },
+  { art: 'stool', x: 23, y: 13 },
   { art: 'stool', x: 20, y: 14 },
   { art: 'stool', x: 22, y: 14 },
 ];
 
 export const NPC_LAYOUT: NpcPlacement[] = [
-  { id: 'linh', x: 10, y: 3, dir: 'down' },
-  { id: 'thompson', x: 2, y: 3, dir: 'down' },
-  { id: 'raj', x: 20, y: 3, dir: 'down' },
-  { id: 'mike', x: 4, y: 12, dir: 'left' },
-  { id: 'tuan', x: 12, y: 4, dir: 'up' },
-  { id: 'hana', x: 9, y: 8, dir: 'up' },
+  { id: 'rm', x: 10, y: 3, dir: 'down' },
+  { id: 'jin', x: 2, y: 3, dir: 'down' },
+  { id: 'suga', x: 20, y: 3, dir: 'down' },
+  { id: 'jhope', x: 4, y: 12, dir: 'left' },
+  { id: 'jimin', x: 12, y: 4, dir: 'up' },
+  { id: 'v', x: 9, y: 8, dir: 'up' },
+  { id: 'jungkook', x: 14, y: 8, dir: 'up' },
+  { id: 'bank', x: 7, y: 4, dir: 'up' },
+  { id: 'copter', x: 21, y: 14, dir: 'up' },
 ];
 
 export const PLAYER_START = { x: 11, y: 15, dir: 'up' as Dir };
