@@ -4,131 +4,111 @@
   "day": 8,
   "kind": "main",
   "type": "conversation",
-  "title": "Daily stand-up during an incident",
-  "title_vi": "Daily stand-up giữa lúc có sự cố",
+  "title": "Daily stand-up: the alert at 09:02",
+  "title_vi": "Daily stand-up: cảnh báo lúc 09:02",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
     "alert",
-    "on-it"
+    "on-it",
+    "in-prod"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning! Quick stand-up. Very quick. The monitoring alert says login is down, and Suga is already looking. Daniel says it's not DNS. Your update, in 20 seconds?",
-      "npcLine_vi": "Chào buổi sáng! Stand-up nhanh. Rất nhanh. Cảnh báo giám sát báo đăng nhập bị sập, và Suga đang xem rồi. Daniel nói không phải DNS. Cập nhật của bạn, trong 20 giây nhé?",
-      "guide_vi": "Lúc có sự cố, cập nhật càng ngắn càng tốt, và cho biết bạn sẵn sàng giúp.",
+      "npcLine": "Morning, team! Release v2.4.0 went out at 9:00. 🚀 Hope is my strategy, and today hope says \"quiet day\". Fresher, your update?",
+      "npcLine_vi": "Chào buổi sáng cả đội! Bản v2.4.0 đã phát hành lúc 9:00. 🚀 Hy vọng là chiến lược của mình, và hôm nay hy vọng nói \"một ngày yên bình\". Fresher, cập nhật của bạn?",
+      "guide_vi": "Stand-up bình thường: hôm qua, hôm nay, blocker. Ngắn gọn.",
       "choices": [
         {
-          "text": "Yesterday I connected the reset page to the API and updated the setup docs. Today I'll help with the login incident. No blockers.",
+          "text": "Yesterday I fixed the old-password bug that V found. Today I'll add the troubleshooting tips to the setup guide. No blockers.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Ngắn, đủ ý, và chủ động nhận giúp xử lý sự cố. Đúng lúc!",
-          "next": "printer"
+          "rep": { "team": 2 },
+          "explain_vi": "Đủ ba phần, cụ thể, có nhắc tới việc liên quan đến người khác. Chuẩn!",
+          "next": "alert"
         },
         {
-          "text": "Yesterday was good. Today... wait, is login down? Is it my fault?",
-          "score": 12,
-          "explain_vi": "Lo lắng là bình thường, nhưng chưa ai biết nguyên nhân. Hãy cập nhật ngắn gọn trước.",
-          "better": "Yesterday I connected the reset page to the API. Today I'll help with the login incident.",
-          "next": "calm"
-        },
-        {
-          "text": "Can we skip stand-up and go home?",
-          "score": 4,
-          "explain_vi": "Có sự cố mà về nhà thì... Suga sẽ không bao giờ tha thứ. 😅",
-          "better": "Yesterday I connected the reset page to the API. Today I'll help with the incident.",
+          "text": "Same as yesterday.",
+          "score": 8,
+          "explain_vi": "Không ai nhớ hôm qua bạn nói gì. Hãy cập nhật cụ thể.",
+          "better": "Yesterday I fixed the old-password bug. Today I'll add the troubleshooting tips to the setup guide. No blockers.",
           "retry": true
         }
       ]
     },
     {
-      "id": "calm",
-      "npcLine": "Breathe! 😮‍💨 Nobody knows the cause yet. Blaming is not a plan. Just give me a short update.",
-      "npcLine_vi": "Thở đi nào! 😮‍💨 Chưa ai biết nguyên nhân cả. Đổ lỗi không phải là kế hoạch. Chỉ cần cập nhật ngắn thôi.",
+      "id": "alert",
+      "npcLine": "BEEP BEEP BEEP. 📟 Suga's phone. He reads it, and for the first time this year, he is fully awake: \"Login is down in prod. 100% errors. Since 09:02.\"",
+      "npcLine_vi": "BÍP BÍP BÍP. 📟 Điện thoại của Suga. Anh ấy đọc, và lần đầu tiên trong năm nay, anh ấy tỉnh hẳn: \"Đăng nhập bị sập trên prod. 100% lỗi. Từ 09:02.\"",
+      "guide_vi": "Bị ngắt ngang bởi một alert (cảnh báo tự động)! 💬 \"in prod\" (production) = trên môi trường thật, khách hàng đang dùng. Lỗi in prod quan trọng hơn mọi thứ khác trong stand-up.",
       "choices": [
         {
-          "text": "Sorry! Yesterday I finished the reset page. Today I'll help with the incident.",
+          "text": "That's right after the release. Should we stop the stand-up and help Suga?",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Nối hai dữ kiện (09:00 release, 09:02 lỗi) và đề xuất ưu tiên đúng. Rất nhạy bén!",
+          "next": "roles"
+        },
+        {
+          "text": "Okay, but let's finish the stand-up first. Jimin, your update?",
+          "score": 8,
+          "explain_vi": "Khách hàng không đăng nhập được, mà team vẫn đang nói về icon. Lỗi in prod luôn được ưu tiên.",
+          "better": "That's right after the release. Should we stop the stand-up and help Suga?",
+          "next": "late"
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "npcLine": "Jimin: \"Um... I think the login is more important than my icons?\" J-Hope's phone rings. It's Copter. \"Mr. Bank can't log in. He asks if this is a new feature.\"",
+      "npcLine_vi": "Jimin: \"Ờ... mình nghĩ chuyện đăng nhập quan trọng hơn icon của mình?\" Điện thoại J-Hope reo. Là Copter. \"Anh Bank không đăng nhập được. Anh ấy hỏi đây có phải tính năng mới không.\"",
+      "guide_vi": "Chưa muộn để đổi ưu tiên. Nhận ra và chuyển hướng ngay.",
+      "choices": [
+        {
+          "text": "You're right, sorry. Let's stop the stand-up and focus on the login.",
           "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Bình tĩnh lại và cập nhật gọn gàng. Tốt lắm.",
-          "next": "printer"
+          "rep": { "team": 1 },
+          "explain_vi": "Nhận ra sai ưu tiên và đổi hướng nhanh. Tốt.",
+          "next": "roles"
         },
         {
-          "text": "Okay. Things. Stuff. Help.",
-          "score": 6,
-          "explain_vi": "Hoảng quá nên nói thành từng mảnh rồi. 😅",
-          "better": "Yesterday I finished the reset page. Today I'll help with the incident.",
-          "next": "printer"
-        }
-      ]
-    },
-    {
-      "id": "printer",
-      "npcLine": "Thanks. Now RM wants to talk about his printer. \"It's printing only the letter Q. Only Q!\" 🖨️ We have an incident. What do you say?",
-      "npcLine_vi": "Cảm ơn. Giờ RM muốn nói về cái máy in của anh ấy. \"Nó chỉ in chữ Q. Toàn chữ Q!\" 🖨️ Chúng ta đang có sự cố. Bạn nói gì?",
-      "guide_vi": "Ưu tiên việc quan trọng nhất. Đẩy chuyện khác ra sau một cách lịch sự.",
-      "choices": [
-        {
-          "text": "RM, can we talk about the printer after the incident? Right now login is more important.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Lịch sự mà rõ ràng về ưu tiên. RM gật đầu (và làm rơi bút).",
-          "next": "assign"
-        },
-        {
-          "text": "The printer is broken again? How?",
-          "score": 10,
-          "explain_vi": "Câu chuyện máy in rất hấp dẫn, nhưng không phải bây giờ.",
-          "better": "RM, can we talk about the printer after the incident? Right now login is more important.",
-          "next": "assign"
-        },
-        {
-          "text": "Let's all fix the printer first!",
-          "score": 3,
-          "explain_vi": "Cả công ty không đăng nhập được, còn cả nhóm đi sửa máy in? 😱",
-          "better": "RM, can we talk about the printer after the incident?",
+          "text": "Tell Mr. Bank it's a feature. 😅",
+          "score": 4,
+          "explain_vi": "Copter không biết nói dối, nên câu này sẽ được chuyển nguyên văn. 😬",
+          "better": "Let's stop the stand-up and focus on the login.",
           "retry": true
         }
       ]
     },
     {
-      "id": "assign",
-      "npcLine": "Exactly. Plan: Suga leads, Daniel checks the servers, and you go to the IT Helpdesk to help Suga. Can you go now?",
-      "npcLine_vi": "Chính xác. Kế hoạch: Suga chỉ huy, Daniel kiểm tra server, còn bạn tới IT Helpdesk giúp Suga. Đi ngay được không?",
-      "guide_vi": "\"I'm on it\" = tôi xử lý ngay đây. Câu ngắn, rất hay dùng trong công việc.",
+      "id": "roles",
+      "npcLine": "Stand-up is over! Suga leads the incident. Jungkook checks the release. Fresher, what can you do?",
+      "npcLine_vi": "Dừng stand-up! Suga chỉ huy xử lý sự cố. Jungkook kiểm tra bản release. Fresher, bạn làm được gì?",
+      "guide_vi": "💬 \"I'm on it\" = \"tôi đang xử lý / tôi nhận việc này\". Trong sự cố, hãy nhận một việc cụ thể mà bạn làm được, đừng nhận việc quá sức.",
       "choices": [
         {
-          "text": "I'm on it. I'll go to Suga now and post updates in the incident channel.",
+          "text": "I'm on it: I'll test the login on staging and the app, and send Suga the error messages and screenshots.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Hành động ngay và hứa cập nhật thông tin. Tuyệt vời!",
+          "rep": { "team": 2 },
+          "explain_vi": "Nhận việc cụ thể, vừa sức, có ích cho người chỉ huy. Đúng tinh thần sự cố!",
           "next": "end"
         },
         {
-          "text": "Okay, after my coffee.",
+          "text": "I'll fix the whole thing myself!",
           "score": 10,
-          "explain_vi": "Cà phê có thể đợi, người dùng thì không. ☕",
-          "better": "I'm on it. I'll go to Suga now and post updates in the incident channel.",
+          "explain_vi": "Nhiệt tình, nhưng sửa trên prod mà không phối hợp có thể làm tệ hơn. Nhận một việc cụ thể thôi.",
+          "better": "I'm on it: I'll test the login on staging and send Suga the error messages and screenshots.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Love it. Stand-up over in 4 minutes! Hope is my strategy... but today, rollback is my strategy. Go, go, go! 🏃",
-      "npcLine_vi": "Tuyệt. Stand-up xong trong 4 phút! Hy vọng là chiến lược của mình... nhưng hôm nay, rollback mới là chiến lược. Đi, đi, đi! 🏃",
-      "guide_vi": "Stand-up lúc có sự cố: cập nhật thật ngắn, ưu tiên sự cố, ai làm gì phải rõ ràng.",
+      "npcLine": "J-Hope: \"Great. Everyone, updates in the #incident channel every 15 minutes.\" He looks at the sky. \"Okay, hope. Not today, then.\"",
+      "npcLine_vi": "J-Hope: \"Tốt. Mọi người cập nhật trong kênh #incident mỗi 15 phút.\" Anh ấy nhìn lên trời. \"Được rồi, hy vọng. Vậy không phải hôm nay.\"",
+      "guide_vi": "Khi có alert in prod: dừng việc thường → mỗi người nhận một việc cụ thể (\"I'm on it\") → cập nhật đều đặn trong một kênh chung.",
       "end": true
     }
   ]

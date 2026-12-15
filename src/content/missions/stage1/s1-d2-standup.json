@@ -4,202 +4,163 @@
   "day": 2,
   "kind": "main",
   "type": "conversation",
-  "title": "Your first daily stand-up",
-  "title_vi": "Buổi daily stand-up đầu tiên",
+  "title": "Your first stand-up (and twelve coffees)",
+  "title_vi": "Stand-up đầu tiên (và mười hai ly cà phê)",
   "npc": "jhope",
   "location": "pantry",
   "vocab": [
     "blocker",
     "codebase",
     "repository",
-    "move-on"
+    "move-on",
+    "take-offline"
   ],
   "xp": 30,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, team! Let's kick off the stand-up. Jungkook, you first... \"Fixed the API, need coffee.\" Classic. Okay, our new intern! You're new, so just tell us: what did you do yesterday?",
-      "npcLine_vi": "Chào buổi sáng cả nhà! Bắt đầu stand-up nào. Jungkook, cậu trước... \"Sửa xong API, cần cà phê.\" Kinh điển. Ok, đến bạn thực tập sinh mới! Bạn mới vào nên cứ kể: hôm qua bạn đã làm gì?",
-      "guide_vi": "Stand-up gồm 3 ý: Yesterday (hôm qua làm gì), Today (hôm nay làm gì), Blockers (vướng mắc). Hôm qua bạn đã nhận laptop và cài VPN, nên dùng thì quá khứ. 💬 \"kick off\" = bắt đầu.",
+      "npcLine": "Morning, team! One minute each, remember. Jungkook: \"Fixed the API, need coffee.\" Six words. Proud of you, mate. New person, your turn! What did you do yesterday?",
+      "npcLine_vi": "Chào buổi sáng cả team! Nhớ nhé, mỗi người một phút. Jungkook: \"Sửa xong API, cần cà phê.\" Sáu chữ. Tự hào về cậu đấy. Người mới, đến lượt bạn! Hôm qua bạn làm gì?",
+      "guide_vi": "Stand-up phần 1: hôm qua làm gì. Dùng thì quá khứ, kể ngắn các việc chính.",
       "choices": [
         {
-          "text": "Yesterday I set up my laptop and got VPN access.",
+          "text": "Yesterday I set up my laptop, VPN and GitHub. I also read the New Starter page on the wiki.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Chuẩn! \"set\" có quá khứ giống nguyên mẫu, \"get\" → \"got\". Ngắn gọn, cụ thể, đúng tinh thần stand-up.",
+          "rep": { "team": 2 },
+          "explain_vi": "Cụ thể, đúng thì quá khứ, gọn trong vài giây.",
           "next": "today"
         },
         {
-          "text": "Yesterday I am setting up my laptop.",
-          "score": 0,
-          "explain_vi": "Việc đã xong hôm qua phải dùng thì quá khứ đơn: \"Yesterday I set up my laptop.\"",
-          "better": "Yesterday I set up my laptop and got VPN access.",
-          "retry": true
+          "text": "Many things! It was a long day.",
+          "score": 10,
+          "explain_vi": "Không ai biết bạn đã làm gì. Kể tên từng việc.",
+          "better": "Yesterday I set up my laptop, VPN and GitHub.",
+          "next": "today"
         },
         {
-          "text": "Nothing special.",
+          "text": "Yesterday I am setup my laptop.",
           "score": 4,
-          "explain_vi": "Stand-up cần thông tin cụ thể để cả team nắm tiến độ. Hôm qua bạn đã làm khá nhiều việc đấy!",
-          "better": "Yesterday I set up my laptop and got VPN access.",
+          "explain_vi": "Có \"yesterday\" thì dùng quá khứ: \"Yesterday I set up my laptop\". \"Setup\" (viết liền) là danh từ, động từ là \"set up\".",
+          "better": "Yesterday I set up my laptop, VPN and GitHub.",
           "retry": true
         }
       ]
     },
     {
       "id": "today",
-      "npcLine": "Awesome. And what's on your plate today? Don't worry if you don't have a ticket yet. That's normal on day two.",
-      "npcLine_vi": "Tuyệt. Còn hôm nay bạn có việc gì? Chưa có ticket cũng đừng lo nhé. Ngày thứ hai thì bình thường thôi.",
-      "guide_vi": "Thực tế: intern chưa tự chọn việc, mà mentor hoặc Tech Lead sẽ giao ticket. Bạn chưa được giao gì, nên hãy nói thật: đang chờ RM (mentor) giao ticket đầu tiên, và trong lúc chờ sẽ tự đọc codebase (toàn bộ mã nguồn dự án). Dùng \"I'm going to...\" hoặc \"I'll...\" cho kế hoạch. 💬 \"What's on your plate?\" = bạn đang có việc gì cần làm?",
+      "npcLine": "Ripper! And what's on your plate today? No ticket yet is normal on day two.",
+      "npcLine_vi": "Tuyệt! Còn hôm nay bạn có việc gì? Ngày thứ hai chưa có ticket là bình thường.",
+      "guide_vi": "Stand-up phần 2: hôm nay làm gì. \"Codebase\" = toàn bộ mã nguồn. \"Repository\" (repo) = kho chứa code. 💬 \"on your plate\" = việc bạn đang phải làm.",
       "choices": [
         {
-          "text": "RM will give me my first ticket today. Until then, I'm going to read through the codebase.",
+          "text": "Today I'll read the codebase and learn how the repository is organized.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Thật thà và chủ động: nói rõ ai sẽ giao việc (mentor), và bạn tự làm gì trong lúc chờ. \"until then\" = cho đến lúc đó. \"read through\" = đọc một lượt từ đầu đến cuối.",
-          "next": "ramble"
+          "rep": { "team": 1 },
+          "explain_vi": "Kế hoạch rõ ràng, hợp lý cho người mới. Dùng \"I'll\" cho việc sắp làm.",
+          "next": "grab"
         },
         {
-          "text": "Today I will reading the code.",
-          "score": 0,
-          "explain_vi": "Sau \"will\" phải là động từ nguyên mẫu: \"I will read...\", không phải \"will reading\".",
-          "better": "Until RM gives me a ticket, I'll read through the codebase.",
-          "retry": true
-        },
-        {
-          "text": "Today I'm going to build the new payment system.",
-          "score": 4,
-          "explain_vi": "Mới ngày thứ hai, chưa ai giao việc này cho bạn! Intern nhận việc từ mentor, không tự nhận một tính năng lớn.",
-          "better": "RM will give me my first ticket today. Until then, I'll read through the codebase.",
-          "retry": true
-        },
-        {
-          "text": "I don't know yet, maybe nothing.",
-          "score": 8,
-          "explain_vi": "Thật thà là tốt, nhưng \"maybe nothing\" nghe thiếu chủ động. Hãy nói bạn đang chờ ai giao việc và sẽ tự học gì trong lúc chờ.",
-          "better": "I'm waiting for my first ticket from RM. Meanwhile, I'll read through the codebase.",
-          "next": "ramble"
-        }
-      ]
-    },
-    {
-      "id": "ramble",
-      "npcLine": "Love it. Jimin, you're next... Jimin? Mate, it's been five minutes on the button shadow. \"Two pixels, should be three...\" Hey, new person, help me out here. What do we say?",
-      "npcLine_vi": "Tuyệt. Jimin, đến cậu... Jimin? Này, năm phút rồi chỉ nói về cái bóng của nút. \"Hai pixel, phải là ba...\" Này bạn mới, giúp mình một tay. Mình nói gì bây giờ?",
-      "guide_vi": "Tình huống rất thật: một người nói quá dài về một chi tiết trong stand-up. Câu chuẩn là \"Let's take this offline\" = để bàn riêng sau buổi họp. Nói nhẹ nhàng, không làm ai mất mặt.",
-      "choices": [
-        {
-          "text": "Maybe we can take this offline after the stand-up?",
-          "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Câu chuẩn của dân IT! Lịch sự (\"Maybe we can...\") và giữ stand-up ngắn gọn.",
-          "next": "blockers"
-        },
-        {
-          "text": "Jimin, the shadow looks great. Can we talk about it later?",
-          "score": 22,
-          "explain_vi": "Khen trước rồi đề nghị nói sau: rất khéo. Jimin sẽ không buồn.",
-          "next": "later"
-        },
-        {
-          "text": "Jimin, nobody cares about shadows.",
-          "score": 2,
-          "rep": {
-            "team": -2
-          },
-          "explain_vi": "Quá phũ! Jimin sẽ mất ngủ thật đấy. Hãy đề nghị bàn riêng sau một cách lịch sự.",
-          "better": "Maybe we can take this offline after the stand-up?",
+          "text": "I don't know. Maybe nothing?",
+          "score": 6,
+          "explain_vi": "Không có ticket vẫn có việc: đọc code, học cấu trúc repo.",
+          "better": "Today I'll read the codebase and learn how the repository is organized.",
           "retry": true
         }
       ]
     },
     {
-      "id": "later",
-      "npcLine": "Ha! Jimin says: \"Looks great? It's two pixels!\" ...Okay, he says fine, but only if you look at it with him later. Deal?",
-      "npcLine_vi": "Haha! Jimin nói: \"Đẹp á? Nó là hai pixel đấy!\" ...Ok, cậu ấy đồng ý, nhưng chỉ khi bạn xem cùng cậu ấy sau. Chốt nhé?",
-      "guide_vi": "Jimin muốn bạn xem cái bóng cùng cậu ấy sau giờ họp. Hãy đồng ý vui vẻ.",
+      "id": "grab",
+      "npcLine": "Sorry, one sec, my phone. ...\"Anh ơi, Grab đây, cà phê tới rồi!\" Twelve cà phê sữa đá, downstairs. Okay! ...Right. Where were we? Who was talking?",
+      "npcLine_vi": "Xin lỗi, chờ chút, điện thoại. ...\"Anh ơi, Grab đây, cà phê tới rồi!\" Mười hai ly cà phê sữa đá, ở dưới nhà. Ok! ...Rồi. Đang tới đâu nhỉ? Ai đang nói?",
+      "guide_vi": "Bị cắt ngang giữa chừng! Giúp J-Hope quay lại: nói bạn đang nói gì, tóm tắt một câu.",
       "choices": [
         {
-          "text": "Sure, I'd be happy to look at it after lunch.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Đồng ý lịch sự, có thời gian cụ thể. \"I'd be happy to...\" = mình rất sẵn lòng.",
+          "text": "It was me. I said I'll read the codebase today.",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Tóm tắt nhanh, giúp cả nhóm quay lại đúng chỗ. Kỹ năng họp rất quý.",
           "next": "blockers"
         },
         {
-          "text": "Okay, deal.",
-          "score": 15,
-          "explain_vi": "Được, nhưng hơi ngắn. Thêm thời gian cụ thể sẽ chuyên nghiệp hơn.",
-          "better": "Sure, I'd be happy to look at it after lunch.",
+          "text": "I think Jimin was next?",
+          "score": 12,
+          "explain_vi": "Bạn chưa nói xong phần blockers mà! Đừng bỏ lỡ lượt của mình.",
+          "better": "It was me. I said I'll read the codebase today.",
           "next": "blockers"
         }
       ]
     },
     {
       "id": "blockers",
-      "npcLine": "Cheers. Okay, let's move on. Back to you, new person. Any blockers?",
-      "npcLine_vi": "Cảm ơn. Ok, mình chuyển sang phần tiếp. Quay lại với bạn mới. Có gì đang vướng không?",
-      "guide_vi": "Blocker là trở ngại khiến bạn không làm tiếp được. Bạn chưa có quyền truy cập repository (kho mã nguồn) của dự án.",
+      "npcLine": "Cheers. Any blockers?",
+      "npcLine_vi": "Cảm ơn. Có gì đang vướng không?",
+      "guide_vi": "Sáng nay project không build được trên laptop của bạn: lệnh \"npm install\" báo lỗi. Đó là blocker (việc chặn bạn làm tiếp). Nói ra ngay!",
       "choices": [
         {
-          "text": "Yes, one blocker: I don't have access to the code repository yet.",
+          "text": "One blocker: the project doesn't build on my laptop. npm install fails with an error.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Rất tốt! Báo blocker sớm để team giúp gỡ ngay là thói quen của người làm việc chuyên nghiệp.",
-          "next": "end"
+          "rep": { "team": 2 },
+          "explain_vi": "Nêu blocker ngắn, cụ thể (lệnh nào, lỗi gì). Team giúp được ngay.",
+          "next": "offline"
         },
         {
-          "text": "Blocker? I don't block anyone.",
-          "score": 4,
-          "explain_vi": "\"Blocker\" ở đây là trở ngại trong công việc, không phải việc bạn \"chặn\" ai đó.",
-          "better": "Yes, I don't have access to the repository yet.",
-          "retry": true
-        },
-        {
-          "text": "No.",
-          "score": 8,
-          "explain_vi": "Bạn đang có trở ngại thật (chưa có quyền truy cập repo). Giấu blocker sẽ khiến bạn mất cả buổi chờ đợi.",
-          "better": "Yes, one blocker: I don't have access to the code repository yet.",
+          "text": "No blockers.",
+          "score": 10,
+          "explain_vi": "Bạn đang không build được project. Giấu blocker chỉ làm mất thời gian của bạn.",
+          "better": "One blocker: the project doesn't build on my laptop. npm install fails.",
           "next": "nope"
         }
       ]
     },
     {
       "id": "nope",
-      "npcLine": "Really? Jungkook says you can't open the repo yet. That's a blocker, mate! Don't be shy. Blockers aren't bad news. Hidden blockers are.",
-      "npcLine_vi": "Thật không? Jungkook bảo bạn chưa mở được repo. Đó là blocker đấy! Đừng ngại. Blocker không phải tin xấu. Giấu blocker mới là tin xấu.",
-      "guide_vi": "J-Hope nhắc bạn: chưa có quyền truy cập repo chính là blocker. Hãy thừa nhận và nói rõ.",
+      "npcLine": "Really? Jungkook says he saw a red error on your screen this morning. Mate, blockers aren't bad news. Hidden blockers are.",
+      "npcLine_vi": "Thật không? Jungkook bảo sáng nay thấy màn hình bạn đầy lỗi đỏ. Bạn ơi, blocker không phải tin xấu. Blocker bị giấu mới là tin xấu.",
+      "guide_vi": "Bị phát hiện! Nhận và nói rõ blocker.",
       "choices": [
         {
-          "text": "Oh, you're right. I can't open the repository yet.",
-          "score": 22,
-          "explain_vi": "Thừa nhận nhanh và nói rõ vấn đề. Tốt!",
+          "text": "You're right, sorry. npm install fails on my laptop, so I can't build the project.",
+          "score": 25,
+          "explain_vi": "Nhận nhanh và nói cụ thể. Sửa sai tốt.",
+          "next": "offline"
+        },
+        {
+          "text": "It's fine, I'll fix it alone.",
+          "score": 8,
+          "explain_vi": "Tự cố gắng là tốt, nhưng Jungkook có thể giúp trong 5 phút thay vì bạn mất cả ngày.",
+          "better": "You're right, sorry. npm install fails on my laptop, so I can't build the project.",
+          "next": "offline"
+        }
+      ]
+    },
+    {
+      "id": "offline",
+      "npcLine": "Good. Jungkook, can you help after this? Let's take it offline. No debugging in stand-up, or Jimin starts talking about pixels. Okay, let's move on.",
+      "npcLine_vi": "Tốt. Jungkook, họp xong giúp bạn ấy nhé? Mình bàn riêng sau. Không debug trong stand-up, không thì Jimin lại bắt đầu nói về pixel. Ok, chuyển tiếp.",
+      "guide_vi": "💬 \"Let's take it offline\" = bàn riêng sau buổi họp, không làm mất thời gian cả nhóm. \"Move on\" = chuyển sang việc khác. Cảm ơn và nói bước tiếp theo.",
+      "choices": [
+        {
+          "text": "Thanks! Jungkook, I'll send you the error on Slack after stand-up.",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Cảm ơn, và chủ động gửi thông tin lỗi. Không kéo dài cuộc họp.",
           "next": "end"
         },
         {
-          "text": "Sorry, I didn't know that counts.",
-          "score": 18,
-          "explain_vi": "Thật thà, nhưng hãy nói luôn blocker cụ thể là gì.",
-          "better": "Oh, you're right. I can't open the repository yet.",
+          "text": "Wait, can we fix it now? It's a quick one.",
+          "score": 8,
+          "explain_vi": "J-Hope vừa nói bàn riêng sau. Debug giữa stand-up làm cả team phải chờ.",
+          "better": "Thanks! Jungkook, I'll send you the error on Slack after stand-up.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Got it. RM, can you sort out their repo access after this? Alright, that's a wrap! Twelve minutes. Oh, and V says Kevin is back. Kevin is a bug. Keep it short, folks!",
-      "npcLine_vi": "Rõ rồi. RM, sau buổi này cấp quyền repo cho bạn ấy nhé? Ok, xong rồi! Mười hai phút. À, V bảo Kevin quay lại rồi. Kevin là một con bug. Họp ngắn thôi mọi người!",
-      "guide_vi": "Stand-up thường chỉ khoảng 15 phút. J-Hope đã nhờ RM cấp quyền truy cập repo cho bạn. Hãy kiểm tra 💻 Laptop! 💬 \"sort out\" = giải quyết. \"That's a wrap\" = xong rồi, kết thúc.",
+      "npcLine": "That's a wrap! Eleven minutes, even with a coffee break. Now, who's helping me carry twelve coffees?",
+      "npcLine_vi": "Xong rồi! Mười một phút, kể cả khi có giờ nghỉ cà phê. Giờ ai giúp mình bê mười hai ly cà phê đây?",
+      "guide_vi": "Bài học stand-up: hôm qua / hôm nay / blocker. Bị cắt ngang thì tóm tắt một câu. Vấn đề dài thì \"take it offline\".",
       "end": true
     }
   ]
