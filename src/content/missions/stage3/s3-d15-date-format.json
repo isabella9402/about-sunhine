@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Bug or by design? A date format question",
-  "title_vi": "Bug hay thiết kế? Câu hỏi về định dạng ngày",
+  "title": "Bug or by design? A date that could be March or April",
+  "title_vi": "Bug hay thiết kế như vậy? Một ngày có thể là tháng Ba hoặc tháng Tư",
   "npc": "tomas",
   "location": "open_space",
   "requires": [
@@ -15,134 +15,154 @@
   "vocab": [
     "triage",
     "by-design",
-    "severity"
+    "severity",
+    "time-zone"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Good afternoon! 🐞 A user in the UK says the PDF shows dates like 03/04/2025. They think it's the 3rd of April. We mean March 4th. Or the opposite. Now I'm confused too. Bug or by design?",
-      "npcLine_vi": "Chào buổi chiều! 🐞 Một người dùng ở Anh nói file PDF hiện ngày kiểu 03/04/2025. Họ nghĩ đó là ngày 3 tháng 4. Ý mình là ngày 4 tháng 3. Hoặc ngược lại. Giờ mình cũng rối luôn. Bug hay do thiết kế?",
-      "guide_vi": "By design = cố ý thiết kế như vậy. Triage = phân loại, đánh giá mức độ ưu tiên của bug. Trước khi quyết định, hãy hỏi phạm vi ảnh hưởng.",
+      "npcLine": "Good afternoon! 🕵️ A user reported: the PDF says the report date is 04/03. They read it as April 3. It was March 4. Bug, or by design? I already have a ticket open. I always have a ticket open.",
+      "npcLine_vi": "Chào buổi chiều! 🕵️ Một người dùng báo: file PDF ghi ngày báo cáo là 04/03. Họ đọc thành ngày 3 tháng Tư. Thực tế là ngày 4 tháng Ba. Bug, hay thiết kế như vậy? Tôi đã mở sẵn ticket rồi. Tôi luôn mở sẵn ticket.",
+      "guide_vi": "Triage = phân loại bug (có phải bug không, nghiêm trọng đến đâu, ai xử lý). By design = cố ý thiết kế như vậy. Muốn biết là bug hay không: so với yêu cầu (spec).",
       "choices": [
         {
-          "text": "good question. it's by design for US users, but it's confusing in the UK. let's triage it: how many users are affected, and is anyone getting wrong data?",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Thành thật về thiết kế, nhận ra vấn đề, và bắt đầu triage bằng câu hỏi đúng.",
-          "next": "triage"
-        },
-        {
-          "text": "it's by design. users should read the dates correctly.",
-          "score": 12,
-          "explain_vi": "Đúng về kỹ thuật, nhưng nếu người dùng hiểu sai thì đó vẫn là vấn đề.",
-          "better": "it's by design for the US, but confusing in the UK. let's triage it.",
-          "next": "design"
-        },
-        {
-          "text": "not my bug. ask jimin.",
-          "score": 3,
-          "explain_vi": "Đẩy việc khi chưa xem xét. Hãy cùng tìm hiểu trước.",
-          "better": "good question. let's triage it: how many users are affected?",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "design",
-      "npcLine": "By design? Mara's finance team is in London. They just paid an invoice one month early. Very early. \"Surprise!\" early. 😬",
-      "npcLine_vi": "Do thiết kế à? Team tài chính của Mara ở London. Họ vừa thanh toán một hoá đơn sớm một tháng. Rất sớm. Sớm kiểu \"Bất ngờ chưa!\". 😬",
-      "choices": [
-        {
-          "text": "oh no, then it's a real problem, not just design. let's triage it now: how many of our users are outside the US?",
+          "text": "Let's triage it. What does the spec say about the date format? If it says day first, it's a bug.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Thay đổi quan điểm khi có dữ kiện mới và bắt đầu triage. Chín chắn!",
-          "next": "triage"
+          "explain_vi": "Không đoán, không cãi: so với tài liệu yêu cầu. Cách phân loại bug chuẩn.",
+          "next": "spec"
         },
         {
-          "text": "that's their problem, not ours.",
+          "text": "Good question. The PDF uses month first, which is the US format. Which format do our users expect?",
+          "score": 22,
+          "explain_vi": "Nhận ra ngay nguyên nhân có thể và hỏi về người dùng thật.",
+          "next": "spec"
+        },
+        {
+          "text": "By design. Users should read more carefully.",
           "score": 3,
-          "explain_vi": "Mara là khách hàng của mình mà 😅 Vấn đề của họ là vấn đề của mình.",
-          "better": "then it's a real problem. let's triage it now.",
+          "explain_vi": "Đổ lỗi cho người dùng khi chưa kiểm tra yêu cầu. Tomás nhíu mày, rất có tình yêu.",
+          "better": "Let's triage it. What does the spec say about the date format?",
           "retry": true
         }
       ]
     },
     {
-      "id": "triage",
-      "npcLine": "I checked: about 30% of our users are outside the US. And yes, one client paid an invoice a month early. So, what's the severity?",
-      "npcLine_vi": "Mình kiểm tra rồi: khoảng 30% người dùng ở ngoài nước Mỹ. Và đúng, một khách hàng đã thanh toán hoá đơn sớm một tháng. Vậy mức độ nghiêm trọng là gì?",
-      "guide_vi": "Đánh giá severity: có mất dữ liệu không, có ảnh hưởng tiền bạc không, bao nhiêu người bị ảnh hưởng. Có thể có nhiều đáp án hợp lý nếu bạn giải thích.",
+      "id": "spec",
+      "npcLine": "Spec says: \"Use the Vietnamese format, day/month/year.\" So it's a bug ✅ But wait, there's more. The time on the PDF says 02:00. The user exported it at 09:00.",
+      "npcLine_vi": "Spec ghi: \"Dùng định dạng Việt Nam, ngày/tháng/năm.\" Vậy là bug ✅ Nhưng khoan, còn nữa. Giờ trên file PDF ghi 02:00. Người dùng xuất file lúc 09:00.",
+      "guide_vi": "Bất ngờ: có thêm lỗi thứ hai. Lệch đúng 7 tiếng thường là do múi giờ: Việt Nam là UTC+7. 💬 \"time zone\" = múi giờ.",
       "choices": [
         {
-          "text": "i'd say medium. no data is lost, but people can make wrong decisions. let's fix it this sprint, but not as an emergency hotfix.",
+          "text": "That's exactly seven hours, so it's a time zone problem: we show UTC, not Vietnam time. Two bugs, one cause: the server formats the dates.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Đánh giá cân bằng, có lý do, và đề xuất thời gian hợp lý.",
-          "next": "fix"
+          "explain_vi": "Nhận ra con số 7 tiếng, gọi đúng tên nguyên nhân, và gộp hai lỗi về một gốc. Rất sắc bén.",
+          "next": "severity"
         },
         {
-          "text": "high, because money is involved. i'd fix it today and release a hotfix tomorrow.",
-          "score": 20,
+          "text": "Seven hours off? That sounds like a time zone issue. Is the server using UTC?",
+          "score": 22,
+          "explain_vi": "Đoán đúng hướng và hỏi lại để xác nhận.",
+          "next": "utc"
+        },
+        {
+          "text": "Maybe the user's clock is wrong?",
+          "score": 8,
+          "explain_vi": "Lệch đúng 7 tiếng không phải là đồng hồ sai. Đó là múi giờ.",
+          "better": "That's exactly seven hours, so it's a time zone problem: we show UTC, not Vietnam time.",
+          "next": "severity"
+        }
+      ]
+    },
+    {
+      "id": "utc",
+      "npcLine": "I asked Daniel. Yes, the server uses UTC. He said: \"Not DNS. Time zones. Again.\" Then he stared at the wall for ten seconds. So, one cause or two?",
+      "npcLine_vi": "Tôi đã hỏi Daniel. Đúng, server dùng UTC. Anh ấy nói: \"Không phải DNS. Múi giờ. Lại nữa.\" Rồi anh ấy nhìn chằm chằm vào tường mười giây. Vậy là một nguyên nhân hay hai?",
+      "choices": [
+        {
+          "text": "One cause: the server formats the dates in UTC and in the US style. If we fix the formatting there, both bugs go away.",
+          "score": 22,
+          "explain_vi": "Gộp hai lỗi về một gốc: sửa một chỗ, hết cả hai.",
+          "next": "severity"
+        },
+        {
+          "text": "Two bugs, two tickets, two weeks.",
+          "score": 8,
+          "explain_vi": "Cả hai lỗi đều đến từ cùng một chỗ trên server. Sửa một lần là đủ.",
+          "better": "One cause: the server formats the dates. If we fix it there, both bugs go away.",
+          "next": "severity"
+        }
+      ]
+    },
+    {
+      "id": "severity",
+      "npcLine": "So, severity? Mara's board might read March as April. Or think their sales happened at 2 a.m. Mr. Hùng would ask who was selling at 2 a.m.",
+      "npcLine_vi": "Vậy mức độ nghiêm trọng? Hội đồng của Mara có thể đọc tháng Ba thành tháng Tư. Hoặc tưởng doanh số phát sinh lúc 2 giờ sáng. Ông Hùng sẽ hỏi ai đi bán hàng lúc 2 giờ sáng.",
+      "guide_vi": "Severity: dữ liệu có bị mất không? Có cách đọc đúng không? Ai bị ảnh hưởng? Rồi đề xuất khi nào sửa.",
+      "choices": [
+        {
+          "text": "Medium: the data is correct, only the display is wrong, and nothing is lost. Let's fix both in the next hotfix, with a test using a Vietnamese date.",
+          "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Cũng hợp lý: có liên quan đến tiền nên ưu tiên cao. Lý do rõ ràng.",
-          "next": "fix"
+          "explain_vi": "Giải thích vì sao là medium, đề xuất thời điểm sửa, và thêm test để không tái diễn.",
+          "next": "owner"
         },
         {
-          "text": "low. it's just dates.",
-          "score": 4,
-          "explain_vi": "Một khách hàng đã trả tiền sai ngày! Đó không phải \"chỉ là ngày tháng\".",
-          "better": "medium: no data is lost, but people can make wrong decisions.",
+          "text": "High, because the client might show wrong dates to their board. Can we hotfix it today?",
+          "score": 22,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Nghĩ đến khách hàng quan trọng nhất: cũng là một đánh giá hợp lý.",
+          "next": "owner"
+        },
+        {
+          "text": "Low. Dates are not important.",
+          "score": 3,
+          "explain_vi": "Báo cáo cho hội đồng quản trị mà sai tháng? Ngày tháng rất quan trọng.",
+          "better": "Medium: the data is correct, only the display is wrong. Let's fix both in the next hotfix.",
           "retry": true
         }
       ]
     },
     {
-      "id": "fix",
-      "npcLine": "Okay! So what's the fix? Please don't say \"tell the British to read differently\".",
-      "npcLine_vi": "Được! Vậy cách sửa là gì? Làm ơn đừng nói \"bảo người Anh đọc khác đi\".",
-      "guide_vi": "Đề xuất giải pháp đơn giản, rõ ràng cho mọi người dùng.",
+      "id": "owner",
+      "npcLine": "Who takes it? Jimin says it's backend. Jungkook says it's frontend. They're already writing a style guide about it. 47 comments and counting.",
+      "npcLine_vi": "Ai nhận? Jimin nói là việc của backend. Jungkook nói là việc của frontend. Họ đã bắt đầu viết style guide về chuyện này. 47 bình luận và vẫn đang tăng.",
+      "guide_vi": "Khi không ai nhận việc, người hiểu vấn đề nhất nên chủ động nhận, và kéo người liên quan vào review.",
       "choices": [
         {
-          "text": "we can show dates with the month name, like \"4 Mar 2025\". it's clear in every country, and it's a small change.",
+          "text": "I'll take it. The fix is on the server, where we create the PDF. I'll tag Jimin to review the display.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Đơn giản, rõ ràng cho mọi quốc gia, và dễ làm.",
+          "explain_vi": "Chủ động nhận việc, giải thích vì sao là phần của mình, và vẫn kéo người liên quan vào. Kết thúc cuộc chiến số 2.",
           "next": "end"
         },
         {
-          "text": "we can add a time zone setting.",
+          "text": "Let's ask J-Hope to choose.",
           "score": 10,
-          "explain_vi": "Múi giờ không liên quan đến thứ tự ngày/tháng. Vấn đề là định dạng.",
-          "better": "we can show dates with the month name, like \"4 Mar 2025\".",
+          "explain_vi": "Được, nhưng bạn đã hiểu rõ nguyên nhân rồi. Đây là lúc chủ động nhận việc.",
+          "better": "I'll take it. The fix is on the server. I'll tag Jimin to review the display.",
           "next": "end"
-        },
-        {
-          "text": "tell the British to read differently.",
-          "score": 2,
-          "explain_vi": "Tomás đã xin bạn đừng nói câu này mà 😄",
-          "better": "we can show dates with the month name, like \"4 Mar 2025\".",
-          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "\"4 Mar 2025\". Nobody can misread that. I tried. For ten minutes. I failed. Ticket created! Now excuse me, I need to break something else. It's been an hour.",
-      "npcLine_vi": "\"4 Mar 2025\". Không ai đọc nhầm được. Mình đã thử. Mười phút. Thất bại. Đã tạo ticket! Giờ xin phép nhé, mình cần làm hỏng thứ gì đó khác. Đã một tiếng rồi.",
-      "guide_vi": "Triage bug: hỏi phạm vi ảnh hưởng → đánh giá severity có lý do → đề xuất cách sửa đơn giản.",
+      "npcLine": "Ticket updated: \"Dates are hard.\" Owner: you. Severity: decided. ...By the way, it's 04/03 today. Or 03/04. I'm going home either way. At 17:00. Vietnam time.",
+      "npcLine_vi": "Đã cập nhật ticket: \"Ngày tháng thật khó.\" Người phụ trách: bạn. Mức độ: đã chốt. ...Nhân tiện, hôm nay là 04/03. Hoặc 03/04. Đằng nào tôi cũng về nhà. Lúc 17:00. Giờ Việt Nam.",
+      "guide_vi": "Phân loại bug: so với spec, tìm nguyên nhân gốc, đánh giá mức độ có lý do, và có người nhận việc rõ ràng.",
       "end": true
     }
   ]

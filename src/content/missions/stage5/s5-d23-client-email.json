@@ -105,25 +105,49 @@
             "client": 1
           },
           "explain_vi": "Nghiêm túc, xin đúng thông tin cần, nói rõ đang làm gì và hẹn giờ cụ thể. Không đoán bừa.",
-          "next": "credit"
+          "next": "solved"
         },
         {
           "text": "Hi Mara,\nThat's impossible. Our system doesn't do that.\nBest regards",
           "score": 6,
           "explain_vi": "Khẳng định \"không thể\" khi chưa kiểm tra. Nếu hóa ra là có thật, bạn mất hết niềm tin.",
           "better": "Hi Mara,\nThank you for telling us. We're checking the email logs now, and I'll reply with facts by 2 p.m. today.\nBest regards",
+          "next": "solved"
+        }
+      ]
+    },
+    {
+      "id": "solved",
+      "npcLine": "Hello,\nThank you for checking so fast. Mystery solved: he manages two branches. He forgot. He has apologised to legal. With a crying emoji.\nNow our CEO would like a written incident report for her board. When could we have it?\nMara",
+      "npcLine_vi": "Xin chào,\nCảm ơn anh/chị đã kiểm tra nhanh như vậy. Bí ẩn đã được giải: anh ấy quản lý hai chi nhánh. Anh ấy quên mất. Anh ấy đã xin lỗi bộ phận pháp chế. Kèm emoji khóc.\nGiờ CEO của chúng tôi muốn có một báo cáo sự cố bằng văn bản cho hội đồng quản trị. Khi nào chúng tôi có được?\nMara",
+      "guide_vi": "Báo cáo sự cố cho khách hàng: hẹn ngày cụ thể và nói trước sẽ có những phần gì (dòng thời gian, nguyên nhân, việc đã làm, việc sẽ làm). Không đổ lỗi cho cá nhân nào.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nI'm glad it was a false alarm. You'll have the report by Thursday noon: a timeline, the cause in plain language, what we fixed, and what we're changing so it doesn't happen silently again.\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Hẹn ngày cụ thể và nói trước nội dung báo cáo. Mara có thể báo lại ngay cho CEO của mình.",
+          "next": "credit"
+        },
+        {
+          "text": "Hi Mara,\nWe'll send it when we can.\nBest regards",
+          "score": 8,
+          "explain_vi": "\"Khi nào có thể\" nghĩa là không có hạn. CEO khách hàng cần một ngày cụ thể.",
+          "better": "Hi Mara,\nYou'll have the report by Thursday noon: a timeline, the cause, what we fixed and what we're changing.\nBest regards",
           "next": "credit"
         }
       ]
     },
     {
       "id": "credit",
-      "npcLine": "Hello,\nThank you for checking so fast. Mystery solved: he manages two branches. He forgot. He has apologised to legal. With a crying emoji.\nLast thing: our CEO asks for a service credit, as a goodwill gesture. Can you promise that?\nMara",
-      "npcLine_vi": "Xin chào,\nCảm ơn anh/chị đã kiểm tra nhanh như vậy. Bí ẩn đã được giải: anh ấy quản lý hai chi nhánh. Anh ấy quên mất. Anh ấy đã xin lỗi bộ phận pháp chế. Kèm emoji khóc.\nViệc cuối: CEO của chúng tôi đề nghị một khoản service credit, như một cử chỉ thiện chí. Anh/chị hứa được không?\nMara",
+      "npcLine": "Hello,\nThursday is perfect. Last thing, and then I'll stop at question nine: our CEO asks for a service credit, as a goodwill gesture. Can you promise that?\nMara",
+      "npcLine_vi": "Xin chào,\nThứ Năm là hoàn hảo. Việc cuối cùng, rồi tôi sẽ dừng ở câu hỏi thứ chín: CEO của chúng tôi đề nghị một khoản service credit, như một cử chỉ thiện chí. Anh/chị hứa được không?\nMara",
       "guide_vi": "Service credit = khoản giảm trừ phí dịch vụ khi nhà cung cấp không đạt cam kết. Goodwill = thiện chí. Đừng hứa điều vượt quyền hạn: nói rõ ai quyết định và khi nào có câu trả lời.",
       "choices": [
         {
-          "text": "Hi Mara,\nI'm glad it was a false alarm. I understand the request, but I can't approve credits myself. I've already asked Bank, and you'll have an answer by tomorrow noon.\nBest regards",
+          "text": "Hi Mara,\nI understand the request, but I can't approve credits myself. I've already asked Bank, and you'll have an answer by tomorrow noon.\nBest regards",
           "score": 25,
           "rep": {
             "client": 1,

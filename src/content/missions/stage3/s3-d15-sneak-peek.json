@@ -6,101 +6,76 @@
   "type": "conversation",
   "channel": "email",
   "subject": "Quick one: a sneak peek?",
-  "title": "The client wants a sneak peek",
-  "title_vi": "Khách hàng muốn xem trước",
+  "title": "The client wants to post your roadmap on LinkedIn",
+  "title_vi": "Khách hàng muốn đăng roadmap của bạn lên LinkedIn",
   "npc": "mara",
   "location": "meeting_room",
   "vocab": [
     "sneak-peek",
-    "roadmap"
+    "roadmap",
+    "nda"
   ],
   "xp": 15,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nQuick one: I heard your tech talk went well. Congratulations! Could I get a sneak peek of the Excel export? My boss saw the word \"Excel\" in an email, and now he's excited. He hasn't been excited since 2019.\nCheers,\nMara",
-      "npcLine_vi": "Chào,\nHỏi nhanh: mình nghe nói bài tech talk của bạn rất tốt. Chúc mừng nhé! Mình có thể xem trước tính năng xuất Excel không? Sếp mình thấy chữ \"Excel\" trong một email, và giờ ông ấy rất hào hứng. Ông ấy chưa hào hứng như vậy từ năm 2019.\nThân,\nMara",
-      "guide_vi": "Sneak peek = xem trước (bản chưa hoàn thiện). Đừng gửi thứ chưa sẵn sàng: đề xuất cách xem trước an toàn và có thời gian cụ thể.",
+      "npcLine": "Hi,\nQuick one: could I get a sneak peek of your roadmap for next quarter? I'd love to show my board what's coming. Mr. Hùng would also like to post it on LinkedIn. He has already chosen the emoji. 🚀\nCheers,\nMara",
+      "npcLine_vi": "Chào bạn,\nHỏi nhanh: tôi có thể xem trước roadmap quý tới của bên bạn không? Tôi muốn cho hội đồng quản trị thấy những gì sắp có. Ông Hùng cũng muốn đăng nó lên LinkedIn. Ông ấy đã chọn sẵn emoji rồi. 🚀\nThân,\nMara",
+      "guide_vi": "Sneak peek = xem trước. Roadmap = lộ trình phát triển. 💬 \"NDA\" = non-disclosure agreement, thỏa thuận bảo mật giữa hai công ty. Chia sẻ trong phạm vi được phép, và nói rõ giới hạn một cách lịch sự.",
       "choices": [
         {
-          "text": "Hi Mara,\nThank you! Phase 1 of the Excel export isn't ready yet, but I can share a few screenshots on Monday. Would that work for you?\nBest regards",
+          "text": "Hi Mara,\nHappy to give your board a sneak peek: Excel export next sprint, then secure links for the Monday reports. It's covered by our NDA, though, so please don't post it publicly.\nBest regards",
           "score": 25,
           "rep": {
-            "client": 2
+            "client": 1
           },
-          "explain_vi": "Thành thật về tiến độ, đề xuất cách xem trước phù hợp, và hỏi ý khách hàng.",
-          "next": "roadmap"
+          "explain_vi": "Chia sẻ phần hữu ích, nói rõ giới hạn và lý do (NDA), giọng thân thiện. Khách không thấy bị từ chối.",
+          "next": "screenshot"
         },
         {
-          "text": "Hi Mara,\nSure, here's the link to my local branch.\nBest regards",
-          "score": 10,
-          "explain_vi": "Khách hàng không mở được nhánh local của bạn, và code chưa xong có thể gây hiểu lầm.",
-          "better": "Hi Mara,\nIt isn't ready yet, but I can share a few screenshots on Monday.\nBest regards",
-          "next": "roadmap"
+          "text": "Hi Mara,\nThanks for asking! I'll check with J-Hope what we can share, and send you a short version for your board today.\nBest regards",
+          "score": 22,
+          "explain_vi": "Hỏi người có thẩm quyền trước khi chia sẻ lộ trình. Cẩn thận và chuyên nghiệp.",
+          "next": "screenshot"
         },
         {
-          "text": "Hi Mara,\nNo.\nBest regards",
-          "score": 3,
-          "explain_vi": "Quá cộc với khách hàng. Hãy giải thích và đưa ra phương án khác.",
-          "better": "Hi Mara,\nIt isn't ready yet, but I can share a few screenshots on Monday.\nBest regards",
+          "text": "Hi Mara,\nSure! Here's our full internal roadmap, with all our other clients too.\nBest regards",
+          "score": 2,
+          "explain_vi": "Lộ trình nội bộ có thông tin của khách hàng khác. Đây là rò rỉ dữ liệu, không phải \"xem trước\". 😱",
+          "better": "Hi Mara,\nHappy to give your board a sneak peek. It's covered by our NDA, so please don't post it publicly.\nBest regards",
           "retry": true
         }
       ]
     },
     {
-      "id": "roadmap",
-      "npcLine": "Hi,\nMonday is great. Also, my boss is asking for \"the roadmap\". What's coming in the next month or so? He likes plans. He has a plan for his plans.\nMara",
-      "npcLine_vi": "Chào,\nThứ Hai được đấy. Ngoài ra, sếp mình hỏi về \"lộ trình\". Trong khoảng một tháng tới sẽ có gì? Ông ấy thích kế hoạch. Ông ấy có cả kế hoạch cho các kế hoạch của mình.\nMara",
-      "guide_vi": "Roadmap = lộ trình phát triển sản phẩm. Liệt kê theo mốc thời gian, và nói rõ ngày có thể thay đổi.",
+      "id": "screenshot",
+      "npcLine": "Hi,\nUnderstood, no LinkedIn. Mr. Hùng is a little sad. He had a whole post ready. Could the board at least see a screenshot of the Excel export design?\nMara",
+      "npcLine_vi": "Chào bạn,\nĐã hiểu, không LinkedIn. Ông Hùng hơi buồn. Ông ấy đã soạn xong cả bài đăng. Ít nhất hội đồng có thể xem ảnh chụp thiết kế tính năng xuất Excel không?\nMara",
+      "guide_vi": "Đồng ý trong phạm vi an toàn, và nhắc lại giới hạn một cách nhẹ nhàng.",
       "choices": [
         {
-          "text": "Hi Mara,\nHere's a short roadmap:\n• Next week: Excel export, phase 1.\n• In two weeks: bigger fonts and the date format fix.\n• Next month: Excel phase 2 with charts.\nThe dates may change a little. I'll confirm them with J-Hope.\nBest regards",
+          "text": "Hi Mara,\nYes, I'll send a screenshot of the Excel design for the board meeting. Please keep it inside the board. Linh made it, so it's very pretty.\nThanks!",
           "score": 25,
           "rep": {
-            "client": 2
+            "client": 1
           },
-          "explain_vi": "Rõ ràng theo mốc thời gian, và trung thực rằng ngày có thể thay đổi.",
-          "next": "share"
-        },
-        {
-          "text": "Hi Mara,\nLots of cool stuff is coming!\nBest regards",
-          "score": 10,
-          "explain_vi": "Nghe vui nhưng không phải lộ trình. Sếp của Mara cần mốc cụ thể.",
-          "better": "Hi Mara,\nNext week: Excel phase 1. In two weeks: bigger fonts. Next month: Excel phase 2.\nBest regards",
-          "next": "share"
-        }
-      ]
-    },
-    {
-      "id": "share",
-      "npcLine": "Hi,\nPerfect. Can I show this roadmap to our board, or is it confidential?\nMara",
-      "npcLine_vi": "Chào,\nHoàn hảo. Mình có thể cho hội đồng quản trị xem lộ trình này không, hay nó là bảo mật?\nMara",
-      "guide_vi": "Cho phép chia sẻ, nhưng nhắc rằng ngày tháng là kế hoạch, không phải cam kết.",
-      "choices": [
-        {
-          "text": "Hi Mara,\nYou can share it, but please present the dates as plans, not promises. If anything changes, I'll let you know early.\nBest regards",
-          "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Hợp tác nhưng quản lý kỳ vọng rất khéo. Câu \"plans, not promises\" rất đáng học.",
+          "explain_vi": "Đồng ý, nhắc phạm vi chia sẻ, và ghi công Linh một cách vui vẻ.",
           "next": "end"
         },
         {
-          "text": "Hi Mara,\nSure, everything is 100% guaranteed.\nBest regards",
-          "score": 8,
-          "explain_vi": "Hứa chắc chắn là rủi ro: nếu trễ, hội đồng quản trị sẽ thất vọng.",
-          "better": "Hi Mara,\nYou can share it, but please present the dates as plans, not promises.\nBest regards",
+          "text": "Hi Mara,\nSure, I'll send it today.\nBest regards",
+          "score": 20,
+          "explain_vi": "Gọn. Có thể nhắc lại là chỉ dùng trong hội đồng.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\n\"Plans, not promises.\" I'm stealing that too. I now own your bullet points AND your sentences. See you on Monday.\nCheers,\nMara",
-      "npcLine_vi": "Chào,\n\"Kế hoạch, không phải lời hứa.\" Mình lấy luôn câu này nhé. Giờ mình sở hữu cả gạch đầu dòng LẪN câu văn của bạn. Hẹn gặp thứ Hai.\nThân,\nMara",
-      "guide_vi": "Với khách hàng: thành thật về tiến độ, đưa lộ trình theo mốc, và quản lý kỳ vọng (plans, not promises).",
+      "npcLine": "Hi,\nThank you! Mr. Hùng posted on LinkedIn anyway: \"Exciting things coming soon. 🚀🚀🚀🚀\" No details at all. Our legal team is very proud of him. Four rockets, though.\nCheers,\nMara",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn! Ông Hùng vẫn đăng LinkedIn: \"Những điều thú vị sắp đến. 🚀🚀🚀🚀\" Không có chi tiết nào. Bộ phận pháp lý của chúng tôi rất tự hào về ông ấy. Có điều, bốn cái tên lửa.\nThân,\nMara",
+      "guide_vi": "Chia sẻ với khách hàng: đưa thông tin hữu ích, nhưng tôn trọng thỏa thuận bảo mật và nói rõ phạm vi được chia sẻ.",
       "end": true
     }
   ]

@@ -5,7 +5,7 @@
   "kind": "review",
   "type": "conversation",
   "title": "Performance Review: Senior Developer",
-  "title_vi": "Đánh giá năng lực: Senior Developer",
+  "title_vi": "Đánh giá hiệu suất: Senior Developer",
   "npc": "jin",
   "location": "hr",
   "requires": [
@@ -15,37 +15,38 @@
     "track-record",
     "delegate",
     "lead-by-example",
-    "stretch-goal"
+    "stretch-goal",
+    "brown-bag-session"
   ],
   "xp": 70,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Welcome to your Senior Developer review! I've read your file. It's thick. Mostly compliments, and one from Daniel, which is historic. Let's begin: in a few sentences, what's your track record this stage?",
-      "npcLine_vi": "Chào mừng em đến buổi đánh giá Senior Developer! Anh đã đọc hồ sơ của em. Dày lắm. Phần lớn là lời khen, và có một lời khen từ Daniel, chuyện chưa từng có trong lịch sử. Bắt đầu nhé: trong vài câu, thành tích của em ở giai đoạn này là gì?",
-      "guide_vi": "Track record = thành tích đã chứng minh qua thời gian. Kể ngắn gọn bằng các việc cụ thể, theo thứ tự, có kết quả.",
+      "npcLine": "Welcome to your Senior Developer review! 🌟 I've read your file. It's thick. Mostly compliments, and one from Daniel, which is historic. It says, and I quote: 'Fine.' Let's begin: in a few sentences, what's your track record this stage?",
+      "npcLine_vi": "Chào mừng đến buổi đánh giá Senior Developer! 🌟 Tôi đã đọc hồ sơ của bạn. Dày lắm. Chủ yếu là lời khen, và một lời từ Daniel, đây là sự kiện lịch sử. Nó viết, tôi trích nguyên văn: \"Ổn.\" Bắt đầu nhé: trong vài câu, thành tích của bạn ở giai đoạn này là gì?",
+      "guide_vi": "Track record = thành tích đã chứng minh. Trả lời bằng kết quả cụ thể có số liệu, và nhắc đến công của team.",
       "choices": [
         {
-          "text": "This stage I led a design review, co-interviewed a candidate, ran the war room during the outage and got the tech-debt RFC approved. This morning I mediated between Jimin and V.",
+          "text": "Four highlights: a design for ten times the traffic at a third of the first estimate, a calm outage with no blame, a fair hire, and approved tech-debt work. All with the team.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Một chuỗi việc cụ thể, đủ các mặt: kỹ thuật, tuyển dụng, xử lý sự cố, con người. Jin ngừng chải tóc để ghi chép.",
+          "explain_vi": "Bốn kết quả cụ thể, có số liệu, và ghi công cho team. Jin gật đầu, cẩn thận để không làm rối tóc.",
           "next": "delegate"
         },
         {
-          "text": "I did a lot of things. Everyone seemed happy, I think.",
-          "score": 10,
-          "explain_vi": "\"Rất nhiều việc\" mà không kể việc nào thì người nghe không nhớ được gì. Hãy nêu việc cụ thể.",
-          "better": "This stage I led a design review, ran the war room during the outage and got the tech-debt RFC approved.",
+          "text": "I worked very hard every day and learned a lot.",
+          "score": 8,
+          "explain_vi": "Chăm chỉ là tốt, nhưng buổi đánh giá cần kết quả cụ thể.",
+          "better": "A design for ten times the traffic, a forty-minute outage with no blame, a fair hire, and approved tech-debt work.",
           "next": "delegate"
         },
         {
-          "text": "My track record is zero cookies stolen from Mr. Bank's jar.",
+          "text": "Honestly? I carried the team.",
           "score": 2,
-          "explain_vi": "Thành tích ấn tượng, và Copter có thể xác nhận. Nhưng đây là buổi xét thăng chức. 🍪",
+          "explain_vi": "Cả team đang nghe qua bức tường mỏng của phòng HR. Đặc biệt là Daniel. 😬",
           "retry": true
         }
       ]
@@ -53,127 +54,140 @@
     {
       "id": "delegate",
       "npcLine": "Impressive. Now, a Tech Lead isn't the best coder in the room. It's the person who makes the room better. Tell me about a time you delegated something instead of doing it yourself. Be honest. Delegating is hard. I still do my own hair.",
-      "npcLine_vi": "Ấn tượng. Giờ thì, Tech Lead không phải người code giỏi nhất phòng. Đó là người làm cho cả phòng tốt hơn. Kể anh nghe một lần em giao việc cho người khác thay vì tự làm. Thành thật nhé. Giao việc khó lắm. Anh vẫn tự làm tóc.",
-      "guide_vi": "Delegate = giao việc, ủy quyền. Kể một ví dụ thật: em muốn tự làm gì, đã giao cho ai, vì sao, và kết quả ra sao.",
+      "npcLine_vi": "Ấn tượng. Giờ thì, Tech Lead không phải người code giỏi nhất phòng. Mà là người làm cho cả phòng giỏi hơn. Kể về một lần bạn giao việc cho người khác thay vì tự làm. Thành thật nhé. Giao việc khó lắm. Tôi vẫn tự làm tóc.",
+      "guide_vi": "Delegate = giao việc. Câu trả lời tốt: việc gì, giao cho ai, tại sao, và kết quả ra sao (kể cả khó khăn của chính bạn).",
       "choices": [
         {
-          "text": "During the outage, I wanted to fix the database myself. Instead, I gave it to Daniel and handled the updates for Bank and Mara. It was hard, but it was faster.",
+          "text": "In the war room, I wanted to debug myself. Instead, Daniel led the investigation and I handled updates. He found the cause faster than I would have. It was hard to sit on my hands.",
           "score": 25,
-          "rep": {
-            "boss": 2
-          },
-          "explain_vi": "Ví dụ thật, thừa nhận mình muốn tự làm, giải thích vì sao giao việc lại tốt hơn. Đúng tư duy của Tech Lead.",
+          "explain_vi": "Một tình huống thật, thừa nhận cám dỗ tự làm, và kết quả chứng minh việc giao việc đúng. Rất thành thật.",
           "next": "feedback"
         },
         {
-          "text": "Honestly, I'm still learning. This week I gave the dead-test clean-up to V instead of doing it myself. It took longer, but now V owns that area.",
+          "text": "I asked Hana to document RM's build script. She grew, and the knowledge stayed when RM left.",
           "score": 22,
-          "explain_vi": "Khiêm tốn và thật thà, ví dụ nhỏ nhưng có bài học rõ: giao việc giúp người khác làm chủ.",
+          "explain_vi": "Giao việc vừa giải quyết rủi ro vừa giúp người khác phát triển. Tốt.",
           "next": "feedback"
         },
         {
-          "text": "I don't really delegate. It's faster if I do everything myself.",
+          "text": "I don't delegate. It's faster to do it myself.",
           "score": 8,
-          "explain_vi": "Nhanh hơn cho hôm nay, chậm hơn cho cả team về sau. Tech Lead làm tất cả một mình sẽ thành nút thắt cổ chai.",
-          "better": "During the outage, I gave the database fix to Daniel and handled the updates for Bank and Mara.",
+          "explain_vi": "Nhanh hôm nay, nhưng team không lớn lên, và bạn sẽ kiệt sức.",
+          "better": "In the war room, Daniel led the investigation and I handled updates. He found the cause faster than I would have.",
           "next": "feedback"
         }
       ]
     },
     {
       "id": "feedback",
-      "npcLine": "Lovely. Now, Mr. Bank sent one piece of feedback for your review. I'll read it exactly: \"Sometimes too nice. Says yes to everything.\" He underlined \"everything\". How do you respond?",
-      "npcLine_vi": "Tuyệt. Giờ thì, anh Bank gửi một nhận xét cho buổi đánh giá của em. Anh đọc nguyên văn nhé: \"Đôi khi quá dễ tính. Cái gì cũng đồng ý.\" Anh ấy gạch chân chữ \"cái gì cũng\". Em phản hồi thế nào?",
-      "guide_vi": "Nhận góp ý khó nghe: không phản bác. Cảm ơn, thừa nhận bằng một ví dụ, nêu cách thay đổi, hoặc hỏi thêm ví dụ để hiểu rõ.",
+      "npcLine": "Lovely. Now, Mr. Bank sent one piece of feedback for your review. I'll read it exactly: 'Sometimes too nice. Says yes to everything.' He underlined 'everything'. Twice. The pen went through the paper.",
+      "npcLine_vi": "Tuyệt. Giờ thì, anh Bank gửi một nhận xét cho buổi đánh giá của bạn. Tôi đọc nguyên văn: \"Đôi khi quá tốt bụng. Cái gì cũng đồng ý.\" Anh ấy gạch chân chữ \"cái gì\". Hai lần. Bút đâm thủng cả giấy.",
+      "guide_vi": "Nhận phản hồi tiêu cực: không phản bác, không chống chế. Cảm ơn, xin ví dụ cụ thể nếu cần, rồi nói bạn sẽ thay đổi gì.",
       "choices": [
         {
-          "text": "That's fair. I almost said yes to the microservices idea before scoping it. Next time I'll ask \"what problem are we solving?\" first. Could I check in with Bank in a month?",
+          "text": "That's fair, and thank you. I do say yes too fast. From now on, I'll say 'let me check my priorities' first, and if it's a no, I'll offer an alternative.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Nhận góp ý bằng ví dụ của chính mình, có cách thay đổi cụ thể và chủ động hẹn kiểm tra lại. Rất trưởng thành.",
-          "next": "stretch"
+          "explain_vi": "Đón nhận phản hồi, thừa nhận, và đưa ra thay đổi cụ thể. Trưởng thành.",
+          "next": "friday"
         },
         {
-          "text": "Thank you, that's useful. Could you give me an example? I'd like to understand exactly when it happened, so I can change it.",
+          "text": "Thank you. Could I see an example? I'd like to understand exactly what he means.",
           "score": 22,
-          "explain_vi": "Cảm ơn và hỏi ví dụ cụ thể để hiểu, không phòng thủ. Cách nhận góp ý rất chuyên nghiệp.",
+          "explain_vi": "Xin ví dụ cụ thể là cách nhận phản hồi rất chuyên nghiệp.",
           "next": "example"
         },
         {
-          "text": "That's not true. I say no sometimes.",
-          "score": 8,
-          "explain_vi": "Phản bác ngay một nhận xét của CEO trong buổi xét thăng chức. Jin ghi chú: \"phòng thủ\".",
-          "better": "That's fair. Next time I'll ask \"what problem are we solving?\" before I say yes.",
-          "next": "stretch"
-        },
-        {
-          "text": "Mr. Bank is too nice too. He has a secret cookie jar.",
-          "score": 2,
-          "explain_vi": "Hũ bánh là bí mật quốc gia. Và bạn vừa lảng tránh góp ý. Copter sẽ nghe thấy chuyện này. 🍪",
-          "retry": true
+          "text": "That's not true. I said no to J-Hope once.",
+          "score": 6,
+          "explain_vi": "Phản bác phản hồi bằng một ngoại lệ. Lại còn chứng minh luôn nhận xét của Bank.",
+          "better": "That's fair, and thank you. From now on, I'll say 'let me check my priorities' before I say yes.",
+          "next": "example"
         }
       ]
     },
     {
       "id": "example",
-      "npcLine": "Copter sent an example, of course. He keeps a list. \"Said yes to a Friday deploy, a lunch order for twelve and Hana's eleventh question. In one hour.\" ...So, what will you change?",
-      "npcLine_vi": "Copter gửi ví dụ, tất nhiên rồi. Cậu ấy có một danh sách. \"Đồng ý một lần deploy chiều thứ Sáu, một đơn đặt cơm cho mười hai người và câu hỏi thứ mười một của Hana. Trong một giờ.\" ...Vậy, em sẽ thay đổi gì?",
+      "npcLine": "Copter sent an example, of course. He keeps a list. 'Said yes to a Friday deploy, a lunch order for twelve and Hana's eleventh question. In one hour.' ...The lunch order was mine. Sorry. So, what will you change?",
+      "npcLine_vi": "Copter đã gửi ví dụ, tất nhiên rồi. Cậu ấy có hẳn một danh sách. \"Đồng ý deploy vào thứ Sáu, đặt cơm trưa cho mười hai người, và câu hỏi thứ mười một của Hana. Trong một giờ.\" ...Vụ đặt cơm là của tôi. Xin lỗi. Vậy bạn sẽ thay đổi gì?",
       "choices": [
         {
-          "text": "Ha, fair. Before I say yes, I'll check our priorities and answer \"yes, if...\" or \"not now\". And I'll check in with Bank in a month.",
+          "text": "Fair. Before I say yes, I'll check my priorities. If it's a no, I'll offer an alternative, like 'not today, but Monday'. And no more Friday deploys.",
           "score": 25,
-          "rep": {
-            "boss": 2
-          },
-          "explain_vi": "Nhận góp ý nhẹ nhàng, có công cụ cụ thể (\"yes, if...\", \"not now\") và hẹn kiểm tra lại.",
-          "next": "stretch"
+          "explain_vi": "Thay đổi cụ thể, có cách từ chối khéo, và rút kinh nghiệm ngay từ ví dụ.",
+          "next": "friday"
         },
         {
           "text": "I'll try to say no more often.",
           "score": 10,
-          "explain_vi": "Hướng đúng, nhưng chưa có cách làm cụ thể. Nói \"không\" với cái gì, và nói thế nào?",
-          "better": "Before I say yes, I'll check our priorities and answer \"yes, if...\" or \"not now\".",
-          "next": "stretch"
+          "explain_vi": "Đúng hướng nhưng mơ hồ. Bạn sẽ làm gì khác, cụ thể?",
+          "better": "Before I say yes, I'll check my priorities, and if it's a no, I'll offer an alternative.",
+          "next": "friday"
         }
       ]
     },
     {
-      "id": "stretch",
-      "npcLine": "Mature answer. Last question. Every new Tech Lead sets one goal and one stretch goal. A stretch goal should feel a little scary. Like my hair without product. What are yours?",
-      "npcLine_vi": "Câu trả lời chín chắn. Câu hỏi cuối. Mỗi Tech Lead mới đặt ra một mục tiêu và một mục tiêu vươn xa. Mục tiêu vươn xa nên hơi đáng sợ một chút. Giống tóc anh khi không có keo. Của em là gì?",
-      "guide_vi": "Stretch goal = mục tiêu vươn xa, thử thách hơn mức bình thường. Một mục tiêu cho team, một mục tiêu cho bản thân, cụ thể và đo được.",
+      "id": "friday",
+      "npcLine": "Then the door opens. Mr. Bank walks in, holds up one finger, and sits down. 'One question. Mine.' He clears his throat. 'Friday, 5 p.m. A big feature is ready. Mara is excited. Do you deploy?' Jin stops breathing. Copter, at the door, is taking notes.",
+      "npcLine_vi": "Rồi cánh cửa mở ra. Anh Bank bước vào, giơ một ngón tay, và ngồi xuống. \"Một câu hỏi. Của tôi.\" Anh ấy hắng giọng. \"Thứ Sáu, 5 giờ chiều. Một tính năng lớn đã sẵn sàng. Mara đang rất háo hức. Bạn có deploy không?\" Jin nín thở. Copter đứng ở cửa, đang ghi chép.",
+      "guide_vi": "💬 \"Deploy on Friday\" = deploy chiều thứ Sáu, câu đùa kinh điển vì nếu hỏng thì cả team mất cuối tuần. Đây là bài kiểm tra \"nói không có lý do\": từ chối, giải thích rủi ro, và đưa ra phương án thay thế cho khách.",
       "choices": [
         {
-          "text": "My goal: everyone on the team has a clear growth plan by next quarter. My stretch goal: give a tech talk at the Saigon developer meetup. In English, of course.",
+          "text": "No. If it breaks at 6 p.m., nobody is here to fix it, and Mara's managers find out on Monday. We deploy Monday at ten, and I'll tell Mara why today.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 2,
+            "client": 1
           },
-          "explain_vi": "Một mục tiêu vì team, một mục tiêu thử thách cho bản thân, cả hai đều cụ thể. Jin vỗ tay. Rồi chỉnh lại tóc.",
-          "next": "end"
+          "explain_vi": "Nói không, có lý do rõ ràng, có phương án thay thế, và lo luôn phần giao tiếp với khách. Đúng điều Bank muốn nghe.",
+          "next": "stretch"
         },
         {
-          "text": "My goal is to write more code. Lots more code.",
-          "score": 10,
-          "explain_vi": "Tech Lead viết ít code hơn, giúp team viết code tốt hơn. Hãy đặt một mục tiêu về con người.",
-          "better": "My goal: everyone on the team has a clear growth plan by next quarter.",
-          "next": "end"
+          "text": "Mara is excited, so yes. We'll be careful.",
+          "score": 6,
+          "explain_vi": "Lại là \"cái gì cũng đồng ý\". Bank vừa gạch chân chữ đó hai lần.",
+          "better": "No. If it breaks at 6 p.m., nobody is here to fix it. We deploy Monday at ten, and I'll tell Mara why today.",
+          "next": "stretch"
         },
         {
-          "text": "My stretch goal is a bigger desk. Near the window. With a view of Mr. Bank's cookie jar.",
-          "score": 2,
-          "explain_vi": "Tham vọng đấy. Nhưng hũ bánh không nhìn thấy được từ cửa sổ nào. Copter đã kiểm tra. 🍪",
+          "text": "Is this a trick question?",
+          "score": 3,
+          "explain_vi": "Có. Nhưng vẫn cần một câu trả lời. Bank nhìn đồng hồ. 🕔",
           "retry": true
         }
       ]
     },
     {
+      "id": "stretch",
+      "npcLine": "Bank nods once. 'Correct.' He stands up. At the door: 'Copter wrote that question. I added the excited Mara.' He leaves. Jin breathes again. 'Last one. Every new Tech Lead sets a goal and a stretch goal. A stretch goal should feel scary. Like my hair without product.'",
+      "npcLine_vi": "Bank gật đầu một lần. \"Đúng.\" Anh ấy đứng dậy. Ra đến cửa: \"Câu hỏi đó Copter viết. Tôi thêm chi tiết Mara háo hức.\" Anh ấy rời đi. Jin thở lại. \"Câu cuối. Mỗi Tech Lead mới đặt một mục tiêu và một mục tiêu thử thách. Mục tiêu thử thách phải khiến mình hơi sợ. Như tóc tôi khi không vuốt keo.\"",
+      "guide_vi": "Stretch goal = mục tiêu thử thách, vượt khả năng hiện tại một chút. 💬 \"Brown-bag session\" = buổi chia sẻ kiến thức thân mật vào giờ ăn trưa. Lead by example = làm gương. Mục tiêu tốt: cụ thể, đo được, có thời hạn.",
+      "choices": [
+        {
+          "text": "Goal: every review answered within a day, and I lead by example. Stretch goal: by March, Hana runs our monthly brown-bag session, and I speak at a Saigon tech meetup. In English.",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "team": 1
+          },
+          "explain_vi": "Một mục tiêu đo được, làm gương, và một mục tiêu thử thách thật sự đáng sợ: nói trước đám đông bằng tiếng Anh. Jin vỗ tay.",
+          "next": "end"
+        },
+        {
+          "text": "Goal: be a good Tech Lead. Stretch goal: be a great Tech Lead.",
+          "score": 8,
+          "explain_vi": "Không đo được. Jin cần thứ có thể kiểm tra vào lần đánh giá sau.",
+          "better": "Goal: every review answered within a day. Stretch goal: by March, Hana runs our monthly brown-bag session.",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Congratulations! 🎉 You're our new Tech Lead! Mr. Bank wrote your card himself. Five words this time: \"Lead by example. Proud. Continue.\" Copter says he rewrote \"Proud\" three times before he kept it. Copter can't lie, so it's true.",
-      "npcLine_vi": "Chúc mừng! 🎉 Em chính thức là Tech Lead! Anh Bank tự tay viết thiệp cho em. Lần này năm chữ: \"Hãy làm gương. Tự hào. Tiếp tục.\" Copter nói anh ấy viết lại chữ \"Tự hào\" ba lần rồi mới giữ. Copter không biết nói dối, nên đó là sự thật.",
-      "guide_vi": "Chúc mừng bạn đã lên Stage 6: Tech Lead (B2+)!",
+      "npcLine": "Congratulations! 🎉 You're our new Tech Lead! Mr. Bank wrote your card himself. Five words this time: 'Lead by example. Proud. Continue.' Copter says he rewrote 'Proud' three times before he kept it. Copter can't lie. So it's true. And there's a cookie taped inside.",
+      "npcLine_vi": "Chúc mừng! 🎉 Bạn là Tech Lead mới của chúng ta! Anh Bank tự tay viết thiệp cho bạn. Lần này năm chữ: \"Làm gương. Tự hào. Tiếp tục.\" Copter nói anh ấy viết lại chữ \"Tự hào\" ba lần rồi mới giữ lại. Copter không biết nói dối. Vậy đó là sự thật. Và bên trong có dán một chiếc bánh quy.",
       "end": true
     }
   ]

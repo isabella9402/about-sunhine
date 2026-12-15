@@ -4,86 +4,85 @@
   "day": 15,
   "kind": "side",
   "type": "conversation",
-  "title": "Spot phishing and protect secrets",
-  "title_vi": "Nhận diện lừa đảo và bảo vệ thông tin bí mật",
+  "title": "A suspicious email, and a key in the wrong place",
+  "title_vi": "Một email đáng ngờ, và một cái key nằm sai chỗ",
   "npc": "suga",
   "location": "it_helpdesk",
   "vocab": [
     "phishing",
     "suspicious",
     "credentials",
-    "leak"
+    "leak",
+    "hover-over"
   ],
   "xp": 20,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "...You're awake. Good. I'm not. Quick security check before your promotion. You get this email: \"Your password expires today! Click here to keep your account: sunsh1ne-login.com\". What do you do?",
-      "npcLine_vi": "...Em tỉnh rồi à. Tốt. Anh thì chưa. Kiểm tra bảo mật nhanh trước khi em lên chức. Em nhận được email này: \"Mật khẩu của bạn hết hạn hôm nay! Bấm vào đây để giữ tài khoản: sunsh1ne-login.com\". Em làm gì?",
-      "guide_vi": "Phishing = lừa đảo bằng email/tin nhắn giả. Dấu hiệu suspicious (đáng ngờ): giục gấp, đường link lạ, tên miền sai chính tả. Đừng bấm, và báo cho IT.",
+      "npcLine": "Hey. You. Did you click the link in the email \"Your password expires today\"? ...It's okay. I'm not angry. I'm just tired. I'm always tired. Just tell me.",
+      "npcLine_vi": "Này. Bạn. Bạn có bấm vào link trong email \"Mật khẩu của bạn hết hạn hôm nay\" không? ...Không sao. Mình không giận. Mình chỉ mệt. Lúc nào mình cũng mệt. Cứ nói thật đi.",
+      "guide_vi": "Phishing = lừa đảo qua email để lấy mật khẩu. Suspicious = đáng ngờ. 💬 \"Hover over a link\" = rê chuột lên link (không bấm) để xem nó thật sự dẫn đến đâu.",
       "choices": [
         {
-          "text": "I won't click it. The link looks suspicious: \"sunsh1ne\" has the number one instead of an \"i\". It's probably phishing, so I'll report it to IT.",
+          "text": "No, it looked suspicious. The sender was \"it-helpdesk@sunshine-softwares.com\", with an extra \"s\". I reported it as phishing.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Không bấm, chỉ ra dấu hiệu cụ thể, và báo cáo để bảo vệ cả công ty. Suga mở được một mắt vì ấn tượng.",
-          "next": "secrets"
+          "explain_vi": "Chỉ ra dấu hiệu cụ thể (tên miền sai) và đã báo cáo. Suga mở mắt to hơn một chút. Hiếm lắm.",
+          "next": "test"
         },
         {
-          "text": "I'll just delete it.",
-          "score": 14,
-          "explain_vi": "An toàn cho bạn, nhưng đồng nghiệp có thể cũng nhận được email đó. Hãy báo cho IT nữa.",
-          "better": "It's probably phishing. I won't click it, and I'll report it to IT.",
-          "next": "secrets"
+          "text": "I didn't click it. I hovered over the link first, and it went to a strange website. So I deleted it.",
+          "score": 22,
+          "explain_vi": "Rê chuột kiểm tra link là thói quen rất tốt. Lần sau nhớ báo cáo cho IT nữa nhé.",
+          "next": "test"
         },
         {
-          "text": "I'll click it, but I won't type my password.",
-          "score": 5,
-          "explain_vi": "Chỉ cần bấm vào link lạ cũng đã có thể nguy hiểm. Đừng bấm!",
-          "better": "I won't click it. The link looks suspicious, so I'll report it to IT.",
+          "text": "I clicked and typed my password. It said \"Error\". So it's fine?",
+          "score": 3,
+          "explain_vi": "Trang báo lỗi sau khi bạn nhập mật khẩu chính là dấu hiệu bị lừa. Phải đổi mật khẩu ngay và báo IT!",
+          "better": "No, it looked suspicious. The sender had an extra \"s\" in the address. I reported it as phishing.",
           "retry": true
         }
       ]
     },
     {
-      "id": "secrets",
-      "npcLine": "Correct. Now the second thing. I found this in your pull request: api_key = \"live_8f3k...\". In the code. On GitHub. ...Explain. Slowly. I'm tired.",
-      "npcLine_vi": "Đúng. Giờ chuyện thứ hai. Anh tìm thấy cái này trong pull request của em: api_key = \"live_8f3k...\". Trong code. Trên GitHub. ...Giải thích đi. Chậm thôi. Anh mệt.",
-      "guide_vi": "Credentials = thông tin đăng nhập, khóa truy cập. Không bao giờ để trong code. Nếu đã lỡ đẩy lên, coi như khóa đã bị leak (rò rỉ): phải tạo khóa mới, không chỉ xóa dòng code.",
+      "id": "test",
+      "npcLine": "Good. That email was me. Phishing test. 40% of the office clicked. Jin clicked twice. ...Second question. Yesterday someone pasted an API key in #dev. A real one. Was it you?",
+      "npcLine_vi": "Tốt. Email đó là của mình. Bài kiểm tra phishing. 40% văn phòng đã bấm. Jin bấm hai lần. ...Câu hỏi thứ hai. Hôm qua có người dán một API key vào kênh #dev. Key thật. Có phải bạn không?",
+      "guide_vi": "Credentials = thông tin đăng nhập (mật khẩu, key). Leak = rò rỉ. Key đã lộ thì xóa tin nhắn là chưa đủ: phải đổi key mới (rotate).",
       "choices": [
         {
-          "text": "Sorry, my mistake. Credentials should never be in the code. The key may have leaked, so please create a new one. I'll move it to an environment variable.",
+          "text": "Yes, sorry, that was me. I deleted the message, but should we rotate the key? I'll never paste credentials in Slack again.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Nhận lỗi, hiểu nguyên tắc, và biết cách xử lý triệt để (khóa cũ đã lộ thì phải thay). Suga sẽ được ngủ tiếp.",
+          "explain_vi": "Thành thật nhận lỗi, biết xóa tin nhắn là chưa đủ, và hứa thay đổi thói quen. Đây là cách xử lý rò rỉ đúng.",
           "next": "end"
         },
         {
-          "text": "I'll delete that line in my next commit.",
-          "score": 12,
-          "explain_vi": "Chưa đủ: khóa vẫn còn trong lịch sử Git. Phải coi như đã bị lộ và tạo khóa mới.",
-          "better": "I'll remove the key and ask for a new one, because it may have leaked.",
+          "text": "Not me, but I saw it. A deleted message can still leak, so should we rotate the key and tell the owner?",
+          "score": 22,
+          "explain_vi": "Không phải lỗi của bạn nhưng vẫn quan tâm đến an toàn chung. Rất tốt.",
           "next": "end"
         },
         {
-          "text": "It's fine, the repo is private... I think.",
-          "score": 4,
-          "explain_vi": "\"I think\" và bảo mật không đi cùng nhau. Repo private vẫn có thể bị lộ.",
-          "better": "Sorry, credentials should never be in the code. I'll remove it and ask for a new key.",
+          "text": "Maybe. But I deleted it, so nobody saw it.",
+          "score": 3,
+          "explain_vi": "Tin nhắn có thể đã được đọc, chụp, hoặc lưu trong thông báo điện thoại. Key phải được đổi.",
+          "better": "Yes, sorry, that was me. I deleted it, but should we rotate the key?",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Good. New key, environment variable, done. You just saved me a weekend of incident calls. In return, please never wake me up. That's my only security policy. ...Zzz.",
-      "npcLine_vi": "Tốt. Khóa mới, biến môi trường, xong. Em vừa cứu anh khỏi một cuối tuần nghe điện thoại xử lý sự cố. Đổi lại, làm ơn đừng bao giờ đánh thức anh. Đó là chính sách bảo mật duy nhất của anh. ...Zzz.",
-      "guide_vi": "Bảo mật là trách nhiệm của tất cả mọi người, không chỉ IT. Hai quy tắc: không bấm link đáng ngờ, không để credentials trong code.",
+      "npcLine": "Already rotated. I never sleep. Okay, I sleep. Just not when keys leak. ...Now go away, I'm writing next month's test. Subject: \"Free cookies from Bank\". Everyone will click. Even me.",
+      "npcLine_vi": "Đổi rồi. Mình không bao giờ ngủ. Thôi được, mình có ngủ. Chỉ là không ngủ khi key bị lộ. ...Giờ đi đi, mình đang viết bài kiểm tra tháng sau. Tiêu đề: \"Bánh quy miễn phí từ Bank\". Ai cũng sẽ bấm. Kể cả mình.",
+      "guide_vi": "Bảo mật hằng ngày: kiểm tra người gửi, rê chuột xem link trước khi bấm, báo cáo email lừa đảo, không bao giờ dán mật khẩu hay key vào chat.",
       "end": true
     }
   ]
