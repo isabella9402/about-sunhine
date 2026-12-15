@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import {
-  DIRS, PROPS, T, drawClock, drawPainting, drawFloorTile, drawKanban, drawMarker,
+  DIRS, PROPS, T, drawClock, drawPainting, drawWorldClocks, drawWorldMap, drawFloorTile, drawKanban, drawMarker,
   drawNeon, drawPoster, outlineRegion, drawSign, drawWall, drawWindow, type Dir,
 } from './art';
 import { CHIBI, CHIBI_WALK, chibiFrame, chibiPal, chibiSheet } from './chibi';
@@ -205,6 +205,8 @@ export class OfficeScene extends Phaser.Scene {
         else if (d.kind === 'window') drawWindow(c, d.x, d.w);
         else if (d.kind === 'kanban') drawKanban(c, d.x);
         else if (d.kind === 'painting') drawPainting(c, d.x, d.w);
+        else if (d.kind === 'worldclocks') drawWorldClocks(c, d.x);
+        else if (d.kind === 'worldmap') drawWorldMap(c, d.x, d.w);
         else drawClock(c, d.x);
       }
       // ánh sáng & bóng: bóng dưới chân tường, gờ chuyển phòng, vệt nắng từ cửa sổ

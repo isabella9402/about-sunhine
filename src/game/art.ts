@@ -334,6 +334,9 @@ const FONT: Record<string, string> = {
   R: '110101110101101', S: '011100010001110', T: '111010010010010', U: '101101101101111',
   W: '101101111111101', Y: '101101010010010', ' ': '000000000000000',
   J: '001001001101010', V: '101101101101010', X: '101101010101101', Z: '111001010100111',
+  '0': '111101101101111', '1': '010110010010111', '2': '110001010100111', '3': '110001010001110',
+  '4': '101101111001001', '5': '111100110001110', '6': '011100111101111', '7': '111001010010010',
+  '8': '111101111101111', '9': '111101111001110', ':': '000010000010000',
   '.': '000000000000010', '-': '000000111000000', '!': '010010010000010',
 };
 export function pixelText(c: Ctx, text: string, x: number, y: number, col: string) {
@@ -663,6 +666,54 @@ export function drawClock(c: Ctx, x: number) {
   rect(c, x + 5, 15, 1, 1, '#9a93ad');
   rect(c, x + 5, 9, 1, 4, '#2a2238');
   rect(c, x + 5, 12, 3, 1, '#e63946');
+}
+
+
+/** Hàng đồng hồ múi giờ của các văn phòng/khách hàng toàn cầu */
+export const WORLD_CITIES: [string, number][] = [['HCM', 0], ['SEL', 2], ['TYO', 2], ['LDN', -7], ['NYC', -12]];
+export function drawWorldClocks(c: Ctx, x: number) {
+  WORLD_CITIES.forEach(([city, off], i) => {
+    const cx = x + i * 14;
+    drawClock(c, cx + 2);
+    // kim giờ xoay theo múi giờ (8 hướng)
+    const h = ((((9 + off) % 12) + 12) % 12);
+    const dirs: [number, number][] = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+    const [dx, dy] = dirs[Math.round(h / 1.5) % 8];
+    rect(c, cx + 7 + dx, 12 + dy, 1, 1, '#2a2238');
+    rect(c, cx + 7 + dx * 2, 12 + dy * 2, 1, 1, '#2a2238');
+    pixelText(c, city, cx + 1, 18, i === 0 ? '#e63946' : '#3b3254');
+  });
+}
+export const worldClocksWidth = () => WORLD_CITIES.length * 14;
+
+/** Bản đồ thế giới có ghim các văn phòng và đường bay nối về HCM */
+export function drawWorldMap(c: Ctx, x: number, w: number) {
+  rect(c, x - 2, 4, w + 4, 19, '#2a2448');
+  rect(c, x, 6, w, 15, '#1f3a5f');
+  for (let i = 0; i < w; i += 4) rect(c, x + i, 6, 1, 15, 'rgba(255,255,255,.06)');
+  const land = '#5fc9a8';
+  const blob = (bx: number, by: number, bw: number, bh: number) => {
+    for (let j = 0; j < bh; j++)
+      for (let i = 0; i < bw; i++)
+        if (hash(x + bx + i, by + j, 77) < 0.8 || (i > 0 && j > 0 && i < bw - 1 && j < bh - 1)) rect(c, x + bx + i, 6 + by + j, 1, 1, land);
+  };
+  const sx = w / 48;
+  blob(Math.round(3 * sx), 2, Math.round(9 * sx), 5); // Bắc Mỹ
+  blob(Math.round(9 * sx), 8, Math.round(4 * sx), 6); // Nam Mỹ
+  blob(Math.round(19 * sx), 2, Math.round(6 * sx), 4); // châu Âu
+  blob(Math.round(20 * sx), 7, Math.round(6 * sx), 6); // châu Phi
+  blob(Math.round(26 * sx), 1, Math.round(14 * sx), 7); // châu Á
+  blob(Math.round(38 * sx), 10, Math.round(6 * sx), 3); // Úc
+  const pins: [number, number, string][] = [[34, 6, '#ffd166'], [6, 4, '#ff6f91'], [21, 3, '#ff6f91'], [38, 4, '#ff6f91'], [40, 11, '#ff6f91']];
+  const [hx, hy] = [Math.round(pins[0][0] * sx), pins[0][1]];
+  for (const [px0, py, col] of pins.slice(1)) {
+    const px = Math.round(px0 * sx);
+    const n = Math.max(Math.abs(px - hx), Math.abs(py - hy));
+    for (let k = 1; k < n; k += 2) rect(c, x + Math.round(hx + ((px - hx) * k) / n), 6 + Math.round(hy + ((py - hy) * k) / n) - 1, 1, 1, 'rgba(255,255,255,.55)');
+    rect(c, x + px, 6 + py, 1, 1, col);
+  }
+  rect(c, x + hx - 1, 6 + hy - 1, 3, 3, '#ffd166');
+  rect(c, x + hx, 6 + hy, 1, 1, '#e63946');
 }
 
 /* ------------------------------------------------------------------ */
@@ -1649,6 +1700,109 @@ export const PROPS: Record<string, PropArt> = {
       c.fillRect(6, 0, 4, 18);
       rect(c, 6, 0, 1, 18, '#c5ced8');
       rect(c, 9, 0, 1, 18, '#8f9cab');
+    },
+  },
+  whiteboard: {
+    w: 32, h: 30,
+    draw: (c) => {
+      // bảng trắng trên chân có bánh xe: sticky note retro + biểu đồ burndown
+      rect(c, 0, 0, 32, 20, '#9aa3b5');
+      rect(c, 1, 1, 30, 18, '#ffffff');
+      rect(c, 1, 1, 30, 1, '#eef1f7');
+      pixelText(c, 'RETRO', 3, 3, '#3b6fd8');
+      const notes = ['#ffd166', '#ff8fab', '#84dcc6', '#b69cff', '#ffd166', '#7ee8fa'];
+      notes.forEach((col, i) => rect(c, 3 + (i % 3) * 5, 10 + Math.floor(i / 3) * 4, 4, 3, col));
+      for (let i = 0; i < 6; i++) rect(c, 24 + i, 9 + Math.floor(i * 1.1), 1, 1, '#e63946');
+      rect(c, 23, 16, 7, 1, '#3b3254');
+      rect(c, 23, 9, 1, 8, '#3b3254');
+      rect(c, 2, 19, 28, 2, '#7a8296');
+      rect(c, 5, 21, 2, 7, '#7a8296');
+      rect(c, 25, 21, 2, 7, '#7a8296');
+      rect(c, 2, 28, 8, 1, '#4a4458');
+      rect(c, 22, 28, 8, 1, '#4a4458');
+      rect(c, 2, 29, 2, 1, '#2a2438');
+      rect(c, 8, 29, 2, 1, '#2a2438');
+      rect(c, 22, 29, 2, 1, '#2a2438');
+      rect(c, 28, 29, 2, 1, '#2a2438');
+    },
+  },
+  foosball: {
+    w: 32, h: 20,
+    draw: (c) => {
+      block(c, 0, 2, 32, 11, 4, '#3f9d55', '#2b5d8a');
+      rect(c, 1, 3, 30, 1, '#55b765');
+      rect(c, 15, 3, 1, 9, '#ffffff');
+      rect(c, 0, 6, 1, 3, '#ffffff');
+      rect(c, 31, 6, 1, 3, '#ffffff');
+      for (let k = 0; k < 4; k++) {
+        const rx = 5 + k * 7;
+        rect(c, rx, 0, 1, 15, '#c9ced8');
+        for (let j = 0; j < 3; j++) rect(c, rx - 1, 4 + j * 3, 3, 2, k % 2 ? '#e63946' : '#ffd166');
+      }
+      rect(c, 17, 7, 2, 2, '#ffffff');
+      rect(c, 2, 17, 3, 3, '#1e3a5c');
+      rect(c, 27, 17, 3, 3, '#1e3a5c');
+    },
+  },
+  bikeRack: {
+    w: 32, h: 18,
+    draw: (c) => {
+      // xe đạp gấp + xe scooter điện của dân công nghệ
+      const wheel = (cx: number, cy: number) => {
+        for (let a = 0; a < 16; a++) rect(c, cx + Math.round(Math.cos((a * Math.PI) / 8) * 4), cy + Math.round(Math.sin((a * Math.PI) / 8) * 4), 1, 1, '#2a2438');
+        rect(c, cx, cy, 1, 1, '#9aa3b5');
+      };
+      wheel(5, 12);
+      wheel(16, 12);
+      rect(c, 5, 8, 11, 1, '#ff6f91');
+      rect(c, 9, 5, 1, 7, '#ff6f91');
+      rect(c, 7, 4, 4, 1, '#2a2438');
+      rect(c, 15, 4, 1, 8, '#ff6f91');
+      rect(c, 14, 3, 3, 1, '#2a2438');
+      rect(c, 21, 15, 10, 2, '#4a4458');
+      rect(c, 22, 14, 8, 1, '#7ee8fa');
+      rect(c, 29, 2, 1, 13, '#4a4458');
+      rect(c, 27, 1, 5, 1, '#2a2438');
+      rect(c, 21, 16, 2, 2, '#2a2438');
+      rect(c, 29, 16, 2, 2, '#2a2438');
+    },
+  },
+  flagStand: {
+    w: 32, h: 22,
+    draw: (c) => {
+      // bàn trưng bày cờ các nước khách hàng / chi nhánh
+      block(c, 0, 12, 32, 5, 4, '#f4f1ea', '#c9c1b2');
+      const flags: ((x: number, y: number) => void)[] = [
+        (x, y) => { rect(c, x, y, 5, 4, '#da251d'); rect(c, x + 2, y + 1, 1, 2, '#ffde00'); rect(c, x + 1, y + 2, 3, 1, '#ffde00'); },
+        (x, y) => { rect(c, x, y, 5, 4, '#ffffff'); rect(c, x + 2, y + 1, 2, 2, '#bc002d'); },
+        (x, y) => { rect(c, x, y, 5, 4, '#ffffff'); rect(c, x + 2, y + 1, 1, 1, '#cd2e3a'); rect(c, x + 2, y + 2, 1, 1, '#0047a0'); },
+        (x, y) => { for (let j = 0; j < 4; j++) rect(c, x, y + j, 5, 1, j % 2 ? '#ffffff' : '#b22234'); rect(c, x, y, 2, 2, '#3c3b6e'); },
+        (x, y) => { rect(c, x, y, 5, 2, '#ef3340'); rect(c, x, y + 2, 5, 2, '#ffffff'); rect(c, x, y, 1, 1, '#ffffff'); },
+        (x, y) => { rect(c, x, y, 5, 4, '#012169'); rect(c, x + 2, y, 1, 4, '#c8102e'); rect(c, x, y + 1, 5, 1, '#c8102e'); },
+      ];
+      flags.forEach((f, i) => {
+        const fx = 1 + i * 5;
+        rect(c, fx, 3 + (i % 2), 1, 10 - (i % 2), '#7a6a4a');
+        f(fx + 1, 3 + (i % 2));
+      });
+    },
+  },
+  helloBoard: {
+    w: 48, h: 30,
+    draw: (c) => {
+      // bảng neon chào khách bằng nhiều thứ tiếng
+      rect(c, 0, 0, 48, 26, '#231d3a');
+      rect(c, 1, 1, 46, 24, '#2c2450');
+      const lines: [string, string][] = [['HELLO', '#ff4d9d'], ['XIN CHAO', '#ffd166'], ['ANNYEONG', '#7ee8fa'], ['KONNICHIWA', '#84dcc6']];
+      lines.forEach(([t, col], i) => {
+        const tx = Math.round((48 - pixelTextWidth(t)) / 2);
+        c.globalAlpha = 0.35;
+        pixelText(c, t, tx, 3 + i * 6 - 1, col);
+        c.globalAlpha = 1;
+        pixelText(c, t, tx, 3 + i * 6, col);
+      });
+      rect(c, 6, 26, 2, 4, '#4a4458');
+      rect(c, 40, 26, 2, 4, '#4a4458');
     },
   },
   sofa: {

@@ -1,5 +1,5 @@
 // Bố cục đồ trang trí trên tường (tọa độ pixel). Tách ra để kiểm tra không chồng lên nhau.
-import { T, pixelTextWidth } from './art';
+import { T, pixelTextWidth, worldClocksWidth } from './art';
 
 export type Decor =
   | { kind: 'sign'; cx: number; text: string; bg: string; fg?: string }
@@ -8,6 +8,8 @@ export type Decor =
   | { kind: 'window'; x: number; w: number }
   | { kind: 'kanban'; x: number }
   | { kind: 'clock'; x: number }
+  | { kind: 'worldclocks'; x: number }
+  | { kind: 'worldmap'; x: number; w: number }
   | { kind: 'painting'; x: number; w: number };
 
 export const WALL_DECOR: Decor[] = [
@@ -15,12 +17,10 @@ export const WALL_DECOR: Decor[] = [
   { kind: 'window', x: 88, w: 32 },
   { kind: 'neon', cx: 168, text: 'SUNSHINE', col: '#ff4d9d' },
   { kind: 'kanban', x: 200 },
-  { kind: 'clock', x: 262 },
-  { kind: 'window', x: 284, w: 36 },
-  { kind: 'poster', x: 336, text: 'SHIP IT', bg: '#2b2d42', fg: '#84dcc6' },
-  { kind: 'window', x: 384, w: 32 },
-  { kind: 'poster', x: 432, text: 'TEAM UP', bg: '#ff6f91', fg: '#fff4e0' },
-  { kind: 'window', x: 468, w: 24 },
+  { kind: 'worldclocks', x: 258 },
+  { kind: 'poster', x: 334, text: 'SHIP IT', bg: '#2b2d42', fg: '#84dcc6' },
+  { kind: 'window', x: 376, w: 32 },
+  { kind: 'worldmap', x: 420, w: 52 },
   { kind: 'sign', cx: 503, text: 'CEO', bg: '#c99a2e', fg: '#3a2410' },
   { kind: 'painting', x: 570, w: 36 },
   { kind: 'window', x: 612, w: 24 },
@@ -49,6 +49,10 @@ export function decorSpan(d: Decor): [number, number] {
       return [d.x, d.x + 52];
     case 'clock':
       return [d.x, d.x + 10];
+    case 'worldclocks':
+      return [d.x, d.x + worldClocksWidth()];
+    case 'worldmap':
+      return [d.x - 2, d.x + d.w + 2];
     case 'painting':
       return [d.x - 2, d.x + d.w + 2];
   }

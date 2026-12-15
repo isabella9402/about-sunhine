@@ -63,9 +63,9 @@ export const AREAS: Area[] = [
   { name: 'Open Space', name_vi: 'Khu làm việc chung', x: 9, y: 2, w: 22, h: 16 },
   { name: 'CEO Office', name_vi: 'Phòng CEO', x: 32, y: 2, w: 8, h: 8 },
   { name: 'IT Helpdesk', name_vi: 'Hỗ trợ kỹ thuật & phòng server', x: 32, y: 11, w: 8, h: 8 },
-  { name: 'Library', name_vi: 'Thư viện & phòng gọi điện', x: 0, y: 10, w: 8, h: 8 },
+  { name: 'Focus Room', name_vi: 'Phòng tập trung & bốt gọi điện', x: 0, y: 10, w: 8, h: 8 },
   { name: 'Pantry', name_vi: 'Phòng ăn uống', x: 0, y: 19, w: 10, h: 9 },
-  { name: 'Chill Zone', name_vi: 'Khu thư giãn', x: 11, y: 19, w: 12, h: 5 },
+  { name: 'Game Zone', name_vi: 'Khu giải trí', x: 11, y: 19, w: 12, h: 5 },
   { name: 'Lobby', name_vi: 'Sảnh lễ tân', x: 11, y: 24, w: 12, h: 4 },
   { name: 'Meeting Rooms', name_vi: 'Phòng họp', x: 24, y: 20, w: 16, h: 8 },
 ];
@@ -162,6 +162,12 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'cabinet', x: 39, y: 16 },
   { art: 'cabinet', x: 39, y: 17 },
   { art: 'standDesk', x: 33, y: 17, fw: 2 },
+  // góc huddle/retro của team: bảng retro, bi lắc, chỗ để xe đạp & scooter
+  { art: 'whiteboard', x: 12, y: 16, fw: 2 },
+  { art: 'beanbagPink', x: 15, y: 17 },
+  { art: 'beanbagYellow', x: 16, y: 17 },
+  { art: 'foosball', x: 20, y: 16, fw: 2 },
+  { art: 'bikeRack', x: 27, y: 17, fw: 2 },
 
   // Phòng ăn uống (cửa ở x=10, y=22..23)
   ...vwall('wallV', 10, 19, 27, [22, 23]),
@@ -189,6 +195,8 @@ export const PROPS_LAYOUT: PropPlacement[] = [
 
   // Sảnh lễ tân
   { art: 'receptionDesk', x: 19, y: 25, fw: 4, counter: true },
+  { art: 'flagStand', x: 21, y: 24, fw: 2 },
+  { art: 'helloBoard', x: 12, y: 24, fw: 3 },
   { art: 'sofa', x: 11, y: 26, fw: 2 },
   { art: 'armchair', x: 13, y: 26 },
   { art: 'bigPlant', x: 19, y: 27 },
