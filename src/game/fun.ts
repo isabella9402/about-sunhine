@@ -37,6 +37,8 @@ export class OfficeFun {
   private bags = new Map<string, ShuffleBag<Line>>();
   private squashBag = new ShuffleBag(banter.squash);
   private bubbles: Phaser.GameObjects.Container[] = [];
+  /** đặt lại vị trí bong bóng mỗi khung hình (tránh bị HUD che) */
+  private placers = new Map<Phaser.GameObjects.Container, () => void>();
   private bug?: Phaser.GameObjects.Sprite;
   private bugAt: P | null = null;
   private squashed = 0;
@@ -55,6 +57,7 @@ export class OfficeFun {
   /** gọi mỗi khung hình */
   update() {
     if (this.o.blocked()) this.clearBubbles();
+    this.placers.forEach((place) => place());
     const p = this.o.playerTile();
     if (this.bug?.visible && this.bugAt && this.bugAt.x === p.x && this.bugAt.y === p.y) this.squash();
   }
@@ -117,8 +120,22 @@ export class OfficeFun {
     for (const t of [en, vi, who]) if (t) t.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
     // giữ bong bóng trong bản đồ
     const x = Phaser.Math.Clamp(s.sprite.x, bw / 2 + 2, this.o.grid.w * T - bw / 2 - 2);
-    const y = Math.max(bh + 6, s.sprite.y - CHAR_H - 1 - s.lift);
-    const c = this.scene.add.container(x, y, parts).setDepth(7000).setAlpha(0).setScale(0.6);
+    const c = this.scene.add.container(x, 0, parts).setDepth(7000).setAlpha(0).setScale(0.6);
+    const texts = [en, vi, who].filter((t): t is Phaser.GameObjects.Text => !!t).map((t) => ({ t, y: t.y }));
+    let flipped: boolean | null = null;
+    const place = () => {
+      const above = s.sprite.y - CHAR_H - 1 - s.lift;
+      // bong bóng mà vướng HUD (nút góc trên, thanh trạng thái) thì lật xuống dưới chân nhân vật
+      const flip = above - bh - 3 < Math.max(0, hudBottom(this.scene, x - bw / 2, x + bw / 2));
+      c.x = Phaser.Math.Clamp(s.sprite.x, bw / 2 + 2, this.o.grid.w * T - bw / 2 - 2);
+      c.y = flip ? s.sprite.y + 1 : above;
+      if (flip === flipped) return;
+      flipped = flip;
+      g.setScale(1, flip ? -1 : 1);
+      for (const { t, y } of texts) t.setY(flip ? y + bh + 6 : y);
+    };
+    place();
+    this.placers.set(c, place);
     this.bubbles.push(c);
     this.scene.tweens.add({ targets: c, alpha: 1, scale: 1, duration: 180, ease: 'Back.out' });
     this.scene.time.delayedCall(3600 + line.en.length * 25, () => this.dropBubble(c));
@@ -126,12 +143,14 @@ export class OfficeFun {
 
   private dropBubble(c: Phaser.GameObjects.Container) {
     if (!c.active) return;
+    this.placers.delete(c);
     this.scene.tweens.add({ targets: c, alpha: 0, y: c.y - 4, duration: 220, onComplete: () => c.destroy() });
     this.bubbles = this.bubbles.filter((b) => b !== c);
   }
 
   private clearBubbles() {
     this.bubbles.forEach((b) => b.destroy());
+    this.placers.clear();
     this.bubbles = [];
   }
 
@@ -207,4 +226,22 @@ export class OfficeFun {
     this.o.toast(`🐛 ${this.squashBag.next()} (${this.squashed})`);
     this.scene.time.delayedCall(7000, () => this.spawnBug());
   }
+}
+
+/** Mép dưới (toạ độ thế giới) của các khối HUD nằm đè lên khoảng x0..x1 của bản đồ; -Infinity nếu không có */
+function hudBottom(scene: Phaser.Scene, x0: number, x1: number): number {
+  if (typeof document === 'undefined') return -Infinity;
+  const cam = scene.cameras.main;
+  const canvas = scene.game.canvas.getBoundingClientRect();
+  const v = cam.worldView;
+  let bottom = -Infinity;
+  document.querySelectorAll('.player-card, .hud-buttons').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const l = v.x + (r.left - canvas.left) / cam.zoom;
+    const rr = v.x + (r.right - canvas.left) / cam.zoom;
+    if (rr < x0 || l > x1) return;
+    bottom = Math.max(bottom, v.y + (r.bottom - canvas.top) / cam.zoom);
+  });
+  return bottom;
 }
