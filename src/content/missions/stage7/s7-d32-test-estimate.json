@@ -1,0 +1,119 @@
+{
+  "id": "s7-d32-test-estimate",
+  "stage": 7,
+  "day": 32,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Plan time for performance testing",
+  "title_vi": "Lên thời gian cho kiểm thử hiệu năng",
+  "npc": "tomas",
+  "location": "open_space",
+  "requires": [
+    "s7-d32-estimation"
+  ],
+  "vocab": [
+    "allow-for",
+    "test-window",
+    "non-functional-testing"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hiii 👋 thank you for putting testing in the estimate!!! 🥹 first time in history. question: does the one week include performance testing? 400 stores on a Saturday morning = a lot of people checking their points",
+      "npcLine_vi": "chàooo 👋 cảm ơn vì đã đưa kiểm thử vào bản ước lượng!!! 🥹 lần đầu tiên trong lịch sử. câu hỏi: một tuần đó đã gồm kiểm thử hiệu năng chưa? 400 cửa hàng vào sáng thứ Bảy = rất nhiều người kiểm tra điểm cùng lúc",
+      "guide_vi": "Allow for = tính đến, chừa thời gian hoặc tiền cho việc gì. Non-functional testing = kiểm thử phi chức năng: hiệu năng, bảo mật, khả năng chịu tải.",
+      "choices": [
+        {
+          "text": "not yet, good catch. let's allow for non-functional testing too: performance and security. how many extra days would you need for a realistic load test?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thừa nhận thiếu sót, gọi đúng tên loại kiểm thử, và hỏi con số cụ thể. Tomás vui ra mặt.",
+          "next": "window"
+        },
+        {
+          "text": "great question. what would a 400-store Saturday look like in numbers? if you can estimate the peak, we can plan the test around it",
+          "score": 22,
+          "explain_vi": "Bắt đầu từ con số tải thực tế. Cách làm rất bài bản.",
+          "next": "window"
+        },
+        {
+          "text": "performance is fine, the app is small",
+          "score": 8,
+          "explain_vi": "App nhỏ, nhưng 400 cửa hàng vào cùng một sáng thứ Bảy thì không nhỏ chút nào.",
+          "better": "not yet, good catch. let's allow for non-functional testing too. how many extra days would you need?",
+          "next": "window"
+        },
+        {
+          "text": "we'll test it in production on Saturday 😎",
+          "score": 2,
+          "explain_vi": "Tomás gửi lại một biểu tượng 😱 và ba biểu tượng 🔥. Đây là cách thử tải tệ nhất.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "npcLine": "3 extra days. but staging is shared with another project. the only free test window is next Wednesday to Friday 😬",
+      "npcLine_vi": "thêm 3 ngày. nhưng staging dùng chung với một dự án khác. khung thời gian kiểm thử duy nhất còn trống là từ thứ Tư đến thứ Sáu tuần sau 😬",
+      "guide_vi": "Test window = khung thời gian dành cho kiểm thử. Tài nguyên dùng chung thì phải đặt sớm.",
+      "choices": [
+        {
+          "text": "then let's book that window today, before someone else does. I'll ask Daniel to reserve staging, and I'll update the plan to six and a half weeks",
+          "score": 25,
+          "explain_vi": "Hành động ngay, giao đúng người, và cập nhật kế hoạch tổng. Không để cơ hội trôi qua.",
+          "next": "fail"
+        },
+        {
+          "text": "could we run the load test at night, when staging is free? if not, let's book Wednesday to Friday and tell the other project early",
+          "score": 22,
+          "explain_vi": "Tìm phương án thay thế và vẫn lịch sự với dự án kia.",
+          "next": "fail"
+        },
+        {
+          "text": "we'll find time later",
+          "score": 8,
+          "explain_vi": "\"Để sau\" thường có nghĩa là không bao giờ, nhất là khi staging dùng chung.",
+          "better": "then let's book that window today, before someone else does. I'll ask Daniel to reserve staging",
+          "next": "fail"
+        }
+      ]
+    },
+    {
+      "id": "fail",
+      "npcLine": "booked ✅ one more thing... what do I do if the load test fails? do we still launch?",
+      "npcLine_vi": "đặt rồi ✅ còn một chuyện... nếu thử tải thất bại thì sao? mình vẫn ra mắt chứ?",
+      "choices": [
+        {
+          "text": "good question. let's agree a pass mark now: two-second response time at peak. if we miss it, we fix the bottleneck and re-test before launch",
+          "score": 25,
+          "explain_vi": "Đặt tiêu chí đạt rõ ràng từ trước, và có kế hoạch nếu không đạt. Không ai phải đoán.",
+          "next": "end"
+        },
+        {
+          "text": "if it fails, we decide together with Daniel. I'd rather move the date a few days than crash on a Saturday morning",
+          "score": 22,
+          "explain_vi": "Đặt chất lượng lên trước và quyết định cùng người có chuyên môn.",
+          "next": "end"
+        },
+        {
+          "text": "it won't fail, don't worry",
+          "score": 8,
+          "explain_vi": "Đó chính xác là câu người ta nói ngay trước khi nó thất bại.",
+          "better": "let's agree a pass mark now: two-second response time at peak. if we miss it, we fix and re-test",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "pass mark written in big letters on my monitor 📝 I named the load test 'Saturday Morning Chaos'. Jungkook says it sounds like a cartoon. it IS a cartoon. a scary one 👻",
+      "npcLine_vi": "đã ghi tiêu chí đạt chữ to trên màn hình 📝 mình đặt tên bài thử tải là 'Hỗn loạn sáng thứ Bảy'. Jungkook nói nghe như phim hoạt hình. nó CHÍNH LÀ phim hoạt hình. phim kinh dị 👻",
+      "end": true
+    }
+  ]
+}

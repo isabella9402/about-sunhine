@@ -1,0 +1,158 @@
+{
+  "id": "s7-d32-standup",
+  "stage": 7,
+  "day": 32,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up: estimation day",
+  "title_vi": "Stand-up: ngày ước lượng",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "velocity",
+    "overcommit",
+    "spillover"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "G'day! Estimation day, so today we all pretend we can see the future. 🔮 Yesterday, today, blockers. PM first, then the people who actually write code. Kidding! Mostly.",
+      "npcLine_vi": "Chào cả nhà! Hôm nay là ngày ước lượng, nên tất cả chúng ta sẽ giả vờ nhìn thấy tương lai. 🔮 Hôm qua, hôm nay, vướng mắc. PM trước, rồi đến những người thật sự viết code. Đùa thôi! Phần lớn là đùa.",
+      "guide_vi": "Velocity = tốc độ của team, số điểm (story points) làm xong trong một sprint. Dùng nó để kiểm tra ước lượng có thực tế không.",
+      "choices": [
+        {
+          "text": "Morning! Yesterday I finished the charter, and Bank signed it. Today I'm running the estimation session at ten, then the budget email. Blocker: I need last sprint's velocity from Jungkook.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đủ ba phần, có thành quả, có lịch, và vướng mắc nêu đích danh người có thể gỡ. Chuẩn.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Charter's signed, which Copter calls 'a historic moment'. Today: estimates at ten and the budget email after lunch. Could someone share last sprint's velocity before ten?",
+          "score": 22,
+          "explain_vi": "Tin vui có chút hài hước, lịch rõ ràng, nhờ vả lịch sự.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Yesterday, meetings. Today, meetings. Blockers: meetings.",
+          "score": 8,
+          "explain_vi": "Có thể đúng, nhưng team không biết gì thêm. Nói rõ cuộc họp nào và để làm gì.",
+          "better": "Yesterday I finished the charter, and Bank signed it. Today I'm running the estimation session at ten.",
+          "next": "jungkook"
+        },
+        {
+          "text": "I estimate today will take about a day.",
+          "score": 3,
+          "explain_vi": "Chính xác về mặt kỹ thuật. Vô dụng về mặt stand-up. 📅",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "jungkook",
+      "npcLine": "Jungkook: \"Velocity was thirty-two points. But careful: half of it was carry-over from the sprint before. Also, I committed us to forty this sprint. I don't know why. The coffee was strong.\"",
+      "npcLine_vi": "Jungkook: \"Velocity là ba mươi hai điểm. Nhưng cẩn thận: một nửa là việc tồn từ sprint trước. À, tôi đã nhận cho cả team bốn mươi điểm sprint này. Tôi không biết vì sao. Cà phê đậm quá.\"",
+      "guide_vi": "Overcommit = nhận nhiều việc hơn khả năng làm. Spillover = phần việc tràn sang sprint sau vì không làm kịp.",
+      "choices": [
+        {
+          "text": "Thanks, that helps. Forty against a velocity of thirty-two sounds like we're overcommitting. Could we pull two stories out today, so nothing spills over into next sprint?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "So cam kết với velocity bằng số liệu, và đề xuất hành động cụ thể. Không đổ lỗi cho cà phê.",
+          "next": "hana"
+        },
+        {
+          "text": "Strong coffee, strong ambition. Let's look at the forty after stand-up and see which stories could move without hurting the demo.",
+          "score": 22,
+          "explain_vi": "Nhẹ nhàng, hài hước, và hẹn xử lý sau buổi họp. Stand-up không bị kéo dài.",
+          "next": "hana"
+        },
+        {
+          "text": "Great, forty it is. More is better.",
+          "score": 8,
+          "explain_vi": "Nhận nhiều hơn khả năng là cách chắc chắn để có việc tồn sang sprint sau.",
+          "better": "Forty against a velocity of thirty-two sounds like we're overcommitting. Could we pull two stories out today?",
+          "next": "hana"
+        }
+      ]
+    },
+    {
+      "id": "hana",
+      "npcLine": "Hana: \"Yesterday I learned what velocity is. Today I'm confused about story points. Are they hours? Jungkook says 'kind of'. V says 'never'. I wrote both down.\"",
+      "npcLine_vi": "Hana: \"Hôm qua em học velocity là gì. Hôm nay em bối rối về story point. Nó có phải là giờ không ạ? Anh Jungkook nói 'kiểu vậy'. Anh V nói 'không bao giờ'. Em ghi cả hai.\"",
+      "choices": [
+        {
+          "text": "Great question, Hana. Story points measure size and complexity, not hours. Let's take fifteen minutes after lunch, and I'll show you with real tickets.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả lời ngắn gọn ngay, rồi hẹn giải thích kỹ hơn sau. Không làm stand-up thành lớp học.",
+          "next": "tomas"
+        },
+        {
+          "text": "V is right, but Jungkook isn't totally wrong. Shall we compare three old tickets together this afternoon? It'll click faster than a definition.",
+          "score": 22,
+          "explain_vi": "Không làm ai mất mặt, và chọn cách học bằng ví dụ thật. Hana thích.",
+          "next": "tomas"
+        },
+        {
+          "text": "Just guess. Everyone else does.",
+          "score": 8,
+          "explain_vi": "Có thể là sự thật đáng buồn, nhưng Hana cần hiểu cách làm đúng.",
+          "better": "Story points measure size and complexity, not hours. Let's take fifteen minutes after lunch.",
+          "next": "tomas"
+        }
+      ]
+    },
+    {
+      "id": "tomas",
+      "npcLine": "Tomás bursts in, holding a laptop like a tray of hot food. \"Sorry, sorry! Staging is down. I didn't touch anything. Well, I touched one thing. A button. A red button.\"",
+      "npcLine_vi": "Tomás xông vào, bưng laptop như bưng một khay đồ ăn nóng. \"Xin lỗi, xin lỗi! Staging sập rồi. Tôi không động vào gì cả. À, tôi có động vào một thứ. Một cái nút. Một cái nút đỏ.\"",
+      "guide_vi": "Sự cố giữa stand-up: cảm ơn người báo, giao việc và gọi đúng người, rồi hẹn xử lý sau. Không hỏi \"tại sao\" khi sự cố còn đang diễn ra.",
+      "choices": [
+        {
+          "text": "Thanks for flagging it, Tomás. Could you post what you clicked in the incident channel and ping Daniel? We'll finish here in two minutes, and I'll check in with you right after.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn người báo, giao việc cụ thể, gọi đúng người, và hẹn xử lý ngay sau buổi họp. Không đổ lỗi.",
+          "next": "end"
+        },
+        {
+          "text": "Okay, no blame. Is anyone blocked by staging right now? If not, let's finish stand-up and look at it together straight after.",
+          "score": 22,
+          "explain_vi": "Trấn an, đánh giá ảnh hưởng, rồi giữ nhịp buổi họp. Bình tĩnh.",
+          "next": "end"
+        },
+        {
+          "text": "Tomás, why would you press a red button?",
+          "score": 8,
+          "explain_vi": "Câu hỏi hợp lý, nhưng lúc này chỉ làm Tomás xấu hổ. Hãy xử lý sự cố trước, rút kinh nghiệm sau.",
+          "better": "Thanks for flagging it, Tomás. Could you post what you clicked in the incident channel and ping Daniel?",
+          "next": "end"
+        },
+        {
+          "text": "Let's all press the red button and see what happens.",
+          "score": 3,
+          "explain_vi": "Tomás trông rất hào hứng. Daniel thì không. 🔴",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Daniel's voice from the corridor: \"Staging's back. Tomás, the red button has 'DO NOT PRESS' written on it.\" Tomás: \"I thought it was a suggestion.\" J-Hope: \"Seven minutes. Velocity: excellent.\"",
+      "npcLine_vi": "Giọng Daniel từ ngoài hành lang: \"Staging chạy lại rồi. Tomás, cái nút đỏ có ghi 'KHÔNG ĐƯỢC BẤM' đấy.\" Tomás: \"Tôi tưởng đó chỉ là lời gợi ý.\" J-Hope: \"Bảy phút. Velocity: xuất sắc.\"",
+      "end": true
+    }
+  ]
+}

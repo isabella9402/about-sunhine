@@ -1,0 +1,229 @@
+{
+  "id": "s7-d33-change-request",
+  "stage": 7,
+  "day": 33,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Handle a big new feature request",
+  "title_vi": "Xử lý yêu cầu tính năng lớn phát sinh",
+  "npc": "mara",
+  "location": "meeting_room",
+  "vocab": [
+    "impact-analysis",
+    "triple-constraint",
+    "moving-target",
+    "non-starter"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Mara sits down, still holding her phone. \"Quick one. Well, quick-ish. My VP wants a referral feature: customers invite friends, both get bonus points. Same launch date, obviously. He's very excited. He's used the word 'viral' four times.\"",
+      "npcLine_vi": "Mara ngồi xuống, tay vẫn cầm điện thoại. \"Hỏi nhanh. À, hơi nhanh thôi. VP của tôi muốn tính năng giới thiệu bạn bè: khách mời bạn, cả hai được điểm thưởng. Vẫn ngày ra mắt cũ, tất nhiên. Anh ấy rất hào hứng. Anh ấy đã dùng chữ 'viral' bốn lần.\"",
+      "guide_vi": "Impact analysis = phân tích tác động của một thay đổi lên thời gian, chi phí, rủi ro. Đừng nói có hay không trước khi phân tích.",
+      "choices": [
+        {
+          "text": "It's a strong idea, and I can see why he's excited. Before I commit, could we do a quick impact analysis together: what it changes in time, cost and risk?",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Ghi nhận ý tưởng, không nói có hay không vội, và mời khách cùng phân tích tác động. Đúng cách xử lý yêu cầu thay đổi.",
+          "next": "impact"
+        },
+        {
+          "text": "Could I ask a few questions first? What problem does referral solve for him, and what happens if it arrives a month after launch?",
+          "score": 22,
+          "explain_vi": "Tìm hiểu nhu cầu thật phía sau yêu cầu. Thường chính câu trả lời sẽ mở ra phương án.",
+          "next": "why"
+        },
+        {
+          "text": "Sure, no problem. We'll add it.",
+          "score": 8,
+          "explain_vi": "Đồng ý thêm một tính năng lớn mà không đổi ngày, không đổi ngân sách, không hỏi team. Jungkook nghe thấy hết.",
+          "better": "It's a strong idea. Before I commit, could we do a quick impact analysis together: what it changes in time, cost and risk?",
+          "next": "yes"
+        },
+        {
+          "text": "Absolutely not. The charter is sacred.",
+          "score": 2,
+          "explain_vi": "Hiến chương là để quản lý thay đổi, không phải để cấm thay đổi. Và Mara là khách hàng. 📜",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "npcLine": "Mara: \"Honestly? Their biggest competitor launched referrals last month. The VP wants to say 'us too' at the April board meeting. After launch is... possible. If he hears a good reason.\"",
+      "npcLine_vi": "Mara: \"Nói thật nhé? Đối thủ lớn nhất của họ ra mắt tính năng giới thiệu tháng trước. VP muốn nói 'chúng tôi cũng có' ở cuộc họp hội đồng quản trị tháng Tư. Sau ngày ra mắt thì... cũng được. Nếu anh ấy nghe một lý do hợp lý.\"",
+      "choices": [
+        {
+          "text": "That helps a lot. So the real deadline is the board meeting, not launch day. Let's look at the impact, and see if referral could land just before April.",
+          "score": 25,
+          "explain_vi": "Phát hiện hạn chót thật sự nằm phía sau yêu cầu. Từ đây có rất nhiều phương án.",
+          "next": "impact"
+        },
+        {
+          "text": "Okay. So it's important. Let's see.",
+          "score": 10,
+          "explain_vi": "Bạn vừa nghe một thông tin quý: hạn thật là tháng Tư. Hãy dùng nó.",
+          "better": "So the real deadline is the board meeting, not launch day. Let's look at the impact.",
+          "next": "impact"
+        }
+      ]
+    },
+    {
+      "id": "yes",
+      "npcLine": "In the doorway, Jungkook drops his coffee cup. Not dramatically. Just sadly. Mara beams. \"Wonderful! So, same date, same budget?\"",
+      "npcLine_vi": "Ở cửa, Jungkook đánh rơi cốc cà phê. Không kịch tính. Chỉ buồn thôi. Mara rạng rỡ. \"Tuyệt vời! Vậy là cùng ngày, cùng ngân sách nhé?\"",
+      "choices": [
+        {
+          "text": "Let me take that back, sorry. I shouldn't agree before checking the impact. Could we look at time, cost and risk together first?",
+          "score": 25,
+          "explain_vi": "Rút lại lời hứa vội vàng ngay lập tức, trước khi nó thành cam kết. Dũng cảm và chuyên nghiệp.",
+          "next": "impact"
+        },
+        {
+          "text": "Um, probably? Let me ask the team.",
+          "score": 10,
+          "explain_vi": "\"Chắc là\" sẽ được Mara báo lại cho VP là \"có\". Hãy rút lại rõ ràng.",
+          "better": "Let me take that back, sorry. I shouldn't agree before checking the impact.",
+          "next": "impact"
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "npcLine": "Mara: \"Fine. Hit me with the impact.\" You open the plan. Referral needs a new points rule, invite links, fraud checks, and roughly three weeks of Jungkook's life.",
+      "npcLine_vi": "Mara: \"Được. Cho tôi xem tác động đi.\" Bạn mở kế hoạch. Tính năng giới thiệu cần một quy tắc tích điểm mới, đường link mời, kiểm tra gian lận, và khoảng ba tuần cuộc đời của Jungkook.",
+      "guide_vi": "Triple constraint = tam giác ràng buộc: phạm vi, thời gian, chi phí. Thay đổi một cạnh thì ít nhất một cạnh khác phải thay đổi theo.",
+      "choices": [
+        {
+          "text": "Here's the picture: referral adds about three weeks, mostly fraud checks. Scope, time and cost are linked, so if scope grows, the date moves, the budget grows, or something else comes out.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Đưa con số cụ thể và giải thích tam giác ràng buộc bằng ngôn ngữ đời thường. Mara hiểu ngay.",
+          "next": "options"
+        },
+        {
+          "text": "Referral adds roughly three weeks. That's the triple constraint: we can't add scope without moving time or cost. Would you like to see three options?",
+          "score": 22,
+          "explain_vi": "Gọi đúng tên khái niệm và chuyển ngay sang phương án.",
+          "next": "options"
+        },
+        {
+          "text": "It's a bit more work, but we'll try our best.",
+          "score": 8,
+          "explain_vi": "\"Cố gắng hết sức\" không phải là phân tích tác động. Mara cần con số để báo VP.",
+          "better": "Referral adds about three weeks. If scope grows, the date moves, the budget grows, or something else comes out.",
+          "next": "options"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "npcLine": "Mara taps her pen on the table. \"Options, then. Go on. But I should warn you: I hate every option with the word 'later' in it.\"",
+      "npcLine_vi": "Mara gõ bút xuống bàn. \"Vậy thì phương án. Nói đi. Nhưng tôi cảnh báo trước: tôi ghét mọi phương án có chữ 'để sau'.\"",
+      "choices": [
+        {
+          "text": "Three options. One: launch on time, referral three weeks later, still before April. Two: swap referral for order history. Three: move launch three weeks. I recommend one.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Ba phương án ngắn gọn, mỗi phương án một đánh đổi, và nói rõ đề xuất. Phương án một vẫn kịp hạn thật của VP.",
+          "next": "twist"
+        },
+        {
+          "text": "What if we trade? Referral comes in, and the order-history screen moves to phase two. Same date, same budget, and your VP gets his 'us too'.",
+          "score": 22,
+          "explain_vi": "Một phương án đổi chác rõ ràng, không có chữ \"để sau\" cho tính năng VP muốn.",
+          "next": "twist"
+        },
+        {
+          "text": "Option one: we work weekends.",
+          "score": 8,
+          "explain_vi": "Đó không phải phương án, đó là cách làm cả team kiệt sức trước ngày ra mắt.",
+          "better": "Three options. One: launch on time, referral three weeks later. Two: swap referral for order history. Three: move launch.",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Mara winces. \"Small problem. My VP has already posted about referrals on LinkedIn. With a date. Our launch date.\" She shows you the post. It has a rocket emoji and 312 likes.",
+      "npcLine_vi": "Mara nhăn mặt. \"Có một vấn đề nhỏ. VP của tôi đã đăng về tính năng giới thiệu trên LinkedIn rồi. Có ngày cụ thể. Ngày ra mắt của chúng ta.\" Cô ấy cho bạn xem bài đăng. Có một biểu tượng tên lửa và 312 lượt thích.",
+      "guide_vi": "Non-starter = điều không thể chấp nhận, không đáng bàn đến. Khi khách hàng đã lỡ hứa ra ngoài, hãy giúp họ điều chỉnh thông điệp thay vì hứa điều không thể.",
+      "choices": [
+        {
+          "text": "That's tricky, but it doesn't change the maths. Moving the launch is a non-starter, so could we help him update the post to 'referrals coming this spring'?",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Bình tĩnh, giữ nguyên sự thật về con số, và đưa ra cách giúp VP giữ thể diện. Rất ngoại giao.",
+          "next": "close"
+        },
+        {
+          "text": "Then option two might suit him best: referral replaces order history, and his post stays true. Would he accept launching without order history?",
+          "score": 22,
+          "explain_vi": "Chọn lại phương án phù hợp với ràng buộc mới, và hỏi điều kiện cần xác nhận.",
+          "next": "close"
+        },
+        {
+          "text": "Then we'll just have to make it happen.",
+          "score": 8,
+          "explain_vi": "Một bài đăng LinkedIn không làm Jungkook viết code nhanh hơn. Đây là lời hứa không có kế hoạch.",
+          "better": "That's tricky, but it doesn't change the maths. Could we help him update the post to 'referrals coming this spring'?",
+          "next": "close"
+        },
+        {
+          "text": "Can we unlike the post? All 312 likes?",
+          "score": 3,
+          "explain_vi": "Mara đã thử. Nó không hoạt động như vậy. 🚀",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "npcLine": "Mara sighs. \"Fine. I'll take it to my VP today. Just... please tell me the requirements won't keep changing.\" She pauses. \"I'm aware that I'm the one changing them.\"",
+      "npcLine_vi": "Mara thở dài. \"Được rồi. Tôi sẽ trình VP hôm nay. Chỉ là... làm ơn nói với tôi là yêu cầu sẽ không thay đổi liên tục nữa.\" Cô ấy dừng lại. \"Tôi biết chính tôi là người thay đổi chúng.\"",
+      "guide_vi": "Moving target = mục tiêu di động, thứ cứ thay đổi liên tục nên khó đạt được.",
+      "choices": [
+        {
+          "text": "I appreciate you saying that. Let's agree a simple rule: every new idea gets a one-page change request with its impact, so the scope stops being a moving target. Deal?",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Ghi nhận sự thẳng thắn của Mara, rồi đề xuất một quy trình đơn giản, không đổ lỗi. Từ nay thay đổi có đường đi rõ ràng.",
+          "next": "end"
+        },
+        {
+          "text": "Ideas are welcome, honestly. Could we review new requests once a week, together, instead of one by one? Then nothing surprises either of us.",
+          "score": 22,
+          "explain_vi": "Gom yêu cầu lại xem xét định kỳ. Giảm gián đoạn mà vẫn chào đón ý tưởng.",
+          "next": "end"
+        },
+        {
+          "text": "Yes, please stop changing them.",
+          "score": 8,
+          "explain_vi": "Mara đã tự nhận. Nói thêm câu này chỉ làm cô ấy mất mặt. Hãy đưa ra một quy trình.",
+          "better": "Let's agree a simple rule: every new idea gets a one-page change request with its impact.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Mara: \"Deal. One-page change requests.\" She types for a moment. \"There. I've just sent you the first one.\" Jungkook, from the doorway: \"She's very efficient.\" Mara: \"It's about the font.\"",
+      "npcLine_vi": "Mara: \"Chốt. Yêu cầu thay đổi một trang.\" Cô ấy gõ một lúc. \"Đây. Tôi vừa gửi bạn cái đầu tiên.\" Jungkook nói từ cửa: \"Cô ấy làm việc hiệu quả thật.\" Mara: \"Nó về phông chữ.\"",
+      "end": true
+    }
+  ]
+}

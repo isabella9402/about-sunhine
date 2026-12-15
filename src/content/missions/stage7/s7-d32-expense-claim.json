@@ -1,0 +1,121 @@
+{
+  "id": "s7-d32-expense-claim",
+  "stage": 7,
+  "day": 32,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Your expense claim (P'Bank has a question)",
+  "title": "Fix a mistake in your expense claim",
+  "title_vi": "Sửa lỗi trong đơn hoàn ứng chi phí",
+  "npc": "copter",
+  "location": "ceo_office",
+  "vocab": [
+    "expense-claim",
+    "reimburse",
+    "itemized"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nYour expense claim for the estimation workshop arrived: 40 cà phê sữa đá (25,000 each) and 2 plates of bánh bò. Total: 1,060,000 VND.\nP'Bank has one question: 'Why 40 coffees for 3 people?'\nI can't lie: I also want to know.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐơn hoàn ứng chi phí cho buổi ước lượng của bạn đã đến: 40 ly cà phê sữa đá (25.000 mỗi ly) và 2 đĩa bánh bò. Tổng: 1.060.000 VND.\nP'Bank có một câu hỏi: 'Sao 3 người lại uống 40 ly cà phê?'\nMình không biết nói dối: mình cũng muốn biết.\nThân,\nCopter",
+      "guide_vi": "Expense claim = đơn đề nghị hoàn ứng chi phí. Khi có sai sót trong tiền bạc: cảm ơn người phát hiện, nhận lỗi, đưa số đúng.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nThank you for catching that! It's a typo: 4 coffees, not 40. The correct total is 160,000 VND. I'll send an itemized claim with the receipt photo today.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Cảm ơn, nhận lỗi rõ ràng, đưa con số đúng và hứa gửi bản chi tiết. Trung thực và nhanh gọn.",
+          "next": "receipt"
+        },
+        {
+          "text": "Hi Copter,\nOh no, let me check the receipt... You're right to ask: it was 4 coffees. Could you send the claim back, so I can fix it?\nBest regards",
+          "score": 22,
+          "explain_vi": "Kiểm tra lại, nhận lỗi, và đề nghị sửa đúng quy trình.",
+          "next": "receipt"
+        },
+        {
+          "text": "Hi Copter,\nWe were very thirsty.\nBest regards",
+          "score": 8,
+          "explain_vi": "Mười ba ly mỗi người? Copter đã tra cứu: điều đó không an toàn. Hãy kiểm tra lại hóa đơn.",
+          "better": "Hi Copter,\nThank you for catching that! It's a typo: 4 coffees, not 40. The correct total is 160,000 VND.\nBest regards",
+          "next": "receipt"
+        },
+        {
+          "text": "Hi Copter,\nThe other 36 were for P'Bank. He just doesn't remember.\nBest regards",
+          "score": 3,
+          "explain_vi": "Copter đứng cạnh P'Bank cả ngày. Anh ấy biết chính xác P'Bank uống bao nhiêu ly. ☕",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "npcLine": "Hi,\nThank you! The receipt photo is slightly blurry. I can read 'cà phê' and something that might be a cat. Is it a cat?\nAlso, P'Bank says: 'Next time, invite me. I'd reimburse faster.'\nCopter",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn! Ảnh hóa đơn hơi mờ. Mình đọc được chữ 'cà phê' và một thứ có vẻ là con mèo. Có phải con mèo không?\nÀ, P'Bank nói: 'Lần sau mời tôi. Tôi sẽ hoàn tiền nhanh hơn.'\nCopter",
+      "guide_vi": "Reimburse = hoàn trả tiền đã chi.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nIt's the coffee lady's cat, Mochi. I'll ask her for a clearer receipt tomorrow morning. And please tell P'Bank he's invited next time.\nBest regards",
+          "score": 25,
+          "explain_vi": "Trả lời câu hỏi, giải quyết vấn đề hóa đơn, và đáp lời sếp một cách vui vẻ.",
+          "next": "policy"
+        },
+        {
+          "text": "Hi Copter,\nSorry about that. I'll scan the receipt properly this afternoon, without the cat. Would a PDF work?\nBest regards",
+          "score": 22,
+          "explain_vi": "Xin lỗi và đưa giải pháp cụ thể, hỏi định dạng phù hợp.",
+          "next": "policy"
+        },
+        {
+          "text": "Hi Copter,\nJust approve it, you can see it's coffee.\nBest regards",
+          "score": 8,
+          "explain_vi": "Copter không duyệt thứ anh ấy không đọc được. Anh ấy không biết nói dối, kể cả trên giấy tờ.",
+          "better": "Hi Copter,\nSorry about that. I'll ask for a clearer receipt tomorrow morning.\nBest regards",
+          "next": "policy"
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "npcLine": "Hi,\nLast thing: claims over 500,000 need a manager's signature. Yours is now under 500,000, thanks to the typo fix. P'Bank is strangely disappointed. He'd prepared a speech.\nCopter",
+      "npcLine_vi": "Chào bạn,\nViệc cuối: đơn trên 500.000 cần chữ ký của quản lý. Đơn của bạn giờ dưới 500.000, nhờ sửa lỗi đánh máy. P'Bank thất vọng một cách kỳ lạ. Anh ấy đã chuẩn bị một bài phát biểu.\nCopter",
+      "guide_vi": "Itemized = được liệt kê chi tiết từng khoản.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nPlease thank him for the speech he didn't give. From now on, I'll check every claim twice before I submit it, so you don't have to.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Hài hước nhẹ nhàng và cam kết thay đổi cụ thể. Copter sẽ quý bạn hơn.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nThanks for your patience with this one. I've learned my lesson: itemize first, submit second.\nBest regards",
+          "score": 22,
+          "explain_vi": "Cảm ơn và rút kinh nghiệm ngắn gọn.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nGreat, so nobody needs to check it.\nBest regards",
+          "score": 8,
+          "explain_vi": "Dưới hạn mức vẫn cần được kiểm tra. Copter kiểm tra mọi thứ, hai lần.",
+          "better": "Hi Copter,\nFrom now on, I'll check every claim twice before I submit it, so you don't have to.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nReimbursed: 160,000 VND, paid on Friday. I've filed the cat photo under 'Evidence, feline'.\nP'Bank gave the speech anyway. To me. It lasted eleven minutes.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐã hoàn tiền: 160.000 VND, chuyển vào thứ Sáu. Mình đã lưu ảnh con mèo vào mục 'Bằng chứng, loài mèo'.\nP'Bank vẫn đọc bài phát biểu. Cho mình nghe. Nó kéo dài mười một phút.\nThân,\nCopter",
+      "end": true
+    }
+  ]
+}

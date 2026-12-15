@@ -1,0 +1,143 @@
+{
+  "id": "s7-d33-side-door",
+  "stage": 7,
+  "day": 33,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Stop a change sneaking in through the side door",
+  "title_vi": "Chặn thay đổi lén lút đi cửa sau",
+  "npc": "jimin",
+  "location": "open_space",
+  "requires": [
+    "s7-d33-change-request"
+  ],
+  "vocab": [
+    "change-control",
+    "proper-channels",
+    "paper-trail"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey 😇 small thing. Mara messaged me directly: 'can you make the points balance bigger and gold? quick one'. it's 20 min of work. should I just do it? I love gold ✨",
+      "npcLine_vi": "chào 😇 chuyện nhỏ thôi. Mara nhắn riêng cho mình: 'bạn làm số điểm to hơn và màu vàng kim được không? nhanh thôi'. mất 20 phút. mình cứ làm luôn nhé? mình mê màu vàng kim ✨",
+      "guide_vi": "Change control = quy trình kiểm soát thay đổi. Thay đổi nhỏ cũng nên đi qua quy trình, để mọi người cùng biết và đánh giá tác động.",
+      "choices": [
+        {
+          "text": "thanks for checking first! it sounds small, but let's run it through change control: could you ask Mara to send a change request? then Linh can check it against the design system",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn vì đã hỏi, giải thích vì sao thay đổi nhỏ cũng cần quy trình, và chỉ rõ bước tiếp theo.",
+          "next": "reply"
+        },
+        {
+          "text": "good instinct to ask. what else would 'bigger and gold' affect? if it touches other screens, it's not really 20 minutes",
+          "score": 22,
+          "explain_vi": "Giúp Jimin tự nhận ra tác động lan rộng của một thay đổi \"nhỏ\".",
+          "next": "reply"
+        },
+        {
+          "text": "sure, just do it, it's small",
+          "score": 8,
+          "explain_vi": "Thay đổi nhỏ đi cửa sau hôm nay, mười thay đổi nhỏ đi cửa sau tuần sau.",
+          "better": "thanks for checking! it sounds small, but let's run it through change control: could you ask Mara to send a change request?",
+          "next": "done"
+        },
+        {
+          "text": "make it bigger, gold, AND spinning 💫",
+          "score": 3,
+          "explain_vi": "Jimin đã mở Figma. Làm ơn đừng. Linh sẽ ngất. 🌀",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "npcLine": "done ✨ ...oh. Linh just asked why the balance is gold. she says gold on white fails the contrast check. and now Mara wants the button gold too. and the header 😬",
+      "npcLine_vi": "xong ✨ ...ôi. Linh vừa hỏi sao số điểm lại màu vàng kim. cô ấy nói vàng trên nền trắng không đạt kiểm tra độ tương phản. và giờ Mara muốn cả nút cũng vàng. cả header nữa 😬",
+      "choices": [
+        {
+          "text": "my mistake, that one's on me. let's roll it back for now and send all three ideas through a change request, so Linh can review them properly",
+          "score": 25,
+          "explain_vi": "Nhận lỗi về mình thay vì để Jimin chịu, hoàn tác, và đưa về đúng quy trình.",
+          "next": "reply"
+        },
+        {
+          "text": "just make everything gold then",
+          "score": 10,
+          "explain_vi": "Ba thay đổi không qua ai duyệt, và một vấn đề khả năng tiếp cận. Hãy dừng lại và đi đúng quy trình.",
+          "better": "my mistake. let's roll it back for now and send all three ideas through a change request",
+          "next": "reply"
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "npcLine": "ok I asked her. she replied: 'it's 20 minutes, why so formal? 🙄'. I don't know what to say. she's the client 😰",
+      "npcLine_vi": "ok mình đã hỏi cô ấy. cô ấy trả lời: 'có 20 phút thôi, sao phải trịnh trọng thế? 🙄'. mình không biết nói gì. cô ấy là khách hàng 😰",
+      "guide_vi": "Go through the proper channels = đi đúng kênh, đúng quy trình. Paper trail = dấu vết giấy tờ, bằng chứng bằng văn bản về ai yêu cầu gì, khi nào.",
+      "choices": [
+        {
+          "text": "totally understandable. I'll reply to her myself, so you're not stuck in the middle. small changes are welcome, they just go through proper channels, so we keep a paper trail",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "client": 1
+          },
+          "explain_vi": "Đứng ra che chắn cho đồng đội, và giải thích quy trình cho khách hàng thay vì để dev tự xoay xở.",
+          "next": "result"
+        },
+        {
+          "text": "you don't need to handle that. forward me her message, and I'll explain the process. you were right to ask",
+          "score": 22,
+          "explain_vi": "Nhận việc khó về mình và khen Jimin đã làm đúng.",
+          "next": "result"
+        },
+        {
+          "text": "tell her she's not allowed to do that",
+          "score": 8,
+          "explain_vi": "Bắt dev nói \"không\" với khách hàng là việc của PM chứ không phải của Jimin.",
+          "better": "I'll reply to her myself, so you're not stuck in the middle. small changes just go through proper channels",
+          "next": "result"
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "npcLine": "you're a lifesaver 🙏 Mara just replied to your message: 'fair enough. change request sent.' it's one page. it has 3 shades of gold attached",
+      "npcLine_vi": "bạn cứu mình rồi 🙏 Mara vừa trả lời tin của bạn: 'cũng hợp lý. đã gửi yêu cầu thay đổi.' nó dài một trang. có đính kèm 3 sắc độ vàng kim",
+      "choices": [
+        {
+          "text": "perfect, that's exactly how it should work. let's review the three golds with Linh tomorrow and decide together. and thanks again for flagging it",
+          "score": 25,
+          "explain_vi": "Khẳng định quy trình vừa chạy đúng, hẹn xem xét cùng đúng người, và cảm ơn Jimin lần nữa.",
+          "next": "end"
+        },
+        {
+          "text": "great. could you estimate it properly now, including the contrast check? then I'll add it to Friday's review",
+          "score": 22,
+          "explain_vi": "Ước lượng đầy đủ, kể cả phần kiểm tra khả năng tiếp cận. Chuẩn quy trình.",
+          "next": "end"
+        },
+        {
+          "text": "ok, now you can do it",
+          "score": 8,
+          "explain_vi": "Chưa ai đánh giá, chưa ai duyệt. Yêu cầu thay đổi không có nghĩa là tự động được làm.",
+          "better": "perfect. let's review the three golds with Linh tomorrow and decide together",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "estimate done: 20 min of work + 2 hours of arguing about gold 😂 Linh has already made a mood board. it's called 'Golden Hour (Pending Approval)'",
+      "npcLine_vi": "ước lượng xong: 20 phút làm + 2 tiếng tranh luận về màu vàng kim 😂 Linh đã làm sẵn một bảng cảm hứng. tên là 'Giờ Vàng (Đang chờ duyệt)'",
+      "end": true
+    }
+  ]
+}

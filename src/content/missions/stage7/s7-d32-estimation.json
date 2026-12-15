@@ -1,0 +1,221 @@
+{
+  "id": "s7-d32-estimation",
+  "stage": 7,
+  "day": 32,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Run a realistic estimation session",
+  "title_vi": "Điều phối buổi ước lượng thực tế",
+  "npc": "jungkook",
+  "location": "meeting_room",
+  "vocab": [
+    "three-point-estimate",
+    "best-case-scenario",
+    "wishful-thinking",
+    "confidence-level"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "A whiteboard, three markers and a plate of bánh bò. Jungkook: \"The points engine? Easy. Two weeks.\" Tomás: \"Does that include testing?\" Jungkook: \"...Two weeks of coding.\" Tomás quietly writes '2?' on the board.",
+      "npcLine_vi": "Một tấm bảng trắng, ba cây bút và một đĩa bánh bò. Jungkook: \"Bộ máy tính điểm à? Dễ. Hai tuần.\" Tomás: \"Đã gồm kiểm thử chưa?\" Jungkook: \"...Hai tuần viết code.\" Tomás lặng lẽ viết '2?' lên bảng.",
+      "guide_vi": "Three-point estimate = ước lượng ba điểm: lạc quan, khả dĩ nhất, bi quan. Best-case scenario = kịch bản tốt nhất. Con số đầu tiên của dev thường là kịch bản tốt nhất.",
+      "choices": [
+        {
+          "text": "Two weeks sounds like the best-case scenario. Could we do a three-point estimate? Best case, most likely and worst case, with testing included. Then we'll see the real range.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Gọi đúng tên con số lạc quan, đề xuất phương pháp rõ ràng, và nhớ đến kiểm thử. Không ai bị chê.",
+          "next": "threep"
+        },
+        {
+          "text": "Before we put a number down, what's inside 'the points engine'? Could you walk me through the main pieces?",
+          "score": 22,
+          "explain_vi": "Chia nhỏ công việc trước khi ước lượng. Ước lượng từng phần luôn chính xác hơn.",
+          "next": "pieces"
+        },
+        {
+          "text": "Two weeks, great. I'll tell Mara.",
+          "score": 8,
+          "explain_vi": "Báo cho khách hàng một con số chưa có kiểm thử và chưa ai kiểm tra. Tomás làm rơi bút.",
+          "better": "Two weeks sounds like the best-case scenario. Could we do a three-point estimate, with testing included?",
+          "next": "mara"
+        },
+        {
+          "text": "Let's say one week, to motivate everyone.",
+          "score": 3,
+          "explain_vi": "Cắt đôi ước lượng không làm code nhanh hơn. Chỉ làm team mất niềm tin vào PM. 📉",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "pieces",
+      "npcLine": "Jungkook: \"Earning rules, a balance service, and an API for the app. Oh, and it has to talk to the stores' till system.\" Tomás: \"The till system from 2009?\" Jungkook, very quietly: \"The till system from 2009.\"",
+      "npcLine_vi": "Jungkook: \"Quy tắc tích điểm, một dịch vụ số dư, và một API cho app. À, nó còn phải nói chuyện với hệ thống máy tính tiền của các cửa hàng.\" Tomás: \"Cái hệ thống máy tính tiền từ năm 2009 ấy à?\" Jungkook, rất khẽ: \"Cái hệ thống từ năm 2009.\"",
+      "choices": [
+        {
+          "text": "That integration sounds like the biggest unknown. Let's do a three-point estimate for each piece, with testing included, and give the 2009 till system extra attention.",
+          "score": 25,
+          "explain_vi": "Chỉ ra ẩn số lớn nhất và ước lượng từng phần. Rất có phương pháp.",
+          "next": "threep"
+        },
+        {
+          "text": "Okay, so still two weeks?",
+          "score": 10,
+          "explain_vi": "Vừa phát hiện một hệ thống mười mấy năm tuổi, con số không thể giữ nguyên.",
+          "better": "That integration sounds like the biggest unknown. Let's do a three-point estimate for each piece.",
+          "next": "threep"
+        }
+      ]
+    },
+    {
+      "id": "mara",
+      "npcLine": "Tomás: \"Before you tell Mara... last time someone said 'two weeks', it took seven. Jungkook was there.\" Jungkook: \"I was there. I was the someone.\"",
+      "npcLine_vi": "Tomás: \"Trước khi báo Mara... lần trước có người nói 'hai tuần', cuối cùng mất bảy tuần. Jungkook có mặt lúc đó.\" Jungkook: \"Tôi có mặt. Tôi chính là người đó.\"",
+      "guide_vi": "Wishful thinking = mơ tưởng, tin vào điều mình muốn thay vì điều có bằng chứng.",
+      "choices": [
+        {
+          "text": "Fair warning, thank you. Let's not hand Mara wishful thinking. Could we do a three-point estimate, with testing included, before I promise anything?",
+          "score": 25,
+          "explain_vi": "Nghe cảnh báo, rút lại, và đề xuất cách làm đúng. Biết sửa sai nhanh.",
+          "next": "threep"
+        },
+        {
+          "text": "Let's just add a bit of buffer, then.",
+          "score": 10,
+          "explain_vi": "Cộng thêm \"một chút\" mà không biết rủi ro ở đâu vẫn là đoán mò.",
+          "better": "Let's not hand Mara wishful thinking. Could we do a three-point estimate, with testing included?",
+          "next": "threep"
+        }
+      ]
+    },
+    {
+      "id": "threep",
+      "npcLine": "Jungkook draws three columns. \"Fine. Best case, two weeks. Most likely, four. Worst case, if the till system fights back, nine.\" Tomás: \"Plus a week of testing. Real testing. Not 'it works on my machine' testing.\"",
+      "npcLine_vi": "Jungkook vẽ ba cột. \"Được. Tốt nhất, hai tuần. Khả dĩ nhất, bốn. Tệ nhất, nếu hệ thống máy tính tiền chống cự, chín.\" Tomás: \"Cộng thêm một tuần kiểm thử. Kiểm thử thật. Không phải kiểu 'trên máy tôi chạy được'.\"",
+      "guide_vi": "Ước lượng ba điểm (PERT): (lạc quan + 4 × khả dĩ + bi quan) / 6. Ở đây: (2 + 16 + 9) / 6 ≈ 4,5 tuần, cộng 1 tuần kiểm thử.",
+      "choices": [
+        {
+          "text": "Thank you, that's honest. Using the weighted average, that's about four and a half weeks, plus one for testing. So roughly five and a half. Do you both feel confident in that?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tính đúng công thức (2 + 4×4 + 9) / 6 ≈ 4,5, cộng kiểm thử, và hỏi lại mức tự tin của team. Rất chuyên nghiệp.",
+          "next": "twist"
+        },
+        {
+          "text": "So the range is two to nine weeks. What would we need to learn this week to shrink that range?",
+          "score": 22,
+          "explain_vi": "Thay vì chọn bừa một con số, tìm cách giảm độ bất định. Tư duy rất tốt.",
+          "next": "twist"
+        },
+        {
+          "text": "Let's go with the best case. Positive thinking!",
+          "score": 8,
+          "explain_vi": "Kịch bản tốt nhất chỉ xảy ra khi mọi thứ hoàn hảo, kể cả cái máy tính tiền năm 2009.",
+          "better": "Using the weighted average, that's about four and a half weeks, plus one for testing.",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Copter's head appears at the door. \"Sorry to interrupt. P'Bank asked me to tell you: he already told Mara 'about a month'. He said it 'felt right'.\" Jungkook stares at the ceiling. Tomás eats a bánh bò in silence.",
+      "npcLine_vi": "Đầu Copter ló vào cửa. \"Xin lỗi đã làm phiền. P'Bank nhờ mình báo: anh ấy đã nói với Mara là 'khoảng một tháng'. Anh ấy bảo nghe 'có vẻ đúng'.\" Jungkook nhìn chằm chằm lên trần nhà. Tomás lặng lẽ ăn một cái bánh bò.",
+      "guide_vi": "Confidence level = mức độ tự tin (thường tính theo phần trăm). Đẩy lại con số quá lạc quan của sếp bằng dữ liệu, không bằng cảm xúc.",
+      "choices": [
+        {
+          "text": "Thanks, Copter. A month is within our range, but only at about a fifty percent confidence level. I'll speak to P'Bank today, with the numbers, before Mara plans around it.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Không chê sếp, đưa ra số liệu và mức tự tin, và hành động trước khi khách hàng lên kế hoạch theo con số sai.",
+          "next": "plan"
+        },
+        {
+          "text": "Could you ask P'Bank for ten minutes this afternoon? I'd like to show him the range before Mara hears 'a month' twice.",
+          "score": 22,
+          "explain_vi": "Xin gặp sếp sớm, có lý do rõ ràng. Copter sẽ xếp lịch ngay.",
+          "next": "plan"
+        },
+        {
+          "text": "Then a month it is. Jungkook, work faster.",
+          "score": 8,
+          "explain_vi": "Bạn vừa đẩy áp lực từ sếp xuống team, thay vì bảo vệ ước lượng của họ.",
+          "better": "A month is within our range, but only at about a fifty percent confidence level. I'll speak to P'Bank today.",
+          "next": "pressure"
+        },
+        {
+          "text": "Tell P'Bank feelings are not an estimating technique. In those words.",
+          "score": 3,
+          "explain_vi": "Đúng, nhưng Copter sẽ chuyển lời nguyên văn. Anh ấy không biết nói dối. 😬",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "pressure",
+      "npcLine": "Jungkook puts his marker down. \"I can work faster. I can't make a till system from 2009 faster.\" Tomás: \"And I can't test something that isn't finished.\"",
+      "npcLine_vi": "Jungkook đặt bút xuống. \"Tôi có thể làm nhanh hơn. Tôi không thể làm cái máy tính tiền năm 2009 chạy nhanh hơn.\" Tomás: \"Và tôi không thể kiểm thử thứ chưa làm xong.\"",
+      "choices": [
+        {
+          "text": "You're right, I'm sorry. That was me passing the pressure down. Let me take the range to P'Bank instead, and we'll protect the date properly.",
+          "score": 25,
+          "explain_vi": "Xin lỗi thẳng thắn và nhận lại vai trò của PM: che chắn cho team.",
+          "next": "plan"
+        },
+        {
+          "text": "Okay, maybe five weeks, then.",
+          "score": 10,
+          "explain_vi": "Đúng hướng, nhưng vẫn chưa giải quyết chuyện Mara đã nghe \"một tháng\".",
+          "better": "You're right, I'm sorry. Let me take the range to P'Bank instead.",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "Jungkook: \"So what do we tell P'Bank? He'll want one number, not three.\" Tomás: \"And he'll want it smaller.\"",
+      "npcLine_vi": "Jungkook: \"Vậy mình nói gì với P'Bank? Anh ấy sẽ muốn một con số, không phải ba.\" Tomás: \"Và anh ấy sẽ muốn nó nhỏ hơn.\"",
+      "choices": [
+        {
+          "text": "We give him one committed number, six weeks, and a target of five. We start with the till integration, so if it fights back, we know in week one.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Một cam kết, một mục tiêu, và xử lý rủi ro lớn nhất trước. Sếp có con số, team có đường lui.",
+          "next": "end"
+        },
+        {
+          "text": "Let's give him five and a half weeks as our estimate, and explain the risk in one sentence: the till system. He likes short reasons.",
+          "score": 22,
+          "explain_vi": "Một con số kèm một lý do ngắn gọn. Hợp với phong cách của Bank.",
+          "next": "end"
+        },
+        {
+          "text": "Let's just tell him a month and hope.",
+          "score": 8,
+          "explain_vi": "Hy vọng không phải kế hoạch. Và Copter sẽ ghi lại con số đó.",
+          "better": "We give him one committed number, six weeks, and a target of five.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Jungkook writes '6 weeks (target: 5)' and draws a small sword next to 'till system'. Tomás: \"I've never seen an estimate with testing in it. I'm emotional.\" He takes the last bánh bò. Nobody stops him.",
+      "npcLine_vi": "Jungkook viết '6 tuần (mục tiêu: 5)' và vẽ một thanh kiếm nhỏ cạnh chữ 'máy tính tiền'. Tomás: \"Tôi chưa bao giờ thấy một bản ước lượng có cả kiểm thử. Tôi xúc động quá.\" Anh ấy lấy cái bánh bò cuối cùng. Không ai cản.",
+      "end": true
+    }
+  ]
+}

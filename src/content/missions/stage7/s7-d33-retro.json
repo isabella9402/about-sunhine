@@ -1,0 +1,122 @@
+{
+  "id": "s7-d33-retro",
+  "stage": 7,
+  "day": 33,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Run a blameless retrospective",
+  "title_vi": "Điều phối buổi retro không đổ lỗi",
+  "npc": "v",
+  "location": "meeting_room",
+  "vocab": [
+    "psychological-safety",
+    "start-stop-continue",
+    "finger-pointing"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Sticky notes everywhere. V has drawn Kevin the bug on the whiteboard. Jungkook sits in the corner with his arms crossed. V: \"Retro time! Last sprint: staging went down, we overcommitted, and somebody pressed a red button. Tomás is already apologising, and we haven't started.\"",
+      "npcLine_vi": "Giấy nhớ khắp nơi. V đã vẽ con bug Kevin lên bảng trắng. Jungkook ngồi ở góc, khoanh tay. V: \"Đến giờ retro! Sprint trước: staging sập, team nhận quá nhiều việc, và có người bấm một cái nút đỏ. Tomás đã bắt đầu xin lỗi, dù bọn mình chưa bắt đầu.\"",
+      "guide_vi": "Start, stop, continue = khung retro: bắt đầu làm gì, ngừng làm gì, tiếp tục làm gì. Retro không đổ lỗi: nói về quy trình, không nói về con người.",
+      "choices": [
+        {
+          "text": "Thanks, everyone. One rule before we start: this retro is blameless. We look at the process, not at people. Let's use start, stop, continue. Who'd like to go first?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đặt luật chơi an toàn ngay từ đầu, có khung thảo luận rõ ràng, và mời mọi người lên tiếng.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Tomás, no apologies needed. Red buttons should be harder to press. Let's go round the room: one thing that went well, one thing to change.",
+          "score": 22,
+          "explain_vi": "Gỡ áp lực cho Tomás bằng cách chuyển trọng tâm sang hệ thống, rồi để ai cũng có lượt.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Let's find out whose fault the staging problem was.",
+          "score": 8,
+          "explain_vi": "Tìm người có lỗi làm mọi người im lặng, và lần sau không ai dám báo sự cố nữa.",
+          "better": "One rule before we start: this retro is blameless. We look at the process, not at people.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Let's start with Tomás. Tomás, explain yourself.",
+          "score": 2,
+          "explain_vi": "Tomás đang lặng lẽ trốn sau tấm bảng. Đây là cách giết chết một buổi retro. 😰",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "jungkook",
+      "npcLine": "Jungkook uncrosses one arm. \"Fine. Stop: committing to forty points because the coffee was strong. That was me. Start: someone checks our commitment against velocity.\" He looks at you. \"Someone like the PM.\"",
+      "npcLine_vi": "Jungkook bỏ một tay ra. \"Được. Ngừng: nhận bốn mươi điểm chỉ vì cà phê đậm. Là tôi đấy. Bắt đầu: có người so sánh cam kết với velocity.\" Anh ấy nhìn bạn. \"Một người như PM chẳng hạn.\"",
+      "choices": [
+        {
+          "text": "That's fair, and thank you for saying it openly. I'll check our commitment against velocity in every planning. Can we write that down as an action, with my name on it?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn sự thẳng thắn, nhận phần việc của mình, và biến nó thành hành động có người phụ trách. Làm gương.",
+          "next": "tomas"
+        },
+        {
+          "text": "Agreed. Let's make it a team habit: if our commitment is more than ten percent over velocity, we stop and discuss.",
+          "score": 22,
+          "explain_vi": "Biến bài học thành quy tắc chung của cả team. Rất thực tế.",
+          "next": "tomas"
+        },
+        {
+          "text": "Yes, that was your mistake, Jungkook.",
+          "score": 8,
+          "explain_vi": "Jungkook vừa tự nhận lỗi. Nhấn mạnh thêm chỉ làm anh ấy khoanh tay lại.",
+          "better": "That's fair, and thank you for saying it openly. I'll check our commitment against velocity in every planning.",
+          "next": "tomas"
+        }
+      ]
+    },
+    {
+      "id": "tomas",
+      "npcLine": "Tomás raises his hand. \"Continue: Daniel fixing things fast. Stop: red buttons that look like 'click me' buttons. I'm saying that for everyone. Not for me. Mostly for me.\" The room laughs. V looks at you to see what you'll say.",
+      "npcLine_vi": "Tomás giơ tay. \"Tiếp tục: Daniel sửa mọi thứ thật nhanh. Ngừng: những cái nút đỏ trông như nút 'bấm vào tôi'. Tôi nói vì mọi người. Không phải vì tôi. Chủ yếu là vì tôi.\" Cả phòng bật cười. V nhìn bạn xem bạn sẽ nói gì.",
+      "guide_vi": "Psychological safety = an toàn tâm lý, khi mọi người dám nói thật mà không sợ bị trách. Finger-pointing = chỉ tay đổ lỗi.",
+      "choices": [
+        {
+          "text": "Thank you, Tomás, that's exactly the honesty that makes retros work. Let's ask Daniel to add a confirmation step to that button. No finger-pointing, just a better button.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Khen sự dũng cảm, sửa hệ thống thay vì trách người. Đây là an toàn tâm lý trong thực tế.",
+          "next": "end"
+        },
+        {
+          "text": "Great example: the problem is the button, not the person. Daniel, could you own that fix this sprint?",
+          "score": 22,
+          "explain_vi": "Tách vấn đề khỏi con người, và giao hành động cho người phù hợp.",
+          "next": "end"
+        },
+        {
+          "text": "Maybe just don't press buttons, Tomás.",
+          "score": 8,
+          "explain_vi": "Mọi người lại im lặng. Lần sau Tomás sẽ không kể gì nữa, và đó mới là rủi ro thật.",
+          "better": "Thank you, Tomás. Let's ask Daniel to add a confirmation step to that button. No finger-pointing.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "V adds a sticky note: \"Kevin approves this retro.\" Three actions, three owners, zero tears. Tomás: \"I feel safe. I feel psychologically safe.\" Jungkook uncrosses his other arm. For him, that's a standing ovation.",
+      "npcLine_vi": "V dán thêm một tờ giấy nhớ: \"Kevin duyệt buổi retro này.\" Ba hành động, ba người phụ trách, không giọt nước mắt nào. Tomás: \"Tôi thấy an toàn. Tôi thấy an toàn về mặt tâm lý.\" Jungkook bỏ nốt tay kia ra. Với anh ấy, đó là một tràng vỗ tay đứng.",
+      "end": true
+    }
+  ]
+}
