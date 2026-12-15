@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "talk",
   "title": "Read the small print of a cloud contract",
-  "title_vi": "Đọc kỹ điều khoản nhỏ trong hợp đồng cloud",
+  "title_vi": "Đọc kỹ chữ nhỏ trong hợp đồng cloud",
   "npc": "daniel",
   "location": "open_space",
   "vocab": [
@@ -19,8 +19,9 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Daniel has a 40-page PDF open on two monitors. \"The cloud vendor sent the hosting contract for Lotus. Their sales guy said 'it's standard'. In my experience, 'standard' is where things hide. Want to read the small print with me?\"",
-      "npcLine_vi": "Daniel mở một file PDF 40 trang trên hai màn hình. \"Nhà cung cấp cloud gửi hợp đồng hosting cho Lotus. Anh chàng sales nói 'hợp đồng tiêu chuẩn thôi'. Theo kinh nghiệm của tôi, 'tiêu chuẩn' là chỗ mọi thứ ẩn nấp. Đọc điều khoản nhỏ cùng tôi không?\"",
+      "npcLine": "Daniel has a 40-page PDF open on two monitors and a third monitor showing the vendor's pricing page. \"The cloud vendor sent the hosting contract for Lotus. Their sales guy said 'it's standard, just sign by Friday'. In my experience, 'standard' is where things hide. Read the small print with me?\"",
+      "npcLine_vi": "Daniel mở một file PDF 40 trang trên hai màn hình, màn hình thứ ba là trang bảng giá của nhà cung cấp. \"Bên cloud gửi hợp đồng hosting cho Lotus. Anh sales bảo 'hợp đồng tiêu chuẩn thôi, ký trước thứ Sáu nhé'. Theo kinh nghiệm của mình, 'tiêu chuẩn' là chỗ mọi thứ ẩn nấp. Đọc chữ nhỏ cùng mình không?\"",
+      "guide_vi": "Ba điều khoản PM nên đọc trong hợp đồng nhà cung cấp: termination clause (điều khoản chấm dứt), egress fee (phí chuyển dữ liệu ra ngoài), liability cap (mức trần bồi thường).",
       "choices": [
         {
           "text": "Definitely. Let's check three things: how we leave, what leaving costs, and what they pay if they go down. Where's the termination clause?",
@@ -28,62 +29,62 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Có khung đọc hợp đồng rõ ràng: rời đi thế nào, tốn bao nhiêu, họ bồi thường gì. Daniel ấn tượng.",
+          "explain_vi": "Có khung đọc hợp đồng rõ ràng: rời đi thế nào, tốn bao nhiêu, họ bồi thường gì. Daniel gật gù.",
           "next": "termination"
         },
         {
           "text": "Yes, please. Which sections worry you most? Let's start there and skim the rest.",
           "score": 22,
-          "explain_vi": "Tận dụng chuyên môn của Daniel để tập trung vào phần quan trọng. Hiệu quả.",
+          "explain_vi": "Tận dụng kinh nghiệm của chuyên gia để đọc có trọng tâm. Hiệu quả.",
           "next": "termination"
         },
         {
           "text": "If it's standard, let's just sign.",
           "score": 8,
-          "explain_vi": "\"Tiêu chuẩn\" theo lời người bán là lý do để đọc kỹ hơn, không phải để ký nhanh hơn.",
-          "better": "Definitely. Let's check how we leave, what leaving costs, and what they pay if they go down.",
+          "explain_vi": "Daniel vừa nói \"tiêu chuẩn\" là chỗ mọi thứ ẩn nấp. Và anh ấy đã dùng dấu ngoặc kép bằng tay.",
+          "better": "Let's check three things: how we leave, what leaving costs, and what they pay if they go down.",
           "next": "termination"
         },
         {
           "text": "Let's print it and use it as a mousepad.",
           "score": 3,
-          "explain_vi": "Bốn mươi trang thì êm thật, nhưng Bank sẽ không vui khi hóa đơn đến. 🖱️",
+          "explain_vi": "Bốn mươi trang thì đúng là đủ dày. Nhưng Bank sẽ hỏi ai đã ký. 🖱️",
+          "better": "Let's check the termination clause first.",
           "retry": true
         }
       ]
     },
     {
       "id": "termination",
-      "npcLine": "Daniel: \"Section 14, the termination clause. We can leave with ninety days' notice. Fine. But 14.3 says moving our data out costs nine cents per gigabyte. We'll have two hundred terabytes by next year.\"",
-      "npcLine_vi": "Daniel: \"Mục 14, điều khoản chấm dứt hợp đồng. Mình có thể rời đi nếu báo trước chín mươi ngày. Ổn. Nhưng mục 14.3 nói chuyển dữ liệu ra ngoài tốn chín xu mỗi gigabyte. Đến năm sau mình sẽ có hai trăm terabyte.\"",
-      "guide_vi": "Termination clause = điều khoản chấm dứt hợp đồng. Egress fee = phí chuyển dữ liệu ra khỏi nền tảng cloud, chi phí ẩn khi muốn rời đi.",
+      "npcLine": "Daniel: \"Section 14, termination. We can leave with ninety days' notice. Fine. But 14.3 says moving our data out costs nine cents per gigabyte. We'll have two hundred terabytes by next year. The sales guy called that 'a small detail'.\"",
+      "npcLine_vi": "Daniel: \"Mục 14, chấm dứt hợp đồng. Mình có thể rời đi, báo trước chín mươi ngày. Ổn. Nhưng 14.3 ghi là chuyển dữ liệu ra ngoài tốn chín xu mỗi gigabyte. Năm sau mình sẽ có hai trăm terabyte. Anh sales gọi đó là 'chi tiết nhỏ'.\"",
+      "guide_vi": "Tính nhanh: 200 TB ≈ 200.000 GB × 0,09 USD ≈ 18.000 USD chỉ để mang dữ liệu của chính mình đi. Đó là cái giá ẩn của việc rời đi (vendor lock-in).",
       "choices": [
         {
           "text": "So leaving would cost us around eighteen thousand dollars in egress fees. Could we ask them to waive egress fees if we terminate, or at least cap them?",
           "score": 25,
-          "explain_vi": "Tính ra con số cụ thể và đề xuất điều kiện đàm phán rõ ràng. Rất sắc sảo.",
+          "explain_vi": "Tính ra con số cụ thể và đưa ra yêu cầu đàm phán rõ ràng. Daniel ghi lại ngay.",
           "next": "liability"
         },
         {
           "text": "That's a hidden exit cost. Let's flag it for P'Bank and ask the vendor for a better rate before we sign.",
           "score": 22,
-          "explain_vi": "Nhận ra chi phí ẩn, báo sếp và đàm phán trước khi ký.",
+          "explain_vi": "Nhận diện chi phí ẩn và báo đúng người ra quyết định. Tốt.",
           "next": "liability"
         },
         {
           "text": "We'll never leave, so it doesn't matter.",
           "score": 8,
-          "explain_vi": "Ai cũng nghĩ vậy cho đến khi nhà cung cấp tăng giá gấp đôi.",
-          "better": "So leaving would cost us around eighteen thousand dollars in egress fees. Could we ask them to waive them?",
+          "explain_vi": "Câu này ai cũng nói trước khi phải rời đi. Đó chính là lý do phí rời đi cao như vậy.",
+          "better": "So leaving would cost us around eighteen thousand dollars. Could we ask them to waive or cap egress fees?",
           "next": "liability"
         }
       ]
     },
     {
       "id": "liability",
-      "npcLine": "Daniel scrolls. And scrolls. \"And here's my favourite. Section 22, their liability cap. If they lose our data, they pay us back one month of fees. One month. For losing everything.\"",
-      "npcLine_vi": "Daniel cuộn xuống. Cuộn nữa. \"Và đây là phần tôi thích nhất. Mục 22, mức trần trách nhiệm của họ. Nếu họ làm mất dữ liệu của mình, họ trả lại một tháng phí. Một tháng. Cho việc làm mất mọi thứ.\"",
-      "guide_vi": "Liability cap = mức trần trách nhiệm bồi thường. Với dữ liệu khách hàng, mức trần quá thấp là rủi ro lớn.",
+      "npcLine": "Daniel scrolls. And scrolls. \"And my favourite. Section 22, liability cap. If they lose our data, they pay us back one month of fees. One month. For losing everything. Their uptime promise is 99.9%. Their refund promise is 0.1% of my sanity.\"",
+      "npcLine_vi": "Daniel cuộn. Cuộn mãi. \"Và đây là phần mình thích nhất. Mục 22, mức trần bồi thường. Nếu họ làm mất dữ liệu của mình, họ hoàn lại một tháng phí. Một tháng. Cho việc mất tất cả. Cam kết uptime của họ là 99,9%. Cam kết bồi thường của họ là 0,1% sự tỉnh táo của mình.\"",
       "choices": [
         {
           "text": "That's not acceptable for customer data. Let's ask for a higher liability cap, at least twelve months of fees, and keep our own backups anyway.",
@@ -91,28 +92,28 @@
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Từ chối điều khoản bất hợp lý, đưa ra đề xuất cụ thể, và vẫn có phương án tự bảo vệ.",
+          "explain_vi": "Đặt ranh giới rõ, có con số đàm phán, và vẫn tự bảo vệ bằng backup riêng. Rất thực tế.",
           "next": "end"
         },
         {
-          "text": "Could we ask legal to review sections 14 and 22 before Friday? I'll send the vendor our two questions today, so we don't lose time.",
+          "text": "Could we ask legal to review sections 14 and 22 before Friday? I'll send the vendor our questions today, so we don't lose time.",
           "score": 22,
-          "explain_vi": "Đưa đúng chuyên gia vào và không để mất thời gian. Rất PM.",
+          "explain_vi": "Nhờ pháp chế đúng lúc và không để hạn thứ Sáu ép mình ký vội.",
           "next": "end"
         },
         {
           "text": "One month is better than nothing.",
           "score": 8,
-          "explain_vi": "Với dữ liệu của bốn trăm cửa hàng, một tháng phí gần như là không có gì.",
-          "better": "That's not acceptable for customer data. Let's ask for a higher liability cap, at least twelve months of fees.",
+          "explain_vi": "Một tháng phí cho dữ liệu của 400 cửa hàng? Mara sẽ không đồng ý, và Bank cũng vậy.",
+          "better": "Let's ask for a higher liability cap, at least twelve months of fees, and keep our own backups anyway.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Daniel: \"I'll draft the email. Subject: 'A few small questions'. There are eleven questions.\" He cracks his knuckles. \"It's not DNS this time. It's the contract. It's always the contract.\"",
-      "npcLine_vi": "Daniel: \"Tôi sẽ soạn email. Tiêu đề: 'Vài câu hỏi nhỏ'. Có mười một câu hỏi.\" Anh ấy bẻ khớp ngón tay. \"Lần này không phải DNS. Là hợp đồng. Lúc nào cũng là hợp đồng.\"",
+      "npcLine": "Daniel: \"I'll draft the email. Subject: 'A few small questions'. There are eleven questions.\" He cracks his knuckles. \"Usually I say it's DNS. This time it's the contract.\" He pauses. \"...The contract mentions DNS on page 31. I'm going to read page 31.\"",
+      "npcLine_vi": "Daniel: \"Mình sẽ soạn email. Tiêu đề: 'Vài câu hỏi nhỏ'. Có mười một câu hỏi.\" Anh ấy bẻ khớp ngón tay. \"Bình thường mình nói là do DNS. Lần này là do hợp đồng.\" Anh ấy ngừng lại. \"...Hợp đồng có nhắc tới DNS ở trang 31. Mình đi đọc trang 31 đây.\"",
       "end": true
     }
   ]
