@@ -1,0 +1,90 @@
+{
+  "id": "s3-d11-repro",
+  "stage": 3,
+  "day": 11,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Write clear steps to reproduce",
+  "title_vi": "Viết các bước tái hiện lỗi rõ ràng",
+  "npc": "tomas",
+  "location": "open_space",
+  "vocab": [
+    "intermittent",
+    "environment",
+    "attach",
+    "log-file"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Good morning! I broke three things before coffee, so I'm in a great mood. You found a bug? Wonderful! Tell me everything. But clearly, please: what are the exact steps to reproduce it?",
+      "npcLine_vi": "Chào buổi sáng! Mình đã làm hỏng ba thứ trước khi uống cà phê, nên tâm trạng đang rất tốt. Bạn tìm thấy bug à? Tuyệt vời! Kể hết đi. Nhưng rõ ràng nhé: các bước chính xác để tái hiện lỗi là gì?",
+      "guide_vi": "Steps to reproduce = các bước để người khác gặp lại đúng lỗi đó. Viết dạng danh sách đánh số, mỗi bước một hành động, rồi ghi expected result và actual result.",
+      "choices": [
+        {
+          "text": "1. Log in as a normal user. 2. Add two items to the cart. 3. Click \"Checkout\" twice quickly. Expected result: one order. Actual result: two orders.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đánh số, cụ thể từng thao tác, có kết quả mong đợi và kết quả thực tế. Tomás đang rưng rưng vì hạnh phúc.",
+          "next": "env"
+        },
+        {
+          "text": "Add some items to the cart and click Checkout. Sometimes you get two orders.",
+          "score": 14,
+          "explain_vi": "Có ý chính nhưng thiếu chi tiết quan trọng: bao nhiêu món? bấm thế nào? Chi tiết nhỏ quyết định có tái hiện được hay không.",
+          "better": "1. Add two items to the cart. 2. Click \"Checkout\" twice quickly. Actual result: two orders.",
+          "next": "env"
+        },
+        {
+          "text": "It's broken. You're QA, you find it.",
+          "score": 3,
+          "explain_vi": "QA không đọc được suy nghĩ của bạn. Bug report tốt giúp sửa lỗi nhanh gấp nhiều lần.",
+          "better": "1. Log in. 2. Add two items to the cart. 3. Click \"Checkout\" twice quickly.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "env",
+      "npcLine": "Beautiful steps. I'm almost crying. But I tried ten times and it only happened once. It's intermittent, my favorite kind of bug! Which environment were you on? And do you have anything I can look at?",
+      "npcLine_vi": "Các bước đẹp quá. Mình suýt khóc. Nhưng mình thử mười lần thì chỉ bị một lần. Lỗi chập chờn, loại bug mình thích nhất! Bạn dùng môi trường nào? Và bạn có gì để mình xem không?",
+      "guide_vi": "Intermittent = lúc có lúc không. Với loại lỗi này hãy ghi rõ environment (môi trường: staging hay production, trình duyệt, hệ điều hành), tần suất, và attach (đính kèm) bằng chứng như video hoặc log file.",
+      "choices": [
+        {
+          "text": "I was on staging, using Chrome on Windows. It happens about one time in five. I'll attach a screen recording and the log file to the ticket.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Môi trường, tần suất, bằng chứng: đủ cả. Đây là bug report mà dev nào cũng mơ ước.",
+          "next": "end"
+        },
+        {
+          "text": "On my laptop. I can send you a screenshot.",
+          "score": 12,
+          "explain_vi": "\"My laptop\" chưa đủ: trình duyệt nào? Môi trường nào? Với lỗi chập chờn, log file giá trị hơn ảnh chụp.",
+          "better": "I was on staging, using Chrome on Windows. I'll attach the log file.",
+          "next": "end"
+        },
+        {
+          "text": "On planet Earth, I think.",
+          "score": 4,
+          "explain_vi": "Chính xác về mặt thiên văn học. 🌍 Nhưng Tomás cần môi trường phần mềm cơ.",
+          "better": "I was on staging, using Chrome on Windows.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Staging, Chrome, one in five, with a recording AND a log file? This is the best bug report I've seen all year. I'm going to print it and put it on my fridge. ...Right after someone fixes the printer. RM touched it again.",
+      "npcLine_vi": "Staging, Chrome, một trên năm lần, có cả video VÀ log file? Đây là bug report hay nhất mình thấy trong năm nay. Mình sẽ in ra và dán lên tủ lạnh. ...Ngay sau khi có người sửa máy in. RM lại động vào nó rồi.",
+      "guide_vi": "Bug report tốt = các bước + expected/actual result + environment + bằng chứng. QA sẽ yêu bạn mãi mãi (theo nghĩa đồng nghiệp 😄).",
+      "end": true
+    }
+  ]
+}

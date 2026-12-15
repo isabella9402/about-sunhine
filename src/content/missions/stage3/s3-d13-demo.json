@@ -1,0 +1,90 @@
+{
+  "id": "s3-d13-demo",
+  "stage": 3,
+  "day": 13,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Demo a feature to the client",
+  "title_vi": "Demo tính năng cho khách hàng",
+  "npc": "mara",
+  "location": "meeting_room",
+  "vocab": [
+    "walk-through",
+    "stakeholder",
+    "valid-point",
+    "take-on-board"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hello! Mara Okafor, Product Owner. Quick one: I have twelve quick ones. But first, show me the PDF export. Walk me through it, please. In bullet points, if your voice can do bullet points.",
+      "npcLine_vi": "Xin chào! Mara Okafor, Product Owner. Hỏi nhanh: tôi có mười hai câu hỏi nhanh. Nhưng trước tiên, cho tôi xem tính năng xuất PDF. Hướng dẫn tôi từng bước nhé. Theo dạng gạch đầu dòng, nếu giọng nói của bạn làm được gạch đầu dòng.",
+      "guide_vi": "Walk someone through = trình bày, hướng dẫn từng bước. Khi demo: chia sẻ màn hình, dùng First / Second / Third, nói lợi ích cho người dùng chứ không chỉ nói về code.",
+      "choices": [
+        {
+          "text": "Sure! Let me share my screen. First, you choose a report. Second, you click \"Export\". Third, the PDF downloads with your logo and charts. It takes about three seconds.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Từng bước rõ ràng, có số thứ tự, kết thúc bằng con số ấn tượng (3 giây). Mara gật đầu theo từng gạch đầu dòng.",
+          "next": "feedback"
+        },
+        {
+          "text": "Here it is. You click, and it works.",
+          "score": 10,
+          "explain_vi": "Đúng là nó chạy, nhưng khách hàng muốn hiểu cách dùng. Hãy trình bày từng bước.",
+          "better": "Let me walk you through it. First, you choose a report. Second, you click \"Export\".",
+          "next": "feedback"
+        },
+        {
+          "text": "Can you wait a minute? I didn't test it before the meeting.",
+          "score": 4,
+          "explain_vi": "Quy tắc số một của demo: luôn chạy thử trước buổi họp. Luôn luôn. 🙈",
+          "better": "Sure! Let me share my screen and walk you through it.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "npcLine": "Brilliant. Quick one: the charts are lovely, but the font is tiny. My stakeholders are... let's say, experienced. They'll need glasses for their glasses. Quick two: can the export include last year's data?",
+      "npcLine_vi": "Tuyệt vời. Hỏi nhanh một: biểu đồ rất đẹp, nhưng chữ quá nhỏ. Các bên liên quan của tôi thì... nói sao nhỉ, giàu kinh nghiệm. Họ sẽ cần kính cho cái kính của họ. Hỏi nhanh hai: bản xuất có thể có cả dữ liệu năm ngoái không?",
+      "guide_vi": "Xử lý feedback khi demo: công nhận ý kiến đúng (\"That's a valid point\"), tiếp thu (\"We'll take it on board\"). Với yêu cầu mới ngoài scope: đừng hứa ngay, hẹn kiểm tra và trả lời sau.",
+      "choices": [
+        {
+          "text": "Valid point about the font. We'll take it on board and make it bigger. Last year's data isn't in the current scope. Can I check the effort and reply by Thursday?",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Tiếp thu góp ý, tách riêng yêu cầu mới, không hứa bừa, hẹn ngày trả lời. Mara đang viết gạch đầu dòng khen bạn.",
+          "next": "end"
+        },
+        {
+          "text": "No problem! We'll do both today.",
+          "score": 8,
+          "explain_vi": "Hứa ngay một yêu cầu chưa ước lượng là rủi ro lớn. Nhớ lời RM: đừng hứa điều chưa ước lượng!",
+          "better": "Good point about the font. About last year's data, can I check the effort and get back to you?",
+          "next": "end"
+        },
+        {
+          "text": "The font is fine. Your stakeholders should buy a bigger screen.",
+          "score": 2,
+          "explain_vi": "Nói vậy với khách hàng thì... bạn sẽ có một cuộc họp rất ngắn. Và một cuộc gặp rất dài với Bank.",
+          "better": "That's a valid point. We'll make the font bigger.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect. Font: bigger. Old data: you'll check and reply on Thursday. I've written it all in bullet points. I've also written \"nice person\" as a bullet point. That's rare. Don't tell anyone.",
+      "npcLine_vi": "Hoàn hảo. Phông chữ: to hơn. Dữ liệu cũ: bạn sẽ kiểm tra và trả lời vào thứ Năm. Tôi đã ghi hết thành gạch đầu dòng. Tôi còn ghi \"người dễ chịu\" thành một gạch đầu dòng. Hiếm lắm đấy. Đừng nói với ai.",
+      "guide_vi": "Demo tốt = trình bày rõ + tiếp thu góp ý + không hứa vội. Được Mara ghi vào gạch đầu dòng là một vinh dự lớn.",
+      "end": true
+    }
+  ]
+}

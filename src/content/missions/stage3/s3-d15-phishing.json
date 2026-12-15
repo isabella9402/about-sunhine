@@ -1,0 +1,90 @@
+{
+  "id": "s3-d15-phishing",
+  "stage": 3,
+  "day": 15,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Spot phishing and protect secrets",
+  "title_vi": "Nhận diện lừa đảo và bảo vệ thông tin bí mật",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "vocab": [
+    "phishing",
+    "suspicious",
+    "credentials",
+    "leak"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "...You're awake. Good. I'm not. Quick security check before your promotion. You get this email: \"Your password expires today! Click here to keep your account: sunsh1ne-login.com\". What do you do?",
+      "npcLine_vi": "...Em tỉnh rồi à. Tốt. Anh thì chưa. Kiểm tra bảo mật nhanh trước khi em lên chức. Em nhận được email này: \"Mật khẩu của bạn hết hạn hôm nay! Bấm vào đây để giữ tài khoản: sunsh1ne-login.com\". Em làm gì?",
+      "guide_vi": "Phishing = lừa đảo bằng email/tin nhắn giả. Dấu hiệu suspicious (đáng ngờ): giục gấp, đường link lạ, tên miền sai chính tả. Đừng bấm, và báo cho IT.",
+      "choices": [
+        {
+          "text": "I won't click it. The link looks suspicious: \"sunsh1ne\" has the number one instead of an \"i\". It's probably phishing, so I'll report it to IT.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Không bấm, chỉ ra dấu hiệu cụ thể, và báo cáo để bảo vệ cả công ty. Suga mở được một mắt vì ấn tượng.",
+          "next": "secrets"
+        },
+        {
+          "text": "I'll just delete it.",
+          "score": 14,
+          "explain_vi": "An toàn cho bạn, nhưng đồng nghiệp có thể cũng nhận được email đó. Hãy báo cho IT nữa.",
+          "better": "It's probably phishing. I won't click it, and I'll report it to IT.",
+          "next": "secrets"
+        },
+        {
+          "text": "I'll click it, but I won't type my password.",
+          "score": 5,
+          "explain_vi": "Chỉ cần bấm vào link lạ cũng đã có thể nguy hiểm. Đừng bấm!",
+          "better": "I won't click it. The link looks suspicious, so I'll report it to IT.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "secrets",
+      "npcLine": "Correct. Now the second thing. I found this in your pull request: api_key = \"live_8f3k...\". In the code. On GitHub. ...Explain. Slowly. I'm tired.",
+      "npcLine_vi": "Đúng. Giờ chuyện thứ hai. Anh tìm thấy cái này trong pull request của em: api_key = \"live_8f3k...\". Trong code. Trên GitHub. ...Giải thích đi. Chậm thôi. Anh mệt.",
+      "guide_vi": "Credentials = thông tin đăng nhập, khóa truy cập. Không bao giờ để trong code. Nếu đã lỡ đẩy lên, coi như khóa đã bị leak (rò rỉ): phải tạo khóa mới, không chỉ xóa dòng code.",
+      "choices": [
+        {
+          "text": "Sorry, my mistake. Credentials should never be in the code. The key may have leaked, so please create a new one. I'll move it to an environment variable.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận lỗi, hiểu nguyên tắc, và biết cách xử lý triệt để (khóa cũ đã lộ thì phải thay). Suga sẽ được ngủ tiếp.",
+          "next": "end"
+        },
+        {
+          "text": "I'll delete that line in my next commit.",
+          "score": 12,
+          "explain_vi": "Chưa đủ: khóa vẫn còn trong lịch sử Git. Phải coi như đã bị lộ và tạo khóa mới.",
+          "better": "I'll remove the key and ask for a new one, because it may have leaked.",
+          "next": "end"
+        },
+        {
+          "text": "It's fine, the repo is private... I think.",
+          "score": 4,
+          "explain_vi": "\"I think\" và bảo mật không đi cùng nhau. Repo private vẫn có thể bị lộ.",
+          "better": "Sorry, credentials should never be in the code. I'll remove it and ask for a new key.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good. New key, environment variable, done. You just saved me a weekend of incident calls. In return, please never wake me up. That's my only security policy. ...Zzz.",
+      "npcLine_vi": "Tốt. Khóa mới, biến môi trường, xong. Em vừa cứu anh khỏi một cuối tuần nghe điện thoại xử lý sự cố. Đổi lại, làm ơn đừng bao giờ đánh thức anh. Đó là chính sách bảo mật duy nhất của anh. ...Zzz.",
+      "guide_vi": "Bảo mật là trách nhiệm của tất cả mọi người, không chỉ IT. Hai quy tắc: không bấm link đáng ngờ, không để credentials trong code.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "s3-d14-go-no-go",
+  "stage": 3,
+  "day": 14,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Make a go/no-go decision",
+  "title_vi": "Quyết định có phát hành hay không",
+  "npc": "tomas",
+  "location": "open_space",
+  "vocab": [
+    "regression",
+    "severity",
+    "go-no-go",
+    "hotfix"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Good morning! I have good news and bad news. Good news: I found a bug! Bad news: it's a regression. The \"Remember me\" checkbox worked last week, and now it doesn't. The release is in two hours. What do we do?",
+      "npcLine_vi": "Chào buổi sáng! Mình có tin tốt và tin xấu. Tin tốt: mình tìm thấy một bug! Tin xấu: đó là lỗi hồi quy. Ô \"Ghi nhớ tôi\" tuần trước còn chạy, giờ thì hết. Hai tiếng nữa là release. Mình làm gì đây?",
+      "guide_vi": "Regression = tính năng cũ đang chạy tốt bỗng bị hỏng. Trước khi quyết định go/no-go, hãy đánh giá severity (mức độ nghiêm trọng): ảnh hưởng bao nhiêu người, có cách tạm thời không, có mất dữ liệu không.",
+      "choices": [
+        {
+          "text": "Let's check the severity first. How many users does it affect, and is there a workaround? Then we can make the go/no-go decision with J-Hope.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Bình tĩnh, hỏi đúng câu hỏi để đánh giá rủi ro, và đưa Tech Lead vào quyết định. Rất chuyên nghiệp.",
+          "next": "decide"
+        },
+        {
+          "text": "Let's release anyway. It's just a checkbox.",
+          "score": 8,
+          "explain_vi": "Có thể đúng, nhưng bạn đang quyết định khi chưa có dữ liệu. Đánh giá mức độ nghiêm trọng trước đã.",
+          "better": "Let's check the severity first: how many users does it affect?",
+          "next": "decide"
+        },
+        {
+          "text": "Can we pretend you didn't find it?",
+          "score": 3,
+          "explain_vi": "Tomás không bao giờ quên một con bug. Không bao giờ. 🐛 Phải đối mặt với nó thôi.",
+          "better": "Let's check the severity first, then decide with J-Hope.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "npcLine": "Smart! Here's the data: it affects everyone, but users can still log in. They just have to type their password every time. Annoying, not dangerous. Your call: go or no-go?",
+      "npcLine_vi": "Thông minh! Đây là dữ liệu: nó ảnh hưởng tất cả mọi người, nhưng người dùng vẫn đăng nhập được. Chỉ là phải gõ mật khẩu mỗi lần. Phiền, chứ không nguy hiểm. Bạn quyết: phát hành hay không?",
+      "guide_vi": "Dùng ngôn ngữ rủi ro rõ ràng: \"The risk is low/high because...\". Nếu phát hành với lỗi đã biết, hãy ghi nó là known issue và lên kế hoạch hotfix (bản vá nhanh).",
+      "choices": [
+        {
+          "text": "I'd say go. The risk is low: nobody loses data, and users can still log in. Let's list it as a known issue in the release notes and ship a hotfix tomorrow morning.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Quyết định rõ ràng, giải thích rủi ro bằng dữ kiện, và có kế hoạch tiếp theo. Đúng chất một developer đáng tin cậy.",
+          "next": "end"
+        },
+        {
+          "text": "No-go. We should never release with any bugs.",
+          "score": 12,
+          "explain_vi": "Cẩn thận là tốt, nhưng phần mềm không bao giờ có 0 bug. Hãy cân nhắc rủi ro thực tế: lỗi này phiền nhưng không nguy hiểm.",
+          "better": "The risk is low, so I'd say go, with a hotfix tomorrow morning.",
+          "next": "end"
+        },
+        {
+          "text": "Go, and let's not tell anyone.",
+          "score": 2,
+          "explain_vi": "Giấu lỗi với người dùng sẽ làm mất niềm tin. Hãy minh bạch: ghi rõ trong release notes.",
+          "better": "Go, but let's list it as a known issue and ship a hotfix tomorrow.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Go it is! Known issue, hotfix tomorrow. Very clear. I'll tell J-Hope. Now excuse me, I need to break something else before lunch. I have a schedule.",
+      "npcLine_vi": "Vậy là phát hành! Lỗi đã biết, hotfix ngày mai. Rất rõ ràng. Mình sẽ báo J-Hope. Giờ xin phép nhé, mình cần làm hỏng thêm thứ gì đó trước bữa trưa. Mình có lịch trình hẳn hoi.",
+      "guide_vi": "Quyết định go/no-go dựa trên rủi ro thực tế, không dựa trên cảm xúc. Câu mẫu: \"The risk is low because... so I'd say go.\"",
+      "end": true
+    }
+  ]
+}

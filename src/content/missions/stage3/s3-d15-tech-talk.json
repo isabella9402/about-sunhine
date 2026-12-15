@@ -1,0 +1,90 @@
+{
+  "id": "s3-d15-tech-talk",
+  "stage": 3,
+  "day": 15,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Answer questions after your tech talk",
+  "title_vi": "Trả lời câu hỏi sau buổi tech talk",
+  "npc": "jimin",
+  "location": "meeting_room",
+  "vocab": [
+    "tech-talk",
+    "knowledge-sharing",
+    "elaborate",
+    "get-back-to"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Great tech talk! Knowledge sharing is my favorite thing. After pixels. Everyone loved your slides. Except slide 4. It was one pixel off. I forgive you. Q&A time! First question: could you elaborate on why you chose that PDF library?",
+      "npcLine_vi": "Buổi tech talk hay lắm! Chia sẻ kiến thức là điều mình thích nhất. Sau pixel. Mọi người đều thích slide của bạn. Trừ slide 4. Nó lệch một pixel. Mình tha thứ cho bạn. Đến phần hỏi đáp! Câu hỏi đầu tiên: bạn có thể giải thích chi tiết hơn vì sao bạn chọn thư viện PDF đó không?",
+      "guide_vi": "Elaborate = giải thích chi tiết hơn. Trả lời câu hỏi kỹ thuật: cảm ơn câu hỏi, nêu cách bạn so sánh các lựa chọn, và lý do cụ thể (tốt nhất có số liệu).",
+      "choices": [
+        {
+          "text": "Good question. We compared three libraries. This one was the fastest, and it supports charts, so it saved us about a week of work.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Có quy trình so sánh, có lý do, có con số. Câu trả lời của người hiểu rõ mình đang làm gì.",
+          "next": "unknown"
+        },
+        {
+          "text": "Because it was the first result on Google.",
+          "score": 8,
+          "explain_vi": "Trung thực đến mức đáng yêu. 😄 Nhưng trong tech talk, hãy nói về tiêu chí lựa chọn.",
+          "better": "We compared three libraries. This one was the fastest and supports charts.",
+          "next": "unknown"
+        },
+        {
+          "text": "No questions, please. I'm shy.",
+          "score": 4,
+          "explain_vi": "Phần hỏi đáp là phần quan trọng nhất của buổi chia sẻ! Hít thở sâu và trả lời nhé.",
+          "better": "Good question. We compared three libraries, and this one was the fastest.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "unknown",
+      "npcLine": "Nice! Now a hard one from Jungkook. He asks: \"How much memory does the export use with ten thousand pages?\" ...Don't look at me. I only understand pixels.",
+      "npcLine_vi": "Hay! Giờ đến câu khó từ Jungkook. Cậu ấy hỏi: \"Bản xuất dùng bao nhiêu bộ nhớ với mười nghìn trang?\" ...Đừng nhìn mình. Mình chỉ hiểu pixel thôi.",
+      "guide_vi": "Không biết câu trả lời? Đừng đoán. Câu chuyên nghiệp nhất: \"That's a good question. I don't know yet. Let me check and get back to you.\" (trả lời lại sau) kèm thời hạn.",
+      "choices": [
+        {
+          "text": "That's a really good question, and honestly, I don't know yet. We haven't tested it with ten thousand pages. Let me check and get back to you by Friday.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thừa nhận không biết, giải thích vì sao, hứa trả lời kèm thời hạn. Đây là câu trả lời của người đáng tin.",
+          "next": "end"
+        },
+        {
+          "text": "Probably not much?",
+          "score": 8,
+          "explain_vi": "Đoán trong buổi chia sẻ kỹ thuật rất rủi ro: mọi người có thể tin và dùng con số sai.",
+          "better": "I don't know yet. Let me check and get back to you by Friday.",
+          "next": "end"
+        },
+        {
+          "text": "Ten thousand pages? Nobody will ever do that.",
+          "score": 4,
+          "explain_vi": "Tomás sẽ làm vậy. Ngay chiều nay. Chỉ để kiểm tra. 😈",
+          "better": "Good question. We haven't tested that yet. Let me check and get back to you.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "\"I don't know yet, I'll get back to you\" is the most senior sentence in tech. Great talk! ...Oh, and I fixed slide 4 while you were talking. You're welcome. 💛",
+      "npcLine_vi": "\"Mình chưa biết, mình sẽ trả lời lại sau\" là câu nói senior nhất trong ngành công nghệ. Buổi chia sẻ tuyệt lắm! ...À, mình đã sửa slide 4 trong lúc bạn đang nói rồi. Không có gì. 💛",
+      "guide_vi": "Chia sẻ kiến thức giúp cả team giỏi hơn, và giúp bạn được nhìn nhận như một người sẵn sàng lên cấp.",
+      "end": true
+    }
+  ]
+}

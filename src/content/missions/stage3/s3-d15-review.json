@@ -1,0 +1,92 @@
+{
+  "id": "s3-d15-review",
+  "stage": 3,
+  "day": 15,
+  "kind": "review",
+  "type": "conversation",
+  "title": "Performance Review: Junior Developer",
+  "title_vi": "Đánh giá năng lực: Junior Developer",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [
+    "s3-d15-tech-talk"
+  ],
+  "vocab": [
+    "achievement",
+    "responsibility",
+    "middle-developer"
+  ],
+  "xp": 70,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Welcome to your Junior Developer performance review! You look nervous. Don't be. I'm far too handsome to be scary. Tell me about your biggest achievement this stage.",
+      "npcLine_vi": "Chào mừng đến buổi đánh giá năng lực Junior Developer! Trông em có vẻ hồi hộp. Đừng lo. Anh đẹp trai quá nên không thể đáng sợ được. Kể cho anh nghe về thành tích lớn nhất của em ở giai đoạn này.",
+      "guide_vi": "Achievement = thành tích. Kể thành tích theo chuỗi hành động → kết quả. Liệt kê các kỹ năng đã dùng: ước lượng, báo blocker, demo, release.",
+      "choices": [
+        {
+          "text": "My biggest achievement was the PDF export. I estimated it with risks, raised a blocker early, demoed it to Mara, and we released it on time.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Một dự án, bốn kỹ năng, một kết quả rõ ràng. Jin đang gật đầu một cách rất đẹp trai.",
+          "next": "next"
+        },
+        {
+          "text": "I wrote a lot of code.",
+          "score": 10,
+          "explain_vi": "Viết nhiều code chưa phải là thành tích. Kết quả là gì? Ai được lợi?",
+          "better": "My biggest achievement was the PDF export. We released it on time, and the client loved it.",
+          "next": "next"
+        },
+        {
+          "text": "Probably my new haircut.",
+          "score": 5,
+          "explain_vi": "Jin không thích có đối thủ về ngoại hình đâu. 😄 Hãy kể một thành tích công việc.",
+          "better": "My biggest achievement was the PDF export. We released it on time.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "npcLine": "Very impressive. Hana says you're the best mentor in the world. She wrote it twice. A Middle Developer takes on more responsibility: reviewing code, mentoring, talking to clients. Are you ready? What will you focus on?",
+      "npcLine_vi": "Rất ấn tượng. Hana nói em là mentor tuyệt nhất thế giới. Con bé viết điều đó hai lần. Middle Developer phải nhận nhiều trách nhiệm hơn: review code, hướng dẫn người mới, làm việc với khách hàng. Em sẵn sàng chưa? Em sẽ tập trung vào điều gì?",
+      "guide_vi": "Responsibility = trách nhiệm. Thể hiện sự sẵn sàng bằng mục tiêu cụ thể cho cấp tiếp theo, không chỉ nói \"Yes, I'm ready\".",
+      "choices": [
+        {
+          "text": "I'm ready. I'd like to take more responsibility in code reviews and keep mentoring Hana. I also want to get better at estimating bigger features.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Sẵn sàng, cụ thể, có cả điều muốn cải thiện. Đúng tư duy của một Middle Developer.",
+          "next": "end"
+        },
+        {
+          "text": "Yes, if the salary goes up too.",
+          "score": 10,
+          "explain_vi": "Thật thà đấy! 😄 Nói về lương không sai, nhưng trước hết hãy cho thấy bạn sẵn sàng nhận việc gì.",
+          "better": "I'm ready to take more responsibility in code reviews and mentoring.",
+          "next": "end"
+        },
+        {
+          "text": "Actually, I'd like less responsibility. And maybe a nap room.",
+          "score": 4,
+          "explain_vi": "Suga sẽ ủng hộ phòng ngủ trưa. Nhưng đây là buổi xét thăng chức đấy! 😴",
+          "better": "I'm ready. I'd like to take more responsibility in code reviews.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Congratulations! 🎉 You are now a Middle Developer! Mr. Bank chose your new mug. It says \"Middle Dev. I can break prod, but I can also fix it.\" ...He also said \"good job\". Out loud. Copter recorded it as proof.",
+      "npcLine_vi": "Chúc mừng! 🎉 Em đã chính thức là Middle Developer! Anh Bank đã chọn cốc mới cho em. Trên đó ghi \"Middle Dev. Tôi có thể làm sập prod, nhưng tôi cũng sửa được.\" ...Anh ấy còn nói \"làm tốt lắm\". Thành tiếng. Copter đã ghi âm lại làm bằng chứng.",
+      "guide_vi": "Chúc mừng bạn đã lên Stage 4: Middle Developer (B1+)!",
+      "end": true
+    }
+  ]
+}

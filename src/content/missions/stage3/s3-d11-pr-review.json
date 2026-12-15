@@ -1,0 +1,97 @@
+{
+  "id": "s3-d11-pr-review",
+  "stage": 3,
+  "day": 11,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Reply to code review comments",
+  "title_vi": "Trả lời góp ý code review",
+  "npc": "rm",
+  "location": "open_space",
+  "vocab": [
+    "nitpick",
+    "address-comment",
+    "push-back",
+    "reasoning"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, Junior Developer! I reviewed your pull request. I left two comments. Well, one real comment and one nitpick: you named a variable \"thing2\". What happened to \"thing1\"? Should I be worried?",
+      "npcLine_vi": "Chào buổi sáng, Junior Developer! Mình đã review pull request của bạn. Mình để lại hai góp ý. À, một góp ý thật và một lỗi vặt: bạn đặt tên biến là \"thing2\". \"thing1\" đi đâu rồi? Mình có nên lo không?",
+      "guide_vi": "Nitpick = góp ý nhỏ nhặt (đặt tên, định dạng). Khi người review chỉ ra lỗi đúng: cảm ơn, nói rõ bạn sẽ address (xử lý) góp ý như thế nào. Không cần xin lỗi rối rít.",
+      "choices": [
+        {
+          "text": "Good catch, thanks! I'll rename it to \"retryCount\" and push the fix in a few minutes.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cảm ơn + hành động cụ thể + thời gian. \"Good catch\" = phát hiện hay đấy, câu cửa miệng khi nhận góp ý đúng.",
+          "next": "pushback"
+        },
+        {
+          "text": "OK, fixed.",
+          "score": 12,
+          "explain_vi": "Không sai, nhưng hơi cộc lốc. Một lời cảm ơn và nói rõ đã sửa gì sẽ chuyên nghiệp hơn nhiều.",
+          "better": "Good catch, thanks! I've renamed it to \"retryCount\" and pushed the fix.",
+          "next": "pushback"
+        },
+        {
+          "text": "It's just a name. Nobody reads variable names.",
+          "score": 4,
+          "explain_vi": "Có đấy: người đọc là đồng nghiệp của bạn, và chính bạn sau 3 tháng. Tên biến rõ ràng là code dễ đọc.",
+          "better": "Good catch! I'll rename it to something clearer.",
+          "retry": true
+        },
+        {
+          "text": "\"thing1\" is in a better place now. Let's not talk about it.",
+          "score": 6,
+          "explain_vi": "Đùa vui đấy 😄 nhưng RM vẫn cần biết bạn sẽ xử lý góp ý này thế nào.",
+          "better": "Good catch, thanks! I'll rename it to \"retryCount\".",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "pushback",
+      "npcLine": "Ha! Thanks. Now the real comment. I wrote: \"Why not cache this API response for 24 hours?\" Be honest. If you disagree, tell me why. I'm a senior, not a printer. I can take it.",
+      "npcLine_vi": "Ha! Cảm ơn. Giờ đến góp ý thật. Mình viết: \"Sao không cache response của API này trong 24 giờ?\" Thành thật nhé. Nếu bạn không đồng ý, hãy nói lý do. Mình là senior, không phải cái máy in. Mình chịu được.",
+      "guide_vi": "Push back = phản đối có lý lẽ. Công thức lịch sự: công nhận ý kiến (\"I see your point, but...\") + reasoning (lý do) + đề xuất phương án khác.",
+      "choices": [
+        {
+          "text": "I see your point, but I'd rather not cache it for 24 hours. Prices change every hour, so users might see old data. How about caching it for five minutes instead?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Hoàn hảo: công nhận ý kiến, đưa lý do bằng dữ kiện, rồi đề xuất phương án trung gian. Đây chính là push back chuyên nghiệp.",
+          "next": "end"
+        },
+        {
+          "text": "I disagree.",
+          "score": 10,
+          "explain_vi": "Dám phản đối là tốt, nhưng không có lý do thì không ai thay đổi được ý kiến. Luôn kèm reasoning.",
+          "better": "I see your point, but prices change every hour, so a 24-hour cache might show old data.",
+          "next": "end"
+        },
+        {
+          "text": "Sure, I'll do whatever you say.",
+          "score": 6,
+          "explain_vi": "Đồng ý mù quáng có thể tạo ra bug (giá cũ hiển thị cả ngày!). RM đã mời bạn nói thật, hãy giải thích.",
+          "better": "I see your point, but I'd rather not. Prices change every hour, so users might see old data.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Prices change every hour? I didn't know that. That's a great reason. Five minutes it is. Approved! ...By the way, I pushed back on the coffee machine this morning. It lost. Please don't tell Suga.",
+      "npcLine_vi": "Giá thay đổi mỗi giờ à? Mình không biết điều đó. Lý do rất thuyết phục. Vậy năm phút nhé. Approved! ...À nhân tiện, sáng nay mình cũng \"push back\" với cái máy pha cà phê. Nó thua rồi. Đừng nói với Suga nhé.",
+      "guide_vi": "Code review là cuộc trao đổi hai chiều, không phải mệnh lệnh. Lý lẽ tốt thắng chức danh. (Còn máy pha cà phê thì... RM thắng theo kiểu khác. ☕💥)",
+      "end": true
+    }
+  ]
+}

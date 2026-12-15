@@ -1,0 +1,91 @@
+{
+  "id": "s3-d12-estimate",
+  "stage": 3,
+  "day": 12,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Estimate with risks and trade-offs",
+  "title_vi": "Ước lượng kèm rủi ro và sự đánh đổi",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "trade-off",
+    "risk",
+    "buffer",
+    "assumption"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "New feature from the client: \"Export reports to PDF.\" They want a date. How long will it take? And please don't say \"two days\" just because it sounds nice. Hope is my strategy, but not for estimates.",
+      "npcLine_vi": "Tính năng mới từ khách hàng: \"Xuất báo cáo ra PDF.\" Họ muốn có ngày cụ thể. Mất bao lâu? Và làm ơn đừng nói \"hai ngày\" chỉ vì nghe cho hay. Hy vọng là chiến lược của anh, nhưng không phải cho ước lượng.",
+      "guide_vi": "\"It depends\" (còn tùy) là câu trả lời trung thực, nhưng phải nói rõ tùy vào điều gì. Nêu assumption (giả định) rồi đưa ra khoảng thời gian cho từng trường hợp.",
+      "choices": [
+        {
+          "text": "It depends on the report design. Assuming we can use an existing PDF library, I'd say three to four days. If they need custom charts, it could take two weeks.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "\"It depends\" + giả định rõ ràng + ước lượng cho từng kịch bản. Đúng chuẩn ước lượng của một Junior Developer.",
+          "next": "tradeoff"
+        },
+        {
+          "text": "About a week, I think.",
+          "score": 12,
+          "explain_vi": "Có con số nhưng không có căn cứ hay giả định. Nếu thiết kế phức tạp hơn thì sao?",
+          "better": "It depends. Assuming we can use a PDF library, I'd say three to four days.",
+          "next": "tradeoff"
+        },
+        {
+          "text": "Two hours. How hard can PDFs be?",
+          "score": 4,
+          "explain_vi": "\"How hard can it be?\" là câu nói nổi tiếng cuối cùng của rất nhiều lập trình viên. 😅",
+          "better": "It depends on the design. Assuming we use a PDF library, three to four days.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "tradeoff",
+      "npcLine": "Love it! Okay, the client sent the design. Custom charts. Lots of them. And they want everything by Friday. Friday! What are our options?",
+      "npcLine_vi": "Tuyệt! Được rồi, khách đã gửi thiết kế. Biểu đồ tùy chỉnh. Rất nhiều. Và họ muốn xong hết trước thứ Sáu. Thứ Sáu đấy! Mình có những lựa chọn nào?",
+      "guide_vi": "Trade-off = sự đánh đổi (nhanh hơn thì ít tính năng hơn). Nêu các phương án, risk (rủi ro) chính, và đề xuất buffer (thời gian dự phòng).",
+      "choices": [
+        {
+          "text": "There's a trade-off: basic PDFs by Friday and charts next sprint, or everything in two weeks. The main risk is the chart library, so I'd add a two-day buffer.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Hai phương án rõ ràng, chỉ ra rủi ro chính, thêm thời gian dự phòng. J-Hope chỉ muốn nghe đúng như vậy.",
+          "next": "end"
+        },
+        {
+          "text": "We can try to finish everything by Friday.",
+          "score": 10,
+          "explain_vi": "\"Try\" nghe có vẻ tích cực, nhưng đây là hứa quá sức. Hãy đưa ra lựa chọn thay vì hy vọng.",
+          "better": "We can deliver basic PDFs by Friday and add the charts next sprint.",
+          "next": "end"
+        },
+        {
+          "text": "Let's send them screenshots of the reports and call it a PDF.",
+          "score": 3,
+          "explain_vi": "Sáng tạo đấy... nhưng khách hàng sẽ phát hiện ra. Ngay lập tức. 📸",
+          "better": "There's a trade-off: basic PDFs by Friday, or everything in two weeks.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Options, risks, AND a buffer! You sound like a real developer. I'll send both options to the client. ...And if anyone asks, the buffer was my idea. Hope is my strategy. Stealing good ideas is my backup strategy.",
+      "npcLine_vi": "Có lựa chọn, có rủi ro, CÓ CẢ thời gian dự phòng! Nghe bạn như một developer thực thụ. Anh sẽ gửi cả hai phương án cho khách. ...Và nếu ai hỏi, thời gian dự phòng là ý của anh nhé. Hy vọng là chiến lược của anh. Mượn ý tưởng hay là chiến lược dự phòng.",
+      "guide_vi": "Ước lượng tốt không phải là con số đẹp, mà là con số có giả định, rủi ro và dự phòng đi kèm.",
+      "end": true
+    }
+  ]
+}

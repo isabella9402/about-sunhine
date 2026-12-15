@@ -1,0 +1,94 @@
+{
+  "id": "s3-d12-blocker",
+  "stage": 3,
+  "day": 12,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Raise a blocker clearly",
+  "title_vi": "Báo blocker một cách rõ ràng",
+  "npc": "jungkook",
+  "location": "open_space",
+  "requires": [
+    "s3-d12-estimate"
+  ],
+  "vocab": [
+    "unblock",
+    "escalate",
+    "heads-up"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "yo 👋 saw you're on the PDF export. need anything from backend? i'm going into focus mode in 5 min. 3 hours. headphones on. snacks ready 🍪",
+      "npcLine_vi": "yo 👋 thấy bạn đang làm phần xuất PDF. cần gì từ backend không? 5 phút nữa mình vào chế độ tập trung. 3 tiếng. đeo tai nghe. đồ ăn vặt sẵn sàng 🍪",
+      "guide_vi": "Báo blocker trên Slack: nói thẳng bạn bị chặn bởi điều gì, cần gì cụ thể, cần khi nào, và ảnh hưởng nếu không có. \"Heads-up\" = báo trước để người kia biết.",
+      "choices": [
+        {
+          "text": "Hi Jungkook, quick heads-up: I'm blocked on the PDF export. I need the /reports endpoint to return the chart data. Could you add it today? Without it, I can't start the charts.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Rõ ràng: bị chặn ở đâu, cần gì, khi nào, ảnh hưởng ra sao. Jungkook không cần hỏi lại câu nào.",
+          "next": "priority"
+        },
+        {
+          "text": "hey, the API doesn't work for me",
+          "score": 10,
+          "explain_vi": "Quá mơ hồ: API nào? Lỗi gì? Bạn cần gì? Jungkook sắp đeo tai nghe 3 tiếng đấy!",
+          "better": "I'm blocked: I need the /reports endpoint to return chart data. Could you add it today?",
+          "next": "priority"
+        },
+        {
+          "text": "nope, all good! 👍",
+          "score": 4,
+          "explain_vi": "Bạn đang bị chặn mà lại nói \"ổn cả\". Giấu blocker là cách nhanh nhất để trễ deadline.",
+          "better": "Quick heads-up: I'm blocked. I need the /reports endpoint to return chart data.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "priority",
+      "npcLine": "ahh good catch. problem: i'm also fixing a payment bug for Mara's team. can't do both today 😅 which one is more important?",
+      "npcLine_vi": "à phát hiện hay. vấn đề là: mình cũng đang sửa một bug thanh toán cho team của Mara. hôm nay không làm cả hai được 😅 cái nào quan trọng hơn?",
+      "guide_vi": "Khi hai việc tranh nhau ưu tiên, đừng tự quyết thay người khác. Escalate (báo lên người có quyền quyết định) một cách bình tĩnh, và tìm việc khác làm trong lúc chờ.",
+      "choices": [
+        {
+          "text": "Payments sound more urgent, but let's not guess. I'll escalate it to J-Hope. Meanwhile, I'll work on the PDF layout, so I'm not completely blocked.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Biết nhường việc gấp hơn, để Tech Lead quyết ưu tiên, và chủ động làm việc khác. Rất trưởng thành!",
+          "next": "end"
+        },
+        {
+          "text": "Mine, obviously.",
+          "score": 8,
+          "explain_vi": "Chỉ nghĩ đến việc của mình. Bug thanh toán ảnh hưởng tới tiền của khách hàng!",
+          "better": "Payments sound more urgent. Let's ask J-Hope to decide the priority.",
+          "next": "end"
+        },
+        {
+          "text": "Just do both. Sleep is optional.",
+          "score": 3,
+          "explain_vi": "Sleep is NOT optional. 😴 Suga sẽ đồng ý với điều này hơn ai hết.",
+          "better": "Let's ask J-Hope which one should go first.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "perfect. J-Hope says payments first, your endpoint tomorrow at 10 ☀️ you'll be unblocked by lunch. thanks for the clear message. most people just send me \"hi\" and then disappear for 40 minutes 👻",
+      "npcLine_vi": "hoàn hảo. J-Hope bảo thanh toán trước, endpoint của bạn 10 giờ sáng mai ☀️ trước bữa trưa là bạn hết bị chặn. cảm ơn vì tin nhắn rõ ràng. đa số mọi người chỉ gửi mình \"hi\" rồi biến mất 40 phút 👻",
+      "guide_vi": "Unblock = gỡ vướng để ai đó làm tiếp được. Mẹo Slack: đừng chỉ gửi \"hi\" rồi chờ, hãy viết luôn vấn đề trong tin nhắn đầu tiên.",
+      "end": true
+    }
+  ]
+}

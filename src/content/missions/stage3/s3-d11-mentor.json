@@ -1,0 +1,93 @@
+{
+  "id": "s3-d11-mentor",
+  "stage": 3,
+  "day": 11,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Mentor the new intern: branches and pulling",
+  "title_vi": "Hướng dẫn thực tập sinh mới: branch và pull",
+  "npc": "hana",
+  "location": "open_space",
+  "requires": [
+    "s3-d11-pr-review"
+  ],
+  "vocab": [
+    "onboard",
+    "merge-conflict",
+    "up-to-date",
+    "overwrite"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi! I'm Hana, the new intern! Jin said you're onboarding me, so you're my mentor now! I have a question. Actually, I have eleven. Question one: I wrote all my code directly on the main branch. Is that... bad? I wrote this question down twice, so it's probably important.",
+      "npcLine_vi": "Chào anh/chị! Em là Hana, thực tập sinh mới! Anh Jin nói anh/chị sẽ hướng dẫn em hội nhập, vậy anh/chị là mentor của em rồi! Em có một câu hỏi. À không, mười một câu. Câu một: em viết toàn bộ code trực tiếp trên nhánh main. Như thế có... tệ không ạ? Em đã ghi câu hỏi này hai lần, nên chắc nó quan trọng.",
+      "guide_vi": "Giờ bạn là mentor! Onboard = hướng dẫn người mới hội nhập. Giải thích cho người mới: bình tĩnh, trấn an trước, rồi hướng dẫn cụ thể từng bước, có ví dụ.",
+      "choices": [
+        {
+          "text": "Don't worry, it's an easy fix. We never work directly on main. Create a new branch for each task, like \"feature/login-button\", and open a pull request from there.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Trấn an trước, giải thích quy tắc, cho ví dụ tên branch cụ thể. Hana đang ghi chép lia lịa (hai lần).",
+          "next": "pull"
+        },
+        {
+          "text": "Yes, that's bad. Use a branch.",
+          "score": 12,
+          "explain_vi": "Đúng, nhưng Hana vốn đã lo lắng, câu này làm cô ấy hoảng hơn. Thêm lời trấn an và ví dụ cụ thể nhé.",
+          "better": "Don't worry, it's an easy fix. Just create a new branch for each task.",
+          "next": "pull"
+        },
+        {
+          "text": "Main is the best branch. Everyone uses it. Push everything there!",
+          "score": 2,
+          "explain_vi": "Lời khuyên này có thể làm sập cả dự án. 😱 Mentor phải dạy đúng quy trình.",
+          "better": "We never work directly on main. Create a new branch for each task.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "npcLine": "Branch for each task. Got it! Writing it down... twice. Question two: yesterday Git said my push was \"rejected\". So I typed \"git push --force\". Then three people stopped talking to me. Why?",
+      "npcLine_vi": "Mỗi task một branch. Em hiểu rồi! Đang ghi lại... hai lần. Câu hai: hôm qua Git báo lần push của em bị \"rejected\". Thế là em gõ \"git push --force\". Sau đó ba người không nói chuyện với em nữa. Tại sao ạ?",
+      "guide_vi": "Force push có thể overwrite (ghi đè) code của người khác. Quy tắc vàng: pull trước khi push để branch luôn up to date (mới nhất). Nếu có merge conflict (xung đột khi gộp code), giải quyết cẩn thận.",
+      "choices": [
+        {
+          "text": "Because a force push can overwrite other people's work. Always pull first, so your branch is up to date. If you get a merge conflict, call me and we'll fix it together.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Giải thích nguyên nhân, đưa quy tắc, và cho Hana biết mình luôn sẵn sàng giúp. Mentor mẫu mực!",
+          "next": "end"
+        },
+        {
+          "text": "Never force push. Just pull first.",
+          "score": 15,
+          "explain_vi": "Quy tắc đúng, nhưng thiếu lý do. Người mới hiểu \"tại sao\" thì sẽ nhớ lâu hơn.",
+          "better": "A force push can overwrite other people's work, so always pull first.",
+          "next": "end"
+        },
+        {
+          "text": "Force push is fine. If people complain, force push again.",
+          "score": 0,
+          "explain_vi": "Đây là cách nhanh nhất để mất bạn bè trong team. 😅 Hãy giải thích rủi ro ghi đè code.",
+          "better": "A force push can overwrite other people's work. Always pull first.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Pull before push. Never force push. Call my mentor if there's a merge conflict. I wrote it down twice and made it my phone wallpaper. ...That was question two. I have nine more. Is now a good time? Or now? How about now?",
+      "npcLine_vi": "Pull trước khi push. Không bao giờ force push. Gọi mentor nếu có merge conflict. Em ghi lại hai lần và đặt nó làm hình nền điện thoại luôn. ...Đó là câu hai. Em còn chín câu nữa. Bây giờ có tiện không ạ? Hay bây giờ? Thế còn bây giờ?",
+      "guide_vi": "Dạy người khác là cách học tốt nhất. Câu hữu ích khi bận: \"Can we go through the rest after lunch?\" (Mình xem nốt sau bữa trưa nhé?)",
+      "end": true
+    }
+  ]
+}

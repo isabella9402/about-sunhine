@@ -1,0 +1,122 @@
+{
+  "id": "s3-d13-ceo-chat",
+  "stage": 3,
+  "day": 13,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Give the CEO an elevator pitch",
+  "title_vi": "Tóm tắt thật ngắn cho CEO",
+  "npc": "bank",
+  "location": "ceo_office",
+  "requires": [
+    "s3-d13-demo"
+  ],
+  "vocab": [
+    "elevator-pitch",
+    "in-a-nutshell",
+    "highlight"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Sit. I heard you did the client demo. Give me the elevator pitch. ...We don't have an elevator. Pretend.",
+      "npcLine_vi": "Ngồi đi. Anh nghe nói em đã demo cho khách hàng. Tóm tắt kiểu \"elevator pitch\" cho anh nghe. ...Công ty mình không có thang máy. Cứ tưởng tượng đi.",
+      "guide_vi": "Elevator pitch = bài tóm tắt cực ngắn, đủ để nói hết trong một chuyến thang máy (~30 giây). Bắt đầu bằng \"In a nutshell\" (tóm lại), nêu kết quả và highlight (điểm nổi bật).",
+      "choices": [
+        {
+          "text": "In a nutshell: clients can now export their reports to PDF in three seconds, and Mara loved it. The highlight was the charts.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Ngắn, có kết quả, có phản hồi của khách, có điểm nổi bật. Chuyến thang máy tưởng tượng kết thúc đúng lúc.",
+          "next": "sandwich"
+        },
+        {
+          "text": "It went well, I think.",
+          "score": 10,
+          "explain_vi": "Ngắn thì có, nhưng không có thông tin gì. \"Well\" là thế nào? Khách nói gì?",
+          "better": "In a nutshell: clients can now export reports to PDF, and Mara loved it.",
+          "next": "sandwich"
+        },
+        {
+          "text": "So, first, the HDMI cable didn't work, then RM tried to help, then the TV made a noise, then...",
+          "score": 5,
+          "explain_vi": "Thang máy tưởng tượng đã lên đến tầng 40 và Bank vẫn chưa biết kết quả. Đi thẳng vào trọng tâm!",
+          "better": "In a nutshell: the demo went well, and the highlight was the charts.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "sandwich",
+      "npcLine": "...Good. Now a serious business question. If our app were a sandwich, what kind of sandwich would it be? Take your time. Your future depends on it.",
+      "npcLine_vi": "...Tốt. Giờ là một câu hỏi kinh doanh nghiêm túc. Nếu ứng dụng của chúng ta là một cái bánh sandwich, nó sẽ là loại sandwich gì? Cứ từ từ. Tương lai của em phụ thuộc vào nó.",
+      "guide_vi": "Bank lạnh lùng bên ngoài nhưng rất thích hỏi những câu ngẫu nhiên. Đây là bài tập nói tự nhiên: trả lời có lý do, dùng \"because\" hoặc dấu hai chấm để giải thích.",
+      "choices": [
+        {
+          "text": "A club sandwich: lots of layers, and they all work together. But we're still testing the tomato.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Hài hước, có lý do, lại khéo nhắc đến kiến trúc nhiều tầng và việc testing. Bank suýt cười. Ở bên trong.",
+          "next": "end"
+        },
+        {
+          "text": "Is this a real question?",
+          "score": 12,
+          "explain_vi": "Hợp lý khi hỏi lại, nhưng với Bank thì mọi câu hỏi đều là câu hỏi thật. Thử trả lời có lý do xem!",
+          "better": "A club sandwich, because it has lots of layers that work together.",
+          "next": "end"
+        },
+        {
+          "text": "Mr. Bank, maybe we could grab a sandwich together sometime? 😉",
+          "score": 0,
+          "explain_vi": "Ồ... Ai cũng biết ai là người lo bữa ăn cho Bank. 😅",
+          "next": "flirt"
+        },
+        {
+          "text": "I don't know. I'm not hungry.",
+          "score": 5,
+          "explain_vi": "Bank không hỏi em có đói không. 😄 Hãy chọn một loại sandwich và giải thích.",
+          "better": "A club sandwich: lots of layers, and they all work together.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "flirt",
+      "npcLine": "...No. Copter makes my sandwiches. He cuts them into perfect triangles. Exactly 45 degrees. He checks twice. ...Answer the question.",
+      "npcLine_vi": "...Không. Copter làm sandwich cho anh. Cậu ấy cắt thành những hình tam giác hoàn hảo. Đúng 45 độ. Kiểm tra hai lần. ...Trả lời câu hỏi đi.",
+      "guide_vi": "Bank vừa \"bảo vệ chủ quyền\" bằng hình học. Quay lại câu hỏi sandwich thôi!",
+      "choices": [
+        {
+          "text": "Sorry! A club sandwich: lots of layers, and they all work together.",
+          "score": 20,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Quay lại đúng câu hỏi, có lý do rõ ràng. Bank coi như chưa nghe gì. Chắc vậy.",
+          "next": "end"
+        },
+        {
+          "text": "Sorry! A sandwich... with bread?",
+          "score": 8,
+          "explain_vi": "Chính xác về mặt kỹ thuật. Hãy thêm lý do cho thú vị hơn.",
+          "better": "A club sandwich, because it has many layers that work together.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "...A club sandwich. Correct answer. There was no correct answer, but now there is. I'm adding it to the company values. ...You may go. And the cookie jar is not behind the plant anymore. Don't look.",
+      "npcLine_vi": "...Sandwich club. Câu trả lời đúng. Vốn dĩ không có câu trả lời đúng, nhưng giờ thì có rồi. Anh sẽ thêm nó vào giá trị công ty. ...Em có thể đi. À, hũ bánh quy không còn ở sau chậu cây nữa đâu. Đừng tìm.",
+      "guide_vi": "Với sếp: ngắn gọn khi báo cáo, tự nhiên khi trò chuyện. Và đừng tìm hũ bánh quy. (Nhưng ai cũng tìm. 🍪)",
+      "end": true
+    }
+  ]
+}

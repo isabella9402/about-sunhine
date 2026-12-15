@@ -1,0 +1,129 @@
+{
+  "id": "s3-d12-copter",
+  "stage": 3,
+  "day": 12,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Give an honest project update",
+  "title_vi": "Cập nhật tiến độ dự án một cách trung thực",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [
+    "s3-d12-estimate"
+  ],
+  "vocab": [
+    "on-track",
+    "realistic",
+    "confidential"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hello. I'm writing P'Bank's weekly summary. He reads it with his coffee at exactly 8:07. Is the PDF export on track? Please be realistic. I'll write down exactly what you say. I can't change it. I can't lie.",
+      "npcLine_vi": "Xin chào. Mình đang viết bản tóm tắt tuần cho P'Bank. Anh ấy đọc nó cùng tách cà phê lúc đúng 8 giờ 07. Phần xuất PDF có đúng tiến độ không? Làm ơn nói thực tế. Mình sẽ ghi lại chính xác những gì bạn nói. Mình không sửa được. Mình không biết nói dối.",
+      "guide_vi": "On track = đúng tiến độ. Báo cáo trung thực: nói phần nào ổn, phần nào có rủi ro, và khi nào sẽ biết thêm. Realistic = thực tế, không tô hồng.",
+      "choices": [
+        {
+          "text": "Mostly on track. The basic PDF will be ready by Friday, but the charts are at risk because we're waiting for an API change. We'll know more tomorrow.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Trung thực, cân bằng: phần ổn, phần rủi ro, lý do, và khi nào có thêm thông tin. Copter ghi lại từng chữ với vẻ mãn nguyện.",
+          "next": "cookie"
+        },
+        {
+          "text": "Hmm, kind of? Maybe? We'll see.",
+          "score": 10,
+          "explain_vi": "Copter sẽ ghi đúng nguyên văn \"Kind of? Maybe? We'll see.\" vào báo cáo cho CEO. Hãy cụ thể hơn.",
+          "better": "Mostly on track. The basic PDF is ready Friday, but the charts are at risk.",
+          "next": "cookie"
+        },
+        {
+          "text": "Yes! Everything is perfect!",
+          "score": 5,
+          "explain_vi": "Copter sẽ ghi \"Everything is perfect\" và Bank sẽ tin. Đến thứ Sáu thì... 😬 Báo cáo phải thực tế.",
+          "better": "Mostly on track, but the charts are at risk because of an API change.",
+          "retry": true
+        },
+        {
+          "text": "Copter, you're cute when you count things. 😉",
+          "score": 0,
+          "explain_vi": "Ồ... Người ta không gọi Copter là trợ lý riêng của CEO mà không có lý do đâu. 😅",
+          "next": "flirt"
+        }
+      ]
+    },
+    {
+      "id": "flirt",
+      "npcLine": "Thank you. I can't lie, so I'll be honest: P'Bank tells me that every morning. At 8:06. One minute before his coffee. ...Shall we go back to the project?",
+      "npcLine_vi": "Cảm ơn bạn. Mình không biết nói dối, nên mình nói thật: P'Bank nói câu đó với mình mỗi sáng. Lúc 8 giờ 06. Một phút trước giờ cà phê. ...Mình quay lại chuyện dự án nhé?",
+      "guide_vi": "Copter vừa \"đóng cửa\" một cách rất lịch sự và cực kỳ chính xác về thời gian. Quay lại công việc thôi!",
+      "choices": [
+        {
+          "text": "Sorry! Mostly on track. The basic PDF is ready by Friday, but the charts are at risk because of an API change.",
+          "score": 20,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Quay lại đúng trọng tâm với một báo cáo trung thực. Copter coi như chuyện vừa rồi chưa xảy ra. Nhưng đã ghi lại. Hai lần.",
+          "next": "cookie"
+        },
+        {
+          "text": "Sorry! Everything is fine, I think.",
+          "score": 8,
+          "explain_vi": "\"I think\" trong báo cáo cho CEO không ổn lắm. Hãy nói rõ phần nào ổn, phần nào rủi ro.",
+          "better": "Mostly on track, but the charts are at risk because of an API change.",
+          "next": "cookie"
+        }
+      ]
+    },
+    {
+      "id": "cookie",
+      "npcLine": "Thank you. Clear and honest. ...One more thing. It's confidential. P'Bank hid his cookie jar again, because \"the team found it\". He told me not to tell anyone where it is. But if someone asks me directly, I can't lie. So please... don't ask me directly.",
+      "npcLine_vi": "Cảm ơn bạn. Rõ ràng và trung thực. ...Còn một chuyện. Chuyện này bí mật. P'Bank lại giấu hũ bánh quy đi rồi, vì \"cả team tìm ra nó rồi\". Anh ấy dặn mình không được nói với ai nó ở đâu. Nhưng nếu ai hỏi thẳng, mình không thể nói dối. Nên làm ơn... đừng hỏi thẳng mình.",
+      "guide_vi": "Confidential = bảo mật. Tôn trọng thông tin bí mật là phẩm chất quan trọng nơi công sở. (Kể cả khi đó là bí mật về bánh quy. 🍪)",
+      "choices": [
+        {
+          "text": "Don't worry, I won't ask. Confidential means confidential.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Chuyên nghiệp! Bạn vừa giúp Copter giữ bí mật mà không phải nói dối.",
+          "next": "end"
+        },
+        {
+          "text": "Copter, is the cookie jar behind the plant?",
+          "score": 12,
+          "explain_vi": "Bạn đã hỏi thẳng. Copter không thể nói dối. Tội nghiệp Copter. 😂",
+          "better": "Don't worry, I won't ask. Confidential means confidential.",
+          "next": "confess"
+        },
+        {
+          "text": "I'll post it in #general so everyone can look for it!",
+          "score": 2,
+          "explain_vi": "Biến thông tin bí mật thành trò chơi cả công ty. Bank sẽ không vui. Hoặc vui ở bên trong. Không ai biết.",
+          "better": "Don't worry, I won't ask. It's confidential.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Thank you. You're very professional. P'Bank will be pleased. He won't show it, but his left eyebrow will move one millimeter. I've measured it.",
+      "npcLine_vi": "Cảm ơn bạn. Bạn rất chuyên nghiệp. P'Bank sẽ hài lòng. Anh ấy sẽ không thể hiện ra, nhưng lông mày trái của anh ấy sẽ nhích lên một milimét. Mình đã đo rồi.",
+      "guide_vi": "Báo cáo trung thực + giữ bí mật = được cả CEO và trợ lý của CEO tin tưởng.",
+      "end": true
+    },
+    {
+      "id": "confess",
+      "npcLine": "...Yes. It's behind the plant. I can't lie. ...Please take one cookie and act surprised if P'Bank asks. I'll also act surprised. I'm very bad at acting.",
+      "npcLine_vi": "...Đúng vậy. Nó ở sau chậu cây. Mình không biết nói dối. ...Làm ơn lấy một cái bánh và giả vờ ngạc nhiên nếu P'Bank hỏi. Mình cũng sẽ giả vờ ngạc nhiên. Mình diễn rất dở.",
+      "guide_vi": "Bạn đã biết vị trí hũ bánh bí mật. Với sức mạnh lớn là trách nhiệm lớn. 🍪",
+      "end": true
+    }
+  ]
+}
