@@ -24,35 +24,36 @@
     {
       "id": "start",
       "npcLine": "Copter says the vendor offered one year free.\nFree is my favourite price.\nWhy did you say no?\nBank",
-      "npcLine_vi": "Copter nói nhà cung cấp tặng một năm miễn phí.\nMiễn phí là mức giá tôi thích nhất.\nSao bạn lại từ chối?\nBank",
-      "guide_vi": "Email ngắn cho CEO: kết luận trước, con số cụ thể, và bước tiếp theo có thời hạn. Hidden cost = chi phí ẩn.",
+      "npcLine_vi": "Copter nói nhà cung cấp tặng một năm miễn phí.\nMiễn phí là mức giá yêu thích của tôi.\nSao bạn từ chối?\nBank",
+      "guide_vi": "Bank viết email cực ngắn. Trả lời CEO: con số trước, lý do sau, không dài dòng. Too good to be true = tốt đến mức khó tin. Hidden cost = chi phí ẩn.",
       "choices": [
         {
-          "text": "Hi Bank,\nI said 'not yet', not no. It's free for one year, then 48,000 dollars a year, and prices can go up 30% every year. Our data also can't leave easily, so there are hidden costs. I'll compare it with building sync ourselves by Friday.\nBest regards",
+          "text": "Hi Bank,\nI said 'not now', not no. It's free for one year, then 48,000 dollars a year, with up to 30% increases. Our data stays in their format, and it's hosted in Singapore, but Mara's contract requires Vietnam. So the hidden costs are big.\nBest regards",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Sửa hiểu lầm (\"chưa\" chứ không phải \"không\"), con số rõ, chỉ ra chi phí ẩn và hẹn ngày. Bank đọc hai lần. Theo nghĩa tốt.",
-          "next": "renewal"
+          "explain_vi": "Con số rõ, rủi ro rõ, và nhắc lại điều kiện pháp lý. Bank đọc một lần là đủ.",
+          "next": "build"
         },
         {
-          "text": "Hi Bank,\nGood question. Before I explain: do you prefer the short version or the numbers? I can send either in five minutes.\nBest regards",
+          "text": "Hi Bank,\nGood question. Do you prefer the short version or the numbers? I can send either in five minutes.\nBest regards",
           "score": 22,
-          "explain_vi": "Hỏi người đọc muốn định dạng nào. Với Bank, câu trả lời thì ai cũng đoán được.",
+          "explain_vi": "Hỏi người đọc muốn gì. Lịch sự, dù với Bank thì câu trả lời ai cũng đoán được.",
           "next": "ask"
         },
         {
           "text": "Hi Bank,\nBecause vendors are bad.\nBest regards",
           "score": 8,
-          "explain_vi": "Một ý kiến, không phải lý do. Bank cần con số.",
-          "better": "Hi Bank,\nI said 'not yet', not no. It's free for one year, then 48,000 dollars a year, and prices can go up 30% every year. Our data also can't leave easily, so there are hidden costs. I'll compare it with building sync ourselves by Friday.\nBest regards",
+          "explain_vi": "Một định kiến, không phải lý do. Bank cần con số.",
+          "better": "Hi Bank,\nYear one: free. From year two: 48,000 dollars a year, plus up to 30% a year. Data in their own format, so leaving is expensive. Data in Singapore, but Mara's contract requires Vietnam.\nBest regards",
           "next": "weak"
         },
         {
           "text": "Hi Bank,\nNothing is free. Except your cookies. Can I have one?\nBest regards",
           "score": 2,
-          "explain_vi": "Bank không trả lời. Bank khóa ngăn kéo lại. 🔒🍪",
+          "explain_vi": "Bank không trả lời. Mười phút sau, một chiếc bánh quy xuất hiện trên bàn bạn. Kèm giấy note: \"Không miễn phí.\" 🍪",
+          "better": "Hi Bank,\nYear one: free. From year two: 48,000 dollars a year, plus up to 30% a year. Data in their own format, so leaving is expensive. Data in Singapore, but Mara's contract requires Vietnam.\nBest regards",
           "retry": true
         }
       ]
@@ -63,77 +64,140 @@
       "npcLine_vi": "Con số. Luôn luôn là con số.\nBank",
       "choices": [
         {
-          "text": "Hi Bank,\nYear one: free. From year two: 48,000 dollars a year, and the contract allows 30% increases each year. Our data stays in their format, so leaving later is expensive. My recommendation comes on Friday.\nBest regards",
+          "text": "Hi Bank,\nYear one: free. From year two: 48,000 dollars a year, plus up to 30% a year. Data in their own format, so leaving is expensive. Data in Singapore, but Mara's contract requires Vietnam.\nBest regards",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Chỉ con số và sự thật, đúng như Bank muốn. Ông ấy bấm máy tính và ra cùng kết quả.",
-          "next": "renewal"
+          "explain_vi": "Đúng thứ Bank muốn: con số và hệ quả.",
+          "next": "build"
         },
         {
           "text": "Hi Bank,\nIt gets expensive later.\nBest regards",
           "score": 10,
-          "explain_vi": "\"Expensive\" là bao nhiêu? Bank muốn con số.",
-          "better": "Hi Bank,\nYear one: free. From year two: 48,000 dollars a year, and the contract allows 30% increases each year. Our data stays in their format, so leaving later is expensive. My recommendation comes on Friday.\nBest regards",
-          "next": "renewal"
+          "explain_vi": "\"Later\" và \"expensive\" đều không phải con số.",
+          "better": "Hi Bank,\nYear one: free. From year two: 48,000 dollars a year, plus up to 30% a year. Data in their own format, so leaving is expensive. Data in Singapore, but Mara's contract requires Vietnam.\nBest regards",
+          "next": "build"
         }
       ]
     },
     {
       "id": "weak",
       "npcLine": "Bad.\nThat is not a number.\nBank",
-      "npcLine_vi": "Tệ.\nĐó không phải là một con số.\nBank",
+      "npcLine_vi": "Tệ.\nĐó không phải con số.\nBank",
       "choices": [
         {
-          "text": "Hi Bank,\nYear one: free. From year two: 48,000 dollars a year, and the contract allows 30% increases each year. Our data stays in their format, so leaving later is expensive. My recommendation comes on Friday.\nBest regards",
-          "score": 25,
-          "explain_vi": "Lần này có con số. Bank cất cái máy tính đi, hài lòng.",
-          "next": "renewal"
-        },
-        {
-          "text": "Hi Bank,\nIt's expensive after the first year.\nBest regards",
-          "score": 10,
-          "explain_vi": "Vẫn chưa có con số nào.",
-          "better": "Hi Bank,\nYear one: free. From year two: 48,000 dollars a year, and the contract allows 30% increases each year. Our data stays in their format, so leaving later is expensive. My recommendation comes on Friday.\nBest regards",
-          "next": "renewal"
-        }
-      ]
-    },
-    {
-      "id": "renewal",
-      "npcLine": "Too good to be true, then.\nBut Brad called me directly. He says if we sign today, the renewal price is locked for three years.\nThoughts?\nBank",
-      "npcLine_vi": "Vậy là tốt đến mức khó tin.\nNhưng Brad gọi thẳng cho tôi. Anh ta nói nếu ký hôm nay, giá gia hạn sẽ được giữ cố định ba năm.\nÝ bạn thế nào?\nBank",
-      "guide_vi": "Too good to be true = tốt đến mức khó tin. Renewal = gia hạn hợp đồng. \"Ký ngay hôm nay\" là chiêu tạo áp lực; đề nghị lấy cam kết bằng văn bản.",
-      "choices": [
-        {
-          "text": "Hi Bank,\n'Sign today' is a sales tactic. If the offer is real, it will still be real on Friday. Could you ask Brad to send it in writing, with data export included? Then we compare fairly.\nBest regards",
+          "text": "Hi Bank,\nYear one: free. From year two: 48,000 dollars a year, plus up to 30% a year. Data in their own format, so leaving is expensive. Data in Singapore, but Mara's contract requires Vietnam.\nBest regards",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Gọi đúng tên chiêu bán hàng, không từ chối thẳng, và đề xuất bước tiếp theo hợp lý. CEO nào cũng quý điều này.",
-          "next": "end"
+          "explain_vi": "Sửa sai bằng dữ liệu. Bank không khen, nhưng cũng không viết \"Tệ\" nữa.",
+          "next": "build"
+        },
+        {
+          "text": "Hi Bank,\nIt's expensive after the first year.\nBest regards",
+          "score": 10,
+          "explain_vi": "Bao nhiêu là \"expensive\"? Đưa con số.",
+          "better": "Hi Bank,\nYear one: free. From year two: 48,000 dollars a year, plus up to 30% a year. Data in their own format, so leaving is expensive. Data in Singapore, but Mara's contract requires Vietnam.\nBest regards",
+          "next": "build"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "npcLine": "Too good to be true, then.\nSo we build it ourselves. How much?\nOne number. Then the risk.\nBank",
+      "npcLine_vi": "Vậy là tốt quá hóa đáng ngờ.\nVậy mình tự làm. Bao nhiêu?\nMột con số. Rồi tới rủi ro.\nBank",
+      "guide_vi": "Ước lượng cho CEO: một con số chính, giả định đi kèm, và rủi ro lớn nhất. Đừng giả vờ chắc chắn 100%.",
+      "choices": [
+        {
+          "text": "Hi Bank,\nAbout 3 developer-weeks for simple sync, then 2 days a month to maintain it. Roughly 15,000 dollars in year one. The risk: rare conflicts are ours to handle, not a vendor's.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Con số, giả định, rủi ro. Ba thứ trong bốn dòng. Đúng kiểu Bank.",
+          "next": "brad"
+        },
+        {
+          "text": "Hi Bank,\nLess than CloudSync, probably. I'll ask Jungkook and send a real estimate by Friday.\nBest regards",
+          "score": 22,
+          "explain_vi": "Thật thà vì chưa có số, có hẹn ngày gửi. Chấp nhận được.",
+          "next": "brad"
+        },
+        {
+          "text": "Hi Bank,\nIt's free, because our developers are already paid.\nBest regards",
+          "score": 5,
+          "explain_vi": "Thời gian của developer là tiền. Bank biết điều đó, vì Bank là người trả lương.",
+          "better": "Hi Bank,\nAbout 3 developer-weeks for simple sync, then 2 days a month to maintain it. Roughly 15,000 dollars in year one.\nBest regards",
+          "next": "brad"
+        }
+      ]
+    },
+    {
+      "id": "brad",
+      "npcLine": "Brad called me directly.\nHe says if we sign today, they'll add a Vietnam region by March and lock the price for three years.\nHe sounded very sure. And very happy.\nThoughts?\nBank",
+      "npcLine_vi": "Brad gọi thẳng cho tôi.\nAnh ta nói nếu ký hôm nay, họ sẽ có khu vực máy chủ Việt Nam trước tháng Ba và khóa giá ba năm.\nNghe rất chắc chắn. Và rất vui vẻ.\nÝ kiến?\nBank",
+      "guide_vi": "Twist thật: nhân viên bán hàng vượt cấp, gọi thẳng cho CEO, kèm lời hứa miệng và áp lực \"ký hôm nay\". Đừng tranh cãi với sếp: đề nghị đưa lời hứa vào văn bản, có điều khoản phạt nếu không giữ lời.",
+      "choices": [
+        {
+          "text": "Hi Bank,\n'Sign today' is a sales tactic. If the offer is real, it'll still be real on Friday. Could we ask Brad to put the Vietnam region date in the contract, with a penalty if they miss it?\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Gọi tên chiến thuật bán hàng, không từ chối thẳng sếp, và biến lời hứa miệng thành điều khoản có ràng buộc.",
+          "next": "copter"
+        },
+        {
+          "text": "Hi Bank,\nInteresting. This morning their region was 'Q3, maybe Q4'. Could Copter check with their company if March is real?\nBest regards",
+          "score": 22,
+          "explain_vi": "Đối chiếu với thông tin cũ và đề nghị kiểm chứng. Cẩn thận.",
+          "next": "copter"
         },
         {
           "text": "Hi Bank,\nOkay, sign it then.\nBest regards",
-          "score": 10,
-          "explain_vi": "Đầu hàng trước áp lực bán hàng. Điều khoản dữ liệu vẫn chưa được giải quyết.",
-          "better": "Hi Bank,\n'Sign today' is a sales tactic. Could you ask Brad to send the offer in writing, with data export included?\nBest regards",
-          "next": "end"
+          "score": 8,
+          "explain_vi": "Ký theo lời hứa miệng qua điện thoại. Phụ lục C và Daniel đều đang khóc.",
+          "better": "Hi Bank,\n'Sign today' is a sales tactic. Could we ask Brad to put the Vietnam region date in the contract, with a penalty if they miss it?\nBest regards",
+          "next": "copter"
         },
         {
           "text": "Hi Bank,\nBrad called you? Block his number.\nBest regards",
           "score": 2,
-          "explain_vi": "Bạn vừa bảo CEO chặn số một đối tác. Bank nhướng một bên mày. 🤨",
+          "explain_vi": "Bạn vừa ra lệnh cho CEO. Bank không trả lời. Copter gửi một emoji 😬.",
+          "better": "Hi Bank,\n'Sign today' is a sales tactic. Could we ask Brad to put the Vietnam region date in the contract?\nBest regards",
           "retry": true
         }
       ]
     },
     {
+      "id": "copter",
+      "npcLine": "Copter called their support line, pretending to be curious. Copter can't pretend. He just asked.\nTheir answer: 'Vietnam region? Not planned this year.'\nBrad was optimistic.\nYour recommendation. One line.\nBank",
+      "npcLine_vi": "Copter gọi tổng đài hỗ trợ của họ, giả vờ tò mò. Copter không giả vờ được. Cậu ấy hỏi thẳng luôn.\nCâu trả lời: \"Khu vực Việt Nam? Năm nay chưa có kế hoạch.\"\nBrad đã quá lạc quan.\nĐề xuất của bạn. Một dòng.\nBank",
+      "choices": [
+        {
+          "text": "Hi Bank,\nWe build simple sync ourselves for the pilot, and we review vendors again in a year, with written terms only.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Một dòng, một quyết định, một điều kiện cho tương lai. Bank thích kiểu này.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Bank,\nI think maybe we should probably not sign, but it depends.\nBest regards",
+          "score": 8,
+          "explain_vi": "Bốn từ rào đón trong một câu. Bank yêu cầu một dòng, không phải một màn sương.",
+          "better": "Hi Bank,\nWe build simple sync ourselves for the pilot, and we review vendors again in a year, with written terms only.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Agreed.\nI told Brad: 'Friday.' He said 'seamless'. I hung up.\nCopter says you've earned a cookie. Copter is right. Don't tell Copter.\nBank",
-      "npcLine_vi": "Đồng ý.\nTôi nói với Brad: \"Thứ Sáu.\" Anh ta nói \"liền mạch\". Tôi cúp máy.\nCopter nói bạn xứng đáng được một chiếc bánh quy. Copter nói đúng. Đừng nói với Copter.\nBank",
+      "npcLine": "Agreed.\nI told Brad: 'Not this year.' He said 'seamless'. I hung up.\nCopter says you've earned a cookie. Copter is right. Don't tell Copter.\nBank",
+      "npcLine_vi": "Đồng ý.\nTôi nói với Brad: \"Năm nay thì không.\" Anh ta nói \"seamless\". Tôi cúp máy.\nCopter nói bạn xứng đáng được một chiếc bánh quy. Copter nói đúng. Đừng nói với Copter.\nBank",
       "end": true
     }
   ]

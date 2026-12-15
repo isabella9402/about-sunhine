@@ -4,142 +4,165 @@
   "day": 12,
   "kind": "main",
   "type": "conversation",
-  "title": "Stand-up: park it and set a time limit",
-  "title_vi": "Stand-up: tạm gác lại và giới hạn thời gian",
+  "title": "Stand-up: park the debate before the CEO needs the room",
+  "title_vi": "Stand-up: gác lại cuộc tranh luận trước khi CEO cần phòng",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
     "park-a-topic",
-    "time-limit"
+    "time-limit",
+    "rabbit-hole"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning! Stand-up, day twelve. Today we have the PDF estimate, so let's be quick. Your update, please. And Jungkook, put the croissant down. You can eat after \"blockers\".",
-      "npcLine_vi": "Chào buổi sáng! Stand-up ngày mười hai. Hôm nay có ước lượng cho tính năng PDF, nên nhanh lên nhé. Bạn cập nhật đi. Và Jungkook, đặt bánh sừng bò xuống. Ăn sau phần \"vướng mắc\" nhé.",
-      "guide_vi": "Nếu có thể có blocker, hãy báo sớm trong stand-up, kể cả khi chưa chắc chắn.",
+      "npcLine": "Morning, legends! Big day: the client wants PDF export, and I need an estimate by this afternoon. Quick round. You first.",
+      "npcLine_vi": "Chào buổi sáng, các huyền thoại! Hôm nay quan trọng: khách hàng muốn xuất PDF, và tôi cần bản ước lượng trước chiều nay. Một vòng nhanh nhé. Bạn trước.",
+      "guide_vi": "Cập nhật stand-up: hôm qua (quá khứ), hôm nay (I'll...), blocker. 💬 \"research spike\" = một khoảng thời gian ngắn để tìm hiểu trước khi ước lượng.",
       "choices": [
         {
-          "text": "Yesterday I fixed RM's comments, and my PR was merged. Today I'll prepare the PDF estimate. One possible blocker: I need to see the report design.",
+          "text": "Yesterday I merged my login PR. Today I'll research PDF libraries for the estimate. No blockers.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Rõ ràng, và báo trước một blocker có thể xảy ra. Rất chủ động.",
-          "next": "design"
-        },
-        {
-          "text": "Yesterday, PR. Today, estimate. Blockers, maybe.",
-          "score": 10,
-          "explain_vi": "Quá cụt, và \"blockers, maybe\" khiến J-Hope phải hỏi lại.",
-          "better": "Yesterday my PR was merged. Today I'll prepare the PDF estimate. I need to see the report design.",
-          "next": "design"
-        },
-        {
-          "text": "Same as yesterday. Next person.",
-          "score": 3,
-          "explain_vi": "Không ai biết hôm qua bạn nói gì đâu 😅",
-          "better": "Yesterday my PR was merged. Today I'll prepare the PDF estimate.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "design",
-      "npcLine": "Good flag! Mara sent the design last night. I'll forward it after stand-up. ...Now V is asking: \"Who changed the test database password?\" And everyone is suddenly looking at the ceiling.",
-      "npcLine_vi": "Báo hay đấy! Mara đã gửi thiết kế tối qua. Mình sẽ chuyển tiếp sau stand-up. ...Giờ V đang hỏi: \"Ai đã đổi mật khẩu database test?\" Và tự nhiên ai cũng nhìn lên trần nhà.",
-      "guide_vi": "Khi có vấn đề chung: giúp nếu có thông tin, đừng đổ lỗi cho người khác.",
-      "choices": [
-        {
-          "text": "Not me, but I used the test database yesterday. If it helps, I can check my config after stand-up.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Thành thật và chủ động giúp, không đổ lỗi.",
-          "next": "debate"
-        },
-        {
-          "text": "V, maybe Daniel knows? He changed some staging settings last week.",
-          "score": 20,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Gợi ý hữu ích dựa trên thông tin thật, không buộc tội ai.",
+          "explain_vi": "Ngắn, đủ ý, và nối thẳng vào việc quan trọng nhất hôm nay.",
           "next": "debate"
         },
         {
-          "text": "Definitely Jungkook. Look at his face.",
-          "score": 3,
-          "explain_vi": "Buộc tội đồng nghiệp trước cả team không vui đâu (dù mặt Jungkook đúng là đáng ngờ 😄).",
-          "better": "Not me, but I can check my config after stand-up.",
-          "retry": true
+          "text": "My login PR is merged. Today I'm on the PDF research, so I can help with the estimate this afternoon.",
+          "score": 22,
+          "explain_vi": "Rõ ràng, và cho J-Hope biết bạn sẽ hỗ trợ bản ước lượng.",
+          "next": "debate"
+        },
+        {
+          "text": "Same as yesterday, I guess.",
+          "score": 8,
+          "explain_vi": "\"Giống hôm qua\" không cho ai biết điều gì. Hãy nói cụ thể.",
+          "better": "Yesterday I merged my login PR. Today I'll research PDF libraries for the estimate.",
+          "next": "debate"
         }
       ]
     },
     {
       "id": "debate",
-      "npcLine": "Thanks. Okay, and now Jimin and Jungkook are arguing about dark mode. Again. It's been four minutes. This is a stand-up, not a talk show.",
-      "npcLine_vi": "Cảm ơn. Được rồi, giờ Jimin và Jungkook đang cãi nhau về dark mode. Lại nữa. Đã bốn phút rồi. Đây là stand-up, không phải talk show.",
-      "guide_vi": "Park a topic = tạm gác một chủ đề để bàn sau. Time limit = giới hạn thời gian. Hai cụm từ cứu sống mọi buổi họp!",
+      "npcLine": "Jungkook: \"PDFs should be made on the server.\" Jimin: \"No, in the browser!\" Five minutes later, they're still going. J-Hope looks at you, then at the timer, then at the ceiling.",
+      "npcLine_vi": "Jungkook: \"PDF phải tạo trên server.\" Jimin: \"Không, trên trình duyệt!\" Năm phút sau, họ vẫn đang cãi. J-Hope nhìn bạn, rồi nhìn đồng hồ, rồi nhìn lên trần nhà.",
+      "guide_vi": "Park a topic = gác chủ đề lại để bàn sau. Time limit = giới hạn thời gian. Cách lịch sự: công nhận cuộc thảo luận có giá trị, rồi đề xuất bàn riêng sau, có giờ cụ thể.",
       "choices": [
         {
-          "text": "Can we park the dark mode topic? It sounds important, so maybe we can give it a time limit: fifteen minutes after stand-up, just the three of them.",
+          "text": "Sorry to cut in, this is a good discussion. Can we park it until after stand-up, with a time limit of twenty minutes?",
           "score": 25,
           "rep": {
-            "team": 2,
-            "boss": 1
+            "team": 2
           },
-          "explain_vi": "Hoàn hảo: tạm gác chủ đề, công nhận nó quan trọng, và đề xuất thời gian cụ thể.",
-          "next": "hana"
+          "explain_vi": "Xin lỗi khi ngắt lời, công nhận giá trị, đề xuất thời điểm và giới hạn thời gian. J-Hope muốn ôm bạn.",
+          "next": "interrupt"
         },
         {
-          "text": "Guys, please stop. Nobody cares about dark mode.",
-          "score": 10,
-          "explain_vi": "Dừng cuộc tranh luận là đúng, nhưng \"nobody cares\" làm hai người kia tự ái.",
-          "better": "Can we park the dark mode topic and discuss it after stand-up?",
-          "next": "hana"
+          "text": "Could we park this topic? I'm researching both options today, so I'll bring the pros and cons at 2 p.m.",
+          "score": 22,
+          "explain_vi": "Gác chủ đề lại và nhận luôn việc mang dữ liệu đến. Rất chủ động.",
+          "next": "interrupt"
         },
         {
-          "text": "Dark mode is better. Fight me.",
-          "score": 3,
-          "explain_vi": "Bạn vừa tham gia cuộc chiến thay vì kết thúc nó 😅",
-          "better": "Can we park the dark mode topic and give it a time limit after stand-up?",
+          "text": "Server is better. Next person.",
+          "score": 8,
+          "explain_vi": "Bạn vừa chọn phe, và giờ Jimin tranh luận với bạn. Hãy gác chủ đề lại thay vì quyết định một mình.",
+          "better": "Sorry to cut in. Can we park it until after stand-up, with a time limit of twenty minutes?",
+          "next": "interrupt"
+        },
+        {
+          "text": "Let them fight. Does anyone have popcorn?",
+          "score": 2,
+          "explain_vi": "Vui đấy, nhưng stand-up đã quá mười phút. J-Hope sắp khóc.",
+          "better": "Can we park it until after stand-up, with a time limit of twenty minutes?",
           "retry": true
         }
       ]
     },
     {
-      "id": "hana",
-      "npcLine": "Parked, with a time limit! Beautiful words. Last one: Hana says she's blocked. Her laptop can't connect to the VPN. Who can help her today?",
-      "npcLine_vi": "Đã tạm gác và giới hạn thời gian! Những từ thật đẹp. Việc cuối: Hana nói cô ấy bị chặn. Laptop của cô ấy không kết nối được VPN. Ai giúp cô ấy hôm nay được?",
-      "guide_vi": "Là mentor: nhận giúp nhưng thực tế về thời gian, gợi ý người phù hợp nếu cần gấp.",
+      "id": "interrupt",
+      "npcLine": "The door opens. Copter: \"Sorry. P'Bank needs this room in three minutes. The investors are early. I'm not supposed to say they're early. But they are. I can't lie.\"",
+      "npcLine_vi": "Cửa mở. Copter: \"Xin lỗi. P'Bank cần phòng này trong ba phút nữa. Nhà đầu tư đến sớm. Mình không được phép nói là họ đến sớm. Nhưng đúng là họ đến sớm. Mình không biết nói dối.\"",
+      "guide_vi": "Bị ngắt giữa chừng: giờ còn ba phút. Chốt nhanh những gì còn lại, không cố kéo dài buổi họp.",
       "choices": [
         {
-          "text": "I can help her after the estimate. If it's urgent, Suga could look at it this morning.",
+          "text": "No problem, Copter! Let's wrap up fast. Jungkook and Jimin, twenty minutes after this. Any other blockers, please message J-Hope.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1,
+            "boss": 1
           },
-          "explain_vi": "Nhận trách nhiệm, thực tế về thời gian, và có phương án nếu gấp.",
+          "explain_vi": "Lịch sự với Copter, chốt việc còn lại trong một câu. Phòng trống trước khi CEO tới.",
+          "next": "wrap"
+        },
+        {
+          "text": "Sure, we're almost done. Thanks for the warning!",
+          "score": 20,
+          "explain_vi": "Lịch sự. Có thể chốt luôn việc còn lại để không ai quên.",
+          "next": "wrap"
+        },
+        {
+          "text": "Can't the investors wait in the lobby?",
+          "score": 8,
+          "explain_vi": "Bắt nhà đầu tư của CEO đợi để mình họp stand-up? Copter chớp mắt hai lần.",
+          "better": "No problem, Copter! Let's wrap up fast.",
+          "next": "lobby"
+        }
+      ]
+    },
+    {
+      "id": "lobby",
+      "npcLine": "Copter: \"They could. But P'Bank has already put on his serious tie. When he wears the serious tie, nobody waits.\" He leaves. The clock says two minutes.",
+      "npcLine_vi": "Copter: \"Họ có thể đợi. Nhưng P'Bank đã thắt chiếc cà vạt nghiêm túc rồi. Khi anh ấy thắt cà vạt nghiêm túc, không ai phải đợi cả.\" Anh ấy đi ra. Đồng hồ còn hai phút.",
+      "choices": [
+        {
+          "text": "Okay, let's wrap up. Jungkook and Jimin, twenty minutes after this. Anything else, message J-Hope.",
+          "score": 22,
+          "explain_vi": "Chốt nhanh, đúng lúc.",
+          "next": "wrap"
+        },
+        {
+          "text": "Fine. Let's keep talking until he comes.",
+          "score": 3,
+          "explain_vi": "Bị CEO mời ra khỏi phòng không phải kỷ niệm đẹp của một junior. 😬",
+          "better": "Okay, let's wrap up. Jungkook and Jimin, twenty minutes after this.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "npcLine": "Legend. One last thing for you: PDF libraries are a deep topic. Don't go down a rabbit hole today. How long will you spend on the research?",
+      "npcLine_vi": "Huyền thoại. Một điều cuối cho bạn: thư viện PDF là chủ đề rất sâu. Hôm nay đừng sa vào hang thỏ nhé. Bạn sẽ dành bao lâu cho việc tìm hiểu?",
+      "guide_vi": "💬 \"Go down a rabbit hole\" = sa đà vào một việc mất rất nhiều thời gian mà quên mục tiêu chính. Trả lời bằng một giới hạn thời gian cụ thể.",
+      "choices": [
+        {
+          "text": "Two hours, max. Then I'll share what I found by noon, even if it's not finished.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giới hạn rõ, và cam kết chia sẻ kết quả kể cả khi chưa hoàn hảo. Đúng điều J-Hope cần.",
           "next": "end"
         },
         {
-          "text": "Not me. I'm busy today.",
-          "score": 10,
-          "explain_vi": "Bạn là mentor của Hana mà. Ít nhất hãy gợi ý ai có thể giúp.",
-          "better": "I can help her after the estimate. If it's urgent, Suga could help this morning.",
+          "text": "Until I find the perfect library.",
+          "score": 8,
+          "explain_vi": "Đó chính là hang thỏ. Thư viện hoàn hảo không tồn tại, nhưng deadline thì có.",
+          "better": "Two hours, max. Then I'll share what I found by noon.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Done! Dark mode is parked, Hana gets help, and the password mystery continues. Like a TV show. Season two after lunch.",
-      "npcLine_vi": "Xong! Dark mode đã tạm gác, Hana có người giúp, còn bí ẩn mật khẩu thì vẫn tiếp tục. Như phim truyền hình. Phần hai sau bữa trưa.",
-      "guide_vi": "Giữ stand-up ngắn: \"Can we park this?\" và \"Let's give it a time limit\" giúp buổi họp không biến thành talk show.",
+      "npcLine": "Perfect. Seven minutes, one parked debate, and we got out before the CEO. Bank walks past and nods at the empty room. Hope is my strategy, and today it worked.",
+      "npcLine_vi": "Hoàn hảo. Bảy phút, một cuộc tranh luận được gác lại, và chúng ta ra khỏi phòng trước CEO. Bank đi ngang qua và gật đầu với căn phòng trống. Hy vọng là chiến lược của tôi, và hôm nay nó hiệu quả.",
+      "guide_vi": "Gác chủ đề lại kèm giờ cụ thể, phản ứng nhanh khi kế hoạch thay đổi, và tự đặt giới hạn thời gian cho việc tìm hiểu.",
       "end": true
     }
   ]

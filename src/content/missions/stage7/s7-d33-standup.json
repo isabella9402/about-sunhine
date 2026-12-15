@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "talk",
   "title": "Stand-up: something is coming",
-  "title_vi": "Stand-up: có chuyện sắp đến",
+  "title_vi": "Stand-up: có chuyện sắp tới",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -19,45 +19,46 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, crew! Fun fact: Mara has sent eleven messages since 7 a.m. Twelve now. Yesterday, today, blockers. PM, you go first, and maybe check your phone afterwards.",
-      "npcLine_vi": "Chào buổi sáng cả đội! Một sự thật thú vị: Mara đã gửi mười một tin nhắn từ 7 giờ sáng. Giờ là mười hai. Hôm qua, hôm nay, vướng mắc. PM nói trước, và có lẽ nên xem điện thoại sau đó.",
-      "guide_vi": "Firm up = chốt lại, làm cho chắc chắn hơn (kế hoạch, ngày tháng). Cảnh báo sớm cho team về thay đổi sắp đến là dấu hiệu của PM giỏi.",
+      "npcLine": "Morning, crew! Fun fact: Mara has sent eleven messages since 7 a.m. Twelve now. Thirteen. Okay, I'll stop counting. Yesterday, today, blockers. PM, you go first, and maybe check your phone afterwards. Or never.",
+      "npcLine_vi": "Chào buổi sáng cả đội! Một sự thật thú vị: Mara đã gửi mười một tin nhắn từ 7 giờ sáng. Giờ là mười hai. Mười ba. Thôi, mình không đếm nữa. Hôm qua, hôm nay, vướng mắc. PM nói trước, rồi có lẽ xem điện thoại sau. Hoặc không bao giờ.",
+      "guide_vi": "Firm up = chốt lại, làm cho chắc chắn (kế hoạch, ngày, con số). Khi biết có thay đổi sắp đến, báo trước cho team (heads-up) thay vì để họ bất ngờ.",
       "choices": [
         {
-          "text": "Morning! Yesterday Bank approved the budget, reserve included. Today I'm firming up the plan with Mara at ten. Blocker: her messages suggest a new feature is coming, so watch this space.",
+          "text": "Morning! Yesterday Bank approved the budget, reserve included. Today I'm firming up the plan with Mara at ten. Heads-up: thirteen messages usually means a new feature, so watch this space.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Thành quả rõ, việc hôm nay rõ, và cảnh báo sớm cho team về một yêu cầu mới có thể đến. Rất chủ động.",
+          "explain_vi": "Kết quả rõ, kế hoạch rõ, và báo trước cho team về rủi ro sắp đến. Đúng vai PM.",
           "next": "v"
         },
         {
-          "text": "Quick one: the budget's approved. Today I'll firm up the plan and meet Mara. Twelve messages before nine usually means a change request, so I'll keep you posted.",
+          "text": "Quick one: the budget's approved. Today I'll firm up the plan and meet Mara. Thirteen messages before nine usually means a change request, so I'll keep you posted.",
           "score": 22,
-          "explain_vi": "Ngắn gọn, có chút hài hước, và hứa cập nhật. Team biết chuẩn bị tinh thần.",
+          "explain_vi": "Gọn gàng, có cảnh báo sớm và cam kết cập nhật.",
           "next": "v"
         },
         {
           "text": "Yesterday good, today busy, blockers Mara.",
           "score": 8,
-          "explain_vi": "Gọi khách hàng là vướng mắc, trong khi chưa biết cô ấy muốn gì. Hãy nói cụ thể hơn.",
+          "explain_vi": "Vừa thiếu thông tin vừa gọi khách hàng là \"blocker\" trước mặt cả team. Không chuyên nghiệp.",
           "better": "Yesterday Bank approved the budget. Today I'm firming up the plan with Mara at ten.",
           "next": "v"
         },
         {
           "text": "My blocker is Mara. Can we block Mara?",
           "score": 3,
-          "explain_vi": "J-Hope liếc nhìn cửa kính. May mà Mara chưa đến. 🙈",
+          "explain_vi": "Team cười, nhưng câu này sẽ tới tai Mara trước giờ ăn trưa. Văn phòng nào cũng vậy. 📱",
+          "better": "Today I'm firming up the plan with Mara at ten. I'll keep you posted.",
           "retry": true
         }
       ]
     },
     {
       "id": "v",
-      "npcLine": "V: \"Yesterday I tested the sign-up screen. Found a bug. Named it Kevin Junior. Today: points testing. Blocker: none, but we're one day behind on QA. A bit of slippage. Kevin Junior is very slippery.\"",
-      "npcLine_vi": "V: \"Hôm qua mình test màn hình đăng ký. Tìm được một bug. Đặt tên là Kevin Junior. Hôm nay: test phần tích điểm. Vướng mắc: không có, nhưng QA đang chậm một ngày. Hơi trượt tiến độ một chút. Kevin Junior trơn lắm.\"",
-      "guide_vi": "Slippage = sự trượt tiến độ. On the back burner = tạm gác lại, chưa ưu tiên.",
+      "npcLine": "V: \"Yesterday I tested the sign-up screen. Found a bug. Named it Kevin Junior. Today: points testing. No blocker, but we're one day behind on QA. A bit of slippage. Kevin Junior is very slippery. He gets it from his dad.\"",
+      "npcLine_vi": "V: \"Hôm qua mình test màn hình đăng ký. Tìm được một con bug. Đặt tên là Kevin Junior. Hôm nay: test tích điểm. Không có blocker, nhưng QA đang chậm một ngày. Hơi trượt tiến độ. Kevin Junior trơn lắm. Di truyền từ bố nó.\"",
+      "guide_vi": "Slippage = sự trượt tiến độ. Back burner = tạm gác lại (việc ít ưu tiên), như nồi đặt ở bếp sau. Trượt một ngày mà biết sớm thì dễ xử lý.",
       "choices": [
         {
           "text": "Thanks for flagging it early, V. One day is fine if we know now. Could we put the low-risk screens on the back burner, so points testing stays on track?",
@@ -65,28 +66,29 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Cảm ơn vì báo sớm, bình tĩnh, và đề xuất ưu tiên lại theo rủi ro. V yên tâm.",
+          "explain_vi": "Cảm ơn vì báo sớm, bình tĩnh, và đưa ra cách ưu tiên lại cụ thể.",
           "next": "jimin"
         },
         {
           "text": "One day of slippage is manageable. What would help most: Tomás joining you for two days, or moving the settings screen to next week?",
           "score": 22,
-          "explain_vi": "Đưa ra hai lựa chọn cụ thể và để người làm chọn. Tôn trọng chuyên môn.",
+          "explain_vi": "Đưa ra hai lựa chọn để người trong cuộc quyết định. Tôn trọng chuyên môn của V.",
           "next": "jimin"
         },
         {
           "text": "Behind? Then work faster.",
           "score": 8,
-          "explain_vi": "V đã báo sớm, đúng điều PM muốn. Đáp lại bằng áp lực sẽ khiến lần sau không ai báo sớm nữa.",
-          "better": "Thanks for flagging it early, V. Could we put the low-risk screens on the back burner?",
+          "explain_vi": "V vừa báo sớm và trung thực. Phản ứng như vậy thì lần sau V sẽ báo muộn hơn.",
+          "better": "Thanks for flagging it early. Could we put the low-risk screens on the back burner?",
           "next": "jimin"
         }
       ]
     },
     {
       "id": "jimin",
-      "npcLine": "Jimin: \"Yesterday I finished the points animation. It's perfect. Today I'd like to make it more perfect. It's two pixels too slow.\" Nobody else can see the two pixels.",
-      "npcLine_vi": "Jimin: \"Hôm qua mình làm xong hiệu ứng tích điểm. Nó hoàn hảo. Hôm nay mình muốn làm nó hoàn hảo hơn. Nó chậm hai pixel.\" Không ai khác nhìn thấy hai pixel đó.",
+      "npcLine": "Jimin: \"Yesterday I finished the points animation. It's perfect. Today I'd like to make it more perfect. It's two pixels too slow.\" Nobody else can see the two pixels. Jungkook squints. \"Is it the left two or the right two?\"",
+      "npcLine_vi": "Jimin: \"Hôm qua mình làm xong animation tích điểm. Hoàn hảo. Hôm nay mình muốn làm nó hoàn hảo hơn. Nó chậm hai pixel.\" Không ai khác thấy được hai pixel đó. Jungkook nheo mắt. \"Hai pixel bên trái hay bên phải?\"",
+      "guide_vi": "Gold-plating = đánh bóng quá mức cần thiết khi việc chính chưa xong. Từ chối khéo: khen trước, rồi hẹn lại.",
       "choices": [
         {
           "text": "It already looks great, Jimin. Could we park the extra polish until the core screens are done? Those two pixels will still be there in phase two.",
@@ -94,64 +96,65 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Khen trước, rồi tạm gác việc chưa cần thiết một cách nhẹ nhàng. Jimin chịu.",
+          "explain_vi": "Khen thật lòng, rồi ưu tiên lại một cách nhẹ nhàng. Jimin vẫn vui.",
           "next": "mara"
         },
         {
           "text": "Two pixels, I respect it. How long would it take? If it's under an hour, go for it. If not, let's put it on the back burner.",
           "score": 22,
-          "explain_vi": "Tôn trọng sự cầu toàn, nhưng có giới hạn thời gian rõ ràng.",
+          "explain_vi": "Đặt giới hạn thời gian rõ ràng. Công bằng với người cầu toàn.",
           "next": "mara"
         },
         {
           "text": "Nobody will notice two pixels.",
           "score": 8,
-          "explain_vi": "Có thể đúng, nhưng Jimin sẽ nhận ra, và bây giờ anh ấy cũng thấy bị coi nhẹ.",
-          "better": "It already looks great, Jimin. Could we park the extra polish until the core screens are done?",
+          "explain_vi": "Jimin sẽ nhận ra. Mãi mãi. Khẩu hiệu của cậu ấy là \"lệch 1 pixel = mất ngủ cả đêm\".",
+          "better": "It already looks great. Could we park the extra polish until the core screens are done?",
           "next": "mara"
         }
       ]
     },
     {
       "id": "mara",
-      "npcLine": "Suddenly Mara's face appears at the glass wall. She's waving her phone and mouthing \"quick one\". Behind her, Copter is apologising silently with both hands.",
-      "npcLine_vi": "Bỗng mặt Mara xuất hiện ở bức tường kính. Cô ấy vẫy điện thoại và mấp máy môi \"hỏi nhanh thôi\". Phía sau, Copter đang chắp hai tay xin lỗi không thành tiếng.",
-      "guide_vi": "Khách hàng xuất hiện bất ngờ: chào lịch sự, hẹn một thời điểm cụ thể, và giữ buổi họp của team đi đến cuối.",
+      "npcLine": "Suddenly Mara's face appears at the glass wall. She's waving her phone and mouthing \"quick one\". She's half an hour early. Behind her, Copter is apologising silently with both hands, like a man who has tried his best.",
+      "npcLine_vi": "Bất ngờ, gương mặt Mara xuất hiện sau vách kính. Cô ấy vẫy điện thoại, nhép miệng \"hỏi nhanh thôi\". Cô ấy đến sớm nửa tiếng. Phía sau, Copter đang im lặng xin lỗi bằng cả hai tay, như một người đã cố hết sức.",
+      "guide_vi": "Khách hàng xuất hiện bất ngờ: lịch sự, không bỏ dở stand-up, hẹn thời gian cụ thể.",
       "choices": [
         {
-          "text": "Hi Mara! We're nearly done. Could you give us three minutes? I'll come straight out, and we can take the meeting room at ten as planned.",
+          "text": "Hi Mara! We're nearly done. Could you give us three minutes? I'll come straight out, and we can grab the meeting room early.",
           "score": 25,
           "rep": {
             "client": 1
           },
-          "explain_vi": "Lịch sự với khách hàng nhưng vẫn bảo vệ buổi họp của team. Có giờ hẹn cụ thể.",
+          "explain_vi": "Lịch sự, rõ ràng, giữ được stand-up và linh hoạt với khách.",
           "next": "end"
         },
         {
           "text": "Let's wrap up quickly, everyone. Mara, two minutes! J-Hope, could you take the last update while I step out?",
           "score": 22,
-          "explain_vi": "Không bỏ rơi khách, không bỏ dở buổi họp: nhờ J-Hope điều phối tiếp.",
+          "explain_vi": "Ưu tiên khách nhưng vẫn giao lại việc điều phối cho người khác. Gọn.",
           "next": "end"
         },
         {
           "text": "Pretend we can't see her.",
           "score": 8,
-          "explain_vi": "Tường bằng kính. Cô ấy thấy hết. Và cô ấy là khách hàng.",
-          "better": "Hi Mara! We're nearly done. Could you give us three minutes?",
+          "explain_vi": "Vách kính. Cô ấy thấy hết. Và cô ấy đang thấy bạn giả vờ.",
+          "better": "Hi Mara! Could you give us three minutes? I'll come straight out.",
           "next": "end"
         },
         {
           "text": "Everyone, hide under the table.",
           "score": 2,
-          "explain_vi": "Bàn họp chỉ đủ chỗ cho Hana. Và Mara vẫn nhìn thấy chân mọi người. 🙈",
+          "explain_vi": "Bàn họp chỉ đủ chỗ cho Hana. Và Mara vẫn thấy chân của tất cả. 🙈",
+          "better": "Hi Mara! Could you give us three minutes?",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "J-Hope: \"Six minutes. A new record, thanks to Mara.\" Through the glass, Copter holds up a piece of paper. It says: \"SHE HAS A NEW FEATURE.\" Nobody is surprised.",
-      "npcLine_vi": "J-Hope: \"Sáu phút. Kỷ lục mới, nhờ Mara.\" Qua lớp kính, Copter giơ lên một tờ giấy. Trên đó ghi: \"CÔ ẤY CÓ TÍNH NĂNG MỚI.\" Không ai ngạc nhiên.",
+      "npcLine": "J-Hope: \"Six minutes. A new record, thanks to Mara.\" Through the glass, Copter holds up a sticky note. It says: \"SHE HAS A NEW FEATURE.\" He adds a second one: \"IT IS NOT SMALL.\"",
+      "npcLine_vi": "J-Hope: \"Sáu phút. Kỷ lục mới, nhờ có Mara.\" Qua vách kính, Copter giơ lên một tờ giấy nhớ: \"CÔ ẤY CÓ TÍNH NĂNG MỚI.\" Rồi thêm tờ thứ hai: \"KHÔNG HỀ NHỎ.\"",
       "end": true
     }
   ]
