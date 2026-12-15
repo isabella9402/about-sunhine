@@ -1,0 +1,72 @@
+{
+  "id": "ev-aws-bill-10x",
+  "stage": 5,
+  "maxStage": 7,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Cloud bill: 412M?? (P'Bank is asking)",
+  "title": "The cloud bill is ten times bigger",
+  "title_vi": "Hóa đơn cloud tăng gấp mười",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [],
+  "vocab": [
+    "cost-spike",
+    "idle",
+    "egress-fee"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nThis month's AWS bill is 412 million VND. Last month it was 41 million.\nP'Bank read it, put down his cookie, and said 'Explain.' Only one word. That is never a good sign.\nCould you find out what happened by 3 p.m.?\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nHóa đơn AWS tháng này là 412 triệu đồng. Tháng trước là 41 triệu.\nP'Bank đọc xong, đặt bánh quy xuống và nói 'Giải thích.' Chỉ một chữ. Chưa bao giờ là dấu hiệu tốt.\nBạn tìm hiểu chuyện gì xảy ra trước 3 giờ chiều được không?\nThân,\nCopter",
+      "guide_vi": "Cost spike = chi phí tăng vọt. Trả lời CEO: xác nhận, hẹn giờ, nói sẽ làm gì. Đừng đoán khi chưa có số liệu.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nThanks for flagging this. I'm looking at the cost breakdown now and will send P'Bank a short summary before 3 p.m.: what caused the spike, what we've already stopped, and how we prevent it.\nBest regards",
+          "score": 25,
+          "explain_vi": "Nhận việc, hẹn giờ cụ thể, nói rõ báo cáo sẽ có gì. Không đoán bừa.",
+          "next": "found"
+        },
+        {
+          "text": "Hi Copter,\nIt's probably AWS raising prices again. Nothing we can do.\nBest regards",
+          "score": 6,
+          "explain_vi": "Đoán mò và đẩy trách nhiệm. Bank sẽ hỏi thêm một chữ nữa.",
+          "better": "Hi Copter,\nI'm looking at the cost breakdown now and will send P'Bank a summary before 3 p.m.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "found",
+      "npcLine": "Thank you. P'Bank asked me to forward what you find. He also asked 'is it the AI thing?' I said I don't know. I cannot guess. I can only report.\nCopter",
+      "npcLine_vi": "Cảm ơn bạn. P'Bank nhờ mình chuyển tiếp những gì bạn tìm được. Anh ấy cũng hỏi 'có phải cái vụ AI không?' Mình nói không biết. Mình không đoán được. Mình chỉ báo cáo.\nCopter",
+      "guide_vi": "Twist trong bảng chi phí: không phải AI, mà là 12 server load test bị quên tắt + phí truyền dữ liệu. Idle = chạy không tải. Viết ngắn gọn, toàn con số.",
+      "choices": [
+        {
+          "text": "Found it, and it's not the AI feature. Twelve load-test servers were left running idle for three weeks, plus egress fees from copying logs out. I've shut them down; next month should be back to about 45 million.",
+          "score": 25,
+          "explain_vi": "Nguyên nhân, con số, việc đã làm và dự báo, tất cả trong vài câu. Đúng kiểu CEO thích.",
+          "next": "end"
+        },
+        {
+          "text": "There were some servers. We turned them off. Should be ok.",
+          "score": 12,
+          "explain_vi": "Đúng hướng nhưng thiếu con số. Bank chỉ đọc con số.",
+          "better": "Twelve load-test servers were left running idle for three weeks. I've shut them down; next month should be about 45 million.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Forwarded. P'Bank replied with one word: 'Good.' He also picked up his cookie again. 🍪\nHe asked who started the servers. I checked. It was him. For the 'quick demo' in October. I told him. I cannot lie.\nBest regards,\nCopter",
+      "npcLine_vi": "Đã chuyển. P'Bank trả lời đúng một chữ: 'Tốt.' Anh ấy cũng cầm bánh quy lên lại. 🍪\nAnh ấy hỏi ai bật mấy server đó. Mình kiểm tra rồi. Là anh ấy. Cho 'buổi demo nhanh' hồi tháng Mười. Mình đã nói với anh ấy. Mình không biết nói dối.\nThân,\nCopter",
+      "end": true
+    }
+  ]
+}

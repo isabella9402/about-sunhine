@@ -1,0 +1,78 @@
+{
+  "id": "ev-cert-expired",
+  "stage": 5,
+  "maxStage": 7,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Your connection is not private",
+  "title_vi": "Kết nối của bạn không riêng tư",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "requires": [],
+  "vocab": [
+    "ssl-certificate",
+    "auto-renew",
+    "expire"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "wake-up call 😴 the client portal shows 'Your connection is not private'. Mara's users think we got hacked. the SSL certificate expired at midnight",
+      "npcLine_vi": "báo thức đây 😴 cổng khách hàng hiện 'Kết nối của bạn không riêng tư'. người dùng của Mara tưởng mình bị hack. chứng chỉ SSL hết hạn lúc nửa đêm",
+      "guide_vi": "SSL certificate = chứng chỉ cho https. Hết hạn thì trình duyệt cảnh báo đỏ. Ưu tiên: gia hạn ngay, rồi báo khách.",
+      "choices": [
+        {
+          "text": "ok, let's renew it now. i'll draft a short note for Mara: not a hack, an expired certificate, fixed within the hour",
+          "score": 25,
+          "explain_vi": "Sửa ngay và chủ động trấn an khách bằng thông tin rõ ràng.",
+          "next": "renewed"
+        },
+        {
+          "text": "tell users to click 'Advanced' and 'Proceed anyway'",
+          "score": 3,
+          "explain_vi": "Dạy người dùng bỏ qua cảnh báo bảo mật = dạy họ bị lừa lần sau.",
+          "better": "let's renew it now. i'll draft a short note for Mara: not a hack, fixed within the hour",
+          "retry": true
+        },
+        {
+          "text": "who forgot to renew it?",
+          "score": 8,
+          "explain_vi": "Tìm người có lỗi trước khi sửa. Khách vẫn đang thấy màn hình đỏ.",
+          "better": "let's renew it now and send Mara a short note",
+          "next": "renewed"
+        }
+      ]
+    },
+    {
+      "id": "renewed",
+      "npcLine": "renewed ✅ portal is green again. but why didn't it auto-renew? i checked: auto-renew was on. it renewed... to Daniel's old company email. which no longer exists",
+      "npcLine_vi": "gia hạn xong ✅ cổng đã xanh lại. nhưng sao không tự gia hạn? mình kiểm tra rồi: auto-renew có bật. nó gia hạn... gửi tới email công ty cũ của Daniel. email đó không còn tồn tại",
+      "guide_vi": "Twist: tự động gia hạn có bật, nhưng thông báo xác nhận đi vào hộp thư không ai đọc. Đề xuất cách sửa tận gốc.",
+      "choices": [
+        {
+          "text": "classic 😅 let's switch the contact to a shared team address and add a calendar reminder 30 days before it expires",
+          "score": 25,
+          "explain_vi": "Sửa tận gốc (địa chỉ dùng chung) cộng lớp bảo vệ thứ hai (nhắc lịch).",
+          "next": "end"
+        },
+        {
+          "text": "let's just remember next year",
+          "score": 8,
+          "explain_vi": "Không ai nhớ được chuyện của 365 ngày sau.",
+          "better": "let's switch the contact to a shared team address and add a reminder 30 days before",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "done. shared address + reminder ✅ Mara replied: 'thanks for the honest update, my boss calmed down.' i'm going back to sleep. wake me in 364 days 😴",
+      "npcLine_vi": "xong. địa chỉ chung + nhắc lịch ✅ Mara trả lời: 'cảm ơn vì cập nhật thẳng thắn, sếp tôi đã bình tĩnh lại.' mình đi ngủ tiếp đây. gọi mình dậy sau 364 ngày nữa 😴",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "ev-printer-noise",
+  "stage": 1,
+  "maxStage": 2,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Is the printer supposed to make that noise?",
+  "title_vi": "Máy in kêu thế có bình thường không?",
+  "npc": "rm",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "paper-jam",
+    "unplug"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Quick question... is the printer supposed to make that noise? 😬 I only touched it. Gently. Now it's eating my paper.",
+      "npcLine_vi": "Hỏi nhanh... máy in kêu như thế có bình thường không? 😬 Mình chỉ chạm vào thôi. Nhẹ lắm. Giờ nó đang ăn giấy của mình.",
+      "guide_vi": "RM sửa code giỏi nhưng làm hỏng mọi máy in. Paper jam = kẹt giấy. Unplug = rút phích cắm.",
+      "choices": [
+        {
+          "text": "I think it's a paper jam. Let's unplug it first, then open it.",
+          "score": 25,
+          "explain_vi": "Gọi đúng tên vấn đề và an toàn trước: rút điện.",
+          "next": "open"
+        },
+        {
+          "text": "Hit it! That always works.",
+          "score": 6,
+          "explain_vi": "RM đã làm vậy. Đó là lý do nó kêu. 🔨",
+          "better": "I think it's a paper jam. Let's unplug it first, then open it.",
+          "retry": true
+        },
+        {
+          "text": "Let's call Suga.",
+          "score": 15,
+          "explain_vi": "Được, nhưng Suga đang ngủ và vấn đề này mình tự xử lý được.",
+          "better": "I think it's a paper jam. Let's unplug it first, then open it.",
+          "next": "open"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "npcLine": "OK, it's unplugged. I opened it. There's paper inside. And... a cookie? And a USB stick that says 'BACKUP - DO NOT LOSE'.",
+      "npcLine_vi": "OK, rút điện rồi. Mình mở ra rồi. Bên trong có giấy. Và... một cái bánh quy? Và một cái USB ghi 'BACKUP - ĐỪNG LÀM MẤT'.",
+      "guide_vi": "Gợi ý đưa đồ lạ cho đúng người, đừng tự cắm USB lạ vào máy.",
+      "choices": [
+        {
+          "text": "Let's take the paper out and give the USB stick to Suga. Don't plug it in!",
+          "score": 25,
+          "explain_vi": "Gỡ kẹt giấy và xử lý USB lạ đúng cách: an toàn thông tin.",
+          "next": "end"
+        },
+        {
+          "text": "Let's plug the USB into your laptop and see.",
+          "score": 5,
+          "explain_vi": "Không bao giờ cắm USB lạ. Đó là cách hacker vào công ty.",
+          "better": "Let's give the USB stick to Suga. Don't plug it in!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Printer works! Suga checked the USB. It's Bank's. It has one file: 'cookie_recipe_FINAL_v7.docx'. 🍪 We will never speak of this.",
+      "npcLine_vi": "Máy in chạy rồi! Suga kiểm tra USB rồi. Của Bank. Chỉ có một file: 'cookie_recipe_FINAL_v7.docx'. 🍪 Chuyện này không ai được nhắc lại.",
+      "end": true
+    }
+  ]
+}

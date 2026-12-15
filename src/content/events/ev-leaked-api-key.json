@@ -1,0 +1,78 @@
+{
+  "id": "ev-leaked-api-key",
+  "stage": 5,
+  "maxStage": 7,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Our API key is on GitHub. Publicly.",
+  "title_vi": "Khóa API của mình nằm trên GitHub. Công khai.",
+  "npc": "rm",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "revoke",
+    "secret-scanning",
+    "rotate-a-key"
+  ],
+  "xp": 30,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Don't panic. 😐 But our payment API key has been in a public repo for two hours. Someone pushed the .env file. GitHub sent a very polite email about it.",
+      "npcLine_vi": "Đừng hoảng. 😐 Nhưng khóa API thanh toán của mình đã nằm trong một repo công khai hai tiếng rồi. Ai đó push nhầm file .env. GitHub gửi một email rất lịch sự về chuyện này.",
+      "guide_vi": "Leak = lộ. Khi khóa bí mật bị lộ: thu hồi (revoke) và thay khóa mới (rotate) ngay. Xóa commit là chưa đủ, vì bot đã quét được trong vài giây.",
+      "choices": [
+        {
+          "text": "Then the first step is to revoke that key and rotate a new one. Deleting the commit isn't enough; bots scan public repos within seconds.",
+          "score": 25,
+          "explain_vi": "Hiểu đúng bản chất: xóa commit không thu hồi được bí mật. Thu hồi và thay khóa là ưu tiên số một.",
+          "next": "usage"
+        },
+        {
+          "text": "Let's delete the commit and force-push. Problem solved.",
+          "score": 8,
+          "explain_vi": "Bot đã sao chép khóa từ lâu rồi. Xóa commit chỉ xóa dấu vết, không xóa rủi ro.",
+          "better": "Let's revoke that key and rotate a new one. Deleting the commit isn't enough.",
+          "next": "usage"
+        },
+        {
+          "text": "Two hours? It's probably fine. Nobody reads our repos.",
+          "score": 3,
+          "explain_vi": "Bot đọc. Bot lúc nào cũng đọc.",
+          "better": "Let's revoke that key and rotate a new one right now.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "npcLine": "Key revoked and rotated. 👍 Now the twist: the dashboard shows 3,000 test charges from an IP in another country in the last hour. All in 1,000 đồng amounts.",
+      "npcLine_vi": "Đã thu hồi và thay khóa. 👍 Giờ đến twist: bảng điều khiển hiện 3.000 giao dịch thử từ một IP nước ngoài trong một giờ qua. Toàn khoản 1.000 đồng.",
+      "guide_vi": "Giao dịch nhỏ hàng loạt = kẻ gian đang thử thẻ ăn cắp (card testing). Cần báo nhà cung cấp và bên an ninh, rồi ngăn tái diễn.",
+      "choices": [
+        {
+          "text": "That looks like card testing. Let's report it to the payment provider and ask them to refund those charges, then turn on secret scanning so this can't happen again.",
+          "score": 25,
+          "explain_vi": "Gọi đúng tên hiện tượng, xử lý hậu quả, rồi phòng ngừa bằng secret scanning.",
+          "next": "end"
+        },
+        {
+          "text": "1,000 đồng each? That's only 3 million, not a big deal.",
+          "score": 8,
+          "explain_vi": "Số tiền nhỏ, nhưng uy tín với nhà cung cấp thanh toán thì không nhỏ.",
+          "better": "Let's report it to the payment provider, then turn on secret scanning so this can't happen again.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Reported, refunded, secret scanning on. ✅ And who pushed the .env? Me. While fixing the printer guide. 🖨️ I break printers AND security now. Growth.",
+      "npcLine_vi": "Đã báo cáo, đã hoàn tiền, đã bật secret scanning. ✅ Còn ai push file .env? Mình. Lúc đang sửa tài liệu hướng dẫn máy in. 🖨️ Giờ mình phá cả máy in LẪN bảo mật. Tiến bộ ghê.",
+      "end": true
+    }
+  ]
+}

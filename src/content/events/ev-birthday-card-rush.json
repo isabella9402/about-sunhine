@@ -1,0 +1,76 @@
+{
+  "id": "ev-birthday-card-rush",
+  "stage": 1,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Sign the card! Quick!",
+  "title_vi": "Ký thiệp đi! Nhanh!",
+  "npc": "jin",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "birthday-card",
+    "keep-it-quiet",
+    "chip-in"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "SURPRISE! 🎂 Not for you. It's Hana's birthday! Sign this card, quick. She's coming back from the toilet. Keep it quiet!",
+      "npcLine_vi": "BẤT NGỜ! 🎂 Không phải cho bạn đâu. Hôm nay sinh nhật Hana! Ký vào thiệp này, nhanh. Cô ấy đang đi vệ sinh về. Giữ bí mật nhé!",
+      "guide_vi": "Birthday card = thiệp sinh nhật. Keep it quiet = giữ bí mật. Viết một lời chúc ngắn, vui.",
+      "choices": [
+        {
+          "text": "Of course! I'll write: 'Happy birthday, Hana! Thanks for all your questions. Keep asking!'",
+          "score": 25,
+          "explain_vi": "Lời chúc ngắn, riêng cho Hana (người có 11 câu hỏi mỗi ngày). Jin rất thích.",
+          "next": "cake"
+        },
+        {
+          "text": "I don't know Hana very well. What should I write?",
+          "score": 15,
+          "explain_vi": "Thành thật, nhưng một câu chúc đơn giản là đủ.",
+          "better": "Of course! I'll write: 'Happy birthday, Hana! Keep asking questions!'",
+          "next": "cake"
+        },
+        {
+          "text": "HANA, IT'S YOUR BIRTHDAY CARD!",
+          "score": 2,
+          "explain_vi": "Bạn vừa hét to bí mật. Jin đứng hình. 😱",
+          "better": "Of course! I'll write: 'Happy birthday, Hana! Keep asking!'",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "cake",
+      "npcLine": "Perfect! 💖 Also, we're buying a cake. Can you chip in 50,000 đồng? Jungkook wants a big one. Bigger than his gym bag.",
+      "npcLine_vi": "Hoàn hảo! 💖 Mà tụi mình mua bánh kem nữa. Bạn góp 50.000 đồng được không? Jungkook muốn cái to. To hơn cả túi gym của cậu ấy.",
+      "guide_vi": "Chip in = góp tiền chung.",
+      "choices": [
+        {
+          "text": "Sure, I'm happy to chip in. Here you go!",
+          "score": 25,
+          "explain_vi": "Vui vẻ góp tiền, đúng tinh thần team.",
+          "next": "end"
+        },
+        {
+          "text": "Can I chip in later? I only have a 500,000 note.",
+          "score": 20,
+          "explain_vi": "Hợp lý và thành thật. Jin có tiền thối.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hana is back! 🎉 'SURPRISE!' She cried. Then she asked eleven questions about the cake. Then she ate half of it. Best birthday ever, she says.",
+      "npcLine_vi": "Hana về rồi! 🎉 'BẤT NGỜ!' Cô ấy khóc. Rồi hỏi mười một câu về cái bánh. Rồi ăn hết nửa cái. Cô ấy nói đây là sinh nhật tuyệt nhất.",
+      "end": true
+    }
+  ]
+}

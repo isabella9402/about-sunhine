@@ -1,0 +1,102 @@
+{
+  "id": "ev-bank-in-the-lift",
+  "stage": 1,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "The CEO is in the lift",
+  "title_vi": "CEO ở trong thang máy",
+  "npc": "bank",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "lift",
+    "in-a-word",
+    "elevator-pitch"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hm.",
+      "npcLine_vi": "Hừm.",
+      "guide_vi": "Bạn bước vào thang máy. Bank, CEO, đã đứng sẵn trong đó. Cửa đóng. Còn 12 tầng. Bank nhìn bạn. Im lặng. Hãy chào trước! 🛗",
+      "choices": [
+        {
+          "text": "Good morning, Bank! How are you today?",
+          "score": 25,
+          "explain_vi": "Chào lịch sự, tự nhiên. Phá vỡ im lặng đúng cách.",
+          "next": "what"
+        },
+        {
+          "text": "...",
+          "score": 3,
+          "explain_vi": "Mười hai tầng im lặng với CEO. Lâu lắm đấy. 😶",
+          "better": "Good morning, Bank! How are you today?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "what",
+      "npcLine": "Good. 🙂 So. What do you do here? In a word.",
+      "npcLine_vi": "Tốt. 🙂 Vậy. Bạn làm gì ở đây? Nói gọn một chữ.",
+      "guide_vi": "In a word = nói thật ngắn. Elevator pitch = giới thiệu bản thân/dự án trong thời gian một chuyến thang máy. Bank lạnh lùng bên ngoài, nhưng thật ra rất thích đùa.",
+      "choices": [
+        {
+          "text": "In a word? I fix things. In more words: I help the team build the app our clients use.",
+          "score": 25,
+          "explain_vi": "Vui và rõ ràng: một chữ đúng yêu cầu, rồi một câu giải thích. Bank nhướng mày (một chút).",
+          "next": "cookie"
+        },
+        {
+          "text": "Um... I'm not sure. Coding, I think?",
+          "score": 8,
+          "explain_vi": "Không chắc mình làm gì trước mặt CEO? Hãy tự tin hơn.",
+          "better": "I fix things. In more words: I help the team build the app our clients use.",
+          "next": "cookie"
+        },
+        {
+          "text": "😉 In a word? Curious. For example: is Copter single?",
+          "score": 20,
+          "explain_vi": "Câu hỏi táo bạo với CEO trong thang máy... 😳 Nhưng Bank không giận.",
+          "next": "flirt"
+        }
+      ]
+    },
+    {
+      "id": "cookie",
+      "npcLine": "Good answer. Short. I like short. 🍪 Here. Don't tell Copter. He counts them.",
+      "npcLine_vi": "Trả lời hay. Ngắn. Tôi thích ngắn. 🍪 Đây. Đừng nói với Copter. Cậu ấy đếm đấy.",
+      "choices": [
+        {
+          "text": "Thank you! Your secret is safe with me.",
+          "score": 25,
+          "explain_vi": "Cảm ơn và giữ bí mật. Bạn vừa có một đồng minh.",
+          "next": "end"
+        },
+        {
+          "text": "I'll tell Copter right now.",
+          "score": 6,
+          "explain_vi": "Bank lấy lại cái bánh. 🍪",
+          "better": "Thank you! Your secret is safe with me.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "flirt",
+      "npcLine": "...No. He is not single. 🙂 He has someone who brings him cookies every day. That is all you will hear. Floor 12. Goodbye.",
+      "npcLine_vi": "...Không. Cậu ấy không độc thân. 🙂 Cậu ấy có một người mang bánh quy cho cậu ấy mỗi ngày. Bạn chỉ được nghe đến thế thôi. Tầng 12. Tạm biệt.",
+      "end": true
+    },
+    {
+      "id": "end",
+      "npcLine": "Floor 12. 🛎️ Bank leaves. Then he comes back. 'Also. Good job this week.' Then the door closes. Did that really happen? 😳",
+      "npcLine_vi": "Tầng 12. 🛎️ Bank bước ra. Rồi anh ấy quay lại. 'À. Tuần này làm tốt lắm.' Rồi cửa đóng. Chuyện vừa rồi có thật không? 😳",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "ev-demo-laptop-dies",
+  "stage": 5,
+  "maxStage": 7,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "The demo laptop just died",
+  "title_vi": "Laptop demo vừa tắt ngúm",
+  "npc": "jimin",
+  "location": "meeting_room",
+  "requires": [],
+  "vocab": [
+    "plan-b",
+    "buy-time",
+    "demo"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Five minutes. 😱 The client is in the lift. The demo laptop just died: black screen, won't turn on. The charger is in my car. My car is in Thủ Đức.",
+      "npcLine_vi": "Năm phút. 😱 Khách đang trong thang máy. Laptop demo vừa tắt ngúm: màn hình đen, không bật lên được. Sạc ở trong xe mình. Xe mình ở Thủ Đức.",
+      "guide_vi": "Plan B = phương án dự phòng. Buy time = câu giờ. Bình tĩnh, chia việc rõ ràng trong 5 phút.",
+      "choices": [
+        {
+          "text": "OK, plan B: the demo is on staging, so we can run it from my laptop. Could you ask Linh to buy us two minutes with coffee and small talk?",
+          "score": 25,
+          "explain_vi": "Đưa phương án dự phòng cụ thể và chia việc câu giờ. Rất bình tĩnh.",
+          "next": "switch"
+        },
+        {
+          "text": "Let's cancel and reschedule. Say we have a technical issue.",
+          "score": 10,
+          "explain_vi": "Hủy demo vì một cái laptop? Khách sẽ nhớ chuyện này lâu hơn nội dung demo.",
+          "better": "Plan B: the demo is on staging, so we can run it from my laptop.",
+          "next": "switch"
+        },
+        {
+          "text": "Why didn't you charge it last night?!",
+          "score": 3,
+          "explain_vi": "Trách móc lúc này không làm laptop sống lại.",
+          "better": "Plan B: the demo is on staging, so we can run it from my laptop.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "switch",
+      "npcLine": "Your laptop works! 🙌 But... the staging data is from last month. The new pricing page isn't there. That's the main thing the client wants to see.",
+      "npcLine_vi": "Laptop bạn chạy rồi! 🙌 Nhưng... dữ liệu staging là của tháng trước. Trang giá mới không có. Mà đó là thứ chính khách muốn xem.",
+      "guide_vi": "Twist: phương án B cũng có lỗ hổng. Thành thật với khách tốt hơn giả vờ.",
+      "choices": [
+        {
+          "text": "Then let's be honest: we show the flow on staging and walk them through the new pricing page in Linh's Figma designs. I'll send a recording by tomorrow.",
+          "score": 25,
+          "explain_vi": "Thành thật, vẫn cho khách thấy thứ họ cần, kèm cam kết cụ thể.",
+          "next": "end"
+        },
+        {
+          "text": "Let's just skip the pricing page and hope they don't ask.",
+          "score": 6,
+          "explain_vi": "Họ sẽ hỏi. Đó là câu đầu tiên họ hỏi.",
+          "better": "Let's be honest: we show the flow on staging and the new pricing page in Linh's designs.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "The client loved the Figma walkthrough. They said: 'Finally, a demo that didn't crash.' 😅 And the old laptop? It wasn't dead. The screen brightness was at zero.",
+      "npcLine_vi": "Khách thích phần đi qua bản Figma. Họ nói: 'Cuối cùng cũng có một buổi demo không bị sập.' 😅 Còn laptop cũ? Nó không hề chết. Độ sáng màn hình để ở mức 0.",
+      "end": true
+    }
+  ]
+}

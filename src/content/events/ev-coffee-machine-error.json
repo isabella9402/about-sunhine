@@ -1,0 +1,104 @@
+{
+  "id": "ev-coffee-machine-error",
+  "stage": 1,
+  "maxStage": 2,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "The coffee machine has a stack trace",
+  "title_vi": "Máy pha cà phê báo lỗi như phần mềm",
+  "npc": "suga",
+  "location": "pantry",
+  "requires": [],
+  "vocab": [
+    "out-of-order",
+    "refill",
+    "stack-trace"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "🚨 Emergency. The coffee machine is showing an error. A long one. With line numbers. 😴 Can you help me?",
+      "npcLine_vi": "🚨 Khẩn cấp. Máy pha cà phê đang báo lỗi. Một lỗi dài. Có cả số dòng. 😴 Bạn giúp mình được không?",
+      "guide_vi": "Stack trace = danh sách dòng code dẫn tới lỗi. Máy cà phê mà có stack trace thì... chắc chạy Java. 💬 \"Have you tried turning it off and on again?\" = câu kinh điển của IT: thử tắt đi bật lại chưa?",
+      "choices": [
+        {
+          "text": "Sure! Have you tried turning it off and on again?",
+          "score": 25,
+          "explain_vi": "Câu kinh điển của dân IT, nói với chính người làm IT Helpdesk. Suga bật cười (rất khẽ).",
+          "next": "restart"
+        },
+        {
+          "text": "Let me look. Maybe it needs a refill of water or coffee beans.",
+          "score": 22,
+          "explain_vi": "Kiểm tra nguyên nhân đơn giản trước: rất hợp lý.",
+          "next": "refill"
+        },
+        {
+          "text": "Not my problem. I drink tea.",
+          "score": 2,
+          "explain_vi": "Từ chối cộc lốc với đồng nghiệp đang buồn ngủ. Không ổn.",
+          "better": "Sure! Have you tried turning it off and on again?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "restart",
+      "npcLine": "I turned it off and on. Now it says: 'Out of order. Please call IT Helpdesk.' 😐 ...I am IT Helpdesk.",
+      "npcLine_vi": "Mình tắt đi bật lại rồi. Giờ nó ghi: 'Hỏng. Vui lòng gọi IT Helpdesk.' 😐 ...Mình chính là IT Helpdesk.",
+      "guide_vi": "Out of order = hỏng, không dùng được (máy móc công cộng). Gợi ý một giải pháp tạm thời cho vui vẻ.",
+      "choices": [
+        {
+          "text": "Haha! Let's put an 'out of order' sign on it and get cà phê sữa đá downstairs. My treat!",
+          "score": 25,
+          "explain_vi": "Giải pháp tạm thời + mời cà phê. Suga tỉnh hẳn.",
+          "next": "sign"
+        },
+        {
+          "text": "Then call yourself?",
+          "score": 10,
+          "explain_vi": "Hài, nhưng chưa giúp được gì.",
+          "better": "Let's put an 'out of order' sign on it and get coffee downstairs. My treat!",
+          "next": "sign"
+        }
+      ]
+    },
+    {
+      "id": "refill",
+      "npcLine": "Good idea. The water is empty. The beans are empty. My energy is empty. Who used the last coffee?",
+      "npcLine_vi": "Ý hay. Nước hết. Hạt hết. Năng lượng của mình cũng hết. Ai dùng ly cà phê cuối cùng vậy?",
+      "guide_vi": "Refill = đổ đầy lại. Nếu chính bạn uống ly cuối thì thành thật nhận và sửa ngay.",
+      "choices": [
+        {
+          "text": "It was me, sorry! I'll refill the water now. Can you check the beans?",
+          "score": 25,
+          "explain_vi": "Nhận lỗi nhanh, chia việc rõ ràng.",
+          "next": "fixed"
+        },
+        {
+          "text": "I don't know. Maybe Jungkook?",
+          "score": 8,
+          "explain_vi": "Đổ cho Jungkook khi không chắc. Anh ấy đang nghe đấy. 👀",
+          "better": "I'm not sure, but I'll refill the water now. Can you check the beans?",
+          "next": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "npcLine": "Good plan. Sign is up. Ten people already asked me: 'Is the coffee machine out of order?' ...It says so. On the sign. 😴",
+      "npcLine_vi": "Kế hoạch hay. Đã dán biển. Mười người đã hỏi mình: 'Máy cà phê hỏng à?' ...Ghi rõ rồi mà. Trên cái biển. 😴",
+      "end": true
+    },
+    {
+      "id": "fixed",
+      "npcLine": "It works! 'Coffee ready.' ☕ OK, I'm awake now. Three more cups and I can fix the Wi-Fi.",
+      "npcLine_vi": "Chạy rồi! 'Cà phê đã sẵn sàng.' ☕ OK, giờ mình tỉnh rồi. Thêm ba ly nữa là mình sửa được Wi-Fi.",
+      "end": true
+    }
+  ]
+}

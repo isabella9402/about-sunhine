@@ -1,0 +1,77 @@
+{
+  "id": "ev-copter-two-minutes",
+  "stage": 5,
+  "maxStage": 7,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "A decision in two minutes",
+  "title_vi": "Một quyết định trong hai phút",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [],
+  "vocab": [
+    "call-the-shots",
+    "risk-averse",
+    "go-no-go"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Sorry, no time to knock. ⏱️ P'Bank is on a call with Mara. He needs one answer in two minutes: do we launch the app tomorrow, or next Tuesday? He said you call the shots.",
+      "npcLine_vi": "Xin lỗi, không kịp gõ cửa. ⏱️ P'Bank đang gọi với Mara. Anh ấy cần một câu trả lời trong hai phút: ra mắt app ngày mai, hay thứ Ba tuần sau? Anh ấy nói bạn là người quyết định.",
+      "guide_vi": "Call the shots = là người quyết định. Go/no-go = quyết định đi hay dừng. Trả lời CEO: một khuyến nghị rõ ràng + một lý do + một rủi ro.",
+      "choices": [
+        {
+          "text": "Do you know what's still open? If the payment tests aren't done, my answer is Tuesday.",
+          "score": 22,
+          "explain_vi": "Hỏi đúng dữ kiện quyết định trước khi chốt. Nhưng thời gian rất ngắn.",
+          "next": "facts"
+        },
+        {
+          "text": "Tuesday. Two payment tests are still red, and Mara's users are risk-averse. One bad launch costs more than five days.",
+          "score": 25,
+          "explain_vi": "Khuyến nghị rõ, một lý do kỹ thuật, một lý do kinh doanh. Vừa hai phút.",
+          "next": "answer"
+        },
+        {
+          "text": "Whatever P'Bank prefers.",
+          "score": 5,
+          "explain_vi": "Sếp đã trao quyền quyết định cho bạn. Né tránh lúc này làm mất lòng tin.",
+          "better": "Tuesday. Two payment tests are still red, and one bad launch costs more than five days.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "npcLine": "I checked twice: two payment tests are red. Everything else is green. Ninety seconds left. 😬",
+      "npcLine_vi": "Mình kiểm tra hai lần rồi: hai test thanh toán đang đỏ. Mọi thứ khác xanh. Còn chín mươi giây. 😬",
+      "guide_vi": "Đã có dữ kiện, giờ chốt nhanh.",
+      "choices": [
+        {
+          "text": "Then Tuesday. Tell him two payment tests are red, and a bad launch would cost more than five days.",
+          "score": 25,
+          "explain_vi": "Chốt nhanh, có lý do.",
+          "next": "answer"
+        },
+        {
+          "text": "Hmm, let me think about it a bit more.",
+          "score": 6,
+          "explain_vi": "Chín mươi giây. Không còn thời gian để nghĩ thêm.",
+          "better": "Then Tuesday. Two payment tests are red, and a bad launch would cost more than five days.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "npcLine": "I told him. He said 'Tuesday' to Mara. Then Mara said: 'Oh, good. We were going to ask for Tuesday anyway.' 🙃 P'Bank gave me a cookie for you. I did not eat it. I cannot lie, so I must tell you: I licked it a little.",
+      "npcLine_vi": "Mình nói rồi. Anh ấy nói 'thứ Ba' với Mara. Rồi Mara nói: 'Ồ, tốt. Đằng nào chúng tôi cũng định xin thứ Ba.' 🙃 P'Bank gửi bạn một cái bánh quy. Mình không ăn. Mình không biết nói dối, nên phải khai: mình liếm một chút.",
+      "end": true
+    }
+  ]
+}

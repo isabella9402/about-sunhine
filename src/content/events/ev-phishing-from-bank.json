@@ -1,0 +1,78 @@
+{
+  "id": "ev-phishing-from-bank",
+  "stage": 3,
+  "maxStage": 4,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Bank wants gift cards?",
+  "title_vi": "Bank đòi thẻ quà tặng?",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "requires": [],
+  "vocab": [
+    "phishing",
+    "spoofed",
+    "gift-card"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "awake for this one 👀 did you get an email from 'Bank' asking you to buy 10 gift cards, 'urgent, very secret, don't tell Copter'?",
+      "npcLine_vi": "tỉnh ngủ vì vụ này 👀 bạn có nhận email từ 'Bank' bảo mua 10 thẻ quà tặng, 'gấp, rất bí mật, đừng nói với Copter' không?",
+      "guide_vi": "Phishing = lừa đảo qua email. Dấu hiệu: gấp gáp, bí mật, đòi tiền hoặc thẻ quà tặng.",
+      "choices": [
+        {
+          "text": "yes, i got it 🚩 it looks like phishing. i didn't click anything. should i forward it to you?",
+          "score": 25,
+          "explain_vi": "Nhận ra dấu hiệu, không bấm gì, hỏi cách báo cáo.",
+          "next": "check"
+        },
+        {
+          "text": "yes, i already bought 2 cards... was that wrong?",
+          "score": 8,
+          "explain_vi": "Ôi không. Báo Suga ngay, càng sớm càng tốt.",
+          "better": "yes, i got it. it looks like phishing. i didn't click anything. should i forward it to you?",
+          "next": "check"
+        },
+        {
+          "text": "no time, i'm busy",
+          "score": 3,
+          "explain_vi": "Bảo mật là việc của mọi người, nhất là khi Suga đã tỉnh dậy vì nó.",
+          "better": "yes, i got it. it looks like phishing. should i forward it to you?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "npcLine": "yes, forward it pls. look at the address: bank@ab0ut-sunshine.com. zero, not 'o'. it's spoofed. 30 people got it",
+      "npcLine_vi": "ừ, chuyển tiếp giúp mình. nhìn địa chỉ đi: bank@ab0ut-sunshine.com. số không, không phải chữ 'o'. bị giả mạo. 30 người nhận rồi",
+      "guide_vi": "Spoofed = bị giả mạo. Đề xuất cách cảnh báo cả công ty.",
+      "choices": [
+        {
+          "text": "done ✅ could we post a warning in #general with a screenshot? so nobody else buys gift cards",
+          "score": 25,
+          "explain_vi": "Chuyển tiếp xong và đề xuất cảnh báo toàn công ty.",
+          "next": "end"
+        },
+        {
+          "text": "lol who falls for this?",
+          "score": 8,
+          "explain_vi": "Ai cũng có thể bị lừa khi đang vội. Đừng chê, hãy giúp.",
+          "better": "could we post a warning in #general with a screenshot?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "posted. then the real Bank replied in #general: 'I would never buy 10 gift cards. I would buy 10 cookie jars.' 🍪 most words he has ever typed in public",
+      "npcLine_vi": "đăng rồi. rồi Bank thật trả lời trong #general: 'Tôi không bao giờ mua 10 thẻ quà tặng. Tôi sẽ mua 10 hũ bánh quy.' 🍪 nhiều chữ nhất anh ấy từng gõ công khai",
+      "end": true
+    }
+  ]
+}

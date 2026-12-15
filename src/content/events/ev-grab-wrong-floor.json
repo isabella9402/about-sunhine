@@ -1,0 +1,76 @@
+{
+  "id": "ev-grab-wrong-floor",
+  "stage": 1,
+  "maxStage": 2,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Your lunch is on the wrong floor",
+  "title_vi": "Bữa trưa của bạn ở nhầm tầng",
+  "npc": "jungkook",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "lobby",
+    "food-delivery"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "quick q 🍜 did you order bún bò? a Grab driver is on floor 3 shouting your name. we're on floor 5",
+      "npcLine_vi": "hỏi nhanh 🍜 bạn đặt bún bò à? một tài xế Grab đang ở tầng 3 gọi tên bạn. tụi mình ở tầng 5 mà",
+      "guide_vi": "💬 \"quick q\" = quick question, hỏi nhanh. Trên Slack viết thường, ngắn gọn là bình thường.",
+      "choices": [
+        {
+          "text": "yes, that's mine! thanks for telling me 🙏 i'll go down now",
+          "score": 25,
+          "explain_vi": "Xác nhận, cảm ơn, và hành động ngay.",
+          "next": "down"
+        },
+        {
+          "text": "oh no, can you tell him floor 5, please? i'm in a call",
+          "score": 20,
+          "explain_vi": "Nhờ giúp lịch sự khi đang bận. Tạm ổn.",
+          "next": "down"
+        },
+        {
+          "text": "not mine. bye",
+          "score": 3,
+          "explain_vi": "Đó đúng là của bạn đấy. 🍜",
+          "better": "yes, that's mine! thanks for telling me, i'll go down now",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "down",
+      "npcLine": "update: he left 😬 he gave your bún bò to the guard in the lobby. the guard says it smells very good",
+      "npcLine_vi": "cập nhật: anh ấy đi rồi 😬 anh ấy đưa bún bò của bạn cho bác bảo vệ ở sảnh. bác bảo vệ nói thơm lắm",
+      "guide_vi": "Lobby = sảnh tòa nhà. Hỏi thêm thông tin trước khi chạy xuống.",
+      "choices": [
+        {
+          "text": "thanks! i'll get it from the lobby now. is the guard still there?",
+          "score": 25,
+          "explain_vi": "Cảm ơn và hỏi thông tin cần thiết.",
+          "next": "end"
+        },
+        {
+          "text": "why didn't you stop him??",
+          "score": 5,
+          "explain_vi": "Jungkook chỉ báo tin giúp bạn thôi. Đừng trách người đưa tin.",
+          "better": "thanks! i'll get it from the lobby now. is the guard still there?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "yes, he's there. with a spoon. 🥄 run",
+      "npcLine_vi": "còn, bác ấy ở đó. tay cầm thìa. 🥄 chạy đi",
+      "end": true
+    }
+  ]
+}

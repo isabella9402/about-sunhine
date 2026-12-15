@@ -1,0 +1,96 @@
+{
+  "id": "ev-cookie-jar-missing",
+  "stage": 1,
+  "maxStage": 2,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "The cookie jar has gone missing",
+  "title_vi": "Hũ bánh quy biến mất",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [],
+  "vocab": [
+    "go-missing",
+    "footage"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "URGENT. P'Bank's cookie jar has gone missing. He has a meeting in ten minutes. He cannot do meetings without cookies.",
+      "npcLine_vi": "KHẨN. Hũ bánh quy của P'Bank biến mất rồi. Mười phút nữa anh ấy có họp. Anh ấy không họp được nếu thiếu bánh quy.",
+      "guide_vi": "Go missing = bị mất, biến mất. Copter không biết nói dối và rất nghiêm túc chuyện bánh quy.",
+      "choices": [
+        {
+          "text": "Oh no! When did you last see it? I can help you look.",
+          "score": 25,
+          "explain_vi": "Hỏi thông tin và đề nghị giúp. Copter ghi chép ngay.",
+          "next": "look"
+        },
+        {
+          "text": "Can we check the camera footage?",
+          "score": 22,
+          "explain_vi": "Suy nghĩ như một kỹ sư: tìm dữ liệu trước.",
+          "next": "camera"
+        },
+        {
+          "text": "I didn't take it! Why are you looking at me?",
+          "score": 5,
+          "explain_vi": "Chưa ai hỏi bạn mà... Giờ thì Copter nghi bạn rồi. 🤨",
+          "better": "Oh no! When did you last see it? I can help you look.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "npcLine": "At 9 a.m. it was on his desk. At 9:30 it was gone. I checked under the desk. I checked the bin. I checked Jungkook.",
+      "npcLine_vi": "Lúc 9 giờ nó ở trên bàn anh ấy. 9 rưỡi thì mất. Mình đã xem dưới gầm bàn. Xem thùng rác. Xem cả Jungkook.",
+      "choices": [
+        {
+          "text": "Let's check the camera footage. It's faster than checking people.",
+          "score": 25,
+          "explain_vi": "Gợi ý dùng dữ liệu, nhẹ nhàng và hài.",
+          "next": "camera"
+        },
+        {
+          "text": "Maybe somebody ate it. Let's buy new cookies.",
+          "score": 12,
+          "explain_vi": "Nhanh, nhưng P'Bank chỉ ăn một loại bánh. Copter biết loại nào.",
+          "better": "Let's check the camera footage. It's faster than checking people.",
+          "next": "camera"
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "npcLine": "I checked the footage. 😳 At 9:15... P'Bank put the jar in his own drawer. So nobody could take it. Then he forgot.",
+      "npcLine_vi": "Mình xem phim rồi. 😳 Lúc 9 giờ 15... chính P'Bank cất hũ vào ngăn kéo của anh ấy. Để không ai lấy được. Rồi anh ấy quên.",
+      "guide_vi": "Footage = đoạn phim ghi lại. Copter không thể nói dối, nên sẽ báo sự thật cho sếp. Gợi ý một cách nói tế nhị.",
+      "choices": [
+        {
+          "text": "Maybe just say: 'Good news, I found it in your drawer.' No details needed.",
+          "score": 25,
+          "explain_vi": "Tế nhị, đúng sự thật, giữ thể diện cho sếp.",
+          "next": "end"
+        },
+        {
+          "text": "Tell everyone! This is so funny.",
+          "score": 6,
+          "explain_vi": "Bạn muốn làm việc ở đây lâu dài không? 😅",
+          "better": "Maybe just say: 'Good news, I found it in your drawer.'",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "I said: 'Found it in your drawer.' He said: 'I know. It was a test.' ...It was not a test. I cannot lie, but he can. 🍪",
+      "npcLine_vi": "Mình nói: 'Tìm thấy trong ngăn kéo của anh.' Anh ấy nói: 'Biết rồi. Đó là bài kiểm tra.' ...Không phải bài kiểm tra đâu. Mình không biết nói dối, nhưng anh ấy thì biết. 🍪",
+      "end": true
+    }
+  ]
+}

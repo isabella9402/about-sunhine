@@ -1,0 +1,78 @@
+{
+  "id": "ev-works-on-my-machine",
+  "stage": 3,
+  "maxStage": 4,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "\"It works on my machine\"",
+  "title_vi": "\"Máy em chạy được mà\"",
+  "npc": "jimin",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "works-on-my-machine",
+    "hard-refresh",
+    "cache"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "🙄 V just opened a bug: 'login button is invisible'. it works on my machine. it's not a bug, it's V's laptop",
+      "npcLine_vi": "🙄 V vừa mở bug: 'nút đăng nhập bị tàng hình'. máy mình chạy được mà. không phải bug đâu, là do laptop của V",
+      "guide_vi": "💬 \"It works on my machine\" = câu cửa miệng nổi tiếng nhất của dev, thường ngay trước khi phát hiện bug thật. 💬 \"It's not a bug, it's a feature\" = câu đùa chối lỗi.",
+      "choices": [
+        {
+          "text": "maybe 😄 but users don't have your machine. could you try it in incognito, with no cache?",
+          "score": 25,
+          "explain_vi": "Hài hước mà đúng trọng tâm: kiểm tra ở môi trường sạch.",
+          "next": "incognito"
+        },
+        {
+          "text": "ok, then close the bug as 'works for me'",
+          "score": 10,
+          "explain_vi": "Đóng bug mà chưa kiểm tra. V sẽ mở lại, kèm 12 ảnh chụp màn hình.",
+          "better": "users don't have your machine. could you try it in incognito, with no cache?",
+          "next": "incognito"
+        },
+        {
+          "text": "V is always wrong, ignore him",
+          "score": 2,
+          "explain_vi": "Không bao giờ nói vậy về QA. Kevin (con bug của V) đang nghe.",
+          "better": "users don't have your machine. could you try it in incognito, with no cache?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "incognito",
+      "npcLine": "...ok. in incognito the button is white. on a white background. 😶 my old CSS was in the cache. so it only worked on my machine",
+      "npcLine_vi": "...ok. ở chế độ ẩn danh nút màu trắng. trên nền trắng. 😶 CSS cũ nằm trong cache của mình. nên chỉ chạy được trên máy mình",
+      "guide_vi": "Cache = bộ nhớ đệm, có thể giữ phiên bản cũ. Hard refresh = tải lại và bỏ qua cache. Gợi ý cách sửa và cách báo lại cho V.",
+      "choices": [
+        {
+          "text": "classic 😄 fix the color, then ask everyone to do a hard refresh. and maybe thank V for the bug report?",
+          "score": 25,
+          "explain_vi": "Gợi ý sửa lỗi, bước tiếp theo, và nhớ cảm ơn người tìm ra lỗi.",
+          "next": "end"
+        },
+        {
+          "text": "just tell V it's fixed. don't say why",
+          "score": 12,
+          "explain_vi": "Giấu nguyên nhân thì lần sau lại mắc lỗi y vậy.",
+          "better": "fix the color, then ask everyone to do a hard refresh. and thank V for the report",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "fixed + thanked V 🙏 he replied: 'I named this bug Casper. Because it was invisible.' he names all of them. Kevin is jealous",
+      "npcLine_vi": "sửa rồi + cảm ơn V rồi 🙏 anh ấy trả lời: 'Tôi đặt tên con bug này là Casper. Vì nó tàng hình.' anh ấy đặt tên cho mọi con bug. Kevin đang ghen",
+      "end": true
+    }
+  ]
+}

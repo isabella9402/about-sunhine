@@ -1,0 +1,75 @@
+{
+  "id": "ev-power-cut",
+  "stage": 1,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Power cut!",
+  "title_vi": "Cúp điện!",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "requires": [],
+  "vocab": [
+    "power-cut",
+    "unsaved"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "⚡ POWER CUT. The lights are off. Laptops are on battery. The Wi-Fi is dead. I'm awake now. Very awake.",
+      "npcLine_vi": "⚡ CÚP ĐIỆN. Đèn tắt. Laptop đang chạy pin. Wi-Fi chết. Giờ mình tỉnh rồi. Rất tỉnh.",
+      "guide_vi": "Power cut = cúp điện. Unsaved = chưa lưu. Hỏi xem cần làm gì.",
+      "choices": [
+        {
+          "text": "Oh no! What should we do? Should everyone save their work?",
+          "score": 25,
+          "explain_vi": "Hỏi đúng câu và nghĩ tới việc quan trọng nhất: lưu bài.",
+          "next": "save"
+        },
+        {
+          "text": "Great, free time! Let's go for coffee.",
+          "score": 10,
+          "explain_vi": "Vui, nhưng code chưa lưu thì sao?",
+          "better": "What should we do? Should everyone save their work?",
+          "next": "save"
+        },
+        {
+          "text": "Fix it, you're IT.",
+          "score": 3,
+          "explain_vi": "Suga làm IT, không phải công ty điện lực. ⚡",
+          "better": "What should we do? Should everyone save their work?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "npcLine": "Yes. Save everything now. Your battery won't last long. And if your code has unsaved changes... save it twice.",
+      "npcLine_vi": "Đúng. Lưu hết ngay. Pin không trụ lâu đâu. Và nếu code có thay đổi chưa lưu... lưu hai lần.",
+      "choices": [
+        {
+          "text": "Done, all saved. Thanks, Suga! Can I help tell the others?",
+          "score": 25,
+          "explain_vi": "Làm theo và chủ động giúp mọi người.",
+          "next": "end"
+        },
+        {
+          "text": "I never save. I like to live dangerously.",
+          "score": 6,
+          "explain_vi": "Pin còn 3%. Chúc may mắn. 😬",
+          "better": "Done, all saved. Thanks, Suga! Can I help tell the others?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Thanks. Power is back. 💡 Everything works. Except Jimin. He lost 4 hours of CSS. He's lying on the floor. Very quietly.",
+      "npcLine_vi": "Cảm ơn nhé. Có điện lại rồi. 💡 Mọi thứ chạy. Trừ Jimin. Cậu ấy mất 4 tiếng CSS. Đang nằm dưới sàn. Rất im lặng.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "ev-prod-down-friday",
+  "stage": 5,
+  "maxStage": 7,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Prod is down. It's 4:55 pm. On a Friday.",
+  "title_vi": "Prod sập. 4 giờ 55 chiều. Thứ Sáu.",
+  "npc": "daniel",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "kill-switch",
+    "deploy-on-friday",
+    "rollback"
+  ],
+  "xp": 30,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "🚨 PROD IS DOWN. checkout returns 500s. it's 4:55 pm. on a Friday. someone deployed at 4:50 with the message 'small fix, should be fine'",
+      "npcLine_vi": "🚨 PROD SẬP RỒI. trang thanh toán trả lỗi 500. 4 giờ 55 chiều. thứ Sáu. ai đó deploy lúc 4 giờ 50 với commit 'small fix, should be fine'",
+      "guide_vi": "💬 \"deploy on a Friday\" = điều cấm kỵ: deploy chiều thứ Sáu thì cuối tuần dễ phải trực sự cố. 💬 \"in prod\" = trên môi trường thật. Ưu tiên số một: cầm máu (rollback), tìm nguyên nhân sau.",
+      "choices": [
+        {
+          "text": "on it. let's roll back to the 4:45 build first and find the cause after. i'll open an incident channel and post updates",
+          "score": 25,
+          "explain_vi": "Đúng thứ tự: cầm máu trước, điều tra sau, minh bạch thông tin.",
+          "next": "rollback"
+        },
+        {
+          "text": "who deployed? i want a name",
+          "score": 4,
+          "explain_vi": "Truy tìm thủ phạm khi khách đang không thanh toán được. Văn hóa blameless: sửa trước, rút kinh nghiệm sau, không đổ lỗi.",
+          "better": "let's roll back to the 4:45 build first and find the cause after",
+          "retry": true
+        },
+        {
+          "text": "can it wait until Monday? i have a train at 6",
+          "score": 6,
+          "explain_vi": "Trang thanh toán sập cả cuối tuần là mất doanh thu thật.",
+          "better": "let's roll back to the 4:45 build first and find the cause after",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "rollback",
+      "npcLine": "rollback done... and checkout is STILL down 😰 so it wasn't the deploy. logs say the payment provider's new API version went live at 4:50 too",
+      "npcLine_vi": "rollback xong... mà thanh toán VẪN sập 😰 vậy không phải do bản deploy. log cho thấy nhà cung cấp thanh toán cũng bật phiên bản API mới lúc 4 giờ 50",
+      "guide_vi": "Twist: thủ phạm không phải bản deploy mà là thay đổi phía đối tác. Kill switch = công tắc tắt nhanh một tính năng.",
+      "choices": [
+        {
+          "text": "plot twist 😅 can we flip the kill switch on card payments, keep cash on delivery working, and pin our API version with the provider?",
+          "score": 25,
+          "explain_vi": "Giảm thiệt hại ngay (vẫn cho thanh toán khi nhận hàng) và xử lý gốc (khóa phiên bản API).",
+          "next": "end"
+        },
+        {
+          "text": "so the deploy guy is innocent. ok, let's all go home",
+          "score": 8,
+          "explain_vi": "Nguyên nhân đã rõ nhưng khách vẫn chưa thanh toán được.",
+          "better": "can we flip the kill switch on card payments, keep cash on delivery working, and pin our API version?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "kill switch on, API version pinned, checkout back at 5:38 ✅ the provider apologised. and the 'small fix' guy? it was Jungkook. his fix was actually fine. he's taking the 6 pm train. we are not 🫠",
+      "npcLine_vi": "đã bật kill switch, đã khóa phiên bản API, thanh toán chạy lại lúc 5 giờ 38 ✅ nhà cung cấp đã xin lỗi. còn anh 'small fix'? là Jungkook. bản sửa của anh ấy thật ra không sao. anh ấy kịp chuyến tàu 6 giờ. tụi mình thì không 🫠",
+      "end": true
+    }
+  ]
+}

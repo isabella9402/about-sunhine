@@ -1,0 +1,72 @@
+{
+  "id": "ev-reply-all-storm",
+  "stage": 3,
+  "maxStage": 4,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "RE: RE: RE: RE: Please remove me from this list",
+  "title": "Reply-all storm",
+  "title_vi": "Bão reply-all",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [],
+  "vocab": [
+    "reply-all",
+    "mailing-list",
+    "bcc"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi everyone,\nI have now received 147 emails that say 'Please remove me from this list.'\nEvery one of them was sent with Reply All.\nMy inbox is crying. So am I. 😭\nJin",
+      "npcLine_vi": "Chào mọi người,\nTôi đã nhận 147 email ghi 'Vui lòng xóa tôi khỏi danh sách này.'\nTất cả đều được gửi bằng Reply All.\nHộp thư của tôi đang khóc. Tôi cũng vậy. 😭\nJin",
+      "guide_vi": "Reply all = trả lời tất cả. Bão reply-all: mọi người bấm Reply All để xin ra khỏi danh sách, làm cả công ty nhận thêm email. Đừng góp thêm một email vào cơn bão!",
+      "choices": [
+        {
+          "text": "Hi Jin,\nSo sorry about your inbox! Could you or Daniel lock the mailing list? I'm replying only to you, not to all.\nThanks",
+          "score": 25,
+          "explain_vi": "Chỉ trả lời riêng Jin, đề xuất giải pháp gốc (khóa danh sách), không góp thêm vào cơn bão.",
+          "next": "lock"
+        },
+        {
+          "text": "Everyone, please STOP replying all!!",
+          "score": 4,
+          "explain_vi": "Gửi bằng Reply All, viết hoa như hét. Bạn vừa thành email số 148. 😅",
+          "better": "Hi Jin,\nCould you or Daniel lock the mailing list? I'm replying only to you.\nThanks",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "lock",
+      "npcLine": "Daniel locked the list. Peace at last. 🕊️\nBut why did it start? Someone sent the team-building photos to 'all-company' with everyone in To. Any tips for next time?\nJin",
+      "npcLine_vi": "Daniel đã khóa danh sách. Cuối cùng cũng yên. 🕊️\nNhưng sao lại bắt đầu? Có người gửi ảnh team building tới 'all-company', để mọi người ở ô To. Có mẹo gì cho lần sau không?\nJin",
+      "guide_vi": "BCC = gửi ẩn: người nhận không thấy nhau, nên không reply all được.",
+      "choices": [
+        {
+          "text": "Next time, we could put the list in BCC. Then nobody can reply all to 300 people.",
+          "score": 25,
+          "explain_vi": "Mẹo cụ thể, đúng nguyên nhân gốc.",
+          "next": "end"
+        },
+        {
+          "text": "Ban email. Slack only.",
+          "score": 10,
+          "explain_vi": "Hơi cực đoan. Khách hàng vẫn dùng email.",
+          "better": "Next time, we could put the list in BCC. Then nobody can reply all.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Great tip! I will use BCC from now on.\nAlso, the photos were from Vũng Tàu. 300 people now know Jungkook can't swim. 🏊\nJin\nSent from my handsome phone",
+      "npcLine_vi": "Mẹo hay! Từ giờ tôi sẽ dùng BCC.\nÀ, ảnh là ở Vũng Tàu. Giờ 300 người biết Jungkook không biết bơi. 🏊\nJin\nGửi từ chiếc điện thoại đẹp trai của tôi",
+      "end": true
+    }
+  ]
+}

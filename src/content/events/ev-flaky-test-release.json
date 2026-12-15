@@ -1,0 +1,78 @@
+{
+  "id": "ev-flaky-test-release",
+  "stage": 3,
+  "maxStage": 4,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Kevin blocks the release",
+  "title_vi": "Kevin chặn bản phát hành",
+  "npc": "v",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "flaky-test",
+    "quarantine",
+    "green-build"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Bad news. 🐛 The release is blocked. One test failed. I ran it again: it passed. Again: failed. It's a flaky test. I named it Kevin.",
+      "npcLine_vi": "Tin xấu. 🐛 Bản phát hành bị chặn. Một test bị lỗi. Mình chạy lại: qua. Lần nữa: lỗi. Là test chập chờn. Mình đặt tên nó là Kevin.",
+      "guide_vi": "Flaky test = test lúc qua lúc lỗi, dù code không đổi. 💬 \"blocker\" = thứ đang chặn công việc.",
+      "choices": [
+        {
+          "text": "Kevin again? 😅 What does the test check? Maybe it depends on time or network.",
+          "score": 25,
+          "explain_vi": "Hỏi đúng chỗ: test chập chờn thường do thời gian hoặc mạng.",
+          "next": "why"
+        },
+        {
+          "text": "Just run it until it passes, then release.",
+          "score": 8,
+          "explain_vi": "Bấm chạy lại tới khi xanh = che giấu lỗi. V buồn.",
+          "better": "What does the test check? Maybe it depends on time or network.",
+          "next": "why"
+        },
+        {
+          "text": "Delete it. No test, no problem.",
+          "score": 3,
+          "explain_vi": "Xóa test thì lỗi vẫn còn, chỉ là không ai thấy nữa.",
+          "better": "What does the test check? Maybe it depends on time or network.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "npcLine": "It checks the 'Good morning' message. It fails after 12 p.m. 🕛 It says 'Good morning' at 4 p.m. The test is right. The code is wrong!",
+      "npcLine_vi": "Nó kiểm tra lời chào 'Good morning'. Sau 12 giờ trưa thì lỗi. 🕛 4 giờ chiều mà vẫn chào 'Good morning'. Test đúng. Code sai!",
+      "guide_vi": "Twist: test không chập chờn, mà là code có bug theo giờ. Quarantine = cách ly test; nhưng ở đây cần sửa code, không phải cách ly.",
+      "choices": [
+        {
+          "text": "So it's a real bug, not a flaky test! Let's fix the greeting first, then we'll have a green build.",
+          "score": 25,
+          "explain_vi": "Nhận ra twist: lỗi thật chứ không phải test chập chờn. Sửa code rồi mới phát hành.",
+          "next": "end"
+        },
+        {
+          "text": "Let's quarantine the test and release now.",
+          "score": 10,
+          "explain_vi": "Cách ly test là cách cho test chập chờn thật. Ở đây test đang bắt được lỗi thật!",
+          "better": "So it's a real bug! Let's fix the greeting first, then we'll have a green build.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Fixed. Green build! 🟢 I'm sorry, Kevin. You were not flaky. You were just honest. I'll name the next bug after the person who wrote this code. ...It was me. 🙃",
+      "npcLine_vi": "Sửa rồi. Build xanh! 🟢 Xin lỗi Kevin. Mày không chập chờn. Mày chỉ thật thà. Con bug tiếp theo mình sẽ đặt theo tên người viết đoạn code này. ...Là mình. 🙃",
+      "end": true
+    }
+  ]
+}

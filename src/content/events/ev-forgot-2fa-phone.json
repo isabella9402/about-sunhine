@@ -1,0 +1,77 @@
+{
+  "id": "ev-forgot-2fa-phone",
+  "stage": 1,
+  "maxStage": 2,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Phone at home, brain at work",
+  "title_vi": "Điện thoại ở nhà, người ở công ty",
+  "npc": "hana",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "locked-out",
+    "backup-code",
+    "two-factor"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "HELP 😭 My phone is at home. I can't log in. The computer wants a code from my phone. My phone is on my bed!",
+      "npcLine_vi": "CỨU 😭 Điện thoại mình để ở nhà. Mình không đăng nhập được. Máy tính đòi mã từ điện thoại. Điện thoại mình đang nằm trên giường!",
+      "guide_vi": "Two-factor (2FA) = xác thực hai bước: mật khẩu + mã trên điện thoại. Locked out = bị khóa ngoài, không vào được.",
+      "choices": [
+        {
+          "text": "Don't worry! Did you save any backup codes when you set up 2FA?",
+          "score": 25,
+          "explain_vi": "Bình tĩnh và đưa giải pháp đúng: mã dự phòng.",
+          "next": "codes"
+        },
+        {
+          "text": "Ask Suga at the IT Helpdesk. He can help.",
+          "score": 20,
+          "explain_vi": "Đúng người, đúng chỗ. Tạm ổn.",
+          "next": "codes"
+        },
+        {
+          "text": "Just turn off 2FA for everyone.",
+          "score": 2,
+          "explain_vi": "Tắt bảo mật cho cả công ty vì một cái điện thoại? Suga sẽ tỉnh ngủ vì sốc.",
+          "better": "Don't worry! Did you save any backup codes when you set up 2FA?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "codes",
+      "npcLine": "Backup codes? Yes! I printed them. They are in a very safe place. ...In my bag. My bag is also at home. 🙃",
+      "npcLine_vi": "Mã dự phòng? Có! Mình in ra rồi. Để ở chỗ rất an toàn. ...Trong túi. Cái túi cũng ở nhà luôn. 🙃",
+      "guide_vi": "Hướng dẫn bước tiếp theo rõ ràng, đừng trêu quá.",
+      "choices": [
+        {
+          "text": "OK, let's go to Suga. He can check your ID and give you a temporary code.",
+          "score": 25,
+          "explain_vi": "Bước tiếp theo rõ ràng, đúng quy trình.",
+          "next": "end"
+        },
+        {
+          "text": "Haha, you are locked out forever.",
+          "score": 4,
+          "explain_vi": "Hana sắp khóc thật rồi. 😢",
+          "better": "OK, let's go to Suga. He can check your ID and give you a temporary code.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Suga gave me a code! He said: 'Next time, tie your phone to your hand.' Then he fell asleep. I think it was a joke? 😅",
+      "npcLine_vi": "Suga cho mình mã rồi! Anh ấy nói: 'Lần sau buộc điện thoại vào tay.' Rồi anh ấy ngủ luôn. Chắc là đùa nhỉ? 😅",
+      "end": true
+    }
+  ]
+}

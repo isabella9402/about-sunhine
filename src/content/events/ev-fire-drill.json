@@ -1,0 +1,76 @@
+{
+  "id": "ev-fire-drill",
+  "stage": 1,
+  "maxStage": 2,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Fire drill! Leave your laptop",
+  "title_vi": "Diễn tập cháy! Bỏ laptop lại",
+  "npc": "jin",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "fire-drill",
+    "assembly-point"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "🔔 FIRE DRILL! Everyone out, please! Use the stairs, not the lift. Go to the assembly point in the car park!",
+      "npcLine_vi": "🔔 DIỄN TẬP PHÒNG CHÁY! Mọi người ra ngoài nhé! Đi cầu thang bộ, không đi thang máy. Đến điểm tập trung ở bãi xe!",
+      "guide_vi": "Fire drill = diễn tập phòng cháy. Assembly point = điểm tập trung. Diễn tập thì vẫn làm thật nhé.",
+      "choices": [
+        {
+          "text": "OK, I'm going! Should I take my laptop?",
+          "score": 25,
+          "explain_vi": "Làm theo ngay và hỏi một câu hợp lý.",
+          "next": "laptop"
+        },
+        {
+          "text": "Can I finish this email first? Two minutes.",
+          "score": 10,
+          "explain_vi": "Lửa thật thì không đợi email đâu.",
+          "better": "OK, I'm going! Should I take my laptop?",
+          "next": "laptop"
+        },
+        {
+          "text": "It's only a drill. I'll stay here.",
+          "score": 3,
+          "explain_vi": "Jin không vui. Và Jin là HR. 📋",
+          "better": "OK, I'm going! Should I take my laptop?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "laptop",
+      "npcLine": "No, leave it! Only your phone and your badge. Things are not important. You are important. 😎 Also, I am counting people.",
+      "npcLine_vi": "Không, để lại! Chỉ cầm điện thoại và thẻ. Đồ vật không quan trọng. Bạn mới quan trọng. 😎 Mà mình đang đếm người đấy.",
+      "choices": [
+        {
+          "text": "Got it. See you at the assembly point!",
+          "score": 25,
+          "explain_vi": "Ngắn gọn, đúng việc.",
+          "next": "end"
+        },
+        {
+          "text": "But my code isn't saved!",
+          "score": 12,
+          "explain_vi": "Code có thể viết lại. Bạn thì không. Đi thôi.",
+          "better": "Got it. See you at the assembly point!",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Everyone is here! Fourteen people... wait, fifteen? Who is... oh. Suga. He slept through the drill. On the stairs. 😴",
+      "npcLine_vi": "Đủ cả rồi! Mười bốn người... khoan, mười lăm? Ai đây... à. Suga. Anh ấy ngủ suốt buổi diễn tập. Trên cầu thang. 😴",
+      "end": true
+    }
+  ]
+}

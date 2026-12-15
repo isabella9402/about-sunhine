@@ -1,0 +1,77 @@
+{
+  "id": "ev-aircon-war",
+  "stage": 1,
+  "maxStage": 2,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "The great aircon war",
+  "title_vi": "Cuộc chiến điều hòa",
+  "npc": "linh",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "thermostat",
+    "freezing"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Quick q: is it cold, or is it just me? 🥶 Somebody set the thermostat to 18. I'm wearing two jackets. I'm designing in gloves.",
+      "npcLine_vi": "Hỏi nhanh: lạnh thật, hay chỉ mình thấy vậy? 🥶 Ai đó chỉnh điều hòa xuống 18 độ. Mình mặc hai áo khoác. Mình đang thiết kế mà đeo găng tay.",
+      "guide_vi": "Thermostat = bộ chỉnh nhiệt độ. Freezing = lạnh cóng. Cuộc chiến điều hòa: đặc sản văn phòng Việt Nam. 💬 \"quick q\" = hỏi nhanh.",
+      "choices": [
+        {
+          "text": "It's freezing! Let's ask the team and find a temperature for everyone.",
+          "score": 25,
+          "explain_vi": "Đồng cảm và đề xuất cách giải quyết công bằng.",
+          "next": "team"
+        },
+        {
+          "text": "I'm fine, but I can change it to 25 for you.",
+          "score": 15,
+          "explain_vi": "Tốt bụng, nhưng đổi một mình thì cuộc chiến tiếp tục.",
+          "better": "It's freezing! Let's ask the team and find a temperature for everyone.",
+          "next": "team"
+        },
+        {
+          "text": "Just go home if you're cold.",
+          "score": 2,
+          "explain_vi": "Không ai muốn nghe câu này. Nhất là người đang đeo găng tay.",
+          "better": "It's freezing! Let's ask the team and find a temperature for everyone.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "npcLine": "Jungkook says 18 is perfect. He just came back from the gym. He says 25 is 'a sauna'. 😤",
+      "npcLine_vi": "Jungkook nói 18 là hoàn hảo. Anh ấy vừa đi tập gym về. Anh ấy bảo 25 là 'phòng xông hơi'. 😤",
+      "guide_vi": "Đề xuất một con số ở giữa để ai cũng chấp nhận được.",
+      "choices": [
+        {
+          "text": "How about 24? And Jungkook can sit near the aircon.",
+          "score": 25,
+          "explain_vi": "Một con số ở giữa, cộng một giải pháp thông minh.",
+          "next": "end"
+        },
+        {
+          "text": "Jungkook is wrong.",
+          "score": 6,
+          "explain_vi": "Jungkook đang cầm tạ. 🏋️",
+          "better": "How about 24? And Jungkook can sit near the aircon.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "24 it is! Peace in the office. ✌️ ...For ten minutes. Then Bank walked in and said: 'Why is it so hot?' 🥵",
+      "npcLine_vi": "Chốt 24! Văn phòng hòa bình. ✌️ ...Được mười phút. Rồi Bank bước vào và nói: 'Sao nóng thế?' 🥵",
+      "end": true
+    }
+  ]
+}

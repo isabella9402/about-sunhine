@@ -1,0 +1,77 @@
+{
+  "id": "ev-force-push-main",
+  "stage": 3,
+  "maxStage": 4,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Who force-pushed to main?",
+  "title_vi": "Ai force-push lên main?",
+  "npc": "daniel",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "force-push",
+    "reflog",
+    "restore"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "🚨 who force-pushed to main? 3 days of commits are GONE. git log starts at 'initial commit'. i'm not angry. i'm just typing in lowercase",
+      "npcLine_vi": "🚨 ai force-push lên main? 3 ngày commit BIẾN MẤT. git log bắt đầu từ 'initial commit'. mình không giận. mình chỉ đang gõ chữ thường thôi",
+      "guide_vi": "Force push = đẩy code đè lên lịch sử trên server. Lên nhánh main thì rất nguy hiểm.",
+      "choices": [
+        {
+          "text": "not me, but i can help 🙋 does anyone still have the latest main locally? we can push it back",
+          "score": 25,
+          "explain_vi": "Không đổ lỗi, tập trung khôi phục: hỏi ai còn bản mới nhất.",
+          "next": "local"
+        },
+        {
+          "text": "oh no... it was me 😬 i'm so sorry. what should i do first?",
+          "score": 22,
+          "explain_vi": "Nếu đúng là bạn: nhận lỗi ngay và hỏi cách sửa. Rất chuyên nghiệp.",
+          "next": "local"
+        },
+        {
+          "text": "who did it? they should be fired",
+          "score": 4,
+          "explain_vi": "Săn người có lỗi giữa sự cố. Văn hóa không đổ lỗi (blameless) mới giúp sửa nhanh.",
+          "better": "does anyone still have the latest main locally? we can push it back",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "npcLine": "good news: my laptop has yesterday's main. and the reflog on the server has the rest. we can restore everything 😮‍💨",
+      "npcLine_vi": "tin tốt: laptop mình còn main của hôm qua. và reflog trên server có phần còn lại. mình khôi phục được hết 😮‍💨",
+      "guide_vi": "Reflog = nhật ký của Git, giữ lại các commit kể cả khi bị force push. Sau khi khôi phục, đề xuất cách để không xảy ra lần nữa.",
+      "choices": [
+        {
+          "text": "great! after we restore it, can we turn on branch protection so nobody can force-push to main?",
+          "score": 25,
+          "explain_vi": "Sửa xong thì phòng ngừa: bật bảo vệ nhánh.",
+          "next": "end"
+        },
+        {
+          "text": "nice, problem solved 👍",
+          "score": 12,
+          "explain_vi": "Mới sửa triệu chứng, chưa ngăn lần sau.",
+          "better": "after we restore it, can we turn on branch protection so nobody can force-push to main?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "restored ✅ branch protection on ✅ and we found who did it. it was me. from my old laptop. at 2 a.m. it's always the DevOps guy 🙃",
+      "npcLine_vi": "khôi phục xong ✅ bảo vệ nhánh đã bật ✅ và đã tìm ra thủ phạm. là mình. từ laptop cũ. lúc 2 giờ sáng. lúc nào cũng là anh DevOps 🙃",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "ev-wrong-channel-ceo",
+  "stage": 1,
+  "maxStage": 2,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Wrong channel. Very wrong channel.",
+  "title_vi": "Nhầm kênh. Rất nhầm kênh.",
+  "npc": "hana",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "unsend",
+    "wrong-channel"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "OH NO 😱 i sent 'who ate my yogurt??? 😡' to #company-announcements. 200 people. Bank is in that channel!!",
+      "npcLine_vi": "TOANG 😱 mình gửi 'ai ăn sữa chua của tui??? 😡' vào kênh #company-announcements. 200 người. Bank cũng ở kênh đó!!",
+      "guide_vi": "Wrong channel = nhầm kênh. Unsend = thu hồi tin. Bình tĩnh và đưa ra hướng xử lý.",
+      "choices": [
+        {
+          "text": "don't panic 🙂 you can delete it. hover on the message, click the three dots, then 'delete'",
+          "score": 25,
+          "explain_vi": "Bình tĩnh, chỉ từng bước. Đúng cái Hana cần.",
+          "next": "deleted"
+        },
+        {
+          "text": "haha, everyone saw it now 😂",
+          "score": 8,
+          "explain_vi": "Đúng, nhưng chẳng giúp gì. Hana đang thở dốc.",
+          "better": "don't panic, you can delete it. click the three dots, then 'delete'",
+          "next": "deleted"
+        },
+        {
+          "text": "you're fired",
+          "score": 2,
+          "explain_vi": "Bạn không có quyền đó. Và Hana tin là thật. 😭",
+          "better": "don't panic, you can delete it. click the three dots, then 'delete'",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "deleted",
+      "npcLine": "deleted! 😮‍💨 but... Bank already reacted with a 🍪 emoji. and he replied: 'it was not me.'",
+      "npcLine_vi": "xóa rồi! 😮‍💨 nhưng... Bank đã thả emoji 🍪. và trả lời: 'không phải tôi.'",
+      "guide_vi": "Một tin xin lỗi ngắn gọn là đủ. 💬 \"wrong channel, sorry!\" = câu ai trên Slack cũng từng gõ.",
+      "choices": [
+        {
+          "text": "that's nice of him 😄 just post 'sorry, wrong channel!' and that's it. everyone does it once",
+          "score": 25,
+          "explain_vi": "Trấn an, gợi ý câu xin lỗi ngắn gọn chuẩn Slack.",
+          "next": "end"
+        },
+        {
+          "text": "write a long email to Bank to say sorry",
+          "score": 10,
+          "explain_vi": "Làm to chuyện nhỏ. Một câu là đủ.",
+          "better": "just post 'sorry, wrong channel!' and that's it",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "done ✅ 'sorry, wrong channel!' ...now 40 people replied '🍪'. Jin made it the official yogurt emoji. 🙃",
+      "npcLine_vi": "xong ✅ 'xin lỗi, nhầm kênh!' ...giờ 40 người trả lời '🍪'. Jin biến nó thành emoji sữa chua chính thức. 🙃",
+      "end": true
+    }
+  ]
+}
