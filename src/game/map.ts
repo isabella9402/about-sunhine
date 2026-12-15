@@ -132,6 +132,9 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   ...hwall('glassH', 31, 39, 10),
   { art: 'ceoDesk', x: 35, y: 5, fw: 2, counter: true },
   { art: 'chairBoss', x: 35, y: 4 },
+  // bàn thư ký riêng của CEO (Copter) ngay cạnh bàn sếp
+  { art: 'secDesk', x: 32, y: 5, fw: 2, counter: true },
+  { art: 'chairMint', x: 33, y: 4 },
   { art: 'bookshelf', x: 33, y: 2 },
   { art: 'bookshelf', x: 37, y: 2 },
   { art: 'bigPlant', x: 39, y: 2 },
@@ -212,7 +215,7 @@ export const NPC_LAYOUT: NpcPlacement[] = [
   { id: 'v', x: 12, y: 8, dir: 'up' },
   { id: 'jungkook', x: 16, y: 8, dir: 'up' },
   { id: 'bank', x: 35, y: 4, dir: 'down' },
-  { id: 'copter', x: 27, y: 23, dir: 'up' },
+  { id: 'copter', x: 33, y: 4, dir: 'down' },
 ];
 
 /** Đồng nghiệp làm nền cho văn phòng đông vui (không nói chuyện được) */
@@ -231,6 +234,7 @@ export const EXTRAS: ExtraPlacement[] = [
   { x: 24, y: 14, dir: 'up' },
   { x: 26, y: 14, dir: 'up' },
   { x: 35, y: 24, dir: 'up' },
+  { x: 26, y: 23, dir: 'up' },
   { x: 37, y: 24, dir: 'up' },
   // đi tuần
   { x: 10, y: 11, dir: 'right', walkTo: { x: 26, y: 11 } },

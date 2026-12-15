@@ -1127,6 +1127,27 @@ export const PROPS: Record<string, PropArt> = {
       rect(c, 53, 10, 4, 1, '#b8bcc9');
     },
   },
+  secDesk: {
+    w: 32, h: 24,
+    draw: (c) => {
+      block(c, 0, 9, 32, 8, 6, '#f6f2ec', '#c99a2e');
+      rect(c, 0, 19, 32, 1, '#e0b44a');
+      // màn hình quay về phía thư ký, lịch để bàn, điện thoại, sổ tay
+      rect(c, 8, 0, 14, 10, '#2b2638');
+      rect(c, 9, 1, 12, 7, '#3a3448');
+      rect(c, 14, 10, 2, 1, '#2b2638');
+      rect(c, 2, 10, 5, 5, '#ffffff');
+      rect(c, 2, 10, 5, 1, '#e63946');
+      rect(c, 3, 12, 3, 1, '#b8bcc9');
+      rect(c, 24, 11, 5, 3, '#3a3448');
+      rect(c, 24, 11, 5, 1, '#5a5468');
+      rect(c, 17, 12, 4, 3, '#ff8fab');
+      rect(c, 17, 12, 4, 1, '#ffb3c6');
+      rect(c, 28, 4, 3, 2, '#ff6f91');
+      rect(c, 29, 6, 1, 4, '#55b765');
+      rect(c, 28, 10, 3, 2, '#e9e4dc');
+    },
+  },
   chairBoss: {
     w: 14, h: 16,
     draw: (c) => {
