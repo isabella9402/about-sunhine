@@ -218,7 +218,7 @@ export const NPC_LAYOUT: NpcPlacement[] = [
   { id: 'rm', x: 12, y: 4, dir: 'up' },
   { id: 'jin', x: 3, y: 3, dir: 'down' },
   { id: 'suga', x: 35, y: 12, dir: 'down' },
-  { id: 'jhope', x: 6, y: 21, dir: 'left' },
+  { id: 'jhope', x: 5, y: 20, dir: 'up' },
   { id: 'jimin', x: 14, y: 4, dir: 'up' },
   { id: 'v', x: 12, y: 8, dir: 'up' },
   { id: 'jungkook', x: 16, y: 8, dir: 'up' },

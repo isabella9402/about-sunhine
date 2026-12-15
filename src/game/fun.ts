@@ -6,7 +6,7 @@ import { T } from './art';
 import { SPRITE_H as CHAR_H } from './crew';
 import type { Grid } from './grid';
 import type { P } from './pathfinding';
-import { ShuffleBag, bugSpawn, bugStep } from './funLogic';
+import { ShuffleBag, bubblePlacement, bugSpawn, bugStep } from './funLogic';
 
 export interface Line {
   en: string;
@@ -126,9 +126,9 @@ export class OfficeFun {
     const place = () => {
       const above = s.sprite.y - CHAR_H - 1 - s.lift;
       // bong bóng mà vướng HUD (nút góc trên, thanh trạng thái) thì lật xuống dưới chân nhân vật
-      const flip = above - bh - 3 < Math.max(0, hudBottom(this.scene, x - bw / 2, x + bw / 2));
+      const { y, flip } = bubblePlacement(s.sprite.y, above, bh, hudBottom(this.scene, x - bw / 2, x + bw / 2));
       c.x = Phaser.Math.Clamp(s.sprite.x, bw / 2 + 2, this.o.grid.w * T - bw / 2 - 2);
-      c.y = flip ? s.sprite.y + 1 : above;
+      c.y = y;
       if (flip === flipped) return;
       flipped = flip;
       g.setScale(1, flip ? -1 : 1);

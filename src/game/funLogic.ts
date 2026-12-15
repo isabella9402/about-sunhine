@@ -106,3 +106,12 @@ export function extraNames(seed: number, n: number): { name: string; role: strin
     role: EXTRA_ROLES[Math.floor(rng() * EXTRA_ROLES.length)],
   }));
 }
+
+/**
+ * Chỗ đặt bong bóng thoại (toạ độ thế giới). Bình thường bong bóng nằm trên đầu (đáy ở aboveY);
+ * nếu đỉnh bong bóng vướng HUD (đáy HUD ở hudBottom) hoặc tràn khỏi bản đồ thì lật xuống dưới chân.
+ */
+export function bubblePlacement(feetY: number, aboveY: number, bh: number, hudBottom: number): { y: number; flip: boolean } {
+  const flip = aboveY - bh - 3 < Math.max(0, hudBottom);
+  return { y: flip ? feetY + 1 : aboveY, flip };
+}

@@ -1,0 +1,117 @@
+// Lỗi đã sửa (vòng Stage 3) → test hồi quy, và vài bất biến ngầm của nội dung (xem INVARIANTS.md).
+import { describe, expect, it } from 'vitest';
+import fc from 'fast-check';
+import { NPC_LAYOUT, PROPS_LAYOUT } from '../src/game/map';
+import { buildGrid, walkable } from '../src/game/grid';
+import { bubblePlacement } from '../src/game/funLogic';
+import { DAYS, MISSIONS, NPCS } from '../src/content';
+import crew from '../src/content/crew.json';
+
+describe('chatter bubbles vs the HUD (bug: Bank\'s bubble hidden under the top buttons)', () => {
+  const arb = fc.record({
+    feet: fc.integer({ min: 0, max: 600 }),
+    head: fc.integer({ min: 0, max: 40 }),
+    bh: fc.integer({ min: 8, max: 60 }),
+    hud: fc.oneof(fc.constant(-Infinity), fc.integer({ min: -50, max: 600 })),
+  });
+  it('a bubble above the head never reaches into the HUD or past the map top', () => {
+    fc.assert(
+      fc.property(arb, ({ feet, head, bh, hud }) => {
+        const above = feet - head;
+        const { y, flip } = bubblePlacement(feet, above, bh, hud);
+        if (!flip) {
+          expect(y).toBe(above);
+          expect(y - bh - 3).toBeGreaterThanOrEqual(Math.max(0, hud));
+        }
+      }),
+      { numRuns: 5000 },
+    );
+  });
+  it('a flipped bubble hangs below the feet, so it never covers its own speaker', () => {
+    fc.assert(
+      fc.property(arb, ({ feet, head, bh, hud }) => {
+        const { y, flip } = bubblePlacement(feet, feet - head, bh, hud);
+        if (flip) expect(y).toBe(feet + 1);
+      }),
+      { numRuns: 5000 },
+    );
+  });
+  it('flips exactly when there is no room above (monotone in the HUD height)', () => {
+    fc.assert(
+      fc.property(arb, fc.integer({ min: 0, max: 100 }), ({ feet, head, bh, hud }, more) => {
+        const a = bubblePlacement(feet, feet - head, bh, hud).flip;
+        const b = bubblePlacement(feet, feet - head, bh, (Number.isFinite(hud) ? hud : 0) + more).flip;
+        if (a) expect(b).toBe(true);
+      }),
+    );
+  });
+});
+
+describe('NPCs stand where real people stand (bug: RM stuck in the middle of the corridor)', () => {
+  const g = buildGrid();
+  const npcAt = new Set(NPC_LAYOUT.map((n) => `${n.x},${n.y}`));
+  const onChair = (x: number, y: number) =>
+    PROPS_LAYOUT.some((p) => p.art.startsWith('chair') && x >= p.x && x < p.x + (p.fw ?? 1) && y >= p.y && y < p.y + (p.fh ?? 1));
+  it('an NPC is seated, or stands next to something (desk, counter, table, wall), never in open floor', () => {
+    for (const n of NPC_LAYOUT) {
+      if (onChair(n.x, n.y)) continue;
+      const leansOn = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(
+        ([dx, dy]) => !npcAt.has(`${n.x + dx},${n.y + dy}`) && !walkable(g, n.x + dx, n.y + dy),
+      );
+      expect(leansOn, `${n.id} stands in open floor at (${n.x},${n.y})`).toBe(true);
+    }
+  });
+});
+
+describe('characters and looks (bugs: wrong/ugly Bank & Copter, missing sprites)', () => {
+  it('every NPC has a sprite look, and no two NPCs share one', () => {
+    const looks = Object.values(NPCS).map((n) => n.look);
+    for (const l of looks) expect(l in crew.looks, l).toBe(true);
+    expect(new Set(looks).size).toBe(looks.length);
+  });
+  it('Bank and Copter keep their own custom looks', () => {
+    expect(NPCS.bank.look).toBe('Bank_x');
+    expect(NPCS.copter.look).toBe('Copter_x');
+  });
+});
+
+describe('implicit content invariants', () => {
+  const ms = Object.values(MISSIONS);
+  it('"requires" only points to an existing mission of the same stage, on the same or an earlier day', () => {
+    for (const m of ms)
+      for (const r of m.requires ?? []) {
+        const d = MISSIONS[r];
+        expect(d, `${m.id} requires missing ${r}`).toBeTruthy();
+        expect(d.stage, `${m.id} → ${r}`).toBe(m.stage);
+        expect(d.day, `${m.id} → ${r}`).toBeLessThanOrEqual(m.day);
+        expect(d.kind, `${m.id} depends on a side task`).not.toBe('side');
+      }
+  });
+  it('the requires graph has no cycles (every mission can be unlocked)', () => {
+    const state = new Map<string, number>();
+    const visit = (id: string) => {
+      expect(state.get(id), `cycle through ${id}`).not.toBe(1);
+      if (state.get(id) === 2) return;
+      state.set(id, 1);
+      (MISSIONS[id].requires ?? []).forEach(visit);
+      state.set(id, 2);
+    };
+    ms.forEach((m) => visit(m.id));
+  });
+  it('every day lists exactly its own missions, each once', () => {
+    const listed = DAYS.flatMap((d) => d.missions.map((id) => ({ id, day: d.day })));
+    expect(new Set(listed.map((l) => l.id)).size).toBe(listed.length);
+    for (const l of listed) expect(MISSIONS[l.id]?.day, l.id).toBe(l.day);
+    expect(listed.length).toBe(ms.length);
+  });
+  it('a morning email is signed by a real NPC (or an obvious bot)', () => {
+    const names = Object.values(NPCS).map((n) => n.name);
+    for (const d of DAYS) {
+      const who = d.email.from.replace(/\s*[(<].*$/, '');
+      expect(names.includes(who) || /Bot|Jira|Calendar|System/.test(who), `day ${d.day}: ${who}`).toBe(true);
+    }
+  });
+  it('the review of a stage requires something, so it is never the first thing you can do that day', () => {
+    for (const m of ms.filter((x) => x.kind === 'review')) expect(m.requires?.length, m.id).toBeGreaterThan(0);
+  });
+});
