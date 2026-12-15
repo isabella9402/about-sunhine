@@ -88,37 +88,60 @@ def recolor(src, rules):
                 px[xx, yy] = (*nc, px[xx, yy][3])
     return im
 
+HAIR_BLOND = {(216, 180, 106), (246, 212, 133), (155, 127, 98), (255, 233, 174), (255, 221, 159), (101, 82, 76)}
+POLO_GREEN = {(31, 49, 57), (43, 84, 81), (59, 110, 90), (73, 125, 84), (108, 145, 103)}
+SUIT = (48, 48, 58)
+SHOES = lambda c, y: y >= 60 and lum(c) > 110
 CUSTOM = {
-    # Bank: tóc đen vuốt gọn, vest xanh than
-    'Bank_x': ('Leo_a', [(colors(HAIR_BROWN, 0, 32), (30, 28, 40)), (colors(POLO_BLUE, 28, 52), (36, 40, 62)), (colors(POLO_COLLAR, 28, 52), (58, 64, 100)), (colors(PANTS_BLUE, 44, 70), (40, 42, 58))], 'Bank', 'CEO'),
-    # Copter: tóc nâu sáng, áo kem, giữ tai nghe
-    'Copter_x': ('Theo_c', [(colors(HAIR_BROWN, 0, 32), (140, 98, 66)), (colors(TEE_BLACK, 28, 52), (200, 228, 214))], 'Copter', 'Personal assistant'),
+    # Bank (CEO): tóc nâu vuốt ngược, vest đen, áo thun đen bên trong, ghim cài áo bạc
+    'Bank_x': ('Leo_c', [(colors(HAIR_BLOND, 0, 32), (120, 78, 50)), (colors(POLO_GREEN, 28, 52), SUIT), (colors(PANTS_BLUE, 44, 70), (34, 34, 42)), (SHOES, (40, 36, 40))], 'Bank', 'CEO'),
+    # Copter (thư ký): tóc đen gọn, vest đen, sơ mi trắng, cà vạt đen
+    'Copter_x': ('Leo_a', [(colors(HAIR_BROWN, 0, 32), (30, 28, 36)), (colors(POLO_BLUE, 28, 52), (34, 34, 42)), (colors(PANTS_BLUE, 44, 70), (34, 34, 42)), (SHOES, (40, 36, 40)), (colors(POLO_COLLAR, 28, 52), (46, 46, 56))], 'Copter', 'Personal assistant'),
 }
-def shirt_and_tie(im, suit, tie):
-    """Vẽ cổ sơ mi trắng + cà vạt lên ngực ở các khung nhìn xuống (hàng 0)"""
+def chest(im, suit):
+    """Tâm ngực ở các khung nhìn xuống (hàng 0): [(cx, ny)]"""
     px = im.load()
     fw = meta['frameW']
-    white = (240, 240, 244, 255)
-    tie_d = tuple(max(0, v - 50) for v in tie[:3]) + (255,)
+    out = []
     for c in range(meta['cols']):
         pts = [(x, y) for x in range(c * fw, (c + 1) * fw) for y in range(28, 53) if px[x, y][:3] in suit]
         if not pts:
             continue
         xs = sorted(x for x, _ in pts)
         cx = (xs[0] + xs[-1] + 1) // 2
-        ny = min(y for x, y in pts if abs(x - cx) <= 1)  # cổ áo ngay dưới cằm
-        for dy, half in ((0, 2), (1, 2), (2, 1)):  # cổ sơ mi chữ V
+        out.append((cx, min(y for x, y in pts if abs(x - cx) <= 1)))
+    return px, out
+
+def shirt_and_tie(im, suit, tie):
+    px, pts = chest(im, suit)
+    white = (240, 240, 244, 255)
+    tie_d = tuple(min(255, v + 25) for v in tie[:3]) + (255,)
+    for cx, ny in pts:
+        for dy, half in ((0, 3), (1, 3), (2, 3), (3, 2), (4, 2), (5, 1), (6, 1)):  # sơ mi chữ V
             for x in range(cx - half, cx + half):
                 px[x, ny + dy] = white
-        for dy in range(1, 9):  # cà vạt 2px, mũi nhọn ở cuối
-            px[cx - 1, ny + dy] = tie if dy < 8 else px[cx - 1, ny + dy]
-            px[cx, ny + dy] = tie_d if dy >= 7 else tie
+        for dy in range(1, 9):  # cà vạt 2px
+            if dy < 8:
+                px[cx - 1, ny + dy] = tie
+            px[cx, ny + dy] = tie_d if dy < 7 else tie
+
+def tee_and_pin(im, suit):
+    px, pts = chest(im, suit)
+    tee, tee_l = (16, 16, 20, 255), (28, 28, 34, 255)
+    for cx, ny in pts:
+        for dy, half in ((0, 3), (1, 3), (2, 3), (3, 2), (4, 2), (5, 1), (6, 1)):  # áo thun đen chữ V sâu
+            for x in range(cx - half, cx + half):
+                px[x, ny + dy] = tee_l if dy == 0 else tee
+        for x, y, c in ((cx + 4, ny + 3, (240, 242, 250)), (cx + 5, ny + 3, (190, 194, 206)), (cx + 4, ny + 4, (150, 154, 166))):  # ghim bạc
+            px[x, y] = (*c, 255)
 
 for key, (src, rules, name, role) in CUSTOM.items():
     im = recolor(src, rules)
+    suit = im.info['new'][1] | (im.info['new'][4] if len(im.info['new']) > 4 else set())
     if key == 'Bank_x':
-        suit = im.info['new'][1] | im.info['new'][2]
-        shirt_and_tie(im, suit, (200, 40, 60, 255))
+        tee_and_pin(im, suit)
+    else:
+        shirt_and_tie(im, suit, (18, 18, 24, 255))
     im.save(OUT / f'{key}.png', optimize=True)
     meta['looks'][key] = {'name': name, 'role': role, 'body': 'M'}
 (OUT.parent.parent.parent / 'src/content/crew.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False) + '\n')
