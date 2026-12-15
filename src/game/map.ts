@@ -4,7 +4,7 @@ import { RUG, SQUADS, type Dir, type FloorKind } from './art';
 export { RUG };
 
 export const MAP_W = 40;
-export const MAP_H = 28;
+export const MAP_H = 29;
 export const WALL_ROWS = 2;
 
 export interface PropPlacement {
@@ -45,7 +45,7 @@ export interface Area {
 }
 
 export function floorAt(x: number, y: number): FloorKind {
-  if (y >= 27 && x >= 15 && x <= 18) return 'mat';
+  if (y >= 28 && x >= 15 && x <= 18) return 'mat';
   if (x <= 7 && y <= 8) return 'hr';
   if (x >= 32 && y <= 9) return 'ceo';
   if (x >= 32 && y >= 11 && y <= 18) return 'it';
@@ -124,9 +124,14 @@ export const PROPS_LAYOUT: PropPlacement[] = [
 
   // Khu làm việc chung
   ...pods(3, 4),
-  ...pods(7, 8, [12, 16, 20, 24]),
+  // dãy WEB ngồi quay mặt xuống (đối diện dãy APP), cho bớt cảm giác lớp học
+  ...[12, 16, 20, 24].flatMap((x, i) => [
+    { art: 'deskFace', x, y: 7, fw: 3 },
+    { art: CHAIR_COLORS[(i + 2) % 4], x, y: 6 },
+    { art: CHAIR_COLORS[(i + 3) % 4], x: x + 2, y: 6 },
+  ]),
   { art: 'signMobile', x: 29, y: 4 },
-  { art: 'signWeb', x: 11, y: 8 },
+  { art: 'signWeb', x: 11, y: 7 },
   { art: 'signData', x: 29, y: 15, fw: 2 },
   ...pods(13, 14),
   { art: 'printer', x: 29, y: 2 },
@@ -150,13 +155,13 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'armchairLux', x: 32, y: 9 },
   { art: 'armchairLux', x: 33, y: 9 },
   { art: 'bigPlantLux', x: 34, y: 9 },
-  { art: 'sculpture', x: 32, y: 7 },
+  { art: 'bigPlantLux', x: 32, y: 7 },
   // khu của Bank
   { art: 'credenza', x: 36, y: 2, fw: 3 },
   { art: 'globe', x: 39, y: 2 },
   { art: 'ceoDeskLux', x: 36, y: 5, fw: 3, counter: true },
   { art: 'chairBoss', x: 37, y: 4 },
-  { art: 'trophyCase', x: 39, y: 7 },
+  { art: 'plantSnake', x: 39, y: 7 },
   { art: 'coffeeTableLux', x: 36, y: 8, fw: 3 },
   { art: 'sofaLux', x: 36, y: 9, fw: 3 },
   { art: 'floorLamp', x: 39, y: 8 },
@@ -237,6 +242,8 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'stool', x: 36, y: 24 },
   { art: 'stool', x: 37, y: 24 },
   { art: 'bigPlant', x: 39, y: 27 },
+  // tường ngoài phía nam, cửa chính có thảm ở x=15..18
+  ...hwall('wallH', 0, 39, 28, [15, 16, 17, 18]),
   { art: 'armchair', x: 34, y: 26 },
   { art: 'armchair', x: 36, y: 26 },
   { art: 'plantSnake', x: 33, y: 27 },
@@ -248,13 +255,13 @@ export const NPC_LAYOUT: NpcPlacement[] = [
   { id: 'suga', x: 35, y: 12, dir: 'down' },
   { id: 'jhope', x: 5, y: 20, dir: 'up' },
   { id: 'jimin', x: 14, y: 4, dir: 'up' },
-  { id: 'v', x: 12, y: 8, dir: 'up' },
-  { id: 'jungkook', x: 16, y: 8, dir: 'up' },
+  { id: 'v', x: 12, y: 6, dir: 'down' },
+  { id: 'jungkook', x: 16, y: 6, dir: 'down' },
   { id: 'bank', x: 37, y: 4, dir: 'down' },
   { id: 'copter', x: 34, y: 3, dir: 'down' },
   { id: 'tomas', x: 28, y: 4, dir: 'up' },
   { id: 'linh', x: 22, y: 4, dir: 'up' },
-  { id: 'daniel', x: 26, y: 8, dir: 'up' },
+  { id: 'daniel', x: 26, y: 6, dir: 'down' },
   { id: 'hana', x: 24, y: 14, dir: 'up' },
   { id: 'mara', x: 38, y: 22, dir: 'left' },
 ];
@@ -263,9 +270,9 @@ export const NPC_LAYOUT: NpcPlacement[] = [
 export const EXTRAS: ExtraPlacement[] = [
   { x: 10, y: 4, dir: 'up' },
   { x: 18, y: 4, dir: 'up' },
-  { x: 14, y: 8, dir: 'up' },
-  { x: 20, y: 8, dir: 'up' },
-  { x: 22, y: 8, dir: 'up' },
+  { x: 14, y: 6, dir: 'down' },
+  { x: 20, y: 6, dir: 'down' },
+  { x: 22, y: 6, dir: 'down' },
   { x: 12, y: 14, dir: 'up' },
   { x: 14, y: 14, dir: 'up' },
   { x: 20, y: 14, dir: 'up' },

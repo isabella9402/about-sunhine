@@ -355,7 +355,7 @@ export type FloorKind = 'wood' | 'hr' | 'it' | 'pantry' | 'meeting' | 'mat' | 'r
 /** Thảm màu theo squad dưới mỗi dãy bàn (khu làm việc chung) */
 export const SQUADS = [
   { name: 'APP', x0: 10, x1: 28, y0: 3, y1: 4, col: '#ffd3c4', edge: '#e5957f' },
-  { name: 'WEB', x0: 12, x1: 26, y0: 7, y1: 8, col: '#9ee6cf', edge: '#4fb894' },
+  { name: 'WEB', x0: 12, x1: 26, y0: 6, y1: 7, col: '#9ee6cf', edge: '#4fb894' },
   { name: 'DATA', x0: 10, x1: 28, y0: 13, y1: 14, col: '#ffe7a3', edge: '#e0b44a' },
 ];
 export const RUG = { x: 12, y: 20 };
@@ -472,31 +472,30 @@ export function drawFloorTile(c: Ctx, x: number, y: number, kind: FloorKind, tx:
       break;
     }
     case 'ceo': {
-      // phòng CEO (chung cho Bank & Copter): sàn gỗ óc chó xương cá + thảm Ba Tư ở góc tiếp khách
-      const dark = ['#8a5a3a', '#7d5033', '#946342'];
+      // phòng CEO (chung cho Bank & Copter): sàn gỗ sồi sáng xương cá + thảm hình học hiện đại
+      const dark = ['#c9a27a', '#bf9670', '#d1ac84'];
       for (let j = 0; j < T; j += 4)
         for (let i = 0; i < T; i += 8) {
           const k = (i / 8 + j / 4 + tx + ty) % 2;
           const col = dark[Math.floor(hash(gx + i, gy + j, 12) * 3)];
-          if (k) r(i, j, 8, 4, col), r(i, j + 3, 8, 1, '#6a4028');
-          else r(i, j, 8, 4, shade(col, 8)), r(i + 7, j, 1, 4, '#6a4028');
+          if (k) r(i, j, 8, 4, col), r(i, j + 3, 8, 1, '#a07a56');
+          else r(i, j, 8, 4, shade(col, 8)), r(i + 7, j, 1, 4, '#a07a56');
         }
       const RX = 36, RY = 6, W = 48, H = 64;
       if (tx >= RX && tx < RX + W / T && ty >= RY && ty < RY + H / T) {
-        // viền vàng, dải đỏ rượu có họa tiết, nền xanh than, huy chương giữa
+        // thảm hiện đại: viền xám nhạt, nền xanh than, sọc chéo teal + mảng vàng mù tạt
         for (let j = 0; j < T; j++)
           for (let i = 0; i < T; i++) {
             const u = gx + i - RX * T, v = gy + j - RY * T;
             const d = Math.min(u, v, W - 1 - u, H - 1 - v);
-            const md = Math.abs(u - (W / 2 - 0.5)) * 1.3 + Math.abs(v - (H / 2 - 0.5));
+            const du = Math.abs(((u + 4) % 12) - 6), dv = Math.abs(((v + 4) % 12) - 6);
             let col: string;
-            if (d === 0) col = '#e8d8b0';
-            else if (d <= 2) col = d === 1 ? '#e0b44a' : '#c99a2e';
-            else if (d === 3) col = '#4a1620';
-            else if (d <= 7) col = (u + v) % 4 === 0 && d === 5 ? '#e0b44a' : '#7a2633';
-            else if (d === 8) col = '#c99a2e';
-            else if (md < 20) col = md >= 17 ? '#e0b44a' : md < 6 ? '#e8d8b0' : md < 9 ? '#c99a2e' : '#7a2633';
-            else col = (u + v) % 8 === 0 || (u - v + 800) % 8 === 0 ? '#2c3c6e' : '#22305a';
+            if (d === 0) col = '#9aa3b5';
+            else if (d <= 2) col = '#e6e8ef';
+            else if (d === 5) col = '#5fc9a8';
+            else if (d === 7) col = '#e0b44a';
+            else if (d > 9 && du + dv <= 2) col = du + dv === 0 ? '#e0b44a' : '#5fc9a8';
+            else col = '#2c3c6e';
             r(i, j, 1, 1, col);
           }
       }
@@ -917,6 +916,27 @@ export const PROPS: Record<string, PropArt> = {
       rect(c, 26, 20, 3, 1, '#e9c85c');
       rect(c, 45, 13, 2, 1, '#55b765');
       rect(c, 44, 14, 3, 2, '#c97b4a');
+    },
+  },
+  deskFace: {
+    w: 48, h: 28,
+    draw: (c) => {
+      // bàn quay mặt xuống: người ngồi phía trên, ta thấy lưng màn hình
+      block(c, 0, 4, 48, 12, 3, '#d7a46c', '#9c6a3f');
+      for (let i = 0; i < 48; i++) if (hash(i, 7, 22) < 0.12) rect(c, i, 6 + Math.floor(hash(i, 8, 22) * 8), 2, 1, '#c99460');
+      keyboard(c, 5, 5);
+      keyboard(c, 31, 5);
+      mug(c, 22, 6, '#ff8fab');
+      for (const mx of [4, 30]) {
+        rect(c, mx, 10, 14, 9, '#3a3448');
+        rect(c, mx + 1, 11, 12, 7, '#4a4458');
+        rect(c, mx + 5, 13, 4, 3, '#5a5468');
+        rect(c, mx + 6, 19, 2, 2, '#3a3448');
+      }
+      rect(c, 26, 12, 3, 3, '#ffe58a');
+      rect(c, 1, 19, 2, 2, '#5e3f25');
+      rect(c, 45, 19, 2, 2, '#5e3f25');
+      rect(c, 20, 19, 8, 3, '#8a5c35');
     },
   },
   chair: chairArt('#4a4a6a'),

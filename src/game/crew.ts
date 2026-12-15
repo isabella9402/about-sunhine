@@ -30,4 +30,8 @@ export const walkFrames = (d: Dir) => WALK_COLS.map((_, i) => `${d}-w${i}`);
 export const defaultLook = (gender: 'male' | 'female'): Look => (gender === 'female' ? 'Lia_a' : 'Theo_c');
 
 /** Ngoại hình có râu quai nón / tóc xoăn to (vẽ liền khối, không đổi màu được): không dùng cho nhân viên phụ */
-export const NOT_FOR_EXTRAS: readonly string[] = ['Hugo_a', 'Hugo_b', 'Hugo_c', 'Sam_a', 'Sam_b', 'Sam_c'];
+export const NOT_FOR_EXTRAS: readonly string[] = [
+  'Hugo_a', 'Hugo_b', 'Hugo_c', 'Sam_a', 'Sam_b', 'Sam_c',
+  // áo đen/xám tối chìm trên sàn: dùng bản áo sáng màu (scripts/crew_bright.py) thay thế
+  'Jade_b', 'Theo_c_v',
+];
