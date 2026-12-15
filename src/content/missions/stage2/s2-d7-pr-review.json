@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Review Jimin's pull request",
-  "title_vi": "Review pull request của Jimin",
+  "title": "A \"small CSS fix\" that touches payments",
+  "title_vi": "\"Sửa CSS nhỏ\" mà đụng tới thanh toán",
   "npc": "jimin",
   "location": "open_space",
   "requires": [
@@ -14,132 +14,174 @@
   ],
   "vocab": [
     "leave-a-comment",
-    "code-review"
+    "code-review",
+    "ptal"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "heyyy 🥺 can you review my PR before 3 p.m.? it's the new reset page. 300 lines, but they're pretty lines ✨",
-      "npcLine_vi": "chàooo 🥺 bạn review PR của mình trước 3 giờ chiều được không? là trang reset mới đó. 300 dòng, nhưng là những dòng xinh đẹp ✨",
-      "guide_vi": "Nhận lời review: xác nhận thời gian và hỏi người viết muốn bạn chú ý phần nào.",
+      "npcLine": "hey 🙏 PTAL at my PR? \"small CSS fix for the reset screen\". 2 minutes max. the button is now perfectly centered. i measured. twice. 📏",
+      "npcLine_vi": "này 🙏 xem giúp PR của mình nhé? \"sửa CSS nhỏ cho màn hình reset\". Tối đa 2 phút. Cái nút giờ đã nằm chính giữa hoàn hảo. Mình đo rồi. Hai lần. 📏",
+      "guide_vi": "💬 \"PTAL\" (please take a look) = \"xem giúp mình nhé\", hay dùng khi nhờ review code. Nhận lời và hẹn thời gian cụ thể.",
       "choices": [
         {
-          "text": "Sure! I'll review it before 2 p.m. Is there anything special you want me to check?",
+          "text": "sure! i'll review it now and leave a comment if i see anything 👀",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Hẹn giờ rõ ràng và hỏi trọng tâm. Người review lý tưởng!",
-          "next": "found"
+          "explain_vi": "Nhận lời nhanh, nói rõ sẽ làm gì. Đúng phong cách Slack.",
+          "next": "files"
         },
         {
-          "text": "Okay, maybe tomorrow.",
-          "score": 10,
-          "explain_vi": "Jimin cần trước 3 giờ hôm nay mà!",
-          "better": "Sure! I'll review it before 2 p.m. Is there anything special you want me to check?",
-          "next": "late"
+          "text": "what's PTAL?",
+          "score": 20,
+          "explain_vi": "Không biết thì hỏi, rất tốt! PTAL = please take a look.",
+          "next": "explain"
         },
         {
-          "text": "300 lines? LGTM. Approved!",
-          "score": 3,
-          "explain_vi": "Approve mà không đọc là \"review cao su\". Bug sẽ lên production cùng bạn. 😱",
-          "better": "Sure! I'll review it before 2 p.m. Anything special you want me to check?",
+          "text": "2 minutes? i'm busy for 2 weeks",
+          "score": 4,
+          "explain_vi": "Review code là một phần công việc. Jimin chỉ cần 2 phút thôi.",
+          "better": "sure! i'll review it now and leave a comment if i see anything",
           "retry": true
         }
       ]
     },
     {
-      "id": "late",
-      "npcLine": "tomorrow?? 😭 the release is tomorrow morning. could you look today, even quickly?",
-      "npcLine_vi": "mai á?? 😭 sáng mai là release rồi. bạn xem hôm nay được không, nhanh thôi cũng được?",
+      "id": "explain",
+      "npcLine": "PTAL = please take a look 😊 like \"pls review\". you'll see it 20 times a day here",
+      "npcLine_vi": "PTAL = please take a look (xem giúp nhé) 😊 kiểu như \"review giúp\". Ở đây ngày nào bạn cũng thấy nó 20 lần",
+      "guide_vi": "Giờ thì bạn đã biết PTAL. Nhận lời review thôi!",
       "choices": [
         {
-          "text": "You're right, sorry. I'll review it this afternoon and leave comments by 3 p.m.",
+          "text": "got it, thanks! i'll take a look now 👀",
           "score": 22,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Nhận ra vấn đề và điều chỉnh ngay. Jimin thở phào.",
-          "next": "found"
+          "explain_vi": "Cảm ơn và nhận việc. Gọn gàng!",
+          "next": "files"
         },
         {
-          "text": "Fine, I'll look at it quickly.",
-          "score": 10,
-          "explain_vi": "\"Fine\" nghe hơi miễn cưỡng. Hãy hẹn thời gian rõ ràng.",
-          "better": "You're right, sorry. I'll review it this afternoon and leave comments by 3 p.m.",
-          "next": "found"
+          "text": "ok. PTAL later",
+          "score": 8,
+          "explain_vi": "Dùng từ mới hơi sai chỗ, và \"later\" là bao giờ? Hãy hẹn rõ.",
+          "better": "got it, thanks! i'll take a look now",
+          "next": "files"
         }
       ]
     },
     {
-      "id": "found",
-      "npcLine": "thank youuu 🙏 ...40 minutes later: so? did you find anything? be honest. but also be nice 🥺",
-      "npcLine_vi": "cảm ơn nhiềuuu 🙏 ...40 phút sau: sao rồi? có thấy gì không? nói thật nhé. nhưng cũng nhẹ nhàng thôi 🥺",
-      "guide_vi": "\"Leave a comment\" = để lại bình luận trên PR. Góp ý tốt: chỉ ra vấn đề cụ thể + đề xuất cách sửa.",
+      "id": "files",
+      "npcLine": "You open the PR. The CSS looks great. But... \"Files changed: 3\". One of them is checkout/payment.js. Someone changed the price to 0. 😳",
+      "npcLine_vi": "Bạn mở PR. Phần CSS rất đẹp. Nhưng... \"Số file thay đổi: 3\". Một trong số đó là checkout/payment.js. Ai đó đã đổi giá thành 0. 😳",
+      "guide_vi": "Bất ngờ: PR \"sửa CSS nhỏ\" lại đụng tới code thanh toán! Đừng duyệt (approve). Hãy để lại comment: khen phần tốt, hỏi phần lạ, không buộc tội.",
       "choices": [
         {
-          "text": "It looks great! Just one thing: the API URL is hard-coded. I'll leave a comment and suggest the config file.",
+          "text": "the CSS looks great! ✨ one question: this PR also changes payment.js and sets the price to 0. is that on purpose?",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Khen trước, góp ý cụ thể, có đề xuất. Review vừa thật vừa tử tế.",
-          "next": "war"
+          "explain_vi": "Khen trước, hỏi sau, chỉ đúng file và dòng có vấn đề. Comment review mẫu mực!",
+          "next": "oops"
         },
         {
-          "text": "It looks fine, but I didn't read everything.",
+          "text": "LGTM 👍",
+          "score": 6,
+          "explain_vi": "Bạn vừa duyệt cho mọi người mua hàng miễn phí. Anh Bank sẽ không vui đâu.",
+          "better": "the CSS looks great! one question: this PR also changes payment.js and sets the price to 0. is that on purpose?",
+          "retry": true
+        },
+        {
+          "text": "why did you break the payments??",
+          "score": 10,
+          "explain_vi": "Nghe như buộc tội, và có thể Jimin không biết. Hãy hỏi nhẹ nhàng.",
+          "better": "one question: this PR also changes payment.js and sets the price to 0. is that on purpose?",
+          "next": "upset"
+        }
+      ]
+    },
+    {
+      "id": "upset",
+      "npcLine": "wait what?? i didn't break anything 😢 i only changed CSS... let me check",
+      "npcLine_vi": "khoan gì cơ?? mình đâu có làm hỏng gì 😢 mình chỉ sửa CSS thôi mà... để mình kiểm tra",
+      "guide_vi": "Jimin bị tổn thương. Hãy làm dịu lại: tập trung vào code, không phải vào người.",
+      "choices": [
+        {
+          "text": "sorry, that came out wrong! 🙏 i'm sure it's an accident. it's line 12 in payment.js",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Xin lỗi, giả định thiện chí, và chỉ đúng chỗ. Không khí dịu lại ngay.",
+          "next": "oops"
+        },
+        {
+          "text": "check line 12",
           "score": 12,
-          "explain_vi": "Thật thà, nhưng review là phải đọc hết. Hãy đọc kỹ rồi góp ý cụ thể.",
-          "better": "It looks great! Just one thing: the API URL is hard-coded. I'll leave a comment.",
-          "next": "war"
-        },
-        {
-          "text": "Your code is bad.",
-          "score": 3,
-          "explain_vi": "Quá phũ và không giúp gì. Hãy chỉ vấn đề cụ thể và cách sửa.",
-          "better": "It looks great! Just one thing: the API URL is hard-coded. I'll leave a comment.",
-          "retry": true
+          "explain_vi": "Có thông tin, nhưng vẫn hơi lạnh lùng sau câu trước.",
+          "better": "sorry, that came out wrong! i'm sure it's an accident. it's line 12 in payment.js",
+          "next": "oops"
         }
       ]
     },
     {
-      "id": "war",
-      "npcLine": "ok fixing it! 💪 but uh-oh... Tomás left a comment: \"use tabs, not spaces.\" Jungkook replied: \"spaces, not tabs.\" now there are 12 comments 😵 help?",
-      "npcLine_vi": "ok mình sửa đây! 💪 nhưng toang rồi... Tomás bình luận: \"dùng tab, đừng dùng dấu cách.\" Jungkook trả lời: \"dấu cách, đừng dùng tab.\" giờ có 12 bình luận rồi 😵 cứu?",
-      "guide_vi": "Tranh cãi về style trên PR: đừng tranh cãi tiếp, hãy dựa vào công cụ chung (linter / formatter) của dự án.",
+      "id": "oops",
+      "npcLine": "OH NO 🙈 that's from my local testing. i wanted to test the \"Pay\" button without paying. i'll remove it now. can you approve after that?",
+      "npcLine_vi": "ÔI KHÔNG 🙈 cái đó là lúc mình test ở máy. Mình muốn thử nút \"Pay\" mà không phải trả tiền. Mình xóa ngay đây. Sau đó bạn approve được không?",
+      "guide_vi": "Code review tốt không chỉ tìm lỗi, mà còn giúp tránh lỗi lần sau. Gợi ý một cách để lần sau không bị lặp lại.",
       "choices": [
         {
-          "text": "Let's not argue in the comments. Can we follow our linter settings and fix the format automatically?",
+          "text": "sure, i'll approve when it's removed! maybe next time we can check \"Files changed\" before we open a PR. i'll do the same 😄",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Kết thúc cuộc chiến bằng một quy tắc chung, không ai thắng ai thua. Rất khéo!",
-          "next": "end"
+          "explain_vi": "Hứa approve, góp ý cách phòng tránh, và dùng \"we\" thay vì \"you\". Rất tinh tế!",
+          "next": "ci"
         },
         {
-          "text": "Tabs are better. Sorry, Jungkook.",
+          "text": "ok",
           "score": 10,
-          "explain_vi": "Bạn vừa tham gia cuộc chiến, giờ có 13 bình luận. 😅 Hãy dùng linter.",
-          "better": "Let's not argue in the comments. Can we follow our linter settings?",
+          "explain_vi": "Được, nhưng bỏ lỡ cơ hội giúp team tránh lỗi tương tự.",
+          "better": "sure, i'll approve when it's removed! maybe next time we can check \"Files changed\" before we open a PR",
+          "next": "ci"
+        }
+      ]
+    },
+    {
+      "id": "ci",
+      "npcLine": "removed ✅ but now CI is red ❌ the snapshot test for the reset screen fails. because the button moved 2px. which was the whole point 😩 what do i do?",
+      "npcLine_vi": "xóa rồi ✅ nhưng giờ CI báo đỏ ❌ snapshot test của màn hình reset bị fail. vì cái nút dịch 2px. mà đó chính là mục đích 😩 giờ mình làm sao?",
+      "guide_vi": "Snapshot test so sánh giao diện với một \"ảnh chụp\" cũ. Nếu thay đổi là cố ý, cập nhật snapshot và cho reviewer thấy ảnh trước/sau.",
+      "choices": [
+        {
+          "text": "the change is on purpose, so update the snapshot in this PR. and add a before/after screenshot, so reviewers can see the 2px 😄",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Hiểu đúng vì sao test fail, đưa cách sửa chuẩn, và giúp reviewer dễ kiểm tra.",
           "next": "end"
         },
         {
-          "text": "I'll write 50 more comments.",
-          "score": 4,
-          "explain_vi": "Đổ thêm dầu vào lửa! 🔥",
-          "better": "Let's not argue in the comments. Can we follow our linter settings?",
-          "retry": true
+          "text": "just skip the test for now",
+          "score": 8,
+          "explain_vi": "Tắt test thì CI xanh, nhưng lần sau không ai bắt được lỗi giao diện nữa.",
+          "better": "the change is on purpose, so update the snapshot in this PR and add a before/after screenshot",
+          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "omg the linter fixed everything in 2 seconds 😭 peace is back. i moved the URL to the config file too. thank you for the kind review ✨ you're on my \"good reviewer\" list now. it's a short list.",
-      "npcLine_vi": "trời ơi linter sửa hết trong 2 giây 😭 hòa bình trở lại. mình cũng chuyển URL vào file config rồi. cảm ơn vì bài review tử tế ✨ giờ bạn có tên trong danh sách \"người review tốt\" của mình. danh sách ngắn lắm.",
-      "guide_vi": "Code review tốt: đúng hạn, cụ thể, tử tế, và dùng công cụ để chấm dứt tranh cãi về style.",
+      "npcLine": "snapshot updated ✅ CI green ✅ approved ✅ merged ✅ ...Jungkook in the channel: \"wait, who almost made everything free?\" 🙈 nobody. nobody did.",
+      "npcLine_vi": "cập nhật snapshot ✅ CI xanh ✅ approve ✅ merge ✅ ...Jungkook trong kênh: \"khoan, ai suýt làm mọi thứ miễn phí thế?\" 🙈 không ai cả. không ai hết.",
+      "guide_vi": "Code review: đọc mọi file thay đổi → khen phần tốt → hỏi phần lạ nhẹ nhàng → gợi ý cách phòng tránh → đừng tắt test để CI xanh.",
       "end": true
     }
   ]

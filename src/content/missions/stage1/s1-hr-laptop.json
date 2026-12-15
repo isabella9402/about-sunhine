@@ -4,8 +4,8 @@
   "day": 1,
   "kind": "main",
   "type": "conversation",
-  "title": "Pick up your laptop (is it yours?)",
-  "title_vi": "Nhận laptop (mà có phải của bạn không?)",
+  "title": "Pick up your laptop (someone else's account?)",
+  "title_vi": "Nhận laptop (sao lại là tài khoản người khác?)",
   "npc": "jin",
   "location": "hr",
   "vocab": [
@@ -26,7 +26,9 @@
         {
           "text": "Good morning, Jin! Yes, here's my ID card.",
           "score": 25,
-          "rep": { "team": 1 },
+          "rep": {
+            "team": 1
+          },
           "explain_vi": "Chào lại, trả lời thẳng câu hỏi. Ngắn và lịch sự.",
           "next": "laptop"
         },
@@ -71,47 +73,51 @@
       "id": "login",
       "npcLine": "...Hmm. Why are you making that face? What does the screen say?",
       "npcLine_vi": "...Hửm. Sao bạn lại nhăn mặt thế? Màn hình hiện gì vậy?",
-      "guide_vi": "Bất ngờ! Màn hình hiện \"Welcome back, Bank\" và hình nền là một hũ bánh quy to. Bank là CEO. Đây là laptop của CEO! Báo cho Jin, thẳng thắn nhưng nhẹ nhàng.",
+      "guide_vi": "Bất ngờ có thật ở công ty: màn hình hiện \"Welcome back, Duc\" và đã đăng nhập sẵn tài khoản của Đức, thực tập sinh khóa trước. Máy chưa được xóa dữ liệu (reset). Báo cho Jin, thẳng thắn nhưng nhẹ nhàng.",
       "choices": [
         {
-          "text": "Um, the screen says \"Welcome back, Bank\". I think this is the CEO's laptop.",
+          "text": "Um, the screen says \"Welcome back, Duc\". I think this laptop still has another person's account.",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Nói chính xác điều bạn thấy và kết luận nhẹ nhàng bằng \"I think\". Thật thà là cách an toàn nhất.",
           "next": "oops"
         },
         {
-          "text": "Is this really my laptop? The wallpaper is a big cookie jar.",
+          "text": "Is this really my laptop? Duc's files are still on the desktop.",
           "score": 22,
-          "explain_vi": "Hỏi lại khéo léo bằng một chi tiết lạ. Jin sẽ tự hiểu ra.",
+          "explain_vi": "Hỏi lại khéo léo bằng một chi tiết cụ thể. Jin sẽ tự hiểu ra.",
           "next": "cookie"
         },
         {
-          "text": "Cool, I'm the CEO now!",
+          "text": "Cool, I can use Duc's account for today.",
           "score": 3,
-          "explain_vi": "Buồn cười đấy, nhưng dùng laptop của CEO là vi phạm bảo mật nghiêm trọng. Hãy báo cho Jin.",
-          "better": "The screen says \"Welcome back, Bank\". I think this is the CEO's laptop.",
+          "explain_vi": "Dùng tài khoản của người khác là vi phạm bảo mật nghiêm trọng, dù chỉ một ngày. Hãy báo cho Jin.",
+          "better": "The screen says \"Welcome back, Duc\". I think this laptop still has another person's account.",
           "retry": true
         }
       ]
     },
     {
       "id": "oops",
-      "npcLine": "Bank? The CEO? Oh no. His laptop was here for repair. Please close it. Slowly. Thank you for telling me.",
-      "npcLine_vi": "Bank? CEO á? Ôi không. Laptop của anh ấy gửi đây để sửa. Làm ơn gập lại. Từ từ thôi. Cảm ơn bạn đã nói cho tôi.",
-      "guide_vi": "Jin hoảng hốt. Trấn an anh ấy: bạn chưa mở gì cả, và trả lại máy.",
+      "npcLine": "Duc? Our last intern? Oh no. IT didn't reset this laptop. Please don't open anything. Thank you for telling me.",
+      "npcLine_vi": "Đức á? Thực tập sinh khóa trước? Ôi không. IT chưa reset cái laptop này. Làm ơn đừng mở gì cả. Cảm ơn bạn đã báo tôi.",
+      "guide_vi": "Jin nhận ra máy chưa được reset. Trấn an anh ấy: bạn chưa mở gì, và trả lại máy.",
       "choices": [
         {
           "text": "No problem. I didn't open anything. Here you go.",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Trấn an Jin và trả máy ngay. Sau \"didn't\" dùng động từ nguyên mẫu (didn't open).",
           "next": "swap"
         },
         {
-          "text": "Can I just read one of his emails first?",
+          "text": "Can I just look at his files first?",
           "score": 2,
-          "explain_vi": "Tuyệt đối không! Đọc email của người khác là vi phạm chính sách bảo mật.",
+          "explain_vi": "Tuyệt đối không! Xem file của người khác là vi phạm chính sách bảo mật.",
           "better": "No problem. I didn't open anything. Here you go.",
           "retry": true
         }
@@ -119,21 +125,23 @@
     },
     {
       "id": "cookie",
-      "npcLine": "A cookie jar? Only one person has a cookie jar wallpaper. That's Bank's laptop. The CEO's! Please close it. Very slowly.",
-      "npcLine_vi": "Hũ bánh quy á? Chỉ có một người dùng hình nền hũ bánh quy. Đó là laptop của Bank. Của CEO! Làm ơn gập lại. Thật từ từ.",
-      "guide_vi": "Jin nhận ra đó là laptop của CEO. Trấn an anh ấy và trả lại máy.",
+      "npcLine": "Duc's files? He left in June. IT forgot to reset this laptop. Please close it and don't open anything.",
+      "npcLine_vi": "File của Đức á? Cậu ấy nghỉ từ tháng Sáu. IT quên reset cái laptop này. Làm ơn gập lại và đừng mở gì cả.",
+      "guide_vi": "Jin nhận ra máy chưa được reset. Trấn an anh ấy: bạn chưa mở gì, và trả lại máy.",
       "choices": [
         {
           "text": "No problem. I didn't open anything. Here you go.",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Trấn an Jin và trả máy ngay. Sau \"didn't\" dùng động từ nguyên mẫu (didn't open).",
           "next": "swap"
         },
         {
-          "text": "Can I just read one of his emails first?",
+          "text": "Can I just look at his files first?",
           "score": 2,
-          "explain_vi": "Tuyệt đối không! Đọc email của người khác là vi phạm chính sách bảo mật.",
+          "explain_vi": "Tuyệt đối không! Xem file của người khác là vi phạm chính sách bảo mật.",
           "better": "No problem. I didn't open anything. Here you go.",
           "retry": true
         }
@@ -141,14 +149,16 @@
     },
     {
       "id": "swap",
-      "npcLine": "Phew. This one has your name on it. One more thing: our security policy. Lock your screen when you leave your desk, and never share your password. Got it?",
-      "npcLine_vi": "Phù. Cái này có tên bạn. Một điều nữa: chính sách bảo mật. Khóa màn hình khi rời bàn, và không bao giờ chia sẻ mật khẩu. Hiểu chưa?",
+      "npcLine": "Phew. Here's a clean one, with your name on it. One more thing: our security policy. Lock your screen when you leave your desk, and never share your password. Got it?",
+      "npcLine_vi": "Phù. Đây là máy sạch, có tên bạn. Một điều nữa: chính sách bảo mật. Khóa màn hình khi rời bàn, và không bao giờ chia sẻ mật khẩu. Hiểu chưa?",
       "guide_vi": "\"Security policy\" = chính sách bảo mật. Xác nhận bạn đã hiểu bằng cách nhắc lại hai quy tắc. 💬 \"Got it?\" = hiểu chưa?",
       "choices": [
         {
           "text": "Got it. I'll lock my screen and keep my password secret.",
           "score": 25,
-          "rep": { "team": 1 },
+          "rep": {
+            "team": 1
+          },
           "explain_vi": "Nhắc lại đúng hai quy tắc, chứng tỏ bạn đã nghe kỹ.",
           "next": "end"
         },
@@ -163,9 +173,9 @@
     },
     {
       "id": "end",
-      "npcLine": "Perfect. And please don't tell Bank about his laptop. ...Actually, Copter will tell him anyway. Copter can't lie. Next stop: Suga at the IT Helpdesk!",
-      "npcLine_vi": "Hoàn hảo. Và làm ơn đừng kể với Bank chuyện cái laptop nhé. ...Mà thôi, đằng nào Copter cũng kể. Copter không biết nói dối. Điểm tiếp theo: Suga ở IT Helpdesk!",
-      "guide_vi": "Bài học: thấy gì lạ thì nói ngay, thật thà. Nhớ chính sách bảo mật: khóa màn hình, không chia sẻ mật khẩu.",
+      "npcLine": "Perfect. I'll tell Suga to check Duc's laptop today. You found a real security problem on your first morning. Next stop: Suga at the IT Helpdesk!",
+      "npcLine_vi": "Hoàn hảo. Tôi sẽ báo Suga kiểm tra laptop của Đức hôm nay. Sáng đầu tiên mà bạn đã phát hiện một lỗi bảo mật thật. Điểm tiếp theo: Suga ở IT Helpdesk!",
+      "guide_vi": "Bài học: thấy gì lạ (tài khoản người khác, dữ liệu cũ) thì báo ngay. Nhớ chính sách bảo mật: khóa màn hình, không chia sẻ mật khẩu.",
       "end": true
     }
   ]

@@ -5,8 +5,8 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "The contract form with one strange question",
-  "title_vi": "Mẫu hợp đồng có một câu hỏi lạ",
+  "title": "The new contract has the wrong date",
+  "title_vi": "Hợp đồng mới ghi sai ngày",
   "npc": "jin",
   "location": "hr",
   "vocab": [
@@ -18,65 +18,66 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hello, our new Fresher! 🌸 Your new contract is ready. Please fill in the form and send it back by EOD. Any questions?",
-      "npcLine_vi": "Xin chào Fresher mới của chúng ta! 🌸 Hợp đồng mới của bạn đã sẵn sàng. Vui lòng điền mẫu và gửi lại trước cuối ngày. Có câu hỏi gì không?",
-      "guide_vi": "💬 \"EOD\" (end of day) = cuối ngày làm việc. \"By EOD\" = trước khi hết giờ làm hôm nay. Không chắc mấy giờ thì cứ hỏi, công ty nào cũng có \"EOD\" khác nhau.",
+      "npcLine": "Hello, our new Fresher! 🌸 Your new contract is in your inbox. Please check it, sign it, and send it back by EOD. Any questions?",
+      "npcLine_vi": "Xin chào Fresher mới của chúng ta! 🌸 Hợp đồng mới đã ở trong hộp thư của bạn. Vui lòng kiểm tra, ký và gửi lại trước cuối ngày. Có câu hỏi gì không?",
+      "guide_vi": "💬 \"EOD\" (end of day) = cuối ngày làm việc. \"By EOD\" = trước khi hết giờ làm hôm nay. Mỗi công ty có giờ EOD khác nhau, nên cứ hỏi cho chắc.",
       "choices": [
         {
-          "text": "thanks Jin! quick question: is EOD 5 p.m. or 6 p.m. here? i want to be on time 🙂",
+          "text": "thanks Jin! quick question: is EOD 5:30 or 6 p.m. here? i want to read the contract carefully first 🙂",
           "score": 25,
           "rep": { "team": 1 },
-          "explain_vi": "Cảm ơn + hỏi rõ mốc thời gian. Không bao giờ bị trễ hạn vì hiểu nhầm.",
-          "next": "field"
+          "explain_vi": "Cảm ơn, hỏi rõ mốc thời gian, và cho thấy bạn đọc kỹ trước khi ký. Rất chín chắn.",
+          "next": "date"
         },
         {
-          "text": "ok i'll send it tomorrow",
+          "text": "ok i'll sign it tomorrow",
           "score": 8,
-          "explain_vi": "Jin nói \"by EOD\" là hôm nay đó! Hỏi lại nếu bạn không kịp.",
-          "better": "thanks Jin! is EOD 5 p.m. or 6 p.m. here? i want to be on time",
-          "next": "field"
+          "explain_vi": "Jin nói \"by EOD\" là hôm nay đó! Nếu không kịp, hãy hỏi lại.",
+          "better": "thanks Jin! is EOD 5:30 or 6 p.m. here? i want to read the contract carefully first",
+          "next": "date"
         },
         {
-          "text": "what's a contract",
-          "score": 3,
-          "explain_vi": "Bạn đã ký một cái rồi đấy. 😅 Hãy hỏi về hạn nộp.",
-          "better": "thanks Jin! is EOD 5 p.m. or 6 p.m. here?",
+          "text": "i'll sign it now without reading 👍",
+          "score": 4,
+          "explain_vi": "Ký hợp đồng mà không đọc là thói quen nguy hiểm. Hãy đọc kỹ trước.",
+          "better": "thanks Jin! is EOD 5:30 or 6 p.m. here? i want to read the contract carefully first",
           "retry": true
         }
       ]
     },
     {
-      "id": "field",
-      "npcLine": "EOD = 5:30 p.m. 💅 Oh, one more thing: the form has a required field: \"Who is the most handsome person in HR?\" Many Freshers get stuck here.",
-      "npcLine_vi": "EOD = 5 giờ 30 chiều. 💅 À, còn một chuyện: mẫu có một ô bắt buộc: \"Ai là người đẹp trai nhất phòng HR?\" Nhiều Fresher bị kẹt ở câu này.",
-      "guide_vi": "Jin đang đùa (\"Worldwide Handsome\"). Đùa lại nhẹ nhàng là cách tạo quan hệ tốt với HR.",
+      "id": "date",
+      "npcLine": "EOD is 5:30 p.m. 💅 ...20 minutes later. You read the contract. Your new job title is right, but the start date says 2025, not this year. 🤔",
+      "npcLine_vi": "EOD là 5 giờ 30 chiều. 💅 ...20 phút sau. Bạn đọc hợp đồng. Chức danh mới thì đúng, nhưng ngày bắt đầu lại ghi năm 2025, không phải năm nay. 🤔",
+      "guide_vi": "Tìm thấy lỗi trong giấy tờ: báo lịch sự, nói rõ lỗi ở đâu và đúng phải là gì. Đừng tự sửa tay lên hợp đồng.",
       "choices": [
         {
-          "text": "hmm, that's a hard one 🤔 is there more than one person in HR?",
+          "text": "Jin, small issue: the start date on page 1 says 2025. i think it should be this year. could you send a new version? i'll sign it right away",
           "score": 25,
           "rep": { "team": 2 },
-          "explain_vi": "Đùa lại khéo léo: HR chỉ có mình Jin. Jin cười suốt 5 phút.",
+          "explain_vi": "Chỉ đúng chỗ sai, đề xuất cách sửa, và hứa ký ngay. Gọn và lịch sự.",
           "next": "end"
         },
         {
-          "text": "Jin, of course. can i have my contract now?",
-          "score": 20,
-          "explain_vi": "Trả lời đúng (rất đúng) và quay lại việc chính. Ổn!",
+          "text": "i'll just change it with a pen",
+          "score": 8,
+          "explain_vi": "Tự sửa tay trên hợp đồng thường không có giá trị. Hãy nhờ HR gửi bản mới.",
+          "better": "small issue: the start date says 2025. could you send a new version? i'll sign it right away",
           "next": "end"
         },
         {
-          "text": "this question is not professional",
-          "score": 6,
-          "explain_vi": "Đúng về lý thuyết, nhưng Jin đang đùa thôi. Cứ thoải mái một chút!",
-          "better": "hmm, that's a hard one 🤔 is there more than one person in HR?",
+          "text": "HR made a mistake again 🙄",
+          "score": 4,
+          "explain_vi": "Ai cũng có lúc sai, kể cả HR. Báo lỗi lịch sự sẽ được sửa nhanh hơn.",
+          "better": "small issue: the start date says 2025. could you send a new version?",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Correct answer! ✅ Form accepted at 10:02 a.m. That's 7 hours before EOD. A new HR record. I'm printing a certificate. With my photo on it.",
-      "npcLine_vi": "Đáp án chính xác! ✅ Mẫu được nhận lúc 10:02 sáng. Sớm hơn EOD 7 tiếng. Kỷ lục mới của phòng HR. Mình đang in giấy khen. Có ảnh của mình trên đó.",
+      "npcLine": "Oh no, the old template! 🙈 Thank you for reading it. New version sent. You're the first person this year who read page 1. I'll fix the template for everyone.",
+      "npcLine_vi": "Ôi không, mẫu cũ! 🙈 Cảm ơn bạn đã đọc kỹ. Đã gửi bản mới. Bạn là người đầu tiên năm nay đọc trang 1 đấy. Mình sẽ sửa mẫu cho mọi người.",
       "end": true
     }
   ]

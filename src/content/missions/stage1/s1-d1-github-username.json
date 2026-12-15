@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Send your GitHub username",
-  "title_vi": "Gửi tên tài khoản GitHub",
+  "title": "GitHub access: removed in 5 seconds",
+  "title_vi": "Quyền GitHub: bị xóa sau 5 giây",
   "npc": "jungkook",
   "location": "open_space",
   "requires": [
@@ -21,91 +21,124 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "yo 👋 new person! RM said you're joining the web team. what's your GitHub username? I'll ask for repo access for you",
-      "npcLine_vi": "ê 👋 người mới! RM bảo bạn vào team web. tên tài khoản GitHub của bạn là gì? mình sẽ xin quyền repo cho bạn",
-      "guide_vi": "Jungkook cần username (tên tài khoản) GitHub để xin quyền truy cập kho code. Trả lời ngắn gọn, thân thiện, kiểu Slack.",
+      "npcLine": "yo 👋 new person! RM said you're joining the web team. what's your GitHub username? I'll add you to our org",
+      "npcLine_vi": "chào 👋 người mới! RM bảo bạn vào team web. username GitHub của bạn là gì? mình sẽ thêm bạn vào tổ chức (org) của công ty",
+      "guide_vi": "Slack thì viết ngắn, thân thiện. \"Username\" = tên đăng nhập. Org (organization) = tài khoản tổ chức của công ty trên GitHub.",
       "choices": [
         {
-          "text": "hey, thanks so much! I'll send you my username in a DM in a minute 🙏",
+          "text": "hi Jungkook 👋 my GitHub username is sunshine-intern-07. thanks for adding me!",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Cảm ơn và hứa gửi ngay qua tin nhắn riêng (DM = direct message). Thông tin cá nhân nên gửi riêng.",
-          "next": "twofa"
+          "rep": { "team": 1 },
+          "explain_vi": "Chào, đưa đúng thông tin, cảm ơn. Văn phong Slack thoải mái mà rõ ràng.",
+          "next": "added"
         },
         {
-          "text": "I don't have one yet. Should I create one?",
+          "text": "hi! I don't have a GitHub account yet. should I make one?",
           "score": 22,
-          "explain_vi": "Thật thà và hỏi bước tiếp theo. Rất tốt.",
+          "explain_vi": "Thật thà và hỏi bước tiếp theo. Không sao cả, nhiều người mới chưa có.",
           "next": "create"
         },
         {
-          "text": "can you guess it?",
-          "score": 3,
-          "explain_vi": "Jungkook không đoán được đâu 😅 Hãy gửi username hoặc nói bạn chưa có.",
-          "better": "thanks! I'll send you my username in a DM in a minute",
+          "text": "why do you need it?",
+          "score": 5,
+          "explain_vi": "Nghe hơi nghi ngờ. Jungkook cần username để cấp quyền vào code cho bạn.",
+          "better": "hi Jungkook 👋 my GitHub username is sunshine-intern-07. thanks!",
           "retry": true
         }
       ]
     },
     {
       "id": "create",
-      "npcLine": "np! make one on github.com. pls pick a normal name. the last intern was \"xX_CodeKing_Xx\". we still call him King 👑",
-      "npcLine_vi": "không sao! tạo một cái trên github.com nhé. làm ơn chọn tên bình thường. thực tập sinh trước tên là \"xX_CodeKing_Xx\". giờ bọn mình vẫn gọi cậu ấy là King 👑",
-      "guide_vi": "Hãy xác nhận sẽ tạo tài khoản với một tên bình thường, chuyên nghiệp. 💬 \"np\" = no problem.",
+      "npcLine": "np! make one on github.com. pick a professional name pls. it shows on every commit, forever 😅",
+      "npcLine_vi": "không sao! tạo một cái trên github.com. chọn tên chuyên nghiệp nhé. nó hiện trên mọi commit, mãi mãi đấy 😅",
+      "guide_vi": "💬 \"np\" = no problem. \"pls\" = please. Tạo tài khoản rồi gửi username.",
       "choices": [
         {
-          "text": "haha okay, I'll pick something normal and send it to you soon",
-          "score": 22,
-          "explain_vi": "Vui vẻ và hứa gửi sớm. Đúng giọng Slack.",
-          "next": "twofa"
+          "text": "done! my new username is sunshine-intern-07. is that okay?",
+          "score": 25,
+          "explain_vi": "Báo xong việc, gửi thông tin, hỏi lại cho chắc.",
+          "next": "added"
         },
         {
-          "text": "is \"CodeQueen\" okay?",
-          "score": 12,
-          "explain_vi": "Buồn cười đấy, nhưng tên tài khoản công việc nên đơn giản, chuyên nghiệp, ví dụ tên thật của bạn.",
-          "better": "haha okay, I'll pick something normal and send it to you soon",
-          "next": "twofa"
+          "text": "done. it's xX_CodeKing_Xx",
+          "score": 8,
+          "explain_vi": "Jungkook vừa xin tên chuyên nghiệp mà! Tên này sẽ nằm trên mọi commit của bạn.",
+          "better": "done! my new username is sunshine-intern-07. is that okay?",
+          "next": "added"
         }
       ]
     },
     {
-      "id": "twofa",
-      "npcLine": "cool. also turn on two-factor login on GitHub, or the repo won't let you in. heads-up: RM has to approve the access, so it might take a day",
-      "npcLine_vi": "ok. nhớ bật đăng nhập hai lớp trên GitHub, không thì repo không cho bạn vào đâu. báo trước: RM phải duyệt quyền, nên có thể mất một ngày",
-      "guide_vi": "Two-factor = xác thực hai lớp (mật khẩu + mã trên điện thoại). Quyền truy cập cần RM duyệt nên có thể mất một ngày. Hãy xác nhận và tỏ ra thông cảm. 💬 \"heads-up\" = báo trước.",
+      "id": "added",
+      "npcLine": "invite sent ✅ ...wait. you got removed after 5 seconds. GitHub says \"this org requires two-factor authentication\" 😅",
+      "npcLine_vi": "đã gửi lời mời ✅ ...khoan. bạn bị xóa sau 5 giây. GitHub báo \"tổ chức này bắt buộc xác thực hai lớp\" 😅",
+      "guide_vi": "Chuyện có thật: tổ chức bắt buộc bật xác thực hai lớp (two-factor, 2FA), chưa bật thì bị loại ra tự động. Đừng xin bỏ quy định, hãy bật 2FA.",
       "choices": [
         {
-          "text": "got it, I'll turn on two-factor now. no rush on the access!",
+          "text": "ah, my bad. I'll turn on two-factor now. which app should I use?",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Làm theo yêu cầu bảo mật ngay và thông cảm về thời gian. \"no rush\" = không vội.",
-          "next": "end"
+          "rep": { "team": 1 },
+          "explain_vi": "Nhận lỗi nhẹ nhàng (\"my bad\"), làm ngay, và hỏi chi tiết cần biết.",
+          "next": "app"
         },
         {
-          "text": "a day? but I want to code today",
+          "text": "can you turn that rule off for me?",
+          "score": 6,
+          "rep": { "team": -1 },
+          "explain_vi": "2FA là quy định bảo mật cho cả công ty, không ai tắt riêng cho một người.",
+          "better": "ah, my bad. I'll turn on two-factor now. which app should I use?",
+          "next": "app"
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "npcLine": "any authenticator app is fine. and save your backup codes somewhere safe. not on a sticky note on your screen 👀 tell me when it's on",
+      "npcLine_vi": "app xác thực nào cũng được. và lưu mã dự phòng (backup code) ở chỗ an toàn. không phải giấy nhớ dán trên màn hình nhé 👀 bật xong thì báo mình",
+      "guide_vi": "Bật 2FA xong, báo lại và nhờ Jungkook mời lại.",
+      "choices": [
+        {
+          "text": "two-factor is on, and my backup codes are saved. could you invite me again?",
+          "score": 25,
+          "explain_vi": "Báo đủ hai việc đã làm và nhờ lịch sự bằng \"could you\".",
+          "next": "reinvite"
+        },
+        {
+          "text": "ok done",
           "score": 10,
-          "explain_vi": "Hào hứng là tốt, nhưng quy trình duyệt quyền là bình thường. Hãy kiên nhẫn.",
-          "better": "got it, I'll turn on two-factor now. no rush on the access!",
+          "explain_vi": "Hơi cụt, Jungkook không biết bạn đã lưu mã dự phòng chưa, cũng không biết bạn muốn được mời lại.",
+          "better": "two-factor is on, and my backup codes are saved. could you invite me again?",
+          "next": "reinvite"
+        }
+      ]
+    },
+    {
+      "id": "reinvite",
+      "npcLine": "done, you're in 🎉 heads-up: RM still has to approve write access to the web repo. it might take until tomorrow",
+      "npcLine_vi": "xong, bạn vào rồi 🎉 báo trước: RM vẫn phải duyệt quyền ghi (write access) vào repo web. có thể phải đến mai",
+      "guide_vi": "💬 \"heads-up\" = báo trước. Chưa có quyền ghi thì vẫn đọc code được. Trả lời bình tĩnh, có kế hoạch.",
+      "choices": [
+        {
+          "text": "no problem, thanks! I'll read the code until then.",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Bình tĩnh, cảm ơn, và có việc để làm trong lúc chờ. Rất chuyên nghiệp.",
           "next": "end"
         },
         {
-          "text": "two-factor is annoying, I'll skip it",
-          "score": 3,
-          "explain_vi": "Bỏ qua bảo mật là điều cấm kỵ ở công ty IT. Repo cũng không cho bạn vào đâu.",
-          "better": "got it, I'll turn on two-factor now",
+          "text": "tomorrow?? so I can't do anything today?",
+          "score": 6,
+          "explain_vi": "Nghe hơi than phiền. Chờ quyền là chuyện bình thường, và bạn vẫn đọc code được.",
+          "better": "no problem, thanks! I'll read the code until then.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "nice 😎 welcome to the team. ping me if Git ever bullies you",
-      "npcLine_vi": "tuyệt 😎 chào mừng vào team. nếu Git có bắt nạt bạn thì nhắn mình nhé",
-      "guide_vi": "Username = tên tài khoản. Bạn sẽ có quyền repo sau khi RM duyệt (có thể là ngày mai).",
+      "npcLine": "reading code on day 1? legend 😎 ping me if Git ever bullies you",
+      "npcLine_vi": "đọc code ngay ngày đầu? đỉnh 😎 có gì Git \"bắt nạt\" thì ping mình nhé",
+      "guide_vi": "Bài học: bật two-factor trước khi được mời, lưu backup code an toàn. 💬 \"ping me\" = nhắn mình.",
       "end": true
     }
   ]
