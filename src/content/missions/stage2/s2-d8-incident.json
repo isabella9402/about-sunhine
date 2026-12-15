@@ -4,195 +4,157 @@
   "day": 8,
   "kind": "main",
   "type": "conversation",
-  "title": "Handle a production incident",
-  "title_vi": "Xử lý sự cố trên production",
+  "title": "The rollback that didn't fix anything",
+  "title_vi": "Rollback rồi mà vẫn lỗi",
   "npc": "suga",
   "location": "it_helpdesk",
   "vocab": [
     "incident",
     "outage",
     "rollback",
-    "root-cause"
+    "root-cause",
+    "coincidence"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "We have an incident. Login is down. It started at 9:02, right after this morning's release. ...I was having such a quiet day. Before we do anything: what do you want to know?",
-      "npcLine_vi": "Chúng ta có sự cố. Đăng nhập bị sập. Bắt đầu lúc 9:02, ngay sau bản release sáng nay. ...Tôi đang có một ngày yên bình mà. Trước khi làm gì: bạn muốn biết điều gì?",
-      "guide_vi": "Đầu tiên hỏi để hiểu phạm vi: cái gì thay đổi, bao nhiêu người dùng bị ảnh hưởng.",
+      "npcLine": "Okay. Incident. Login outage, all users, since 09:02. I'm awake. Don't get used to it. ...What did you see on staging?",
+      "npcLine_vi": "Được rồi. Sự cố. Đăng nhập bị sập, mọi người dùng, từ 09:02. Tôi tỉnh rồi. Đừng quen với chuyện đó. ...Bạn thấy gì trên staging?",
+      "guide_vi": "Incident = sự cố. Outage = ngừng hoạt động. Báo cáo cho người chỉ huy sự cố: điều bạn thấy, ở đâu, chính xác thông báo lỗi là gì. Chỉ nói sự thật, chưa đoán.",
       "choices": [
         {
-          "text": "What changed in this morning's release, and is it all users or only some?",
+          "text": "Staging works fine. In prod, the app shows \"Something went wrong\" and the server returns a 500 error. I sent you the screenshots.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Hai câu hỏi đúng trọng tâm: thay đổi gì và ảnh hưởng tới ai.",
-          "next": "scope"
-        },
-        {
-          "text": "Is it my fault?",
-          "score": 10,
-          "explain_vi": "Chưa phải lúc tìm lỗi của ai. Hãy hỏi về thay đổi và phạm vi ảnh hưởng.",
-          "better": "What changed in this morning's release, and is it all users or only some?",
-          "next": "scope"
-        },
-        {
-          "text": "Let's find out who did it!",
-          "score": 4,
-          "explain_vi": "Đi tìm thủ phạm trong lúc người dùng không đăng nhập được? Ưu tiên khôi phục dịch vụ trước.",
-          "better": "What changed in this morning's release, and is it all users or only some?",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "scope",
-      "npcLine": "All users. 100%. The release changed the login config and some backend code. And Mr. Bank is walking up and down outside my door. What do you suggest?",
-      "npcLine_vi": "Tất cả người dùng. 100%. Bản release thay đổi config đăng nhập và một ít code backend. Và anh Bank đang đi qua đi lại ngoài cửa phòng tôi. Bạn đề xuất gì?",
-      "guide_vi": "Rollback (quay về phiên bản trước) trước, để người dùng dùng lại được. Tìm nguyên nhân sau.",
-      "choices": [
-        {
-          "text": "Let's roll back to the previous version first, so users can log in again. Then we find the root cause.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Đúng thứ tự: khôi phục dịch vụ trước, điều tra sau.",
+          "rep": { "team": 2 },
+          "explain_vi": "So sánh hai môi trường, có mã lỗi, có bằng chứng. Thông tin cực kỳ hữu ích cho Suga.",
           "next": "rollback"
         },
         {
-          "text": "Let's read the logs and fix the bug now.",
-          "score": 14,
-          "explain_vi": "Sửa ngay có thể mất cả tiếng, trong lúc người dùng vẫn bị khóa ngoài.",
-          "better": "Let's roll back to the previous version first, so users can log in again.",
-          "next": "hotfix"
-        },
-        {
-          "text": "Let's turn everything off and on again.",
-          "score": 5,
-          "explain_vi": "Câu kinh điển của IT, nhưng tắt hết production thì còn tệ hơn. 😅",
-          "better": "Let's roll back to the previous version first, so users can log in again.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "hotfix",
-      "npcLine": "Hmm. Fixing forward could take an hour. Users are locked out the whole time. Mr. Bank is now walking faster. Want to think again?",
-      "npcLine_vi": "Hmm. Sửa tiến lên có thể mất cả tiếng. Người dùng bị khóa ngoài suốt thời gian đó. Anh Bank giờ đi nhanh hơn rồi. Nghĩ lại không?",
-      "choices": [
-        {
-          "text": "You're right. Rollback first, so users can log in. Then we read the logs calmly.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Biết đổi ý khi có thông tin mới. Rất tốt.",
-          "next": "rollback"
-        },
-        {
-          "text": "Let's try fixing it for 10 more minutes.",
+          "text": "Everything is broken. I think it's very bad.",
           "score": 8,
-          "explain_vi": "Mỗi phút là thêm người dùng bực bội. Rollback trước đã.",
-          "better": "You're right. Rollback first, so users can log in. Then we read the logs.",
-          "next": "rollback"
+          "explain_vi": "Cảm xúc thì đúng, nhưng Suga cần dữ kiện: môi trường nào, lỗi gì.",
+          "better": "Staging works fine. In prod, the server returns a 500 error. I sent you the screenshots.",
+          "retry": true
         }
       ]
     },
     {
       "id": "rollback",
-      "npcLine": "Rolling back... Done. Login is back. 😮‍💨 Now the root cause. Let's read the logs together. What are you looking for?",
-      "npcLine_vi": "Đang rollback... Xong. Đăng nhập hoạt động lại rồi. 😮‍💨 Giờ tới nguyên nhân gốc. Cùng đọc log nào. Bạn đang tìm gì?",
-      "guide_vi": "Đọc log: tìm lỗi ĐẦU TIÊN sau thời điểm sự cố, và nó nhắc tới file / dịch vụ nào.",
+      "npcLine": "Release at 09:00, errors at 09:02. Jungkook wants to roll back to v2.3.9. Fresher, what do you think?",
+      "npcLine_vi": "Release lúc 09:00, lỗi lúc 09:02. Jungkook muốn rollback về v2.3.9. Fresher, bạn nghĩ sao?",
+      "guide_vi": "Rollback = quay lại phiên bản trước. Trong sự cố, ưu tiên số một là khôi phục dịch vụ cho người dùng, tìm nguyên nhân sau.",
       "choices": [
         {
-          "text": "I'm looking for the first error after 9:02, and which file or service it mentions.",
+          "text": "I agree. Users can't log in, so let's roll back first and look for the root cause after that.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Có phương pháp rõ ràng. Suga mở thêm một mắt, nghĩa là rất ấn tượng.",
-          "next": "cause"
+          "rep": { "team": 2 },
+          "explain_vi": "Đúng thứ tự ưu tiên: khôi phục trước, điều tra sau. Tư duy xử lý sự cố chuẩn.",
+          "next": "twist"
         },
         {
-          "text": "Red words?",
-          "score": 8,
-          "explain_vi": "Chữ đỏ thì nhiều lắm. 😅 Hãy tìm lỗi đầu tiên sau 9:02.",
-          "better": "I'm looking for the first error after 9:02, and which file or service it mentions.",
-          "next": "cause"
-        }
-      ]
-    },
-    {
-      "id": "cause",
-      "npcLine": "Found it. Someone deleted a config file. The file was called \"delete_me_maybe.txt\". What should we do now?",
-      "npcLine_vi": "Thấy rồi. Ai đó đã xóa một file config. File đó tên là \"delete_me_maybe.txt\". Giờ chúng ta nên làm gì?",
-      "guide_vi": "Sửa tận gốc và ngăn tái diễn: khôi phục, đặt tên rõ ràng, thêm bước kiểm tra tự động.",
-      "choices": [
-        {
-          "text": "Let's restore the file, rename it clearly, and add a check so the release fails if it's missing.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Sửa tận gốc và chặn tái diễn. Kế hoạch hoàn hảo.",
-          "next": "who"
-        },
-        {
-          "text": "Let's restore the file.",
-          "score": 14,
-          "explain_vi": "Đúng, nhưng chưa ngăn chuyện này lặp lại.",
-          "better": "Let's restore the file, rename it clearly, and add a check so the release fails if it's missing.",
-          "next": "who"
-        },
-        {
-          "text": "Let's delete more files and see what happens.",
-          "score": 3,
-          "explain_vi": "Suga nhìn bạn rất, rất lâu. 😐",
-          "better": "Let's restore the file, rename it clearly, and add a check so the release fails if it's missing.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "who",
-      "npcLine": "Okay. Mr. Bank just texted me: \"Who deleted it?\" ...It was an old cleanup script. Written by RM. Two years ago. What should I reply?",
-      "npcLine_vi": "Được. Anh Bank vừa nhắn: \"Ai xóa nó?\" ...Đó là một script dọn dẹp cũ. RM viết. Hai năm trước. Tôi nên trả lời thế nào?",
-      "guide_vi": "Văn hóa \"blameless\": tập trung vào quy trình bị hỏng, không đổ lỗi cho cá nhân.",
-      "choices": [
-        {
-          "text": "Let's say an old script deleted it, not a person, and we're adding a check so it can't happen again.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Không đổ lỗi, tập trung vào quy trình và giải pháp. Văn hóa blameless chuẩn mực!",
-          "next": "end"
-        },
-        {
-          "text": "Tell him it was RM.",
+          "text": "Let's find the bug in the code first. Then we fix it properly.",
           "score": 10,
-          "explain_vi": "Đúng sự thật, nhưng đổ lỗi cho một người không giúp ngăn sự cố lặp lại.",
-          "better": "Let's say an old script deleted it, not a person, and we're adding a check.",
+          "explain_vi": "Tìm bug có thể mất hàng giờ, trong khi mọi người dùng đang bị khóa ngoài. Khôi phục dịch vụ trước.",
+          "better": "Users can't log in, so let's roll back first and look for the root cause after that.",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Rollback done. v2.3.9 is live. ...Login still fails. 500 error. Same as before. Suga stares at the screen. \"Huh.\"",
+      "npcLine_vi": "Rollback xong. v2.3.9 đã chạy. ...Đăng nhập vẫn lỗi. Lỗi 500. Y như cũ. Suga nhìn chằm chằm vào màn hình. \"Hử.\"",
+      "guide_vi": "Bất ngờ: rollback không giúp gì, vậy lỗi có thể không nằm ở code mới! Đừng đoán bừa. Hãy đề xuất xem log (nhật ký hệ thống) để tìm manh mối.",
+      "choices": [
+        {
+          "text": "So maybe the release isn't the problem. Can we check the server logs for the first error at 09:02?",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Thay đổi giả thuyết theo dữ kiện mới, và đề xuất bước điều tra cụ thể. Rất chín chắn!",
+          "next": "logs"
+        },
+        {
+          "text": "Let's roll back again. To v2.3.8. And v2.3.7.",
+          "score": 8,
+          "explain_vi": "Rollback mãi không phải là điều tra. Dữ kiện đang nói lỗi không nằm ở bản release.",
+          "better": "Maybe the release isn't the problem. Can we check the server logs for the first error?",
+          "next": "restart"
+        }
+      ]
+    },
+    {
+      "id": "restart",
+      "npcLine": "Suga: \"I can roll back to 2019 if you want. Kevin's version. But I think we should read the logs first.\" He opens the logs anyway.",
+      "npcLine_vi": "Suga: \"Tôi có thể rollback về năm 2019 nếu bạn muốn. Phiên bản của Kevin. Nhưng tôi nghĩ nên đọc log trước.\" Anh ấy mở log luôn.",
+      "guide_vi": "Được gợi ý hướng đúng thì đồng ý nhanh.",
+      "choices": [
+        {
+          "text": "You're right. Logs first. Let's look for the first error at 09:02.",
+          "score": 22,
+          "rep": { "team": 1 },
+          "explain_vi": "Đồng ý nhanh, tập trung vào thời điểm lỗi đầu tiên. Tốt.",
+          "next": "logs"
+        },
+        {
+          "text": "Okay, but I still think it's the release.",
+          "score": 8,
+          "explain_vi": "Giữ ý kiến khi dữ kiện nói ngược lại là cái bẫy phổ biến trong sự cố.",
+          "better": "You're right. Logs first. Let's look for the first error at 09:02.",
+          "next": "logs"
+        }
+      ]
+    },
+    {
+      "id": "logs",
+      "npcLine": "Log at 09:02: \"certificate has expired\". Suga: \"The security certificate for the login server. It expired at 9 a.m. today. Same time as the release.\" Daniel, from his desk: \"It's not DNS! For once!\"",
+      "npcLine_vi": "Log lúc 09:02: \"certificate has expired\". Suga: \"Chứng chỉ bảo mật của server đăng nhập. Nó hết hạn lúc 9 giờ sáng nay. Đúng lúc release.\" Daniel nói vọng từ bàn: \"Không phải DNS! Lần này thôi!\"",
+      "guide_vi": "Root cause = nguyên nhân gốc rễ. Coincidence = sự trùng hợp ngẫu nhiên: release và chứng chỉ hết hạn cùng lúc, nên ai cũng đổ lỗi cho release. Tóm tắt nguyên nhân gốc trong một câu.",
+      "choices": [
+        {
+          "text": "So the root cause is the expired certificate, not the release. It was a coincidence. Can we renew it now?",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Nêu nguyên nhân gốc rõ ràng, chỉ ra sự trùng hợp, và đề xuất hành động ngay. Xuất sắc!",
+          "next": "prevent"
+        },
+        {
+          "text": "Who forgot the certificate? 😠",
+          "score": 8,
+          "explain_vi": "Đổ lỗi không giúp khôi phục dịch vụ. Hãy tập trung vào cách sửa.",
+          "better": "So the root cause is the expired certificate, not the release. Can we renew it now?",
+          "next": "prevent"
+        }
+      ]
+    },
+    {
+      "id": "prevent",
+      "npcLine": "Renewed. Login works. 09:41. 🎉 Suga: \"39 minutes. Not bad. Now, how do we stop this from happening next year?\"",
+      "npcLine_vi": "Đã gia hạn. Đăng nhập chạy lại. 09:41. 🎉 Suga: \"39 phút. Không tệ. Giờ làm sao để năm sau chuyện này không lặp lại?\"",
+      "guide_vi": "Sau sự cố: nghĩ tới cách phòng tránh. Giải pháp tốt là tự động hóa hoặc cảnh báo sớm, không phải \"cố nhớ\".",
+      "choices": [
+        {
+          "text": "Let's add an alert 30 days before a certificate expires, and roll the release forward again after we test it.",
+          "score": 25,
+          "rep": { "team": 2, "boss": 1 },
+          "explain_vi": "Cảnh báo sớm + đưa bản release (vốn không có lỗi) lên lại sau khi kiểm tra. Rất toàn diện!",
           "next": "end"
         },
         {
-          "text": "Tell him it was the new intern.",
-          "score": 2,
-          "explain_vi": "Vừa sai sự thật vừa đổ lỗi cho người vô tội! 😱",
-          "better": "Let's say an old script deleted it, and we're adding a check so it can't happen again.",
-          "retry": true
+          "text": "We should all try to remember the date.",
+          "score": 10,
+          "explain_vi": "Không ai nhớ một ngày cách đây 365 ngày. Hãy tự động hóa.",
+          "better": "Let's add an alert 30 days before a certificate expires.",
+          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Good. No blame, just a fix. I like it. And the lesson for everyone: never name a file \"delete_me_maybe\". Somebody will believe it. ...Now I'm going back to my quiet day. Don't break anything.",
-      "npcLine_vi": "Tốt. Không đổ lỗi, chỉ sửa lỗi. Tôi thích vậy. Và bài học cho mọi người: đừng bao giờ đặt tên file là \"delete_me_maybe\". Sẽ có người tin đấy. ...Giờ tôi quay lại ngày yên bình của mình. Đừng làm hỏng gì nữa.",
-      "guide_vi": "Xử lý sự cố: hỏi phạm vi → rollback → đọc log tìm root cause → sửa tận gốc → không đổ lỗi.",
+      "npcLine": "Suga sets the alert. Then he sets one more alarm: \"Nap. 10:00.\" ...\"Good work, Fresher. You read logs, not feelings. Wake me up at 10:30. Or never.\"",
+      "npcLine_vi": "Suga cài cảnh báo. Rồi anh ấy cài thêm một báo thức: \"Ngủ trưa. 10:00.\" ...\"Làm tốt lắm, Fresher. Bạn đọc log, không đọc cảm xúc. Gọi tôi dậy lúc 10:30. Hoặc đừng bao giờ.\"",
+      "guide_vi": "Xử lý sự cố: báo dữ kiện → khôi phục trước (rollback) → nếu không được thì đổi giả thuyết, đọc log → tìm root cause → phòng tránh bằng tự động hóa.",
       "end": true
     }
   ]

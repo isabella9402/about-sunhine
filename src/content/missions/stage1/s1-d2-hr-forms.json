@@ -6,8 +6,8 @@
   "type": "conversation",
   "channel": "email",
   "subject": "Action needed: new starter forms",
-  "title": "Fill in your new starter forms",
-  "title_vi": "Điền giấy tờ cho nhân viên mới",
+  "title": "New starter forms: the portal says no",
+  "title_vi": "Giấy tờ nhân viên mới: cổng thông tin không chịu",
   "npc": "jin",
   "location": "hr",
   "requires": [
@@ -15,88 +15,130 @@
   ],
   "vocab": [
     "emergency-contact",
-    "portal"
+    "portal",
+    "not-a-bug-feature"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hello,\nI hope your second day is going well! Please fill in two short forms by Friday: your emergency contact and your bank details for salary. You'll find both on the HR portal.\nKind regards,\nJin\nHR Manager",
-      "npcLine_vi": "Xin chào, hy vọng ngày thứ hai của bạn suôn sẻ! Vui lòng điền hai mẫu đơn ngắn trước thứ Sáu: người liên hệ khẩn cấp và thông tin ngân hàng để nhận lương. Cả hai đều có trên cổng thông tin HR. Trân trọng, Jin, Trưởng phòng HR",
-      "guide_vi": "Email từ HR nhắc điền giấy tờ (fill in a form). Trả lời: chào, cảm ơn, xác nhận khi nào bạn sẽ làm, kết thư. Nếu chưa rõ thì hỏi. 💬 \"emergency contact\" = người liên hệ khi khẩn cấp.",
+      "npcLine": "Hello,\nI hope your second day is going well! Please fill in two short forms by Friday: your emergency contact and your bank details for salary. Both are on the HR portal.\nKind regards,\nJin\nHR Manager",
+      "npcLine_vi": "Xin chào,\nHy vọng ngày thứ hai của bạn suôn sẻ! Vui lòng điền hai mẫu đơn ngắn trước thứ Sáu: người liên hệ khẩn cấp và thông tin ngân hàng để nhận lương. Cả hai đều có trên cổng thông tin HR.\nTrân trọng,\nJin\nTrưởng phòng HR",
+      "guide_vi": "\"Emergency contact\" = người liên hệ khi khẩn cấp. \"Portal\" = cổng thông tin nội bộ. Trả lời: chào, cảm ơn, nói khi nào bạn làm, kết thư.",
       "choices": [
         {
-          "text": "Hi Jin, thank you for the reminder! I'll fill in both forms on the HR portal today. Best regards",
+          "text": "Hi Jin,\nThank you for the reminder! I'll fill in both forms on the HR portal today.\nBest regards",
           "score": 25,
-          "rep": {
-            "boss": 1
-          },
+          "rep": { "boss": 1 },
           "explain_vi": "Email mẫu: chào, cảm ơn, cam kết rõ ràng (cái gì, ở đâu, khi nào), kết thư.",
-          "next": "save"
-        },
-        {
-          "text": "Hi Jin, thanks! Quick question: who should I put as my emergency contact? Best regards",
-          "score": 22,
-          "explain_vi": "Hỏi lại khi chưa chắc là rất tốt, nhất là với giấy tờ chính thức.",
           "next": "contact"
         },
         {
-          "text": "ok i will do later maybe",
+          "text": "Hi Jin,\nThanks! Quick question: who should I put as my emergency contact?\nBest regards",
+          "score": 22,
+          "explain_vi": "Hỏi khi chưa rõ là đúng. Email ngắn, lịch sự.",
+          "next": "who"
+        },
+        {
+          "text": "Can I do it next month? I'm busy.",
           "score": 3,
-          "explain_vi": "Quá suồng sã cho email với HR, viết thường, không chào, và \"later maybe\" nghe không đáng tin.",
+          "explain_vi": "Không có thông tin ngân hàng thì... không có lương! Và bạn mới vào ngày thứ hai.",
           "better": "Hi Jin, thank you! I'll fill in both forms today. Best regards",
           "retry": true
         }
       ]
     },
     {
-      "id": "contact",
-      "npcLine": "Good question! It can be a family member or a close friend: someone we can call if you're sick or hurt at work. Not your mentor, please. RM once listed the printer.",
-      "npcLine_vi": "Câu hỏi hay! Có thể là người thân hoặc bạn thân: người mà chúng tôi có thể gọi nếu bạn bị ốm hay bị thương ở chỗ làm. Làm ơn đừng ghi mentor. RM từng ghi cái máy in.",
-      "guide_vi": "Jin giải thích emergency contact. Hãy cảm ơn và xác nhận bạn sẽ điền.",
+      "id": "who",
+      "npcLine": "Good question! A family member or a close friend: someone we can call if you're sick or hurt at work. Not your mentor, please. RM once listed the printer. As a joke. I hope.",
+      "npcLine_vi": "Câu hỏi hay! Một người thân hoặc bạn thân: người chúng tôi có thể gọi nếu bạn ốm hoặc bị thương ở công ty. Làm ơn đừng ghi mentor. RM từng ghi tên cái máy in. Đùa thôi. Tôi hy vọng vậy.",
+      "guide_vi": "Cảm ơn và nói bạn sẽ chọn ai, khi nào làm.",
       "choices": [
         {
-          "text": "Thank you, that's clear. I'll put my mother and fill in both forms today.",
-          "score": 22,
-          "explain_vi": "Cảm ơn, xác nhận lựa chọn và thời gian. Rất rõ.",
-          "next": "save"
+          "text": "Thanks, Jin! I'll add my mother and fill in both forms today.",
+          "score": 25,
+          "explain_vi": "Rõ ràng, có kế hoạch. Trả lời trong cùng luồng email nên không cần chào lại.",
+          "next": "contact"
         },
         {
-          "text": "Okay. Can I put my cat?",
-          "score": 8,
-          "explain_vi": "Vui đấy 😄 nhưng con mèo không nghe điện thoại được. Hãy chọn một người thật.",
-          "better": "Thank you, that's clear. I'll put my mother and fill in both forms today.",
-          "next": "save"
+          "text": "Can I put RM? He's nice.",
+          "score": 6,
+          "explain_vi": "Jin vừa nói không ghi mentor! Người liên hệ khẩn cấp nên là người thân.",
+          "better": "Thanks, Jin! I'll add my mother and fill in both forms today.",
+          "retry": true
         }
       ]
     },
     {
-      "id": "save",
-      "npcLine": "Wonderful, thank you! One small thing: the portal logs you out after five minutes. It's a security feature. Or a bug. We're honestly not sure. Please save often!",
-      "npcLine_vi": "Tuyệt vời, cảm ơn bạn! Một điều nhỏ: cổng thông tin sẽ tự đăng xuất sau năm phút. Đó là tính năng bảo mật. Hoặc là bug. Thật lòng chúng tôi cũng không chắc. Nhớ lưu thường xuyên nhé!",
-      "guide_vi": "Jin dặn lưu thường xuyên vì portal tự đăng xuất. Cảm ơn lời nhắc và nói bạn sẽ làm gì.",
+      "id": "contact",
+      "npcLine": "Hello again,\nI can see your bank form, thank you! But your emergency contact form is still empty. Did something go wrong?\nKind regards,\nJin",
+      "npcLine_vi": "Chào bạn lần nữa,\nTôi thấy mẫu ngân hàng của bạn rồi, cảm ơn! Nhưng mẫu người liên hệ khẩn cấp vẫn trống. Có gì trục trặc à?\nTrân trọng,\nJin",
+      "guide_vi": "Bất ngờ có thật: cổng thông tin báo \"Phone number must have 9 digits\", nhưng số di động Việt Nam có 10 số! Báo lỗi rõ ràng: lỗi gì, vì sao, kèm ảnh chụp màn hình.",
       "choices": [
         {
-          "text": "Thanks for the tip! I'll save after each section.",
-          "score": 22,
-          "explain_vi": "Cảm ơn và nói rõ cách làm. \"Thanks for the tip\" = cảm ơn vì lời mách nước.",
+          "text": "Hi Jin,\nI tried, but the portal says the phone number must have 9 digits. Vietnamese mobile numbers have 10. I've attached a screenshot.\nBest regards",
+          "score": 25,
+          "rep": { "boss": 2 },
+          "explain_vi": "Báo lỗi chuẩn: thông báo lỗi chính xác, lý do, và bằng chứng (screenshot). HR chuyển cho IT được ngay.",
+          "next": "known"
+        },
+        {
+          "text": "Hi Jin,\nThe portal is broken.\nBest regards",
+          "score": 10,
+          "explain_vi": "Hỏng chỗ nào? Không có chi tiết thì không ai sửa được.",
+          "better": "Hi Jin, the portal says the phone number must have 9 digits, but Vietnamese numbers have 10. I've attached a screenshot. Best regards",
+          "next": "known"
+        }
+      ]
+    },
+    {
+      "id": "known",
+      "npcLine": "Oh dear, not again. Last month IT told me: \"It's not a bug, it's a feature.\" It is a bug. Could you send me the number by email? I'll add it by hand.\nJin",
+      "npcLine_vi": "Ôi trời, lại nữa. Tháng trước IT bảo tôi: \"Đó không phải bug, đó là tính năng.\" Nó là bug đấy. Bạn gửi số qua email cho tôi được không? Tôi sẽ nhập tay.\nJin",
+      "guide_vi": "💬 \"It's not a bug, it's a feature\" = \"đó không phải lỗi, đó là tính năng\". Câu đùa kinh điển khi ai đó không muốn nhận lỗi. Gửi thông tin Jin cần: tên và số điện thoại.",
+      "choices": [
+        {
+          "text": "Of course. My emergency contact is my mother, Tran Thi Lan, 0903 123 456. Thank you for adding it!",
+          "score": 25,
+          "explain_vi": "Đủ thông tin (quan hệ, tên, số), và cảm ơn. Gọn gàng.",
+          "next": "ticket"
+        },
+        {
+          "text": "Sure, I'll send it on Slack.",
+          "score": 8,
+          "explain_vi": "Jin xin qua email. Thông tin cá nhân không nên để trong kênh chat chung.",
+          "better": "Of course. My emergency contact is my mother, Tran Thi Lan, 0903 123 456. Thank you!",
+          "next": "ticket"
+        }
+      ]
+    },
+    {
+      "id": "ticket",
+      "npcLine": "Done, thank you! I've asked Suga to open a ticket to fix the portal. You're the third person this month. Also, the portal logs you out after five minutes. Please save often.",
+      "npcLine_vi": "Xong rồi, cảm ơn bạn! Tôi đã nhờ Suga mở ticket để sửa cổng thông tin. Bạn là người thứ ba trong tháng này. À, cổng thông tin tự đăng xuất sau năm phút. Nhớ lưu thường xuyên nhé.",
+      "guide_vi": "Cảm ơn Jin và xác nhận lời dặn.",
+      "choices": [
+        {
+          "text": "Thanks, Jin! Good to know. I'll save after every step.",
+          "score": 25,
+          "explain_vi": "Cảm ơn và cho thấy bạn đã nghe lời dặn.",
           "next": "end"
         },
         {
-          "text": "Five minutes? That's very short!",
-          "score": 12,
-          "explain_vi": "Phản ứng tự nhiên, nhưng hãy cảm ơn lời nhắc và nói bạn sẽ lưu thường xuyên.",
-          "better": "Thanks for the tip! I'll save after each section.",
+          "text": "Five minutes? That's a bad portal.",
+          "score": 8,
+          "explain_vi": "Đúng là khó chịu 😅 nhưng than phiền với HR không giúp được gì. Cảm ơn và ghi nhớ là đủ.",
+          "better": "Thanks, Jin! Good to know. I'll save after every step.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Perfect. Thank you for being so organised! You're already better than half the office. Please don't tell them I said that.",
-      "npcLine_vi": "Hoàn hảo. Cảm ơn bạn đã rất ngăn nắp! Bạn đã hơn nửa văn phòng rồi đấy. Làm ơn đừng kể với họ là tôi nói vậy.",
-      "guide_vi": "\"Fill in a form\" = điền mẫu đơn. Giấy tờ HR luôn nên làm sớm, đừng để đến hạn chót.",
+      "npcLine": "Perfect. Thank you for being so organised. You're already better than half the office. Please don't forward this email.\nJin",
+      "npcLine_vi": "Hoàn hảo. Cảm ơn bạn đã ngăn nắp như vậy. Bạn đã giỏi hơn nửa văn phòng rồi. Làm ơn đừng chuyển tiếp email này nhé.\nJin",
+      "guide_vi": "Bài học: báo lỗi bằng thông báo chính xác + lý do + ảnh chụp. 💬 \"It's not a bug, it's a feature\" = câu đùa khi lỗi bị coi là \"tính năng\".",
       "end": true
     }
   ]

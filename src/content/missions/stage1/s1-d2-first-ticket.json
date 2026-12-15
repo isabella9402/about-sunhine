@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Take your first ticket",
-  "title_vi": "Nhận ticket đầu tiên",
+  "title": "Your first ticket: a one-word typo",
+  "title_vi": "Ticket đầu tiên: lỗi chính tả một chữ",
   "npc": "rm",
   "location": "open_space",
   "requires": [
@@ -24,191 +24,124 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hey! just gave you repo access 👍 your first ticket is JIRA-101: \"Fix the typo on the login button\". can you take it?",
-      "npcLine_vi": "chào! mình vừa cấp quyền repo cho bạn 👍 ticket đầu tiên của bạn là JIRA-101: \"Sửa lỗi chính tả trên nút đăng nhập\". bạn nhận nhé?",
-      "guide_vi": "RM nhắn Slack giao ticket đầu tiên: sửa lỗi chính tả (typo) trên nút đăng nhập. Hãy nhận việc một cách chuyên nghiệp. 💬 Trên Slack mọi người hay viết thường, ngắn gọn, có emoji. Bạn vẫn nên trả lời rõ ràng, lịch sự.",
+      "npcLine": "hey! Jungkook fixed your npm problem? great 👍 your first ticket: WEB-101 \"Fix the typo on the login button\". it says \"Lgoin\" 🙃 can you take it?",
+      "npcLine_vi": "chào! Jungkook sửa xong lỗi npm cho bạn rồi à? tốt 👍 ticket đầu tiên của bạn: WEB-101 \"Sửa lỗi chính tả trên nút đăng nhập\". nó ghi \"Lgoin\" 🙃 bạn nhận nhé?",
+      "guide_vi": "\"Ticket\" = một đầu việc trong Jira. \"Typo\" = lỗi gõ sai chính tả. Nhận việc và hỏi bước đầu tiên: có cần tạo branch mới không.",
       "choices": [
         {
-          "text": "sure, I'll take it! thanks for the repo access 🙏",
+          "text": "sure, I'll take it! thanks RM. should I create a new branch for it?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Nhận việc kèm lời cảm ơn: ngắn, lịch sự, chuyên nghiệp. \"take a ticket\" = nhận một ticket để làm.",
-          "next": "estimate"
+          "rep": { "team": 1 },
+          "explain_vi": "Nhận việc vui vẻ, cảm ơn, và hỏi đúng quy trình làm việc với Git.",
+          "next": "branch"
         },
         {
-          "text": "Ok I take.",
-          "score": 8,
-          "explain_vi": "Thiếu \"will\" và tân ngữ: \"OK, I'll take it.\" Trên Slack có thể ngắn, nhưng vẫn cần đúng ngữ pháp.",
-          "better": "OK, I'll take it. Thanks!",
-          "next": "estimate"
+          "text": "yes",
+          "score": 10,
+          "explain_vi": "Hơi cụt cho ticket đầu tiên. Thêm lời cảm ơn và một câu hỏi sẽ tốt hơn.",
+          "better": "sure, I'll take it! thanks RM. should I create a new branch for it?",
+          "next": "branch"
         },
         {
-          "text": "A typo? That's too easy for me.",
-          "score": 0,
-          "explain_vi": "Coi thường việc nhỏ là thái độ không tốt. Ticket nhỏ giúp bạn làm quen quy trình của team.",
-          "better": "Sure, I'll take it!",
+          "text": "a typo? that's too easy for me",
+          "score": 4,
+          "explain_vi": "Ticket đầu tiên thường nhỏ để bạn học quy trình (branch, PR, review), không phải để thử trình độ.",
+          "better": "sure, I'll take it! should I create a new branch for it?",
           "retry": true
         }
       ]
     },
     {
-      "id": "estimate",
-      "npcLine": "nice. how long do you think it'll take?",
-      "npcLine_vi": "ok. bạn nghĩ mất bao lâu?",
-      "guide_vi": "RM hỏi ước lượng thời gian (estimate). Sửa chữ thì nhanh, nhưng bạn còn phải làm quen quy trình tạo branch và pull request.",
+      "id": "branch",
+      "npcLine": "yep. branch from main and call it fix/login-typo. how long do you think it'll take? give me an estimate",
+      "npcLine_vi": "đúng. tạo branch từ main, đặt tên fix/login-typo. bạn nghĩ mất bao lâu? ước lượng cho anh nhé",
+      "guide_vi": "\"Branch\" = nhánh code riêng để làm việc. \"Estimate\" = ước lượng thời gian. Nhớ tính cả thời gian test và tạo pull request, không chỉ thời gian sửa chữ.",
       "choices": [
         {
-          "text": "should take about two hours, including the pull request",
+          "text": "about two hours, with testing and the pull request. is that okay?",
           "score": 25,
-          "explain_vi": "Ước lượng hợp lý, có tính cả các bước phụ. \"It should take about...\" là mẫu câu ước lượng rất phổ biến.",
-          "next": "question"
+          "rep": { "team": 1 },
+          "explain_vi": "Ước lượng có tính cả test và PR. Hỏi lại cho chắc. Rất thực tế.",
+          "next": "twist"
         },
         {
-          "text": "Maybe five minutes, it's easy.",
-          "score": 8,
-          "explain_vi": "Ước lượng quá lạc quan. Người mới cần tính thêm thời gian làm quen quy trình, test và review.",
-          "better": "It should take about two hours, including creating a pull request.",
+          "text": "five minutes, it's one word 😎",
+          "score": 12,
+          "explain_vi": "Sửa chữ thì 5 phút, nhưng còn branch, test, review... Ước lượng phải tính cả quy trình.",
+          "better": "about two hours, with testing and the pull request. is that okay?",
           "next": "realistic"
-        },
-        {
-          "text": "I don't know how long it takes.",
-          "score": 5,
-          "explain_vi": "Nếu chưa chắc, vẫn nên đưa ra một con số tạm: \"I'm not sure yet, but I think about two hours.\"",
-          "better": "I'm not sure yet, but I think it'll take about two hours.",
-          "retry": true
         }
       ]
     },
     {
       "id": "realistic",
-      "npcLine": "haha five minutes? 😅 my first typo fix took a whole day. Git, tests, review, more Git... want to try again?",
-      "npcLine_vi": "haha năm phút á? 😅 lần đầu sửa lỗi chính tả mình mất nguyên một ngày. Git, test, review, rồi lại Git... thử ước lượng lại không?",
-      "guide_vi": "RM nhắc khéo: ước lượng phải tính cả branch, test, pull request và review. Hãy đưa ra con số thực tế hơn.",
+      "npcLine": "haha I said that too. my first typo fix took a whole day 😅 Git, tests, review, more Git. want to try again?",
+      "npcLine_vi": "haha anh cũng từng nói vậy. lần sửa lỗi chính tả đầu tiên mất của anh cả ngày 😅 Git, test, review, rồi lại Git. thử ước lượng lại không?",
+      "guide_vi": "Ước lượng lại, tính cả test và review. 💬 \"fair point\" = nói có lý.",
       "choices": [
         {
-          "text": "you're right. maybe two hours, including the pull request",
-          "score": 22,
-          "explain_vi": "Nhận góp ý và đưa ra ước lượng thực tế hơn. Tốt!",
-          "next": "question"
-        },
-        {
-          "text": "okay, let's say half a day to be safe",
-          "score": 20,
-          "explain_vi": "Thêm thời gian dự phòng (to be safe) cho việc đầu tiên là cách nghĩ thông minh.",
-          "next": "question"
-        }
-      ]
-    },
-    {
-      "id": "question",
-      "npcLine": "sounds good. lmk if you have any questions",
-      "npcLine_vi": "nghe ổn đấy. có câu hỏi gì thì báo mình nhé",
-      "guide_vi": "Bạn chưa rõ nên tạo branch (nhánh code) mới từ nhánh nào. Hãy hỏi lại cho chắc. 💬 \"lmk\" = let me know = báo mình biết.",
-      "choices": [
-        {
-          "text": "thanks! quick question: should I create a new branch from main?",
+          "text": "fair point. let's say half a day, with tests and review.",
           "score": 25,
-          "explain_vi": "Câu hỏi cụ thể, đúng lúc. Hỏi trước khi làm giúp tránh làm sai rồi phải làm lại.",
-          "next": "scope"
+          "explain_vi": "Nhận góp ý nhanh, ước lượng lại hợp lý.",
+          "next": "twist"
         },
         {
-          "text": "Which branch I should use?",
-          "score": 8,
-          "explain_vi": "Câu hỏi trực tiếp cần đảo trợ động từ: \"Which branch should I use?\"",
-          "better": "Which branch should I use?",
-          "next": "scope"
-        },
-        {
-          "text": "No questions.",
-          "score": 10,
-          "explain_vi": "Không sai, nhưng bạn đang thật sự chưa rõ về branch. Hỏi luôn sẽ tiết kiệm thời gian hơn.",
-          "better": "Just one question: should I create a new branch from main?",
-          "next": "scope"
-        }
-      ]
-    },
-    {
-      "id": "scope",
-      "npcLine": "yep, create a feature branch from main and call it fix/login-typo. oh wait 😬 V just told me the same typo is on the sign-up page too. can you fix both?",
-      "npcLine_vi": "đúng rồi, tạo nhánh tính năng từ main và đặt tên là fix/login-typo. à khoan 😬 V vừa bảo lỗi chính tả y hệt cũng có ở trang đăng ký. bạn sửa cả hai được không?",
-      "guide_vi": "Việc phát sinh: ticket có thêm một chỗ cần sửa. Câu hỏi hay là: sửa chung một PR hay tách riêng? Hỏi trước khi tự quyết là cách làm an toàn.",
-      "choices": [
-        {
-          "text": "sure! should I fix both in the same PR, or make a separate one?",
-          "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Nhận việc và hỏi cách làm trước khi tự quyết. RM rất thích câu hỏi kiểu này.",
-          "next": "same"
-        },
-        {
-          "text": "no problem, I'll fix both in the same branch",
-          "score": 20,
-          "explain_vi": "Chủ động là tốt, nhưng lần sau nên hỏi trước: có ticket cần tách PR riêng.",
-          "next": "ask"
-        },
-        {
-          "text": "that's not my ticket",
-          "score": 3,
-          "rep": {
-            "team": -1
-          },
-          "explain_vi": "Từ chối việc nhỏ liên quan trực tiếp tới ticket của mình nghe thiếu tinh thần đồng đội.",
-          "better": "sure! should I fix both in the same PR?",
+          "text": "ok, ten minutes then",
+          "score": 6,
+          "explain_vi": "Vẫn chưa tính test và review. Thử lại nhé.",
+          "better": "fair point. let's say half a day, with tests and review.",
           "retry": true
         }
       ]
     },
     {
-      "id": "same",
-      "npcLine": "same PR is fine, it's the same word. just update the ticket title so V knows. and pls spell it right this time. the original typo was \"Lgoin\" 🙃",
-      "npcLine_vi": "chung một PR là được, cùng một từ mà. chỉ cần sửa tiêu đề ticket để V biết. và làm ơn lần này viết đúng chính tả nhé. lỗi gốc là \"Lgoin\" đấy 🙃",
-      "guide_vi": "Hãy xác nhận: cập nhật tiêu đề ticket và kiểm tra kỹ chính tả. 💬 \"double-check\" = kiểm tra lại cho chắc.",
+      "id": "twist",
+      "npcLine": "sounds good. ...oh 😬 heads-up: the login page has snapshot tests. they expect \"Lgoin\". so if you fix the typo, 14 tests will fail",
+      "npcLine_vi": "được đấy. ...ồ 😬 báo trước: trang đăng nhập có snapshot test. chúng mong đợi chữ \"Lgoin\". nên nếu bạn sửa lỗi chính tả, 14 test sẽ bị fail",
+      "guide_vi": "Chuyện rất thật: test cũ \"chụp\" lại cả lỗi sai, sửa lỗi thì test đỏ. Snapshot test = test so sánh giao diện với một bản lưu cũ. Cách đúng: sửa lỗi VÀ cập nhật snapshot trong cùng PR, rồi nhờ review kỹ.",
       "choices": [
         {
-          "text": "will do! I'll update the ticket and double-check the spelling 😄",
+          "text": "ok, so I'll fix the typo and update the snapshots in the same PR. can you double-check them in review?",
           "score": 25,
-          "explain_vi": "Xác nhận đủ hai việc, giọng vui vẻ. \"will do\" = sẽ làm ngay (rất hay dùng trên Slack).",
-          "next": "end"
+          "rep": { "team": 2 },
+          "explain_vi": "Hiểu vấn đề, đưa ra cách làm đúng, và nhờ kiểm tra lại (double-check). Như một developer thật.",
+          "next": "scope"
         },
         {
-          "text": "ok",
-          "score": 10,
-          "explain_vi": "Đúng nhưng quá ngắn. Xác nhận cụ thể việc bạn sẽ làm giúp RM yên tâm.",
-          "better": "will do! I'll update the ticket and double-check the spelling",
-          "next": "end"
+          "text": "then I'll just leave the typo",
+          "score": 4,
+          "explain_vi": "Người dùng vẫn thấy chữ \"Lgoin\"! Test phải theo code đúng, không phải ngược lại.",
+          "better": "I'll fix the typo and update the snapshots in the same PR.",
+          "retry": true
         }
       ]
     },
     {
-      "id": "ask",
-      "npcLine": "ok! next time just ask first, some fixes need separate PRs. here it's fine, same word. pls update the ticket title so V knows 👍",
-      "npcLine_vi": "ok! lần sau cứ hỏi trước nhé, có những chỗ sửa cần PR riêng. lần này thì được, cùng một từ. nhớ cập nhật tiêu đề ticket để V biết 👍",
-      "guide_vi": "RM góp ý nhẹ: lần sau hỏi trước. Hãy tiếp nhận và xác nhận việc cần làm.",
+      "id": "scope",
+      "npcLine": "perfect. one more thing: V says the same typo is on the sign-up page too 🙃 same PR or a new one?",
+      "npcLine_vi": "hoàn hảo. thêm một chuyện: V bảo trang đăng ký cũng có đúng lỗi đó 🙃 làm chung PR hay tạo PR mới?",
+      "guide_vi": "Việc phát sinh thêm (scope thay đổi). Cùng một chữ sai thì có thể gộp, nhưng nhớ cập nhật ticket để QA biết.",
       "choices": [
         {
-          "text": "got it, I'll ask first next time. updating the ticket now",
-          "score": 22,
-          "explain_vi": "Nhận góp ý và làm ngay. Rất chuyên nghiệp.",
+          "text": "it's the same word, so the same PR? I'll update the ticket title so V knows.",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Đề xuất hợp lý, và nhớ cập nhật ticket cho QA. Ai cũng nắm được thay đổi.",
           "next": "end"
         },
         {
-          "text": "ok",
-          "score": 10,
-          "explain_vi": "Đúng nhưng quá ngắn. Hãy cho RM thấy bạn đã hiểu góp ý.",
-          "better": "got it, I'll ask first next time. updating the ticket now",
+          "text": "a new PR, to keep each PR small?",
+          "score": 22,
+          "explain_vi": "Cũng hợp lý: PR nhỏ dễ review. Cả hai cách đều được.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "perfect. good luck! 🚀 and if Git ever says \"detached HEAD\", don't panic. just ping Jungkook",
-      "npcLine_vi": "tuyệt. chúc may mắn! 🚀 mà nếu Git có báo \"detached HEAD\" thì đừng hoảng. cứ nhắn Jungkook",
-      "guide_vi": "Feature branch là nhánh riêng để làm một việc, sau đó mới gộp vào main. Tên nhánh thường có dạng loại/mô-tả, ví dụ fix/login-typo.",
+      "npcLine": "both are fine, let's do the same PR. and double-check your spelling before you push. I once fixed \"Lgoin\" to \"Loign\" 😅",
+      "npcLine_vi": "cách nào cũng được, làm chung PR nhé. và kiểm tra lại chính tả trước khi push. anh từng sửa \"Lgoin\" thành \"Loign\" đấy 😅",
+      "guide_vi": "Bài học: ước lượng phải tính cả test và review. Sửa code thì cập nhật test đi kèm. Việc phát sinh thì cập nhật ticket.",
       "end": true
     }
   ]
