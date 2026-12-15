@@ -55,6 +55,8 @@ const pick = <X>(xs: readonly X[]) => xs[Math.floor(Math.random() * xs.length)];
 export class OfficeLife {
   /** ai đang bận (đang tán gẫu / đang chào) thì không tự nhìn quanh */
   private busy = new Set<Phaser.GameObjects.Sprite>();
+  /** đang rời chỗ ngồi đi loanh quanh (xem routine.ts) */
+  private away = new Set<Phaser.GameObjects.Sprite>();
   private greeted = new Map<string, number>();
   private facingPlayer = new Set<string>();
   private extraBag = 0;
@@ -91,8 +93,24 @@ export class OfficeLife {
     this.scene.time.addEvent({ delay: 23000, startAt: 12000, loop: true, callback: () => this.npcChat() });
   }
 
+  /** đang tán gẫu / được bắt chuyện */
   isBusy(s: Phaser.GameObjects.Sprite) {
     return this.busy.has(s);
+  }
+
+  isAway(s: Phaser.GameObjects.Sprite) {
+    return this.away.has(s);
+  }
+
+  setAway(s: Phaser.GameObjects.Sprite, on: boolean) {
+    if (on) this.away.add(s);
+    else this.away.delete(s);
+  }
+
+  /** Cho hai người nói chuyện với nhau; trả về thời gian cuộc nói chuyện (ms) */
+  chat(people: { who: LifeExtra; sp: Speaker; other: LifeExtra }[], lines: (Line & { who: string })[]) {
+    this.conversation(people, lines);
+    return 2300 * lines.length + 1800;
   }
 
   /* ------------------------------ mỗi khung hình ------------------------------ */
@@ -160,7 +178,7 @@ export class OfficeLife {
     const lines = banter.extras;
     this.extraBag = (this.extraBag + 1 + Math.floor(Math.random() * (lines.length - 1))) % lines.length;
     this.o.fun.bubble({ key: 'extra', sprite: e.sprite, lift: 0, name: e.name }, lines[this.extraBag]);
-    this.lock(e.sprite, 4200, () => e.seated && e.sprite.setFrame(`${e.homeDir}-0`));
+    this.lock(e.sprite, 4200, () => e.seated && !this.away.has(e.sprite) && e.sprite.setFrame(`${e.homeDir}-0`));
   }
 
   /* ------------------------------ hành vi tự phát ------------------------------ */
@@ -238,7 +256,7 @@ export class OfficeLife {
     const total = gap * lines.length + 1800;
     for (const p of people) {
       p.who.sprite.setFrame(`${faceToward(tileOf(p.who.sprite), tileOf(p.other.sprite))}-0`);
-      this.lock(p.who.sprite, total, () => p.who.sprite.setFrame(`${p.who.homeDir}-0`));
+      this.lock(p.who.sprite, total, () => !this.away.has(p.who.sprite) && p.who.sprite.setFrame(`${p.who.homeDir}-0`));
     }
     lines.forEach((l, k) =>
       this.scene.time.delayedCall(k * gap, () => {

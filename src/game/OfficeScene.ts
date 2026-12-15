@@ -15,6 +15,7 @@ import { npcStatus } from '../systems/missions';
 import { bus } from '../bus';
 import { OfficeFun, type Speaker } from './fun';
 import { OfficeLife } from './life';
+import { OfficeRoutine } from './routine';
 import { extraNames, hashString } from './funLogic';
 import { guideLevelFor } from '../systems/progression';
 
@@ -48,6 +49,7 @@ export class OfficeScene extends Phaser.Scene {
   private player!: Phaser.GameObjects.Sprite;
   private playerLabel?: Phaser.GameObjects.Text;
   private extraSprites: Phaser.GameObjects.Sprite[] = [];
+  private extraLooks: string[] = [];
   private fun?: OfficeFun;
   private life?: OfficeLife;
   private pendingExtra: number | null = null;
@@ -116,15 +118,26 @@ export class OfficeScene extends Phaser.Scene {
     });
     this.fun.start();
 
+    const lifeExtras = EXTRAS.map((e, i) => ({ sprite: this.extraSprites[i], homeDir: e.dir, seated: !e.walkTo, name: names[i] }));
     this.life = new OfficeLife(this, {
       npcs: () => [...this.npcs.values()],
-      extras: EXTRAS.map((e, i) => ({ sprite: this.extraSprites[i], homeDir: e.dir, seated: !e.walkTo, name: names[i] })),
+      extras: lifeExtras,
       npcSpeaker: (id) => this.npcSpeaker(id),
       fun: this.fun,
       playerTile: () => this.tile,
       blocked: () => this.isBlocked(),
     });
     this.life.start();
+    // đồng nghiệp tự đứng dậy đi lấy nước, in tài liệu, ghé bàn nhau… rồi quay về chỗ
+    new OfficeRoutine(this, {
+      grid: this.grid,
+      props: PROPS_LAYOUT,
+      extras: lifeExtras.map((x, i) => Object.assign(x, { look: this.extraLooks[i] })),
+      life: this.life,
+      fun: this.fun,
+      playerTile: () => this.tile,
+      blocked: () => this.isBlocked(),
+    }).start();
 
     this.target = this.add.rectangle(0, 0, T - 2, T - 2).setStrokeStyle(1, 0xffd166).setOrigin(0, 0).setVisible(false);
     this.tweens.add({ targets: this.target, alpha: 0.3, yoyo: true, repeat: -1, duration: 400 });
@@ -304,71 +317,28 @@ export class OfficeScene extends Phaser.Scene {
     // không để đồng nghiệp nào trùng ngoại hình với người chơi
     const extraLooks = EXTRA_LOOKS.filter((l) => l !== this.playerLook());
     EXTRAS.forEach((e, i) => {
-      const sprite = this.crewSprite(extraLooks[i % extraLooks.length], e.dir);
+      const look = extraLooks[i % extraLooks.length];
+      this.extraLooks.push(look);
+      const sprite = this.crewSprite(look, e.dir);
       this.syncSprite(sprite, e);
       this.extraSprites.push(sprite);
-      if (!e.walkTo) {
-        const idle = () => {
-          if (!sprite.active) return;
-          if (this.life?.isBusy(sprite)) {
-            this.time.delayedCall(2000, idle);
-            return;
-          }
-          if (Math.random() < 0.3) {
-            sprite.setFrame(`${Math.random() < 0.5 ? 'left' : 'right'}-0`);
-            this.time.delayedCall(1200 + Math.random() * 1500, () => sprite.active && sprite.setFrame(`${e.dir}-0`));
-          } else {
-            this.tweens.add({ targets: sprite, y: sprite.y - 1, yoyo: true, repeat: 3, duration: 110 });
-          }
-          this.time.delayedCall(1800 + Math.random() * 4000, idle);
-        };
-        this.time.delayedCall(Math.random() * 3000, idle);
-        return;
-      }
-      // đi tuần theo đường thẳng giữa 2 điểm
-      const a = { x: e.x, y: e.y };
-      const b = e.walkTo;
-      const line: P[] = [];
-      const n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
-      for (let k = 0; k <= n; k++) line.push({ x: a.x + Math.sign(b.x - a.x) * k, y: a.y + Math.sign(b.y - a.y) * k });
-      let idx = 0;
-      let dirSign = 1;
-      let step: 1 | 2 = 1;
-      const walk = () => {
+      // ngồi ở bàn: thỉnh thoảng quay sang bên / gõ phím (khi đứng dậy đi lại thì routine.ts lo)
+      const idle = () => {
         if (!sprite.active) return;
-        const next = idx + dirSign;
-        if (next < 0 || next >= line.length) {
-          dirSign = -dirSign;
-          sprite.setFrame(`${this.dirOf(line[idx], line[idx + dirSign])}-0`);
-          this.time.delayedCall(1500 + Math.random() * 2000, walk);
+        if (this.life?.isBusy(sprite) || this.life?.isAway(sprite) || e.walkTo) {
+          this.time.delayedCall(2000, idle);
           return;
         }
-        const from = line[idx];
-        const to = line[next];
-        const d = this.dirOf(from, to);
-        step = step === 1 ? 2 : 1;
-        sprite.setFrame(`${d}-${step}`);
-        this.tweens.add({
-          targets: sprite,
-          x: to.x * T + T / 2,
-          y: to.y * T + T,
-          duration: 330,
-          onComplete: () => {
-            idx = next;
-            sprite.setDepth(to.y * T + T);
-            sprite.setFrame(`${d}-0`);
-            walk();
-          },
-        });
+        if (Math.random() < 0.3) {
+          sprite.setFrame(`${Math.random() < 0.5 ? 'left' : 'right'}-0`);
+          this.time.delayedCall(1200 + Math.random() * 1500, () => sprite.active && !this.life?.isAway(sprite) && sprite.setFrame(`${e.dir}-0`));
+        } else {
+          this.tweens.add({ targets: sprite, y: sprite.y - 1, yoyo: true, repeat: 3, duration: 110 });
+        }
+        this.time.delayedCall(1800 + Math.random() * 4000, idle);
       };
-      this.time.delayedCall(Math.random() * 2000, walk);
+      this.time.delayedCall(Math.random() * 3000, idle);
     });
-  }
-
-  private dirOf(from: P, to: P): Dir {
-    if (to.x > from.x) return 'right';
-    if (to.x < from.x) return 'left';
-    return to.y > from.y ? 'down' : 'up';
   }
 
   private placeNpcs() {
