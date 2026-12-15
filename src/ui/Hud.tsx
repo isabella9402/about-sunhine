@@ -4,6 +4,7 @@ import { inboxMissions } from '../systems/missions';
 import { NPCS } from '../content';
 import { bus } from '../bus';
 import Portrait from './Portrait';
+import { PixelIcon } from './Icons';
 import { PLAYER_PALETTE } from '../game/art';
 
 export default function Hud() {
@@ -46,19 +47,19 @@ export default function Hud() {
         <div className="hud-right">
           <div className="hud-buttons">
             <button className="icon-btn" onClick={() => bus.emit('map-overview')} aria-label="Map overview" title="Xem toàn cảnh">
-              🗺️
+              <PixelIcon name="map" />
             </button>
             <button className={`icon-btn ${panel === 'tasks' ? 'on' : ''}`} onClick={() => setPanel('tasks')} aria-label="Tasks">
-              📋
+              <PixelIcon name="tasks" />
             </button>
             <button className={`icon-btn ${panel === 'inbox' ? 'on' : ''}`} onClick={() => setPanel('inbox')} aria-label="Laptop">
-              💻{unread > 0 && <span className="badge">{unread}</span>}
+              <PixelIcon name="laptop" />{unread > 0 && <span className="badge">{unread}</span>}
             </button>
             <button className={`icon-btn ${panel === 'notebook' ? 'on' : ''}`} onClick={() => setPanel('notebook')} aria-label="Notebook">
-              📖{due > 0 && <span className="badge blue">{due}</span>}
+              <PixelIcon name="book" />{due > 0 && <span className="badge blue">{due}</span>}
             </button>
             <button className={`icon-btn ${panel === 'settings' ? 'on' : ''}`} onClick={() => setPanel('settings')} aria-label="Settings">
-              ⚙️
+              <PixelIcon name="gear" />
             </button>
           </div>
         </div>

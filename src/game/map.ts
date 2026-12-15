@@ -60,6 +60,8 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'plant', x: 5, y: 2 },
   { art: 'counterHR', x: 1, y: 4, fw: 3, counter: true },
   { art: 'plant', x: 0, y: 7 },
+  { art: 'sofa', x: 2, y: 7, fw: 2 },
+  { art: 'bigPlant', x: 4, y: 7 },
 
   // Open space
   { art: 'plant', x: 6, y: 2 },
@@ -77,7 +79,9 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'chairYellow', x: 9, y: 8 },
   { art: 'chairCoral', x: 12, y: 8 },
   { art: 'chairMint', x: 14, y: 8 },
-  { art: 'standDesk', x: 16, y: 5, fw: 2 },
+  // góc CEO của Bank
+  { art: 'ceoDesk', x: 16, y: 5, fw: 2, counter: true },
+  { art: 'chairBoss', x: 16, y: 4 },
   { art: 'bigPlant', x: 17, y: 8 },
 
   // IT Helpdesk
@@ -85,6 +89,9 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'server', x: 22, y: 2 },
   { art: 'server', x: 23, y: 2 },
   { art: 'counterIT', x: 19, y: 4, fw: 4, counter: true },
+  { art: 'cabinet', x: 23, y: 6 },
+  { art: 'cabinet', x: 23, y: 7 },
+  { art: 'plant', x: 18, y: 7 },
 
   // Pantry
   { art: 'fridge', x: 0, y: 10 },
@@ -124,7 +131,7 @@ export const NPC_LAYOUT: NpcPlacement[] = [
   { id: 'jimin', x: 12, y: 4, dir: 'up' },
   { id: 'v', x: 9, y: 8, dir: 'up' },
   { id: 'jungkook', x: 14, y: 8, dir: 'up' },
-  { id: 'bank', x: 7, y: 4, dir: 'up' },
+  { id: 'bank', x: 16, y: 4, dir: 'down' },
   { id: 'copter', x: 21, y: 14, dir: 'up' },
 ];
 

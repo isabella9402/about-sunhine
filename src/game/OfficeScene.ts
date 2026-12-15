@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import {
   CHAR_H, CHAR_W, DIRS, PROPS, T, drawCharacterSheet, drawClock, drawFloorTile, drawKanban, drawMarker,
-  drawNeon, drawPoster, PLAYER_PALETTE, drawSign, drawWall, drawWindow, pixelText, pixelTextWidth, type Dir,
+  drawNeon, drawPoster, PLAYER_PALETTE, outlineRegion, drawSign, drawWall, drawWindow, type Dir,
 } from './art';
 import { MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
@@ -25,7 +25,7 @@ interface NpcObj {
   homeDir: Dir;
   sprite: Phaser.GameObjects.Sprite;
   marker: Phaser.GameObjects.Image;
-  label: Phaser.GameObjects.Image;
+  label: Phaser.GameObjects.Text;
 }
 
 const dirBetween = (from: P, to: P): Dir => {
@@ -64,6 +64,7 @@ export class OfficeScene extends Phaser.Scene {
     this.makeTextures();
     this.add.image(0, 0, 'bg').setOrigin(0, 0).setDepth(-1000);
     this.placeProps();
+    this.ambient();
     this.placeNpcs();
 
     this.player = this.add.sprite(0, 0, 'char-player', `${this.dir}-0`).setOrigin(0.5, 1);
@@ -126,15 +127,42 @@ export class OfficeScene extends Phaser.Scene {
         else if (d.kind === 'kanban') drawKanban(c, d.x);
         else drawClock(c, d.x);
       }
-      // viền khu vực
-      c.fillStyle = 'rgba(0,0,0,0.08)';
-      c.fillRect(0, 8 * T, 6 * T, 1);
-      c.fillRect(18 * T, 8 * T, 6 * T, 1);
-      c.fillRect(6 * T, 2 * T, 1, 6 * T);
-      c.fillRect(18 * T, 2 * T, 1, 6 * T);
+      // ánh sáng & bóng: bóng dưới chân tường, gờ chuyển phòng, vệt nắng từ cửa sổ
+      const wy = WALL_ROWS * T;
+      for (let k = 0; k < 6; k++) {
+        c.fillStyle = `rgba(40,28,70,${0.16 - k * 0.025})`;
+        c.fillRect(0, wy + k, MAP_W * T, 1);
+      }
+      c.fillStyle = 'rgba(40,28,70,0.16)';
+      for (let y = WALL_ROWS; y < MAP_H; y++)
+        for (let x = 0; x < MAP_W; x++) {
+          const f = floorAt(x, y);
+          if (x > 0 && floorAt(x - 1, y) !== f) c.fillRect(x * T, y * T, 1, T);
+          if (y > WALL_ROWS && floorAt(x, y - 1) !== f) c.fillRect(x * T, y * T, T, 1);
+        }
+      for (const d of WALL_DECOR) {
+        if (d.kind !== 'window') continue;
+        const g = c.createLinearGradient(0, wy, 0, wy + 44);
+        g.addColorStop(0, 'rgba(255,244,200,0.34)');
+        g.addColorStop(1, 'rgba(255,244,200,0)');
+        c.fillStyle = g;
+        c.beginPath();
+        c.moveTo(d.x, wy);
+        c.lineTo(d.x + d.w, wy);
+        c.lineTo(d.x + d.w + 14, wy + 44);
+        c.lineTo(d.x + 10, wy + 44);
+        c.closePath();
+        c.fill();
+      }
     });
 
-    for (const [key, art] of Object.entries(PROPS)) this.canvasTex(`prop-${key}`, art.w, art.h, art.draw);
+    for (const [key, art] of Object.entries(PROPS))
+      this.canvasTex(`prop-${key}`, art.w + 2, art.h + 2, (c) => {
+        c.translate(1, 1);
+        art.draw(c);
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        if (!art.noOutline) outlineRegion(c, 0, 0, art.w + 2, art.h + 2);
+      });
 
     const addCharTex = (key: string, pal: CharacterPalette) => {
       const tex = this.canvasTex(key, CHAR_W * 3, CHAR_H * 4, (c) => drawCharacterSheet(c, pal));
@@ -146,18 +174,6 @@ export class OfficeScene extends Phaser.Scene {
     this.canvasTex('marker-main', 10, 12, (c) => drawMarker(c, 'main'));
     this.canvasTex('marker-side', 10, 12, (c) => drawMarker(c, 'side'));
 
-    for (const n of Object.values(NPCS)) {
-      const text = n.name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace('đ', 'd').replace('Đ', 'D');
-      const w = pixelTextWidth(text) + 4;
-      this.canvasTex(`label-${n.id}`, w, 9, (c) => {
-        c.fillStyle = 'rgba(34,26,52,0.82)';
-        c.fillRect(1, 0, w - 2, 9);
-        c.fillRect(0, 1, w, 7);
-        c.fillStyle = n.palette.shirt;
-        c.fillRect(1, 8, w - 2, 1);
-        pixelText(c, text, 2, 2, '#ffffff');
-      });
-    }
   }
 
   /* ------------------------------ world ------------------------------ */
@@ -168,11 +184,43 @@ export class OfficeScene extends Phaser.Scene {
       const fh = p.fh ?? 1;
       const bottom = (p.y + fh) * T;
       const x = p.x * T + Math.round((fw * T - art.w) / 2);
-      this.add.image(x, bottom, `prop-${p.art}`).setOrigin(0, 1).setDepth(bottom - 1);
+      this.add.image(x - 1, bottom + 1, `prop-${p.art}`).setOrigin(0, 1).setDepth(bottom - 1);
       // bóng đổ mềm dưới chân đồ vật cho có chiều sâu
       if (!NO_SHADOW.has(p.art)) {
         this.add.ellipse(x + art.w / 2, bottom - 1, art.w + 2, 5, 0x1e1638, 0.16).setDepth(-500);
       }
+    }
+  }
+
+  /** Gốc trên-trái (pixel) của các đồ vật cùng loại */
+  private propOrigins(art: string) {
+    return PROPS_LAYOUT.filter((p) => p.art === art).map((p) => {
+      const a = PROPS[p.art];
+      const bottom = (p.y + (p.fh ?? 1)) * T;
+      return { x: p.x * T + Math.round(((p.fw ?? 1) * T - a.w) / 2), y: bottom - a.h };
+    });
+  }
+
+  /** Chi tiết sống động: hơi cà phê, đèn server nhấp nháy, màn hình máy game */
+  private ambient() {
+    for (const o of this.propOrigins('coffeeCounter')) {
+      this.time.addEvent({
+        delay: 450,
+        loop: true,
+        callback: () => {
+          const px = this.add.rectangle(o.x + 9 + Math.round(Math.random() * 2), o.y + 10, 1, 1, 0xffffff, 0.8).setDepth(6000);
+          this.tweens.add({ targets: px, y: px.y - 8, x: px.x + (Math.random() < 0.5 ? -1 : 1), alpha: 0, duration: 1500, onComplete: () => px.destroy() });
+        },
+      });
+    }
+    for (const o of this.propOrigins('server'))
+      for (let i = 0; i < 6; i++) {
+        const led = this.add.rectangle(o.x + 4, o.y + 5 + i * 4, 1, 1, i % 2 ? 0x66ff99 : 0x29b6f6).setOrigin(0, 0).setDepth(o.y + 40);
+        this.tweens.add({ targets: led, alpha: 0.15, yoyo: true, repeat: -1, duration: 180 + ((i * 137) % 400), delay: i * 90 });
+      }
+    for (const o of this.propOrigins('arcade')) {
+      const glow = this.add.rectangle(o.x + 4, o.y + 8, 10, 7, 0x7ff5e6, 0).setOrigin(0, 0).setDepth(o.y + 40).setBlendMode(Phaser.BlendModes.ADD);
+      this.tweens.add({ targets: glow, fillAlpha: 0.45, yoyo: true, repeat: -1, duration: 700 });
     }
   }
 
@@ -182,7 +230,20 @@ export class OfficeScene extends Phaser.Scene {
       this.syncSprite(sprite, n);
       const marker = this.add.image(sprite.x, sprite.y - CHAR_H - 3, 'marker-main').setOrigin(0.5, 1).setDepth(5000).setVisible(false);
       this.tweens.add({ targets: marker, y: marker.y - 3, yoyo: true, repeat: -1, duration: 500, ease: 'Sine.inOut' });
-      const label = this.add.image(sprite.x, sprite.y + 1, `label-${n.id}`).setOrigin(0.5, 0).setDepth(4999).setAlpha(0.9);
+      const label = this.add
+        .text(sprite.x, sprite.y + 1, NPCS[n.id].name, {
+          fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
+          fontSize: '5px',
+          fontStyle: '700',
+          color: '#ffffff',
+          backgroundColor: 'rgba(36,28,58,0.78)',
+          padding: { x: 2, y: 0.5 },
+          resolution: 12,
+        })
+        .setOrigin(0.5, 0)
+        .setDepth(4999);
+      label.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
+      document.fonts?.ready.then(() => label.active && label.updateText());
       this.npcs.set(n.id, { id: n.id, x: n.x, y: n.y, homeDir: n.dir, sprite, marker, label });
     }
   }
