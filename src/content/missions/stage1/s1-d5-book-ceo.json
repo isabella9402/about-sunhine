@@ -1,0 +1,78 @@
+{
+  "id": "s1-d5-book-ceo",
+  "stage": 1,
+  "day": 5,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Book time with the CEO",
+  "title_vi": "Đặt lịch gặp CEO",
+  "npc": "copter",
+  "location": "ceo_office",
+  "vocab": [
+    "available",
+    "calendar-invite"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi! You'd like a meeting with P'Bank? Sorry, I mean Mr. Bank. He's available at 3 p.m. or 4:30 p.m. today. Which slot works for you?",
+      "npcLine_vi": "Chào bạn! Bạn muốn hẹn gặp P'Bank à? Xin lỗi, ý mình là anh Bank. Hôm nay anh ấy rảnh lúc 3 giờ hoặc 4 giờ 30 chiều. Bạn chọn khung giờ nào?",
+      "guide_vi": "Copter là thư ký riêng của CEO, quản lý lịch của Bank. Bạn muốn xin 15 phút để khoe bản demo. Hãy chọn một khung giờ và nói rõ mục đích cuộc hẹn. 💬 \"available\" = rảnh, có thể gặp. \"slot\" = khung giờ. \"Which slot works for you?\" = khung giờ nào tiện cho bạn?",
+      "choices": [
+        {
+          "text": "Could I book the 3 p.m. slot, please? I'd like fifteen minutes to show him my demo.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Lịch sự (\"Could I...please?\"), chọn rõ khung giờ, nói thời lượng và mục đích. Thư ký nào cũng thích kiểu đặt lịch này.",
+          "next": "end"
+        },
+        {
+          "text": "Any time is fine. By the way, is the CEO single? He's kind of hot.",
+          "score": 0,
+          "explain_vi": "Hỏi chuyện tình cảm của sếp và nhận xét ngoại hình ở công ty là không phù hợp, lại chưa chọn khung giờ. Hãy tập trung vào việc đặt lịch.",
+          "better": "Could I book the 3 p.m. slot, please? I'd like fifteen minutes to show him my demo.",
+          "next": "protect"
+        },
+        {
+          "text": "Just tell him I'm coming whenever.",
+          "score": 0,
+          "retry": true,
+          "explain_vi": "Thiếu lịch sự và không tôn trọng lịch của CEO. Hãy chọn khung giờ và hỏi một cách lịch sự.",
+          "better": "Could I book the 3 p.m. slot, please? I'd like fifteen minutes to show him my demo."
+        }
+      ]
+    },
+    {
+      "id": "protect",
+      "npcLine": "...He's not single. Trust me, I would know. I'm the one who books his dinners. Every single one. ...So, 3 p.m. or 4:30?",
+      "npcLine_vi": "...Anh ấy không độc thân đâu. Tin mình đi, mình biết rõ nhất. Mình là người đặt bàn cho mọi bữa tối của anh ấy. Từng bữa một. ...Vậy, 3 giờ hay 4 giờ 30?",
+      "guide_vi": "Copter vẫn nhẹ nhàng nhưng \"bảo vệ chủ quyền\" rất rõ: Bank đã có người, và người đó chính là Copter. Quay lại việc chính: chọn khung giờ một cách lịch sự. 💬 \"Trust me, I would know\" = tin tôi đi, tôi là người biết rõ nhất. \"book a dinner\" = đặt bàn ăn tối.",
+      "choices": [
+        {
+          "text": "Could I book the 3 p.m. slot, please? I'd like fifteen minutes to show him my demo.",
+          "score": 20,
+          "explain_vi": "Quay lại đúng việc: chọn giờ rõ ràng, lịch sự, nêu mục đích. Biết dừng đúng lúc và chuyển về công việc là kỹ năng rất chuyên nghiệp.",
+          "next": "end"
+        },
+        {
+          "text": "Okay okay, 4:30 then. Sorry!",
+          "score": 8,
+          "explain_vi": "Chọn được giờ nhưng còn suồng sã và chưa nói mục đích cuộc hẹn.",
+          "better": "Sorry about that. Could I book the 4:30 slot? I'd like to show him my demo.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Done. I've sent you a calendar invite. Please be on time. He doesn't like waiting.",
+      "npcLine_vi": "Xong rồi. Mình đã gửi lời mời lịch (calendar invite) cho bạn. Nhớ đến đúng giờ nhé. Anh ấy không thích phải chờ.",
+      "guide_vi": "\"Calendar invite\" là lời mời họp gửi qua lịch (Google Calendar, Outlook). Nhận được thì bấm Accept để xác nhận. 💬 \"be on time\" = đúng giờ.",
+      "end": true
+    }
+  ]
+}
