@@ -99,7 +99,7 @@ def collect():
         if text and text.strip():
             items[key(voice, text)] = (voice, text)
 
-    for p in glob.glob(os.path.join(C, 'missions', '**', '*.json'), recursive=True):
+    for p in glob.glob(os.path.join(C, 'missions', '**', '*.json'), recursive=True) + glob.glob(os.path.join(C, 'events', '*.json')):
         m = json.load(open(p, encoding='utf-8'))
         nv = npc_voice[m['npc']]
         for n in m['nodes']:

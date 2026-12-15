@@ -640,3 +640,19 @@ button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; font-weig
 .cc-swatches { display: flex; flex-wrap: wrap; gap: 6px; }
 .cc-swatches button { width: 24px; height: 24px; border-radius: 7px; border: 2px solid rgba(255, 255, 255, 0.25); cursor: pointer; padding: 0; }
 .cc-swatches button.on { border-color: var(--gold, #ffcf4a); box-shadow: 0 0 0 2px var(--gold, #ffcf4a); }
+
+/* ---------------- sự kiện bất ngờ ---------------- */
+.event-pop {
+  position: absolute; left: 50%; top: calc(86px + var(--safe-t, 0px)); transform: translateX(-50%);
+  width: min(420px, calc(100vw - 24px)); z-index: 40;
+  background: #2a2238; color: #fff; border: 3px solid #ff6b6b; border-radius: 14px;
+  box-shadow: 0 6px 0 #1b1530, 0 0 0 4px rgba(255, 107, 107, 0.25);
+  padding: 10px 12px; animation: event-in 0.35s cubic-bezier(.2,1.4,.4,1), event-pulse 1.4s ease-in-out 0.4s 3;
+}
+.event-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px; }
+.event-tag { background: #ff6b6b; color: #2a2238; border-radius: 6px; padding: 1px 6px; font-size: 11px; letter-spacing: .05em; }
+.event-line { margin: 6px 0 8px; font-size: 14px; line-height: 1.35; }
+.event-actions { display: flex; gap: 8px; }
+.event-actions .btn { flex: 1; padding: 6px 8px; }
+@keyframes event-in { from { transform: translate(-50%, -30px); opacity: 0; } }
+@keyframes event-pulse { 50% { box-shadow: 0 6px 0 #1b1530, 0 0 0 9px rgba(255, 107, 107, 0.35); } }

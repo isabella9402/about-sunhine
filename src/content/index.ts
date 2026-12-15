@@ -10,6 +10,11 @@ const missionModules = import.meta.glob<{ default: Mission }>('./missions/**/*.j
 export const MISSIONS: Record<string, Mission> = Object.fromEntries(
   Object.values(missionModules).map((m) => [m.default.id, m.default]),
 );
+// Sự kiện bất ngờ: cùng định dạng mission (day 0), bật ra ngẫu nhiên khi đang đi lại trong văn phòng
+const eventModules = import.meta.glob<{ default: Mission }>('./events/*.json', { eager: true });
+export const EVENTS: Record<string, Mission> = Object.fromEntries(Object.values(eventModules).map((m) => [m.default.id, m.default]));
+/** Mission thường hoặc sự kiện */
+export const missionById = (id: string): Mission | undefined => MISSIONS[id] ?? EVENTS[id];
 export const NPCS: Record<string, Npc> = Object.fromEntries((npcsJson as Npc[]).map((n) => [n.id, n]));
 // Từ vựng: vocab.json + mọi file trong content/vocab/*.json (mỗi stage có thể thêm file riêng)
 const vocabModules = import.meta.glob<{ default: VocabEntry[] }>('./vocab/*.json', { eager: true });

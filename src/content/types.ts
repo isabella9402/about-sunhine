@@ -42,6 +42,8 @@ export interface Mission {
   npc: string;
   location: string;
   requires?: string[];
+  /** sự kiện bất ngờ (day 0): stage cao nhất còn xuất hiện; stage = thấp nhất */
+  maxStage?: number;
   vocab: string[];
   xp: number;
   start: string;

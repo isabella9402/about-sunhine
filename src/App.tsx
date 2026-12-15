@@ -6,6 +6,7 @@ import TaskPanel from './ui/TaskPanel';
 import Notebook from './ui/Notebook';
 import Settings from './ui/Settings';
 import Inbox from './ui/Inbox';
+import EventTicker from './ui/EventTicker';
 import { CharacterScreen, EndOfDay, MorningEmail, TitleScreen, Tutorial } from './ui/Screens';
 import { useGame } from './store/gameStore';
 import { availableMissionFor, channelOf, missionsOfDay } from './systems/missions';
@@ -57,6 +58,7 @@ export default function App() {
       {screen === 'play' && (
         <>
           <Hud />
+          <EventTicker />
           {!dialogueOpen && panel === 'none' && (
             <div className="bottom-left">
               <TaskPanel compact />

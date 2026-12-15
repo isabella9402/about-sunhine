@@ -1,6 +1,6 @@
 import { VocabChip } from './WordCard';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { MISSIONS, NPCS } from '../content';
+import { NPCS, missionById } from '../content';
 import type { Choice } from '../content/types';
 import { useGame, type AnswerMode } from '../store/gameStore';
 import { gradeOf, guideLevelFor, levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL, STAGES_LABEL, resolveAnswerMode } from '../systems/progression';
@@ -136,7 +136,7 @@ interface Feedback extends Extra {
 }
 
 function MissionDialogue({ missionId }: { missionId: string }) {
-  const mission = MISSIONS[missionId];
+  const mission = missionById(missionId)!;
   const npc = NPCS[mission.npc];
   const nodes = useMemo(() => Object.fromEntries(mission.nodes.map((n) => [n.id, n])), [mission]);
   const guide = useGuide();

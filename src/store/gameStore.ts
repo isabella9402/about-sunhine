@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { PlayerProfile, RepKind } from '../content/types';
-import { DAYS, MISSIONS, STAGES } from '../content';
+import { DAYS, EVENTS, MISSIONS, STAGES, missionById } from '../content';
 import { SUBLEVELS, xpToReachLevel } from '../systems/progression';
 
 export type AnswerMode = 'pick' | 'speak' | 'write';
@@ -58,6 +58,8 @@ export interface GameState {
   dayStart?: DayStart;
   /** nhân vật người chơi tự tạo; null khi chưa tạo */
   profile: PlayerProfile | null;
+  eventDay: number;
+  eventsToday: number;
 
   // trạng thái tạm (không lưu)
   activeMission: string | null;
@@ -66,6 +68,8 @@ export interface GameState {
   nearNpc: string | null;
   panel: 'none' | 'tasks' | 'notebook' | 'settings' | 'inbox';
   toasts: { id: number; text: string; kind: 'xp' | 'level' | 'info' }[];
+  /** sự kiện bất ngờ đang chờ người chơi mở */
+  incoming: string | null;
 
   // actions
   setScreen: (s: Screen) => void;
@@ -87,6 +91,9 @@ export interface GameState {
   resetAll: () => void;
   /** Ghi lại tiến trình hiện tại làm mốc đầu ngày */
   markDayStart: () => void;
+  offerEvent: (id: string) => void;
+  acceptEvent: () => void;
+  dismissEvent: () => void;
 }
 
 const initial = {
@@ -102,6 +109,9 @@ const initial = {
   totals: { answers: 0, firstTry: 0, translations: 0 },
   dayStats: emptyDayStats(),
   settings: { guide: 'auto' as GuideSetting, slowSpeech: false, sound: true },
+  /** đã bật bao nhiêu sự kiện bất ngờ trong ngày eventDay */
+  eventDay: 0,
+  eventsToday: 0,
 };
 const initialDayStart = (): DayStart => takeDayStart(initial);
 
@@ -118,6 +128,10 @@ export const useGame = create<GameState>()(
       nearNpc: null,
       panel: 'none',
       toasts: [],
+      incoming: null,
+      offerEvent: (id) => set((s) => ({ incoming: id, eventsToday: s.eventDay === s.day ? s.eventsToday + 1 : 1, eventDay: s.day })),
+      acceptEvent: () => set((s) => (s.incoming ? { activeMission: s.incoming, incoming: null, panel: 'none' } : {})),
+      dismissEvent: () => set({ incoming: null }),
 
       setScreen: (screen) => set({ screen }),
       setProfile: (profile) => set({ profile }),
@@ -150,7 +164,8 @@ export const useGame = create<GameState>()(
         })),
 
       completeMission: (id, bonusXp) => {
-        const m = MISSIONS[id];
+        const m = missionById(id)!;
+        const isEvent = !!EVENTS[id];
         // đã xong rồi thì không cộng thưởng lần nữa (ví dụ bấm hai lần)
         if (get().completed.includes(id)) return;
         const promoted = m.kind === 'review' && get().stage === m.stage && m.stage < STAGES.length;
@@ -164,7 +179,7 @@ export const useGame = create<GameState>()(
             // Thăng chức: bắt đầu lại từ sub-level I của stage mới (XP dư của stage cũ không được cộng dồn)
             xp: promoted ? xpToReachLevel(m.stage * SUBLEVELS) : s.xp + bonusXp,
             dayStats: { ...s.dayStats, xp: s.dayStats.xp + bonusXp },
-            clock: Math.min(s.clock + 75, 17 * 60),
+            clock: Math.min(s.clock + (isEvent ? 20 : 75), 17 * 60),
             stage: promoted ? s.stage + 1 : s.stage,
           };
         });
@@ -248,6 +263,8 @@ export const useGame = create<GameState>()(
         totals: s.totals,
         dayStats: s.dayStats,
         settings: s.settings,
+        eventDay: s.eventDay,
+        eventsToday: s.eventsToday,
         dayStart: s.dayStart,
         profile: s.profile,
       }),

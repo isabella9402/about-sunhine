@@ -2,7 +2,7 @@
 // (đúng cho đúng bộ dữ liệu đang có; test sẽ đỏ nếu nội dung mới phá bất biến).
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
-import { DAYS, MISSIONS, NPCS, STAGES, VOCAB } from '../src/content';
+import { DAYS, EVENTS, MISSIONS, NPCS, STAGES, VOCAB } from '../src/content';
 import { NPC_LAYOUT } from '../src/game/map';
 import { channelOf, isMainLike, missionsOfDay } from '../src/systems/missions';
 import manifest from '../src/content/audio-manifest.json';
@@ -10,9 +10,11 @@ import voices from '../src/content/voices.json';
 import { audioKey } from '../src/speech/tts';
 
 const missions = Object.values(MISSIONS);
+/** mission thường + sự kiện bất ngờ: cùng luật hội thoại */
+const dialogues = [...missions, ...Object.values(EVENTS)];
 
 describe('mission dialogue graphs', () => {
-  for (const m of missions) {
+  for (const m of dialogues) {
     describe(m.id, () => {
       const nodes = new Map(m.nodes.map((n) => [n.id, n]));
 
@@ -100,7 +102,7 @@ describe('days and stages', () => {
     }
   });
   it('every vocab entry is taught by some mission (no orphan words)', () => {
-    const taught = new Set(missions.flatMap((m) => m.vocab));
+    const taught = new Set(dialogues.flatMap((m) => m.vocab));
     expect(Object.keys(VOCAB).filter((id) => !taught.has(id))).toEqual([]);
   });
 });
@@ -126,7 +128,7 @@ describe('voice clips', () => {
   const have = new Set(manifest as string[]);
   const npcVoice = voices.npc as Record<string, string>;
   const spoken: [string, string, string][] = [];
-  for (const m of missions)
+  for (const m of dialogues)
     for (const n of m.nodes) {
       spoken.push([npcVoice[m.npc], n.npcLine, `${m.id}/${n.id}`]);
       for (const c of n.choices ?? []) {
