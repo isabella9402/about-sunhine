@@ -13,7 +13,9 @@ import type { CharacterPalette } from '../content/types';
 import { useGame } from '../store/gameStore';
 import { npcStatus } from '../systems/missions';
 import { bus } from '../bus';
-import { OfficeFun } from './fun';
+import { OfficeFun, type Speaker } from './fun';
+import { OfficeLife } from './life';
+import { extraNames, hashString } from './funLogic';
 import { guideLevelFor } from '../systems/progression';
 
 const STEP_MS = 150;
@@ -44,6 +46,8 @@ export class OfficeScene extends Phaser.Scene {
   private playerLabel?: Phaser.GameObjects.Text;
   private extraSprites: Phaser.GameObjects.Sprite[] = [];
   private fun?: OfficeFun;
+  private life?: OfficeLife;
+  private pendingExtra: number | null = null;
   private addCharTex?: (key: string, pal: CharacterPalette) => void;
   private tile: P = { x: PLAYER_START.x, y: PLAYER_START.y };
   private dir: Dir = PLAYER_START.dir;
@@ -78,15 +82,13 @@ export class OfficeScene extends Phaser.Scene {
     this.syncSprite(this.player, this.tile);
     this.makePlayerLabel();
 
+    // tên ngẫu nhiên cho đồng nghiệp, cố định theo người chơi
+    const names = extraNames(hashString(useGame.getState().profile?.name ?? 'sunshine'), EXTRAS.length).map((x) => `${x.name} · ${x.role}`);
     this.fun = new OfficeFun(this, {
       grid: this.grid,
       speakers: () => [
-        ...[...this.npcs.values()].map((n) => ({
-          key: n.id,
-          sprite: n.sprite,
-          lift: (this.grid.counter[n.y + 1]?.[n.x] ? n.label.height + 1 : 0) + (n.marker.visible ? 13 : 0),
-        })),
-        ...this.extraSprites.map((sprite) => ({ key: 'extra', sprite, lift: 0 })),
+        ...[...this.npcs.keys()].map((id) => this.npcSpeaker(id)),
+        ...this.extraSprites.map((sprite, i) => ({ key: 'extra', sprite, lift: 0, name: names[i] })),
       ],
       playerTile: () => this.tile,
       blocked: () => this.isBlocked(),
@@ -97,6 +99,16 @@ export class OfficeScene extends Phaser.Scene {
       toast: (t) => useGame.getState().toast(t, 'info'),
     });
     this.fun.start();
+
+    this.life = new OfficeLife(this, {
+      npcs: () => [...this.npcs.values()],
+      extras: EXTRAS.map((e, i) => ({ sprite: this.extraSprites[i], homeDir: e.dir, seated: !e.walkTo, name: names[i] })),
+      npcSpeaker: (id) => this.npcSpeaker(id),
+      fun: this.fun,
+      playerTile: () => this.tile,
+      blocked: () => this.isBlocked(),
+    });
+    this.life.start();
 
     this.target = this.add.rectangle(0, 0, T - 2, T - 2).setStrokeStyle(1, 0xffd166).setOrigin(0, 0).setVisible(false);
     this.tweens.add({ targets: this.target, alpha: 0.3, yoyo: true, repeat: -1, duration: 400 });
@@ -280,6 +292,10 @@ export class OfficeScene extends Phaser.Scene {
       if (!e.walkTo) {
         const idle = () => {
           if (!sprite.active) return;
+          if (this.life?.isBusy(sprite)) {
+            this.time.delayedCall(2000, idle);
+            return;
+          }
           if (Math.random() < 0.3) {
             sprite.setFrame(`${Math.random() < 0.5 ? 'left' : 'right'}-0`);
             this.time.delayedCall(1200 + Math.random() * 1500, () => sprite.active && sprite.setFrame(`${e.dir}-0`));
@@ -456,6 +472,21 @@ export class OfficeScene extends Phaser.Scene {
       // chạm vào NPC (hoặc phần đầu nhân vật ở ô phía trên)
       const npcId = this.grid.npcAt.get(`${tx},${ty}`) ?? this.grid.npcAt.get(`${tx},${ty + 1}`);
       if (npcId) return this.goTalk(npcId);
+      // chạm vào đồng nghiệp: đi tới cạnh rồi bắt chuyện
+      const ex = this.life?.extraAt(tx, ty) ?? -1;
+      if (ex >= 0) {
+        const et = this.life!.tileOfExtra(ex);
+        if (Math.abs(et.x - this.tile.x) + Math.abs(et.y - this.tile.y) === 1) return this.chatExtra(ex);
+        const spots = Object.values(DELTA).map((d) => ({ x: et.x + d.x, y: et.y + d.y })).filter((q) => this.walkable(q.x, q.y));
+        const path = findPath(this.tile, spots, (x, y) => this.walkable(x, y), MAP_W, MAP_H);
+        if (path) {
+          this.path = path;
+          this.pendingNpc = null;
+          this.pendingExtra = ex;
+          this.showTarget(path.length ? path[path.length - 1] : null);
+        }
+        return;
+      }
       // chạm vào quầy có NPC phía sau
       if (this.grid.counter[ty]?.[tx]) {
         const behind = this.grid.npcAt.get(`${tx},${ty - 1}`);
@@ -467,6 +498,7 @@ export class OfficeScene extends Phaser.Scene {
       if (path) {
         this.path = path;
         this.pendingNpc = null;
+        this.pendingExtra = null;
         this.showTarget(goal);
       }
     }
@@ -513,12 +545,23 @@ export class OfficeScene extends Phaser.Scene {
     if (!path) return;
     this.path = path;
     this.pendingNpc = npcId;
+    this.pendingExtra = null;
     this.showTarget(path.length ? path[path.length - 1] : null);
   }
 
   private tryTalk() {
     const n = this.nearestNpc();
-    if (n) this.talkTo(n);
+    if (n) return this.talkTo(n);
+    // không có NPC: bắt chuyện với đồng nghiệp đứng/ngồi ngay cạnh
+    const e = this.life?.extraNear(this.tile) ?? -1;
+    if (e >= 0) this.chatExtra(e);
+  }
+
+  private chatExtra(i: number) {
+    const t = this.life!.tileOfExtra(i);
+    this.dir = dirBetween(this.tile, t);
+    this.player.setFrame(`${this.dir}-0`);
+    this.life!.talkToExtra(i, this.tile);
   }
 
   private talkTo(n: NpcObj) {
@@ -569,6 +612,11 @@ export class OfficeScene extends Phaser.Scene {
   }
 
   /** Bảng tên nhỏ trên đầu người chơi (nickname tự đặt) */
+  private npcSpeaker(id: string): Speaker {
+    const n = this.npcs.get(id)!;
+    return { key: n.id, sprite: n.sprite, lift: (this.grid.counter[n.y + 1]?.[n.x] ? n.label.height + 1 : 0) + (n.marker.visible ? 13 : 0) };
+  }
+
   private makePlayerLabel() {
     this.playerLabel?.destroy();
     const name = useGame.getState().profile?.name;
@@ -598,10 +646,12 @@ export class OfficeScene extends Phaser.Scene {
 
   update() {
     this.fun?.update();
+    this.life?.update();
     this.playerLabel?.setPosition(Math.round(this.player.x), Math.round(this.player.y - CHAR_H));
     if (this.isBlocked()) {
       this.path = [];
       this.pendingNpc = null;
+      this.pendingExtra = null;
       this.showTarget(null);
       return;
     }
@@ -611,6 +661,7 @@ export class OfficeScene extends Phaser.Scene {
     if (held) {
       this.path = [];
       this.pendingNpc = null;
+      this.pendingExtra = null;
       this.showTarget(null);
       this.step(held);
     } else if (this.path.length) {
@@ -621,6 +672,11 @@ export class OfficeScene extends Phaser.Scene {
       const n = this.npcs.get(this.pendingNpc)!;
       this.pendingNpc = null;
       if (this.canTalkFrom(this.tile, n)) this.talkTo(n);
+    } else if (this.pendingExtra !== null) {
+      const i = this.pendingExtra;
+      this.pendingExtra = null;
+      const t = this.life?.tileOfExtra(i);
+      if (t && Math.abs(t.x - this.tile.x) + Math.abs(t.y - this.tile.y) === 1) this.chatExtra(i);
     }
 
     if (!this.moving) {

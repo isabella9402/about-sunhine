@@ -1,0 +1,94 @@
+{
+  "id": "s2-d7-readme",
+  "stage": 2,
+  "day": 7,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Update the README",
+  "title_vi": "Cập nhật tài liệu README",
+  "npc": "rm",
+  "location": "open_space",
+  "requires": [
+    "s2-d7-api"
+  ],
+  "vocab": [
+    "documentation",
+    "readme",
+    "step-by-step",
+    "dependency"
+  ],
+  "xp": 35,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey, quick one 🙏 a new intern couldn't run the project yesterday. our README is out of date 😬 can you update the setup section? what will you add first?",
+      "npcLine_vi": "chào, việc nhanh thôi 🙏 hôm qua một bạn intern mới không chạy được project. README của mình cũ quá rồi 😬 bạn cập nhật phần setup giúp mình nhé? bạn sẽ thêm gì trước?",
+      "guide_vi": "README = file giới thiệu đầu tiên của một repository: dự án là gì, cài đặt thế nào. Documentation tốt giúp người mới tự làm được, không cần hỏi ai.",
+      "choices": [
+        {
+          "text": "I'll add step-by-step setup instructions, including the Node version and how to install the dependencies.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Rất cụ thể: hướng dẫn từng bước, phiên bản Node, cách cài dependency (thư viện phụ thuộc). Đúng thứ người mới cần!",
+          "next": "check"
+        },
+        {
+          "text": "I'll write \"just run it\".",
+          "score": 4,
+          "explain_vi": "\"Just run it\" chính là lý do bạn intern kia bị kẹt. 😅",
+          "better": "I'll add step-by-step setup instructions.",
+          "retry": true
+        },
+        {
+          "text": "I'll add some more information.",
+          "score": 12,
+          "explain_vi": "Đúng hướng nhưng mơ hồ: thông tin gì?",
+          "better": "I'll add step-by-step setup instructions and the list of dependencies.",
+          "next": "check"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "npcLine": "nice 👌 how will you make sure the steps actually work?",
+      "npcLine_vi": "hay đó 👌 bạn sẽ làm sao để chắc chắn các bước thật sự chạy được?",
+      "guide_vi": "Cách tốt nhất để kiểm tra documentation: làm theo nó trên một máy \"sạch\", hoặc nhờ người mới thử.",
+      "choices": [
+        {
+          "text": "I'll follow them on a clean machine, and then ask the new intern to try them too.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Kiểm tra trên máy sạch và nhờ đúng người dùng thật thử lại. Tư duy của một kỹ sư cẩn thận!",
+          "next": "end"
+        },
+        {
+          "text": "They will work. Trust me.",
+          "score": 6,
+          "explain_vi": "\"Trust me\" là câu nói nổi tiếng trước mỗi lần có bug. 😄 Hãy kiểm tra thật.",
+          "better": "I'll test the steps on a clean machine.",
+          "retry": true
+        },
+        {
+          "text": "I'll read them again carefully.",
+          "score": 14,
+          "explain_vi": "Đọc lại là tốt, nhưng chạy thử thật mới chắc chắn.",
+          "better": "I'll follow the steps on a clean machine to make sure they work.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "perfect 🙌 good documentation is a gift to your future self. trust me, past me left future me a lot of mysteries 🕵️",
+      "npcLine_vi": "hoàn hảo 🙌 tài liệu tốt là món quà cho chính bạn trong tương lai. tin mình đi, mình của quá khứ để lại cho mình của hiện tại cả đống bí ẩn 🕵️",
+      "guide_vi": "RM là mentor của bạn. Viết tài liệu rõ ràng là cách nhanh nhất để được đồng nghiệp quý mến.",
+      "end": true
+    }
+  ]
+}

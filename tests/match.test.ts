@@ -92,3 +92,44 @@ describe('writing coach', () => {
       for (const c of choices.filter((c) => c.retry)) expect(reviewWriting(c.text, choices, channel).grade, c.text).not.toBe('great');
   });
 });
+
+describe('writing coach: verbs that merely end in "-ed"', () => {
+  // Bug: "so we don't need another rollback" bị bắt lỗi "don't + quá khứ" và "sửa" thành "haven't need"
+  const choices = [{ text: 'We need a plan.', score: 25, explain_vi: '-' }];
+  const BASE_ED = ['need', 'feed', 'proceed', 'succeed', 'exceed', 'embed', 'speed', 'shred', 'bleed'];
+  const PAST = ['received', 'fixed', 'finished', 'deployed', 'merged', 'tested'];
+  const AUX = ["don't", 'do not', "didn't", "doesn't", 'did not', 'will', 'can', 'could', 'should', 'would', 'must'];
+
+  it('never flags or "corrects" an aux + base verb ending in -ed', () => {
+    fc.assert(
+      fc.property(fc.constantFrom(...AUX), fc.constantFrom(...BASE_ED), fc.constantFrom('We', 'They', 'You'), (aux, verb, who) => {
+        const t = `${who} ${aux} ${verb} another rollback.`;
+        const r = reviewWriting(t, choices, 'talk');
+        expect(r.corrected ?? t, t).toBe(t);
+        expect(r.cons.some((c) => /quá khứ|nguyên mẫu/.test(c)), t).toBe(false);
+      }),
+    );
+  });
+
+  it('still catches real past forms after an auxiliary', () => {
+    for (const aux of AUX)
+      for (const v of PAST) {
+        const r = reviewWriting(`We ${aux} ${v} the fix.`, choices, 'talk');
+        expect(r.cons.length, `${aux} ${v}`).toBeGreaterThan(0);
+      }
+  });
+});
+
+describe('writing coach: tone', () => {
+  const choices = [{ text: 'Could you send me the file?', score: 25, explain_vi: '-' }];
+  const rude = (t: string) => reviewWriting(t, choices, 'talk').cons.some((c) => c.includes('ra lệnh'));
+  // Bug: "RM will give me my first ticket today" bị chê là ra lệnh
+  it('"give me" inside a statement is not an order; at the start of a sentence it is', () => {
+    fc.assert(
+      fc.property(fc.constantFrom('RM', 'She', 'They', 'My mentor', 'Jin'), fc.constantFrom('will give me', 'can give me', 'gave me', 'might give me'), (who, v) => {
+        expect(rude(`${who} ${v} the file today.`)).toBe(false);
+      }),
+    );
+    for (const t of ['Give me the file.', 'OK. Give me the file.', 'Do it now.', 'Whatever, I will fix it.']) expect(rude(t), t).toBe(true);
+  });
+});

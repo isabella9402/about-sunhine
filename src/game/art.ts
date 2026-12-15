@@ -27,6 +27,7 @@ export function playerPalette(p?: PlayerProfile | null): CharacterPalette {
   return {
     skin: p.skin, hair: p.hair, shirt: p.shirt, hairStyle: p.hairStyle, glasses: p.glasses,
     pants: p.gender === 'female' ? '#3d3d5c' : '#2d2d44', skirt: p.gender === 'female',
+    accessory: p.accessory, accent: '#ffcf4a',
   };
 }
 
@@ -54,6 +55,54 @@ function mix(a: string, b: string, t: number) {
 }
 
 /** Vẽ một khung nhân vật chibi (đầu to) tại (ox, oy). Hướng phải = lật hướng trái. */
+/** Trang phục & phụ kiện đặc trưng (vẽ theo pha: thân hoặc đầu) */
+function signature(r: (x: number, y: number, w: number, h: number, col: string) => void, p: CharacterPalette, dir: Dir, phase: 'body' | 'head') {
+  const acc = p.accent ?? '#ffcf4a';
+  const accD = shade(acc, -40);
+  const ink = '#2a2238';
+  const shirtD = shade(p.shirt, -38);
+  if (phase === 'body') {
+    if (dir === 'down') {
+      if (p.outfit === 'suit') r(6, 10, 4, 3, '#f4f0e8'), r(5, 10, 1, 4, shirtD), r(10, 10, 1, 4, shirtD), r(7, 11, 2, 3, acc), r(7, 11, 2, 1, accD);
+      if (p.outfit === 'hoodie') r(5, 10, 6, 1, shirtD), r(6, 11, 1, 2, '#fffaf0'), r(9, 11, 1, 2, '#fffaf0'), r(6, 13, 4, 1, shirtD);
+      if (p.outfit === 'cardigan') r(7, 10, 2, 5, '#fffaf0'), r(6, 10, 1, 5, shirtD), r(9, 10, 1, 5, shirtD), r(8, 11, 1, 1, ink), r(8, 13, 1, 1, ink);
+      if (p.outfit === 'vest') r(3, 10, 1, 3, '#f4f0e8'), r(12, 10, 1, 3, '#f4f0e8'), r(7, 10, 2, 3, '#fffaf0'), r(6, 12, 1, 2, shirtD), r(9, 12, 1, 2, shirtD);
+      if (p.accessory === 'tie') r(7, 10, 2, 1, '#fffaf0'), r(7, 11, 2, 3, acc), r(7, 11, 2, 1, accD);
+      if (p.accessory === 'lanyard') r(5, 10, 1, 2, acc), r(10, 10, 1, 2, acc), r(6, 12, 4, 1, acc), r(7, 12, 2, 3, '#ffffff'), r(7, 12, 2, 1, accD);
+    } else if (dir === 'up') {
+      if (p.outfit === 'hoodie') r(5, 10, 6, 2, shirtD), r(6, 10, 4, 1, shade(p.shirt, -55));
+      if (p.outfit === 'suit') r(7, 10, 2, 5, shirtD);
+    } else {
+      if (p.outfit === 'suit' || p.accessory === 'tie') r(5, 11, 1, 3, acc);
+      if (p.outfit === 'hoodie') r(8, 10, 3, 2, shirtD);
+      if (p.accessory === 'lanyard') r(5, 12, 2, 2, '#ffffff'), r(5, 11, 2, 1, acc);
+      if (p.outfit === 'vest') r(7, 11, 2, 3, '#f4f0e8');
+    }
+    return;
+  }
+  // phase === 'head'
+  const side = dir === 'left';
+  switch (p.accessory) {
+    case 'headphones':
+      if (side) r(5, 0, 6, 1, ink), r(7, 4, 3, 4, ink), r(8, 5, 1, 2, acc);
+      else r(4, 0, 8, 1, ink), r(3, 1, 1, 3, ink), r(12, 1, 1, 3, ink), r(2, 4, 2, 4, ink), r(12, 4, 2, 4, ink), r(2, 5, 1, 2, acc), r(13, 5, 1, 2, acc);
+      break;
+    case 'beret':
+      if (side) r(3, 0, 9, 2, acc), r(2, 1, 2, 1, acc), r(4, 0, 4, 1, shade(acc, 30)), r(9, 0, 1, 1, accD);
+      else r(3, 0, 10, 2, acc), r(2, 1, 12, 1, acc), r(4, 0, 5, 1, shade(acc, 30)), r(10, 0, 1, 1, accD), r(2, 2, 12, 1, accD);
+      break;
+    case 'headband':
+      if (side) r(3, 3, 10, 1, acc);
+      else r(3, 3, 10, 1, acc), r(3, 3, 3, 1, shade(acc, 30));
+      break;
+    case 'headset':
+      if (side) r(8, 5, 2, 2, ink), r(4, 8, 4, 1, ink), r(3, 8, 1, 1, acc);
+      else if (dir === 'down') r(12, 5, 2, 2, ink), r(12, 7, 1, 1, ink), r(11, 8, 1, 1, ink), r(9, 8, 2, 1, ink), r(9, 8, 1, 1, acc);
+      else r(2, 5, 2, 2, ink);
+      break;
+  }
+}
+
 export function drawCharacter(c: Ctx, ox: number, oy: number, p: CharacterPalette, dir: Dir, step: 0 | 1 | 2) {
   if (dir === 'right') {
     c.save();
@@ -97,6 +146,7 @@ export function drawCharacter(c: Ctx, ox: number, oy: number, p: CharacterPalett
     const sw = step === 1 ? 1 : step === 2 ? -1 : 0;
     r(7 + sw, 11, 2, 3, shirtD);
     r(7 + sw, 14, 2, 1, p.skin);
+    signature(r, p, 'left', 'body');
     if (p.skirt) r(4, 14, 7, 2, p.pants), r(4, 16, 7, 1, pantsD), r(7 + sw, 14, 2, 1, p.skin);
     // đầu
     r(3, 4, 8, 5, p.skin);
@@ -122,6 +172,7 @@ export function drawCharacter(c: Ctx, ox: number, oy: number, p: CharacterPalett
     r(6, 8, 1, 1, blush);
     r(3, 8, 1, 1, skinD);
     if (p.glasses) r(3, 5, 4, 1, '#2d2640'), r(6, 6, 1, 1, '#2d2640');
+    signature(r, p, 'left', 'head');
     return;
   }
 
@@ -156,6 +207,7 @@ export function drawCharacter(c: Ctx, ox: number, oy: number, p: CharacterPalett
     r(7, 10, 2, 1, skinD);
     r(8, 12, 1, 1, shirtD);
   }
+  signature(r, p, dir, 'body');
 
   // đầu 10×10
   r(3, 4, 10, 5, p.skin);
@@ -179,6 +231,7 @@ export function drawCharacter(c: Ctx, ox: number, oy: number, p: CharacterPalett
     }
     r(2, 5, 1, 2, skinD);
     r(13, 5, 1, 2, skinD);
+    signature(r, p, 'up', 'head');
     return;
   }
 
@@ -200,20 +253,38 @@ export function drawCharacter(c: Ctx, ox: number, oy: number, p: CharacterPalett
   } else {
     r(5, 3, 3, 1, skinL);
   }
-  // mắt to kiểu chibi + điểm sáng
-  r(5, 6, 2, 2, eye);
-  r(9, 6, 2, 2, eye);
-  r(5, 6, 1, 1, '#ffffff');
-  r(9, 6, 1, 1, '#ffffff');
-  r(4, 8, 1, 1, blush);
-  r(11, 8, 1, 1, blush);
-  r(7, 8, 2, 1, mix(p.skin, '#6b2a2a', 0.55));
+  // mắt + miệng theo nét mặt đặc trưng
+  const lip = mix(p.skin, '#6b2a2a', 0.55);
+  const f = p.face;
+  if (f === 'smile' || f === 'grin') {
+    // mắt cười ^^
+    r(5, 7, 1, 1, eye), r(6, 6, 1, 1, eye);
+    r(9, 6, 1, 1, eye), r(10, 7, 1, 1, eye);
+  } else if (f === 'sleepy') {
+    r(5, 7, 2, 1, eye), r(9, 7, 2, 1, eye);
+    r(5, 6, 2, 1, skinD), r(9, 6, 2, 1, skinD);
+  } else {
+    // mắt to kiểu chibi + điểm sáng
+    r(5, 6, 2, 2, eye);
+    r(9, 6, 2, 2, eye);
+    r(5, 6, 1, 1, '#ffffff');
+    r(9, 6, 1, 1, '#ffffff');
+    if (f === 'stern' && !p.glasses) r(5, 5, 2, 1, hairD), r(9, 5, 2, 1, hairD);
+  }
+  if (f !== 'stern') r(4, 8, 1, 1, blush), r(11, 8, 1, 1, blush);
+  if (f === 'grin') r(6, 8, 4, 1, '#6b2a2a'), r(7, 9, 2, 1, '#ff8fab');
+  else if (f === 'boxy') r(6, 8, 4, 2, '#6b2a2a'), r(7, 8, 2, 1, '#ffffff');
+  else if (f === 'bunny') r(7, 8, 2, 1, lip), r(7, 9, 2, 1, '#ffffff');
+  else if (f === 'smile') r(6, 8, 4, 1, lip);
+  else if (f === 'stern') r(7, 8, 2, 1, shade(lip, -20));
+  else r(7, 8, 2, 1, lip);
   if (p.glasses) {
     r(4, 5, 8, 1, '#2d2640');
     r(4, 6, 1, 2, '#2d2640');
     r(11, 6, 1, 2, '#2d2640');
     r(7, 6, 2, 1, '#2d2640');
   }
+  signature(r, p, 'down', 'head');
 }
 
 /**

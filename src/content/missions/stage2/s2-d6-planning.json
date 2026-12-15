@@ -1,0 +1,90 @@
+{
+  "id": "s2-d6-planning",
+  "stage": 2,
+  "day": 6,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Sprint planning: estimate a user story",
+  "title_vi": "Sprint planning: ước lượng một user story",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "user-story",
+    "story-point",
+    "backlog",
+    "capacity"
+  ],
+  "xp": 35,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Welcome to your first sprint planning as a Fresher! Next story in the backlog: \"As a user, I want to reset my password by email.\" How many story points would you give it?",
+      "npcLine_vi": "Chào mừng đến buổi sprint planning đầu tiên với vai trò Fresher! Story tiếp theo trong backlog: \"Là người dùng, tôi muốn đặt lại mật khẩu qua email.\" Bạn cho nó bao nhiêu story point?",
+      "guide_vi": "Backlog = danh sách việc chờ làm. User story mô tả tính năng theo góc nhìn người dùng (\"As a user, I want...\"). Story point đo độ phức tạp, không phải số giờ. Khi ước lượng, hãy nêu con số kèm lý do.",
+      "choices": [
+        {
+          "text": "I'd say 5 points. We need a new email template, a secure token and a reset page.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đưa ra con số kèm lý do cụ thể: đây chính là cách team ước lượng. \"I'd say...\" = tôi nghĩ là..., lịch sự và tự tin.",
+          "next": "capacity"
+        },
+        {
+          "text": "Maybe 3? I'm not sure.",
+          "score": 12,
+          "explain_vi": "Có con số nhưng thiếu lý do. Hãy giải thích vì sao để cả team cùng thảo luận.",
+          "better": "I'd say 3 points, because we can reuse the existing email service.",
+          "next": "capacity"
+        },
+        {
+          "text": "100 points. Passwords are scary.",
+          "score": 4,
+          "explain_vi": "Vui đấy, nhưng ước lượng phải nghiêm túc và có căn cứ. 😄",
+          "better": "I'd say 5 points. We need an email template, a token and a reset page.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "capacity",
+      "npcLine": "Nice reasoning! Team capacity this sprint is 30 points and we're already at 27. Can we still take it?",
+      "npcLine_vi": "Lập luận hay đấy! Capacity (năng lực) của team sprint này là 30 điểm và mình đã nhận 27 rồi. Mình còn nhận thêm được không?",
+      "guide_vi": "Capacity = tổng số điểm team làm được trong một sprint. 27 + 5 = 32 > 30. Một Fresher giỏi dám nói thật thay vì nhận quá sức.",
+      "choices": [
+        {
+          "text": "Not really. 27 plus 5 is 32, which is over our capacity. Can we move it to the next sprint?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Dùng số liệu để nói \"không\" một cách lịch sự và đề xuất giải pháp. Tech Lead nào cũng thích câu trả lời này!",
+          "next": "end"
+        },
+        {
+          "text": "Sure, we can just work on the weekend!",
+          "score": 6,
+          "explain_vi": "Nhận quá sức (overcommit) là sai lầm kinh điển. Làm thêm cuối tuần không phải kế hoạch tốt.",
+          "better": "It's over our capacity. Can we move it to the next sprint?",
+          "retry": true
+        },
+        {
+          "text": "Hmm, maybe we can split it into two smaller stories?",
+          "score": 18,
+          "explain_vi": "Ý tưởng hay (split a story = chia nhỏ story)! Nhưng hãy nói rõ vấn đề capacity trước.",
+          "better": "27 plus 5 is over our capacity. Can we split it or move it to the next sprint?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Exactly! Moving it to the next sprint. You know what? You just saved us from another weekend of pizza and tears. 🍕😭 Good job!",
+      "npcLine_vi": "Chính xác! Chuyển nó sang sprint sau. Biết gì không? Bạn vừa cứu cả team khỏi một cuối tuần pizza và nước mắt. 🍕😭 Làm tốt lắm!",
+      "guide_vi": "Nói \"không\" có căn cứ là kỹ năng quan trọng. \"move something to the next sprint\" = dời sang sprint sau.",
+      "end": true
+    }
+  ]
+}

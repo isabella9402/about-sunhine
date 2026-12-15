@@ -59,3 +59,99 @@ describe('the office bug', () => {
     expect(bugStep(full, { x: 1, y: 1 })).toEqual({ x: 1, y: 1 });
   });
 });
+
+import { faceToward, neighborPairs } from '../src/game/funLogic';
+import { EXTRAS } from '../src/game/map';
+import banter from '../src/content/banter.json';
+import { NPCS } from '../src/content';
+import { NPC_LAYOUT } from '../src/game/map';
+
+describe('coworkers talking to each other', () => {
+  const pt = fc.record({ x: fc.integer({ min: 0, max: 39 }), y: fc.integer({ min: 0, max: 27 }) });
+
+  it('neighborPairs: same row, distinct seats, within reach, no duplicates or self-pairs', () => {
+    fc.assert(
+      fc.property(fc.array(pt, { maxLength: 20 }), fc.integer({ min: 1, max: 4 }), (seats, maxDx) => {
+        const ps = neighborPairs(seats, maxDx);
+        const keys = new Set<string>();
+        for (const [i, j] of ps) {
+          expect(i).toBeLessThan(j);
+          expect(seats[i].y).toBe(seats[j].y);
+          const dx = Math.abs(seats[i].x - seats[j].x);
+          expect(dx).toBeGreaterThan(0);
+          expect(dx).toBeLessThanOrEqual(maxDx);
+          expect(keys.has(`${i},${j}`)).toBe(false);
+          keys.add(`${i},${j}`);
+        }
+        // đầy đủ: mọi cặp thỏa điều kiện đều được liệt kê
+        let expected = 0;
+        for (let i = 0; i < seats.length; i++)
+          for (let j = i + 1; j < seats.length; j++)
+            if (seats[i].y === seats[j].y && seats[i].x !== seats[j].x && Math.abs(seats[i].x - seats[j].x) <= maxDx) expected++;
+        expect(ps.length).toBe(expected);
+      }),
+    );
+  });
+
+  it('the real office has coworkers who sit close enough to chat', () => {
+    const seated = EXTRAS.filter((e) => !e.walkTo);
+    expect(neighborPairs(seated).length).toBeGreaterThan(0);
+  });
+
+  it('faceToward points from a to b along the dominant axis (and is consistent both ways)', () => {
+    const opposite = { left: 'right', right: 'left', up: 'down', down: 'up' } as const;
+    fc.assert(
+      fc.property(pt, pt, (a, b) => {
+        fc.pre(a.x !== b.x || a.y !== b.y);
+        const d = faceToward(a, b);
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        if (d === 'right') expect(dx).toBeGreaterThan(0);
+        if (d === 'left') expect(dx).toBeLessThan(0);
+        if (d === 'down') expect(dy).toBeGreaterThan(0);
+        if (d === 'up') expect(dy).toBeLessThan(0);
+        if (Math.abs(dx) !== Math.abs(dy)) expect(faceToward(b, a)).toBe(opposite[d]);
+      }),
+    );
+  });
+
+  it('NPC skits: both NPCs exist on the map, lines alternate speakers and fit a bubble', () => {
+    for (const c of banter.npcChats) {
+      for (const id of [c.a, c.b]) {
+        expect(NPCS[id], id).toBeDefined();
+        expect(NPC_LAYOUT.some((n) => n.id === id), id).toBe(true);
+      }
+      expect(c.lines.length).toBeGreaterThanOrEqual(2);
+      c.lines.forEach((l, k) => {
+        expect(l.who).toBe(k % 2 ? 'b' : 'a');
+        expect(l.en.length).toBeLessThanOrEqual(80);
+        expect(l.vi.length).toBeGreaterThan(0);
+      });
+    }
+    for (const chat of banter.chats) {
+      expect(chat).toHaveLength(2);
+      for (const l of chat) expect(l.en.length).toBeLessThanOrEqual(80);
+    }
+  });
+});
+
+import { EXTRA_NAMES, extraNames } from '../src/game/funLogic';
+import { NPCS as ALL_NPCS } from '../src/content';
+
+describe('random coworker names', () => {
+  it('names are unique, deterministic per seed, and never clash with a main character', () => {
+    const main = new Set(Object.values(ALL_NPCS).map((n) => n.name.toLowerCase()));
+    fc.assert(
+      fc.property(fc.integer(), fc.integer({ min: 0, max: 80 }), (seed, n) => {
+        const a = extraNames(seed, n);
+        expect(a).toHaveLength(n);
+        expect(new Set(a.map((x) => x.name)).size).toBe(n);
+        expect(extraNames(seed, n)).toEqual(a);
+        for (const x of a) expect(main.has(x.name.toLowerCase())).toBe(false);
+      }),
+    );
+  });
+  it('the office has enough names for everyone', () => {
+    expect(EXTRA_NAMES.length).toBeGreaterThanOrEqual(EXTRAS.length);
+  });
+});

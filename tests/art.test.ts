@@ -47,22 +47,29 @@ describe('art stays inside its canvas (exhaustive)', () => {
       expect(outside(r.boxes, art.w, art.h)).toEqual([]);
     });
 
-  it('every character look × direction × step stays inside its 16×20 frame (all 240 shapes)', () => {
-    // hình dạng chỉ phụ thuộc vào kiểu tóc/kính/váy/hướng/bước, không phụ thuộc màu → 5·2·2·4·3 trường hợp
+  it('every character look × outfit × accessory × face × direction × step stays inside its 16×20 frame', () => {
+    // hình dạng không phụ thuộc màu → vét cạn mọi tổ hợp hình dạng
     const styles: CharacterPalette['hairStyle'][] = ['short', 'long', 'bun', 'bald', 'spiky'];
+    const outfits: CharacterPalette['outfit'][] = [undefined, 'suit', 'hoodie', 'cardigan', 'vest'];
+    const accs: CharacterPalette['accessory'][] = [undefined, 'tie', 'headphones', 'beret', 'headband', 'lanyard', 'headset'];
+    const faces: CharacterPalette['face'][] = [undefined, 'smile', 'sleepy', 'boxy', 'bunny', 'grin', 'stern'];
     let n = 0;
     for (const hairStyle of styles)
       for (const glasses of [false, true])
         for (const skirt of [false, true])
-          for (const dir of DIRS)
-            for (const step of [0, 1, 2] as const) {
-              const r = recorder();
-              const p: CharacterPalette = { skin: '#f1c27d', hair: '#1a1a1a', shirt: '#5b6ee1', pants: '#2d2d44', hairStyle, glasses, skirt };
-              drawCharacter(r.ctx, 0, 0, p, dir, step);
-              expect(outside(r.boxes, CHAR_W, CHAR_H), `${hairStyle} g${glasses} s${skirt} ${dir} ${step}`).toEqual([]);
-              n++;
-            }
-    expect(n).toBe(240);
+          for (const outfit of outfits)
+            for (const accessory of accs)
+              for (const face of faces)
+                for (const dir of DIRS)
+                  for (const step of [0, 1, 2] as const) {
+                    const r = recorder();
+                    const p: CharacterPalette = { skin: '#f1c27d', hair: '#1a1a1a', shirt: '#5b6ee1', pants: '#2d2d44', hairStyle, glasses, skirt, outfit, accessory, face, accent: '#ffcf4a' };
+                    drawCharacter(r.ctx, 0, 0, p, dir, step);
+                    const bad = outside(r.boxes, CHAR_W, CHAR_H);
+                    if (bad.length) expect(bad, `${hairStyle} g${glasses} s${skirt} ${outfit} ${accessory} ${face} ${dir} ${step}`).toEqual([]);
+                    n++;
+                  }
+    expect(n).toBe(5 * 2 * 2 * 5 * 7 * 7 * 4 * 3);
   });
 
   it(`every floor tile of the ${MAP_W}×${MAP_H} map stays inside its 16×16 cell`, () => {

@@ -1,0 +1,91 @@
+{
+  "id": "s2-d7-api",
+  "stage": 2,
+  "day": 7,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Connect the frontend to an API",
+  "title_vi": "Kết nối frontend với API",
+  "npc": "jungkook",
+  "location": "open_space",
+  "vocab": [
+    "api",
+    "endpoint",
+    "request",
+    "response",
+    "status-code"
+  ],
+  "xp": 35,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning! The reset-password API is ready. The endpoint is POST /api/password-reset. Your frontend sends a request with the email. What do you want to ask me before you start?",
+      "npcLine_vi": "Chào buổi sáng! API đặt lại mật khẩu xong rồi. Endpoint là POST /api/password-reset. Frontend của em gửi request kèm email. Em muốn hỏi anh gì trước khi bắt đầu?",
+      "guide_vi": "API = cổng giao tiếp giữa frontend và backend. Endpoint = địa chỉ cụ thể của API. Request = yêu cầu gửi đi, response = phản hồi nhận về. Trước khi tích hợp, hỏi về định dạng response và lỗi.",
+      "choices": [
+        {
+          "text": "What does the response look like, and which status codes should I handle?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Câu hỏi của dân chuyên: hỏi định dạng response và các status code (200, 400, 429...). Tiết kiệm cả tiếng debug!",
+          "next": "codes"
+        },
+        {
+          "text": "Where is the API?",
+          "score": 10,
+          "explain_vi": "Jungkook vừa nói endpoint rồi. Hãy lắng nghe kỹ và hỏi điều chưa biết.",
+          "better": "What does the response look like, and which status codes should I handle?",
+          "next": "codes"
+        },
+        {
+          "text": "Can you just do the frontend too?",
+          "score": 4,
+          "explain_vi": "Đẩy việc cho đồng nghiệp không phải là câu hỏi hay. 😅",
+          "better": "What does the response look like?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "codes",
+      "npcLine": "Good question! 200 means the email was sent. 429 means \"too many requests\": the user tried more than 5 times. What will you show the user for a 429?",
+      "npcLine_vi": "Hỏi hay! 200 nghĩa là email đã được gửi. 429 nghĩa là \"quá nhiều request\": người dùng thử quá 5 lần. Với 429, em sẽ hiện gì cho người dùng?",
+      "guide_vi": "Status code là mã trạng thái HTTP: 2xx thành công, 4xx lỗi phía client, 5xx lỗi server. Thông báo lỗi nên thân thiện và chỉ ra người dùng cần làm gì.",
+      "choices": [
+        {
+          "text": "Something friendly, like \"Too many attempts. Please try again in 15 minutes.\"",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thông báo rõ ràng, lịch sự, cho biết phải làm gì tiếp theo. UX chuẩn!",
+          "next": "end"
+        },
+        {
+          "text": "\"Error 429\".",
+          "score": 8,
+          "explain_vi": "Người dùng bình thường không hiểu \"429\" là gì. Hãy viết bằng ngôn ngữ của họ.",
+          "better": "Too many attempts. Please try again in 15 minutes.",
+          "next": "end"
+        },
+        {
+          "text": "\"STOP CLICKING!!!\"",
+          "score": 4,
+          "explain_vi": "Hét vào mặt người dùng không phải là UX tốt. 😂",
+          "better": "Too many attempts. Please try again later.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect. Way better than my version. Mine said \"Calm down, human.\" ...Jimin made me change it.",
+      "npcLine_vi": "Hoàn hảo. Hay hơn phiên bản của anh nhiều. Bản của anh ghi \"Bình tĩnh nào, con người.\" ...Jimin bắt anh sửa rồi.",
+      "guide_vi": "Backend và frontend phải thống nhất về request, response và status code. Hỏi sớm = ít bug hơn.",
+      "end": true
+    }
+  ]
+}

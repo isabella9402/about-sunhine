@@ -1,0 +1,89 @@
+{
+  "id": "s2-d7-testcase",
+  "stage": 2,
+  "day": 7,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Write a test case with QA",
+  "title_vi": "Viết test case cùng QA",
+  "npc": "v",
+  "location": "open_space",
+  "vocab": [
+    "test-case",
+    "expected-result",
+    "actual-result"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hello, new Fresher. I'm writing test cases for your password reset. Test case 1: the user enters a valid email. What is the expected result?",
+      "npcLine_vi": "Chào Fresher mới. Anh đang viết test case cho tính năng đặt lại mật khẩu của em. Test case 1: người dùng nhập email hợp lệ. Expected result (kết quả mong đợi) là gì?",
+      "guide_vi": "Test case = kịch bản kiểm thử: các bước, expected result (kết quả mong đợi) và actual result (kết quả thực tế). Expected result phải cụ thể, kiểm tra được.",
+      "choices": [
+        {
+          "text": "The user sees a success message and gets a reset email within 1 minute.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cụ thể, đo được, khớp với acceptance criteria. V gật gù hài lòng.",
+          "next": "weird"
+        },
+        {
+          "text": "It works.",
+          "score": 6,
+          "explain_vi": "\"It works\" không phải expected result. Cái gì xảy ra, khi nào?",
+          "better": "The user sees a success message and gets a reset email within 1 minute.",
+          "retry": true
+        },
+        {
+          "text": "An email is sent.",
+          "score": 14,
+          "explain_vi": "Đúng nhưng thiếu: người dùng thấy gì? Trong bao lâu?",
+          "better": "The user sees a success message and gets a reset email within 1 minute.",
+          "next": "weird"
+        }
+      ]
+    },
+    {
+      "id": "weird",
+      "npcLine": "Good. Test case 2: I typed 500 emojis in the email field. The actual result: the page turned purple and my computer started singing. Is that a bug?",
+      "npcLine_vi": "Tốt. Test case 2: anh gõ 500 emoji vào ô email. Actual result (kết quả thực tế): trang chuyển màu tím và máy tính của anh bắt đầu hát. Đó có phải bug không?",
+      "guide_vi": "Khi actual result khác expected result, đó là bug. Đừng chối, hãy ghi nhận và hỏi thêm thông tin để tái hiện (reproduce).",
+      "choices": [
+        {
+          "text": "Yes, that's a bug. Could you share the exact steps so I can reproduce it?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận lỗi thẳng thắn và xin các bước để reproduce. QA và Dev hợp tác đẹp!",
+          "next": "end"
+        },
+        {
+          "text": "That's not a bug, that's a feature.",
+          "score": 8,
+          "explain_vi": "Câu đùa kinh điển, nhưng nếu nói thật thì QA sẽ không vui đâu. 😄",
+          "better": "Yes, that's a bug. Could you share the exact steps?",
+          "next": "end"
+        },
+        {
+          "text": "Why would anyone type 500 emojis?!",
+          "score": 5,
+          "explain_vi": "Người dùng sẽ làm mọi thứ. Đó là việc của QA: nghĩ như người dùng \"lạ\" nhất.",
+          "better": "Yes, that's a bug. Could you share the steps to reproduce it?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Steps are in the ticket. I named this bug \"Barney\" because it's purple. Barney will be very happy to meet you.",
+      "npcLine_vi": "Các bước có trong ticket rồi. Anh đặt tên con bug này là \"Barney\" vì nó màu tím. Barney sẽ rất vui khi được gặp em.",
+      "guide_vi": "V là QA Engineer, có thói quen đặt tên cho mọi con bug. Đừng thắc mắc, cứ chấp nhận thôi. 🐛",
+      "end": true
+    }
+  ]
+}

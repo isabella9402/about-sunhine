@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
-import { STAGES } from '../src/content';
+import { MISSIONS, STAGES } from '../src/content';
 import {
   SPEAK_UNLOCK_LEVEL, SUBLEVELS, WRITE_UNLOCK_LEVEL, gradeOf, guideLevelFor, levelFromXp, resolveAnswerMode, xpForLevel, xpToReachLevel,
 } from '../src/systems/progression';
@@ -67,4 +67,29 @@ describe('resolveAnswerMode', () => {
   it('unlocks are ordered: speaking before writing', () => {
     expect(SPEAK_UNLOCK_LEVEL).toBeLessThan(WRITE_UNLOCK_LEVEL);
   });
+});
+
+describe('XP balance per stage', () => {
+  // điểm tối đa đi được trong đồ thị hội thoại (chỉ cạnh không-retry; đồ thị không có chu trình)
+  const bestPath = (m: (typeof MISSIONS)[string]) => {
+    const nodes = new Map(m.nodes.map((n) => [n.id, n]));
+    const memo = new Map<string, number>();
+    const go = (id: string): number => {
+      if (memo.has(id)) return memo.get(id)!;
+      const n = nodes.get(id)!;
+      const v = Math.max(0, ...(n.choices ?? []).filter((c) => !c.retry).map((c) => c.score + go(c.next!)));
+      memo.set(id, v);
+      return v;
+    };
+    return go(m.start);
+  };
+  const stages = [...new Set(Object.values(MISSIONS).map((m) => m.stage))];
+
+  for (const s of stages)
+    it(`stage ${s}: perfect play before the review reaches the "ready for review" level`, () => {
+      const ms = Object.values(MISSIONS).filter((m) => m.stage === s && m.kind !== 'review');
+      const earned = ms.reduce((sum, m) => sum + m.xp + bestPath(m), 0);
+      const needed = xpToReachLevel(s * SUBLEVELS - 1) - xpToReachLevel((s - 1) * SUBLEVELS);
+      expect(earned, `stage ${s}: ${earned} XP available, ${needed} needed`).toBeGreaterThanOrEqual(needed);
+    });
 });

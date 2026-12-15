@@ -69,6 +69,13 @@ const STYLES: Record<PlayerProfile['gender'], { id: PlayerProfile['hairStyle']; 
     { id: 'short', vi: 'Ngắn' },
   ],
 };
+const ACCESSORIES: { id: PlayerProfile['accessory']; vi: string }[] = [
+  { id: undefined, vi: 'Không' },
+  { id: 'headphones', vi: 'Tai nghe' },
+  { id: 'beret', vi: 'Mũ beret' },
+  { id: 'headband', vi: 'Băng đô' },
+  { id: 'tie', vi: 'Cà vạt' },
+];
 export const NAME_MAX = 14;
 /** Nickname hợp lệ: bỏ khoảng trắng thừa, tối đa NAME_MAX ký tự */
 export const cleanName = (n: string) => n.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
@@ -153,6 +160,16 @@ export function CharacterScreen() {
             {swatches('skin', SKINS, 'Màu da')}
             {swatches('hair', HAIRS, 'Màu tóc')}
             {swatches('shirt', SHIRTS, 'Màu áo')}
+            <div className="cc-row">
+              <span className="cc-label">Phụ kiện</span>
+              <div className="seg" role="radiogroup" aria-label="Phụ kiện">
+                {ACCESSORIES.map((a) => (
+                  <button key={a.vi} role="radio" aria-checked={p.accessory === a.id} className={p.accessory === a.id ? 'on' : ''} onClick={() => set({ accessory: a.id })}>
+                    {a.vi}
+                  </button>
+                ))}
+              </div>
+            </div>
             <label className="cc-row cc-check">
               <span className="cc-label">Kính</span>
               <input type="checkbox" checked={p.glasses} onChange={(e) => set({ glasses: e.target.checked })} />

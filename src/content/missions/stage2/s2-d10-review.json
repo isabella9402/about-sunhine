@@ -1,0 +1,92 @@
+{
+  "id": "s2-d10-review",
+  "stage": 2,
+  "day": 10,
+  "kind": "review",
+  "type": "conversation",
+  "title": "Performance Review: Fresher",
+  "title_vi": "Đánh giá năng lực: Fresher",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [
+    "s2-d10-retro"
+  ],
+  "vocab": [
+    "ownership",
+    "junior-developer",
+    "confident"
+  ],
+  "xp": 70,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Welcome to your Fresher performance review! You've done a lot this sprint. What are you most proud of?",
+      "npcLine_vi": "Chào mừng đến buổi đánh giá năng lực Fresher! Sprint này em đã làm rất nhiều việc. Em tự hào nhất về điều gì?",
+      "guide_vi": "Kể thành tích bằng ví dụ cụ thể và kết quả. Dùng \"I\" cho phần việc của mình, \"we\" khi nói về team.",
+      "choices": [
+        {
+          "text": "I'm proud of how I handled the incident. I helped with the rollback and wrote the status update for the client.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Cụ thể, có hành động và kết quả. Thể hiện rõ ownership (tinh thần trách nhiệm) với công việc.",
+          "next": "grow"
+        },
+        {
+          "text": "Everything. I'm perfect.",
+          "score": 6,
+          "explain_vi": "Tự tin là tốt, nhưng đây hơi quá. 😄 Hãy kể một ví dụ cụ thể.",
+          "better": "I'm proud of how I handled the incident and the status update.",
+          "retry": true
+        },
+        {
+          "text": "I did some tickets.",
+          "score": 10,
+          "explain_vi": "Khiêm tốn quá! Hãy nói rõ bạn đã làm được gì.",
+          "better": "I'm proud of how I helped with the incident and kept the client updated.",
+          "next": "grow"
+        }
+      ]
+    },
+    {
+      "id": "grow",
+      "npcLine": "That's impressive! As a Junior Developer, you'll own features from start to finish. What do you want to improve?",
+      "npcLine_vi": "Ấn tượng đấy! Là Junior Developer, em sẽ phụ trách tính năng từ đầu đến cuối. Em muốn cải thiện điều gì?",
+      "guide_vi": "Nói điểm cần cải thiện một cách tích cực, kèm kế hoạch cụ thể. Đây là dấu hiệu của sự trưởng thành.",
+      "choices": [
+        {
+          "text": "I want to be more confident in client calls, so I'll prepare questions before each meeting.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Thật lòng, cụ thể, có kế hoạch hành động. Câu trả lời hoàn hảo cho một buổi review.",
+          "next": "end"
+        },
+        {
+          "text": "Nothing. I'm already great.",
+          "score": 5,
+          "explain_vi": "Ai cũng có thứ để học thêm, kể cả Jin \"worldwide handsome\".",
+          "better": "I want to be more confident in client calls.",
+          "retry": true
+        },
+        {
+          "text": "My English, maybe.",
+          "score": 15,
+          "explain_vi": "Thật lòng! Thêm kế hoạch cụ thể sẽ thuyết phục hơn.",
+          "better": "I want to improve my English, so I'll practice speaking in every stand-up.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Congratulations! 🎉 You are now a Junior Developer! Your own features, your own tickets, and... your own coffee mug. Mr. Bank picked it himself. It says \"Junior Dev. Don't break prod.\"",
+      "npcLine_vi": "Chúc mừng! 🎉 Em đã chính thức là Junior Developer! Tính năng của riêng em, ticket của riêng em, và... cốc cà phê của riêng em. Anh Bank tự tay chọn đấy. Trên cốc ghi \"Junior Dev. Đừng làm sập prod.\"",
+      "guide_vi": "Prod = production, môi trường thật mà khách hàng đang dùng. Chúc mừng bạn đã lên Stage 3!",
+      "end": true
+    }
+  ]
+}

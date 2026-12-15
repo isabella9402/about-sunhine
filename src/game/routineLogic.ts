@@ -1,0 +1,94 @@
+// Lịch sinh hoạt của đồng nghiệp: các "điểm đến" trong văn phòng (máy nước, máy in, pantry…)
+// và cách chọn việc tiếp theo. Tách khỏi Phaser để kiểm thử được.
+import type { Dir } from './art';
+import { DELTA, walkable, type Grid } from './grid';
+import type { PropPlacement } from './map';
+import { findPath, type P } from './pathfinding';
+
+export type PoiKind = 'water' | 'printer' | 'coffee' | 'snack' | 'arcade' | 'pingpong' | 'books' | 'rest';
+
+export const POI_ART: Record<string, PoiKind> = {
+  waterCooler: 'water',
+  printer: 'printer',
+  coffeeCounter: 'coffee',
+  vending: 'snack',
+  fridge: 'snack',
+  arcade: 'arcade',
+  pingpong: 'pingpong',
+  bookshelf: 'books',
+  sofa: 'rest',
+  beanbagPink: 'rest',
+  beanbagBlue: 'rest',
+  beanbagYellow: 'rest',
+};
+
+export interface Poi {
+  kind: PoiKind;
+  /** ô đứng */
+  tile: P;
+  /** hướng nhìn vào đồ vật */
+  face: Dir;
+}
+
+/** Phòng CEO là chỗ riêng: đồng nghiệp không tự đi vào */
+export const isPrivate = (t: P) => t.x >= 32 && t.y <= 9;
+
+/** Mọi ô đứng cạnh một đồ vật "có việc để làm" */
+export function officePois(props: PropPlacement[], g: Grid): Poi[] {
+  const out: Poi[] = [];
+  const seen = new Set<string>();
+  for (const p of props) {
+    const kind = POI_ART[p.art];
+    if (!kind) continue;
+    for (let dy = 0; dy < (p.fh ?? 1); dy++)
+      for (let dx = 0; dx < (p.fw ?? 1); dx++)
+        for (const [dir, d] of Object.entries(DELTA) as [Dir, P][]) {
+          const t = { x: p.x + dx - d.x, y: p.y + dy - d.y };
+          const k = `${t.x},${t.y}`;
+          if (seen.has(k) || !walkable(g, t.x, t.y) || isPrivate(t)) continue;
+          seen.add(k);
+          out.push({ kind, tile: t, face: dir });
+        }
+  }
+  return out;
+}
+
+/** Ô lối đi kề chỗ ngồi để đứng dậy (ưu tiên phía sau lưng, tức là ngược hướng nhìn bàn) */
+export function exitOf(seat: P, face: Dir, g: Grid): P | null {
+  const back = DELTA[face];
+  const order: P[] = [{ x: -back.x, y: -back.y }, { x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
+  for (const d of order) {
+    const t = { x: seat.x + d.x, y: seat.y + d.y };
+    if (walkable(g, t.x, t.y) && !isPrivate(t)) return t;
+  }
+  return null;
+}
+
+export type Plan = { kind: 'poi'; poi: Poi } | { kind: 'visit'; who: number };
+
+/**
+ * Chọn việc tiếp theo cho đồng nghiệp `me`: đi tới một điểm đến chưa ai đứng,
+ * hoặc ghé bàn một đồng nghiệp khác đang ngồi để hỏi chuyện.
+ */
+export function choosePlan(
+  rng: () => number,
+  me: number,
+  pois: Poi[],
+  taken: Set<string>,
+  visitable: number[],
+): Plan | null {
+  const free = pois.filter((p) => !taken.has(`${p.tile.x},${p.tile.y}`));
+  const others = visitable.filter((i) => i !== me);
+  if (others.length && (rng() < 0.3 || !free.length)) return { kind: 'visit', who: others[Math.floor(rng() * others.length)] };
+  if (!free.length) return null;
+  // chọn loại trước rồi mới chọn chỗ, để máy nước (nhiều ô) không át máy in (ít ô)
+  const kinds = [...new Set(free.map((p) => p.kind))];
+  const kind = kinds[Math.floor(rng() * kinds.length)];
+  const spots = free.filter((p) => p.kind === kind);
+  return { kind: 'poi', poi: spots[Math.floor(rng() * spots.length)] };
+}
+
+/** Đường đi trên lưới (không tính ô xuất phát), tránh các ô `avoid` */
+export function routeTo(from: P, goals: P[], g: Grid, avoid: Set<string> = new Set()): P[] | null {
+  return findPath(from, goals, (x, y) => walkable(g, x, y) && !avoid.has(`${x},${y}`), g.w, g.h);
+}

@@ -1,0 +1,96 @@
+{
+  "id": "s2-d9-follow-up",
+  "stage": 2,
+  "day": 9,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Recap needed: client call about the profile page",
+  "title": "Send the meeting follow-up",
+  "title_vi": "Gửi email tổng kết sau cuộc họp",
+  "npc": "copter",
+  "location": "open_space",
+  "requires": [
+    "s2-d9-client-call"
+  ],
+  "vocab": [
+    "follow-up",
+    "recap",
+    "action-item",
+    "deadline"
+  ],
+  "xp": 35,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nMr. Bank asked me to make sure the client gets a follow-up email after today's call. Could you send me a short recap first? I'll check it before it goes out. I always check everything twice.\nThanks,\nCopter\nPersonal Assistant to the CEO",
+      "npcLine_vi": "Chào bạn, anh Bank nhờ mình đảm bảo khách hàng nhận được email follow-up sau cuộc gọi hôm nay. Bạn gửi mình một bản tóm tắt ngắn trước nhé? Mình sẽ kiểm tra trước khi gửi đi. Mình luôn kiểm tra mọi thứ hai lần. Cảm ơn, Copter, Thư ký riêng của CEO",
+      "guide_vi": "Follow-up email = email gửi sau cuộc họp. Recap = tóm tắt. Một recap tốt có: những gì đã thống nhất và action items (việc cần làm) kèm người phụ trách và deadline.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nHere's the recap: we agreed to build photo upload with cropping (max 5 MB) this sprint. Filters and stickers will be estimated separately.\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Rõ ràng, có số liệu cụ thể, nói rõ cái gì trong scope và cái gì để sau. Copter đọc hai lần và vẫn thấy chuẩn!",
+          "next": "actions"
+        },
+        {
+          "text": "Hi Copter, the meeting was good. The client was happy. Thanks!",
+          "score": 8,
+          "explain_vi": "Thân thiện nhưng không có thông tin gì: đã thống nhất điều gì?",
+          "better": "Here's the recap: we agreed to build photo upload with cropping this sprint.",
+          "retry": true
+        },
+        {
+          "text": "Hi Copter, we talked about photos, filters, stickers and an AI.",
+          "score": 12,
+          "explain_vi": "Liệt kê chủ đề nhưng không nói rõ quyết định. Khách có thể hiểu là sẽ làm tất cả!",
+          "better": "We agreed to build photo upload with cropping. Filters and stickers will be estimated separately.",
+          "next": "actions"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "npcLine": "Thank you. I read it twice. One thing is missing: the action items. Who does what, and by when?",
+      "npcLine_vi": "Cảm ơn bạn. Mình đọc hai lần rồi. Thiếu một thứ: action items. Ai làm gì, và hạn khi nào?",
+      "guide_vi": "Action item = việc cụ thể cần làm. Công thức: [Người] + [việc] + [deadline].",
+      "choices": [
+        {
+          "text": "Action items: I'll send the upload design by Wednesday, and RM will share the estimate for filters by Friday.",
+          "score": 25,
+          "rep": {
+            "client": 2,
+            "boss": 1
+          },
+          "explain_vi": "Hoàn hảo: người phụ trách, việc cụ thể, deadline rõ ràng. Không ai có thể hiểu nhầm.",
+          "next": "end"
+        },
+        {
+          "text": "We will do things soon.",
+          "score": 4,
+          "explain_vi": "Ai? Việc gì? \"Soon\" là khi nào? Copter không thể chấp nhận điều này. 😅",
+          "better": "I'll send the upload design by Wednesday, and RM will share the estimate by Friday.",
+          "retry": true
+        },
+        {
+          "text": "I'll send the design. RM will do the estimate.",
+          "score": 15,
+          "explain_vi": "Có người và việc, nhưng thiếu deadline.",
+          "better": "I'll send the design by Wednesday, and RM will share the estimate by Friday.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect. Clear owners, clear deadlines. I'll send it to the client now and copy Mr. Bank. ...He likes it when people are this organized. So do I.",
+      "npcLine_vi": "Hoàn hảo. Người phụ trách rõ, deadline rõ. Mình sẽ gửi cho khách hàng ngay và CC anh Bank. ...Anh ấy thích những người ngăn nắp như vậy. Mình cũng thế.",
+      "guide_vi": "\"copy someone\" (CC) = gửi kèm một bản cho người đó. Copter cực kỳ tỉ mỉ, nên email của bạn phải chuẩn từng chữ.",
+      "end": true
+    }
+  ]
+}

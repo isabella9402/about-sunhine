@@ -1,0 +1,122 @@
+{
+  "id": "s2-d8-ceo-brief",
+  "stage": 2,
+  "day": 8,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Brief the CEO on the incident",
+  "title_vi": "Báo cáo sự cố cho CEO",
+  "npc": "bank",
+  "location": "ceo_office",
+  "requires": [
+    "s2-d8-incident"
+  ],
+  "vocab": [
+    "postmortem",
+    "prevent",
+    "lesson-learned"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Sit. ...You were in the incident this morning. Tell me in one sentence what happened. One. I'm counting.",
+      "npcLine_vi": "Ngồi đi. ...Em có mặt trong sự cố sáng nay. Kể cho anh trong một câu chuyện gì đã xảy ra. Một câu. Anh đang đếm đấy.",
+      "guide_vi": "Bank là CEO, thích ngắn gọn, thẳng vào vấn đề. Báo cáo với sếp: nói kết quả trước, chi tiết sau.",
+      "choices": [
+        {
+          "text": "A config file was deleted, login was down for 20 minutes, and we rolled back quickly.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Một câu, đủ ba ý: nguyên nhân, ảnh hưởng, cách xử lý. Bank im lặng, nghĩa là rất hài lòng.",
+          "next": "prevent"
+        },
+        {
+          "text": "Well, so, first, this morning at around nine, Suga noticed that...",
+          "score": 6,
+          "explain_vi": "Bank đã nói một câu thôi mà! Hãy đi thẳng vào kết quả.",
+          "better": "A config file was deleted, login was down for 20 minutes, and we rolled back.",
+          "retry": true
+        },
+        {
+          "text": "Mr. Bank, maybe we could discuss it over dinner? Just the two of us? 😉",
+          "score": 0,
+          "explain_vi": "Ồ... Đây là văn phòng CEO, và ai cũng biết lịch của Bank do ai quản lý. 😅",
+          "next": "flirt"
+        },
+        {
+          "text": "Login broke but it's fine now.",
+          "score": 14,
+          "explain_vi": "Ngắn, nhưng thiếu nguyên nhân. CEO cần biết vì sao.",
+          "better": "A config file was deleted, login was down for 20 minutes, and we rolled back.",
+          "next": "prevent"
+        }
+      ]
+    },
+    {
+      "id": "flirt",
+      "npcLine": "...Dinner. Interesting. Copter books all my dinners. And Copter has never, ever booked a dinner for \"just the two of us\" that wasn't with Copter. ...The incident. One sentence. Go.",
+      "npcLine_vi": "...Bữa tối. Thú vị đấy. Copter đặt tất cả các bữa tối của anh. Và Copter chưa từng, chưa bao giờ đặt một bữa tối \"chỉ hai chúng ta\" mà người kia không phải là Copter. ...Sự cố. Một câu. Nói đi.",
+      "guide_vi": "Bank vừa \"bảo vệ chủ quyền\" một cách rất lạnh lùng. Quay lại công việc thôi!",
+      "choices": [
+        {
+          "text": "A config file was deleted, login was down for 20 minutes, and we rolled back quickly.",
+          "score": 20,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Quay lại đúng trọng tâm. Bank coi như chưa nghe gì lúc nãy. Chắc vậy.",
+          "next": "prevent"
+        },
+        {
+          "text": "Sorry! Login broke, but it's fine now.",
+          "score": 10,
+          "explain_vi": "Xin lỗi là tốt, nhưng câu trả lời thiếu nguyên nhân.",
+          "better": "A config file was deleted, login was down for 20 minutes, and we rolled back.",
+          "next": "prevent"
+        }
+      ]
+    },
+    {
+      "id": "prevent",
+      "npcLine": "Good. Now the important part: how do we prevent this next time?",
+      "npcLine_vi": "Tốt. Giờ đến phần quan trọng: làm sao để ngăn chuyện này lần sau?",
+      "guide_vi": "Postmortem = buổi họp phân tích sau sự cố để rút kinh nghiệm (lesson learned), không đổ lỗi cho ai.",
+      "choices": [
+        {
+          "text": "We'll write a short postmortem, add an automatic check for the config file, and share the lessons learned with the team.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Hành động cụ thể + chia sẻ bài học. Đúng tư duy mà một CEO muốn thấy.",
+          "next": "end"
+        },
+        {
+          "text": "We'll be more careful.",
+          "score": 8,
+          "explain_vi": "\"Cẩn thận hơn\" không phải là kế hoạch. Cần hành động cụ thể.",
+          "better": "We'll add an automatic check and write a postmortem.",
+          "next": "end"
+        },
+        {
+          "text": "We'll fire whoever deleted the file.",
+          "score": 3,
+          "explain_vi": "Văn hóa đổ lỗi làm mọi người giấu lỗi. Hệ thống tốt phải ngăn được sai sót của con người.",
+          "better": "We'll add an automatic check so this can't happen again.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "...Fine. That was clear. I like clear. You may go. ...And take a cookie from the jar on your way out. Don't tell anyone I have a cookie jar.",
+      "npcLine_vi": "...Được. Rất rõ ràng. Anh thích rõ ràng. Em có thể đi. ...À, lấy một cái bánh quy trong hũ trên đường ra nhé. Đừng nói với ai là anh có hũ bánh quy.",
+      "guide_vi": "Bên ngoài lạnh lùng, bên trong... có hũ bánh quy. Đó chính là CEO Bank. 🍪",
+      "end": true
+    }
+  ]
+}

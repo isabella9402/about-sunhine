@@ -17,6 +17,8 @@ export interface Speaker {
   sprite: Phaser.GameObjects.Sprite;
   /** đẩy bong bóng cao hơn (khi trên đầu đã có bảng tên) */
   lift: number;
+  /** tên hiện ở đầu bong bóng (đồng nghiệp không có bảng tên trên bản đồ) */
+  name?: string;
 }
 
 interface FunOptions {
@@ -81,8 +83,9 @@ export class OfficeFun {
     const base = { fontFamily: FONT, resolution: 12, wordWrap: wrap };
     const en = this.scene.add.text(0, 0, line.en, { ...base, fontSize: '5px', fontStyle: '700', color: '#2a2238' }).setOrigin(0.5, 0);
     const parts: Phaser.GameObjects.GameObject[] = [];
-    let h = en.height;
-    let w = en.width;
+    const who = s.name ? this.scene.add.text(0, 0, s.name, { ...base, fontSize: '4px', fontStyle: '800', color: '#c2410c' }).setOrigin(0.5, 0) : null;
+    let h = en.height + (who ? who.height : 0);
+    let w = Math.max(en.width, who?.width ?? 0);
     let vi: Phaser.GameObjects.Text | null = null;
     if (this.o.showVi()) {
       vi = this.scene.add.text(0, en.height + 1, line.vi, { ...base, fontSize: '4px', color: '#7a6f9a' }).setOrigin(0.5, 0);
@@ -98,13 +101,19 @@ export class OfficeFun {
     g.lineStyle(1, 0x2a2238, 1).strokeRoundedRect(-bw / 2, -bh - 3, bw, bh, 3);
     g.fillStyle(0xfffaf0, 1).fillTriangle(-3, -3.5, 3, -3.5, 0, 0);
     g.lineStyle(1, 0x2a2238, 1).lineBetween(-3, -3, 0, 0).lineBetween(3, -3, 0, 0);
-    en.setY(-bh - 3 + pad);
+    let top = -bh - 3 + pad;
+    if (who) {
+      who.setY(top);
+      top += who.height;
+    }
+    en.setY(top);
     parts.push(g, en);
+    if (who) parts.push(who);
     if (vi) {
       vi.setY(en.y + en.height + 1);
       parts.push(vi);
     }
-    for (const t of [en, vi]) if (t) t.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
+    for (const t of [en, vi, who]) if (t) t.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
     // giữ bong bóng trong bản đồ
     const x = Phaser.Math.Clamp(s.sprite.x, bw / 2 + 2, this.o.grid.w * T - bw / 2 - 2);
     const y = Math.max(bh + 6, s.sprite.y - CHAR_H - 1 - s.lift);

@@ -1,0 +1,94 @@
+{
+  "id": "s2-d8-status",
+  "stage": 2,
+  "day": 8,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Post a status update",
+  "title_vi": "Đăng cập nhật tình trạng sự cố",
+  "npc": "jhope",
+  "location": "open_space",
+  "requires": [
+    "s2-d8-incident"
+  ],
+  "vocab": [
+    "eta",
+    "impact",
+    "workaround"
+  ],
+  "xp": 35,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "🚨 thanks for helping with the incident! the client and the CEO are asking what happened. can you post a short status update in #general? what's the first line?",
+      "npcLine_vi": "🚨 cảm ơn bạn đã hỗ trợ xử lý sự cố! khách hàng và CEO đang hỏi chuyện gì đã xảy ra. bạn đăng giúp một cập nhật ngắn trên kênh #general nhé? dòng đầu tiên là gì?",
+      "guide_vi": "Status update sự cố thường có: chuyện gì xảy ra, impact (ảnh hưởng) tới ai, đã xử lý chưa, ETA (thời gian dự kiến) cho bước tiếp theo. Câu đầu tiên nên trả lời ngay câu hỏi \"bây giờ ổn chưa?\".",
+      "choices": [
+        {
+          "text": "Resolved: login was down for 20 minutes this morning. It's working again now.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Câu đầu nói ngay điều quan trọng nhất: đã giải quyết xong, ảnh hưởng 20 phút. Người đọc yên tâm ngay.",
+          "next": "impact"
+        },
+        {
+          "text": "So this morning I came to work and Suga was looking at logs and...",
+          "score": 8,
+          "explain_vi": "Kể chuyện dài dòng. Người đọc muốn biết ngay hệ thống đã ổn chưa.",
+          "better": "Resolved: login was down for 20 minutes. It's working again now.",
+          "retry": true
+        },
+        {
+          "text": "Login had a problem.",
+          "score": 12,
+          "explain_vi": "Quá chung chung: bao lâu? Bây giờ thế nào?",
+          "better": "Resolved: login was down for 20 minutes this morning. It's working now.",
+          "next": "impact"
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "npcLine": "great start 👍 the client asks: \"was any data lost? and what if it happens again before the fix?\"",
+      "npcLine_vi": "mở đầu tốt 👍 khách hàng hỏi: \"có bị mất dữ liệu không? và nếu nó lại xảy ra trước khi sửa xong thì sao?\"",
+      "guide_vi": "Trả lời về impact rõ ràng, và đưa ra workaround (cách tạm thời) cùng ETA cho bản sửa chính thức.",
+      "choices": [
+        {
+          "text": "No data was lost. The permanent fix will be released today, ETA 5 p.m. Until then, we can roll back in 2 minutes if needed.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "client": 2
+          },
+          "explain_vi": "Trả lời đủ: không mất dữ liệu, ETA bản sửa, và workaround nếu sự cố lặp lại. Khách hàng an tâm tuyệt đối!",
+          "next": "end"
+        },
+        {
+          "text": "Probably no data was lost. We'll fix it soon.",
+          "score": 10,
+          "explain_vi": "\"Probably\" và \"soon\" làm khách lo hơn. Hãy chính xác: có hay không, khi nào?",
+          "better": "No data was lost. The fix will be released today, ETA 5 p.m.",
+          "next": "end"
+        },
+        {
+          "text": "Don't worry about it!",
+          "score": 4,
+          "explain_vi": "Khách hàng hỏi cụ thể thì cần trả lời cụ thể.",
+          "better": "No data was lost. The permanent fix will be released today, ETA 5 p.m.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "posted! 🙌 the client replied with a thumbs up. the CEO replied with... a period. \".\" from Bank means he's happy. trust me. probably.",
+      "npcLine_vi": "đăng rồi! 🙌 khách hàng phản hồi bằng một like. CEO phản hồi bằng... một dấu chấm. \".\" từ anh Bank nghĩa là anh ấy hài lòng. tin mình đi. chắc vậy.",
+      "guide_vi": "Bank ít nói, nhắn tin cực ngắn. Status update tốt: ngắn, rõ, có số liệu, có ETA.",
+      "end": true
+    }
+  ]
+}

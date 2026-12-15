@@ -54,6 +54,9 @@ export interface Npc {
   role: string;
   accent: string; // BCP-47 cho giọng đọc, ví dụ en-AU
   palette: CharacterPalette;
+  /** câu tự giới thiệu ngắn, thể hiện cá tính (hiện trong hộp thoại) */
+  tagline: string;
+  tagline_vi: string;
   lockedLine: string;
   lockedLine_vi: string;
   doneLine: string;
@@ -69,6 +72,14 @@ export interface CharacterPalette {
   glasses?: boolean;
   /** váy thay cho quần (nhân vật nữ) */
   skirt?: boolean;
+  /** trang phục đặc trưng */
+  outfit?: 'suit' | 'hoodie' | 'cardigan' | 'vest';
+  /** phụ kiện đặc trưng */
+  accessory?: 'tie' | 'headphones' | 'beret' | 'headband' | 'lanyard' | 'headset';
+  /** màu phụ kiện */
+  accent?: string;
+  /** nét mặt đặc trưng */
+  face?: 'smile' | 'sleepy' | 'boxy' | 'bunny' | 'grin' | 'stern';
 }
 
 export interface VocabEntry {
@@ -111,4 +122,5 @@ export interface PlayerProfile {
   hairStyle: CharacterPalette['hairStyle'];
   shirt: string;
   glasses: boolean;
+  accessory?: CharacterPalette['accessory'];
 }

@@ -1,0 +1,93 @@
+{
+  "id": "s2-d6-acceptance",
+  "stage": 2,
+  "day": 6,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Write acceptance criteria",
+  "title_vi": "Viết tiêu chí nghiệm thu (acceptance criteria)",
+  "npc": "jimin",
+  "location": "open_space",
+  "requires": [
+    "s2-d6-planning"
+  ],
+  "vocab": [
+    "acceptance-criteria",
+    "requirement",
+    "edge-case"
+  ],
+  "xp": 35,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hiii 👋 J-Hope said you're taking the password reset story next sprint. can you help me write the acceptance criteria? what's the first one?",
+      "npcLine_vi": "chàoo 👋 J-Hope nói sprint sau bạn nhận story đặt lại mật khẩu. bạn giúp mình viết acceptance criteria nhé? tiêu chí đầu tiên là gì?",
+      "guide_vi": "Acceptance criteria (AC) = điều kiện để một story được coi là xong. AC tốt thường viết dạng: \"Given... when... then...\" hoặc câu ngắn, kiểm tra được.",
+      "choices": [
+        {
+          "text": "Given a registered email, when the user clicks \"Reset password\", then they get a reset link within 1 minute.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Chuẩn format Given / When / Then và kiểm tra được (có con số cụ thể: 1 phút). QA sẽ yêu bạn!",
+          "next": "edge"
+        },
+        {
+          "text": "The reset should work well and be nice.",
+          "score": 6,
+          "explain_vi": "\"Work well\", \"nice\" không kiểm tra được. AC phải cụ thể, đo được.",
+          "better": "Given a registered email, when the user clicks \"Reset password\", then they get a link within 1 minute.",
+          "retry": true
+        },
+        {
+          "text": "User gets an email.",
+          "score": 12,
+          "explain_vi": "Đúng ý nhưng quá ngắn: email gì, khi nào, trong bao lâu?",
+          "better": "When the user requests a reset, they get a reset link by email within 1 minute.",
+          "next": "edge"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "npcLine": "love it ✨ now what about edge cases? like... what if someone types an email that isn't registered?",
+      "npcLine_vi": "thích quá ✨ giờ tới edge case nhé? kiểu... nếu ai đó nhập email chưa đăng ký thì sao?",
+      "guide_vi": "Edge case = tình huống ít gặp, ở \"rìa\" của yêu cầu. Lưu ý bảo mật: không nên tiết lộ email nào đã đăng ký.",
+      "choices": [
+        {
+          "text": "We should show the same message either way, like \"If this email exists, we've sent a link.\" That's safer.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Xuất sắc: vừa xử lý edge case vừa nghĩ tới bảo mật (không lộ thông tin tài khoản). Requirement bảo mật cũng là requirement!",
+          "next": "end"
+        },
+        {
+          "text": "Show \"This email does not exist.\"",
+          "score": 12,
+          "explain_vi": "Dễ hiểu nhưng giúp hacker biết email nào có tài khoản. Hãy dùng thông báo chung.",
+          "better": "Show the same message either way: \"If this email exists, we've sent a link.\"",
+          "next": "end"
+        },
+        {
+          "text": "Nobody will do that.",
+          "score": 4,
+          "explain_vi": "Người dùng (và hacker) sẽ làm mọi thứ bạn không ngờ tới. Đó là lý do có edge case!",
+          "better": "We should show a general message, like \"If this email exists, we've sent a link.\"",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "omg yes, so secure 🔒 i'll design that message in a cute font. not Comic Sans. never Comic Sans.",
+      "npcLine_vi": "trời ơi đúng rồi, bảo mật quá 🔒 mình sẽ thiết kế câu thông báo đó với font thật xinh. không phải Comic Sans. không bao giờ là Comic Sans.",
+      "guide_vi": "Jimin là Frontend Developer kiêm \"cảnh sát thiết kế\". Viết AC tốt giúp designer, developer và QA hiểu giống nhau.",
+      "end": true
+    }
+  ]
+}

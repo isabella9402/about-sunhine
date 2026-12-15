@@ -1,0 +1,90 @@
+{
+  "id": "s2-d8-incident",
+  "stage": 2,
+  "day": 8,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Handle a production incident",
+  "title_vi": "Xử lý sự cố trên production",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "vocab": [
+    "incident",
+    "outage",
+    "rollback",
+    "root-cause"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "We have an incident. The login page is down for everyone. It started right after this morning's release. ...I was having such a quiet day. What do you suggest?",
+      "npcLine_vi": "Có sự cố rồi. Trang đăng nhập bị sập với tất cả mọi người. Bắt đầu ngay sau bản release sáng nay. ...Anh đang có một ngày thật yên bình. Em đề xuất gì?",
+      "guide_vi": "Incident = sự cố. Outage = hệ thống ngừng hoạt động. Khi có sự cố sau một bản release, ưu tiên số 1 là khôi phục dịch vụ (thường bằng rollback = quay về bản trước), tìm nguyên nhân sau.",
+      "choices": [
+        {
+          "text": "Let's roll back to the previous version first, so users can log in again. Then we find the root cause.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đúng thứ tự ưu tiên: khôi phục dịch vụ trước (rollback), tìm root cause (nguyên nhân gốc) sau. Suga gật đầu, rất nhẹ.",
+          "next": "cause"
+        },
+        {
+          "text": "Let's find out who did it!",
+          "score": 5,
+          "explain_vi": "Đổ lỗi không giúp hệ thống chạy lại. Văn hóa tốt là \"blameless\": tập trung vào vấn đề, không vào con người.",
+          "better": "Let's roll back first, then find the root cause.",
+          "retry": true
+        },
+        {
+          "text": "Let's read the logs and fix the bug now.",
+          "score": 14,
+          "explain_vi": "Đọc log là tốt, nhưng trong lúc đó người dùng vẫn không đăng nhập được. Rollback trước sẽ nhanh hơn.",
+          "better": "Let's roll back first so users can log in, then check the logs.",
+          "next": "cause"
+        }
+      ]
+    },
+    {
+      "id": "cause",
+      "npcLine": "Rollback done. Login is back. ...I found the root cause in the logs: someone deleted a config file. The file was called \"delete_me_maybe.txt\". What should we do now?",
+      "npcLine_vi": "Rollback xong. Đăng nhập chạy lại rồi. ...Anh tìm ra nguyên nhân gốc trong log: có người đã xóa một file config. File đó tên là \"delete_me_maybe.txt\". Giờ mình nên làm gì?",
+      "guide_vi": "Sau khi khôi phục: tìm nguyên nhân, sửa tận gốc và đề xuất cách phòng ngừa (ví dụ: đổi tên file rõ ràng, thêm kiểm tra tự động).",
+      "choices": [
+        {
+          "text": "Let's restore the file, rename it clearly, and add a check so the release fails if it's missing.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Sửa tận gốc và phòng ngừa tái diễn bằng kiểm tra tự động. Suy nghĩ hệ thống!",
+          "next": "end"
+        },
+        {
+          "text": "Let's restore the file.",
+          "score": 14,
+          "explain_vi": "Đúng, nhưng chưa ngăn được việc này lặp lại.",
+          "better": "Let's restore the file and add a check so it can't happen again.",
+          "next": "end"
+        },
+        {
+          "text": "Let's delete more files and see what happens.",
+          "score": 3,
+          "explain_vi": "Không, làm ơn, không. Suga sẽ khóc mất. 😭",
+          "better": "Let's restore the file and rename it clearly.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good plan. And the lesson for everyone: never name a file \"delete_me_maybe\". Somebody will believe it. ...Now I'm going back to my quiet day. Don't break anything.",
+      "npcLine_vi": "Kế hoạch tốt. Và bài học cho mọi người: đừng bao giờ đặt tên file là \"delete_me_maybe\" (xóa tôi đi, có lẽ vậy). Sẽ có người tin đấy. ...Giờ anh quay lại ngày yên bình của anh. Đừng phá gì nhé.",
+      "guide_vi": "Suga là IT Helpdesk, ít nói, hơi \"lười\" nhưng cực giỏi xử lý sự cố. Restore = khôi phục.",
+      "end": true
+    }
+  ]
+}

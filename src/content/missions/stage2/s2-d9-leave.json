@@ -1,0 +1,90 @@
+{
+  "id": "s2-d9-leave",
+  "stage": 2,
+  "day": 9,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Request a day off",
+  "title_vi": "Xin nghỉ phép một ngày",
+  "npc": "jin",
+  "location": "hr",
+  "vocab": [
+    "annual-leave",
+    "day-off",
+    "approve"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hi hi! 😊 Jin from HR here. I saw you haven't used any annual leave yet. working too hard is not handsome. do you want to take a day off soon?",
+      "npcLine_vi": "chào chào! 😊 Jin bên HR đây. Anh thấy em chưa dùng ngày phép năm nào. làm việc quá sức là không đẹp trai đâu. em có muốn nghỉ một ngày sớm không?",
+      "guide_vi": "Annual leave = phép năm. Khi xin nghỉ, nêu rõ ngày nghỉ và (nếu cần) cách bàn giao công việc. Lịch sự nhưng không cần giải thích quá nhiều lý do.",
+      "choices": [
+        {
+          "text": "Yes, please! Could I take next Friday off? I'll finish my tasks before then.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Rõ ràng: ngày nào, và cam kết hoàn thành việc trước. Đơn xin nghỉ mẫu mực!",
+          "next": "approve"
+        },
+        {
+          "text": "I want to sleep for a week.",
+          "score": 8,
+          "explain_vi": "Thật thà quá! 😄 Nhưng hãy nêu ngày cụ thể và lịch sự hơn.",
+          "better": "Could I take next Friday off?",
+          "retry": true
+        },
+        {
+          "text": "Maybe some day. I don't know.",
+          "score": 12,
+          "explain_vi": "Jin cần ngày cụ thể để duyệt (approve).",
+          "better": "Could I take next Friday off?",
+          "next": "approve"
+        }
+      ]
+    },
+    {
+      "id": "approve",
+      "npcLine": "approved! ✅ one more thing: who will cover your work if there's an urgent issue?",
+      "npcLine_vi": "duyệt rồi! ✅ thêm một điều: nếu có việc gấp thì ai sẽ hỗ trợ phần việc của em?",
+      "guide_vi": "\"cover someone's work\" = làm thay, hỗ trợ khi người đó vắng mặt. Luôn sắp xếp người backup trước khi nghỉ.",
+      "choices": [
+        {
+          "text": "I'll ask Jimin to cover for me, and I'll write a short handover note.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Có người backup và ghi chú bàn giao (handover note). Chuyên nghiệp ngay cả khi đi nghỉ!",
+          "next": "end"
+        },
+        {
+          "text": "Nobody. I'll turn off my phone.",
+          "score": 5,
+          "explain_vi": "Nghỉ ngơi là đúng, nhưng team cần biết ai hỗ trợ khi có việc gấp.",
+          "better": "I'll ask Jimin to cover for me.",
+          "retry": true
+        },
+        {
+          "text": "I can check Slack on my day off.",
+          "score": 12,
+          "explain_vi": "Tận tâm đấy, nhưng ngày nghỉ là để nghỉ. Hãy nhờ đồng nghiệp hỗ trợ.",
+          "better": "I'll ask Jimin to cover for me and write a handover note.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "perfect! enjoy your day off 🌴 here's my HR tip: drink water, sleep 8 hours, and look in the mirror like me. it helps. trust me. 😎",
+      "npcLine_vi": "hoàn hảo! tận hưởng ngày nghỉ nhé 🌴 mẹo HR của anh: uống nước, ngủ 8 tiếng, và soi gương như anh. có ích lắm. tin anh đi. 😎",
+      "guide_vi": "Jin là HR Manager, tự nhận mình là \"worldwide handsome\". Xin nghỉ đúng quy trình giúp team không bị bất ngờ.",
+      "end": true
+    }
+  ]
+}

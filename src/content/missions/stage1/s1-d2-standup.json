@@ -49,28 +49,38 @@
     },
     {
       "id": "today",
-      "npcLine": "Awesome. And what's on your plate today?",
-      "npcLine_vi": "Tuyệt. Hôm nay bạn có việc gì?",
-      "guide_vi": "Hôm nay bạn dự định đọc codebase (toàn bộ mã nguồn dự án) và bắt đầu ticket đầu tiên. Dùng \"I'm going to...\" hoặc \"I'll...\" cho kế hoạch. 💬 \"What's on your plate?\" = bạn đang có việc gì cần làm?",
+      "npcLine": "Awesome. And what's on your plate today? Don't worry if you don't have a ticket yet. That's normal on day two.",
+      "npcLine_vi": "Tuyệt. Còn hôm nay bạn có việc gì? Chưa có ticket cũng đừng lo nhé. Ngày thứ hai thì bình thường thôi.",
+      "guide_vi": "Thực tế: intern chưa tự chọn việc, mà mentor hoặc Tech Lead sẽ giao ticket. Bạn chưa được giao gì, nên hãy nói thật: đang chờ RM (mentor) giao ticket đầu tiên, và trong lúc chờ sẽ tự đọc codebase (toàn bộ mã nguồn dự án). Dùng \"I'm going to...\" hoặc \"I'll...\" cho kế hoạch. 💬 \"What's on your plate?\" = bạn đang có việc gì cần làm?",
       "choices": [
         {
-          "text": "Today I'm going to read through the codebase and start my first ticket.",
+          "text": "RM will give me my first ticket today. Until then, I'm going to read through the codebase.",
           "score": 25,
-          "explain_vi": "\"be going to\" diễn tả kế hoạch đã định. \"read through\" là đọc lướt một lượt từ đầu đến cuối.",
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thật thà và chủ động: nói rõ ai sẽ giao việc (mentor), và bạn tự làm gì trong lúc chờ. \"until then\" = cho đến lúc đó. \"read through\" = đọc một lượt từ đầu đến cuối.",
           "next": "blockers"
         },
         {
           "text": "Today I will reading the code.",
           "score": 0,
           "explain_vi": "Sau \"will\" phải là động từ nguyên mẫu: \"I will read...\", không phải \"will reading\".",
-          "better": "Today I'll read through the codebase.",
+          "better": "Until RM gives me a ticket, I'll read through the codebase.",
+          "retry": true
+        },
+        {
+          "text": "Today I'm going to build the new payment system.",
+          "score": 4,
+          "explain_vi": "Mới ngày thứ hai, chưa ai giao việc này cho bạn! Intern nhận việc từ mentor, không tự nhận một tính năng lớn.",
+          "better": "RM will give me my first ticket today. Until then, I'll read through the codebase.",
           "retry": true
         },
         {
           "text": "I don't know yet, maybe nothing.",
           "score": 8,
-          "explain_vi": "Nói \"maybe nothing\" trong stand-up nghe thiếu chủ động. Nếu chưa rõ, hãy nói bạn sẽ hỏi ai.",
-          "better": "I'm not sure yet. I'll check with RM about my first ticket.",
+          "explain_vi": "Thật thà là tốt, nhưng \"maybe nothing\" nghe thiếu chủ động. Hãy nói bạn đang chờ ai giao việc và sẽ tự học gì trong lúc chờ.",
+          "better": "I'm waiting for my first ticket from RM. Meanwhile, I'll read through the codebase.",
           "next": "blockers"
         }
       ]

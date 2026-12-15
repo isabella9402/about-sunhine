@@ -1,0 +1,89 @@
+{
+  "id": "s2-d10-pairing",
+  "stage": 2,
+  "day": 10,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Pair programming with Jimin",
+  "title_vi": "Lập trình cặp với Jimin",
+  "npc": "jimin",
+  "location": "open_space",
+  "vocab": [
+    "pair-programming",
+    "refactor",
+    "readable"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi! Want to do some pair programming? I'm stuck on this function. It's 200 lines long and it's called doEverything(). I didn't write it. I swear.",
+      "npcLine_vi": "Chào! Lập trình cặp với mình không? Mình bị kẹt ở function này. Nó dài 200 dòng và tên là doEverything(). Không phải mình viết đâu. Thề luôn.",
+      "guide_vi": "Pair programming = hai người cùng code trên một máy: một người gõ (driver), một người quan sát và góp ý (navigator). Refactor = viết lại code cho gọn, dễ đọc mà không đổi chức năng.",
+      "choices": [
+        {
+          "text": "Sure! Let's refactor it into smaller functions with clear names. Can I be the navigator first?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đề xuất refactor rõ ràng và chủ động nhận vai trò. Pair programming đúng nghĩa!",
+          "next": "name"
+        },
+        {
+          "text": "Delete it and go home.",
+          "score": 5,
+          "explain_vi": "Tiếc là xóa function quan trọng thì cả app sẽ sập. 😅",
+          "better": "Let's refactor it into smaller functions.",
+          "retry": true
+        },
+        {
+          "text": "Wow, 200 lines. Good luck!",
+          "score": 8,
+          "explain_vi": "Bạn được mời pair programming, không phải để chúc may mắn. 😄",
+          "better": "Sure! Let's refactor it together.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "npcLine": "Okay, navigator! The first part checks the email. What should we name the new function?",
+      "npcLine_vi": "Được rồi, navigator! Phần đầu tiên kiểm tra email. Mình nên đặt tên function mới là gì?",
+      "guide_vi": "Tên function tốt mô tả đúng việc nó làm, bắt đầu bằng động từ. Code readable (dễ đọc) giúp cả team.",
+      "choices": [
+        {
+          "text": "How about validateEmail()? It says exactly what it does.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Tên ngắn, bắt đầu bằng động từ, mô tả chính xác. Code dễ đọc hơn hẳn!",
+          "next": "end"
+        },
+        {
+          "text": "function1()",
+          "score": 6,
+          "explain_vi": "function1 không nói lên điều gì. Sau 6 tháng không ai hiểu nó làm gì.",
+          "better": "How about validateEmail()?",
+          "retry": true
+        },
+        {
+          "text": "checkStuff()",
+          "score": 12,
+          "explain_vi": "Có động từ nhưng \"stuff\" quá mơ hồ.",
+          "better": "How about validateEmail()? It says exactly what it does.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "validateEmail() ✨ so clean, so readable. 199 lines to go! ...Okay, coffee first. Refactoring is a marathon, not a sprint. Wait, it IS a sprint. You know what I mean.",
+      "npcLine_vi": "validateEmail() ✨ gọn gàng quá, dễ đọc quá. Còn 199 dòng nữa! ...Thôi, cà phê trước đã. Refactor là chạy marathon, không phải chạy nước rút (sprint). Khoan, nó ĐÚNG LÀ sprint mà. Bạn hiểu ý mình rồi đó.",
+      "guide_vi": "Chơi chữ với \"sprint\": vừa là chạy nước rút, vừa là chu kỳ làm việc trong Scrum.",
+      "end": true
+    }
+  ]
+}

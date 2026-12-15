@@ -1,0 +1,89 @@
+{
+  "id": "s2-d6-hackathon",
+  "stage": 2,
+  "day": 6,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Join the hackathon team",
+  "title_vi": "Tham gia đội thi hackathon",
+  "npc": "jungkook",
+  "location": "open_space",
+  "vocab": [
+    "hackathon",
+    "sign-up",
+    "prototype"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hey! The company hackathon is next Friday. 24 hours, free snacks, unlimited coffee. I want to build a robot that waters the office plants. Want to join my team?",
+      "npcLine_vi": "Ê! Hackathon của công ty vào thứ Sáu tới. 24 tiếng, đồ ăn vặt miễn phí, cà phê thả ga. Anh muốn làm con robot tưới cây cho văn phòng. Em vào đội anh không?",
+      "guide_vi": "Hackathon = cuộc thi lập trình ngắn ngày, làm ra sản phẩm mẫu (prototype). Nhận lời một cách hào hứng và hỏi thêm thông tin.",
+      "choices": [
+        {
+          "text": "Count me in! How do I sign up?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "\"Count me in!\" = tính cả tôi vào nhé! Rất tự nhiên, kèm câu hỏi cách đăng ký (sign up).",
+          "next": "idea"
+        },
+        {
+          "text": "Robot? Plants? Why?",
+          "score": 10,
+          "explain_vi": "Hỏi lại cụt lủn nghe hơi phũ. Hãy phản hồi tích cực trước rồi mới hỏi.",
+          "better": "Sounds fun! Why plants, though?",
+          "next": "idea"
+        },
+        {
+          "text": "No. I sleep at night.",
+          "score": 5,
+          "explain_vi": "Từ chối cũng được, nhưng hãy lịch sự: \"Thanks, but I can't make it this time.\"",
+          "better": "Count me in! How do I sign up?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "npcLine": "Just add your name to the sheet on Slack. So, for the prototype: should the robot sing while it waters the plants? Be honest.",
+      "npcLine_vi": "Chỉ cần điền tên vào bảng trên Slack. Vậy, về prototype: con robot có nên vừa tưới cây vừa hát không? Nói thật đi.",
+      "guide_vi": "Prototype = bản mẫu để chứng minh ý tưởng, chỉ cần chạy được tính năng chính. Góp ý thẳng thắn nhưng tôn trọng.",
+      "choices": [
+        {
+          "text": "Honestly, let's focus on the watering first. If we have time, we can add the singing.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Góp ý thật lòng và ưu tiên tính năng chính (MVP). \"If we have time, ...\" là cách từ chối khéo cực hay.",
+          "next": "end"
+        },
+        {
+          "text": "Yes! And dancing! And lasers!",
+          "score": 12,
+          "explain_vi": "Hào hứng tốt, nhưng prototype trong 24 giờ cần tập trung vào việc chính.",
+          "better": "Let's focus on the watering first. We can add extras if we have time.",
+          "next": "end"
+        },
+        {
+          "text": "That's the worst idea ever.",
+          "score": 4,
+          "explain_vi": "Quá phũ với đồng đội! Góp ý cần mềm mỏng hơn.",
+          "better": "Honestly, let's focus on the watering first.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Ugh, fine. You're right. Watering first, singing in version 2. ...I'm still writing the song though. It's called \"Leaf Me Alone\". 🌿🎤",
+      "npcLine_vi": "Haizz, thôi được. Em nói đúng. Tưới cây trước, hát để phiên bản 2. ...Nhưng anh vẫn sẽ viết bài hát. Tên là \"Leaf Me Alone\" (Lá ơi để anh yên). 🌿🎤",
+      "guide_vi": "Chơi chữ: \"Leaf me alone\" nghe giống \"Leave me alone\" (để tôi yên). Dân IT rất thích những câu đùa kiểu này!",
+      "end": true
+    }
+  ]
+}

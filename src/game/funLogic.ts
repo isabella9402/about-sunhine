@@ -48,3 +48,61 @@ export function bugSpawn(g: Grid, avoid: P, rng: () => number = Math.random, min
   if (!pool.length) return null;
   return pool[Math.floor(rng() * pool.length) % pool.length];
 }
+
+/** Các cặp người ngồi cùng hàng, cách nhau tối đa `maxDx` ô: những người có thể quay sang tán gẫu với nhau */
+export function neighborPairs(seats: readonly P[], maxDx = 2): [number, number][] {
+  const out: [number, number][] = [];
+  for (let i = 0; i < seats.length; i++)
+    for (let j = i + 1; j < seats.length; j++) {
+      const a = seats[i];
+      const b = seats[j];
+      if (a.y === b.y && a.x !== b.x && Math.abs(a.x - b.x) <= maxDx) out.push([i, j]);
+    }
+  return out;
+}
+
+/** Hướng quay mặt từ a sang b (ưu tiên trục dài hơn) */
+export function faceToward(a: P, b: P): 'left' | 'right' | 'up' | 'down' {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  if (Math.abs(dx) >= Math.abs(dy) && dx !== 0) return dx > 0 ? 'right' : 'left';
+  return dy > 0 ? 'down' : 'up';
+}
+
+export const EXTRA_NAMES = [
+  'Linh', 'Minh', 'Trang', 'Huy', 'Thảo', 'Nam', 'Vy', 'Khoa', 'Mai Anh', 'Tuấn', 'Hà', 'Phúc', 'Quân', 'Ngọc', 'Dũng', 'Lan',
+  'Tom', 'Emma', 'Kenji', 'Priya', 'Somchai', 'Nok', 'Lucas', 'Sofia', 'Arjun', 'Yuna', 'Daniel', 'Mei',
+];
+export const EXTRA_ROLES = ['Dev', 'QA', 'Designer', 'BA', 'PM', 'DevOps', 'Data', 'Mobile Dev'];
+
+/** Số giả ngẫu nhiên xác định (mulberry32) */
+export function seededRng(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export const hashString = (s: string) => {
+  let h = 2166136261;
+  for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0)!, 16777619) >>> 0;
+  return h;
+};
+
+/** Tên + vai trò ngẫu nhiên (nhưng cố định theo seed) cho n đồng nghiệp; tên không trùng nhau khi n ≤ số tên có sẵn */
+export function extraNames(seed: number, n: number): { name: string; role: string }[] {
+  const rng = seededRng(seed);
+  const pool = [...EXTRA_NAMES];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return Array.from({ length: n }, (_, i) => ({
+    name: pool[i % pool.length] + (i >= pool.length ? ` ${Math.floor(i / pool.length) + 1}` : ''),
+    role: EXTRA_ROLES[Math.floor(rng() * EXTRA_ROLES.length)],
+  }));
+}
