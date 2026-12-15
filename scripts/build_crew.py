@@ -122,6 +122,10 @@ ASIA = {
     'Theo_a': ('B', 'black'), 'Theo_b': ('D', 'black'), 'Theo_c': ('C', 'brown'),
     'Bank_x': ('B', None), 'Copter_x': ('C', None),
 }
+# Mắt xanh (dải màu xanh dương + xanh bạc hà, chỉ ở y 22–29 của khung) → nâu đậm / gần đen; điểm sáng trắng của mắt giữ nguyên
+EYE_MAP = {(30, 37, 96): (28, 20, 26), (40, 67, 140): (54, 36, 36), (58, 111, 184): (88, 62, 54),
+           (140, 243, 188): (122, 88, 70)}  # mống mắt phía sáng (xanh bạc hà)
+EYE_Y = (18, 31)
 HAIR_Y = 52  # tóc dài nhất (Jade) xuống tới y≈49 của khung
 
 def asianize(im, key):
@@ -140,12 +144,13 @@ def asianize(im, key):
         hair_map = dict(zip(HAIR_SRC[src], HAIR_ASIA[hair_t]))
     for y in range(im.height):
         hy = y % fh <= HAIR_Y
+        ey = EYE_Y[0] <= y % fh <= EYE_Y[1]
         for x in range(im.width):
             p = px[x, y]
             if not p[3]:
                 continue
             c = hair_map.get(p[:3]) if hy else None
-            c = c or skin_map.get(p[:3])
+            c = c or skin_map.get(p[:3]) or (EYE_MAP.get(p[:3]) if ey else None)
             if c:
                 px[x, y] = (*c, p[3])
     return im
