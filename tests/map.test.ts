@@ -1,6 +1,6 @@
-// Bất biến bản đồ, kiểm tra vét cạn trên toàn bộ 24×17 ô (chứng minh cho bố cục hiện tại).
+// Bất biến bản đồ, kiểm tra vét cạn trên toàn bộ ô của bản đồ (hiện 40×28) (chứng minh cho bố cục hiện tại).
 import { describe, expect, it } from 'vitest';
-import { MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS } from '../src/game/map';
+import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS } from '../src/game/map';
 import { PROPS, T } from '../src/game/art';
 import { buildGrid, canTalkFrom, talkSpots, walkable } from '../src/game/grid';
 import { findPath } from '../src/game/pathfinding';
@@ -82,5 +82,24 @@ describe('office map', () => {
     for (const { d, s } of spans) expect(s[0] >= 0 && s[1] <= MAP_W * T, JSON.stringify(d)).toBe(true);
     for (let i = 1; i < spans.length; i++)
       expect(spans[i].s[0], `${JSON.stringify(spans[i - 1].d)} overlaps ${JSON.stringify(spans[i].d)}`).toBeGreaterThanOrEqual(spans[i - 1].s[1]);
+  });
+
+  it('background coworkers sit on a chair/stool, never on an NPC; walkers only cross walkable tiles', () => {
+    const npcTiles = new Set(NPC_LAYOUT.map((n) => `${n.x},${n.y}`));
+    for (const e of EXTRAS) {
+      if (!e.walkTo) {
+        const under = PROPS_LAYOUT.filter((p) => e.x >= p.x && e.x < p.x + (p.fw ?? 1) && e.y >= p.y && e.y < p.y + (p.fh ?? 1));
+        expect(under.length === 1 && /^(chair|stool)/.test(under[0].art), `extra@${e.x},${e.y} on ${under.map((p) => p.art)}`).toBe(true);
+        expect(npcTiles.has(`${e.x},${e.y}`)).toBe(false);
+        continue;
+      }
+      expect(e.x === e.walkTo.x || e.y === e.walkTo.y).toBe(true);
+      const n = Math.max(Math.abs(e.walkTo.x - e.x), Math.abs(e.walkTo.y - e.y));
+      for (let k = 0; k <= n; k++) {
+        const x = e.x + Math.sign(e.walkTo.x - e.x) * k;
+        const y = e.y + Math.sign(e.walkTo.y - e.y) * k;
+        expect(walkable(g, x, y), `walker crosses ${x},${y}`).toBe(true);
+      }
+    }
   });
 });

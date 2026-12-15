@@ -10,14 +10,18 @@ export type Decor =
   | { kind: 'clock'; x: number };
 
 export const WALL_DECOR: Decor[] = [
-  { kind: 'sign', cx: 3 * T, text: 'HR', bg: '#6d5ca3' },
-  { kind: 'window', x: 60, w: 32 },
-  { kind: 'neon', cx: 8 * T + 12, text: 'SUNSHINE', col: '#ff4d9d' },
-  { kind: 'kanban', x: 10 * T },
-  { kind: 'clock', x: 14 * T + 2 },
-  { kind: 'window', x: 15 * T, w: 36 },
-  { kind: 'poster', x: 278, text: 'SHIP IT', bg: '#2b2d42', fg: '#84dcc6' },
-  { kind: 'sign', cx: 21 * T + 6, text: 'IT HELPDESK', bg: '#2a6fdb' },
+  { kind: 'sign', cx: 4 * T, text: 'HR', bg: '#6d5ca3' },
+  { kind: 'window', x: 88, w: 32 },
+  { kind: 'neon', cx: 168, text: 'SUNSHINE', col: '#ff4d9d' },
+  { kind: 'kanban', x: 200 },
+  { kind: 'clock', x: 262 },
+  { kind: 'window', x: 284, w: 36 },
+  { kind: 'poster', x: 336, text: 'SHIP IT', bg: '#2b2d42', fg: '#84dcc6' },
+  { kind: 'window', x: 384, w: 32 },
+  { kind: 'poster', x: 432, text: 'TEAM UP', bg: '#ff6f91', fg: '#fff4e0' },
+  { kind: 'window', x: 472, w: 24 },
+  { kind: 'sign', cx: 560, text: 'CEO', bg: '#c99a2e', fg: '#3a2410' },
+  { kind: 'window', x: 584, w: 36 },
 ];
 
 /** Khoảng pixel [x0, x1) mà món đồ chiếm theo chiều ngang (khớp với hàm vẽ trong art.ts) */

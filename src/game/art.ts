@@ -21,6 +21,17 @@ export const PLAYER_PALETTE: CharacterPalette = {
   skin: '#f1c27d', hair: '#1a1a1a', shirt: '#5b6ee1', pants: '#2d2d44', hairStyle: 'short',
 };
 
+/** Bảng màu đồng nghiệp làm nền, tạo xác định theo số thứ tự */
+export function extraPalette(i: number): CharacterPalette {
+  const skins = ['#f1c27d', '#e8b796', '#f3d9c0', '#d9a066', '#c68642', '#f0c8a0'];
+  const hairs = ['#1a1a1a', '#3b2314', '#5a3e2b', '#c9a227', '#8e4a2a', '#2b1b17', '#6b6b7b', '#b5651d'];
+  const shirts = ['#4d96ff', '#6bcb77', '#ff6b6b', '#ffd93d', '#845ec2', '#ff9671', '#00c9a7', '#c34a36', '#f9f871', '#4b4453'];
+  const pants = ['#2d2d44', '#3d3d5c', '#264653', '#4a3f35', '#1f2937'];
+  const styles: CharacterPalette['hairStyle'][] = ['short', 'long', 'bun', 'spiky', 'short', 'long', 'bald', 'short'];
+  const pick = <X,>(a: X[], k: number) => a[Math.floor(hash(i, k, 77) * a.length)];
+  return { skin: pick(skins, 1), hair: pick(hairs, 2), shirt: pick(shirts, 3), pants: pick(pants, 4), hairStyle: pick(styles, 5), glasses: hash(i, 6, 77) < 0.3 };
+}
+
 function shade(hex: string, amt: number) {
   const n = parseInt(hex.slice(1), 16);
   const f = (v: number) => Math.max(0, Math.min(255, Math.round(v + amt)));
@@ -252,7 +263,9 @@ export const pixelTextWidth = (text: string) => text.length * 4 - 1;
 /* ------------------------------------------------------------------ */
 /* Sàn và tường                                                         */
 /* ------------------------------------------------------------------ */
-export type FloorKind = 'wood' | 'hr' | 'it' | 'pantry' | 'meeting' | 'mat' | 'rug' | 'chill';
+export type FloorKind = 'wood' | 'hr' | 'it' | 'pantry' | 'meeting' | 'mat' | 'rug' | 'chill' | 'ceo' | 'lib' | 'lobby';
+/** Thảm tròn ở khu thư giãn (3×3 ô), góc trên-trái */
+export const RUG = { x: 12, y: 20 };
 
 /** Nhiễu xác định theo tọa độ (0..1), để mỗi ô sàn hơi khác nhau mà lần nào vẽ cũng giống nhau. */
 export function hash(x: number, y: number, s = 0) {
@@ -332,9 +345,9 @@ export function drawFloorTile(c: Ctx, x: number, y: number, kind: FloorKind, tx:
       break;
     }
     case 'rug': {
-      // thảm tròn nhiều màu 3×3 ô (x7..9, y11..13): viền trắng, hoạ tiết kim cương
-      const lx = tx - 7;
-      const ly = ty - 11;
+      // thảm nhiều màu 3×3 ô: viền trắng, hoạ tiết kim cương
+      const lx = tx - RUG.x;
+      const ly = ty - RUG.y;
       carpet(c, x, y, gx, gy, '#ff9fb6', 5);
       const top = ly === 0;
       const bot = ly === 2;
@@ -352,6 +365,36 @@ export function drawFloorTile(c: Ctx, x: number, y: number, kind: FloorKind, tx:
       } else {
         r(7, 7, 2, 2, '#ffd166');
       }
+      break;
+    }
+    case 'ceo': {
+      // sàn gỗ óc chó xương cá + thảm xanh than ở giữa
+      const dark = ['#8a5a3a', '#7d5033', '#946342'];
+      for (let j = 0; j < T; j += 4)
+        for (let i = 0; i < T; i += 8) {
+          const k = (i / 8 + j / 4 + tx + ty) % 2;
+          const col = dark[Math.floor(hash(gx + i, gy + j, 12) * 3)];
+          if (k) r(i, j, 8, 4, col), r(i, j + 3, 8, 1, '#6a4028');
+          else r(i, j, 8, 4, shade(col, 8)), r(i + 7, j, 1, 4, '#6a4028');
+        }
+      if (tx >= 33 && tx <= 38 && ty >= 6 && ty <= 9) {
+        carpet(c, x, y, gx, gy, '#3d4475', 13);
+        if (ty === 6) r(0, 0, T, 1, '#c99a2e');
+        if (ty === 9) r(0, 15, T, 1, '#c99a2e');
+        if (tx === 33) r(0, 0, 1, T, '#c99a2e');
+        if (tx === 38) r(15, 0, 1, T, '#c99a2e');
+      }
+      break;
+    }
+    case 'lib':
+      carpet(c, x, y, gx, gy, (tx + ty) % 2 ? '#d9a77a' : '#d3a074', 14);
+      break;
+    case 'lobby': {
+      // đá mài bóng, ô lớn 2×2 có vệt phản chiếu
+      r(0, 0, T, T, (Math.floor(tx / 2) + Math.floor(ty / 2)) % 2 ? '#e9e6f2' : '#f3f1f8');
+      if (tx % 2 === 0) r(0, 0, 1, T, '#d6d2e4');
+      if (ty % 2 === 0) r(0, 0, T, 1, '#d6d2e4');
+      if (hash(tx, ty, 15) < 0.4) for (let k = 0; k < 4; k++) r(3 + k, 10 - k, 1, 1, '#ffffff');
       break;
     }
     case 'mat':
@@ -971,6 +1014,117 @@ export const PROPS: Record<string, PropArt> = {
       mug(c, 8, 5, '#ffffff');
       rect(c, 19, 5, 6, 3, '#ffffff');
       rect(c, 20, 4, 4, 2, '#f4a261');
+    },
+  },
+  chairBlue: chairArt('#5b8def'),
+  wallH: {
+    w: 16, h: 20,
+    draw: (c) => {
+      // tường ngăn phòng: mặt trên tối + mặt tường sáng + ốp chân
+      rect(c, 0, 0, 16, 4, '#5a5078');
+      rect(c, 0, 0, 16, 1, '#7a6f9a');
+      rect(c, 0, 4, 16, 9, '#f4eee2');
+      rect(c, 0, 4, 16, 1, '#e4dccb');
+      rect(c, 0, 13, 16, 1, '#c8925a');
+      rect(c, 0, 14, 16, 4, '#8fd6c8');
+      rect(c, 2, 15, 12, 2, '#7fc8ba');
+      rect(c, 0, 18, 16, 2, '#4a3f63');
+    },
+  },
+  wallV: {
+    w: 16, h: 20,
+    draw: (c) => {
+      rect(c, 5, 0, 6, 20, '#5a5078');
+      rect(c, 5, 0, 1, 20, '#7a6f9a');
+      rect(c, 10, 0, 1, 20, '#463d63');
+    },
+  },
+  bookshelf: {
+    w: 16, h: 30,
+    draw: (c) => {
+      rect(c, 0, 0, 16, 3, '#b07a4c');
+      rect(c, 0, 3, 16, 27, '#8a5a35');
+      rect(c, 0, 3, 1, 27, '#a06c42');
+      const books = ['#e63946', '#3a86ff', '#ffd166', '#84dcc6', '#9b5de5', '#f4a261', '#ff8fab', '#ffffff'];
+      [4, 11, 18].forEach((y, row) => {
+        rect(c, 1, y, 14, 6, '#5a3820');
+        let x = 2;
+        while (x < 14) {
+          const w = 1 + Math.floor(hash(x, row, 41) * 2);
+          const h = 4 + Math.floor(hash(x, row, 42) * 2);
+          const col = books[Math.floor(hash(x, row, 43) * books.length)];
+          rect(c, x, y + 6 - h, w, h, col);
+          rect(c, x, y + 6 - h, w, 1, shade(col, 30));
+          x += w + (hash(x, row, 44) < 0.2 ? 1 : 0);
+        }
+        rect(c, 1, y + 6, 14, 1, '#b07a4c');
+      });
+      rect(c, 3, 25, 4, 4, '#55b765');
+      rect(c, 3, 27, 4, 2, '#c97b4a');
+      rect(c, 10, 26, 4, 3, '#e9e4dc');
+    },
+  },
+  booth: {
+    w: 16, h: 30,
+    draw: (c) => {
+      // bốt gọi điện cách âm
+      rect(c, 0, 0, 16, 3, '#3a3448');
+      rect(c, 0, 3, 16, 26, '#4a4458');
+      c.fillStyle = 'rgba(160, 215, 255, 0.55)';
+      c.fillRect(2, 4, 12, 20);
+      rect(c, 2, 4, 12, 1, '#c8e8ff');
+      c.fillStyle = 'rgba(255,255,255,.5)';
+      for (let k = 0; k < 6; k++) c.fillRect(4 + k, 16 - k * 2, 1, 2);
+      rect(c, 5, 18, 6, 2, '#ffd166');
+      rect(c, 12, 12, 1, 4, '#2a2438');
+      rect(c, 3, 25, 10, 2, '#5a5468');
+      pixelText(c, 'CALL', 1, 0, '#84dcc6');
+    },
+  },
+  armchair: {
+    w: 14, h: 14,
+    draw: (c) => {
+      rect(c, 2, 0, 10, 6, '#e9735a');
+      rect(c, 3, 1, 6, 1, '#ff9a80');
+      rect(c, 0, 3, 3, 9, '#c9583f');
+      rect(c, 11, 3, 3, 9, '#c9583f');
+      rect(c, 3, 6, 8, 4, '#f08a70');
+      rect(c, 3, 10, 8, 2, '#c9583f');
+      rect(c, 1, 12, 2, 2, '#5e3f25');
+      rect(c, 11, 12, 2, 2, '#5e3f25');
+    },
+  },
+  waterCooler: {
+    w: 12, h: 26,
+    draw: (c) => {
+      rect(c, 3, 0, 6, 1, '#7fc8f0');
+      rect(c, 2, 1, 8, 9, '#a8def2');
+      rect(c, 2, 1, 2, 9, '#d9f3fb');
+      rect(c, 2, 6, 8, 4, '#7fc8f0');
+      rect(c, 1, 10, 10, 15, '#eef0f5');
+      rect(c, 1, 10, 10, 1, '#ffffff');
+      rect(c, 10, 11, 1, 14, '#c5c9d6');
+      rect(c, 3, 13, 2, 2, '#3a86ff');
+      rect(c, 7, 13, 2, 2, '#e63946');
+      rect(c, 3, 17, 6, 1, '#9aa0b0');
+      rect(c, 1, 25, 10, 1, '#9aa0b0');
+    },
+  },
+  receptionDesk: {
+    w: 64, h: 24,
+    draw: (c) => {
+      block(c, 0, 8, 64, 6, 10, '#f6f2ff', '#ffcf4a');
+      rect(c, 0, 17, 64, 1, '#ffe08a');
+      rect(c, 0, 22, 64, 1, '#e8a317');
+      pixelText(c, 'SUNSHINE', 16, 18, '#7a4a10');
+      rect(c, 6, 0, 14, 10, '#3a3448');
+      rect(c, 7, 1, 12, 7, '#4a4458');
+      rect(c, 12, 10, 2, 1, '#3a3448');
+      rect(c, 40, 2, 8, 9, '#ffffff');
+      rect(c, 41, 3, 6, 6, '#ff8fab');
+      rect(c, 43, 1, 2, 2, '#55b765');
+      rect(c, 52, 9, 6, 3, '#ffffff');
+      rect(c, 53, 10, 4, 1, '#b8bcc9');
     },
   },
   chairBoss: {

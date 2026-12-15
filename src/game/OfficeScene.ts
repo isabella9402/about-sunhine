@@ -1,9 +1,9 @@
 import Phaser from 'phaser';
 import {
   CHAR_H, CHAR_W, DIRS, PROPS, T, drawCharacterSheet, drawClock, drawFloorTile, drawKanban, drawMarker,
-  drawNeon, drawPoster, PLAYER_PALETTE, outlineRegion, drawSign, drawWall, drawWindow, type Dir,
+  drawNeon, drawPoster, PLAYER_PALETTE, outlineRegion, extraPalette, drawSign, drawWall, drawWindow, type Dir,
 } from './art';
-import { MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
+import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
 import { DELTA, buildGrid, canTalkFrom, talkSpots, walkable, type Grid } from './grid';
 import { baseZoomFor, clampZoom, fitZoomFor } from './camera';
@@ -66,6 +66,7 @@ export class OfficeScene extends Phaser.Scene {
     this.placeProps();
     this.ambient();
     this.placeNpcs();
+    this.placeExtras();
 
     this.player = this.add.sprite(0, 0, 'char-player', `${this.dir}-0`).setOrigin(0.5, 1);
     this.syncSprite(this.player, this.tile);
@@ -170,6 +171,7 @@ export class OfficeScene extends Phaser.Scene {
     };
     addCharTex('char-player', PLAYER_PALETTE);
     for (const n of Object.values(NPCS)) addCharTex(`char-${n.id}`, n.palette);
+    EXTRAS.forEach((_, i) => addCharTex(`char-extra-${i}`, extraPalette(i)));
 
     this.canvasTex('marker-main', 10, 12, (c) => drawMarker(c, 'main'));
     this.canvasTex('marker-side', 10, 12, (c) => drawMarker(c, 'side'));
@@ -222,6 +224,71 @@ export class OfficeScene extends Phaser.Scene {
       const glow = this.add.rectangle(o.x + 4, o.y + 8, 10, 7, 0x7ff5e6, 0).setOrigin(0, 0).setDepth(o.y + 40).setBlendMode(Phaser.BlendModes.ADD);
       this.tweens.add({ targets: glow, fillAlpha: 0.45, yoyo: true, repeat: -1, duration: 700 });
     }
+  }
+
+  /** Đồng nghiệp làm nền: người ngồi thì thỉnh thoảng gõ phím / quay sang, người đi tuần thì đi qua lại */
+  private placeExtras() {
+    EXTRAS.forEach((e, i) => {
+      const sprite = this.add.sprite(0, 0, `char-extra-${i}`, `${e.dir}-0`).setOrigin(0.5, 1);
+      this.syncSprite(sprite, e);
+      if (!e.walkTo) {
+        const idle = () => {
+          if (!sprite.active) return;
+          if (Math.random() < 0.3) {
+            sprite.setFrame(`${Math.random() < 0.5 ? 'left' : 'right'}-0`);
+            this.time.delayedCall(1200 + Math.random() * 1500, () => sprite.active && sprite.setFrame(`${e.dir}-0`));
+          } else {
+            this.tweens.add({ targets: sprite, y: sprite.y - 1, yoyo: true, repeat: 3, duration: 110 });
+          }
+          this.time.delayedCall(1800 + Math.random() * 4000, idle);
+        };
+        this.time.delayedCall(Math.random() * 3000, idle);
+        return;
+      }
+      // đi tuần theo đường thẳng giữa 2 điểm
+      const a = { x: e.x, y: e.y };
+      const b = e.walkTo;
+      const line: P[] = [];
+      const n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+      for (let k = 0; k <= n; k++) line.push({ x: a.x + Math.sign(b.x - a.x) * k, y: a.y + Math.sign(b.y - a.y) * k });
+      let idx = 0;
+      let dirSign = 1;
+      let step: 1 | 2 = 1;
+      const walk = () => {
+        if (!sprite.active) return;
+        const next = idx + dirSign;
+        if (next < 0 || next >= line.length) {
+          dirSign = -dirSign;
+          sprite.setFrame(`${this.dirOf(line[idx], line[idx + dirSign])}-0`);
+          this.time.delayedCall(1500 + Math.random() * 2000, walk);
+          return;
+        }
+        const from = line[idx];
+        const to = line[next];
+        const d = this.dirOf(from, to);
+        step = step === 1 ? 2 : 1;
+        sprite.setFrame(`${d}-${step}`);
+        this.tweens.add({
+          targets: sprite,
+          x: to.x * T + T / 2,
+          y: to.y * T + T,
+          duration: 330,
+          onComplete: () => {
+            idx = next;
+            sprite.setDepth(to.y * T + T);
+            sprite.setFrame(`${d}-0`);
+            walk();
+          },
+        });
+      };
+      this.time.delayedCall(Math.random() * 2000, walk);
+    });
+  }
+
+  private dirOf(from: P, to: P): Dir {
+    if (to.x > from.x) return 'right';
+    if (to.x < from.x) return 'left';
+    return to.y > from.y ? 'down' : 'up';
   }
 
   private placeNpcs() {

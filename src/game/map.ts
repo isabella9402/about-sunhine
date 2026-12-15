@@ -1,8 +1,10 @@
 // Bố cục văn phòng (đơn vị: ô 16×16). Sau này có thể thay bằng file Tiled (.tmj) mà không đổi phần còn lại.
-import type { Dir, FloorKind } from './art';
+import { RUG, type Dir, type FloorKind } from './art';
 
-export const MAP_W = 24;
-export const MAP_H = 17;
+export { RUG };
+
+export const MAP_W = 40;
+export const MAP_H = 28;
 export const WALL_ROWS = 2;
 
 export interface PropPlacement {
@@ -24,6 +26,15 @@ export interface NpcPlacement {
   dir: Dir;
 }
 
+/** Đồng nghiệp làm nền (không giao task): ngồi ở bàn hoặc đi tuần qua lại */
+export interface ExtraPlacement {
+  x: number;
+  y: number;
+  dir: Dir;
+  /** đi qua lại giữa x (hoặc y) hiện tại và điểm này */
+  walkTo?: { x: number; y: number };
+}
+
 export interface Area {
   name: string;
   name_vi: string;
@@ -34,105 +45,198 @@ export interface Area {
 }
 
 export function floorAt(x: number, y: number): FloorKind {
-  if (y >= 16 && x >= 10 && x <= 13) return 'mat';
-  if (x <= 5 && y <= 7) return 'hr';
-  if (x >= 18 && y <= 7) return 'it';
-  if (x <= 6 && y >= 10) return 'pantry';
-  if (x >= 18 && y >= 11) return 'meeting';
-  if (x >= 7 && x <= 9 && y >= 11 && y <= 13) return 'rug';
-  if (x >= 7 && x <= 16 && y >= 11 && y <= 13) return 'chill';
+  if (y >= 27 && x >= 15 && x <= 18) return 'mat';
+  if (x <= 7 && y <= 8) return 'hr';
+  if (x >= 32 && y <= 9) return 'ceo';
+  if (x >= 32 && y >= 11 && y <= 18) return 'it';
+  if (x <= 7 && y >= 10 && y <= 17) return 'lib';
+  if (x <= 9 && y >= 19) return 'pantry';
+  if (x >= 24 && y >= 20) return 'meeting';
+  if (x >= RUG.x && x < RUG.x + 3 && y >= RUG.y && y < RUG.y + 3) return 'rug';
+  if (x >= 11 && x <= 22 && y >= 19 && y <= 23) return 'chill';
+  if (x >= 11 && x <= 22 && y >= 24) return 'lobby';
   return 'wood';
 }
 
 export const AREAS: Area[] = [
-  { name: 'HR', name_vi: 'Phòng nhân sự', x: 0, y: 2, w: 6, h: 6 },
-  { name: 'IT Helpdesk', name_vi: 'Hỗ trợ kỹ thuật', x: 18, y: 2, w: 6, h: 6 },
-  { name: 'Open Space', name_vi: 'Khu làm việc chung', x: 6, y: 2, w: 12, h: 8 },
-  { name: 'Pantry', name_vi: 'Phòng ăn uống', x: 0, y: 10, w: 7, h: 7 },
-  { name: 'Meeting Room', name_vi: 'Phòng họp', x: 18, y: 11, w: 6, h: 6 },
-  { name: 'Chill Zone', name_vi: 'Khu thư giãn', x: 7, y: 10, w: 10, h: 7 },
+  { name: 'HR', name_vi: 'Phòng nhân sự', x: 0, y: 2, w: 8, h: 7 },
+  { name: 'Open Space', name_vi: 'Khu làm việc chung', x: 9, y: 2, w: 22, h: 16 },
+  { name: 'CEO Office', name_vi: 'Phòng CEO', x: 32, y: 2, w: 8, h: 8 },
+  { name: 'IT Helpdesk', name_vi: 'Hỗ trợ kỹ thuật & phòng server', x: 32, y: 11, w: 8, h: 8 },
+  { name: 'Library', name_vi: 'Thư viện & phòng gọi điện', x: 0, y: 10, w: 8, h: 8 },
+  { name: 'Pantry', name_vi: 'Phòng ăn uống', x: 0, y: 19, w: 10, h: 9 },
+  { name: 'Chill Zone', name_vi: 'Khu thư giãn', x: 11, y: 19, w: 12, h: 5 },
+  { name: 'Lobby', name_vi: 'Sảnh lễ tân', x: 11, y: 24, w: 12, h: 4 },
+  { name: 'Meeting Rooms', name_vi: 'Phòng họp', x: 24, y: 20, w: 16, h: 8 },
 ];
 
+/* ---------- tường & vách ---------- */
+const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+/** Tường ngang từ x0..x1 ở hàng y, chừa cửa ở các cột `doors` */
+const hwall = (art: string, x0: number, x1: number, y: number, doors: number[] = []): PropPlacement[] =>
+  range(x0, x1).filter((x) => !doors.includes(x)).map((x) => ({ art, x, y }));
+const vwall = (art: string, x: number, y0: number, y1: number, doors: number[] = []): PropPlacement[] =>
+  range(y0, y1).filter((y) => !doors.includes(y)).map((y) => ({ art, x, y }));
+
+/* ---------- khu làm việc chung: 2 dãy × 5 cụm bàn ---------- */
+const POD_X = [10, 14, 18, 22, 26];
+const CHAIR_COLORS = ['chairCoral', 'chairMint', 'chairYellow', 'chairBlue'];
+const pods = (deskY: number, chairY: number): PropPlacement[] =>
+  POD_X.flatMap((x, i) => [
+    { art: 'desk', x, y: deskY, fw: 3 },
+    { art: CHAIR_COLORS[i % 4], x, y: chairY },
+    { art: CHAIR_COLORS[(i + 1) % 4], x: x + 2, y: chairY },
+  ]);
+
 export const PROPS_LAYOUT: PropPlacement[] = [
-  // HR
+  // HR (cửa ra khu làm việc chung ở x=8, y=6..7)
+  ...vwall('wallV', 8, 2, 8, [6, 7]),
+  ...hwall('wallH', 0, 8, 9),
   { art: 'cabinet', x: 0, y: 2 },
   { art: 'cabinet', x: 1, y: 2 },
-  { art: 'plant', x: 5, y: 2 },
-  { art: 'counterHR', x: 1, y: 4, fw: 3, counter: true },
-  { art: 'plant', x: 0, y: 7 },
-  { art: 'sofa', x: 2, y: 7, fw: 2 },
-  { art: 'bigPlant', x: 4, y: 7 },
+  { art: 'plant', x: 7, y: 2 },
+  { art: 'counterHR', x: 2, y: 4, fw: 3, counter: true },
+  { art: 'sofa', x: 1, y: 7, fw: 2 },
+  { art: 'bigPlant', x: 5, y: 7 },
+  { art: 'waterCooler', x: 7, y: 5 },
 
-  // Open space
-  { art: 'plant', x: 6, y: 2 },
-  { art: 'printer', x: 16, y: 2 },
-  { art: 'plant', x: 17, y: 2 },
-  { art: 'desk', x: 7, y: 3, fw: 3 },
-  { art: 'desk', x: 12, y: 3, fw: 3 },
-  { art: 'desk', x: 7, y: 7, fw: 3 },
-  { art: 'desk', x: 12, y: 7, fw: 3 },
-  { art: 'chairCoral', x: 7, y: 4 },
-  { art: 'chairMint', x: 9, y: 4 },
-  { art: 'chairYellow', x: 12, y: 4 },
-  { art: 'chairCoral', x: 14, y: 4 },
-  { art: 'chairMint', x: 7, y: 8 },
-  { art: 'chairYellow', x: 9, y: 8 },
-  { art: 'chairCoral', x: 12, y: 8 },
-  { art: 'chairMint', x: 14, y: 8 },
-  // góc CEO của Bank
-  { art: 'ceoDesk', x: 16, y: 5, fw: 2, counter: true },
-  { art: 'chairBoss', x: 16, y: 4 },
-  { art: 'bigPlant', x: 17, y: 8 },
-
-  // IT Helpdesk
-  { art: 'plant', x: 18, y: 2 },
-  { art: 'server', x: 22, y: 2 },
-  { art: 'server', x: 23, y: 2 },
-  { art: 'counterIT', x: 19, y: 4, fw: 4, counter: true },
-  { art: 'cabinet', x: 23, y: 6 },
-  { art: 'cabinet', x: 23, y: 7 },
-  { art: 'plant', x: 18, y: 7 },
-
-  // Pantry
-  { art: 'fridge', x: 0, y: 10 },
-  { art: 'vending', x: 1, y: 10 },
-  { art: 'coffeeCounter', x: 2, y: 10, fw: 3 },
+  // Thư viện & phòng gọi điện (cửa ở x=8, y=13..14)
+  ...vwall('wallV', 8, 10, 17, [13, 14]),
+  ...hwall('wallH', 0, 10, 18),
+  { art: 'bookshelf', x: 0, y: 10 },
+  { art: 'bookshelf', x: 1, y: 10 },
+  { art: 'bookshelf', x: 2, y: 10 },
+  { art: 'booth', x: 5, y: 10 },
+  { art: 'booth', x: 6, y: 10 },
   { art: 'roundTable', x: 1, y: 13, fw: 2 },
-  { art: 'stool', x: 0, y: 13 },
-  { art: 'stool', x: 3, y: 13 },
-  { art: 'sofa', x: 0, y: 16, fw: 2 },
-  { art: 'plant', x: 6, y: 16 },
+  { art: 'armchair', x: 0, y: 13 },
+  { art: 'armchair', x: 3, y: 13 },
+  { art: 'beanbagBlue', x: 1, y: 16 },
+  { art: 'plant', x: 7, y: 17 },
 
-  // Chill zone: bóng bàn, ghế lười, máy game
-  { art: 'beanbagPink', x: 7, y: 11 },
-  { art: 'beanbagBlue', x: 9, y: 11 },
-  { art: 'beanbagYellow', x: 8, y: 13 },
-  { art: 'pingpong', x: 11, y: 11, fw: 3, fh: 2 },
-  { art: 'arcade', x: 16, y: 11 },
-  { art: 'bigPlant', x: 8, y: 15 },
-  { art: 'bigPlant', x: 15, y: 15 },
+  // Khu làm việc chung
+  ...pods(3, 4),
+  ...pods(7, 8),
+  ...pods(13, 14),
+  { art: 'printer', x: 29, y: 2 },
+  { art: 'plant', x: 9, y: 2 },
+  { art: 'plant', x: 30, y: 2 },
+  { art: 'bigPlant', x: 30, y: 8 },
+  { art: 'bigPlant', x: 9, y: 11 },
+  { art: 'standDesk', x: 28, y: 11, fw: 2 },
+  { art: 'waterCooler', x: 30, y: 13 },
+  { art: 'bigPlant', x: 30, y: 17 },
 
-  // Meeting room (vách kính, cửa ở (17,13))
-  ...[17, 18, 19, 20, 21, 22, 23].map((x) => ({ art: 'glassH', x, y: 10 })),
-  ...[11, 12, 14, 15, 16].map((y) => ({ art: 'glassV', x: 17, y })),
-  { art: 'screen', x: 20, y: 11, fw: 3 },
-  { art: 'meetingTable', x: 19, y: 12, fw: 4, fh: 2 },
+  // Phòng CEO (vách kính, cửa ở x=31, y=6)
+  ...vwall('glassV', 31, 2, 9, [6]),
+  ...hwall('glassH', 31, 39, 10),
+  { art: 'ceoDesk', x: 35, y: 5, fw: 2, counter: true },
+  { art: 'chairBoss', x: 35, y: 4 },
+  { art: 'bookshelf', x: 33, y: 2 },
+  { art: 'bookshelf', x: 37, y: 2 },
+  { art: 'bigPlant', x: 39, y: 2 },
+  { art: 'plant', x: 32, y: 2 },
+  { art: 'sofa', x: 33, y: 8, fw: 2 },
+  { art: 'armchair', x: 37, y: 8 },
+  { art: 'bigPlant', x: 39, y: 8 },
+
+  // IT Helpdesk & phòng server (cửa ở x=31, y=14..15)
+  ...vwall('wallV', 31, 11, 18, [14, 15]),
+  ...hwall('wallH', 31, 39, 19),
+  { art: 'counterIT', x: 33, y: 13, fw: 4, counter: true },
+  { art: 'server', x: 37, y: 11 },
+  { art: 'server', x: 38, y: 11 },
+  { art: 'server', x: 39, y: 11 },
+  { art: 'plant', x: 32, y: 11 },
+  { art: 'cabinet', x: 39, y: 16 },
+  { art: 'cabinet', x: 39, y: 17 },
+  { art: 'standDesk', x: 33, y: 17, fw: 2 },
+
+  // Phòng ăn uống (cửa ở x=10, y=22..23)
+  ...vwall('wallV', 10, 19, 27, [22, 23]),
+  { art: 'fridge', x: 0, y: 19 },
+  { art: 'vending', x: 1, y: 19 },
+  { art: 'coffeeCounter', x: 2, y: 19, fw: 3 },
+  { art: 'vending', x: 5, y: 19 },
+  { art: 'roundTable', x: 1, y: 22, fw: 2 },
+  { art: 'stool', x: 0, y: 22 },
+  { art: 'stool', x: 3, y: 22 },
+  { art: 'roundTable', x: 6, y: 25, fw: 2 },
+  { art: 'stool', x: 5, y: 25 },
+  { art: 'stool', x: 8, y: 25 },
+  { art: 'sofa', x: 0, y: 27, fw: 2 },
+  { art: 'plant', x: 9, y: 19 },
+
+  // Khu thư giãn
+  { art: 'beanbagPink', x: 12, y: 20 },
+  { art: 'beanbagBlue', x: 14, y: 20 },
+  { art: 'beanbagYellow', x: 13, y: 22 },
+  { art: 'pingpong', x: 16, y: 20, fw: 3, fh: 2 },
+  { art: 'arcade', x: 21, y: 20 },
+  { art: 'arcade', x: 22, y: 20 },
+  { art: 'bigPlant', x: 11, y: 19 },
+
+  // Sảnh lễ tân
+  { art: 'receptionDesk', x: 19, y: 25, fw: 4, counter: true },
+  { art: 'sofa', x: 11, y: 26, fw: 2 },
+  { art: 'armchair', x: 13, y: 26 },
+  { art: 'bigPlant', x: 19, y: 27 },
+  { art: 'plant', x: 22, y: 27 },
+
+  // Phòng họp Sprint (cửa x=23, y=23..24) và phòng Boardroom (cửa từ phòng Sprint, x=32, y=24)
+  ...hwall('glassH', 23, 30, 19),
+  ...vwall('glassV', 23, 20, 27, [23, 24]),
+  ...vwall('glassV', 32, 20, 27, [24]),
+  { art: 'screen', x: 26, y: 20, fw: 3 },
+  { art: 'meetingTable', x: 25, y: 21, fw: 4, fh: 2 },
   // ghế đặt ở cạnh dưới bàn họp để không bịt kín góc phòng (xem tests/map.test.ts)
-  { art: 'stool', x: 19, y: 14 },
-  { art: 'stool', x: 20, y: 14 },
-  { art: 'stool', x: 22, y: 14 },
+  { art: 'stool', x: 25, y: 23 },
+  { art: 'stool', x: 26, y: 23 },
+  { art: 'stool', x: 28, y: 23 },
+  { art: 'plant', x: 31, y: 27 },
+  { art: 'screen', x: 35, y: 20, fw: 3 },
+  { art: 'meetingTable', x: 34, y: 22, fw: 4, fh: 2 },
+  { art: 'stool', x: 34, y: 24 },
+  { art: 'stool', x: 35, y: 24 },
+  { art: 'stool', x: 36, y: 24 },
+  { art: 'stool', x: 37, y: 24 },
+  { art: 'bigPlant', x: 39, y: 27 },
 ];
 
 export const NPC_LAYOUT: NpcPlacement[] = [
-  { id: 'rm', x: 10, y: 3, dir: 'down' },
-  { id: 'jin', x: 2, y: 3, dir: 'down' },
-  { id: 'suga', x: 20, y: 3, dir: 'down' },
-  { id: 'jhope', x: 4, y: 12, dir: 'left' },
-  { id: 'jimin', x: 12, y: 4, dir: 'up' },
-  { id: 'v', x: 9, y: 8, dir: 'up' },
-  { id: 'jungkook', x: 14, y: 8, dir: 'up' },
-  { id: 'bank', x: 16, y: 4, dir: 'down' },
-  { id: 'copter', x: 21, y: 14, dir: 'up' },
+  { id: 'rm', x: 13, y: 3, dir: 'down' },
+  { id: 'jin', x: 3, y: 3, dir: 'down' },
+  { id: 'suga', x: 35, y: 12, dir: 'down' },
+  { id: 'jhope', x: 6, y: 21, dir: 'left' },
+  { id: 'jimin', x: 14, y: 4, dir: 'up' },
+  { id: 'v', x: 12, y: 8, dir: 'up' },
+  { id: 'jungkook', x: 16, y: 8, dir: 'up' },
+  { id: 'bank', x: 35, y: 4, dir: 'down' },
+  { id: 'copter', x: 27, y: 23, dir: 'up' },
 ];
 
-export const PLAYER_START = { x: 11, y: 15, dir: 'up' as Dir };
+/** Đồng nghiệp làm nền cho văn phòng đông vui (không nói chuyện được) */
+export const EXTRAS: ExtraPlacement[] = [
+  { x: 10, y: 4, dir: 'up' },
+  { x: 18, y: 4, dir: 'up' },
+  { x: 22, y: 4, dir: 'up' },
+  { x: 28, y: 4, dir: 'up' },
+  { x: 10, y: 8, dir: 'up' },
+  { x: 20, y: 8, dir: 'up' },
+  { x: 26, y: 8, dir: 'up' },
+  { x: 28, y: 8, dir: 'up' },
+  { x: 12, y: 14, dir: 'up' },
+  { x: 14, y: 14, dir: 'up' },
+  { x: 20, y: 14, dir: 'up' },
+  { x: 24, y: 14, dir: 'up' },
+  { x: 26, y: 14, dir: 'up' },
+  { x: 35, y: 24, dir: 'up' },
+  { x: 37, y: 24, dir: 'up' },
+  // đi tuần
+  { x: 10, y: 11, dir: 'right', walkTo: { x: 26, y: 11 } },
+  { x: 12, y: 18, dir: 'right', walkTo: { x: 22, y: 18 } },
+  { x: 25, y: 2, dir: 'down', walkTo: { x: 25, y: 17 } },
+  { x: 4, y: 20, dir: 'right', walkTo: { x: 4, y: 26 } },
+];
+
+export const PLAYER_START = { x: 16, y: 26, dir: 'up' as Dir };
