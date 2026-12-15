@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import {
   CHAR_H, CHAR_W, DIRS, PROPS, T, drawCharacterSheet, drawClock, drawPainting, drawFloorTile, drawKanban, drawMarker,
-  drawNeon, drawPoster, PLAYER_PALETTE, outlineRegion, extraPalette, drawSign, drawWall, drawWindow, type Dir,
+  drawNeon, drawPoster, playerPalette, outlineRegion, extraPalette, drawSign, drawWall, drawWindow, type Dir,
 } from './art';
 import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
@@ -39,6 +39,8 @@ export class OfficeScene extends Phaser.Scene {
   private grid!: Grid;
   private npcs = new Map<string, NpcObj>();
   private player!: Phaser.GameObjects.Sprite;
+  private playerLabel?: Phaser.GameObjects.Text;
+  private addCharTex?: (key: string, pal: CharacterPalette) => void;
   private tile: P = { x: PLAYER_START.x, y: PLAYER_START.y };
   private dir: Dir = PLAYER_START.dir;
   private moving = false;
@@ -70,6 +72,7 @@ export class OfficeScene extends Phaser.Scene {
 
     this.player = this.add.sprite(0, 0, 'char-player', `${this.dir}-0`).setOrigin(0.5, 1);
     this.syncSprite(this.player, this.tile);
+    this.makePlayerLabel();
 
     this.target = this.add.rectangle(0, 0, T - 2, T - 2).setStrokeStyle(1, 0xffd166).setOrigin(0, 0).setVisible(false);
     this.tweens.add({ targets: this.target, alpha: 0.3, yoyo: true, repeat: -1, duration: 400 });
@@ -87,6 +90,7 @@ export class OfficeScene extends Phaser.Scene {
     this.unsub.push(
       useGame.subscribe((s, prev) => {
         if (s.completed !== prev.completed || s.day !== prev.day) this.refreshMarkers();
+        if (s.profile !== prev.profile) this.refreshPlayerLook();
         if ((prev.activeMission || prev.idleNpc) && !s.activeMission && !s.idleNpc) this.resetNpcFacing();
       }),
     );
@@ -170,7 +174,8 @@ export class OfficeScene extends Phaser.Scene {
       const tex = this.canvasTex(key, CHAR_W * 3, CHAR_H * 4, (c) => drawCharacterSheet(c, pal));
       DIRS.forEach((d, row) => [0, 1, 2].forEach((s) => tex.add(`${d}-${s}`, 0, s * CHAR_W, row * CHAR_H, CHAR_W, CHAR_H)));
     };
-    addCharTex('char-player', PLAYER_PALETTE);
+    addCharTex('char-player', playerPalette(useGame.getState().profile));
+    this.addCharTex = addCharTex;
     for (const n of Object.values(NPCS)) addCharTex(`char-${n.id}`, n.palette);
     EXTRAS.forEach((_, i) => addCharTex(`char-extra-${i}`, extraPalette(i)));
 
@@ -538,7 +543,36 @@ export class OfficeScene extends Phaser.Scene {
     return true;
   }
 
+  /** Bảng tên nhỏ trên đầu người chơi (nickname tự đặt) */
+  private makePlayerLabel() {
+    this.playerLabel?.destroy();
+    const name = useGame.getState().profile?.name;
+    if (!name) return;
+    this.playerLabel = this.add
+      .text(this.player.x, this.player.y - CHAR_H, name, {
+        fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
+        fontSize: '5px',
+        fontStyle: '700',
+        color: '#2a2238',
+        backgroundColor: 'rgba(255,207,74,0.92)',
+        padding: { x: 2, y: 0.5 },
+        resolution: 12,
+      })
+      .setOrigin(0.5, 1)
+      .setDepth(5001);
+    this.playerLabel.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
+    document.fonts?.ready.then(() => this.playerLabel?.active && this.playerLabel.updateText());
+  }
+
+  private refreshPlayerLook() {
+    const frame = this.player.frame.name;
+    this.addCharTex?.('char-player', playerPalette(useGame.getState().profile));
+    this.player.setTexture('char-player', frame);
+    this.makePlayerLabel();
+  }
+
   update() {
+    this.playerLabel?.setPosition(Math.round(this.player.x), Math.round(this.player.y - CHAR_H));
     if (this.isBlocked()) {
       this.path = [];
       this.pendingNpc = null;

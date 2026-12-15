@@ -1,11 +1,11 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { RepKind } from '../content/types';
+import type { PlayerProfile, RepKind } from '../content/types';
 import { DAYS, MISSIONS, STAGES } from '../content';
 import { SUBLEVELS, xpToReachLevel } from '../systems/progression';
 
 export type AnswerMode = 'pick' | 'speak' | 'write';
-export type Screen = 'title' | 'tutorial' | 'email' | 'play' | 'endOfDay';
+export type Screen = 'title' | 'character' | 'tutorial' | 'email' | 'play' | 'endOfDay';
 export type GuideSetting = 'auto' | 'on' | 'off';
 
 /** Lịch ôn từ vựng kiểu Leitner: box càng cao thì càng lâu mới hỏi lại (tính theo ngày trong game) */
@@ -56,6 +56,8 @@ export interface GameState {
   settings: { guide: GuideSetting; slowSpeech: boolean; sound: boolean; answerMode?: AnswerMode };
   /** undefined ở save cũ */
   dayStart?: DayStart;
+  /** nhân vật người chơi tự tạo; null khi chưa tạo */
+  profile: PlayerProfile | null;
 
   // trạng thái tạm (không lưu)
   activeMission: string | null;
@@ -67,6 +69,7 @@ export interface GameState {
 
   // actions
   setScreen: (s: Screen) => void;
+  setProfile: (p: PlayerProfile) => void;
   setNearNpc: (id: string | null) => void;
   openNpc: (npcId: string, missionId: string | null) => void;
   closeDialogue: () => void;
@@ -109,6 +112,7 @@ export const useGame = create<GameState>()(
     (set, get) => ({
       ...initial,
       dayStart: initialDayStart(),
+      profile: null,
       activeMission: null,
       idleNpc: null,
       nearNpc: null,
@@ -116,6 +120,7 @@ export const useGame = create<GameState>()(
       toasts: [],
 
       setScreen: (screen) => set({ screen }),
+      setProfile: (profile) => set({ profile }),
       setNearNpc: (nearNpc) => set({ nearNpc }),
       openNpc: (npcId, missionId) => set(missionId ? { activeMission: missionId, panel: 'none' } : { idleNpc: npcId, panel: 'none' }),
       closeDialogue: () => set({ activeMission: null, idleNpc: null }),
@@ -225,13 +230,13 @@ export const useGame = create<GameState>()(
             idleNpc: null,
           };
         }),
-      resetAll: () => set({ ...initial, dayStart: initialDayStart(), settings: get().settings, activeMission: null, idleNpc: null, panel: 'none' }),
+      resetAll: () => set({ ...initial, dayStart: initialDayStart(), settings: get().settings, profile: get().profile, activeMission: null, idleNpc: null, panel: 'none' }),
       markDayStart: () => set((s) => ({ dayStart: takeDayStart(s) })),
     }),
     {
       name: 'office-quest-save-v1',
       partialize: (s) => ({
-        screen: s.screen === 'play' || s.screen === 'endOfDay' ? s.screen : s.screen === 'title' ? 'title' : 'email',
+        screen: s.screen === 'play' || s.screen === 'endOfDay' ? s.screen : s.screen === 'title' || s.screen === 'character' ? 'title' : 'email',
         day: s.day,
         stage: s.stage,
         srs: s.srs,
@@ -244,6 +249,7 @@ export const useGame = create<GameState>()(
         dayStats: s.dayStats,
         settings: s.settings,
         dayStart: s.dayStart,
+        profile: s.profile,
       }),
     },
   ),

@@ -5,10 +5,13 @@ import { dayDef, hasNextDay } from '../systems/missions';
 import { levelFromXp } from '../systems/progression';
 import { STAGES, MISSIONS } from '../content';
 import { speak, ttsAvailable } from '../speech/tts';
+import { drawCharacter, outlineRegion, playerPalette } from '../game/art';
+import type { PlayerProfile } from '../content/types';
 
 export function TitleScreen() {
   const setScreen = useGame((s) => s.setScreen);
   const hasSave = useGame((s) => s.completed.length > 0 || s.xp > 0);
+  const profile = useGame((s) => s.profile);
   return (
     <div className="overlay title-screen">
       <div className="sparkles" aria-hidden>
@@ -33,9 +36,14 @@ export function TitleScreen() {
             </li>
           ))}
         </ol>
-        <button className="btn primary big" onClick={() => setScreen(hasSave ? 'play' : 'tutorial')}>
-          {hasSave ? '▶ Tiếp tục' : '▶ Bắt đầu đi làm'}
+        <button className="btn primary big" onClick={() => setScreen(!profile ? 'character' : hasSave ? 'play' : 'tutorial')}>
+          {hasSave ? `▶ Tiếp tục${profile ? ` · ${profile.name}` : ''}` : '▶ Bắt đầu đi làm'}
         </button>
+        {profile && (
+          <button className="btn ghost" onClick={() => setScreen('character')}>
+            Đổi nhân vật
+          </button>
+        )}
         {hasSave && (
           <button className="btn ghost" onClick={() => setScreen('tutorial')}>
             Xem lại hướng dẫn
@@ -43,6 +51,145 @@ export function TitleScreen() {
         )}
       </div>
     </div>
+  );
+}
+
+const SKINS = ['#f3d9c0', '#f1c27d', '#e8b796', '#d9a066', '#c68642', '#8d5524'];
+const HAIRS = ['#1a1a1a', '#3b2314', '#6b3e26', '#b5651d', '#c9a227', '#8e8e9e', '#d96a8a', '#5b6ee1'];
+const SHIRTS = ['#5b6ee1', '#4fd8a8', '#ff6f91', '#ffcf4a', '#9b5de5', '#f4f0e8', '#2b2d42', '#e9735a'];
+const STYLES: Record<PlayerProfile['gender'], { id: PlayerProfile['hairStyle']; vi: string }[]> = {
+  male: [
+    { id: 'short', vi: 'Ngắn' },
+    { id: 'spiky', vi: 'Dựng' },
+    { id: 'bald', vi: 'Cạo' },
+  ],
+  female: [
+    { id: 'long', vi: 'Dài' },
+    { id: 'bun', vi: 'Búi' },
+    { id: 'short', vi: 'Ngắn' },
+  ],
+};
+export const NAME_MAX = 14;
+/** Nickname hợp lệ: bỏ khoảng trắng thừa, tối đa NAME_MAX ký tự */
+export const cleanName = (n: string) => n.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
+
+export function CharacterScreen() {
+  const s = useGame();
+  const [p, setP] = useState<PlayerProfile>(
+    s.profile ?? { name: '', gender: 'male', skin: SKINS[1], hair: HAIRS[0], hairStyle: 'short', shirt: SHIRTS[0], glasses: false },
+  );
+  const set = (patch: Partial<PlayerProfile>) => setP((q) => ({ ...q, ...patch }));
+  const name = cleanName(p.name);
+  const hasSave = s.completed.length > 0 || s.xp > 0;
+  const swatches = (key: 'skin' | 'hair' | 'shirt', cols: string[], label: string) => (
+    <div className="cc-row">
+      <span className="cc-label">{label}</span>
+      <div className="swatches" role="radiogroup" aria-label={label}>
+        {cols.map((col) => (
+          <button
+            key={col}
+            role="radio"
+            aria-checked={p[key] === col}
+            aria-label={col}
+            className={p[key] === col ? 'sw on' : 'sw'}
+            style={{ background: col }}
+            onClick={() => set({ [key]: col })}
+          />
+        ))}
+      </div>
+    </div>
+  );
+  return (
+    <div className="overlay">
+      <div className="modal character">
+        <h2 className="px-font">NEW HIRE</h2>
+        <p className="cc-sub">Tạo nhân vật: nhân viên mới của Sunshine Software là ai?</p>
+        <div className="cc-body">
+          <div className="cc-preview">
+            <CharacterFull profile={p} />
+            <div className="cc-badge">
+              <b>{name || 'Your name'}</b>
+              <span>Intern I</span>
+            </div>
+          </div>
+          <div className="cc-form">
+            <label className="cc-row">
+              <span className="cc-label">Nickname</span>
+              <input
+                className="cc-name"
+                value={p.name}
+                maxLength={NAME_MAX + 4}
+                placeholder="VD: Mai, Tony, Linh..."
+                onChange={(e) => set({ name: e.target.value })}
+                autoFocus
+              />
+            </label>
+            <div className="cc-row">
+              <span className="cc-label">Giới tính</span>
+              <div className="seg" role="radiogroup" aria-label="Giới tính">
+                {(['male', 'female'] as const).map((g) => (
+                  <button
+                    key={g}
+                    role="radio"
+                    aria-checked={p.gender === g}
+                    className={p.gender === g ? 'on' : ''}
+                    onClick={() => set({ gender: g, hairStyle: STYLES[g][0].id })}
+                  >
+                    {g === 'male' ? '♂ Nam' : '♀ Nữ'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="cc-row">
+              <span className="cc-label">Kiểu tóc</span>
+              <div className="seg" role="radiogroup" aria-label="Kiểu tóc">
+                {STYLES[p.gender].map((st) => (
+                  <button key={st.id} role="radio" aria-checked={p.hairStyle === st.id} className={p.hairStyle === st.id ? 'on' : ''} onClick={() => set({ hairStyle: st.id })}>
+                    {st.vi}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {swatches('skin', SKINS, 'Màu da')}
+            {swatches('hair', HAIRS, 'Màu tóc')}
+            {swatches('shirt', SHIRTS, 'Màu áo')}
+            <label className="cc-row cc-check">
+              <span className="cc-label">Kính</span>
+              <input type="checkbox" checked={p.glasses} onChange={(e) => set({ glasses: e.target.checked })} />
+            </label>
+          </div>
+        </div>
+        <button
+          className="btn primary wide"
+          disabled={!name}
+          onClick={() => {
+            s.setProfile({ ...p, name });
+            s.setScreen(s.profile && hasSave ? 'title' : hasSave ? 'play' : 'tutorial');
+          }}
+        >
+          {name ? `Xong, mình là ${name} →` : 'Nhập nickname để tiếp tục'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Nhân vật toàn thân, đi bộ tại chỗ (xem trước) */
+function CharacterFull({ profile }: { profile: PlayerProfile }) {
+  return (
+    <canvas
+      className="cc-sprite"
+      width={16}
+      height={20}
+      aria-hidden
+      ref={(el) => {
+        const c = el?.getContext('2d');
+        if (!c) return;
+        c.clearRect(0, 0, 16, 20);
+        drawCharacter(c, 0, 0, playerPalette(profile), 'down', 0);
+        outlineRegion(c, 0, 0, 16, 20);
+      }}
+    />
   );
 }
 
@@ -130,6 +277,7 @@ export function MorningEmail() {
   const slow = useGame((s) => s.settings.slowSpeech);
   const [vi, setVi] = useState(guide !== 'off');
   const email = dayDef(day).email;
+  const profile = useGame((s) => s.profile);
   return (
     <div className="overlay">
       <div className="modal email">
@@ -142,6 +290,11 @@ export function MorningEmail() {
           <div>
             <b>From:</b> {email.from}
           </div>
+          {profile && (
+            <div>
+              <b>To:</b> {profile.name}
+            </div>
+          )}
           <div>
             <b>Subject:</b> {email.subject}
           </div>

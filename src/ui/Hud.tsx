@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useGame, formatClock } from '../store/gameStore';
 import { levelFromXp } from '../systems/progression';
 import { inboxMissions } from '../systems/missions';
@@ -5,7 +6,7 @@ import { NPCS } from '../content';
 import { bus } from '../bus';
 import Portrait from './Portrait';
 import { PixelIcon } from './Icons';
-import { PLAYER_PALETTE } from '../game/art';
+import { playerPalette } from '../game/art';
 
 export default function Hud() {
   const xp = useGame((s) => s.xp);
@@ -22,6 +23,8 @@ export default function Hud() {
   const due = vocab.filter((v) => (srs[v]?.due ?? day) <= day).length;
 
   const stage = useGame((s) => s.stage);
+  const profile = useGame((s) => s.profile);
+  const palette = useMemo(() => playerPalette(profile), [profile]);
   const lv = levelFromXp(xp, stage);
   const pct = Math.min(100, Math.round((lv.xpInLevel / lv.xpNeeded) * 100));
 
@@ -29,9 +32,12 @@ export default function Hud() {
     <>
       <div className="hud">
         <div className="player-card">
-          <Portrait palette={PLAYER_PALETTE} size={44} />
+          <Portrait palette={palette} size={44} />
           <div className="pc-info">
-            <div className="pc-rank px-font">{lv.label.toUpperCase()}</div>
+            <div className="pc-rank px-font">
+              {profile && <span className="pc-name">{profile.name} · </span>}
+              {lv.label.toUpperCase()}
+            </div>
             <div className="pc-meta">
               <span className="pc-stage">Stage {lv.stage} · </span><b>Day {day}</b> · {formatClock(clock)}
             </div>

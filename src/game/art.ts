@@ -1,6 +1,6 @@
 // Pixel art vẽ bằng code (không cần file ảnh). Mọi hàm ở đây là canvas thuần,
 // dùng chung cho Phaser (texture bản đồ) và React (chân dung NPC trong hộp thoại).
-import type { CharacterPalette } from '../content/types';
+import type { CharacterPalette, PlayerProfile } from '../content/types';
 
 export type Ctx = CanvasRenderingContext2D;
 export const T = 16; // kích thước 1 ô
@@ -20,6 +20,15 @@ export const DIRS: Dir[] = ['down', 'left', 'right', 'up'];
 export const PLAYER_PALETTE: CharacterPalette = {
   skin: '#f1c27d', hair: '#1a1a1a', shirt: '#5b6ee1', pants: '#2d2d44', hairStyle: 'short',
 };
+
+/** Bảng màu nhân vật người chơi theo hồ sơ đã tạo (chưa tạo thì dùng mặc định) */
+export function playerPalette(p?: PlayerProfile | null): CharacterPalette {
+  if (!p) return PLAYER_PALETTE;
+  return {
+    skin: p.skin, hair: p.hair, shirt: p.shirt, hairStyle: p.hairStyle, glasses: p.glasses,
+    pants: p.gender === 'female' ? '#3d3d5c' : '#2d2d44', skirt: p.gender === 'female',
+  };
+}
 
 /** Bảng màu đồng nghiệp làm nền, tạo xác định theo số thứ tự */
 export function extraPalette(i: number): CharacterPalette {
@@ -75,8 +84,8 @@ export function drawCharacter(c: Ctx, ox: number, oy: number, p: CharacterPalett
   if (dir === 'left') {
     // chân bước
     const a = step === 1 ? -1 : step === 2 ? 1 : 0;
-    r(6 + a, 15, 2, 3, p.pants);
-    r(8 - a, 15, 2, 3, pantsD);
+    r(6 + a, 15, 2, 3, p.skirt ? p.skin : p.pants);
+    r(8 - a, 15, 2, 3, p.skirt ? skinD : pantsD);
     r(5 + a, 18, 3, 1, shoe);
     r(8 - a, 18, 3, 1, shoe);
     r(5 + a, 18, 1, 1, shoeL);
@@ -88,6 +97,7 @@ export function drawCharacter(c: Ctx, ox: number, oy: number, p: CharacterPalett
     const sw = step === 1 ? 1 : step === 2 ? -1 : 0;
     r(7 + sw, 11, 2, 3, shirtD);
     r(7 + sw, 14, 2, 1, p.skin);
+    if (p.skirt) r(4, 14, 7, 2, p.pants), r(4, 16, 7, 1, pantsD), r(7 + sw, 14, 2, 1, p.skin);
     // đầu
     r(3, 4, 8, 5, p.skin);
     r(4, 3, 6, 7, p.skin);
@@ -118,10 +128,12 @@ export function drawCharacter(c: Ctx, ox: number, oy: number, p: CharacterPalett
   // chân (trước/sau)
   const l = step === 1 ? 1 : 0;
   const rr = step === 2 ? 1 : 0;
-  r(5, 15, 3, 3 - l, p.pants);
-  r(8, 15, 3, 3 - rr, p.pants);
-  r(7, 15, 1, 3 - l, pantsD);
-  r(10, 15, 1, 3 - rr, pantsD);
+  const leg = p.skirt ? p.skin : p.pants;
+  const legD = p.skirt ? skinD : pantsD;
+  r(5, 15, 3, 3 - l, leg);
+  r(8, 15, 3, 3 - rr, leg);
+  r(7, 15, 1, 3 - l, legD);
+  r(10, 15, 1, 3 - rr, legD);
   r(5, 18 - l, 3, 1, shoe);
   r(8, 18 - rr, 3, 1, shoe);
   r(5, 18 - l, 1, 1, shoeL);
@@ -132,6 +144,7 @@ export function drawCharacter(c: Ctx, ox: number, oy: number, p: CharacterPalett
   r(4, 10, 1, 4, shirtL);
   r(11, 10, 1, 5, shirtD);
   r(4, 14, 8, 1, shirtD);
+  if (p.skirt) r(4, 14, 8, 1, p.pants), r(3, 15, 10, 2, p.pants), r(3, 16, 10, 1, pantsD), r(4, 15, 2, 1, shade(p.pants, 22));
   const la = step === 1 ? 1 : 0;
   const ra = step === 2 ? 1 : 0;
   r(3, 10 + ra, 1, 3, shirtD);

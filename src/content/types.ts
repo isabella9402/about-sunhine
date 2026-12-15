@@ -67,6 +67,8 @@ export interface CharacterPalette {
   pants: string;
   hairStyle: 'short' | 'long' | 'bun' | 'bald' | 'spiky';
   glasses?: boolean;
+  /** váy thay cho quần (nhân vật nữ) */
+  skirt?: boolean;
 }
 
 export interface VocabEntry {
@@ -98,4 +100,15 @@ export interface DayDef {
   missions: string[];
   email: { from: string; subject: string; body: string[]; guide_vi: string };
   next_vi: string;
+}
+
+/** Nhân vật người chơi tự tạo ở màn "Tạo nhân vật" */
+export interface PlayerProfile {
+  name: string;
+  gender: 'male' | 'female';
+  skin: string;
+  hair: string;
+  hairStyle: CharacterPalette['hairStyle'];
+  shirt: string;
+  glasses: boolean;
 }

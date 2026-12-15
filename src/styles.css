@@ -575,3 +575,47 @@ button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; font-weig
 .icon-btn { display: grid; place-items: center; }
 .px-icon { display: block; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .35)); }
 @media (max-width: 480px) { .px-icon { width: 19px; height: 19px; } }
+
+/* ------------------------- Tạo nhân vật ------------------------- */
+.modal.character { max-width: 560px; }
+.character h2 { margin: 0; text-align: center; font-size: 15px; color: var(--ink); letter-spacing: 1px; }
+.cc-sub { text-align: center; margin: 6px 0 14px; color: var(--muted); }
+.cc-body { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: start; }
+.cc-preview {
+  display: grid; justify-items: center; gap: 10px; padding: 14px 10px;
+  border-radius: 14px; border: 2px solid var(--paper-edge);
+  background: radial-gradient(circle at 50% 35%, #fff4d6, #f3e6c8 60%, #e6d4ae);
+}
+.cc-sprite { width: 112px; height: 140px; image-rendering: pixelated; animation: cc-bob 1.2s ease-in-out infinite; }
+@keyframes cc-bob { 50% { transform: translateY(-3px); } }
+.cc-badge { display: grid; justify-items: center; background: var(--panel); color: #fff; border-radius: 10px; padding: 5px 12px; box-shadow: 0 3px 0 var(--edge); }
+.cc-badge b { font-size: 14px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-badge span { font-size: 11px; color: var(--gold); }
+.cc-form { display: grid; gap: 10px; }
+.cc-row { display: grid; gap: 5px; }
+.cc-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.cc-name {
+  font: inherit; font-size: 16px; padding: 9px 12px; border-radius: 10px;
+  border: 2px solid var(--paper-edge); background: #fff; color: var(--ink); outline: none;
+}
+.cc-name:focus { border-color: var(--violet); }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button {
+  flex: 1; min-width: 64px; font: inherit; font-weight: 700; padding: 8px 10px; border-radius: 10px; cursor: pointer;
+  border: 2px solid var(--paper-edge); background: #fff; color: var(--ink);
+}
+.seg button.on { background: var(--panel); color: #fff; border-color: var(--edge); box-shadow: 0 2px 0 var(--edge); }
+.swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+.sw { width: 28px; height: 28px; border-radius: 8px; cursor: pointer; border: 2px solid rgba(0,0,0,.25); box-shadow: inset 0 -3px 0 rgba(0,0,0,.15); }
+.sw.on { outline: 3px solid var(--gold); outline-offset: 2px; border-color: var(--edge); }
+.cc-check { grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 10px; }
+.cc-check input { width: 20px; height: 20px; accent-color: var(--violet); }
+.character .btn.wide { margin-top: 16px; }
+.character .btn:disabled { opacity: .5; cursor: not-allowed; }
+.pc-name { color: #fff; font-family: "Be Vietnam Pro", system-ui, sans-serif; font-weight: 800; font-size: 12px; }
+@media (max-width: 480px) {
+  .cc-body { grid-template-columns: 1fr; }
+  .cc-preview { grid-template-columns: auto auto; align-items: center; padding: 8px; }
+  .cc-sprite { width: 64px; height: 80px; }
+  .sw { width: 26px; height: 26px; }
+}

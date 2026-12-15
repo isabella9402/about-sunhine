@@ -6,7 +6,7 @@ import TaskPanel from './ui/TaskPanel';
 import Notebook from './ui/Notebook';
 import Settings from './ui/Settings';
 import Inbox from './ui/Inbox';
-import { EndOfDay, MorningEmail, TitleScreen, Tutorial } from './ui/Screens';
+import { CharacterScreen, EndOfDay, MorningEmail, TitleScreen, Tutorial } from './ui/Screens';
 import { useGame } from './store/gameStore';
 import { availableMissionFor, channelOf, missionsOfDay } from './systems/missions';
 import { levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL } from './systems/progression';
@@ -79,6 +79,7 @@ export default function App() {
       )}
 
       {screen === 'title' && <TitleScreen />}
+      {screen === 'character' && <CharacterScreen />}
       {screen === 'tutorial' && <Tutorial />}
       {screen === 'email' && <MorningEmail />}
       {screen === 'endOfDay' && <EndOfDay />}
