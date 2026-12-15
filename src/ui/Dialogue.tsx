@@ -5,6 +5,7 @@ import type { Choice } from '../content/types';
 import { useGame, type AnswerMode } from '../store/gameStore';
 import { gradeOf, guideLevelFor, levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL, STAGES_LABEL } from '../systems/progression';
 import { bestMatch, wordCheck } from '../systems/answerMatch';
+import { reviewWriting, type WritingReview } from '../systems/writingCoach';
 import { listen, sttAvailable } from '../speech/stt';
 import { channelOf, idleLine, isDayComplete } from '../systems/missions';
 import { PLAYER_VOICE, speak, stopSpeaking, ttsAvailable, voiceForNpc } from '../speech/tts';
@@ -122,6 +123,8 @@ interface Extra {
   written?: string;
   /** câu mẫu tốt nhất để tham khảo */
   model?: string;
+  /** nhận xét câu tự viết */
+  review?: WritingReview;
   bonus?: number;
 }
 
@@ -301,20 +304,40 @@ function MissionDialogue({ missionId }: { missionId: string }) {
               </p>
               <div className="said-heard">Máy nghe được: “{feedback.said}”</div>
             </div>
-          ) : feedback.written !== undefined ? (
-            <div className="said">
+          ) : feedback.review ? (
+            <div className="review">
               <div className="said-label">
                 ⌨️ Bạn viết:
                 {feedback.bonus ? <span className="fb-xp"> +{feedback.bonus} XP tự viết</span> : null}
               </div>
               <p className="fb-choice">“{feedback.written}”</p>
-              <div className="said-heard">Gần nhất với đáp án: “{feedback.choice.text}”</div>
+              <div className="rv-block pros">
+                <b>👍 Ưu điểm</b>
+                <ul>{feedback.review.pros.map((x, i) => <li key={i}>{x}</li>)}</ul>
+              </div>
+              {feedback.review.cons.length > 0 && (
+                <div className="rv-block cons">
+                  <b>🔧 Cần cải thiện</b>
+                  <ul>{feedback.review.cons.map((x, i) => <li key={i}>{x}</li>)}</ul>
+                </div>
+              )}
+              {feedback.review.corrected && (
+                <p className="better">✏️ Câu của bạn sau khi sửa: “{feedback.review.corrected}”</p>
+              )}
+              <p className="better">
+                💡 Gợi ý câu phù hợp: “{feedback.review.suggestion}”{' '}
+                {ttsAvailable() && (
+                  <button className="mini" onClick={() => speak(feedback.review!.suggestion, { voice: PLAYER_VOICE, slow })}>
+                    🔊
+                  </button>
+                )}
+              </p>
             </div>
           ) : (
             <p className="fb-choice">“{feedback.choice.text}”</p>
           )}
-          {guide !== 'vocab-only' && <p className="vi">{feedback.choice.explain_vi}</p>}
-          {feedback.model && feedback.model !== feedback.choice.text && (
+          {guide !== 'vocab-only' && !feedback.review && <p className="vi">{feedback.choice.explain_vi}</p>}
+          {!feedback.review && feedback.model && feedback.model !== feedback.choice.text && (
             <p className="better">
               📝 Câu mẫu: “{feedback.model}”{' '}
               {ttsAvailable() && (
@@ -324,7 +347,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
               )}
             </p>
           )}
-          {feedback.choice.better && (
+          {!feedback.review && feedback.choice.better && (
             <p className="better">
               ✨ Better: “{feedback.choice.better}”{' '}
               {ttsAvailable() && (
@@ -354,6 +377,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
         <AnswerArea
           key={nodeId + ':' + tried.join(',')}
           choices={node.choices!}
+          channel={channel}
           order={order}
           tried={tried}
           onChoose={choose}
@@ -391,12 +415,14 @@ function useAnswerMode() {
 
 function AnswerArea({
   choices,
+  channel,
   order,
   tried,
   onChoose,
   renderPick,
 }: {
   choices: Choice[];
+  channel: 'talk' | 'slack' | 'email';
   order: number[];
   tried: number[];
   onChoose: (c: Choice, i: number, extra?: Extra) => void;
@@ -431,7 +457,7 @@ function AnswerArea({
       </div>
       {mode === 'pick' && renderPick()}
       {mode === 'speak' && <SpeakMode choices={choices} order={avail} great={great} onChoose={onChoose} />}
-      {mode === 'write' && <WriteMode choices={choices} avail={avail} great={great} onChoose={onChoose} />}
+      {mode === 'write' && <WriteMode choices={choices} channel={channel} onChoose={onChoose} />}
     </div>
   );
 }
@@ -498,29 +524,28 @@ function SpeakMode({ choices, order, great, onChoose }: { choices: Choice[]; ord
   );
 }
 
-function WriteMode({ choices, avail, great, onChoose }: { choices: Choice[]; avail: number[]; great: Choice; onChoose: (c: Choice, i: number, e?: Extra) => void }) {
+function WriteMode({ choices, channel, onChoose }: { choices: Choice[]; channel: 'talk' | 'slack' | 'email'; onChoose: (c: Choice, i: number, e?: Extra) => void }) {
   const [text, setText] = useState('');
   const [msg, setMsg] = useState('');
-  const [hint, setHint] = useState(false);
   const submit = () => {
     const t = text.trim();
     if (t.split(/\s+/).length < 2) return setMsg('Viết ít nhất một câu ngắn nhé.');
-    const opts = avail.map((i) => choices[i].text);
-    const m = bestMatch(t, opts);
-    if (m.index < 0 || m.sim < 0.3) {
-      setMsg('Câu của bạn chưa khớp với tình huống. Đọc lại câu hỏi và thử viết theo ý khác nhé.');
-      setHint(true);
-      return;
-    }
-    const idx = avail[m.index];
-    const c = choices[idx];
-    // tự viết được câu tốt: thưởng thêm
-    const bonus = c.score >= 20 ? (m.sim >= 0.6 ? 5 : 3) : 0;
-    onChoose(c, idx, { written: t, bonus, model: great.text });
+    const review = reviewWriting(t, choices, channel);
+    const great = choices.reduce((b, c) => (c.score > b.score ? c : b), choices[0]);
+    const score = review.grade === 'great' ? great.score : review.grade === 'ok' ? Math.round(great.score * 0.5) : 0;
+    const choice: Choice = {
+      text: t,
+      score,
+      rep: review.grade === 'great' ? great.rep : undefined,
+      explain_vi: '',
+      next: review.nearest.next ?? great.next,
+      retry: review.grade === 'wrong' ? true : undefined,
+    };
+    onChoose(choice, -1 - Math.floor(Math.random() * 1e6), { written: t, review, bonus: review.grade === 'great' ? 5 : 0 });
   };
   return (
     <div className="write-mode">
-      <p className="mode-hint">Tự viết câu trả lời bằng tiếng Anh. Không có đáp án gợi ý, luyện phản xạ như chat thật!</p>
+      <p className="mode-hint">Tự viết câu trả lời bằng tiếng Anh. Game sẽ nhận xét ưu điểm, nhược điểm và gợi ý câu phù hợp.</p>
       <textarea
         value={text}
         rows={3}
@@ -538,11 +563,6 @@ function WriteMode({ choices, avail, great, onChoose }: { choices: Choice[]; ava
         <button className="btn primary" onClick={submit}>
           Send ➤
         </button>
-        {hint && (
-          <button className="btn" onClick={() => setMsg(`Gợi ý ý chính: “${great.text.split(' ').slice(0, 4).join(' ')}…”`)}>
-            💡 Gợi ý
-          </button>
-        )}
       </div>
       {msg && <p className="mode-msg">{msg}</p>}
     </div>
