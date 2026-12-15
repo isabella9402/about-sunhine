@@ -69,6 +69,17 @@ export interface SpeakOpts {
   slow?: boolean;
 }
 
+/** Bỏ emoji (trình duyệt sẽ đọc thành "waving hand"...) và xuống dòng không có dấu câu thì coi như hết câu */
+export const forSpeech = (text: string) =>
+  text
+    .replace(/\s*[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]+/gu, ', ')
+    .replace(/^[\s,]+|[\s,]+$/g, '')
+    .replace(/,\s*(?=[.,!?:;])/g, '')
+    .replace(/([.!?:;])\s*,/g, '$1')
+    .replace(/([^.,!?:;\s])[ \t]*\n\s*/g, '$1. ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 export function speak(text: string, opts: SpeakOpts = {}) {
   stopSpeaking();
   const voice = opts.voice ?? NARRATOR_VOICE;
@@ -88,7 +99,7 @@ function speakSystem(text: string, voice: string, slow?: boolean) {
   if (!synth) return;
   synth.cancel();
   const lang = voice.startsWith('b') ? 'en-GB' : 'en-US';
-  const u = new SpeechSynthesisUtterance(text.replace(/\n/g, ' '));
+  const u = new SpeechSynthesisUtterance(forSpeech(text));
   u.lang = lang;
   const v = pickSystemVoice(lang);
   if (v) u.voice = v;

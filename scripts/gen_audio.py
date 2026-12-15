@@ -47,8 +47,30 @@ SPOKEN = [
 NAME_RE = re.compile(r'(?<![\w-])(' + '|'.join(sorted(map(re.escape, NAMES), key=len, reverse=True)) + r')(?![\w-])')
 
 
+# emoji và ký tự ghép emoji: không đọc (misaki/espeak sẽ đọc thành "waving hand", "thumbs up"...)
+EMOJI_RE = re.compile('[\U0001F000-\U0001FAFF\u2190-\u21FF\u2300-\u23FF\u2460-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]')
+
+
+def _clock(m: re.Match) -> str:
+    h, mm = m.group(1), m.group(2)
+    return h if mm == '00' else f'{h} oh {mm[1]}' if mm[0] == '0' else f'{h} {mm}'
+
+
 def spoken(text: str) -> str:
-    t = text.replace('\n', ' ')
+    # emoji giữa câu thường thay cho một dấu ngắt: đọc như dấu phẩy; ở đầu/cuối hoặc sát dấu câu thì bỏ
+    t = re.sub(EMOJI_RE.pattern + '+', '\x00', text)
+    t = re.sub(r'^[\s\x00]+|[\s\x00]+$', '', t)
+    t = re.sub(r'\s*\x00[\s\x00]*(?=[.,!?:;)])', '', t)
+    t = re.sub(r'([.,!?:;(])\s*\x00[\s\x00]*', r'\1 ', t)
+    t = re.sub(r'\s*\x00[\s\x00]*', ', ', t)
+    t = re.sub(r"\bP'(?=[A-Z])", 'Pee ', t)                    # P'Bank (kính ngữ Thái) → Pee Bank
+    t = re.sub(r'\b(\d{1,2}):(\d{2})\b', _clock, t)             # 6:01 → 6 oh 1, 5:30 → 5 30
+    t = re.sub(r'\b(en|vi)\.json\b', lambda m: ' '.join(m.group(1).upper()) + ' dot json', t)
+    t = re.sub(r'(\w)\.(json|md|com|io|ts|js)\b', r'\1 dot \2', t)
+    # xuống dòng: hết câu nếu dòng trên chưa có dấu câu (danh sách, chữ ký email)
+    t = re.sub(r'(?<![.,!?:;])[ \t]*\n\s*', '. ', t.strip())
+    t = re.sub(r'\s*\n\s*', ' ', t)
+    t = re.sub(r'\s+([.,!?])', r'\1', re.sub(r'[ \t]{2,}', ' ', t)).strip()
     for pat, rep in SPOKEN:
         t = re.sub(pat, rep, t)
     return NAME_RE.sub(lambda m: f'[{m.group(1)}](/{NAMES[m.group(1)]}/)', t)
@@ -132,7 +154,24 @@ def main():
             except Exception:  # vẫn lỗi: đọc từng câu rồi ghép
                 parts = [p for p in re.split(r'(?<=[.!?])\s+', re.sub(r"[^A-Za-z0-9\s.,!?']", ' ', text)) if p.strip()]
                 ph = ' '.join(phonemes(p, british) for p in parts)
-        samples, sr = k.create(ph, voice=st, speed=1.0, is_phonemes=True, sentence_pause=0.3)
+        # tổng hợp theo từng nhóm câu trọn vẹn (≤ 400 âm vị) để máy không tự cắt giữa câu làm ngắt giọng sai chỗ
+        batches, cur = [], ''
+        for sent in re.split(r'(?:(?<=[.!?…])|(?<=[.!?…][”"’]))\s+', ph.strip()):
+            if cur and len(cur) + len(sent) + 1 > 400:
+                batches.append(cur)
+                cur = sent
+            else:
+                cur = f'{cur} {sent}'.strip()
+        if cur:
+            batches.append(cur)
+        import numpy as np
+        chunks = []
+        for j, b in enumerate(batches):
+            sm, sr = k.create(b, voice=st, speed=1.0, is_phonemes=True, sentence_pause=0.3)
+            chunks.append(sm)
+            if j < len(batches) - 1:
+                chunks.append(np.zeros(int(sr * 0.3), dtype=sm.dtype))
+        samples = np.concatenate(chunks)
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             sf.write(w.name, samples, sr)
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-b:a', a.bitrate,

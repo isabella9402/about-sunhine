@@ -194,3 +194,17 @@ describe('player chibi sprite', () => {
     expect(chibiFrame('left', 0)).toBe('left-0');
   });
 });
+
+import { forSpeech } from '../src/speech/tts';
+describe('speech text cleanup', () => {
+  it('never reads emoji aloud and keeps the words', () => {
+    expect(forSpeech('morning 👋 opened it')).toBe('morning, opened it');
+    expect(forSpeech('😉 Off the record?')).toBe('Off the record?');
+    expect(forSpeech('less work 👍')).toBe('less work');
+    expect(forSpeech('thanks! 🚀 go')).toBe('thanks! go');
+  });
+  it('a line break without punctuation ends the sentence', () => {
+    expect(forSpeech('Numbers, not adjectives\nCopter')).toBe('Numbers, not adjectives. Copter');
+    expect(forSpeech('Hi,\nCopter')).toBe('Hi, Copter');
+  });
+});
