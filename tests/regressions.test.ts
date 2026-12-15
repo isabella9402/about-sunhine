@@ -156,3 +156,17 @@ describe("Bank flirts with Copter only when they're alone (user rule)", async ()
     expect(copter.x - door).toBeLessThan(bank.x - door);
   });
 });
+
+describe('zoom snaps to whole numbers (bug: pixel art "breaks" after pinch-zoom on phones)', async () => {
+  const { snapZoom, clampZoom } = await import('../src/game/camera');
+  it('a snapped zoom ≥ 2 is an integer and still inside the allowed range', () => {
+    fc.assert(
+      fc.property(fc.double({ min: 0.1, max: 20, noNaN: true }), fc.integer({ min: 320, max: 3000 }), fc.integer({ min: 320, max: 2000 }), (z, w, h) => {
+        const s = snapZoom(z, w, h);
+        if (s >= 2) expect(Number.isInteger(s)).toBe(true);
+        expect(clampZoom(s, w, h)).toBe(s);
+      }),
+      { numRuns: 5000 },
+    );
+  });
+});

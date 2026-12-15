@@ -11,9 +11,21 @@ export const MISSIONS: Record<string, Mission> = Object.fromEntries(
   Object.values(missionModules).map((m) => [m.default.id, m.default]),
 );
 export const NPCS: Record<string, Npc> = Object.fromEntries((npcsJson as Npc[]).map((n) => [n.id, n]));
-export const VOCAB: Record<string, VocabEntry> = Object.fromEntries((vocabJson as VocabEntry[]).map((v) => [v.id, v]));
+// Từ vựng: vocab.json + mọi file trong content/vocab/*.json (mỗi stage có thể thêm file riêng)
+const vocabModules = import.meta.glob<{ default: VocabEntry[] }>('./vocab/*.json', { eager: true });
+export const VOCAB: Record<string, VocabEntry> = Object.fromEntries(
+  [...(vocabJson as VocabEntry[]), ...Object.values(vocabModules).flatMap((m) => m.default)].map((v) => [v.id, v]),
+);
 export const STAGES = stagesJson as StageDef[];
-export const DAYS = daysJson as DayDef[];
+// Mission có `day` nhưng chưa được liệt kê trong days.json thì tự gắn vào cuối ngày đó (stand-up đứng đầu ngày)
+const KIND_ORDER = { main: 0, side: 1, review: 2 } as const;
+export const DAYS = (daysJson as DayDef[]).map((d) => {
+  const extra = Object.values(MISSIONS)
+    .filter((m) => m.day === d.day && !d.missions.includes(m.id))
+    .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || a.id.localeCompare(b.id));
+  const standup = extra.filter((m) => m.id.includes('standup')).map((m) => m.id);
+  return { ...d, missions: [...standup, ...d.missions, ...extra.filter((m) => !m.id.includes('standup')).map((m) => m.id)] };
+});
 
 // Kiểm tra nhanh tính toàn vẹn nội dung khi chạy dev.
 if (import.meta.env.DEV) {

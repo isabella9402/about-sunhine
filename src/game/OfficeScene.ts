@@ -7,7 +7,7 @@ import { CREW_SCALE, CREW, LOOKS, NOT_FOR_EXTRAS, SPRITE_H, crewFrames, crewUrl,
 import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
 import { DELTA, buildGrid, canTalkFrom, talkSpots, walkable, type Grid } from './grid';
-import { baseZoomFor, clampZoom, fitZoomFor } from './camera';
+import { baseZoomFor, clampZoom, fitZoomFor, snapZoom } from './camera';
 import { WALL_DECOR } from './wallDecor';
 import { NPCS } from '../content';
 import { useGame } from '../store/gameStore';
@@ -437,7 +437,10 @@ export class OfficeScene extends Phaser.Scene {
     this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
       if (this.pinch) {
         // giữ trạng thái pinch đến khi nhấc hết ngón tay
-        if (!this.input.pointer1?.isDown && !this.input.pointer2?.isDown) this.pinch = null;
+        if (!this.input.pointer1?.isDown && !this.input.pointer2?.isDown) {
+          this.pinch = null;
+          this.setZoomLevel(snapZoom(this.cameras.main.zoom, this.scale.gameSize.width, this.scale.gameSize.height));
+        }
         this.drag = null;
         return;
       }
@@ -448,7 +451,9 @@ export class OfficeScene extends Phaser.Scene {
     });
 
     this.input.on('wheel', (_p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
-      this.setZoomLevel(this.cameras.main.zoom * (dy > 0 ? 0.85 : 1.18));
+      const z = this.cameras.main.zoom;
+      const { width: w, height: h } = this.scale.gameSize;
+      this.setZoomLevel(z >= 2 ? snapZoom(z + (dy > 0 ? -1 : 1), w, h) : z * (dy > 0 ? 0.85 : 1.18));
     });
   }
 

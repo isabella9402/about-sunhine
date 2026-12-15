@@ -127,12 +127,11 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'waterCooler', x: 30, y: 13 },
   { art: 'bigPlant', x: 30, y: 17 },
 
-  // Phòng CEO (vách kính viền vàng, cửa ở x=31, y=6): phòng chờ + bàn thư ký Copter ở ngoài,
-  // vách kính thứ hai (cửa ở x=35, y=6) ngăn phòng làm việc riêng của Bank ở trong
+  // Phòng CEO (vách kính viền vàng, cửa ở x=31, y=6): chung một phòng, bàn thư ký Copter ở gần cửa,
+  // bàn Bank ở sâu bên trong
   ...vwall('glassLuxV', 31, 2, 9, [6]),
   ...hwall('glassLuxH', 31, 39, 10),
-  ...vwall('glassLuxV', 35, 2, 9, [6]),
-  // phòng chờ (sàn đá cẩm thạch)
+  // khu gần cửa (sàn đá cẩm thạch)
   { art: 'bookshelfLux', x: 32, y: 2 },
   { art: 'espressoBar', x: 33, y: 2, fw: 2 },
   { art: 'secDesk', x: 33, y: 4, fw: 2, counter: true },
@@ -141,7 +140,7 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'armchairLux', x: 33, y: 9 },
   { art: 'bigPlantLux', x: 34, y: 9 },
   { art: 'sculpture', x: 32, y: 7 },
-  // phòng Bank
+  // khu của Bank
   { art: 'credenza', x: 36, y: 2, fw: 3 },
   { art: 'globe', x: 39, y: 2 },
   { art: 'ceoDeskLux', x: 36, y: 5, fw: 3, counter: true },

@@ -89,7 +89,10 @@ def collect():
     for n in json.load(open(os.path.join(C, 'npcs.json'), encoding='utf-8')):
         add(npc_voice[n['id']], n['lockedLine'])
         add(npc_voice[n['id']], n['doneLine'])
-    for v in json.load(open(os.path.join(C, 'vocab.json'), encoding='utf-8')):
+    vocab = json.load(open(os.path.join(C, 'vocab.json'), encoding='utf-8'))
+    for vp in sorted(glob.glob(os.path.join(C, 'vocab', '*.json'))):
+        vocab += json.load(open(vp, encoding='utf-8'))
+    for v in vocab:
         add(voices['narrator'], v['term'])
         add(voices['narrator'], v['example'])
         for c in v.get('collocations', []):
