@@ -1,0 +1,78 @@
+{
+  "id": "ev-meeting-moved-now",
+  "stage": 1,
+  "maxStage": 2,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "The 3 p.m. meeting is now",
+  "title_vi": "Cuộc họp 3 giờ chiều dời sang... bây giờ",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [],
+  "vocab": [
+    "take-notes",
+    "heads-up",
+    "action-item"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "📅 heads-up: the 3 p.m. client meeting has moved to NOW. P'Bank wants someone to take notes. He said: 'the new person, they write fast.' Room 2.",
+      "npcLine_vi": "📅 báo trước: cuộc họp khách hàng 3 giờ chiều đã dời sang BÂY GIỜ. P'Bank cần một người ghi chép. Anh ấy nói: 'người mới ấy, viết nhanh.' Phòng 2.",
+      "guide_vi": "💬 \"heads-up\" = báo trước để chuẩn bị. Take notes = ghi chép. Họp bị dời gấp là chuyện thường ngày; xác nhận nhanh và nói rõ khi nào bạn tới.",
+      "choices": [
+        {
+          "text": "on my way! i'll be there in 2 minutes, i just need to get my laptop",
+          "score": 25,
+          "explain_vi": "Xác nhận ngay, nói rõ thời gian. Đúng chất Slack.",
+          "next": "join"
+        },
+        {
+          "text": "but i'm having lunch 🍜 can someone else do it?",
+          "score": 8,
+          "explain_vi": "Được giao việc trước mặt CEO và khách, hãy cố gắng sắp xếp.",
+          "better": "on my way! i'll be there in 2 minutes",
+          "next": "join"
+        },
+        {
+          "text": "no",
+          "score": 2,
+          "explain_vi": "Một chữ, gửi cho trợ lý CEO. 😶",
+          "better": "on my way! i'll be there in 2 minutes, i just need to get my laptop",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "npcLine": "thank you. one more thing: the client is Mara. she speaks fast. P'Bank wants short notes: decisions and action items only. not every word. last week she said 'just one quick thing' and talked for 40 minutes",
+      "npcLine_vi": "cảm ơn bạn. thêm một chuyện: khách là Mara. chị ấy nói nhanh. P'Bank muốn ghi chú ngắn: chỉ các quyết định và việc cần làm. không cần từng chữ. tuần trước chị ấy nói 'chỉ một chuyện nhanh thôi' rồi nói 40 phút",
+      "guide_vi": "Action item = việc cần làm sau cuộc họp, có người phụ trách và hạn chót. Nhắc lại yêu cầu để chắc mình hiểu đúng.",
+      "choices": [
+        {
+          "text": "got it: decisions and action items, with names and dates. i'll send the notes to you right after the meeting",
+          "score": 25,
+          "explain_vi": "Nhắc lại đúng yêu cầu, bổ sung chi tiết hữu ích (tên, ngày) và hẹn thời điểm gửi.",
+          "next": "end"
+        },
+        {
+          "text": "ok. should i write everything she says, just in case?",
+          "score": 12,
+          "explain_vi": "Copter vừa nói không cần từng chữ. Đọc kỹ yêu cầu nhé.",
+          "better": "got it: decisions and action items, with names and dates",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "perfect. the meeting moved because Mara's flight is at 5 p.m. so she will speak even faster today. good luck 🙏",
+      "npcLine_vi": "tuyệt. cuộc họp bị dời vì chuyến bay của Mara lúc 5 giờ chiều. nên hôm nay chị ấy sẽ nói còn nhanh hơn. chúc may mắn 🙏",
+      "end": true
+    }
+  ]
+}

@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Your onboarding checklist",
-  "title_vi": "Danh sách việc cần làm ngày đầu",
+  "title": "Onboarding checklist: the link is a 404",
+  "title_vi": "Danh sách việc ngày đầu: link bị lỗi 404",
   "npc": "jin",
   "location": "hr",
   "requires": [
@@ -14,88 +14,131 @@
   ],
   "vocab": [
     "checklist",
-    "wiki"
+    "wiki",
+    "not-found-404"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hello and welcome! 🌞 Here's your onboarding checklist for today: 1) laptop and badge (see me), 2) VPN (see Suga), 3) read the team wiki. Does that all make sense?",
-      "npcLine_vi": "Xin chào và chào mừng! 🌞 Đây là danh sách việc cần làm hôm nay: 1) nhận laptop và thẻ (gặp tôi), 2) cài VPN (gặp Suga), 3) đọc wiki của team. Bạn thấy rõ cả chứ?",
-      "guide_vi": "Jin gửi checklist (danh sách việc cần làm) qua Slack. Hãy xác nhận và cho biết bạn sẽ làm gì trước. Jin nói chuyện khá trang trọng, nên trả lời lịch sự.",
+      "npcLine": "Hello and welcome! 🌞 Here's your onboarding checklist for today:\n1) laptop and badge (see me)\n2) VPN (see Suga)\n3) read the New Starter page on the team wiki\nAny questions?",
+      "npcLine_vi": "Xin chào và chào mừng! 🌞 Đây là danh sách việc cần làm hôm nay của bạn:\n1) laptop và thẻ (gặp tôi)\n2) VPN (gặp Suga)\n3) đọc trang New Starter trên wiki của team\nCó câu hỏi gì không?",
+      "guide_vi": "\"Checklist\" = danh sách việc cần làm. Cảm ơn, báo việc nào đã xong, việc nào làm tiếp. Nếu chưa biết wiki là gì thì cứ hỏi.",
       "choices": [
         {
-          "text": "Yes, thank you! I'm on my way to HR now for the laptop and badge.",
+          "text": "thanks Jin! the laptop and badge are done. I'm going to Suga for VPN next.",
           "score": 25,
-          "rep": {
-            "boss": 1
-          },
-          "explain_vi": "Xác nhận, cảm ơn và nói luôn bước đầu tiên. \"on my way\" = đang trên đường đến.",
+          "rep": { "team": 1 },
+          "explain_vi": "Cảm ơn và cập nhật tiến độ theo đúng danh sách. HR rất thích kiểu trả lời này.",
           "next": "wiki"
         },
         {
-          "text": "Yes, thanks. What is the team wiki?",
-          "score": 20,
-          "explain_vi": "Hỏi ngay điều chưa biết là rất tốt.",
+          "text": "thank you! sorry, what's a wiki?",
+          "score": 22,
+          "explain_vi": "Không biết thì hỏi, rất tốt. Hỏi sớm còn hơn đoán.",
           "next": "wikiq"
         },
         {
-          "text": "Too many things. Can I do it tomorrow?",
-          "score": 3,
-          "explain_vi": "Chỉ có 3 việc thôi, và đều cần cho ngày đầu! Hãy xác nhận và bắt đầu.",
-          "better": "Yes, thank you! I'm on my way to HR now.",
+          "text": "too many things 😩",
+          "score": 4,
+          "explain_vi": "Mới ba việc thôi mà! Than phiền ngay ngày đầu không tạo ấn tượng tốt.",
+          "better": "thanks Jin! the laptop and badge are done. I'm going to Suga for VPN next.",
           "retry": true
         }
       ]
     },
     {
-      "id": "wiki",
-      "npcLine": "Splendid. And after that, the wiki: it's where we keep guides, team rules and the lunch menu. The lunch menu is the most popular page. Sadly.",
-      "npcLine_vi": "Tuyệt vời. Sau đó là wiki: nơi chúng ta lưu hướng dẫn, quy định của team và thực đơn bữa trưa. Thực đơn bữa trưa là trang được xem nhiều nhất. Thật đáng buồn.",
-      "guide_vi": "Wiki = trang web nội bộ chứa tài liệu của công ty. Hãy cho biết khi nào bạn sẽ đọc.",
+      "id": "wikiq",
+      "npcLine": "Good question! The wiki is our internal website: guides, team rules and the lunch menu. The lunch menu is the most popular page. Sadly.",
+      "npcLine_vi": "Câu hỏi hay! Wiki là trang web nội bộ: hướng dẫn, quy định của team và thực đơn bữa trưa. Thực đơn là trang được đọc nhiều nhất. Buồn thật.",
+      "guide_vi": "Wiki = trang web nội bộ chứa tài liệu của công ty. Cảm ơn Jin và cập nhật tiến độ.",
       "choices": [
         {
-          "text": "Great, I'll read the wiki after I set up my laptop.",
-          "score": 22,
-          "explain_vi": "Nói rõ kế hoạch và thứ tự. \"after I set up...\" dùng hiện tại đơn sau \"after\" dù nói về tương lai.",
-          "next": "end"
+          "text": "got it, thanks! the laptop and badge are done. VPN is next.",
+          "score": 25,
+          "explain_vi": "Xác nhận đã hiểu và cập nhật tiến độ. Gọn gàng.",
+          "next": "wiki"
         },
         {
-          "text": "The lunch menu first, then!",
+          "text": "I'll read the lunch menu first then 😄",
           "score": 12,
-          "explain_vi": "Vui đấy, nhưng hãy cho Jin biết bạn sẽ đọc cả phần hướng dẫn.",
-          "better": "Great, I'll read the wiki after I set up my laptop.",
-          "next": "end"
+          "explain_vi": "Vui đấy, nhưng Jin cần biết bạn đang ở bước nào của danh sách.",
+          "better": "got it, thanks! the laptop and badge are done. VPN is next.",
+          "next": "wiki"
         }
       ]
     },
     {
-      "id": "wikiq",
-      "npcLine": "Good question! The wiki is our internal website with guides and team rules. Also the lunch menu. That's the most popular page. Sadly.",
-      "npcLine_vi": "Câu hỏi hay! Wiki là trang web nội bộ có hướng dẫn và quy định của team. Có cả thực đơn bữa trưa. Đó là trang được xem nhiều nhất. Thật đáng buồn.",
-      "guide_vi": "Wiki = trang web nội bộ chứa tài liệu của công ty. Hãy cho biết khi nào bạn sẽ đọc.",
+      "id": "wiki",
+      "npcLine": "Splendid. Oh dear. I just clicked the wiki link in your checklist, and it's a 404. 🙈 We moved to a new wiki last month. I forgot to update the checklist.",
+      "npcLine_vi": "Tuyệt vời. Ôi trời. Tôi vừa bấm link wiki trong danh sách của bạn, và nó báo lỗi 404. 🙈 Tháng trước công ty chuyển sang wiki mới. Tôi quên cập nhật danh sách.",
+      "guide_vi": "Chuyện rất thật: tài liệu cũ chứa link chết sau khi chuyển hệ thống. 💬 \"404\" = không tìm thấy trang. Trấn an Jin và nhờ gửi link mới.",
       "choices": [
         {
-          "text": "I see, thanks! I'll read it after I set up my laptop.",
-          "score": 22,
-          "explain_vi": "Cảm ơn và nói rõ kế hoạch. Rất gọn.",
+          "text": "no worries! could you send me the new link when you have a minute?",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Thân thiện (\"no worries\") và nhờ lịch sự, không gây áp lực.",
+          "next": "newlink"
+        },
+        {
+          "text": "I'll just google it.",
+          "score": 8,
+          "explain_vi": "Wiki nội bộ không có trên Google đâu! Hỏi người biết sẽ nhanh hơn.",
+          "better": "no worries! could you send me the new link when you have a minute?",
+          "next": "newlink"
+        }
+      ]
+    },
+    {
+      "id": "newlink",
+      "npcLine": "Here you are: wiki.sunshine.dev/new-starter. One catch: it only opens on the VPN. So VPN first, then the wiki.",
+      "npcLine_vi": "Đây: wiki.sunshine.dev/new-starter. Có một điểm: nó chỉ mở được khi bật VPN. Nên làm VPN trước, rồi mới đến wiki.",
+      "guide_vi": "Thứ tự công việc thay đổi: phải có VPN mới đọc được wiki. Xác nhận thứ tự và hứa báo lại. 💬 \"One catch\" = có một điểm cần lưu ý.",
+      "choices": [
+        {
+          "text": "got it: VPN first, then the wiki. I'll let you know when the checklist is done.",
+          "score": 25,
+          "explain_vi": "Nhắc lại thứ tự để chắc đã hiểu, và hứa cập nhật. Rất chuyên nghiệp.",
+          "next": "fix"
+        },
+        {
+          "text": "ok",
+          "score": 8,
+          "explain_vi": "Cụt quá. Nhắc lại thứ tự giúp Jin biết bạn đã hiểu.",
+          "better": "got it: VPN first, then the wiki. I'll let you know when the checklist is done.",
+          "next": "fix"
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "npcLine": "Lovely. Could you do me a favour? If you see old information on the New Starter page, please tell me. New people are the best testers for it.",
+      "npcLine_vi": "Tốt quá. Bạn giúp tôi một việc nhé? Nếu thấy thông tin cũ trên trang New Starter, hãy báo tôi. Người mới là người kiểm tra trang đó tốt nhất.",
+      "guide_vi": "Jin nhờ bạn góp ý tài liệu. Nhận lời và nói cụ thể bạn sẽ làm gì.",
+      "choices": [
+        {
+          "text": "sure! I'll make a list of anything old or confusing and send it to you.",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Nhận lời và nói rõ cách làm. Ngày đầu đã đóng góp được cho team!",
           "next": "end"
         },
         {
-          "text": "Okay, the lunch menu first!",
+          "text": "sure, if I have time.",
           "score": 12,
-          "explain_vi": "Vui đấy, nhưng hãy cho Jin biết bạn sẽ đọc cả phần hướng dẫn.",
-          "better": "I see, thanks! I'll read it after I set up my laptop.",
+          "explain_vi": "Nghe hơi miễn cưỡng. Đây là việc nhỏ mà giúp ích nhiều người mới sau bạn.",
+          "better": "sure! I'll make a list of anything old or confusing and send it to you.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Lovely. See you in a minute. I'll put the kettle on. ☕",
-      "npcLine_vi": "Tuyệt lắm. Lát gặp nhé. Tôi đi đun nước pha trà đây. ☕",
-      "guide_vi": "Checklist giúp bạn không quên việc. Giờ hãy đến khu HR gặp Jin. 💬 \"put the kettle on\" = đun nước pha trà (rất kiểu Anh).",
+      "npcLine": "Splendid! The last intern found twelve problems. Find more and I'll buy you a trà sữa. 🧋",
+      "npcLine_vi": "Tuyệt vời! Thực tập sinh khóa trước tìm ra mười hai lỗi. Tìm nhiều hơn thì tôi mời bạn trà sữa. 🧋",
+      "guide_vi": "Bài học: link chết (404) là chuyện thường. Hỏi lịch sự, xác nhận thứ tự công việc, và góp ý để tài liệu tốt hơn.",
       "end": true
     }
   ]

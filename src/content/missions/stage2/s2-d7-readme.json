@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Update the README",
-  "title_vi": "Cập nhật tài liệu README",
+  "title": "The README that nobody updated since 2021",
+  "title_vi": "README không ai cập nhật từ năm 2021",
   "npc": "rm",
   "location": "open_space",
   "requires": [
@@ -17,149 +17,134 @@
     "readme",
     "step-by-step",
     "dependency",
-    "troubleshooting"
+    "troubleshooting",
+    "tldr"
   ],
   "xp": 35,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hey, quick one 🙏 a new intern couldn't run the project yesterday. our README is out of date 😬 can you update the setup section? what will you add first?",
-      "npcLine_vi": "này, nhờ chút 🙏 hôm qua một bạn thực tập mới không chạy được project. README của mình cũ quá rồi 😬 bạn cập nhật phần cài đặt được không? bạn sẽ thêm gì trước?",
-      "guide_vi": "README tốt có hướng dẫn từng bước (step-by-step): phiên bản Node, cài dependency, cách chạy app.",
+      "npcLine": "hey 👋 you just connected the reset API, so you know the setup best. can you update the README for it? Hana starts on this code tomorrow. (i'd do it, but i'm on hold with the printer company again 🖨️)",
+      "npcLine_vi": "chào 👋 bạn vừa kết nối API reset, nên bạn hiểu phần cài đặt nhất. Bạn cập nhật README cho phần đó được không? Mai Hana bắt đầu làm phần code này. (mình định tự làm, nhưng mình lại đang chờ máy tổng đài hãng máy in 🖨️)",
+      "guide_vi": "README = file hướng dẫn đầu tiên của dự án: cài đặt thế nào, chạy thế nào. Documentation = tài liệu nói chung. Nhận việc và hỏi xem người đọc là ai.",
       "choices": [
         {
-          "text": "I'll add step-by-step setup instructions, including the Node version and how to install the dependencies.",
+          "text": "sure! i'll write the steps while i still remember them. Hana is new, so i'll make it step-by-step 👍",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Cụ thể, đúng thứ người mới cần nhất.",
-          "next": "node"
+          "rep": { "team": 2 },
+          "explain_vi": "Nhận việc, nghĩ tới người đọc (Hana mới vào). Đúng tư duy viết tài liệu.",
+          "next": "old"
         },
         {
-          "text": "I'll add some more information.",
-          "score": 12,
-          "explain_vi": "Quá chung chung. Thông tin gì?",
-          "better": "I'll add step-by-step setup instructions, including the Node version and how to install the dependencies.",
-          "next": "specific"
+          "text": "can Hana just ask me tomorrow?",
+          "score": 10,
+          "explain_vi": "Hana có 11 câu hỏi mỗi ngày. 😄 Tài liệu tốt giúp cả bạn lẫn Hana.",
+          "better": "sure! i'll write the steps while i remember them, step-by-step for Hana",
+          "next": "old"
         },
         {
-          "text": "I'll write \"just run it\".",
+          "text": "documentation is boring, the code explains itself",
           "score": 4,
-          "explain_vi": "Câu này chính là lý do bạn thực tập kia không chạy được project! 😅",
-          "better": "I'll add step-by-step setup instructions, including the Node version and the dependencies.",
+          "explain_vi": "Câu nói mà mọi developer mới đều hối hận sau 6 tháng.",
+          "better": "sure! i'll write the steps while i remember them",
           "retry": true
         }
       ]
     },
     {
-      "id": "specific",
-      "npcLine": "hmm, like what? 😅 the intern's laptop said \"command not found\", and then she cried a little",
-      "npcLine_vi": "hmm, ví dụ? 😅 laptop của bạn thực tập báo \"command not found\", rồi bạn ấy khóc một chút",
+      "id": "old",
+      "npcLine": "thx 🙏 FYI the current README is from 2021. step 1 says \"install Node 12\". we use Node 20 now. step 4 says \"ask Kevin for the password\". Kevin left in 2022",
+      "npcLine_vi": "cảm ơn 🙏 nói để bạn biết, README hiện tại từ năm 2021. Bước 1 ghi \"cài Node 12\". Giờ mình dùng Node 20 rồi. Bước 4 ghi \"xin Kevin mật khẩu\". Kevin nghỉ từ 2022",
+      "guide_vi": "Bất ngờ: tài liệu cũ sai hết! Dependency = thư viện/phần mềm mà dự án cần để chạy. Viết từng bước cụ thể, có phiên bản rõ ràng, và không ghi mật khẩu vào README.",
       "choices": [
         {
-          "text": "Sorry! I'll add step-by-step instructions: the Node version, how to install the dependencies, and how to start the app.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Giờ thì cụ thể rồi. Bạn thực tập sẽ không phải khóc nữa.",
-          "next": "node"
+          "text": "ok, i'll rewrite the setup: 1. install Node 20, 2. run npm install for the dependencies, 3. copy .env.example to .env, 4. get the API key from Suga, not from Kevin 😄",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Từng bước rõ ràng, có phiên bản, có chỗ lấy key đúng cách (không ghi mật khẩu vào file). Hoàn hảo!",
+          "next": "tldr"
         },
         {
-          "text": "Information about the project.",
+          "text": "i'll just put the API password in the README, it's easier",
           "score": 8,
-          "explain_vi": "Vẫn chưa cụ thể. Người mới cần các bước cài đặt.",
-          "better": "I'll add the Node version, how to install the dependencies, and how to start the app.",
-          "next": "node"
+          "explain_vi": "Mật khẩu trong README = ai có quyền xem repo cũng thấy. Daniel sẽ ngất.",
+          "better": "1. install Node 20, 2. run npm install, 3. copy .env.example to .env, 4. get the API key from Suga",
+          "next": "secret"
         }
       ]
     },
     {
-      "id": "node",
-      "npcLine": "nice 👌 quick question: which Node version do we use? i think 18. or 20. my laptop has 14, because i broke it again 🙃",
-      "npcLine_vi": "hay 👌 hỏi nhanh: mình dùng Node phiên bản nào nhỉ? anh nghĩ là 18. hoặc 20. laptop anh đang có bản 14, vì anh lại làm hỏng nó rồi 🙃",
-      "guide_vi": "Tài liệu phải dựa trên sự thật, không đoán. Kiểm tra file cấu hình trong repo (.nvmrc, package.json).",
+      "id": "secret",
+      "npcLine": "please no 😅 the repo is shared with the client. last time someone did that, Daniel changed every password in the company on a Saturday. he still talks about it",
+      "npcLine_vi": "đừng mà 😅 repo này chia sẻ với cả khách hàng. Lần trước có người làm vậy, Daniel phải đổi mọi mật khẩu của công ty vào ngày thứ Bảy. Tới giờ anh ấy vẫn còn nhắc",
+      "guide_vi": "Được nhắc thì nhận ngay và sửa: chỉ ghi nơi lấy key, không ghi key.",
       "choices": [
         {
-          "text": "Let me check the .nvmrc file in the repo, so we write the correct version, not a guess.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Kiểm tra nguồn chính xác thay vì đoán. Tài liệu đáng tin!",
-          "next": "errors"
+          "text": "oh right, sorry! i'll write \"get the API key from Suga\" and keep the key out of the repo",
+          "score": 22,
+          "rep": { "team": 1 },
+          "explain_vi": "Nhận sai nhanh, sửa đúng cách. Daniel được nghỉ thứ Bảy này.",
+          "next": "tldr"
         },
         {
-          "text": "Let's write 18. It's probably right.",
-          "score": 10,
-          "explain_vi": "Đoán sai một con số là người mới lại kẹt. Hãy kiểm tra trong repo.",
-          "better": "Let me check the .nvmrc file in the repo, so we write the correct version.",
-          "next": "errors"
+          "text": "but it's only a staging password",
+          "score": 8,
+          "explain_vi": "Mật khẩu staging cũng là mật khẩu. Đừng đưa vào repo.",
+          "better": "sorry! i'll write \"get the API key from Suga\" and keep the key out of the repo",
+          "next": "tldr"
         }
       ]
     },
     {
-      "id": "errors",
-      "npcLine": "good call, it's 20. ok what else? new people always see the same 3 errors 😬",
-      "npcLine_vi": "chuẩn, là 20. ok còn gì nữa? người mới lúc nào cũng gặp đúng 3 lỗi đó 😬",
-      "guide_vi": "Troubleshooting = phần \"xử lý sự cố\": liệt kê lỗi thường gặp và cách sửa.",
+      "id": "tldr",
+      "npcLine": "nice. one more thing: nobody reads long docs. can you add a TL;DR at the top? just the 3 commands people really need",
+      "npcLine_vi": "hay. Thêm một việc: không ai đọc tài liệu dài đâu. Bạn thêm một đoạn TL;DR ở đầu được không? Chỉ 3 lệnh mà mọi người thật sự cần",
+      "guide_vi": "💬 \"TL;DR\" (too long; didn't read) = tóm tắt cực ngắn cho người không có thời gian đọc hết. Đặt ở đầu tài liệu hoặc đầu tin nhắn dài.",
       "choices": [
         {
-          "text": "I'll add a troubleshooting section with the 3 common errors and how to fix each one.",
+          "text": "good idea! TL;DR: npm install, npm run dev, then open localhost:3000. the details are below for when something breaks",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Giải quyết vấn đề trước khi nó xảy ra. Người mới sẽ cảm ơn bạn.",
-          "next": "check"
+          "rep": { "team": 2 },
+          "explain_vi": "Ngắn, đúng 3 lệnh, và chỉ chỗ đọc thêm. TL;DR chuẩn!",
+          "next": "trouble"
         },
         {
-          "text": "They can ask on Slack.",
-          "score": 10,
-          "explain_vi": "Ai cũng hỏi cùng một câu thì tốn thời gian cả team. Viết vào README một lần là xong.",
-          "better": "I'll add a troubleshooting section with the 3 common errors and how to fix each one.",
-          "next": "check"
-        }
-      ]
-    },
-    {
-      "id": "check",
-      "npcLine": "love it 🙌 last thing: how will you make sure the steps actually work?",
-      "npcLine_vi": "thích quá 🙌 điều cuối: làm sao bạn chắc các bước thật sự chạy được?",
-      "guide_vi": "Kiểm tra tài liệu bằng cách làm theo nó trên máy sạch, và nhờ người mới thử.",
-      "choices": [
-        {
-          "text": "I'll follow them on a clean machine, and then ask the new intern to try them too.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Kiểm tra thực tế, và nhờ đúng người dùng tài liệu thử lại. Hoàn hảo!",
-          "next": "end"
-        },
-        {
-          "text": "I'll read them again carefully.",
-          "score": 14,
-          "explain_vi": "Đọc lại thì tốt, nhưng chạy thử thật mới chắc chắn.",
-          "better": "I'll follow them on a clean machine, and then ask the new intern to try them too.",
-          "next": "end"
-        },
-        {
-          "text": "They will work. Trust me.",
+          "text": "TL;DR: read the whole README",
           "score": 6,
-          "explain_vi": "\"Trust me\" là câu nói trước mọi thảm họa. 😅",
-          "better": "I'll follow them on a clean machine, and then ask the new intern to try them too.",
+          "explain_vi": "Một câu TL;DR không tóm tắt gì cả. 😄 Hãy liệt kê các lệnh chính.",
+          "better": "TL;DR: npm install, npm run dev, then open localhost:3000",
           "retry": true
+        }
+      ]
+    },
+    {
+      "id": "trouble",
+      "npcLine": "perfect. last question: what was the problem that took you the longest today? that's the best thing for a troubleshooting section",
+      "npcLine_vi": "hoàn hảo. Câu hỏi cuối: hôm nay vấn đề nào làm bạn mất nhiều thời gian nhất? Đó là thứ hay nhất cho phần troubleshooting",
+      "guide_vi": "Troubleshooting = phần xử lý sự cố thường gặp. Viết theo mẫu: lỗi gì → vì sao → cách sửa.",
+      "choices": [
+        {
+          "text": "the 429 error! i'll add: \"Getting 429 Too Many Requests? The limit is 5 requests per minute. Wait 60 seconds and try again.\"",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Lấy đúng kinh nghiệm thật, viết theo mẫu lỗi → nguyên nhân → cách sửa. Hana sẽ biết ơn bạn.",
+          "next": "end"
+        },
+        {
+          "text": "nothing was hard, it was all easy",
+          "score": 10,
+          "explain_vi": "Bạn vừa bấm nút 51 lần sáng nay mà! 😄 Ghi lại để người sau không mắc lỗi.",
+          "better": "the 429 error! i'll add: \"Getting 429? The limit is 5 requests per minute. Wait 60 seconds.\"",
+          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "perfect 🙌 good documentation is a gift to your future self. trust me, past me left future me a lot of mysteries 🕵️ ...also i just spilled water on my keyboard. unrelated.",
-      "npcLine_vi": "hoàn hảo 🙌 tài liệu tốt là món quà cho chính bạn trong tương lai. tin anh đi, anh của quá khứ để lại cho anh của tương lai cả đống bí ẩn 🕵️ ...à anh vừa làm đổ nước lên bàn phím. không liên quan.",
-      "guide_vi": "README tốt: từng bước, đúng phiên bản, có phần troubleshooting, và đã được chạy thử.",
+      "npcLine": "merged 🎉 next morning, Hana sets up everything in 20 minutes. no questions. RM: \"that's a company record. the old record was 3 days and one Kevin.\"",
+      "npcLine_vi": "đã merge 🎉 sáng hôm sau, Hana cài đặt xong mọi thứ trong 20 phút. Không có câu hỏi nào. RM: \"kỷ lục công ty đấy. Kỷ lục cũ là 3 ngày và một Kevin.\"",
+      "guide_vi": "README tốt: TL;DR ở đầu → các bước cài đặt rõ phiên bản → không chứa mật khẩu → phần troubleshooting từ lỗi thật.",
       "end": true
     }
   ]

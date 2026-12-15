@@ -1,0 +1,72 @@
+{
+  "id": "ev-hr-missing-document",
+  "stage": 1,
+  "maxStage": 2,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Missing document: copy of your degree (payroll closes today)",
+  "title": "HR needs one more document",
+  "title_vi": "HR cần thêm một giấy tờ",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [],
+  "vocab": [
+    "payroll",
+    "scan",
+    "attach"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nQuick reminder 😊 Your HR file is missing one document: a copy of your university degree.\nPayroll closes at 5 p.m. today. Without it, your first salary may be late.\nCould you send it today? Payroll waits for no one. Not even handsome HR managers.\nJin",
+      "npcLine_vi": "Chào bạn,\nNhắc nhanh 😊 Hồ sơ nhân sự của bạn còn thiếu một giấy tờ: bản sao bằng đại học.\nBảng lương chốt lúc 5 giờ chiều nay. Thiếu giấy này, lương tháng đầu của bạn có thể bị trễ.\nBạn gửi trong hôm nay được không? Bảng lương không chờ ai cả. Kể cả trưởng phòng nhân sự đẹp trai.\nJin",
+      "guide_vi": "Payroll = bảng lương. Scan = quét tài liệu. Trả lời email HR: cảm ơn, hẹn giờ cụ thể, hỏi định dạng nếu chưa chắc.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nThank you for the reminder! I'll scan my degree and send it before 3 p.m. today. Is a PDF OK?\nBest regards",
+          "score": 25,
+          "explain_vi": "Lịch sự, hẹn giờ cụ thể trước hạn chót, hỏi rõ định dạng file.",
+          "next": "wrongfile"
+        },
+        {
+          "text": "Hi Jin,\nI'm busy today. I will send it next week.\nBest regards",
+          "score": 5,
+          "explain_vi": "Hạn là 5 giờ chiều nay. Tuần sau thì lương cũng... tuần sau.",
+          "better": "Hi Jin,\nThank you for the reminder! I'll scan my degree and send it before 3 p.m. today.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "wrongfile",
+      "npcLine": "Hi,\nPDF is perfect, thank you!\nSmall problem: the file you attached is called 'degree.pdf', but inside it is your electricity bill. 😅 I think it's the wrong file.\nJin",
+      "npcLine_vi": "Chào bạn,\nPDF là được rồi, cảm ơn bạn!\nMột vấn đề nhỏ: file bạn đính kèm tên là 'degree.pdf', nhưng bên trong là hóa đơn tiền điện của bạn. 😅 Mình nghĩ nhầm file rồi.\nJin",
+      "guide_vi": "Gửi nhầm file đính kèm là lỗi ai cũng từng mắc. Xin lỗi ngắn gọn, gửi lại file đúng, cảm ơn người đã kiểm tra.",
+      "choices": [
+        {
+          "text": "So sorry, wrong file! I've attached the correct PDF of my degree now. Thank you for checking.",
+          "score": 25,
+          "explain_vi": "Xin lỗi gọn, sửa ngay, cảm ơn. Chuyên nghiệp.",
+          "next": "end"
+        },
+        {
+          "text": "Oh. Is the electricity bill OK too?",
+          "score": 6,
+          "explain_vi": "Bảng lương không cần hóa đơn tiền điện của bạn. 😄",
+          "better": "So sorry, wrong file! I've attached the correct PDF of my degree now. Thank you for checking.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Got it, thank you! Your file is complete, and your salary will be on time. 🎉\nTip: open the file once before you press Send. I learned that the hard way too.\nJin\nSent from my handsome phone",
+      "npcLine_vi": "Nhận rồi, cảm ơn bạn! Hồ sơ đã đủ, lương sẽ về đúng hạn. 🎉\nMẹo: mở file ra xem một lần trước khi bấm Gửi. Mình cũng từng học bài học đó theo cách đau đớn.\nJin\nGửi từ chiếc điện thoại đẹp trai của tôi",
+      "end": true
+    }
+  ]
+}

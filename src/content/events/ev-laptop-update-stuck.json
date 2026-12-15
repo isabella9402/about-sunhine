@@ -1,0 +1,84 @@
+{
+  "id": "ev-laptop-update-stuck",
+  "stage": 1,
+  "maxStage": 2,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "The update that won't finish",
+  "title_vi": "Bản cập nhật mãi không xong",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "requires": [],
+  "vocab": [
+    "progress-bar",
+    "loaner-laptop",
+    "restart"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Quick q 😴 is your laptop stuck on 'Installing updates, 37%. Don't turn off your computer'? Five people came to me with the same thing this morning.",
+      "npcLine_vi": "Hỏi nhanh 😴 laptop bạn có bị kẹt ở 'Đang cài cập nhật, 37%. Đừng tắt máy' không? Sáng nay năm người tới tìm mình vì chuyện y hệt.",
+      "guide_vi": "Progress bar = thanh tiến trình. Bản cập nhật hệ điều hành bắt buộc thường chạy vào đúng lúc bạn cần máy nhất. 💬 \"quick q\" = hỏi nhanh.",
+      "choices": [
+        {
+          "text": "Yes! It's been at 37% for 40 minutes, and my stand-up starts in 10. What should I do?",
+          "score": 25,
+          "explain_vi": "Mô tả rõ tình trạng, thời gian và việc gấp, rồi hỏi cách xử lý.",
+          "next": "wait"
+        },
+        {
+          "text": "Yes, so I turned it off and on. Was that OK?",
+          "score": 10,
+          "explain_vi": "Tắt máy giữa lúc cập nhật có thể làm hỏng hệ điều hành. Hỏi IT trước.",
+          "better": "Yes! It's been at 37% for 40 minutes, and my stand-up starts in 10. What should I do?",
+          "next": "wait"
+        },
+        {
+          "text": "Your update broke my laptop. Fix it now.",
+          "score": 3,
+          "explain_vi": "Cộc lốc, đổ lỗi. Suga không tự tay bấm cập nhật cho bạn.",
+          "better": "It's been at 37% for 40 minutes, and my stand-up starts in 10. What should I do?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "npcLine": "Don't turn it off. This update is big, it takes about an hour. For stand-up, you can join from your phone. Or I can give you a loaner laptop. I would tell you to take a nap while you wait, but that's my job.",
+      "npcLine_vi": "Đừng tắt máy. Bản cập nhật này lớn, mất khoảng một tiếng. Stand-up thì bạn vào bằng điện thoại. Hoặc mình cho bạn mượn tạm một laptop. Mình định bảo bạn chợp mắt trong lúc chờ, nhưng đó là việc của mình rồi.",
+      "guide_vi": "Loaner laptop = laptop mượn tạm của IT. Chọn phương án hợp với việc bạn cần làm hôm nay.",
+      "choices": [
+        {
+          "text": "I'll join stand-up from my phone, thanks. Can I come back if it's still stuck after lunch?",
+          "score": 25,
+          "explain_vi": "Chọn giải pháp đơn giản nhất và hẹn phương án dự phòng.",
+          "next": "end"
+        },
+        {
+          "text": "Could I borrow a loaner laptop? I need to share my screen in a meeting at 10.",
+          "score": 22,
+          "explain_vi": "Có lý do cụ thể để cần máy khác. Hợp lý.",
+          "next": "end"
+        },
+        {
+          "text": "One hour? That's crazy.",
+          "score": 10,
+          "explain_vi": "Than thở không làm thanh tiến trình chạy nhanh hơn.",
+          "better": "I'll join stand-up from my phone, thanks. Can I come back if it's still stuck after lunch?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Sure. 😴 Tip: next time, choose 'Update tonight', not 'Update now'. ...Yes, I clicked 'Update now' this morning too. That's why I'm on my phone.",
+      "npcLine_vi": "Được. 😴 Mẹo: lần sau chọn 'Cập nhật tối nay', đừng chọn 'Cập nhật ngay'. ...Ừ, sáng nay mình cũng bấm 'Cập nhật ngay'. Nên giờ mình cũng đang dùng điện thoại.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "ev-vpn-down-deadline",
+  "stage": 1,
+  "day": 0,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "The VPN is down, the report is due",
+  "title_vi": "VPN sập, báo cáo sắp tới hạn",
+  "npc": "daniel",
+  "location": "open_space",
+  "requires": [],
+  "vocab": [
+    "vpn",
+    "eta",
+    "up-and-running"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "🚨 heads-up for everyone working from home: the VPN is down. we're on it. ETA about 30 minutes. and no need to message me 'is the VPN down?' 47 people already did",
+      "npcLine_vi": "🚨 báo trước cho mọi người đang làm việc ở nhà: VPN đang sập. tụi mình đang xử lý. dự kiến khoảng 30 phút. và không cần nhắn mình 'VPN sập à?' nữa nhé. 47 người nhắn rồi",
+      "guide_vi": "💬 \"ETA\" = thời gian dự kiến xong. 💬 \"we're on it\" = đang xử lý rồi. Nếu bạn có hạn chót, hãy báo sớm và hỏi phương án khác.",
+      "choices": [
+        {
+          "text": "thanks for the heads-up! my report is due at 12. can i send it by email instead?",
+          "score": 25,
+          "explain_vi": "Cảm ơn, nêu hạn chót, hỏi phương án thay thế. Rất chủ động.",
+          "next": "alt"
+        },
+        {
+          "text": "ok, long coffee break then ☕",
+          "score": 10,
+          "explain_vi": "Thoải mái quá, trong khi bạn có báo cáo hạn 12 giờ.",
+          "better": "thanks for the heads-up! my report is due at 12. can i send it by email instead?",
+          "next": "alt"
+        },
+        {
+          "text": "again?? this VPN is always broken",
+          "score": 4,
+          "explain_vi": "Daniel đang cố sửa. Than phiền lúc này không giúp gì.",
+          "better": "thanks for the heads-up! my report is due at 12. can i send it by email instead?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "alt",
+      "npcLine": "yes, email works without VPN. but please use your work email, not your personal Gmail. client files must stay in company accounts. yes, i know. the VPN always picks deadline day",
+      "npcLine_vi": "được, email không cần VPN. nhưng hãy dùng email công ty, đừng dùng Gmail cá nhân. file của khách phải nằm trong tài khoản công ty. ừ, mình biết. VPN lúc nào cũng chọn đúng ngày có hạn chót",
+      "guide_vi": "Quy định bảo mật phổ biến: không gửi tài liệu công việc qua email cá nhân. Báo trước cho quản lý nếu có thể trễ.",
+      "choices": [
+        {
+          "text": "got it, i'll use my work email and tell my manager it might be a little late",
+          "score": 25,
+          "explain_vi": "Tuân thủ quy định và chủ động báo quản lý.",
+          "next": "end"
+        },
+        {
+          "text": "my Gmail is faster, i'll just use that",
+          "score": 4,
+          "explain_vi": "Vừa được dặn xong. Gmail cá nhân không được dùng cho file khách hàng.",
+          "better": "got it, i'll use my work email and tell my manager it might be a little late",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "VPN is up and running again ✅ cause: a certificate expired at 9 a.m. and no, it wasn't DNS this time. i checked twice 😅",
+      "npcLine_vi": "VPN đã chạy lại ✅ nguyên nhân: một chứng chỉ hết hạn lúc 9 giờ sáng. và không, lần này không phải DNS. mình đã kiểm tra hai lần 😅",
+      "end": true
+    }
+  ]
+}
