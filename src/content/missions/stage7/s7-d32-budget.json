@@ -17,112 +17,114 @@
     "cost-benefit-analysis",
     "payback-period",
     "contingency-reserve",
-    "break-even"
+    "break-even",
+    "burn-rate"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nCopter says you need money. Everybody needs money. Convince me.\nNumbers, not adjectives. Under 100 words. Copter is counting.\nBank\nSent from my iPad (cookie in other hand)",
-      "npcLine_vi": "Chào bạn,\nCopter nói bạn cần tiền. Ai cũng cần tiền. Thuyết phục tôi đi.\nCon số, không phải tính từ. Dưới 100 chữ. Copter đang đếm.\nBank\nGửi từ iPad (tay kia cầm bánh quy)",
-      "guide_vi": "Cost-benefit analysis = phân tích chi phí và lợi ích. Xin ngân sách: số tiền, dùng vào đâu, mang lại gì, rủi ro thế nào. Ngắn và toàn con số.",
+      "npcLine": "Hi,\nCopter says you need money. Everybody needs money. Convince me.\nNumbers, not adjectives. Under 100 words. Copter is counting. He has a clicker.\nBank\nSent from my iPad (cookie in other hand)",
+      "npcLine_vi": "Chào bạn,\nCopter nói bạn cần tiền. Ai cũng cần tiền. Thuyết phục tôi đi.\nCon số, không phải tính từ. Dưới 100 chữ. Copter đang đếm. Cậu ấy có cái máy bấm đếm.\nBank\nGửi từ iPad (tay kia cầm bánh quy)",
+      "guide_vi": "Email xin ngân sách: chi phí, lợi ích, rủi ro. Cost-benefit analysis = phân tích chi phí - lợi ích. Contingency reserve = khoản dự phòng cho rủi ro đã biết. Viết ngắn, toàn con số.",
       "choices": [
         {
-          "text": "Hi Bank,\nI'm requesting 1.2 billion VND: five people for twelve weeks, plus cloud hosting.\nThe return: Mara's contract pays 2 billion, a 40% margin, and phase two is worth more.\nThe budget includes a 10% contingency reserve for the old till system.\nBest regards",
+          "text": "Hi Bank,\nI'm requesting 1.2 billion VND: six people for nine weeks, plus cloud hosting.\nThe return: Mara's contract pays 2 billion, a 40% margin, and phase two is worth more.\nThe budget includes a 10% contingency reserve for the 2009 POS integration.\nBest regards",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Chi phí, lợi ích, biên lợi nhuận và khoản dự phòng, tất cả bằng con số và dưới 100 chữ. Bank đọc hết. Hiếm lắm.",
+          "explain_vi": "Ba dòng, ba con số: chi phí, lợi nhuận, dự phòng. Không một tính từ thừa. Copter bấm đếm được 0.",
           "next": "reserve"
         },
         {
           "text": "Hi Bank,\nBefore I send figures: would you prefer the full cost-benefit analysis, or a three-line summary with the detail attached?\nBest regards",
           "score": 22,
-          "explain_vi": "Hỏi định dạng người đọc thích. Hợp lý, chỉ cần đừng để CEO chờ lâu.",
+          "explain_vi": "Hỏi định dạng sếp thích trước khi gửi. Hợp lý, dù Bank đã gợi ý khá rõ.",
           "next": "format"
         },
         {
           "text": "Hi Bank,\nWe need quite a lot of money, but it's a really important project.\nBest regards",
           "score": 8,
-          "explain_vi": "Bank đã nói rõ: con số, không phải tính từ. Email này có bốn tính từ và không con số nào.",
-          "better": "Hi Bank,\nI'm requesting 1.2 billion VND: five people for twelve weeks, plus cloud hosting.\nThe return: Mara's contract pays 2 billion, a 40% margin, and phase two is worth more.\nThe budget includes a 10% contingency reserve for the old till system.\nBest regards",
+          "explain_vi": "Bốn tính từ, không con số nào. Copter đang bấm máy đếm liên tục.",
+          "better": "Hi Bank,\nI'm requesting 1.2 billion VND: six people for nine weeks, plus cloud hosting.\nThe return: Mara's contract pays 2 billion, a 40% margin, and phase two is worth more.\nThe budget includes a 10% contingency reserve for the 2009 POS integration.\nBest regards",
           "next": "adjectives"
         },
         {
           "text": "Hi Bank,\nPlease see attached: a photo of the cookie jar. Fill it with money.\nBest regards",
           "score": 3,
-          "explain_vi": "Copter đã chặn email này trước khi Bank thấy. Bạn nợ Copter một lần. 🍪",
+          "explain_vi": "Bank sẽ trả lời bằng ảnh hũ bánh quy rỗng. Và không có ngân sách. 🍪",
+          "better": "Hi Bank,\nI'm requesting 1.2 billion VND: six people for nine weeks, plus cloud hosting.\nBest regards",
           "retry": true
         }
       ]
     },
     {
       "id": "format",
-      "npcLine": "Hi,\nThree lines. If I wanted a full analysis, I'd hire an analyst. I did hire an analyst. He's on holiday.\nBank",
-      "npcLine_vi": "Chào bạn,\nBa dòng. Nếu tôi muốn phân tích đầy đủ, tôi đã thuê một nhà phân tích. Tôi có thuê một nhà phân tích. Anh ta đang đi nghỉ.\nBank",
+      "npcLine": "Hi,\nThree lines. If I wanted a full analysis, I'd hire an analyst. I did hire an analyst. He's on holiday in Đà Lạt. He sent me a photo of a strawberry.\nBank",
+      "npcLine_vi": "Chào bạn,\nBa dòng. Nếu tôi muốn phân tích đầy đủ, tôi đã thuê một chuyên viên phân tích. Tôi có thuê một người. Cậu ấy đang nghỉ phép ở Đà Lạt. Cậu ấy gửi tôi ảnh một quả dâu tây.\nBank",
       "choices": [
         {
-          "text": "Hi Bank,\nCost: 1.2 billion VND for five people over twelve weeks, plus hosting.\nReturn: Mara's contract pays 2 billion, a 40% margin.\nRisk: a 10% contingency reserve for the old till system.\nBest regards",
+          "text": "Hi Bank,\nCost: 1.2 billion VND for six people over nine weeks, plus hosting.\nReturn: Mara's contract pays 2 billion, a 40% margin.\nRisk: a 10% contingency reserve for the 2009 POS system.\nBest regards",
           "score": 25,
-          "explain_vi": "Đúng ba dòng: chi phí, lợi ích, rủi ro. Bank không còn gì để phàn nàn.",
+          "explain_vi": "Đúng ba dòng như yêu cầu: chi phí, lợi nhuận, rủi ro. Bank có thể đọc trong lúc ăn bánh.",
           "next": "reserve"
         },
         {
           "text": "Hi Bank,\nIt's about a billion, roughly.\nBest regards",
           "score": 10,
-          "explain_vi": "\"Khoảng chừng\" một tỷ là con số, nhưng không có lý do và không có lợi ích.",
-          "better": "Hi Bank,\nI'm requesting 1.2 billion VND: five people for twelve weeks, plus cloud hosting.\nThe return: Mara's contract pays 2 billion, a 40% margin, and phase two is worth more.\nThe budget includes a 10% contingency reserve for the old till system.\nBest regards",
+          "explain_vi": "\"Khoảng\", \"đại khái\". Bank đã nói: con số, không phải tính từ.",
+          "better": "Hi Bank,\nCost: 1.2 billion VND. Return: 2 billion, a 40% margin. Risk: a 10% contingency reserve.\nBest regards",
           "next": "reserve"
         }
       ]
     },
     {
       "id": "adjectives",
-      "npcLine": "Hi,\nCopter counted: 'quite', 'a lot', 'really', 'important'. Four adjectives. Zero numbers. I'm going to eat a cookie while you try again.\nBank",
-      "npcLine_vi": "Chào bạn,\nCopter đã đếm: 'khá', 'nhiều', 'thật sự', 'quan trọng'. Bốn tính từ. Không con số nào. Tôi sẽ ăn một cái bánh quy trong lúc bạn viết lại.\nBank",
+      "npcLine": "Hi,\nCopter counted: 'quite', 'a lot', 'really', 'important'. Four adjectives. Zero numbers. His clicker is warm.\nI'm going to eat a cookie while you try again.\nBank",
+      "npcLine_vi": "Chào bạn,\nCopter đã đếm: 'khá', 'nhiều', 'thực sự', 'quan trọng'. Bốn tính từ. Không con số nào. Cái máy bấm của cậu ấy nóng lên rồi.\nTôi sẽ ăn một cái bánh quy trong lúc bạn thử lại.\nBank",
       "choices": [
         {
-          "text": "Hi Bank,\nFair point. I'm requesting 1.2 billion VND: five people for twelve weeks, plus cloud hosting.\nThe return: Mara's contract pays 2 billion, a 40% margin, and phase two is worth more.\nThe budget includes a 10% contingency reserve for the old till system.\nBest regards",
+          "text": "Hi Bank,\nFair point. I'm requesting 1.2 billion VND: six people for nine weeks, plus cloud hosting.\nThe return: Mara's contract pays 2 billion, a 40% margin, and phase two is worth more.\nThe budget includes a 10% contingency reserve for the 2009 POS integration.\nBest regards",
           "score": 25,
-          "explain_vi": "Nhận góp ý gọn trong hai chữ, rồi đưa ngay con số. Bank chưa ăn xong bánh đã đọc xong email.",
+          "explain_vi": "Nhận góp ý một câu rồi đưa con số ngay. Bank chưa ăn xong bánh đã có câu trả lời.",
           "next": "reserve"
         },
         {
           "text": "Hi Bank,\nSorry. It's a big number.\nBest regards",
           "score": 10,
-          "explain_vi": "\"Một con số lớn\" vẫn chưa phải con số.",
-          "better": "Hi Bank,\nI'm requesting 1.2 billion VND: five people for twelve weeks, plus cloud hosting.\nThe return: Mara's contract pays 2 billion, a 40% margin, and phase two is worth more.\nThe budget includes a 10% contingency reserve for the old till system.\nBest regards",
+          "explain_vi": "\"Lớn\" vẫn là tính từ. Copter bấm thêm một lần.",
+          "better": "Hi Bank,\nI'm requesting 1.2 billion VND: six people for nine weeks, plus hosting.\nBest regards",
           "next": "reserve"
         }
       ]
     },
     {
       "id": "reserve",
-      "npcLine": "Hi,\nWhy a contingency reserve? Isn't that money for mistakes? I don't pay for mistakes in advance.\nBank",
-      "npcLine_vi": "Chào bạn,\nSao lại có khoản dự phòng? Đó chẳng phải là tiền để trả cho sai lầm à? Tôi không trả trước cho sai lầm.\nBank",
-      "guide_vi": "Contingency reserve = khoản dự phòng cho rủi ro đã xác định. Nó không phải tiền cho sai lầm, mà là tiền cho điều có thể xảy ra.",
+      "npcLine": "Hi,\nWhy a contingency reserve? Isn't that money for mistakes? I don't pay for mistakes in advance. I pay for them later, with a face.\nBank",
+      "npcLine_vi": "Chào bạn,\nSao lại có khoản dự phòng? Đó chẳng phải là tiền cho sai lầm sao? Tôi không trả tiền cho sai lầm trước. Tôi trả sau, kèm theo một khuôn mặt.\nBank",
+      "guide_vi": "Giải thích contingency reserve: không phải tiền cho sai lầm, mà cho rủi ro đã nhận diện. Không dùng thì trả lại.",
       "choices": [
         {
-          "text": "Hi Bank,\nIt's not for mistakes, it's for known risks. The till system is from 2009, and our estimate goes up to nine weeks. If the risk doesn't happen, the reserve comes back to you untouched.\nBest regards",
+          "text": "Hi Bank,\nIt's not for mistakes, it's for known risks. The POS system is from 2009, and our worst-case estimate is nine weeks. If the risk doesn't happen, the reserve comes back to you untouched.\nBest regards",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Phân biệt rõ sai lầm và rủi ro đã biết, có bằng chứng, và hứa trả lại nếu không dùng. Thuyết phục.",
+          "explain_vi": "Phân biệt rủi ro đã biết với sai lầm, có bằng chứng, và cam kết hoàn lại. Thuyết phục.",
           "next": "payback"
         },
         {
-          "text": "Hi Bank,\nThink of it as insurance with a refund: we only spend it if the till integration slips, and I'll report every đồng we use.\nBest regards",
+          "text": "Hi Bank,\nThink of it as insurance with a refund: we only spend it if the POS integration slips, and I'll report every đồng we use.\nBest regards",
           "score": 22,
-          "explain_vi": "Ẩn dụ \"bảo hiểm có hoàn tiền\" rất dễ hiểu với CEO, kèm cam kết báo cáo.",
+          "explain_vi": "Ẩn dụ \"bảo hiểm có hoàn tiền\" rất hợp với một CEO thích tiết kiệm.",
           "next": "payback"
         },
         {
           "text": "Hi Bank,\nOkay, I'll remove it. We'll be careful.\nBest regards",
           "score": 8,
-          "explain_vi": "\"Cẩn thận\" không làm cái máy tính tiền năm 2009 bớt khó. Khi rủi ro xảy ra, bạn sẽ phải xin thêm tiền giữa dự án.",
+          "explain_vi": "Bỏ dự phòng chỉ vì sếp hỏi một câu. Rủi ro POS vẫn còn đó, giờ chỉ không có tiền để xử lý.",
           "better": "Hi Bank,\nIt's not for mistakes, it's for known risks. If the risk doesn't happen, the reserve comes back to you untouched.\nBest regards",
           "next": "noreserve"
         }
@@ -130,19 +132,19 @@
     },
     {
       "id": "noreserve",
-      "npcLine": "Hi,\nCopter here, not Bank. He asked me to check one thing: 'What happens if the 2009 till system is difficult?' I said I'd ask you. I can't lie: he looked worried.\nCopter",
-      "npcLine_vi": "Chào bạn,\nCopter đây, không phải Bank. Anh ấy nhờ mình hỏi một điều: 'Chuyện gì xảy ra nếu hệ thống máy tính tiền năm 2009 gây khó?' Mình nói mình sẽ hỏi bạn. Mình không biết nói dối: trông anh ấy lo lắm.\nCopter",
+      "npcLine": "Hi,\nCopter here, not Bank. He asked me to check one thing: 'What happens if the 2009 POS system is difficult?' I said I'd ask you. I can't lie: he looked worried. He put the cookie down.\nCopter",
+      "npcLine_vi": "Chào bạn,\nEm là Copter, không phải anh Bank. Anh ấy nhờ em hỏi một điều: 'Chuyện gì xảy ra nếu hệ thống POS 2009 khó nhằn?' Em nói em sẽ hỏi bạn. Em không nói dối được: trông anh ấy lo lắng. Anh ấy đặt bánh quy xuống.\nCopter",
       "choices": [
         {
           "text": "Hi Copter,\nGood question, and I should have kept the reserve. Without it, a delay means asking for more money mid-project. Could you tell P'Bank I'd like to put the 10% back?\nBest regards",
           "score": 25,
-          "explain_vi": "Nhận ra sai lầm và sửa ngay, giải thích hậu quả bằng một câu. Copter sẽ chuyển lời rất trung thực.",
+          "explain_vi": "Nhận sai và sửa ngay, kèm lý do rõ ràng. Bank sẽ cầm bánh quy lên lại.",
           "next": "payback"
         },
         {
           "text": "Hi Copter,\nThen we'd work weekends, I suppose.\nBest regards",
           "score": 10,
-          "explain_vi": "Làm thêm cuối tuần không phải là kế hoạch quản lý rủi ro.",
+          "explain_vi": "Kế hoạch dự phòng là \"team làm cuối tuần\"? Team chưa đồng ý, và Copter sẽ kể cho họ.",
           "better": "Hi Copter,\nI should have kept the reserve. Could you tell P'Bank I'd like to put the 10% back?\nBest regards",
           "next": "payback"
         }
@@ -152,91 +154,73 @@
       "id": "payback",
       "npcLine": "Hi,\nFine. Second question: when do I get my money back? Copter says I ask this about everything, including lunch.\nBank",
       "npcLine_vi": "Chào bạn,\nĐược. Câu hỏi thứ hai: khi nào tôi lấy lại tiền? Copter nói tôi hỏi câu này về mọi thứ, kể cả bữa trưa.\nBank",
-      "guide_vi": "Payback period = thời gian hoàn vốn. Break even = hòa vốn, khi doanh thu bằng chi phí.",
+      "guide_vi": "Payback period = thời gian hoàn vốn. Break-even = điểm hoà vốn. Burn rate = tốc độ \"đốt\" tiền mỗi tuần/tháng.",
       "choices": [
         {
-          "text": "Hi Bank,\nMara pays in three milestones, so we break even at the second one, around week eight. The payback period is about two months, and phase two is extra profit.\nBest regards",
+          "text": "Hi Bank,\nMara pays in three milestones, so we break even at the second one, around week six. The payback period is about six weeks, and phase two is extra profit. Our burn rate is about 130 million a week.\nBest regards",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Mốc hòa vốn cụ thể, thời gian hoàn vốn rõ ràng, và một điểm cộng cho tương lai. Bank thích câu này.",
-          "next": "half"
+          "explain_vi": "Trả lời bằng mốc thời gian cụ thể và thêm tốc độ chi tiêu mỗi tuần. Bank thích nhất là con số theo tuần.",
+          "next": "twist"
         },
         {
-          "text": "Hi Bank,\nAround week eight, when Mara's second payment arrives. I'll add a small chart to the monthly report, so you can watch it happen.\nBest regards",
+          "text": "Hi Bank,\nAround week six, when Mara's second payment arrives. I'll add a small chart to the monthly report, so you can watch it happen.\nBest regards",
           "score": 22,
-          "explain_vi": "Trả lời thẳng, kèm cách theo dõi trực quan. Bank thích biểu đồ.",
-          "next": "half"
+          "explain_vi": "Có mốc rõ ràng và cách theo dõi trực quan. Tốt.",
+          "next": "twist"
         },
         {
           "text": "Hi Bank,\nEventually. Trust the process.\nBest regards",
           "score": 8,
-          "explain_vi": "\"Tin vào quy trình\" không phải câu trả lời cho câu hỏi về tiền.",
-          "better": "Hi Bank,\nWe break even at Mara's second payment, around week eight. The payback period is about two months.\nBest regards",
-          "next": "half"
+          "explain_vi": "Bank không tin \"quy trình\". Bank tin bảng tính.",
+          "better": "Hi Bank,\nWe break even at Mara's second milestone, around week six.\nBest regards",
+          "next": "twist"
         }
       ]
     },
     {
-      "id": "half",
-      "npcLine": "Hi,\nGood. Now: can you do it for half? 600 million. Same date. Same features. I believe in you.\nBank 🍪",
-      "npcLine_vi": "Chào bạn,\nTốt. Giờ thì: bạn làm với một nửa được không? 600 triệu. Cùng ngày. Cùng tính năng. Tôi tin bạn.\nBank 🍪",
+      "id": "twist",
+      "npcLine": "Hi,\nCopter read Mara's contract over my shoulder. He says it pays 60 days AFTER each milestone, not on delivery. He's sorry. He's not lying. He can't.\nSo when is break-even now? And do we have the cash to get there?\nBank",
+      "npcLine_vi": "Chào bạn,\nCopter đọc hợp đồng của Mara qua vai tôi. Cậu ấy nói họ thanh toán 60 ngày SAU mỗi mốc, không phải khi giao. Cậu ấy xin lỗi. Cậu ấy không nói dối. Cậu ấy không thể.\nVậy giờ điểm hoà vốn là khi nào? Và chúng ta có đủ tiền mặt để đi tới đó không?\nBank",
+      "guide_vi": "Twist rất thật: điều khoản thanh toán (payment terms) làm thay đổi dòng tiền. Thừa nhận ngay, tính lại, và đưa ra phương án. Đừng giấu con số xấu.",
       "choices": [
         {
-          "text": "Hi Bank,\nThank you for the belief! At half the budget, we'd have half the team, so something has to change. Option one: 600 million for core features only. Option two: full scope, eight weeks later. I recommend the full budget.\nBest regards",
+          "text": "Hi Bank,\nCopter's right, and thank him for me. With 60-day terms, break-even moves to about week fifteen. At 130 million a week, we'd need roughly 800 million of our own cash first. I'd suggest asking Mara for a 30% upfront payment.\nBest regards",
           "score": 25,
           "rep": {
             "boss": 2
           },
-          "explain_vi": "Lịch sự, giải thích tam giác chi phí – phạm vi – thời gian bằng hai phương án cụ thể, và vẫn nói rõ đề xuất của mình.",
+          "explain_vi": "Thừa nhận, tính lại break-even, nói rõ số tiền mặt cần, và đưa đề xuất cụ thể. Bank sẽ đọc lại email này hai lần.",
           "next": "end"
         },
         {
-          "text": "Hi Bank,\nWhich matters most to you: the date, the features or the cost? We can protect two of the three at 600 million, but not all three.\nBest regards",
+          "text": "Hi Bank,\nGood catch. Break-even moves out by about two months. I'll send an updated cash-flow table by five, with two options: an upfront payment from Mara, or a smaller first phase.\nBest regards",
           "score": 22,
-          "explain_vi": "Để CEO chọn hai trong ba. Ngắn gọn và rất thuyết phục.",
+          "explain_vi": "Thừa nhận nhanh, hẹn giờ gửi số liệu mới kèm hai phương án. Rất chuyên nghiệp.",
           "next": "end"
         },
         {
-          "text": "Hi Bank,\nSure, half is fine. We'll manage.\nBest regards",
+          "text": "Hi Bank,\nIt doesn't change much, really.\nBest regards",
           "score": 8,
-          "explain_vi": "Đồng ý quá nhanh với một nửa ngân sách mà không đổi gì cả là hứa điều không thể.",
-          "better": "Hi Bank,\nAt half the budget, something has to change: core features only, or full scope eight weeks later. I recommend the full budget.\nBest regards",
-          "next": "halfyes"
+          "explain_vi": "Hai tháng dòng tiền âm là \"không thay đổi gì nhiều\"? Bank sẽ tự tính, và nhớ câu này.",
+          "better": "Hi Bank,\nWith 60-day terms, break-even moves to about week fifteen. I'd suggest asking Mara for a 30% upfront payment.\nBest regards",
+          "next": "end"
         },
         {
-          "text": "Hi Bank,\nCan you pay me half for the same work, then? I believe in you too.\nBest regards",
+          "text": "Hi Bank,\nCan we just not tell finance?\nBest regards",
           "score": 3,
-          "explain_vi": "Copter đã cười thành tiếng. Bank thì không. Đừng thử. 😅",
+          "explain_vi": "Copter là người đọc mọi email. Và Copter không biết giữ bí mật kiểu này. 🙊",
+          "better": "Hi Bank,\nWith 60-day terms, break-even moves to about week fifteen. I'll send an updated table by five.\nBest regards",
           "retry": true
         }
       ]
     },
     {
-      "id": "halfyes",
-      "npcLine": "Hi,\nYou agreed very quickly. In my experience, people who agree quickly come back in week six asking for money. Are you going to come back in week six?\nBank",
-      "npcLine_vi": "Chào bạn,\nBạn đồng ý nhanh quá. Theo kinh nghiệm của tôi, người đồng ý nhanh sẽ quay lại vào tuần thứ sáu để xin thêm tiền. Bạn có định quay lại vào tuần thứ sáu không?\nBank",
-      "choices": [
-        {
-          "text": "Hi Bank,\nHonestly, probably yes. Let me correct myself: at 600 million, we can deliver the core features only. For the full scope, I'd need the full 1.2 billion.\nBest regards",
-          "score": 25,
-          "explain_vi": "Thành thật và sửa lại ngay. Bank tôn trọng người dám rút lại một lời hứa sai.",
-          "next": "end"
-        },
-        {
-          "text": "Hi Bank,\nNo, no. Maybe week seven.\nBest regards",
-          "score": 10,
-          "explain_vi": "Buồn cười, nhưng vẫn là một lời hứa không giữ được.",
-          "better": "Hi Bank,\nLet me correct myself: at 600 million, we can deliver the core features only.\nBest regards",
-          "next": "end"
-        }
-      ]
-    },
-    {
       "id": "end",
-      "npcLine": "Hi,\nApproved: 1.2 billion, including the reserve. Report the reserve monthly.\nCopter says this was the first budget email I've read to the end. You've earned one cookie. It's in the jar. The jar is in my office. Come and get it.\nBank",
-      "npcLine_vi": "Chào bạn,\nDuyệt: 1,2 tỷ, bao gồm khoản dự phòng. Báo cáo khoản dự phòng hằng tháng.\nCopter nói đây là email xin ngân sách đầu tiên tôi đọc đến cuối. Bạn được một cái bánh quy. Nó ở trong hũ. Hũ ở trong phòng tôi. Đến mà lấy.\nBank",
+      "npcLine": "Hi,\nApproved: 1.2 billion, including the reserve. I'll call Mara about the upfront payment myself. Report the reserve and the burn rate monthly.\nCopter says this is the first budget email I've read to the end. You've earned one cookie. It's in the jar. The jar is in my office. Come and get it. Knock first.\nBank",
+      "npcLine_vi": "Chào bạn,\nĐã duyệt: 1,2 tỷ, bao gồm khoản dự phòng. Tôi sẽ tự gọi Mara về khoản trả trước. Báo cáo khoản dự phòng và tốc độ chi tiêu hằng tháng.\nCopter nói đây là email ngân sách đầu tiên tôi đọc đến cuối. Bạn được một cái bánh quy. Nó ở trong hũ. Hũ ở trong phòng tôi. Đến mà lấy. Gõ cửa trước.\nBank",
       "end": true
     }
   ]

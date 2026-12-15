@@ -4,8 +4,8 @@
   "day": 11,
   "kind": "main",
   "type": "conversation",
-  "title": "Mentor the new intern: branches and pulling",
-  "title_vi": "Hướng dẫn thực tập sinh mới: branch và pull",
+  "title": "Mentor the intern: a merge conflict with your own code",
+  "title_vi": "Kèm thực tập sinh: xung đột merge với chính code của bạn",
   "npc": "hana",
   "location": "open_space",
   "requires": [
@@ -16,204 +16,192 @@
     "merge-conflict",
     "up-to-date",
     "overwrite",
-    "rebase"
+    "rebase",
+    "rubber-duck"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi! I'm Hana, the new intern! Jin said you're onboarding me, so you're my mentor now! I have a question. Actually, I have eleven. Question one: I wrote all my code directly on the main branch. Is that... bad? I wrote this question down twice, so it's probably important.",
-      "npcLine_vi": "Chào! Mình là Hana, thực tập sinh mới! Jin nói bạn sẽ hướng dẫn mình làm quen, nên giờ bạn là mentor của mình! Mình có một câu hỏi. Thật ra là mười một câu. Câu một: mình viết toàn bộ code thẳng lên nhánh main. Vậy có... tệ không? Mình đã ghi câu này hai lần, nên chắc nó quan trọng.",
-      "guide_vi": "Onboard = giúp người mới làm quen công việc. Khi người mới mắc lỗi: trấn an trước, rồi giải thích cách làm đúng.",
+      "npcLine": "Hi! RM says you're onboarding me. I have a question. Actually, I have eleven. Number one: I ran git pull and now it says \"merge conflict\". Did I break the company?",
+      "npcLine_vi": "Chào anh/chị! RM nói anh/chị sẽ hướng dẫn em hòa nhập. Em có một câu hỏi. Thật ra là mười một câu. Câu số một: em chạy git pull và giờ nó báo \"merge conflict\". Em làm hỏng cả công ty rồi phải không?",
+      "guide_vi": "Onboard = giúp người mới làm quen. Merge conflict = xung đột khi gộp code: hai người sửa cùng một chỗ. Với người mới: trấn an trước, giải thích đơn giản, rồi cùng làm.",
       "choices": [
         {
-          "text": "Don't worry, it's an easy fix. We never work directly on main. Create a new branch for each task, like \"feature/login-button\", and open a pull request from there.",
+          "text": "You didn't break anything. A merge conflict just means two people changed the same lines. Let's look at it together.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Tuyệt vời: trấn an, giải thích quy tắc, cho ví dụ cụ thể. Đúng chất một mentor tốt.",
-          "next": "pull"
+          "explain_vi": "Trấn an, giải thích bằng một câu đơn giản, rồi cùng làm. Mentor mẫu mực.",
+          "next": "look"
         },
         {
-          "text": "Yes, that's bad. Use a branch.",
-          "score": 12,
-          "explain_vi": "Đúng nhưng hơi lạnh lùng với người mới. Hãy trấn an và giải thích thêm một chút.",
-          "better": "Don't worry, it's an easy fix. Create a new branch for each task and open a pull request from there.",
-          "next": "pull"
-        },
-        {
-          "text": "Main is the best branch. Everyone uses it. Push everything there!",
-          "score": 2,
-          "explain_vi": "Sai rồi! Đẩy thẳng lên main dễ làm hỏng code của cả team. Mỗi task nên có một branch riêng.",
-          "better": "We never work directly on main. Create a new branch for each task.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "pull",
-      "npcLine": "Branch for each task. Got it! Writing it down... twice. Question two: yesterday Git said my push was \"rejected\". So I typed \"git push --force\". Then three people stopped talking to me. Why?",
-      "npcLine_vi": "Mỗi task một branch. Hiểu rồi! Đang ghi lại... hai lần. Câu hai: hôm qua Git báo push của mình bị \"rejected\" (từ chối). Thế là mình gõ \"git push --force\". Sau đó ba người không nói chuyện với mình nữa. Tại sao vậy?",
-      "guide_vi": "Overwrite = ghi đè. Up to date = cập nhật mới nhất. Giải thích nguyên nhân + cách làm đúng.",
-      "choices": [
-        {
-          "text": "Because a force push can overwrite other people's work. Always pull first, so your branch is up to date. Then you can push normally.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Giải thích rõ nguyên nhân (overwrite) và cách làm đúng (pull trước cho up to date).",
-          "next": "conflict"
-        },
-        {
-          "text": "Never force push. Just pull first.",
-          "score": 15,
-          "explain_vi": "Đúng quy tắc, nhưng Hana sẽ học nhanh hơn nếu hiểu vì sao.",
-          "better": "Because a force push can overwrite other people's work. Always pull first.",
-          "next": "conflict"
-        },
-        {
-          "text": "Force push is fine. If people complain, force push again.",
-          "score": 0,
-          "explain_vi": "Đừng! Force push có thể xoá mất code của đồng nghiệp. Đó là lý do mọi người giận Hana.",
-          "better": "Never force push. It can overwrite other people's work. Pull first.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "conflict",
-      "npcLine": "Okay! I pulled. Now Git says \"CONFLICT\" in big letters, and my file has strange arrows in it: <<<<<<< and >>>>>>>. Is my laptop angry with me?",
-      "npcLine_vi": "Được rồi! Mình đã pull. Giờ Git hiện chữ \"CONFLICT\" thật to, và file của mình có mấy mũi tên lạ: <<<<<<< và >>>>>>>. Laptop đang giận mình à?",
-      "guide_vi": "Merge conflict = xung đột khi hai người sửa cùng một chỗ. Bạn có thể cùng Hana xử lý, hoặc hướng dẫn để cô ấy tự thử. Cả hai đều ổn, nhưng câu chuyện sẽ khác nhau.",
-      "choices": [
-        {
-          "text": "Your laptop is fine. That's a merge conflict. The code between the arrows shows your version and the other version. Let's look at it together and keep the right lines.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Giải thích bình tĩnh và cùng làm với Hana: lựa chọn an toàn nhất cho người mới.",
-          "next": "together"
-        },
-        {
-          "text": "Don't panic, it's a merge conflict. Your editor has \"Accept current\" and \"Accept incoming\" buttons. Try it yourself, and I'll check your result.",
-          "score": 20,
+          "text": "No worries, it happens to everyone. Can you share your screen? Let's find the file with the conflict.",
+          "score": 22,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Cũng tốt: để Hana tự thử giúp cô ấy học nhanh. Nhưng người mới dễ bấm nhầm, hãy xem điều gì xảy ra.",
-          "next": "solo"
+          "explain_vi": "Bình thường hóa lỗi và bắt tay vào xem ngay. Hana thở phào.",
+          "next": "look"
         },
         {
-          "text": "Just delete the file and write it again.",
-          "score": 3,
-          "explain_vi": "Viết lại cả file sẽ làm mất code của người khác và tốn thời gian. Merge conflict giải quyết được!",
-          "better": "That's a merge conflict. Let's look at it together and keep the right lines.",
+          "text": "Just delete the folder and clone the repo again.",
+          "score": 8,
+          "explain_vi": "Cách này xóa luôn mọi thay đổi chưa đẩy lên của Hana, và cô ấy không học được gì.",
+          "better": "You didn't break anything. A merge conflict means two people changed the same lines. Let's look together.",
+          "next": "look"
+        },
+        {
+          "text": "Ask RM. I'm busy with my own PR.",
+          "score": 2,
+          "explain_vi": "Bạn là mentor của Hana từ sáng nay. RM vừa giao việc này cho bạn. 😅",
+          "better": "No worries, it happens to everyone. Let's look at it together.",
           "retry": true
         }
       ]
     },
     {
-      "id": "together",
-      "npcLine": "Together! Okay. The top part is mine: button color blue. The bottom part is Jimin's: button color... \"very slightly less blue\". Which one do I keep?",
-      "npcLine_vi": "Cùng làm! Được. Phần trên là của mình: màu nút xanh dương. Phần dưới là của Jimin: màu nút... \"xanh nhạt hơn một chút xíu\". Mình giữ cái nào?",
-      "guide_vi": "Khi không chắc thay đổi của người khác, đừng đoán: hỏi người đã viết nó.",
+      "id": "look",
+      "npcLine": "It's in src/config/api.ts. There are scary arrows: <<<<<<< HEAD. The other side says... \"timeout: 30000, merged from your branch this morning\". Oh. Is the conflict with... you?",
+      "npcLine_vi": "Nó nằm ở src/config/api.ts. Có mấy mũi tên đáng sợ: <<<<<<< HEAD. Phía bên kia ghi... \"timeout: 30000, gộp từ nhánh của anh/chị sáng nay\". Ồ. Vậy là xung đột với... anh/chị à?",
+      "guide_vi": "Bất ngờ: xung đột là với chính code bạn vừa gộp. Tin tốt là bạn hiểu rõ đoạn code đó. Đừng chọn bừa một bên: giữ cả hai thay đổi nếu cả hai đều cần.",
       "choices": [
         {
-          "text": "Let's not guess. Jimin changed it on purpose, so let's ask him. Then we keep one version, delete the arrows, and run the tests.",
+          "text": "Ha, yes, that's my change from this morning. It adds a timeout. Let's keep both changes, then run the tests.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Hoàn hảo: không đoán bừa, hỏi người viết, rồi chỉ rõ các bước tiếp theo.",
-          "next": "rebase"
+          "explain_vi": "Nhận ra code của mình, giải thích nó làm gì, và chọn cách an toàn: giữ cả hai rồi chạy test.",
+          "next": "keep"
         },
         {
-          "text": "Keep yours. It's newer.",
+          "text": "Good news: I know this code. What did you change in that file, and why?",
+          "score": 22,
+          "explain_vi": "Hỏi lý do thay đổi trước khi quyết định giữ bên nào. Rất cẩn thận.",
+          "next": "why"
+        },
+        {
+          "text": "Just accept your version. It's faster.",
+          "score": 8,
+          "explain_vi": "Chọn hết phía của Hana sẽ ghi đè (overwrite) mất thay đổi của bạn.",
+          "better": "That's my change from this morning. Let's keep both changes, then run the tests.",
+          "next": "overwrite"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "npcLine": "I changed the API address to my laptop, for testing. I wasn't planning to commit it. But I commit everything. Twice. It's a habit.",
+      "npcLine_vi": "Em đổi địa chỉ API sang laptop của em, để test. Em không định commit nó. Nhưng em commit mọi thứ. Hai lần. Thói quen rồi.",
+      "guide_vi": "Cấu hình cá nhân (ví dụ địa chỉ máy mình) không nên đưa vào repo. Hãy chỉ cho Hana cách để nó trong file riêng mà git bỏ qua.",
+      "choices": [
+        {
+          "text": "Then let's keep my timeout and drop your address. For local testing, put your settings in a .env file that git ignores.",
+          "score": 25,
+          "explain_vi": "Giải quyết xung đột và dạy luôn một thói quen tốt. Hana ghi lại. Hai lần.",
+          "next": "keep"
+        },
+        {
+          "text": "Okay, just remove your change then.",
           "score": 10,
-          "explain_vi": "Mới hơn không có nghĩa là đúng. Có thể Jimin đổi màu theo thiết kế mới.",
-          "better": "Let's ask Jimin first. He changed it on purpose.",
-          "next": "rebase"
+          "explain_vi": "Đúng, nhưng Hana chưa biết lần sau test ở máy mình thế nào. Hãy chỉ thêm cách dùng file .env.",
+          "better": "Let's keep my timeout. For local testing, put your settings in a .env file that git ignores.",
+          "next": "keep"
+        }
+      ]
+    },
+    {
+      "id": "overwrite",
+      "npcLine": "Done! Pushed! ...Oh. Jungkook just messaged me: \"who deleted my timeout?? the API is timing out again\" 😰 I think I overwrote something.",
+      "npcLine_vi": "Xong! Đẩy lên rồi! ...Ồ. Jungkook vừa nhắn em: \"ai xóa timeout của anh vậy?? API lại bị timeout rồi\" 😰 Hình như em ghi đè mất cái gì rồi.",
+      "guide_vi": "Hậu quả của việc chọn bừa một phía. Nhận lỗi về mình (bạn là người bảo Hana làm vậy), sửa lại, và báo cho người bị ảnh hưởng. 💬 \"My bad\" = lỗi của mình.",
+      "choices": [
+        {
+          "text": "My bad, I told you to do that. Let's put the timeout back, keep both changes, and tell Jungkook it's fixed.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận lỗi thay cho thực tập sinh: mentor tốt bảo vệ người mình kèm.",
+          "next": "keep"
         },
         {
-          "text": "Keep both. The user can choose.",
+          "text": "Don't tell him it was us.",
           "score": 3,
-          "explain_vi": "Giữ cả hai đoạn code xung đột sẽ làm hỏng file (và Jimin sẽ mất ngủ).",
-          "better": "Let's ask Jimin, then keep one version and delete the arrows.",
+          "explain_vi": "Git ghi lại tên người commit. Jungkook sẽ biết trong mười giây. Và Hana không biết nói dối giỏi hơn Copter.",
+          "better": "My bad. Let's put the timeout back, keep both changes, and tell Jungkook it's fixed.",
           "retry": true
         }
       ]
     },
     {
-      "id": "solo",
-      "npcLine": "I clicked \"Accept current\" for everything! It works! ...But Jimin's new button color disappeared. And now Jimin is walking here. Slowly. Like in a movie.",
-      "npcLine_vi": "Mình bấm \"Accept current\" cho tất cả! Chạy được rồi! ...Nhưng màu nút mới của Jimin biến mất. Và giờ Jimin đang đi tới đây. Chậm rãi. Như trong phim.",
-      "guide_vi": "Người mới mắc lỗi là bình thường. Mentor tốt giúp sửa lỗi và nói thật với đồng nghiệp, không đổ lỗi.",
+      "id": "keep",
+      "npcLine": "Fixed! Tests are green! I skipped questions two to ten. Question eleven: how do I stop this from happening every day? I can't bring Jungkook bubble tea every day.",
+      "npcLine_vi": "Sửa xong! Test xanh hết! Em bỏ qua câu hai đến câu mười. Câu mười một: làm sao để chuyện này không xảy ra mỗi ngày? Em không thể mua trà sữa cho Jungkook mỗi ngày được.",
+      "guide_vi": "Up to date = cập nhật mới nhất. Lời khuyên thực tế: pull main thường xuyên, rebase trước khi mở PR, và giữ PR nhỏ.",
       "choices": [
         {
-          "text": "No problem, we can fix it. Let's open the history, bring back Jimin's change, and tell him what happened. Mistakes are normal in your first week.",
+          "text": "Pull from main every morning, so your branch stays up to date. Rebase before you open a PR, and keep your PRs small.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Bình tĩnh, có cách sửa, minh bạch với Jimin và trấn an Hana. Mentor xuất sắc!",
-          "next": "rebase"
+          "explain_vi": "Ba thói quen cụ thể, làm được ngay. Đây là lời khuyên mà senior nào cũng gật đầu.",
+          "next": "duck"
         },
         {
-          "text": "Tell him it was Git's fault.",
-          "score": 10,
-          "explain_vi": "Đổ lỗi cho Git không giải quyết được gì. Hãy sửa lại và nói thật.",
-          "better": "Let's bring back Jimin's change and tell him what happened.",
-          "next": "rebase"
+          "text": "Work on small branches and update them often. Conflicts get bigger the longer you wait.",
+          "score": 22,
+          "explain_vi": "Đúng nguyên tắc: xung đột càng để lâu càng to.",
+          "next": "duck"
         },
         {
-          "text": "Quick, hide behind my monitor!",
-          "score": 3,
-          "explain_vi": "Buồn cười đấy 😄 nhưng trốn không làm màu nút quay lại.",
-          "better": "No problem. Let's bring back Jimin's change and tell him.",
+          "text": "Easy. Never pull. Then there are no conflicts.",
+          "score": 2,
+          "explain_vi": "Không pull thì không thấy xung đột... cho đến ngày gộp code, khi có một trăm xung đột cùng lúc. 💥",
+          "better": "Pull from main every morning, so your branch stays up to date.",
           "retry": true
         }
       ]
     },
     {
-      "id": "rebase",
-      "npcLine": "Fixed! And Jimin smiled! Last question for today, I promise. Daniel told me to \"just rebase it\". Is rebase a kind of food? It sounds like a sauce.",
-      "npcLine_vi": "Sửa xong rồi! Và Jimin đã cười! Câu cuối cho hôm nay, mình hứa. Daniel bảo mình \"cứ rebase nó đi\". Rebase là món ăn à? Nghe như tên một loại nước sốt.",
-      "guide_vi": "Rebase = đặt lại các commit của bạn lên trên phiên bản main mới nhất. Giải thích đơn giản và đề nghị luyện cùng nhau.",
+      "id": "duck",
+      "npcLine": "Got it. Bonus question twelve: sometimes I'm stuck for hours, but I'm scared to ask. Everyone looks so busy. Jungkook has three coffees and two monitors.",
+      "npcLine_vi": "Em hiểu rồi. Câu hỏi thưởng số mười hai: đôi khi em bị kẹt hàng giờ, nhưng em ngại hỏi. Ai trông cũng bận. Jungkook có ba cốc cà phê và hai màn hình.",
+      "guide_vi": "💬 \"Rubber duck debugging\" = giải thích vấn đề thành lời cho một con vịt cao su (hay bất cứ ai), thường bạn sẽ tự tìm ra lỗi. Kết hợp với một giới hạn thời gian trước khi hỏi.",
       "choices": [
         {
-          "text": "Not food, sadly. Rebase moves your commits on top of the latest main, so the history looks clean. It's useful, but let's practice it together first.",
+          "text": "Try rubber duck debugging first: explain the problem out loud, line by line. Still stuck after thirty minutes? Ping me. Always.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Giải thích đơn giản, đúng, và an toàn cho người mới (luyện cùng trước).",
+          "explain_vi": "Một kỹ thuật thật, một giới hạn thời gian rõ ràng, và một lời mời ấm áp. Hana sẽ dám hỏi.",
           "next": "end"
         },
         {
-          "text": "It's like merge but different. Just search for it online.",
-          "score": 12,
-          "explain_vi": "Không sai, nhưng Hana vẫn chưa hiểu. Một câu giải thích ngắn sẽ giúp nhiều hơn.",
-          "better": "Rebase moves your commits on top of the latest main. Let's practice it together.",
+          "text": "Asking is part of the job. If you're stuck for thirty minutes, ask me. Nobody will think you're slow.",
+          "score": 22,
+          "explain_vi": "Trấn an và cho một quy tắc 30 phút dễ nhớ.",
           "next": "end"
         },
         {
-          "text": "Yes, it's a sandwich. Daniel eats it every day.",
-          "score": 3,
-          "explain_vi": "Hana sẽ ghi lại câu này hai lần đấy 😅 Hãy giải thích nghiêm túc.",
-          "better": "Not food, sadly. Rebase moves your commits on top of the latest main.",
-          "retry": true
+          "text": "Just search online. Everything is on the internet.",
+          "score": 10,
+          "explain_vi": "Tìm kiếm là tốt, nhưng Hana cần biết khi nào nên dừng và hỏi người.",
+          "better": "Try explaining the problem out loud first. Still stuck after thirty minutes? Ping me.",
+          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Branch for each task. Pull before push. Never force push. Ask the person before you delete their code. Rebase is not a sauce. I wrote it all down twice and made it my phone wallpaper. ...That was question five. I have six more. Is now a good time? Or now? How about now?",
-      "npcLine_vi": "Mỗi task một branch. Pull trước khi push. Không bao giờ force push. Hỏi người viết trước khi xoá code của họ. Rebase không phải nước sốt. Mình đã ghi hết hai lần và để làm hình nền điện thoại. ...Đó là câu thứ năm. Mình còn sáu câu nữa. Giờ có tiện không? Hay bây giờ? Còn bây giờ thì sao?",
-      "guide_vi": "Mentor tốt: kiên nhẫn, giải thích lý do, và cùng làm khi cần. (Và chuẩn bị tinh thần cho thêm sáu câu hỏi. 😄)",
+      "npcLine": "Thank you! I wrote everything down. Twice. And I bought a rubber duck in the shop downstairs. It's on your desk now. His name is RM Junior. He has no questions.",
+      "npcLine_vi": "Cảm ơn anh/chị! Em ghi chép hết rồi. Hai lần. Và em đã mua một con vịt cao su ở cửa hàng dưới tầng. Giờ nó đang ở trên bàn anh/chị. Tên nó là RM Junior. Nó không có câu hỏi nào.",
+      "guide_vi": "Mentor tốt: trấn an, cùng làm, nhận lỗi khi cần, và dạy thói quen thay vì chỉ sửa giúp.",
       "end": true
     }
   ]

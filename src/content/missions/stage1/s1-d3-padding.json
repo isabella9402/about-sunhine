@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "A tiny PR comment from Jimin",
-  "title_vi": "Góp ý nhỏ xíu của Jimin trên PR",
+  "title": "7px or 8px? (the design changed)",
+  "title_vi": "7px hay 8px? (thiết kế đã đổi)",
   "npc": "jimin",
   "location": "open_space",
   "requires": [
@@ -21,93 +21,117 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hiii 👋 I left a comment on your PR. the button padding is 7px, but our design system uses 8px. sorry, I can't sleep when I see 7px 😭",
-      "npcLine_vi": "chàooo 👋 mình có để lại bình luận trên PR của bạn. padding của nút là 7px, nhưng design system của mình dùng 8px. xin lỗi nhé, thấy 7px là mình không ngủ được 😭",
-      "guide_vi": "Padding = khoảng đệm bên trong một phần tử (giữa chữ và viền nút). Jimin góp ý một chi tiết nhỏ nhưng đúng chuẩn thiết kế. Hãy tiếp nhận vui vẻ.",
+      "npcLine": "hiii 👋 I left a comment on your PR. the button padding is 7px, but our design system says 8px. sorry, I can't sleep when I see 7px 😭",
+      "npcLine_vi": "chàooo 👋 mình để lại bình luận trên PR của bạn. padding của nút là 7px, nhưng design system ghi 8px. xin lỗi nhé, thấy 7px là mình mất ngủ 😭",
+      "guide_vi": "\"Padding\" = khoảng đệm bên trong một phần tử (giữa chữ và viền nút). Jimin soi từng pixel. Cảm ơn và nhận sửa.",
       "choices": [
         {
-          "text": "good catch, thanks! I'll change it to 8px and push again",
+          "text": "no problem, thanks for checking! I'll change it to 8px.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "\"Good catch\" = phát hiện hay đấy. Cảm ơn và nói rõ sẽ sửa.",
+          "rep": { "team": 1 },
+          "explain_vi": "Nhận góp ý nhẹ nhàng, cảm ơn người review. Không tranh cãi chuyện nhỏ.",
           "next": "var"
         },
         {
-          "text": "is 1px really a problem? nobody will see it",
-          "score": 10,
-          "explain_vi": "Với dân frontend, 1px là chuyện lớn! Tôn trọng chuẩn thiết kế của team.",
-          "better": "good catch, thanks! I'll change it to 8px and push again",
+          "text": "it's 1px. nobody will see it.",
+          "score": 8,
+          "explain_vi": "Với frontend, 1px vẫn là sai thiết kế. Và Jimin chắc chắn sẽ thấy 😄",
+          "better": "no problem, thanks for checking! I'll change it to 8px.",
           "next": "onepx"
-        },
-        {
-          "text": "RM already reviewed it, so I won't change it",
-          "score": 3,
-          "rep": {
-            "team": -1
-          },
-          "explain_vi": "Góp ý từ bất kỳ ai trong team đều đáng xem xét, không chỉ từ mentor.",
-          "better": "good catch, thanks! I'll change it to 8px",
-          "retry": true
         }
       ]
     },
     {
       "id": "onepx",
-      "npcLine": "I will see it. every day. forever. 😭 and the designers will see it too. and then they'll message me. at night.",
-      "npcLine_vi": "mình sẽ thấy. mỗi ngày. mãi mãi. 😭 mà mấy bạn designer cũng sẽ thấy. rồi họ sẽ nhắn mình. vào ban đêm.",
-      "guide_vi": "Jimin giải thích vì sao 1px quan trọng (theo kiểu hơi kịch tính). Hãy đồng ý sửa.",
+      "npcLine": "I will see it. every day. forever 😭 and then the designers will see it. and message me. at night.",
+      "npcLine_vi": "mình sẽ thấy. mỗi ngày. mãi mãi 😭 rồi designer cũng sẽ thấy. và nhắn cho mình. vào ban đêm.",
+      "guide_vi": "Nhượng bộ vui vẻ và nhận sửa. 💬 \"fair\" = công nhận là có lý.",
       "choices": [
         {
-          "text": "haha okay, you're right. I'll change it to 8px",
-          "score": 22,
-          "explain_vi": "Chấp nhận góp ý vui vẻ.",
-          "next": "var"
-        },
-        {
-          "text": "fine, I'll fix it so you can sleep 😄",
-          "score": 20,
-          "explain_vi": "Hài hước và đồng ý sửa. Jimin cảm động.",
-          "next": "var"
-        }
-      ]
-    },
-    {
-      "id": "var",
-      "npcLine": "thank youuu 🙏 one more tiny thing: can you use the spacing-2 variable, not 8px directly? same as RM said: no hard-coding",
-      "npcLine_vi": "cảm ơn nhiềuuu 🙏 thêm một chuyện nhỏ xíu: bạn dùng biến spacing-2 thay vì ghi thẳng 8px được không? giống RM nói đó: đừng hard-code",
-      "guide_vi": "Dùng biến (variable) thay vì ghi cứng giá trị: đổi một chỗ là đổi được cả hệ thống. Nếu chưa biết biến ở đâu, cứ hỏi.",
-      "choices": [
-        {
-          "text": "makes sense, I'll use the spacing variable instead of hard-coding 8px",
+          "text": "haha okay, fair. I'll change it to 8px.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Hiểu lý do và áp dụng đúng bài học \"no hard-coding\".",
-          "next": "end"
+          "explain_vi": "Vui vẻ chấp nhận. Quan hệ đồng nghiệp quan trọng hơn 1px.",
+          "next": "var"
         },
         {
-          "text": "sure! where can I find the spacing variables?",
-          "score": 22,
-          "explain_vi": "Đồng ý và hỏi vị trí cụ thể. Rất thực tế.",
-          "next": "end"
-        },
-        {
-          "text": "8px and spacing-2 are the same, so no",
-          "score": 4,
-          "explain_vi": "Cùng giá trị nhưng khác cách bảo trì: dùng biến thì sau này đổi một chỗ là xong.",
-          "better": "makes sense, I'll use the spacing variable instead",
+          "text": "then turn off your notifications at night",
+          "score": 6,
+          "explain_vi": "Đùa hơi gắt khi đồng nghiệp đang góp ý nghiêm túc.",
+          "better": "haha okay, fair. I'll change it to 8px.",
           "retry": true
         }
       ]
     },
     {
+      "id": "var",
+      "npcLine": "thank youuu 🙏 one more tiny thing: use the spacing-2 variable, not 8px directly. like RM said: no hard-coding",
+      "npcLine_vi": "cảm ơnnn 🙏 thêm một chuyện nhỏ xíu: dùng biến spacing-2, đừng ghi thẳng 8px. như RM nói: không hard-code",
+      "guide_vi": "Dùng biến (variable) thay vì số cố định. Đồng ý, và kiểm tra lại file thiết kế cho chắc là thói quen tốt.",
+      "choices": [
+        {
+          "text": "got it, I'll use spacing-2. let me check the design file first, just to be sure.",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Đồng ý và có thói quen kiểm tra nguồn gốc. Thói quen này sắp cứu bạn đấy!",
+          "next": "twist"
+        },
+        {
+          "text": "ok",
+          "score": 10,
+          "explain_vi": "Cụt quá. Nhắc lại tên biến giúp hai bên chắc chắn hiểu nhau.",
+          "better": "got it, I'll use spacing-2. let me check the design file first.",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "...wait 😳 Linh updated the design file yesterday. buttons are 12px now. so 7px and 8px are both wrong 🫠 I looked at the old version. sorry!!",
+      "npcLine_vi": "...khoan 😳 Linh vừa cập nhật file thiết kế hôm qua. nút giờ là 12px. vậy cả 7px lẫn 8px đều sai 🫠 mình xem nhầm bản cũ. xin lỗi nhé!!",
+      "guide_vi": "Bất ngờ rất thật: thiết kế đã thay đổi, người review cũng xem nhầm bản cũ. Không trách, đề xuất cách làm mới (spacing-3 = 12px) và hỏi phạm vi: chỉ sửa nút của bạn hay tất cả?",
+      "choices": [
+        {
+          "text": "no worries! so I'll use spacing-3 for 12px. should I update the other buttons too, or only mine?",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Không trách, thích nghi ngay, và hỏi rõ phạm vi công việc. Rất chuyên nghiệp.",
+          "next": "scope"
+        },
+        {
+          "text": "so I changed it for nothing? 😩",
+          "score": 5,
+          "explain_vi": "Thiết kế thay đổi là chuyện thường ngày. Than phiền không giúp gì, hãy thích nghi.",
+          "better": "no worries! so I'll use spacing-3 for 12px. should I update the other buttons too?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "npcLine": "only yours in this PR pls. I'll make a ticket for the other 23 buttons. small PRs = happy reviewers 😌",
+      "npcLine_vi": "chỉ nút của bạn trong PR này thôi nhé. mình sẽ tạo ticket cho 23 cái nút còn lại. PR nhỏ = người review vui 😌",
+      "guide_vi": "Xác nhận và nói bước tiếp theo.",
+      "choices": [
+        {
+          "text": "sounds good. I'll push the fix and ping you for a review.",
+          "score": 25,
+          "explain_vi": "Xác nhận và nói rõ bước tiếp theo. Gọn gàng.",
+          "next": "end"
+        },
+        {
+          "text": "I can do all 23 now, it's fast!",
+          "score": 10,
+          "explain_vi": "Nhiệt tình tốt, nhưng Jimin muốn PR nhỏ. Làm đúng phạm vi đã thống nhất.",
+          "better": "sounds good. I'll push the fix and ping you for a review.",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "perfect 🥹 the variables are in theme.css. change one, and it changes everywhere ✨ I can finally sleep tonight. well, after I fix my own 3px problem 🫠",
-      "npcLine_vi": "hoàn hảo 🥹 các biến nằm trong theme.css. đổi một chỗ là đổi ở mọi nơi ✨ cuối cùng tối nay mình cũng ngủ được. à, sau khi sửa cái lỗi 3px của chính mình 🫠",
-      "guide_vi": "Góp ý trên PR từ đồng nghiệp là chuyện hằng ngày. \"Good catch\" + nói rõ sẽ sửa gì là phản hồi chuẩn.",
+      "npcLine": "perfect 🥹 with variables, you change one line and it changes everywhere ✨ I can finally sleep tonight. after 23 buttons. so... not tonight 🫠",
+      "npcLine_vi": "hoàn hảo 🥹 dùng biến thì sửa một dòng là đổi ở mọi nơi ✨ cuối cùng tối nay mình cũng ngủ được. sau 23 cái nút. vậy là... không phải tối nay 🫠",
+      "guide_vi": "Bài học: không hard-code, dùng biến. Luôn kiểm tra bản thiết kế mới nhất. Việc phát sinh thì tách ticket riêng.",
       "end": true
     }
   ]

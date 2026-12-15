@@ -18,9 +18,9 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, legends! 🌞 Day two of the new project. Same drill: yesterday, today, blockers. Our Tech Lead has two important chats today, so let's keep it tight.",
-      "npcLine_vi": "Chào buổi sáng các huyền thoại! 🌞 Ngày thứ hai của dự án mới. Như thường lệ: hôm qua, hôm nay, vướng mắc. Tech Lead của chúng ta có hai cuộc nói chuyện quan trọng hôm nay, nên ta làm gọn nhé.",
-      "guide_vi": "Stand-up ba ý như mọi khi. \"Pick someone's brain\" = hỏi ý kiến, học hỏi kinh nghiệm của ai đó. Mời đồng đội tìm mình vào giờ cụ thể là cách mở cửa rất hay.",
+      "npcLine": "Morning, legends! 🌞 Day two of the new project. Same drill: yesterday, today, blockers. Our Tech Lead has two important chats today, so let's keep it tight. Tighter than Jimin's CSS.",
+      "npcLine_vi": "Chào buổi sáng các huyền thoại! 🌞 Ngày thứ hai của dự án mới. Như cũ: hôm qua, hôm nay, vướng mắc. Tech Lead của chúng ta có hai cuộc nói chuyện quan trọng hôm nay, nên nói gọn nhé. Gọn hơn cả CSS của Jimin.",
+      "guide_vi": "Pick someone's brain = hỏi ý kiến, \"mượn\" kiến thức của ai đó. Khi bận cả ngày, hãy nói rõ lúc nào team có thể tìm bạn.",
       "choices": [
         {
           "text": "Morning! Yesterday I ran the kickoff and sent P'Bank the roadmap. Today I have one-on-ones with Hana and Jimin. Blocker: Mara's API docs. I'll chase her team before lunch.",
@@ -28,100 +28,126 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đủ ba phần, có kết quả hôm qua, kế hoạch hôm nay và cách xử lý blocker. Gọn gàng.",
+          "explain_vi": "Gọn, đủ ba phần, blocker có hành động cụ thể. Đúng nhịp stand-up.",
           "next": "jimin"
         },
         {
           "text": "Yesterday was kickoff and roadmap. Today is mostly people: two one-on-ones. If anyone wants to pick my brain, I'm free after three.",
           "score": 22,
-          "explain_vi": "Ngắn gọn và mở cửa cho team tìm mình vào giờ cụ thể. Một thói quen tốt của người dẫn dắt.",
+          "explain_vi": "Tốt: cho team biết khi nào tìm được bạn.",
           "next": "jimin"
         },
         {
           "text": "Meetings. Then more meetings.",
           "score": 8,
-          "explain_vi": "Đúng sự thật, nhưng team không biết bạn làm gì và có vướng gì không.",
-          "better": "Yesterday I ran the kickoff. Today I have two one-on-ones. Blocker: Mara's API docs.",
+          "explain_vi": "Than thở chứ không phải cập nhật. Hôm qua xong gì, hôm nay làm gì, có vướng gì?",
+          "better": "Yesterday I ran the kickoff and sent the roadmap. Today I have two one-on-ones. Blocker: Mara's API docs.",
           "next": "jimin"
         },
         {
           "text": "I'm a leader now, so I don't have blockers. I have 'challenges'.",
           "score": 2,
-          "explain_vi": "J-Hope ghi lên bảng: \"challenges = blockers mặc vest\". Hãy nói thật vướng mắc của bạn. 👔",
+          "explain_vi": "J-Hope ghi chữ \"challenges\" lên bảng, rồi gạch đi, viết lại \"blockers\". 📝",
+          "better": "Yesterday I ran the kickoff and sent the roadmap. Today I have two one-on-ones. Blocker: Mara's API docs.",
           "retry": true
         }
       ]
     },
     {
       "id": "jimin",
-      "npcLine": "Jimin: 'Yesterday I fixed one pixel on the login button. Today I'm fixing... the same pixel.' Hmm. The login screen was due on Monday. Jimin looks at the floor. Want to chime in?",
-      "npcLine_vi": "Jimin: \"Hôm qua em sửa một pixel trên nút đăng nhập. Hôm nay em sửa... vẫn pixel đó.\" Hừm. Màn hình đăng nhập lẽ ra phải xong từ thứ Hai. Jimin nhìn xuống sàn. Bạn muốn góp lời không?",
-      "guide_vi": "Chime in = góp lời, xen vào cuộc trò chuyện. Không phê bình một thành viên trước cả team: ghi nhận nhẹ nhàng, hẹn nói chuyện riêng.",
+      "npcLine": "Jimin: 'Yesterday I fixed one pixel on the login button. Today I'm fixing... the same pixel.' The login screen was due on Monday. Jimin studies the floor like it has a design system. Want to chime in?",
+      "npcLine_vi": "Jimin: \"Hôm qua em sửa một pixel trên nút đăng nhập. Hôm nay em sửa... vẫn pixel đó.\" Màn hình đăng nhập lẽ ra xong từ thứ Hai. Jimin nhìn chằm chằm sàn nhà như thể sàn có design system. Bạn muốn góp lời không?",
+      "guide_vi": "Chime in = góp lời. Vấn đề cá nhân (trễ hạn) không nên mổ xẻ trước cả team. Ghi nhận, rồi hẹn nói riêng. 💬 \"Let's take it offline\" = mình bàn riêng sau nhé.",
       "choices": [
         {
-          "text": "Thanks, Jimin. Let's talk after stand-up about the login screen and what's slowing it down. No stress, just a quick chat.",
+          "text": "Thanks, Jimin. Let's take the login screen offline and grab ten minutes after stand-up. No stress, just a quick chat.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Không làm Jimin xấu hổ trước mọi người, nhưng cũng không lờ đi vấn đề. Đúng mực.",
+          "explain_vi": "Không bêu riêng ai trước team, nhưng cũng không lờ đi. Jimin thở ra được.",
           "next": "interrupt"
         },
         {
           "text": "Jimin, that screen is late. It needs to be done today.",
           "score": 10,
-          "explain_vi": "Đúng sự thật, nhưng nói trước cả team khiến Jimin xấu hổ. Hãy nói riêng.",
-          "better": "Thanks, Jimin. Let's talk after stand-up about the login screen. No stress, just a quick chat.",
+          "explain_vi": "Đúng sự thật nhưng nói trước cả team thì Jimin mất mặt. Nói riêng sẽ hiệu quả hơn.",
+          "better": "Thanks, Jimin. Let's take the login screen offline and grab ten minutes after stand-up.",
           "next": "interrupt"
         },
         {
           "text": "One pixel? I can't even see it. Ship it.",
           "score": 3,
-          "explain_vi": "Jimin nhìn thấy nó. Jimin sẽ mơ thấy nó. Câu này làm cậu ấy tổn thương. 😢",
+          "explain_vi": "Jimin nhìn bạn như nhìn một font Comic Sans. 😱",
+          "better": "Thanks, Jimin. Let's take the login screen offline and grab ten minutes after stand-up.",
           "retry": true
         }
       ]
     },
     {
       "id": "interrupt",
-      "npcLine": "Ooh, interruption! 🚨 Hana bursts in: 'Sorry! Quick question! What are \"API docs\"? Also, I fixed the coffee machine. Also, I think I broke the printer.' Three updates in one breath. A new record.",
-      "npcLine_vi": "Ồ, có người xen ngang! 🚨 Hana lao vào: \"Xin lỗi! Hỏi nhanh! 'API docs' là gì ạ? À, em sửa được máy pha cà phê rồi. À, hình như em làm hỏng máy in.\" Ba thông báo trong một hơi. Kỷ lục mới.",
-      "guide_vi": "Lose track of time = quên mất thời gian. Trả lời câu hỏi thật ngắn, hẹn giải thích kỹ sau, để stand-up không kéo dài.",
+      "npcLine": "Daniel leans in the doorway, laptop open: 'Heads-up. Staging is down. The SSL certificate expired at midnight. Before you ask: no, it's not DNS. I checked DNS first. Out of habit.' V groans: 'So I can't test anything this morning.'",
+      "npcLine_vi": "Daniel tựa cửa, laptop mở sẵn: \"Báo trước nhé. Staging sập rồi. Chứng chỉ SSL hết hạn lúc nửa đêm. Trước khi ai hỏi: không, không phải DNS. Mình đã kiểm tra DNS đầu tiên. Theo thói quen.\" V rên lên: \"Vậy cả sáng nay em không test được gì.\"",
+      "guide_vi": "Sự cố giữa stand-up: hỏi thời gian khắc phục (ETA), rồi sắp xếp lại việc cho người bị ảnh hưởng. 💬 \"Heads-up\" = báo trước. \"ETA\" = estimated time of arrival, ở đây là bao lâu nữa thì xong.",
       "choices": [
         {
-          "text": "Morning, Hana! API docs explain how to talk to another system. Let's go through them in our one-on-one at two. And thank you for the coffee machine!",
+          "text": "Thanks for the heads-up, Daniel. What's the ETA? V, until staging is back, could you pair with Jimin and test the login screen locally?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Trả lời một câu, hẹn chi tiết sau, và cảm ơn. Stand-up vẫn đúng giờ.",
+          "explain_vi": "Hỏi ETA, và biến thời gian chết của V thành thời gian có ích, còn giúp luôn Jimin. Một mũi tên trúng hai đích.",
           "next": "end"
         },
         {
-          "text": "Good question! Bring it to our one-on-one at two. RM, could you look at the printer?",
+          "text": "Okay. Daniel, is this a five-minute fix or a half-day thing? I'd like to know before I move anyone around.",
           "score": 22,
-          "explain_vi": "Gọn và đúng người: RM nổi tiếng với máy in. Hana không thấy bị gạt đi.",
-          "next": "end"
+          "explain_vi": "Hỏi quy mô sự cố trước khi sắp xếp lại người. Bình tĩnh và có lý.",
+          "next": "eta"
         },
         {
-          "text": "Hana, we're in stand-up.",
+          "text": "V, take the morning off then.",
           "score": 8,
-          "explain_vi": "Đúng, nhưng hơi lạnh với một thực tập sinh. Trả lời ngắn và hẹn giờ thì tốt hơn.",
-          "better": "Good question! Let's go through it in our one-on-one at two.",
+          "explain_vi": "V vui một giây, rồi Bank hỏi ai duyệt. Hãy tìm việc khác có ích trong lúc chờ.",
+          "better": "Daniel, what's the ETA? V, until staging is back, could you pair with Jimin and test the login screen locally?",
           "next": "end"
         },
         {
-          "text": "Hana, questions are only allowed after 6 p.m.",
+          "text": "Are you sure it's not DNS?",
           "score": 2,
-          "explain_vi": "Hana sẽ ở lại đến 6 giờ. Với mười hai câu hỏi. 😅",
+          "explain_vi": "Daniel đóng laptop rất chậm. Đó là cách anh ấy hét. 😐",
+          "better": "Thanks for the heads-up, Daniel. What's the ETA? V, could you test the login screen locally with Jimin until then?",
           "retry": true
         }
       ]
     },
     {
+      "id": "eta",
+      "npcLine": "'Thirty minutes. The cert renews automatically. It just... didn't. Like my gym membership.' V is already looking at Jimin's laptop with interest.",
+      "npcLine_vi": "\"Ba mươi phút. Chứng chỉ lẽ ra tự gia hạn. Chỉ là... nó không làm. Giống thẻ tập gym của mình.\" V đã nhìn sang laptop của Jimin đầy hứng thú.",
+      "choices": [
+        {
+          "text": "Thanks. V, for those thirty minutes, could you pair with Jimin on the login screen locally? Daniel, could you add an expiry alert so this doesn't happen again?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tận dụng thời gian chờ, và nghĩ luôn đến việc ngăn sự cố lặp lại. Tư duy Tech Lead.",
+          "next": "end"
+        },
+        {
+          "text": "Okay, everyone just wait thirty minutes.",
+          "score": 10,
+          "explain_vi": "Cả team ngồi chờ ba mươi phút là phí. Sắp xếp việc thay thế.",
+          "better": "V, for those thirty minutes, could you pair with Jimin on the login screen locally?",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Twelve minutes. 🏆 Nobody lost track of time, the coffee machine works, and the printer is RM's problem now. He loves printers. Well, he breaks them. Go lead some people!",
-      "npcLine_vi": "Mười hai phút. 🏆 Không ai quên mất thời gian, máy pha cà phê chạy rồi, còn máy in giờ là chuyện của RM. Anh ấy yêu máy in. À, anh ấy làm hỏng chúng. Đi dẫn dắt mọi người thôi!",
+      "npcLine": "Twelve minutes. 🏆 Staging's back at 9:41, V found two bugs on Jimin's screen locally, and Daniel added an expiry alert. He named it 'never again'. He has eleven alerts named 'never again'.",
+      "npcLine_vi": "Mười hai phút. 🏆 Staging chạy lại lúc 9:41, V tìm được hai bug trên màn hình của Jimin ngay trên máy, và Daniel thêm cảnh báo hết hạn chứng chỉ. Anh ấy đặt tên là \"never again\". Anh ấy có mười một cảnh báo tên \"never again\".",
       "end": true
     }
   ]

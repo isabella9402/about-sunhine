@@ -4,125 +4,120 @@
   "day": 9,
   "kind": "main",
   "type": "conversation",
-  "title": "Daily stand-up: prepare for the client call",
-  "title_vi": "Daily stand-up: chuẩn bị cho cuộc gọi khách hàng",
+  "title": "Daily stand-up: the client joins early",
+  "title_vi": "Daily stand-up: khách hàng vào họp sớm",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
     "rehearse",
-    "talking-points"
+    "talking-points",
+    "ict"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning! Big day: client call at 2 p.m. 📞 Jimin just gave his update: the reset page design is finished. ✨ Your turn!",
-      "npcLine_vi": "Chào buổi sáng! Hôm nay quan trọng đây: 2 giờ chiều gọi với khách hàng. 📞 Jimin vừa cập nhật: thiết kế trang reset đã xong. ✨ Tới lượt bạn!",
-      "guide_vi": "Nhắc lại việc hôm qua, việc hôm nay (chuẩn bị cho cuộc gọi), và vướng mắc nếu có.",
+      "npcLine": "Morning! ☀️ Big day: your first client call at 2 p.m. with RM and Mara. How will you prepare?",
+      "npcLine_vi": "Chào buổi sáng! ☀️ Ngày quan trọng: cuộc gọi khách hàng đầu tiên của bạn lúc 2 giờ chiều với RM và Mara. Bạn sẽ chuẩn bị thế nào?",
+      "guide_vi": "Talking points = các ý chính định nói. Rehearse = tập dượt trước. Chuẩn bị tốt = viết ý chính + tập với ai đó.",
       "choices": [
         {
-          "text": "Yesterday I helped with the incident and posted the status update. Today I'll prepare questions for the client call. No blockers.",
+          "text": "I'll write my talking points this morning, and rehearse them with RM after lunch. I also want to prepare questions about the profile page.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Rõ ràng, đủ ý, và cho thấy bạn chuẩn bị trước. Tuyệt!",
-          "next": "prep"
+          "explain_vi": "Kế hoạch cụ thể: viết ý chính, tập dượt, chuẩn bị câu hỏi. Rất bài bản.",
+          "next": "mara"
         },
         {
-          "text": "Yesterday was the incident. Today is the client call. I'm nervous.",
-          "score": 14,
-          "explain_vi": "Thật thà là tốt, nhưng chưa nói bạn đã làm gì và sẽ làm gì.",
-          "better": "Yesterday I helped with the incident. Today I'll prepare questions for the client call.",
-          "next": "nervous"
+          "text": "I'll just listen and see what happens.",
+          "score": 10,
+          "explain_vi": "Lắng nghe là tốt, nhưng không chuẩn bị gì thì dễ bị động khi khách hỏi.",
+          "better": "I'll write my talking points this morning, and rehearse them with RM after lunch.",
+          "next": "mara"
+        }
+      ]
+    },
+    {
+      "id": "mara",
+      "npcLine": "Ding! 🔔 The TV turns on. Mara is on the screen, with a coffee: \"Hello? Is this the 2 p.m. call? My calendar says 9:15.\" J-Hope whispers: \"Time zones.\"",
+      "npcLine_vi": "Ding! 🔔 TV bật lên. Mara xuất hiện trên màn hình, tay cầm ly cà phê: \"Alô? Đây có phải cuộc gọi 2 giờ chiều không? Lịch của tôi ghi 9:15.\" J-Hope thì thầm: \"Múi giờ.\"",
+      "guide_vi": "Bị ngắt ngang: khách hàng vào nhầm giờ vì lời mời họp không ghi rõ múi giờ. 💬 \"ICT\" (Indochina Time) = giờ Việt Nam (UTC+7). Khi hẹn khách nước ngoài, luôn ghi \"2 p.m. ICT\". Lịch sự chào, giải thích ngắn, xác nhận lại giờ.",
+      "choices": [
+        {
+          "text": "Good morning, Mara! This is our team stand-up. Our call is at 2 p.m. Vietnam time. I'll send you a new invite with your time zone.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Lịch sự, giải thích rõ, và nhận việc sửa lịch. Mara không bị ngại.",
+          "next": "cache"
         },
         {
-          "text": "Same as always. Nothing new.",
-          "score": 5,
-          "explain_vi": "Hôm qua vừa có sự cố lớn mà \"nothing new\"? 😅 Hãy cập nhật cụ thể.",
-          "better": "Yesterday I helped with the incident. Today I'll prepare questions for the client call.",
+          "text": "Mara, you're in the wrong meeting.",
+          "score": 10,
+          "explain_vi": "Đúng sự thật, nhưng nghe như trách khách. Lỗi có thể nằm ở lời mời họp của mình.",
+          "better": "Good morning, Mara! This is our stand-up. Our call is at 2 p.m. Vietnam time. I'll send you a new invite.",
+          "next": "cache"
+        }
+      ]
+    },
+    {
+      "id": "cache",
+      "npcLine": "Mara: \"Oh! Sorry! Quick one, since I'm here: the staging site still shows the old login button. Did you forget the bigger one?\"",
+      "npcLine_vi": "Mara: \"Ồ! Xin lỗi! Nhân tiện tôi đang ở đây, hỏi nhanh: trang staging vẫn hiện nút đăng nhập cũ. Các bạn quên làm nút to hơn à?\"",
+      "guide_vi": "Trình duyệt thường lưu bản cũ của trang (cache). 💬 \"clear your cache\" = xóa bộ nhớ đệm của trình duyệt, câu kinh điển của dân IT. Hướng dẫn khách thật đơn giản.",
+      "choices": [
+        {
+          "text": "It's there, I promise! 😊 Your browser may show an old copy. Could you clear your cache, or press Ctrl+Shift+R?",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Trấn an, giải thích bằng lời đơn giản, và đưa cách làm cụ thể. Hoàn hảo.",
+          "next": "fixed"
+        },
+        {
+          "text": "Works on my machine. 🤷",
+          "score": 6,
+          "explain_vi": "Câu đùa nội bộ của dev, nói với khách hàng thì nghe như không quan tâm.",
+          "better": "Your browser may show an old copy. Could you clear your cache, or press Ctrl+Shift+R?",
           "retry": true
         }
       ]
     },
     {
-      "id": "nervous",
-      "npcLine": "Totally normal! Everyone is nervous before their first client call. Even RM. Especially RM. What could help you feel ready?",
-      "npcLine_vi": "Hoàn toàn bình thường! Ai cũng hồi hộp trước cuộc gọi khách hàng đầu tiên. Kể cả RM. Nhất là RM. Điều gì giúp bạn thấy sẵn sàng hơn?",
-      "guide_vi": "Rehearse = tập dượt trước buổi thật.",
+      "id": "fixed",
+      "npcLine": "Mara: \"Oh, there it is! Big and beautiful. 😍 See you at 2! My 2, or your 2?\" She leaves. J-Hope: \"Well. That was a free rehearsal.\"",
+      "npcLine_vi": "Mara: \"Ồ, nó đây rồi! To và đẹp. 😍 Hẹn gặp lúc 2 giờ! 2 giờ của tôi, hay 2 giờ của các bạn?\" Cô ấy rời cuộc gọi. J-Hope: \"Chà. Coi như được tập dượt miễn phí.\"",
+      "guide_vi": "Kết thúc bằng một hành động cụ thể: xác nhận giờ, sửa lời mời họp.",
       "choices": [
         {
-          "text": "Maybe I can rehearse my questions with RM before the call?",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Biến lo lắng thành hành động cụ thể. Rất trưởng thành.",
-          "next": "blocker"
-        },
-        {
-          "text": "Maybe I can skip the call?",
-          "score": 6,
-          "explain_vi": "Trốn thì không bao giờ hết sợ. Hãy đề xuất tập dượt trước.",
-          "better": "Maybe I can rehearse my questions with RM before the call?",
-          "next": "blocker"
-        }
-      ]
-    },
-    {
-      "id": "prep",
-      "npcLine": "Love it. RM suggests a 15-minute dry run at 1 p.m., so you can rehearse your talking points. Can you join?",
-      "npcLine_vi": "Tuyệt. RM đề xuất tập dượt 15 phút lúc 1 giờ chiều, để bạn luyện các ý chính sẽ nói. Bạn tham gia được không?",
-      "guide_vi": "\"Talking points\" = các ý chính bạn định nói trong cuộc họp.",
-      "choices": [
-        {
-          "text": "Yes, 1 p.m. works for me. I'll bring my talking points and questions.",
+          "text": "Ha, yes! I'll fix the invite now, so it shows the right time for everyone.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1,
+            "client": 1
           },
-          "explain_vi": "Xác nhận nhanh và chuẩn bị chu đáo.",
-          "next": "blocker"
-        },
-        {
-          "text": "Do I have to?",
-          "score": 6,
-          "explain_vi": "Nghe như bị ép buộc. Tập dượt là cơ hội tốt cho bạn đấy!",
-          "better": "Yes, 1 p.m. works for me. I'll bring my talking points and questions.",
-          "next": "blocker"
-        }
-      ]
-    },
-    {
-      "id": "blocker",
-      "npcLine": "Great. Oh, Jungkook just raised a blocker: \"The staging server is slow today. The demo for the client might be slow too.\" Hmm. Any ideas?",
-      "npcLine_vi": "Tuyệt. Ồ, Jungkook vừa nêu một vướng mắc: \"Server staging hôm nay chậm. Bản demo cho khách có thể cũng chậm.\" Hmm. Có ý gì không?",
-      "guide_vi": "Luôn có phương án dự phòng (backup) cho demo trước khách hàng.",
-      "choices": [
-        {
-          "text": "Could we record a short video of the demo as a backup, in case staging is slow?",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Phương án dự phòng thông minh, ít tốn công. J-Hope vỗ tay!",
+          "explain_vi": "Nhận việc ngay, giải quyết tận gốc. Không ai vào nhầm giờ nữa.",
           "next": "end"
         },
         {
-          "text": "Let's hope it's fast.",
+          "text": "Maybe Mara should check her calendar settings.",
           "score": 10,
-          "explain_vi": "Hy vọng là chiến lược của J-Hope, nhưng không phải của demo. 😄 Hãy có phương án dự phòng.",
-          "better": "Could we record a short video of the demo as a backup, in case staging is slow?",
+          "explain_vi": "Có thể, nhưng sửa lời mời phía mình nhanh và chắc hơn.",
+          "better": "I'll fix the invite now, so it shows the right time for everyone.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hope is my strategy, but a backup is even better. 😄 Okay team, see you at 2. And nobody touches the meeting room TV. Looking at you, RM.",
-      "npcLine_vi": "Hy vọng là chiến lược của mình, nhưng có phương án dự phòng còn tốt hơn. 😄 Được rồi cả đội, gặp lại lúc 2 giờ. Và không ai được đụng vào TV phòng họp. Nói anh đấy, RM.",
-      "guide_vi": "Trước cuộc họp quan trọng: chuẩn bị talking points, tập dượt (dry run), và có phương án dự phòng.",
+      "npcLine": "J-Hope: \"Perfect. Okay, Jungkook, your update. ...Please don't say Kevin.\" Jungkook closes his mouth. Opens it. Closes it again.",
+      "npcLine_vi": "J-Hope: \"Hoàn hảo. Được rồi, Jungkook, cập nhật của em. ...Làm ơn đừng nhắc tới Kevin.\" Jungkook ngậm miệng lại. Mở ra. Rồi lại ngậm vào.",
+      "guide_vi": "Stand-up hôm nay: chuẩn bị talking points + rehearse, xử lý khách vào nhầm giờ lịch sự, và giải thích \"clear your cache\" thật đơn giản.",
       "end": true
     }
   ]

@@ -17,61 +17,85 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi! You'd like a meeting with P'Bank? Sorry, I mean Mr. Bank. He's available at 3 p.m. or 4:30 p.m. today. Which slot works for you?",
-      "npcLine_vi": "Chào bạn! Bạn muốn hẹn gặp P'Bank à? Xin lỗi, ý mình là anh Bank. Hôm nay anh ấy rảnh lúc 3 giờ hoặc 4 giờ 30 chiều. Bạn chọn khung giờ nào?",
-      "guide_vi": "Copter là thư ký riêng của CEO, quản lý lịch của Bank. Bạn muốn xin 15 phút để khoe bản demo. Hãy chọn một khung giờ và nói rõ mục đích cuộc hẹn. 💬 \"available\" = rảnh, có thể gặp. \"slot\" = khung giờ. \"Which slot works for you?\" = khung giờ nào tiện cho bạn?",
+      "npcLine": "Hi! P'Bank said you'd come. Sorry, Mr. Bank. It's about the New Starter page, right? He's available at 3 p.m. or 4:30 p.m. today. Which works for you?",
+      "npcLine_vi": "Chào! P'Bank bảo bạn sẽ ghé. Xin lỗi, anh Bank. Về trang New Starter đúng không? Hôm nay anh ấy rảnh lúc 3 giờ hoặc 4 rưỡi chiều. Bạn tiện giờ nào?",
+      "guide_vi": "\"Available\" = rảnh, có thể gặp. Chọn một khung giờ, cảm ơn, nhắc lại chủ đề cuộc gặp.",
       "choices": [
         {
-          "text": "Could I book the 3 p.m. slot, please? I'd like fifteen minutes to show him my demo.",
+          "text": "3 p.m. works for me, thank you! It's about the New Starter page.",
           "score": 25,
-          "rep": {
-            "boss": 2
-          },
-          "explain_vi": "Lịch sự (\"Could I...please?\"), chọn rõ khung giờ, nói thời lượng và mục đích. Thư ký nào cũng thích kiểu đặt lịch này.",
+          "rep": { "boss": 1 },
+          "explain_vi": "Chọn rõ giờ, cảm ơn, nhắc chủ đề. Thư ký nào cũng thích.",
           "next": "end"
         },
         {
-          "text": "Any time is fine. By the way, is the CEO single? He's kind of hot.",
+          "text": "4:30 is better for me, please.",
+          "score": 22,
+          "explain_vi": "Rõ ràng, lịch sự.",
+          "next": "late"
+        },
+        {
+          "text": "Any time is fine. By the way, is the CEO single? He's kind of hot. 😉",
           "score": 0,
-          "explain_vi": "Hỏi chuyện tình cảm của sếp và nhận xét ngoại hình ở công ty là không phù hợp, lại chưa chọn khung giờ. Hãy tập trung vào việc đặt lịch.",
-          "better": "Could I book the 3 p.m. slot, please? I'd like fifteen minutes to show him my demo.",
+          "explain_vi": "Hỏi chuyện đời tư của sếp với thư ký là không chuyên nghiệp. Hãy chọn một khung giờ.",
+          "better": "3 p.m. works for me, thank you!",
           "next": "protect"
         },
         {
-          "text": "Just tell him I'm coming whenever.",
-          "score": 0,
-          "retry": true,
-          "explain_vi": "Thiếu lịch sự và không tôn trọng lịch của CEO. Hãy chọn khung giờ và hỏi một cách lịch sự.",
-          "better": "Could I book the 3 p.m. slot, please? I'd like fifteen minutes to show him my demo."
+          "text": "Now. It's urgent.",
+          "score": 4,
+          "explain_vi": "Không gấp đến vậy đâu, và Copter vừa đưa hai khung giờ. Chọn một nhé.",
+          "better": "3 p.m. works for me, thank you!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "npcLine": "4:30. Okay. I have to be honest: in his calendar, that slot says \"cookie time\". He'll say yes to the meeting. He'll also be eating. Still okay?",
+      "npcLine_vi": "4 rưỡi. Được. Mình phải nói thật: trong lịch của anh ấy, khung đó ghi \"giờ ăn bánh quy\". Anh ấy sẽ đồng ý gặp. Nhưng sẽ vừa nói vừa ăn. Vẫn ổn chứ?",
+      "guide_vi": "Copter không biết nói dối 😄 Quyết định: đổi sang 3 giờ hay giữ 4 rưỡi, và cảm ơn sự thật thà.",
+      "choices": [
+        {
+          "text": "Haha, then 3 p.m. is better. Thank you for being honest!",
+          "score": 25,
+          "explain_vi": "Linh hoạt và cảm ơn đúng điểm Copter tự hào nhất: sự thật thà.",
+          "next": "end"
+        },
+        {
+          "text": "4:30 is fine. I like cookies too.",
+          "score": 22,
+          "explain_vi": "Vui vẻ và rõ ràng. Có khi còn được mời một cái.",
+          "next": "end"
         }
       ]
     },
     {
       "id": "protect",
-      "npcLine": "...He's not single. Trust me, I would know. I'm the one who books his dinners. Every single one. ...So, 3 p.m. or 4:30?",
-      "npcLine_vi": "...Anh ấy không độc thân đâu. Tin mình đi, mình biết rõ nhất. Mình là người đặt bàn cho mọi bữa tối của anh ấy. Từng bữa một. ...Vậy, 3 giờ hay 4 giờ 30?",
-      "guide_vi": "Copter vẫn nhẹ nhàng nhưng \"bảo vệ chủ quyền\" rất rõ: Bank đã có người, và người đó chính là Copter. Quay lại việc chính: chọn khung giờ một cách lịch sự. 💬 \"Trust me, I would know\" = tin tôi đi, tôi là người biết rõ nhất. \"book a dinner\" = đặt bàn ăn tối.",
+      "npcLine": "...He's not single. Trust me, I would know. I book all his dinners. Every one of them. ...So. 3 p.m. or 4:30?",
+      "npcLine_vi": "...Anh ấy không độc thân. Tin mình đi, mình biết mà. Mình đặt tất cả các bữa tối của anh ấy. Từng bữa một. ...Vậy. 3 giờ hay 4 rưỡi?",
+      "guide_vi": "Copter trả lời ngắn và rất \"thật thà\", rồi kéo câu chuyện về công việc. Xin lỗi và chọn giờ.",
       "choices": [
         {
-          "text": "Could I book the 3 p.m. slot, please? I'd like fifteen minutes to show him my demo.",
-          "score": 20,
-          "explain_vi": "Quay lại đúng việc: chọn giờ rõ ràng, lịch sự, nêu mục đích. Biết dừng đúng lúc và chuyển về công việc là kỹ năng rất chuyên nghiệp.",
+          "text": "Sorry, that was unprofessional. 3 p.m., please.",
+          "score": 25,
+          "explain_vi": "Nhận sai gọn gàng và quay về việc chính.",
           "next": "end"
         },
         {
-          "text": "Okay okay, 4:30 then. Sorry!",
-          "score": 8,
-          "explain_vi": "Chọn được giờ nhưng còn suồng sã và chưa nói mục đích cuộc hẹn.",
-          "better": "Sorry about that. Could I book the 4:30 slot? I'd like to show him my demo.",
-          "next": "end"
+          "text": "Oh! Who is it?",
+          "score": 2,
+          "explain_vi": "Đừng hỏi tiếp chuyện riêng. Chọn một khung giờ nhé.",
+          "better": "Sorry, that was unprofessional. 3 p.m., please.",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Done. I've sent you a calendar invite. Please be on time. He doesn't like waiting.",
-      "npcLine_vi": "Xong rồi. Mình đã gửi lời mời lịch (calendar invite) cho bạn. Nhớ đến đúng giờ nhé. Anh ấy không thích phải chờ.",
-      "guide_vi": "\"Calendar invite\" là lời mời họp gửi qua lịch (Google Calendar, Outlook). Nhận được thì bấm Accept để xác nhận. 💬 \"be on time\" = đúng giờ.",
+      "npcLine": "Done. Calendar invite sent: \"New Starter page, 15 minutes.\" I wrote 15 because he always says 10 and talks for 15. I can't write 10. That would be a lie.",
+      "npcLine_vi": "Xong. Đã gửi lời mời lịch: \"Trang New Starter, 15 phút.\" Mình ghi 15 vì anh ấy luôn nói 10 phút rồi nói chuyện 15. Mình không thể ghi 10. Như vậy là nói dối.",
+      "guide_vi": "\"Calendar invite\" = lời mời họp gửi qua lịch. Nhớ bấm Accept. Bài học: chọn giờ rõ ràng, nói chủ đề cuộc gặp.",
       "end": true
     }
   ]

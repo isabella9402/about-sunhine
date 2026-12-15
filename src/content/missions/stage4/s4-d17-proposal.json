@@ -18,39 +18,39 @@
     "cache",
     "run-in-parallel",
     "pros-and-cons",
-    "rollout"
+    "rollout",
+    "lockfile"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nOur pipeline now takes 40 minutes. People make a coffee, drink it, and make another one. Jungkook is on cup number five.\nYou know the pipeline well now. Could you send me a short proposal to make it faster?\nThanks,\nDaniel",
-      "npcLine_vi": "Chào bạn, pipeline của chúng ta giờ mất 40 phút. Mọi người pha cà phê, uống hết, rồi pha ly nữa. Jungkook đang ở ly thứ năm. Giờ bạn đã hiểu pipeline khá rõ. Bạn gửi tôi một đề xuất ngắn để làm nó nhanh hơn được không? Cảm ơn, Daniel",
-      "guide_vi": "Proposal = bản đề xuất. Đề xuất kỹ thuật ngắn: giải pháp cụ thể → lợi ích ước tính bằng con số. Cache = lưu tạm để không phải tải lại; run in parallel = chạy song song. Dùng gạch đầu dòng cho dễ đọc.",
+      "npcLine": "Hi,\nOur pipeline now takes 40 minutes. People make a coffee, drink it, and make another one. Jungkook is on cup number five. It's 10 a.m.\nYou know the pipeline well now. Could you send me a short proposal to make it faster?\nThanks,\nDaniel",
+      "npcLine_vi": "Chào bạn,\nPipeline của chúng ta giờ mất 40 phút. Mọi người pha cà phê, uống hết, rồi pha ly nữa. Jungkook đang ở ly thứ năm. Mới 10 giờ sáng.\nGiờ bạn đã hiểu rõ pipeline. Bạn gửi tôi một đề xuất ngắn để làm nó nhanh hơn được không?\nCảm ơn,\nDaniel",
+      "guide_vi": "\"Proposal\" = đề xuất. Một đề xuất kỹ thuật tốt: giải pháp cụ thể + con số ước tính. \"Cache\" = lưu lại để dùng lại, khỏi tải lại. \"Run in parallel\" = chạy song song.",
       "choices": [
         {
-          "text": "Hi Daniel,\nHere's a short proposal:\n• Cache the npm packages, so we don't download them on every run.\n• Run the tests in parallel on three machines.\nTogether, this could cut the pipeline from 40 to about 15 minutes.\nBest regards",
+          "text": "Hi Daniel,\nHere's my proposal: cache the dependencies between runs, and run the three test suites in parallel. My estimate: from 40 minutes down to about 15.\nThanks",
           "score": 25,
           "rep": {
-            "team": 2,
-            "boss": 1
+            "team": 1
           },
-          "explain_vi": "Ngắn, có gạch đầu dòng, giải pháp cụ thể và một con số dễ nhớ (40 → 15 phút). Daniel in email này ra và dán lên tường.",
+          "explain_vi": "Giải pháp cụ thể (cache + chạy song song) và có con số. Ngắn gọn đúng kiểu Daniel thích.",
           "next": "numbers"
         },
         {
-          "text": "Hi Daniel,\nWe could buy faster servers.\nBest regards",
-          "score": 12,
-          "explain_vi": "Có thể đúng, nhưng tốn tiền và không có chi tiết hay con số nào. Một đề xuất cần giải pháp cụ thể và lợi ích rõ ràng.",
-          "better": "Cache the npm packages and run the tests in parallel. This could cut the pipeline from 40 to 15 minutes.",
+          "text": "Hi Daniel,\nWe could buy faster servers. That should help a lot.\nThanks",
+          "score": 10,
+          "explain_vi": "Giải pháp tốn tiền nhất. Hãy thử tối ưu với máy móc hiện có trước.",
+          "better": "Hi Daniel,\nHere's my proposal: cache the dependencies between runs, and run the three test suites in parallel. My estimate: from 40 minutes down to about 15.\nThanks",
           "next": "money"
         },
         {
-          "text": "Hi Daniel,\nLet's just remove the tests. No tests, no waiting.\nBest regards",
+          "text": "Hi Daniel,\nMaybe we just run fewer tests?\nThanks",
           "score": 3,
-          "explain_vi": "Không test thì không phải chờ... cho đến khi production sập. V và Kevin rất buồn. 🐛",
-          "better": "Cache the npm packages and run the tests in parallel on three machines.",
+          "explain_vi": "Pipeline nhanh hơn vì kiểm tra ít hơn = bug nhanh hơn tới tay khách. 😬",
+          "better": "Hi Daniel,\nHere's my proposal: cache the dependencies between runs, and run the three test suites in parallel. My estimate: from 40 minutes down to about 15.\nThanks",
           "retry": true
         }
       ]
@@ -58,119 +58,142 @@
     {
       "id": "money",
       "npcLine": "Hi,\nFaster servers would help. Bank's face when he sees the bill would not. Is there anything we can do with the machines we already have?\nDaniel",
-      "npcLine_vi": "Chào bạn,\nMáy chủ nhanh hơn thì có giúp. Mặt Bank khi thấy hóa đơn thì không. Có cách nào làm với những máy mình đang có không?\nDaniel",
-      "guide_vi": "Đề xuất kỹ thuật tốt thường bắt đầu bằng thứ rẻ nhất: tận dụng cái đang có trước khi xin mua thêm.",
+      "npcLine_vi": "Chào bạn,\nMáy chủ nhanh hơn thì có giúp. Khuôn mặt anh Bank khi thấy hóa đơn thì không. Có cách nào làm với những máy mình đang có không?\nDaniel",
+      "guide_vi": "Đề xuất cách tối ưu không tốn thêm tiền: cache và chạy song song.",
       "choices": [
         {
-          "text": "Hi Daniel,\nGood point. We could cache the npm packages, so we don't download them on every run. That alone saves about ten minutes, and it's free.\nBest regards",
+          "text": "Hi Daniel,\nHere's my proposal: cache the dependencies between runs, and run the three test suites in parallel. My estimate: from 40 minutes down to about 15.\nThanks",
           "score": 25,
-          "explain_vi": "Đổi hướng nhanh: một giải pháp miễn phí, có con số cụ thể. Daniel thích những thứ miễn phí.",
+          "explain_vi": "Chuyển hướng nhanh sang giải pháp không tốn tiền, có con số.",
           "next": "numbers"
         },
         {
-          "text": "Hi Daniel,\nMaybe we can delete some old tests?\nBest regards",
-          "score": 10,
-          "explain_vi": "Xóa test để pipeline nhanh hơn là đổi tốc độ lấy rủi ro. Hãy tìm chỗ lãng phí thật sự, như tải lại package mỗi lần.",
-          "better": "Hi Daniel,\nWe could cache the npm packages, so we don't download them on every run.\nBest regards",
-          "next": "numbers"
+          "text": "Hi Daniel,\nWe could ask Bank nicely.\nThanks",
+          "score": 2,
+          "explain_vi": "Daniel đã từng thử. Không thành công. 😅",
+          "better": "Hi Daniel,\nHere's my proposal: cache the dependencies between runs, and run the three test suites in parallel. My estimate: from 40 minutes down to about 15.\nThanks",
+          "retry": true
         }
       ]
     },
     {
       "id": "numbers",
-      "npcLine": "Hi,\nNice. Quick question before I show Bank: where does the '15 minutes' come from? Bank loves numbers. He hates guesses that look like numbers.\nDaniel",
-      "npcLine_vi": "Chào bạn,\nHay đấy. Hỏi nhanh trước khi tôi trình Bank: con số \"15 phút\" ở đâu ra? Bank thích số liệu. Anh ấy ghét những phỏng đoán trông giống số liệu.\nDaniel",
-      "guide_vi": "Khi đưa con số vào đề xuất, hãy nói nó đến từ đâu: đã đo (measured), ước tính (estimated) hay giả định (assumed).",
+      "npcLine": "Hi,\nNice. Quick question before I show Bank: where does \"15 minutes\" come from? Bank loves numbers. He hates guesses dressed up as numbers.\nDaniel",
+      "npcLine_vi": "Chào bạn,\nHay đấy. Hỏi nhanh trước khi tôi đưa anh Bank xem: \"15 phút\" từ đâu ra? Anh Bank thích con số. Anh ấy ghét những phỏng đoán đội lốt con số.\nDaniel",
+      "guide_vi": "Giải thích con số từ dữ liệu đo được (log của pipeline), không phải cảm giác.",
       "choices": [
         {
-          "text": "Hi Daniel,\nI measured it on my branch. Downloading packages takes 9 minutes, and the tests take 24. With a cache and three parallel machines, that's about 1 plus 8, plus 7 minutes for the other steps. So, roughly 16.\nBest regards",
+          "text": "Hi Daniel,\nFrom the last ten runs: installing dependencies takes 12 minutes, and the three test suites run one after another, 9 minutes each. With a cache, installs take about 2 minutes. In parallel, tests take 9, not 27. So roughly 15.\nThanks",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Số liệu có nguồn gốc rõ ràng (đã đo), có phép tính đơn giản. Đề xuất có số liệu thật dễ được duyệt hơn rất nhiều.",
+          "explain_vi": "Con số có nguồn gốc rõ ràng (10 lần chạy gần nhất) và phép tính dễ kiểm tra. Bank sẽ gật đầu.",
+          "next": "twist"
+        },
+        {
+          "text": "Hi Daniel,\nI checked the last ten runs: 12 minutes for dependencies and 27 for tests. Caching and parallel tests should save about 25 minutes.\nThanks",
+          "score": 22,
+          "explain_vi": "Có số liệu thật. Ngắn gọn.",
+          "next": "twist"
+        },
+        {
+          "text": "Hi Daniel,\nIt's more of a feeling, but I'm quite sure.\nThanks",
+          "score": 8,
+          "explain_vi": "Đúng loại \"phỏng đoán đội lốt con số\" mà Bank ghét.",
+          "better": "Hi Daniel,\nI checked the last ten runs: 12 minutes for dependencies and 27 for tests. That's where 15 comes from.\nThanks",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Hi,\nNumbers. Good. Small plot twist: Jungkook read your proposal and said, \"We tried caching last year. The cache kept an old library version, and we shipped a bug to production. Daniel cried.\"\nI did not cry. I had something in my eye for two days. How is your cache different?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nCó số liệu. Tốt. Có một pha bất ngờ nhỏ: Jungkook đọc đề xuất của bạn và nói: \"Năm ngoái mình thử cache rồi. Cache giữ phiên bản thư viện cũ, và mình đã đưa bug lên production. Daniel khóc.\"\nTôi không khóc. Tôi bị bụi vào mắt hai ngày. Cache của bạn khác ở chỗ nào?\nDaniel",
+      "guide_vi": "Đồng nghiệp đã từng thử và thất bại: đừng phủ nhận, hãy cho thấy bạn học từ lần trước. \"Lockfile\" = file ghi chính xác phiên bản thư viện; dùng nó làm khóa cache thì khi thư viện đổi, cache tự làm mới.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nGood point from Jungkook. The cache key will be the hash of the lockfile, so any dependency change creates a fresh cache. We can also clear it manually with one click.\nThanks",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tôn trọng kinh nghiệm cũ và giải thích chính xác vì sao lần này an toàn hơn.",
           "next": "cons"
         },
         {
-          "text": "Hi Daniel,\nIt's an estimate. It feels right.\nBest regards",
-          "score": 10,
-          "explain_vi": "\"Cảm thấy đúng\" không phải là số liệu. Hãy nói bạn đã đo ở đâu và tính thế nào.",
-          "better": "Hi Daniel,\nI measured it on my branch: packages take 9 minutes and tests take 24.\nBest regards",
+          "text": "Hi Daniel,\nThanks for the history! I'll only reuse the cache when the lockfile hasn't changed, and rebuild it every night.\nBest regards",
+          "score": 22,
+          "explain_vi": "Giải pháp đúng, giọng thân thiện.",
           "next": "cons"
         },
         {
-          "text": "Hi Daniel,\nI made it up. It sounded nice.\nBest regards",
-          "score": 2,
-          "explain_vi": "Thật thà đáng khen. Nhưng đề xuất này vừa mất hết độ tin cậy.",
+          "text": "Hi Daniel,\nThat was last year. Caches are better now.\nThanks",
+          "score": 3,
+          "explain_vi": "Không giải thích gì cả. Daniel sẽ lại \"bị bụi vào mắt\". 😢",
+          "better": "Hi Daniel,\nThe cache key will be the hash of the lockfile, so any dependency change creates a fresh cache.\nThanks",
           "retry": true
         }
       ]
     },
     {
       "id": "cons",
-      "npcLine": "Hi,\nNumbers! Bank will be happy. Then he'll ask one question, because he always asks exactly one question: \"What's the catch?\" So, what are the pros and cons?\nDaniel\nP.S. It wasn't DNS this time either. I'm almost disappointed.",
-      "npcLine_vi": "Chào bạn,\nCó số liệu! Bank sẽ vui. Rồi anh ấy sẽ hỏi đúng một câu, vì anh ấy luôn hỏi đúng một câu: \"Vướng ở đâu?\" Vậy ưu và nhược điểm là gì?\nDaniel\nT.B. Lần này cũng không phải DNS. Tôi gần như thất vọng.",
-      "guide_vi": "Pros and cons = ưu và nhược điểm. Một đề xuất đáng tin luôn nói thật về nhược điểm (chi phí, rủi ro) và cách giảm rủi ro.",
+      "npcLine": "Hi,\nConvincing. Now, Bank always asks exactly one question: \"What's the catch?\" So, what are the pros and cons?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nThuyết phục đấy. Giờ thì, anh Bank luôn hỏi đúng một câu: \"Có vấn đề gì không?\" Vậy ưu và nhược điểm là gì?\nDaniel",
+      "guide_vi": "\"Pros and cons\" = ưu và nhược điểm. Nói thật về nhược điểm làm đề xuất đáng tin hơn. 💬 \"What's the catch?\" = có điều gì không ổn được giấu đi không?",
       "choices": [
         {
-          "text": "Hi Daniel,\nPros: faster feedback and less waiting for everyone.\nCons: the extra machines cost about $50 more per month, and the cache can sometimes be out of date. We can clear it with one click.\nBest regards",
+          "text": "Hi Daniel,\nPros: about 25 minutes saved per run, and no new servers. Cons: parallel tests use more memory, and two tests share a database, so I must separate them first. That's half a day of work.\nThanks",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Trung thực về chi phí và rủi ro, kèm cách xử lý. Bank sẽ không tìm được \"cái vướng\" nào khác. Đó là lời khen cao nhất của anh ấy.",
+          "explain_vi": "Trung thực về nhược điểm và có kế hoạch xử lý. Đây là điều Bank muốn nghe.",
           "next": "rollout"
         },
         {
-          "text": "Hi Daniel,\nThere are no cons. It's perfect.\nBest regards",
-          "score": 8,
-          "explain_vi": "Không có giải pháp nào hoàn hảo. Bank sẽ đọc câu này và nhíu mày đúng một milimét.",
-          "better": "Cons: the extra machines cost about $50 more per month, and the cache can sometimes be out of date.",
+          "text": "Hi Daniel,\nPros: much faster. Cons: some extra work to set it up.\nThanks",
+          "score": 12,
+          "explain_vi": "Hơi chung chung. Nhược điểm cụ thể là gì, mất bao lâu?",
+          "better": "Hi Daniel,\nPros: about 25 minutes saved per run. Cons: two tests share a database, so I must separate them first.\nThanks",
           "next": "rollout"
-        },
-        {
-          "text": "Hi Daniel,\nThe catch is that I want a cookie from Bank's secret jar.\nBest regards",
-          "score": 3,
-          "explain_vi": "Hũ bánh là thông tin mật. Và đây là email công việc. 🍪",
-          "better": "Pros: faster feedback. Cons: about $50 more per month, and the cache can be out of date.",
-          "retry": true
         }
       ]
     },
     {
       "id": "rollout",
       "npcLine": "Hi,\nApproved by Bank. He said \"fine\", which is his version of a standing ovation. 👏 One worry from the team: if the new pipeline breaks on Monday, nobody can release. How do we roll it out safely?\nDaniel",
-      "npcLine_vi": "Chào bạn,\nBank duyệt rồi. Anh ấy nói \"được\", phiên bản vỗ tay đứng của anh ấy. 👏 Team có một nỗi lo: nếu pipeline mới hỏng vào thứ Hai, không ai release được. Mình triển khai thế nào cho an toàn?\nDaniel",
-      "guide_vi": "Rollout = triển khai dần. Thay đổi lớn nên đi từng bước: thử trên phạm vi nhỏ, chạy song song, và luôn có đường quay lại.",
+      "npcLine_vi": "Chào bạn,\nAnh Bank đã duyệt. Anh ấy nói \"được\", đó là phiên bản đứng dậy vỗ tay của anh ấy. 👏 Team có một lo ngại: nếu pipeline mới hỏng vào thứ Hai, không ai phát hành được. Mình triển khai an toàn thế nào?\nDaniel",
+      "guide_vi": "\"Rollout\" = triển khai dần. An toàn nhất: chạy song song cái cũ và cái mới, so sánh, rồi mới chuyển; luôn có đường quay lại.",
       "choices": [
         {
-          "text": "Hi Daniel,\nLet's roll it out in steps. First, we run the new pipeline next to the old one for a week, only on my branch. If the results match, we switch everyone over. We keep the old one for one more week, just in case.\nBest regards",
+          "text": "Hi Daniel,\nLet's run both pipelines side by side for a week and compare the results. If they match, we switch. If anything breaks, we go back to the old one in one click.\nThanks",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Triển khai từng bước (rollout), có giai đoạn chạy song song và đường lui. Đây là cách người làm DevOps nghĩ.",
+          "explain_vi": "Kế hoạch triển khai an toàn, có so sánh và có đường lui.",
           "next": "end"
         },
         {
-          "text": "Hi Daniel,\nHow about a trial on one quiet afternoon, when fewer people are merging? If anything breaks, we switch back to the old pipeline in one click.\nBest regards",
+          "text": "Hi Daniel,\nLet's try it on my branch first, then for the whole team next week.\nThanks",
           "score": 20,
-          "explain_vi": "Cũng ổn: chọn lúc ít người dùng và có cách quay lại nhanh. Chạy song song một tuần thì an toàn hơn nữa.",
+          "explain_vi": "Triển khai từng bước, hợp lý.",
           "next": "end"
         },
         {
-          "text": "Hi Daniel,\nWe switch everyone on Monday morning and hope for the best.\nBest regards",
-          "score": 8,
-          "explain_vi": "\"Hope for the best\" là chiến lược của J-Hope, không phải của DevOps. Hãy triển khai từng bước.",
-          "better": "Hi Daniel,\nLet's run the new pipeline next to the old one for a week first, then switch everyone over.\nBest regards",
-          "next": "end"
+          "text": "Hi Daniel,\nLet's switch everyone on Friday evening.\nThanks",
+          "score": 2,
+          "explain_vi": "Thay đổi lớn vào tối thứ Sáu. Daniel vừa đổi trạng thái thành \"đang tìm việc mới\". 😱",
+          "better": "Hi Daniel,\nLet's run both pipelines side by side for a week, compare the results, then switch.\nThanks",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nPerfect. Parallel run starts tomorrow. If the pipeline gets faster, I'll buy you a cà phê sữa đá. If it gets slower, it was DNS.\nCheers,\nDaniel",
-      "npcLine_vi": "Chào bạn, hoàn hảo. Mai bắt đầu chạy song song. Nếu pipeline nhanh hơn, tôi mời bạn một ly cà phê sữa đá. Nếu chậm hơn, thì là tại DNS. Thân, Daniel",
+      "npcLine": "Hi,\nPerfect. The parallel run starts tomorrow. If the pipeline gets faster, I'll buy you a cà phê sữa đá. If it gets slower, it was DNS.\nCheers,\nDaniel\nP.S. Jungkook says a 15-minute pipeline means only two coffees per build. He looked worried.",
+      "npcLine_vi": "Chào bạn,\nHoàn hảo. Ngày mai bắt đầu chạy song song. Nếu pipeline nhanh hơn, tôi mời bạn ly cà phê sữa đá. Nếu chậm hơn, là do DNS.\nThân,\nDaniel\nT.B. Jungkook nói pipeline 15 phút nghĩa là mỗi lần build chỉ uống được hai ly cà phê. Trông cậu ấy lo lắng lắm.",
       "end": true
     }
   ]

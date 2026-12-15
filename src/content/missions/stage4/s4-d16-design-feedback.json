@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Give feedback on a design",
-  "title_vi": "Góp ý cho bản thiết kế",
+  "title": "Give real feedback on a design",
+  "title_vi": "Góp ý thiết kế một cách thật sự",
   "npc": "linh",
   "location": "open_space",
   "requires": [
@@ -17,165 +17,203 @@
     "user-flow",
     "accessibility",
     "consistent",
-    "empty-state"
+    "empty-state",
+    "time-zone"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hey. The mockup for Scheduled Reports is in Figma. I need honest feedback on the user flow. If you write \"looks nice\", I'll know you didn't open it. The last person who wrote \"looks nice\" now designs printer manuals.",
-      "npcLine_vi": "Chào. Mockup cho Scheduled Reports đã có trên Figma. Mình cần góp ý thật lòng về luồng người dùng. Nếu bạn viết \"trông đẹp đấy\", mình sẽ biết là bạn chưa mở nó. Người cuối cùng viết \"trông đẹp đấy\" giờ đang thiết kế sách hướng dẫn máy in.",
-      "guide_vi": "User flow = luồng thao tác của người dùng. Góp ý thiết kế lịch sự: khen một điểm cụ thể trước, rồi nêu vấn đề dưới dạng câu hỏi hoặc gợi ý, luôn nói từ góc nhìn người dùng (usability = tính dễ dùng).",
+      "npcLine": "Hey. The Scheduled Reports mockup is in Figma. I need honest feedback on the user flow. If you write \"looks nice\", I'll know you didn't open it. Figma tells me. Figma tells me everything.",
+      "npcLine_vi": "Chào. Mockup của Scheduled Reports có trên Figma rồi. Mình cần góp ý thật lòng về luồng người dùng. Nếu bạn viết \"đẹp đấy\", mình sẽ biết bạn chưa mở file. Figma báo cho mình. Figma báo mọi thứ.",
+      "guide_vi": "\"User flow\" = các bước người dùng đi qua để làm xong một việc. Góp ý tốt = chỉ ra chỗ cụ thể người dùng sẽ gặp khó, kèm lý do.",
       "choices": [
         {
-          "text": "I really like how simple the flow is. One question: the Schedule button is hard to find at the bottom. Could we move it to the top so users see it first?",
+          "text": "opened it 👀 the flow is clear, but the Save button is at the bottom of a long form. on a laptop, users won't see it without scrolling",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Khen cụ thể, nêu vấn đề bằng câu hỏi, và lý do xoay quanh người dùng. Linh nhướng mày, nghĩa là cô ấy hài lòng.",
+          "explain_vi": "Góp ý cụ thể, dựa trên trải nghiệm người dùng thật (phải cuộn mới thấy nút).",
           "next": "button"
         },
         {
-          "text": "Looks nice! 👍",
-          "score": 8,
-          "explain_vi": "Linh đã cảnh báo trước rồi mà! 😅 \"Looks nice\" không giúp gì cho thiết kế. Hãy nói điều gì tốt, điều gì cần sửa.",
-          "better": "I really like how simple the flow is, but the Schedule button is hard to find. Could we move it to the top?",
-          "next": "caught"
+          "text": "the steps make sense, but I got lost at step 3. is 'frequency' the same as 'schedule'? the labels aren't consistent",
+          "score": 22,
+          "explain_vi": "Chỉ ra chỗ người dùng sẽ bối rối: nhãn không thống nhất. Rất tinh.",
+          "next": "labels"
         },
         {
-          "text": "The button is ugly and nobody will find it. Change it.",
-          "score": 3,
-          "explain_vi": "Đúng ý nhưng sai cách: chê thẳng và ra lệnh. Góp ý thiết kế cần tôn trọng công sức của người làm.",
-          "better": "The Schedule button is hard to find. Could we move it to the top so users see it first?",
-          "retry": true
+          "text": "looks nice! 👍",
+          "score": 8,
+          "explain_vi": "Đúng câu Linh đã cảnh báo. 😅 Góp ý thiết kế cần cụ thể: bước nào, vì sao khó.",
+          "better": "the flow is clear, but the Save button is at the bottom of a long form. users won't see it without scrolling",
+          "next": "caught"
         }
       ]
     },
     {
       "id": "caught",
-      "npcLine": "\"Looks nice.\" 🙂 Figma says you opened the file for four seconds. Try again. What would a real user struggle with?",
-      "npcLine_vi": "\"Trông đẹp đấy.\" 🙂 Figma cho biết bạn mở file đúng bốn giây. Thử lại nhé. Một người dùng thật sẽ gặp khó ở đâu?",
-      "guide_vi": "Linh bắt bài ngay. Đừng chống chế: nhận lỗi ngắn gọn rồi góp ý thật, nhìn từ góc độ người dùng.",
+      "npcLine": "\"Looks nice.\" 🙂 Figma says you opened the file for four seconds. That's not a review. That's a blink. What would a real user struggle with?",
+      "npcLine_vi": "\"Đẹp đấy.\" 🙂 Figma nói bạn mở file đúng bốn giây. Đó không phải review. Đó là một cái chớp mắt. Người dùng thật sẽ gặp khó ở đâu?",
+      "guide_vi": "Mở file ra thật, rồi nói một điểm cụ thể: vị trí nút, nhãn không thống nhất...",
       "choices": [
         {
-          "text": "Fair, sorry. A real user might not find the Schedule button. It's at the bottom of the page. Could we move it to the top?",
+          "text": "opened it 👀 the flow is clear, but the Save button is at the bottom of a long form. on a laptop, users won't see it without scrolling",
           "score": 25,
-          "explain_vi": "Nhận lỗi ngắn gọn rồi đưa góp ý cụ thể, nhìn từ phía người dùng. Linh gật đầu, rất nhẹ.",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Góp ý cụ thể, dựa trên trải nghiệm người dùng thật (phải cuộn mới thấy nút).",
           "next": "button"
         },
         {
-          "text": "Maybe the colours? I'm not sure.",
-          "score": 10,
-          "explain_vi": "Vẫn mơ hồ. Góp ý thiết kế tốt cần chỉ ra chỗ cụ thể và lý do.",
-          "better": "A real user might not find the Schedule button. Could we move it to the top?",
-          "next": "button"
-        },
-        {
-          "text": "Real users don't struggle. They complain.",
-          "score": 3,
-          "explain_vi": "Câu đùa hay, nhưng Linh không cười. Linh ghi tên bạn vào danh sách \"viết hướng dẫn máy in\".",
-          "retry": true
+          "text": "the steps make sense, but I got lost at step 3. is 'frequency' the same as 'schedule'? the labels aren't consistent",
+          "score": 22,
+          "explain_vi": "Chỉ ra chỗ người dùng sẽ bối rối: nhãn không thống nhất. Rất tinh.",
+          "next": "labels"
         }
       ]
     },
     {
       "id": "button",
-      "npcLine": "Fair point. I put it there because Mara wants a 'clean' screen. If I move it to the top, the header gets busy. Is there a way to keep both of us happy?",
-      "npcLine_vi": "Ý hay. Mình đặt nó ở đó vì Mara muốn màn hình \"gọn gàng\". Nếu chuyển lên trên, phần đầu trang sẽ rối. Có cách nào để cả hai bên đều vui không?",
-      "guide_vi": "Trade-off = đánh đổi. Khi hai mong muốn mâu thuẫn, hãy đề xuất phương án dung hòa: \"What if we...?\"",
+      "npcLine": "Fair point. I put it there because Mara wants a \"clean\" screen. If I move it to the top, the header gets busy. Is there a way to keep both of us happy?",
+      "npcLine_vi": "Có lý. Mình để nó ở đó vì Mara muốn màn hình \"gọn gàng\". Nếu chuyển lên trên, phần header sẽ rối. Có cách nào làm cả hai bên vui không?",
+      "guide_vi": "Đề xuất một giải pháp dung hòa. 💬 \"sticky\" = nút luôn dính ở một vị trí trên màn hình khi cuộn.",
       "choices": [
         {
-          "text": "What if we keep the header clean but make the Schedule button sticky, so it stays visible when users scroll? Then it's easy to find without adding noise.",
+          "text": "what about a sticky Save button at the bottom of the screen? always visible, and the header stays clean",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đề xuất giải pháp dung hòa: giữ đầu trang gọn mà nút vẫn luôn hiện. Đây là cách nói \"What if we...?\" rất hợp khi thương lượng thiết kế.",
-          "next": "tradeoff"
+          "explain_vi": "Giải pháp dung hòa: người dùng luôn thấy nút, Mara vẫn có màn hình gọn.",
+          "next": "contrast"
         },
         {
-          "text": "Mara can live with a busy header.",
-          "score": 12,
-          "explain_vi": "Bỏ qua mong muốn của khách hàng thì Linh sẽ phải đi giải thích. Hãy thử tìm phương án có lợi cho cả hai.",
-          "better": "What if we keep the header clean but make the button sticky, so it's always visible?",
-          "next": "tradeoff"
+          "text": "just put it at the top, Mara will get used to it",
+          "score": 10,
+          "explain_vi": "Bỏ qua yêu cầu của khách thì Linh lại phải đi giải thích. Tìm giải pháp làm cả hai hài lòng.",
+          "better": "what about a sticky Save button at the bottom of the screen? always visible, and the header stays clean",
+          "next": "contrast"
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "npcLine": "Ugh. You're right. I renamed it on one screen and forgot the other. Consistency is my one weakness. Fixed. Anything else, since you're clearly reading this time?",
+      "npcLine_vi": "Ôi. Bạn nói đúng. Mình đổi tên ở một màn hình rồi quên màn còn lại. Tính nhất quán là điểm yếu duy nhất của mình. Sửa rồi. Còn gì nữa không, vì lần này rõ ràng bạn có đọc?",
+      "guide_vi": "\"Consistent\" = nhất quán, cùng một thứ thì gọi cùng một tên. Góp thêm một ý nữa về vị trí nút Save.",
+      "choices": [
+        {
+          "text": "one more: the Save button is at the bottom of a long form. could we make it sticky, so it's always visible?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thêm một góp ý cụ thể kèm giải pháp. Linh gật đầu (trong lòng).",
+          "next": "contrast"
         },
         {
-          "text": "Let's put the button everywhere. Five buttons.",
-          "score": 3,
-          "explain_vi": "Năm cái nút Schedule. Linh vừa đóng laptop lại để thở.",
+          "text": "no, the rest is perfect",
+          "score": 10,
+          "explain_vi": "Ít khi có thiết kế hoàn hảo. Linh xin góp ý thật, hãy xem thêm một chỗ nữa.",
+          "better": "one more: the Save button is at the bottom of a long form. could we make it sticky?",
+          "next": "contrast"
+        }
+      ]
+    },
+    {
+      "id": "contrast",
+      "npcLine": "Sticky. Fine. I like it. 🤔 Also, I used light grey text on a grey background. Very elegant. Is that a problem? Before you answer: I already know. I want to see if you do.",
+      "npcLine_vi": "Dính cố định. Được. Mình thích. 🤔 Còn nữa, mình dùng chữ xám nhạt trên nền xám. Rất sang. Có vấn đề gì không? Trước khi trả lời: mình biết rồi. Mình muốn xem bạn có biết không.",
+      "guide_vi": "\"Accessibility\" = khả năng tiếp cận, để mọi người (kể cả người thị lực kém) đều dùng được. Độ tương phản thấp là lỗi accessibility phổ biến.",
+      "choices": [
+        {
+          "text": "it's elegant, but the contrast is too low. people with weak eyesight, or anyone reading on a sunny bus, can't read it. that's an accessibility issue",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Gọi đúng tên vấn đề (độ tương phản, accessibility) và đưa ví dụ người dùng thật.",
+          "next": "twist"
+        },
+        {
+          "text": "it's fine, I can read it",
+          "score": 10,
+          "explain_vi": "Bạn đọc được trên màn hình xịn trong phòng máy lạnh. Người dùng trên xe buýt lúc nắng thì không.",
+          "better": "the contrast is too low. people with weak eyesight can't read it. that's an accessibility issue",
+          "next": "twist"
+        },
+        {
+          "text": "maybe make the logo bigger?",
+          "score": 2,
+          "explain_vi": "Câu Linh ghét nhất trong ngành thiết kế. 😐",
+          "better": "the contrast is too low. people with weak eyesight can't read it. that's an accessibility issue",
           "retry": true
         }
       ]
     },
     {
-      "id": "tradeoff",
-      "npcLine": "Sticky. I like that. 🤔 Also, I used light grey text on a grey background. Very elegant. Is that a problem? Before you answer: I already know. I want to see if you do.",
-      "npcLine_vi": "Nút dính. Mình thích. 🤔 Còn nữa, mình dùng chữ xám nhạt trên nền xám. Rất thanh lịch. Có vấn đề gì không? Trước khi trả lời: mình biết rồi. Mình muốn xem bạn có biết không.",
-      "guide_vi": "Accessibility = khả năng tiếp cận (để cả người thị lực kém cũng dùng được). Consistent = nhất quán. Bàn về trade-off giữa thẩm mỹ và dễ dùng: nêu vấn đề, rồi đề xuất giải pháp giữ được cả hai.",
+      "id": "twist",
+      "npcLine": "Correct, annoyingly. Darker text it is. ...Oh. Mara just commented in Figma: \"FYI, 120 of our managers are in the London office.\" 😶 My time picker just says \"8:00 AM\". Whose 8 a.m.?",
+      "npcLine_vi": "Đúng, đáng ghét thật. Vậy dùng chữ đậm hơn. ...Ồ. Mara vừa bình luận trên Figma: \"Để bạn biết, 120 quản lý của chúng tôi ở văn phòng London.\" 😶 Ô chọn giờ của mình chỉ ghi \"8:00 AM\". 8 giờ sáng của ai?",
+      "guide_vi": "Yêu cầu mới xuất hiện giữa chừng: người dùng ở nhiều múi giờ (time zone). Đề xuất hiển thị múi giờ và mặc định theo múi giờ của từng người. 💬 \"FYI\" = for your information, để bạn biết. 💬 \"good catch\" = phát hiện hay đấy.",
       "choices": [
         {
-          "text": "It's a bit of a problem for accessibility. Light grey on grey is hard to read. Maybe we keep the clean layout but use darker text, consistent with our other screens?",
+          "text": "good catch from Mara. let's show the time zone next to the time, and use each user's own time zone by default. otherwise London gets the report at 2 a.m.",
           "score": 25,
           "rep": {
-            "team": 2,
+            "team": 1,
             "client": 1
           },
-          "explain_vi": "Chỉ ra vấn đề accessibility, giữ được mong muốn \"gọn gàng\" của Mara, và nhắc đến tính nhất quán. Một trade-off rất đẹp.",
+          "explain_vi": "Hiểu ngay hậu quả (London nhận báo cáo lúc 2 giờ sáng) và đưa ra giải pháp rõ ràng.",
           "next": "empty"
         },
         {
-          "text": "It's fine. Users can zoom in.",
-          "score": 10,
-          "explain_vi": "Đẩy vấn đề sang người dùng không phải là giải pháp. Nếu người dùng phải zoom, thiết kế chưa ổn.",
-          "better": "Light grey on grey is hard to read. Could we use darker text but keep the clean layout?",
+          "text": "could we add a time zone dropdown, filled from the user's profile? I'll check if the backend already stores time zones",
+          "score": 22,
+          "explain_vi": "Giải pháp hợp lý và chủ động kiểm tra phía backend.",
           "next": "empty"
         },
         {
-          "text": "Let's use Comic Sans. It's very readable.",
+          "text": "London can just wake up earlier 😄",
           "score": 2,
-          "explain_vi": "Linh vừa rời khỏi cuộc trò chuyện. Rồi quay lại chỉ để chặn bạn. 😂 Hãy bàn về độ tương phản và tính dễ đọc.",
-          "better": "Light grey on grey is hard to read. Could we use darker text, consistent with our other screens?",
+          "explain_vi": "Khách hàng sẽ không thấy buồn cười lúc 2 giờ sáng. 😅",
+          "better": "let's show the time zone next to the time, and use each user's own time zone by default",
           "retry": true
         }
       ]
     },
     {
       "id": "empty",
-      "npcLine": "Correct, annoyingly. Last one, and this is the one everybody misses: what does the screen show before a user has created any reports?",
-      "npcLine_vi": "Đúng, đáng ghét thật. Câu cuối, và là câu ai cũng bỏ sót: màn hình hiển thị gì khi người dùng chưa tạo báo cáo nào?",
-      "guide_vi": "Empty state = trạng thái trống, khi chưa có dữ liệu. Đây là chỗ thiết kế hay bị quên nhất.",
+      "npcLine": "Good. I'll add it. Last one, and this is the one everybody misses: what does the screen show before a user has created any reports?",
+      "npcLine_vi": "Tốt. Mình sẽ thêm vào. Câu cuối, và đây là câu ai cũng bỏ sót: màn hình hiển thị gì khi người dùng chưa tạo báo cáo nào?",
+      "guide_vi": "\"Empty state\" = màn hình khi chưa có dữ liệu. Một empty state tốt giải thích ngắn gọn và chỉ bước tiếp theo.",
       "choices": [
         {
-          "text": "Good catch, the empty state. Right now it's a blank page. Could we add a short message like 'No reports yet' and a button to create the first one?",
+          "text": "right now it's just a blank table. we need an empty state: a short message and a 'create your first report' button",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đúng thuật ngữ (empty state = trạng thái trống) và có đề xuất cụ thể. Linh hơi bất ngờ, theo hướng tốt.",
+          "explain_vi": "Chỉ ra chỗ trống và đề xuất empty state có hướng dẫn hành động.",
           "next": "end"
         },
         {
-          "text": "Hmm, I didn't check that. What did you have in mind? I'd suggest a friendly message and a clear first step, but you know the users better.",
-          "score": 20,
-          "explain_vi": "Thành thật nhận là chưa kiểm tra, vẫn có gợi ý và tôn trọng chuyên môn của Linh. Rất ổn.",
-          "next": "end"
-        },
-        {
-          "text": "Nothing? Users will figure it out.",
-          "score": 8,
-          "explain_vi": "Một trang trắng làm người dùng mới bối rối. Màn hình trống cần lời nhắn và một bước đầu tiên rõ ràng.",
-          "better": "Could we add a short message like 'No reports yet' and a button to create the first one?",
+          "text": "nothing? there's no data yet",
+          "score": 10,
+          "explain_vi": "Màn hình trống làm người dùng tưởng app bị lỗi. Cần một empty state có hướng dẫn.",
+          "better": "we need an empty state: a short message and a 'create your first report' button",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Good. Sticky button, darker text, a proper empty state, no Comic Sans. You passed. Most developers only ask me to 'make the logo bigger'. I'll update the mockup after lunch. Bánh mì first, pixels second.",
-      "npcLine_vi": "Tốt. Nút dính, chữ đậm hơn, trạng thái trống tử tế, không Comic Sans. Bạn qua rồi. Hầu hết dev chỉ bảo mình \"làm logo to hơn\". Mình sẽ cập nhật mockup sau bữa trưa. Bánh mì trước, pixel sau.",
+      "npcLine": "Sticky button, darker text, time zones, a proper empty state. You passed. Most developers only ask me to \"make the logo bigger\". I'll update the mockup after lunch. Bánh mì first, pixels second.",
+      "npcLine_vi": "Nút dính cố định, chữ đậm hơn, múi giờ, một empty state đàng hoàng. Bạn qua bài. Phần lớn developer chỉ nhờ mình \"làm logo to hơn\". Mình sẽ cập nhật mockup sau bữa trưa. Bánh mì trước, pixel sau.",
       "end": true
     }
   ]

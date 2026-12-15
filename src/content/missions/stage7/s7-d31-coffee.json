@@ -6,110 +6,116 @@
   "type": "conversation",
   "channel": "talk",
   "title": "Coffee and PM tips with J-Hope",
-  "title_vi": "Cà phê và bí kíp làm PM cùng J-Hope",
+  "title_vi": "Cà phê và bí kíp PM với J-Hope",
   "npc": "jhope",
   "location": "open_space",
   "vocab": [
     "rule-of-thumb",
     "earn-trust",
-    "pick-your-battles"
+    "pick-your-battles",
+    "pushback"
   ],
   "xp": 20,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "J-Hope hands you a cà phê sữa đá from the stall downstairs. ☕ \"First day as PM! In Melbourne we'd have a flat white. This is better. Don't tell Melbourne. Want my three PM tips? I wrote them on a napkin.\"",
-      "npcLine_vi": "J-Hope đưa bạn một ly cà phê sữa đá mua ở quán dưới nhà. ☕ \"Ngày đầu làm PM! Ở Melbourne bọn mình sẽ uống flat white. Cái này ngon hơn. Đừng kể với Melbourne nhé. Muốn nghe ba bí kíp làm PM của mình không? Mình viết trên khăn giấy rồi.\"",
+      "npcLine": "J-Hope hands you a cà phê sữa đá from the stall downstairs. ☕ \"First day as PM! In Melbourne we'd have a flat white. This is better. Don't tell Melbourne. I wrote you three PM tips on a napkin. Technically it's a receipt.\"",
+      "npcLine_vi": "J-Hope đưa bạn ly cà phê sữa đá mua ở quán dưới nhà. ☕ \"Ngày đầu làm PM! Ở Melbourne bọn mình sẽ uống flat white. Cái này ngon hơn. Đừng nói với Melbourne. Mình viết cho bạn ba bí kíp PM lên khăn giấy. Về mặt kỹ thuật thì là hoá đơn.\"",
+      "guide_vi": "Nhận lời khuyên từ đồng nghiệp đi trước: cảm ơn, tò mò, hỏi tiếp. Rule of thumb = quy tắc kinh nghiệm, không chính xác tuyệt đối nhưng hữu ích.",
       "choices": [
         {
-          "text": "Absolutely, I'd love that. And thank you for the coffee! What's tip number one?",
+          "text": "I'd love that, thank you! And thanks for the coffee. What's tip number one?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Cảm ơn, hào hứng và mời người cố vấn chia sẻ. Đơn giản và ấm áp.",
+          "explain_vi": "Cảm ơn cả lời khuyên lẫn ly cà phê, và hỏi tiếp. Đơn giản, ấm áp.",
           "next": "tip1"
         },
         {
           "text": "Yes, please! Also, what do you wish someone had told you on your first day leading a project?",
           "score": 22,
-          "explain_vi": "Câu hỏi mở rất hay cho người cố vấn. J-Hope thích được hỏi kiểu này.",
+          "explain_vi": "Câu hỏi mở rất hay: người ta thường chia sẻ bài học thật nhất khi được hỏi như vậy.",
           "next": "tip1"
         },
         {
           "text": "No thanks, I've read a book about it.",
           "score": 8,
-          "explain_vi": "Sách không biết Mara hay Bank. J-Hope thì biết.",
-          "better": "Absolutely, I'd love that. And thank you for the coffee! What's tip number one?",
+          "explain_vi": "Sách không biết Mara có mười hai câu hỏi nhanh mỗi ngày. J-Hope thì biết.",
+          "better": "I'd love that, thank you! What's tip number one?",
           "next": "tip1"
         },
         {
           "text": "Tips? I'm the PM now. I give the tips.",
           "score": 2,
-          "explain_vi": "Mới lên chức một ngày đã không cần ai chỉ bảo? J-Hope suýt làm rơi ly cà phê. 😳",
+          "explain_vi": "Ngày đầu đã kiêu với người từng là sếp của mình. Ly cà phê bỗng đá nhiều hơn sữa. 🧊",
+          "better": "I'd love that, thank you! What's tip number one?",
           "retry": true
         }
       ]
     },
     {
       "id": "tip1",
-      "npcLine": "J-Hope: \"Tip one, my rule of thumb: under-promise and over-deliver. If the team says four weeks, you don't tell Mara three. You tell her four, and you smile when it's three and a half. That's how you earn her trust.\"",
-      "npcLine_vi": "J-Hope: \"Bí kíp một, nguyên tắc của mình: hứa ít, làm nhiều. Nếu team nói bốn tuần, đừng nói với Mara là ba. Hãy nói bốn, rồi mỉm cười khi xong trong ba tuần rưỡi. Đó là cách lấy được lòng tin của cô ấy.\"",
-      "guide_vi": "Rule of thumb = nguyên tắc kinh nghiệm, không chính xác tuyệt đối nhưng hữu ích. Under-promise and over-deliver = hứa ít, làm nhiều hơn mong đợi. Earn someone's trust = giành được lòng tin của ai đó.",
+      "npcLine": "\"Tip one, my rule of thumb: under-promise, over-deliver. If the team says four weeks, you don't tell Mara three. You tell her four, and you smile when it's three and a half. Trust is like a sprint board: slow to build, very fast to set on fire.\"",
+      "npcLine_vi": "\"Bí kíp một, quy tắc kinh nghiệm của mình: hứa ít, làm nhiều. Nếu team nói bốn tuần, đừng nói với Mara ba tuần. Nói bốn tuần, rồi mỉm cười khi xong trong ba tuần rưỡi. Niềm tin giống cái sprint board: xây thì chậm, mà cháy thì rất nhanh.\"",
+      "guide_vi": "Earn trust = giành được niềm tin bằng hành động. Pushback = sự phản đối, đẩy ngược lại một yêu cầu một cách có lý lẽ.",
       "choices": [
         {
-          "text": "That makes sense. So I protect the team's estimate, and any time we save becomes good news instead of a broken promise.",
+          "text": "That makes sense. I protect the team's estimate, and any time we save becomes good news instead of a broken promise.",
           "score": 25,
-          "explain_vi": "Hiểu đúng tinh thần: bảo vệ ước lượng của team, và biến thời gian dư thành tin vui.",
+          "explain_vi": "Hiểu đúng bản chất: bảo vệ ước tính của team, biến thời gian dư thành tin tốt.",
           "next": "tip2"
         },
         {
-          "text": "What do I do when Bank wants a faster date than the team can give? Say no, or offer something smaller sooner?",
+          "text": "And when Bank wants a faster date than the team can give? How much pushback is too much?",
           "score": 22,
-          "explain_vi": "Áp dụng bí kíp vào tình huống thật sắp xảy ra. Câu hỏi rất thực tế.",
+          "explain_vi": "Hỏi đúng tình huống khó nhất của PM: kẹt giữa sếp và team.",
           "next": "tip2"
         },
         {
           "text": "So I should just add a few weeks to everything?",
           "score": 8,
-          "explain_vi": "Cộng thêm tuần vào mọi thứ là độn ước lượng, khách hàng sẽ sớm nhận ra. Bí kíp là đừng hứa nhanh hơn team.",
-          "better": "So I protect the team's estimate, and any time we save becomes good news instead of a broken promise.",
+          "explain_vi": "Đó là \"độn\" thời gian, không phải hứa ít làm nhiều. Bank sẽ phát hiện ngay.",
+          "better": "So I protect the team's estimate, and any time we save becomes good news.",
           "next": "tip2"
         }
       ]
     },
     {
       "id": "tip2",
-      "npcLine": "J-Hope sips loudly. \"Tip two: pick your battles. Mara will ask for twelve things a day. Fight for the three that threaten the date. Smile at the other nine.\" The ice in his cup rattles like applause.",
-      "npcLine_vi": "J-Hope hút một ngụm rõ to. \"Bí kíp hai: chọn trận mà đánh. Mara sẽ xin mười hai thứ mỗi ngày. Hãy đấu tranh cho ba thứ đe dọa ngày ra mắt. Mỉm cười với chín thứ còn lại.\" Đá trong ly anh ấy lắc lách cách như tiếng vỗ tay.",
-      "guide_vi": "Pick your battles = chọn trận mà đánh, chỉ tranh luận về những việc thật sự quan trọng.",
+      "npcLine": "J-Hope sips loudly. \"Tip two: pick your battles. Mara will ask for twelve things a day. Push back on the three that threaten the date. Smile at the other nine. Bank only gets pushback with a number attached. Never an adjective.\"",
+      "npcLine_vi": "J-Hope hút một ngụm thật to. \"Bí kíp hai: chọn trận mà đánh. Mỗi ngày Mara sẽ xin mười hai thứ. Phản đối ba thứ đe doạ ngày ra mắt. Mỉm cười với chín thứ còn lại. Còn với Bank, chỉ phản đối khi có con số đi kèm. Không bao giờ bằng tính từ.\"",
+      "guide_vi": "Pick your battles = chọn trận mà đánh, chỉ tranh luận những việc thật sự quan trọng.",
       "choices": [
         {
-          "text": "Got it. Not every request deserves a debate. I'll save my 'no' for anything that touches scope, budget or the launch date.",
+          "text": "Got it. Not every request deserves a debate. I'll save my pushback for scope, budget or the launch date, and bring numbers when I do.",
           "score": 25,
-          "explain_vi": "Biến bí kíp thành quy tắc cụ thể của riêng mình. J-Hope gật đầu tự hào.",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tóm tắt bài học bằng lời của mình và biến nó thành nguyên tắc hành động. J-Hope rất hài lòng.",
           "next": "end"
         },
         {
           "text": "How do you tell, in the moment, which three matter? Is there a quick test you use?",
           "score": 22,
-          "explain_vi": "Hỏi cách áp dụng trong thực tế. Người học giỏi luôn hỏi \"làm thế nào\".",
+          "explain_vi": "Hỏi cách áp dụng thực tế. Rất ham học.",
           "next": "end"
         },
         {
           "text": "I'll fight all twelve. I'm very motivated.",
           "score": 8,
-          "explain_vi": "Đấu cả mười hai trận mỗi ngày thì đến thứ Tư bạn và Mara sẽ không còn nói chuyện với nhau.",
-          "better": "Got it. Not every request deserves a debate. I'll save my 'no' for scope, budget or the launch date.",
+          "explain_vi": "Đến chiều là hết năng lượng, còn Mara mới hỏi đến câu thứ năm.",
+          "better": "Not every request deserves a debate. I'll save my pushback for scope, budget or the launch date.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "J-Hope: \"Tip three, the secret one: always be friends with the coffee stall lady. She hears everything before Bank does.\" He winks at her through the window. She waves back with a ladle. \"Now go. Your charter is waiting, and so is Mara's twelfth quick question.\"",
-      "npcLine_vi": "J-Hope: \"Bí kíp ba, bí mật nhất: luôn làm thân với cô bán cà phê. Cô ấy nghe được mọi chuyện trước cả anh Bank.\" Anh ấy nháy mắt với cô qua cửa sổ. Cô vẫy lại bằng cái muôi. \"Giờ đi đi. Hiến chương đang chờ, và câu hỏi nhanh thứ mười hai của Mara cũng vậy.\"",
+      "npcLine": "J-Hope: \"Tip three, the secret one: always be friends with the coffee lady. She hears everything before Bank does.\" He waves through the window. She waves back with a ladle. \"She told me about your promotion on Friday. Bank told me on Monday.\"",
+      "npcLine_vi": "J-Hope: \"Bí kíp ba, bí mật nhất: luôn làm bạn với cô bán cà phê. Cô ấy nghe mọi chuyện trước cả anh Bank.\" Anh ấy vẫy tay qua cửa sổ. Cô ấy vẫy lại bằng cái muôi. \"Cô ấy kể cho mình chuyện bạn được thăng chức từ thứ Sáu. Anh Bank kể vào thứ Hai.\"",
       "end": true
     }
   ]

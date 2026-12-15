@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Move a design review",
-  "title_vi": "Dời lịch buổi review thiết kế",
+  "title": "Move the design review (again)",
+  "title_vi": "Dời buổi design review (lần nữa)",
   "npc": "linh",
   "location": "open_space",
   "requires": [
@@ -21,87 +21,129 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi! 👋 The client call ran long, and RM broke the TV, so my afternoon is chaos. Can we move our profile page review from 4 p.m. today to tomorrow? I have two time slots: 10 a.m. or 3 p.m.",
-      "npcLine_vi": "Chào! 👋 Cuộc gọi khách hàng kéo dài, RM lại làm hỏng TV, nên buổi chiều của mình loạn hết. Mình dời buổi review trang hồ sơ từ 4 giờ chiều nay sang mai được không? Mình có hai khung giờ: 10 giờ sáng hoặc 3 giờ chiều.",
-      "guide_vi": "\"Works for me\" = giờ đó tôi được. Khi dời lịch: chọn một khung giờ rõ ràng, đề nghị chuẩn bị thêm gì.",
+      "npcLine": "hey 🎨 the client call ran late, and my design review for the profile page was at 2:30. i missed my own meeting 🙃 can we move it to 4 p.m. today?",
+      "npcLine_vi": "này 🎨 cuộc gọi khách hàng bị kéo dài, mà buổi design review trang hồ sơ của mình lúc 2:30. Mình lỡ luôn cuộc họp của chính mình 🙃 mình dời sang 4 giờ chiều nay được không?",
+      "guide_vi": "Move a meeting = dời cuộc họp. 💬 \"works for me\" = \"giờ đó mình được\". Trước khi đồng ý, nghĩ xem ai khác cũng cần có mặt.",
       "choices": [
         {
-          "text": "No problem! 10 a.m. works for me. Should I bring the photo upload notes from the client call?",
+          "text": "4 p.m. works for me! but Jimin builds the UI, so he should be there too. let me check his calendar",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Chọn giờ rõ ràng và chủ động chuẩn bị. Linh rất vui.",
+          "explain_vi": "Trả lời ngay cho mình, và nghĩ tới người quan trọng khác. Rất chu đáo.",
           "next": "jimin"
         },
         {
-          "text": "Okay, any time.",
-          "score": 10,
-          "explain_vi": "Dễ tính, nhưng Linh vẫn phải hỏi lại. Hãy chọn một khung giờ.",
-          "better": "No problem! 10 a.m. works for me.",
-          "next": "pick"
-        },
-        {
-          "text": "Again? This is the third time.",
-          "score": 4,
-          "explain_vi": "Có thể bạn đúng, nhưng phàn nàn không giúp lịch tốt hơn. 😅",
-          "better": "No problem! 10 a.m. works for me.",
-          "retry": true
+          "text": "works for me 👍",
+          "score": 12,
+          "explain_vi": "Ổn cho bạn, nhưng còn Jimin, người làm giao diện thì sao?",
+          "better": "4 p.m. works for me! but Jimin should be there too. let me check his calendar",
+          "next": "forgot"
         }
       ]
     },
     {
-      "id": "pick",
-      "npcLine": "\"Any time\" is very kind, but my calendar needs a real answer 😅 10 or 3?",
-      "npcLine_vi": "\"Giờ nào cũng được\" thì tốt bụng thật, nhưng lịch của mình cần một câu trả lời thật 😅 10 giờ hay 3 giờ?",
+      "id": "forgot",
+      "npcLine": "great, sending the invite! ...oh wait. Jimin just replied to the invite: \"Declined. Dentist at 4. My tooth is 1 pixel off.\" 🦷",
+      "npcLine_vi": "tuyệt, đang gửi lời mời! ...ơ khoan. Jimin vừa trả lời lời mời: \"Từ chối. 4 giờ đi nha sĩ. Răng mình lệch 1 pixel.\" 🦷",
+      "guide_vi": "Quên kiểm tra lịch người khác thì phải tìm giờ mới. Không sao, đề xuất giải pháp.",
       "choices": [
         {
-          "text": "Sorry! 10 a.m. works for me. See you then!",
+          "text": "oops, my bad, i should check Jimin first. let's find a time that works for all three of us",
           "score": 22,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Rõ ràng và thân thiện.",
+          "explain_vi": "Nhận sai nhẹ nhàng và chuyển ngay sang tìm giải pháp. Tốt.",
           "next": "jimin"
         },
         {
-          "text": "You choose.",
-          "score": 6,
-          "explain_vi": "Linh đã cho bạn chọn rồi mà! 😅",
-          "better": "Sorry! 10 a.m. works for me.",
+          "text": "we can do it without Jimin",
+          "score": 8,
+          "explain_vi": "Review thiết kế mà vắng người làm giao diện thì lại phải họp lần nữa.",
+          "better": "my bad, let's find a time that works for all three of us",
           "next": "jimin"
         }
       ]
     },
     {
       "id": "jimin",
-      "npcLine": "Great, 10 a.m. it is! 📅 One problem: Jimin has another meeting at 10, and he built the page. What should we do?",
-      "npcLine_vi": "Tuyệt, chốt 10 giờ! 📅 Có một vấn đề: Jimin có cuộc họp khác lúc 10 giờ, mà cậu ấy là người làm trang này. Mình nên làm gì?",
-      "guide_vi": "Tìm giải pháp để người quan trọng vẫn tham gia được (một phần thời gian, hoặc gửi ghi chú sau).",
+      "npcLine": "ok so Jimin is free tomorrow morning only. but tomorrow 10:00 is the sprint review, and after lunch everyone is in the retro 😩",
+      "npcLine_vi": "ok vậy Jimin chỉ rảnh sáng mai. Nhưng 10 giờ sáng mai là sprint review, còn sau bữa trưa thì ai cũng dự retro 😩",
+      "guide_vi": "Đề xuất một khung giờ cụ thể, có thời lượng, tránh các cuộc họp đã có.",
       "choices": [
         {
-          "text": "Let's ask Jimin to join for the first 15 minutes, and I'll share the notes with him after.",
+          "text": "how about 9:30 to 10:00, right after stand-up? 30 minutes is enough if we only review the profile page",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Linh hoạt và đảm bảo không ai bị bỏ lại. Rất chu đáo!",
+          "explain_vi": "Giờ cụ thể, thời lượng rõ, có lý do vì sao đủ. Linh thở phào.",
+          "next": "room"
+        },
+        {
+          "text": "maybe next week?",
+          "score": 10,
+          "explain_vi": "Sprint kết thúc mai rồi, để tuần sau là trễ. Hãy tìm khung giờ gần hơn.",
+          "better": "how about 9:30 to 10:00 tomorrow, right after stand-up? 30 minutes is enough",
+          "next": "room"
+        }
+      ]
+    },
+    {
+      "id": "room",
+      "npcLine": "9:30 works for Jimin 🙌 but the meeting room is booked. 9:00 to 11:00: \"Interviews, HR\". Jin booked it. with a 🌸 emoji",
+      "npcLine_vi": "9:30 Jimin được 🙌 nhưng phòng họp đã có người đặt. 9:00 tới 11:00: \"Phỏng vấn, HR\". Jin đặt. Kèm emoji 🌸",
+      "guide_vi": "Bất ngờ thường gặp: có giờ nhưng hết phòng. Đề xuất phương án khác hợp lý (họp online, góc khác).",
+      "choices": [
+        {
+          "text": "no problem, let's do it on Google Meet. we can each stay at our desks and share Figma. i'll update the invite now",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Giải pháp thực tế, nhận luôn việc cập nhật lời mời. Gọn gàng.",
+          "next": "prep"
+        },
+        {
+          "text": "can you ask Jin to move the interviews?",
+          "score": 6,
+          "explain_vi": "Ứng viên đã được hẹn rồi. Dời phỏng vấn vì một buổi review 30 phút là không hợp lý.",
+          "better": "no problem, let's do it on Google Meet and share Figma. i'll update the invite now",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "prep",
+      "npcLine": "perfect. last thing: it's only 30 minutes now, and last time we spent 20 of them choosing a font 😅 how do we make it short?",
+      "npcLine_vi": "hoàn hảo. Việc cuối: giờ chỉ còn 30 phút, mà lần trước tụi mình mất 20 phút chỉ để chọn font 😅 làm sao cho ngắn gọn?",
+      "guide_vi": "Cuộc họp ngắn cần chuẩn bị: gửi tài liệu trước, nêu rõ cần quyết định gì.",
+      "choices": [
+        {
+          "text": "let's send the Figma link tonight with 3 questions we need answers to. then we use the 30 minutes for decisions, not fonts",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Gửi trước + mục tiêu rõ ràng = cuộc họp ngắn mà hiệu quả.",
           "next": "end"
         },
         {
-          "text": "We can do it without him.",
-          "score": 10,
-          "explain_vi": "Được, nhưng người làm trang không có mặt thì dễ thiếu thông tin.",
-          "better": "Let's ask Jimin to join for the first 15 minutes, and I'll share the notes with him after.",
+          "text": "let's just talk fast",
+          "score": 8,
+          "explain_vi": "Nói nhanh không làm cuộc họp hiệu quả hơn. Chuẩn bị trước mới giúp.",
+          "better": "let's send the Figma link tonight with 3 questions we need answers to",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Perfect, calendar updated! ✅ Now I have exactly one free hour this week. I'll use it to fix the button that users keep missing. It's 2 pixels too small. Jimin noticed. Of course Jimin noticed.",
-      "npcLine_vi": "Hoàn hảo, đã cập nhật lịch! ✅ Giờ mình có đúng một giờ rảnh trong tuần. Mình sẽ dùng nó để sửa cái nút mà người dùng cứ bấm trượt. Nó nhỏ hơn 2 pixel. Jimin phát hiện ra. Tất nhiên là Jimin phát hiện ra.",
-      "guide_vi": "Dời lịch: chọn khung giờ rõ ràng (\"10 a.m. works for me\"), và nghĩ tới những người liên quan.",
+      "npcLine": "invite updated ✅ Jimin accepted ✅ Jin reacted 🌸 to say thank you. Linh: \"you just moved a meeting in 4 messages. it took me 40 last time\"",
+      "npcLine_vi": "đã cập nhật lời mời ✅ Jimin chấp nhận ✅ Jin thả 🌸 để cảm ơn. Linh: \"bạn vừa dời một cuộc họp chỉ trong 4 tin nhắn. Lần trước mình mất 40 tin\"",
+      "guide_vi": "Dời cuộc họp: kiểm tra lịch người quan trọng → đề xuất giờ cụ thể và thời lượng → có phương án khi hết phòng → tự cập nhật lời mời.",
       "end": true
     }
   ]

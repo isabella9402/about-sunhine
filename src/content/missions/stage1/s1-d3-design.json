@@ -17,78 +17,89 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "You. The intern who fixed the login button. Come here. ...Relax, I don't bite. Everyone says I look scary. Quick question: what do you think of the color in this mockup? Be honest. I hate fake compliments.",
-      "npcLine_vi": "Này. Bạn thực tập sinh sửa nút đăng nhập ấy. Lại đây. ...Thả lỏng đi, anh không cắn đâu. Ai cũng bảo trông anh đáng sợ. Hỏi nhanh: bạn thấy màu trong mockup này thế nào? Nói thật nhé. Anh ghét nhất là khen cho có.",
-      "guide_vi": "Bank là CEO kiêm nhà sáng lập Sunshine Software. Nhìn mặt lạnh và nghiêm, nhưng thực ra rất hài hước và cực kỳ thẳng thắn. Bank muốn nghe ý kiến thật: bạn thấy chữ trắng trên nền vàng nhạt khó đọc. Góp ý thẳng nhưng khéo, kèm giải pháp. 💬 \"I don't bite\" = anh không cắn đâu (đừng sợ). \"fake compliments\" = lời khen giả.",
+      "npcLine": "You. The intern with the login typo. Come here. ...Relax, I don't bite before lunch. This is a mockup of our new homepage. I chose the colors myself. Be honest. I hate fake compliments.",
+      "npcLine_vi": "Bạn. Thực tập sinh sửa lỗi chính tả nút đăng nhập. Lại đây. ...Thả lỏng đi, trước giờ trưa anh không cắn đâu. Đây là mockup trang chủ mới. Anh tự chọn màu. Nói thật nhé. Anh ghét khen cho có.",
+      "guide_vi": "Bank là CEO: mặt lạnh nhưng thực ra rất hài hước và thẳng thắn. Mockup = bản thiết kế mẫu. Chữ trắng trên nền vàng nhạt rất khó đọc. Khen một điểm thật, rồi góp ý nhẹ nhàng. 💬 \"I don't bite\" = đừng sợ, tôi không cắn đâu.",
       "choices": [
         {
-          "text": "Honestly, it looks fresh! But the white text on the light yellow is a bit hard to read. Maybe a darker shade?",
+          "text": "Honestly, the layout looks clean. But the white text on light yellow is a bit hard to read.",
           "score": 25,
-          "rep": {
-            "boss": 3
-          },
-          "explain_vi": "Khen trước, góp ý sau, kèm đề xuất giải pháp. Đúng kiểu thẳng thắn mà Bank thích. \"a bit\" giúp lời góp ý nhẹ nhàng hơn, kể cả khi nói với sếp lớn.",
-          "next": "end"
-        },
-        {
-          "text": "It's ugly.",
-          "score": 0,
-          "explain_vi": "Thẳng nhưng phũ và không có giải pháp. Thẳng thắn khác với thô lỗ: góp ý cần cụ thể và tôn trọng công sức người khác.",
-          "better": "It looks fresh, but the text is a bit hard to read.",
-          "retry": true
+          "rep": { "boss": 3 },
+          "explain_vi": "Khen thật, góp ý cụ thể, \"a bit\" làm lời góp ý mềm hơn. Đúng kiểu thẳng thắn Bank thích.",
+          "next": "color"
         },
         {
           "text": "It's perfect!",
           "score": 10,
-          "explain_vi": "Bank đã nói rõ là ghét khen cho có, và bạn thấy chữ khó đọc. Nịnh sếp không giúp sản phẩm tốt hơn.",
-          "better": "It looks fresh! But the text is a bit hard to read.",
-          "next": "end"
+          "explain_vi": "Bank vừa nói ghét khen cho có, và chữ thì khó đọc thật. Nịnh sếp không giúp sản phẩm tốt hơn.",
+          "better": "The layout looks clean, but the white text on light yellow is a bit hard to read.",
+          "next": "color"
+        },
+        {
+          "text": "It's ugly.",
+          "score": 0,
+          "explain_vi": "Thẳng nhưng phũ và không cụ thể. Thẳng thắn khác với thô lỗ.",
+          "better": "The layout looks clean, but the text is a bit hard to read.",
+          "retry": true
         },
         {
           "text": "Honestly? The mockup is nice, but you're even better looking, Mr. Bank. 😉",
           "score": 0,
-          "explain_vi": "Tán tỉnh sếp ở công ty là không chuyên nghiệp, và câu này không trả lời câu hỏi về thiết kế. Hãy giữ góp ý tập trung vào công việc.",
-          "better": "It looks fresh, but the white text is a bit hard to read.",
+          "explain_vi": "Tán tỉnh sếp ở công ty là không chuyên nghiệp, và câu này không trả lời câu hỏi về thiết kế.",
+          "better": "The layout looks clean, but the white text is a bit hard to read.",
           "next": "flirt"
         }
       ]
     },
     {
       "id": "flirt",
-      "npcLine": "...Nice try. My calendar, my coffee and my heart are all managed by Copter. Fully booked, no open slots. Now, the color. Be honest.",
-      "npcLine_vi": "...Cố gắng đấy. Lịch làm việc, cà phê và trái tim của anh đều do Copter quản lý hết rồi. Kín lịch, không còn chỗ trống. Giờ thì nói về màu đi. Nói thật nhé.",
-      "guide_vi": "Bank từ chối thẳng và nhắc khéo rằng mình đã có người thương (Copter). Quay lại đúng câu hỏi: góp ý về màu chữ khó đọc, kèm giải pháp. 💬 \"Nice try\" = cố gắng đấy (nhưng không ăn thua). \"fully booked\" = kín lịch. \"open slot\" = khung giờ còn trống.",
+      "npcLine": "...Nice try. My calendar, my coffee and my heart are all managed by Copter. Fully booked. No open slots. Now, the colors. Be honest.",
+      "npcLine_vi": "...Cố gắng đấy. Lịch làm việc, cà phê và trái tim của anh đều do Copter quản lý hết rồi. Kín lịch. Không còn chỗ trống. Giờ thì nói về màu đi. Nói thật nhé.",
+      "guide_vi": "Bank từ chối thẳng, và nhắc khéo rằng mình đã có người thương. Quay lại câu hỏi: góp ý về màu chữ. 💬 \"Nice try\" = cố gắng đấy (nhưng không ăn thua). \"fully booked\" = kín lịch.",
       "choices": [
         {
-          "text": "Honestly, it looks fresh! But the white text on the light yellow is a bit hard to read. Maybe a darker shade?",
+          "text": "Sorry! Honestly, the layout looks clean. But the white text on light yellow is a bit hard to read.",
           "score": 25,
-          "rep": {
-            "boss": 3
-          },
-          "explain_vi": "Khen trước, góp ý sau, kèm đề xuất giải pháp. Đúng kiểu thẳng thắn mà Bank thích. \"a bit\" giúp lời góp ý nhẹ nhàng hơn, kể cả khi nói với sếp lớn.",
-          "next": "end"
+          "rep": { "boss": 2 },
+          "explain_vi": "Xin lỗi gọn rồi quay về đúng việc. Góp ý cụ thể, nhẹ nhàng.",
+          "next": "color"
         },
         {
-          "text": "It's ugly.",
+          "text": "It's perfect, like you!",
           "score": 0,
-          "explain_vi": "Thẳng nhưng phũ và không có giải pháp. Thẳng thắn khác với thô lỗ: góp ý cần cụ thể và tôn trọng công sức người khác.",
-          "better": "It looks fresh, but the text is a bit hard to read.",
+          "explain_vi": "Vẫn tiếp tục tán tỉnh và vẫn không trả lời câu hỏi. Quay lại chuyện thiết kế nhé.",
+          "better": "Sorry! The layout looks clean, but the text is a bit hard to read.",
           "retry": true
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "npcLine": "Hm. Hard to read. So what color, then? And don't say \"whatever you like\". Copter says that, and then he changes it anyway.",
+      "npcLine_vi": "Hừm. Khó đọc. Vậy màu gì? Và đừng nói \"anh thích gì cũng được\". Copter hay nói thế, rồi sau đó vẫn tự đổi.",
+      "guide_vi": "\"Contrast\" = độ tương phản giữa chữ và nền. Đề xuất một màu cụ thể và lý do.",
+      "choices": [
+        {
+          "text": "Maybe dark blue text? It has better contrast, and it still looks fresh.",
+          "score": 25,
+          "rep": { "boss": 2 },
+          "explain_vi": "Giải pháp cụ thể, có lý do (contrast), giữ được ý tưởng của sếp. Hoàn hảo.",
+          "next": "end"
         },
         {
-          "text": "It's perfect!",
-          "score": 10,
-          "explain_vi": "Bank đã nói rõ là ghét khen cho có, và bạn thấy chữ khó đọc. Nịnh sếp không giúp sản phẩm tốt hơn.",
-          "better": "It looks fresh! But the text is a bit hard to read.",
-          "next": "end"
+          "text": "Whatever you like.",
+          "score": 2,
+          "explain_vi": "Bank vừa dặn đừng nói câu này! 😅 Hãy đưa ra một màu cụ thể.",
+          "better": "Maybe dark blue text? It has better contrast.",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Good catch! I'll fix the contrast. See? Honest people get free coffee here.",
-      "npcLine_vi": "Phát hiện hay! Anh sẽ chỉnh độ tương phản. Thấy chưa? Ở đây người nói thật được cà phê miễn phí.",
-      "guide_vi": "\"Contrast\" là độ tương phản giữa chữ và nền, rất quan trọng để ai cũng đọc được (accessibility). 💬 \"good catch\" = phát hiện hay. \"free coffee\" = cà phê miễn phí.",
+      "npcLine": "Dark blue. Good. Linh said the same thing last week. Now I have to tell her she was right. Again. ...Take a cookie. You earned it.",
+      "npcLine_vi": "Xanh đậm. Được. Tuần trước Linh cũng nói y như vậy. Giờ anh phải nói với cô ấy là cô ấy đúng. Lại lần nữa. ...Lấy một cái bánh quy đi. Bạn xứng đáng.",
+      "guide_vi": "Bài học: góp ý thẳng nhưng khéo, kể cả với CEO: khen thật, chỉ ra vấn đề cụ thể, đề xuất giải pháp.",
       "end": true
     }
   ]

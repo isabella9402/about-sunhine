@@ -4,8 +4,8 @@
   "day": 10,
   "kind": "main",
   "type": "conversation",
-  "title": "Daily stand-up: the last day of the sprint",
-  "title_vi": "Daily stand-up: ngày cuối sprint",
+  "title": "Daily stand-up: the demo moves up",
+  "title_vi": "Daily stand-up: buổi demo bị dời lên sớm",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -17,111 +17,104 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning! Last day of the sprint! 🎉 Retro right after stand-up. V says the reset feature passed all his tests, and Barney the purple bug is fixed. Your turn!",
-      "npcLine_vi": "Chào buổi sáng! Ngày cuối sprint rồi! 🎉 Retro ngay sau stand-up. V nói tính năng reset đã qua hết test của cậu ấy, và bug tím Barney đã được sửa. Tới lượt bạn!",
-      "guide_vi": "Ngày cuối sprint: nói việc gì xong, việc gì còn dở, và đang chờ ai.",
+      "npcLine": "Good morning! Last daily stand-up of the sprint! 🏁 The sprint demo is at 3 p.m. Fresher, where is the reset password screen?",
+      "npcLine_vi": "Chào buổi sáng! Daily stand-up cuối cùng của sprint! 🏁 Buổi demo sprint lúc 3 giờ chiều. Fresher, màn hình đặt lại mật khẩu tới đâu rồi?",
+      "guide_vi": "In progress = đang làm. Ngày cuối sprint, hãy nói thật: phần nào xong, phần nào đang làm, khi nào xong.",
       "choices": [
         {
-          "text": "Yesterday I joined the client call and sent the recap. Today I'll finish the reset page. One blocker: I'm waiting for Jimin's code review.",
+          "text": "The screen and the API are done. The error messages are still in progress. I'll finish them by 1 p.m., before the demo.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Rõ ràng, có blocker cụ thể và nêu đúng người. Chuẩn!",
-          "next": "review"
+          "rep": { "team": 2 },
+          "explain_vi": "Rõ phần xong, phần đang làm, và mốc thời gian. Báo cáo trung thực, cụ thể.",
+          "next": "copter"
         },
         {
-          "text": "I'm almost done with everything.",
-          "score": 12,
-          "explain_vi": "\"Almost\" và \"everything\" quá mơ hồ cho ngày cuối sprint.",
-          "better": "Yesterday I sent the client recap. Today I'll finish the reset page. I'm waiting for Jimin's code review.",
-          "next": "almost"
+          "text": "It's 100% done!",
+          "score": 8,
+          "explain_vi": "Phần thông báo lỗi vẫn đang làm mà. Nói \"done\" khi chưa xong sẽ lộ ngay trong buổi demo.",
+          "better": "The screen and the API are done. The error messages are still in progress. I'll finish them by 1 p.m.",
+          "next": "honest"
+        }
+      ]
+    },
+    {
+      "id": "honest",
+      "npcLine": "V raises his hand: \"Bug Gerald's little brother is still open. The error message shows \\\"undefined\\\".\" J-Hope looks at you. 🙂",
+      "npcLine_vi": "V giơ tay: \"Em trai của bug Gerald vẫn đang mở. Thông báo lỗi hiện chữ \\\"undefined\\\".\" J-Hope nhìn bạn. 🙂",
+      "guide_vi": "Bị QA \"sửa lưng\". Nhận ngay và đưa trạng thái thật.",
+      "choices": [
+        {
+          "text": "You're right, sorry. The error messages are still in progress. I'll fix that bug by 1 p.m.",
+          "score": 22,
+          "rep": { "team": 1 },
+          "explain_vi": "Nhận nhanh, sửa thông tin, có mốc thời gian. Tốt.",
+          "next": "copter"
         },
         {
-          "text": "Today I'm just here for the retro snacks.",
+          "text": "\"undefined\" is a kind of message.",
           "score": 4,
-          "explain_vi": "Đồ ăn retro ngon thật, nhưng hãy cập nhật công việc trước. 🍪",
-          "better": "Yesterday I sent the client recap. Today I'll finish the reset page.",
+          "explain_vi": "Người dùng sẽ không đồng ý đâu. 😄",
+          "better": "You're right. The error messages are still in progress. I'll fix that bug by 1 p.m.",
           "retry": true
         }
       ]
     },
     {
-      "id": "almost",
-      "npcLine": "Almost? 😄 What's still open, exactly?",
-      "npcLine_vi": "Gần xong? 😄 Chính xác thì còn gì đang dở?",
+      "id": "copter",
+      "npcLine": "Knock knock. Copter opens the door: \"Sorry to interrupt. Mr. Bank has a flight at 2 p.m. He asks to move the sprint demo to 11 a.m. I checked his calendar twice. 11 is the only time.\"",
+      "npcLine_vi": "Cốc cốc. Copter mở cửa: \"Xin lỗi đã làm gián đoạn. Anh Bank có chuyến bay lúc 2 giờ chiều. Anh ấy muốn dời buổi demo sprint lên 11 giờ sáng. Tôi đã kiểm tra lịch anh ấy hai lần. 11 giờ là giờ duy nhất.\"",
+      "guide_vi": "Bị ngắt ngang: buổi demo bị dời sớm 4 tiếng! Việc của bạn chưa xong. Đừng hứa liều, đừng hoảng: đề xuất demo phần đã xong và nói rõ phần còn lại.",
       "choices": [
         {
-          "text": "The reset page is done, but it's waiting for Jimin's code review.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Cụ thể và rõ đang chờ gì. Tốt.",
-          "next": "review"
-        },
-        {
-          "text": "Some small things.",
-          "score": 6,
-          "explain_vi": "Vẫn chưa nói được việc gì. Hãy nêu tên việc.",
-          "better": "The reset page is done, but it's waiting for Jimin's code review.",
-          "next": "review"
-        }
-      ]
-    },
-    {
-      "id": "review",
-      "npcLine": "Jimin says: \"I'll review it by 11!\" Great. Now, the profile photo ticket isn't finished. Should we carry it over to the next sprint?",
-      "npcLine_vi": "Jimin nói: \"Mình sẽ review trước 11 giờ!\" Tuyệt. Giờ, ticket ảnh hồ sơ chưa xong. Ta có nên chuyển nó sang sprint sau không?",
-      "guide_vi": "\"Carry over\" = chuyển việc chưa xong sang sprint sau. Trung thực tốt hơn là cố làm vội.",
-      "choices": [
-        {
-          "text": "Yes, let's carry it over. It's still in progress, and we can't finish it well today.",
+          "text": "11 is tight for me. I can demo the screen and the API, which are done, and say the error messages will be ready by 1 p.m. Is that okay?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Thật thà về tiến độ và ưu tiên chất lượng. Tech lead rất thích.",
-          "next": "ramble"
+          "rep": { "team": 2, "boss": 2 },
+          "explain_vi": "Thành thật về rủi ro, đưa phương án cụ thể. Copter sẽ chuyển nguyên văn, và đó là điều tốt.",
+          "next": "jhope"
         },
         {
-          "text": "No, I'll stay late tonight and finish it.",
+          "text": "No problem, I'll finish everything by 11!",
           "score": 10,
-          "explain_vi": "Tinh thần đáng khen, nhưng làm vội tối thứ Sáu dễ sinh bug. Hãy chuyển sang sprint sau.",
-          "better": "Yes, let's carry it over. It's still in progress, and we can't finish it well today.",
-          "next": "ramble"
+          "explain_vi": "Hứa trong áp lực, rồi code vội trước mặt CEO. Rủi ro cao. Hãy demo phần đã xong.",
+          "better": "11 is tight. I can demo the screen and the API, and say the error messages will be ready by 1 p.m.",
+          "next": "jhope"
+        },
+        {
+          "text": "Can Mr. Bank take a later flight?",
+          "score": 4,
+          "explain_vi": "Copter đã kiểm tra hai lần rồi. CEO không đổi chuyến bay vì một màn hình reset. 😅",
+          "better": "11 is tight. I can demo the screen and the API, which are done.",
+          "retry": true
         }
       ]
     },
     {
-      "id": "ramble",
-      "npcLine": "Okay! Uh-oh. Tomás started a story about how he broke the coffee machine. We're at minute 3 of the story. The machine is still not in it. What do you do?",
-      "npcLine_vi": "Được rồi! Ối. Tomás bắt đầu kể chuyện anh ấy làm hỏng máy pha cà phê thế nào. Đã tới phút thứ 3 của câu chuyện. Cái máy vẫn chưa xuất hiện. Bạn làm gì?",
-      "guide_vi": "Khi ai đó nói lan man trong stand-up: khen nhẹ, rồi hẹn nghe tiếp sau.",
+      "id": "jhope",
+      "npcLine": "Copter writes it down, word by word. J-Hope: \"Good call. Showing a working thing beats promising a perfect thing.\" Copter: \"I will tell Mr. Bank exactly that. I cannot tell him anything else.\"",
+      "npcLine_vi": "Copter ghi lại, từng chữ một. J-Hope: \"Quyết định đúng. Trình bày thứ chạy được tốt hơn hứa thứ hoàn hảo.\" Copter: \"Tôi sẽ nói với anh Bank đúng như vậy. Tôi không thể nói gì khác.\"",
+      "guide_vi": "Kết thúc stand-up: xác nhận lại kế hoạch của bạn trong một câu.",
       "choices": [
         {
-          "text": "Tomás, great story! Can we hear the rest at the retro? We're almost out of time.",
+          "text": "Thanks! So: demo at 11 with the screen and API, error messages by 1 p.m., and I'll tell V when it's ready to test.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Vui vẻ mà vẫn giữ buổi họp đúng giờ. Rất khéo!",
+          "rep": { "team": 2 },
+          "explain_vi": "Tóm tắt kế hoạch rõ ràng, có cả bước bàn giao cho QA. Kết thúc gọn.",
           "next": "end"
         },
         {
-          "text": "So does the coffee machine work now?",
-          "score": 10,
-          "explain_vi": "Câu hỏi này làm câu chuyện dài thêm 5 phút. 😅",
-          "better": "Tomás, great story! Can we hear the rest at the retro?",
+          "text": "Okay, I'm nervous now.",
+          "score": 12,
+          "explain_vi": "Thật lòng, ai cũng hiểu. Nhưng nói lại kế hoạch sẽ giúp bạn (và team) tự tin hơn.",
+          "better": "So: demo at 11 with the screen and API, error messages by 1 p.m.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Ha! Perfect wrap-up. Stand-up done! See you in the retro. Bring ideas. And Tomás, bring the end of your story.",
-      "npcLine_vi": "Ha! Kết thúc hoàn hảo. Stand-up xong! Gặp lại ở retro. Mang theo ý tưởng nhé. Còn Tomás, mang theo đoạn kết câu chuyện của anh.",
-      "guide_vi": "\"Wrap up\" = kết thúc, tóm gọn lại. Stand-up ngày cuối sprint: việc xong, việc dở (carry over), blocker.",
+      "npcLine": "J-Hope: \"Stand-up done in 11 minutes, and we moved a demo. Hope is my strategy. Today, the strategy was you.\" 😄",
+      "npcLine_vi": "J-Hope: \"Stand-up xong trong 11 phút, mà còn dời được cả buổi demo. Hy vọng là chiến lược của mình. Hôm nay, chiến lược là bạn.\" 😄",
+      "guide_vi": "Ngày cuối sprint: báo cáo trung thực (done / in progress), khi kế hoạch thay đổi thì đưa phương án cụ thể thay vì hứa liều.",
       "end": true
     }
   ]

@@ -6,8 +6,8 @@
   "type": "conversation",
   "channel": "email",
   "subject": "Bank's architecture briefing: new time?",
-  "title": "The CEO meeting moves",
-  "title_vi": "Cuộc họp với CEO bị dời lịch",
+  "title": "The CEO meeting moves (twice)",
+  "title_vi": "Cuộc họp với CEO bị dời (hai lần)",
   "npc": "copter",
   "location": "ceo_office",
   "requires": [
@@ -23,100 +23,129 @@
     {
       "id": "start",
       "npcLine": "Hi,\nP'Bank's architecture briefing with you is on Thursday at 3 p.m. Unfortunately, there's now a scheduling conflict with a call with investors. I can't lie: the investors are more important. Sorry.\nCould we bring it forward to Wednesday at 10, or move it to Friday at 4?\nBest regards,\nCopter",
-      "npcLine_vi": "Chào bạn,\nBuổi trình bày kiến trúc của bạn với P'Bank đang vào thứ Năm lúc 3 giờ chiều. Tiếc là giờ bị trùng lịch với một cuộc gọi với nhà đầu tư. Mình không biết nói dối: nhà đầu tư quan trọng hơn. Xin lỗi nhé.\nMình dời lên sớm hơn vào thứ Tư lúc 10 giờ, hoặc chuyển sang thứ Sáu lúc 4 giờ được không?\nTrân trọng,\nCopter",
-      "guide_vi": "Scheduling conflict = trùng lịch. Bring forward = dời lên sớm hơn. Khi được đưa hai lựa chọn, hãy chọn rõ một cái.",
+      "npcLine_vi": "Chào bạn,\nBuổi trình bày kiến trúc của bạn với anh Bank đang là 3 giờ chiều thứ Năm. Tiếc là giờ bị trùng lịch với một cuộc gọi với nhà đầu tư. Tôi không nói dối được: nhà đầu tư quan trọng hơn. Xin lỗi.\nMình có thể dời sớm lên 10 giờ thứ Tư, hoặc chuyển sang 4 giờ chiều thứ Sáu không?\nTrân trọng,\nCopter",
+      "guide_vi": "\"Scheduling conflict\" = trùng lịch. \"Bring forward\" = dời lên sớm hơn. Chọn một giờ rõ ràng, hoặc nói lý do nếu không được.",
       "choices": [
         {
           "text": "Hi Copter,\nNo problem. Wednesday at 10 works well for me. Should I send P'Bank a short summary before the meeting?\nBest regards",
           "score": 25,
-          "explain_vi": "Chọn ngay một phương án, và chủ động đề nghị gửi tóm tắt trước. Trợ lý nào cũng quý người như vậy.",
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Chọn giờ rõ ràng và chủ động đề nghị gửi tóm tắt trước.",
           "next": "summary"
         },
         {
           "text": "Hi Copter,\nI'm in a kick-off on Wednesday morning. Could we do Friday at 4? I'll keep it short, so he can leave on time.\nBest regards",
           "score": 22,
-          "explain_vi": "Cũng tốt: nói rõ lý do không chọn thứ Tư, chọn phương án còn lại, và hứa giữ buổi họp ngắn.",
+          "explain_vi": "Nói lý do và chọn phương án còn lại, còn nghĩ cho lịch của Bank.",
           "next": "friday"
-        },
-        {
-          "text": "Hi Copter,\nAny time is fine, I guess.\nBest regards",
-          "score": 8,
-          "explain_vi": "Copter đã đưa hai lựa chọn, hãy chọn một. Trả lời mơ hồ làm người sắp lịch phải hỏi lại.",
-          "better": "Hi Copter,\nNo problem. Wednesday at 10 works for me.\nBest regards",
-          "next": "summary"
         },
         {
           "text": "Hi Copter,\nCan the investors move instead?\nBest regards",
           "score": 2,
-          "explain_vi": "Copter đọc email này hai lần. Rồi lưu vào thư mục \"Những câu hỏi dũng cảm\".",
+          "explain_vi": "Copter đã nói rõ: nhà đầu tư quan trọng hơn. Và Copter không nói dối. 😅",
+          "better": "Hi Copter,\nNo problem. Wednesday at 10 works well for me.\nBest regards",
           "retry": true
         }
       ]
     },
     {
       "id": "summary",
-      "npcLine": "Hi,\nYes, please. One page. P'Bank reads one page. Page two makes him sad.\nAlso, small thing: he asked if you could explain \"the cloud\" in one sentence. He says it's for the investors. I think it's for him.\nCopter",
-      "npcLine_vi": "Chào bạn,\nCó, làm ơn. Một trang thôi. P'Bank đọc một trang. Trang thứ hai làm anh ấy buồn.\nCòn một chuyện nhỏ: anh ấy hỏi bạn có thể giải thích \"đám mây\" trong một câu không. Anh ấy nói là cho nhà đầu tư. Mình nghĩ là cho anh ấy.\nCopter",
-      "guide_vi": "Giải thích khái niệm kỹ thuật cho người không làm kỹ thuật: một câu, không thuật ngữ, dùng hình ảnh đời thường.",
+      "npcLine": "Hi,\nWednesday at 10, booked. A summary, yes, please. One page. P'Bank reads one page. Page two makes him sad.\nSmall thing: he asked if you could explain \"the cloud\" in one sentence. He says it's for the investors. I can't lie: I think it's for him.\nCopter",
+      "npcLine_vi": "Chào bạn,\n10 giờ thứ Tư, đã đặt. Bản tóm tắt thì có, làm ơn. Một trang thôi. Anh Bank đọc một trang. Trang hai làm anh ấy buồn.\nChuyện nhỏ: anh ấy hỏi bạn có thể giải thích \"đám mây\" (cloud) trong một câu không. Anh ấy nói là để nói với nhà đầu tư. Tôi không nói dối được: tôi nghĩ là cho chính anh ấy.\nCopter",
+      "guide_vi": "Giải thích \"the cloud\" trong một câu, không thuật ngữ. Sếp không chuyên kỹ thuật cần hình ảnh dễ hiểu (thuê thay vì mua).",
       "choices": [
         {
-          "text": "Hi Copter,\nOf course. \"The cloud means we rent servers from a big company, so we don't have to buy and fix our own.\" I'll put that at the top of the summary.\nBest regards",
+          "text": "Hi Copter,\nOf course: \"The cloud means we rent servers from a big company, so we don't have to buy and fix our own.\" I'll put it at the top of the summary.\nBest regards",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Một câu, không thuật ngữ, ai cũng hiểu. Giải thích kỹ thuật cho người không làm kỹ thuật là kỹ năng rất quý.",
-          "next": "end"
+          "explain_vi": "Một câu, không thuật ngữ, có hình ảnh thuê/mua dễ hiểu. Bank sẽ nhớ được.",
+          "next": "moved"
         },
         {
-          "text": "Hi Copter,\nThe cloud is complicated. I'll explain it in the meeting.\nBest regards",
+          "text": "Hi Copter,\nThe cloud is a bit complicated. I'll explain it in the meeting.\nBest regards",
           "score": 10,
-          "explain_vi": "P'Bank muốn một câu, trước buổi họp. Hãy thử giải thích thật đơn giản.",
-          "better": "Hi Copter,\nThe cloud means we rent servers from a big company, so we don't have to buy our own.\nBest regards",
-          "next": "end"
+          "explain_vi": "Bank muốn một câu, trước buổi họp. Thử giải thích bằng hình ảnh đơn giản.",
+          "better": "Hi Copter,\nOf course: \"The cloud means we rent servers from a big company, so we don't have to buy our own.\"\nBest regards",
+          "next": "moved"
         },
         {
           "text": "Hi Copter,\nThe cloud is where the rain comes from.\nBest regards",
           "score": 2,
-          "explain_vi": "Đúng về mặt khí tượng. Copter không biết nói dối, nên sẽ đọc nguyên văn câu này cho P'Bank.",
+          "explain_vi": "Copter sẽ đọc nguyên văn câu này cho Bank. Copter không biết nói dối. 😬",
+          "better": "Hi Copter,\nOf course: \"The cloud means we rent servers from a big company, so we don't have to buy our own.\"\nBest regards",
           "retry": true
         }
       ]
     },
     {
       "id": "friday",
-      "npcLine": "Hi,\nFriday at 4 is booked. P'Bank likes short Friday meetings. He leaves at 4:30 for \"a working dinner\". I make the reservation every week.\nOne small thing: he asked if you could explain \"the cloud\" in one sentence. He says it's for the investors. I think it's for him.\nCopter",
-      "npcLine_vi": "Chào bạn,\nĐã đặt thứ Sáu lúc 4 giờ. P'Bank thích họp ngắn vào thứ Sáu. Anh ấy về lúc 4 rưỡi để đi \"ăn tối công việc\". Tuần nào mình cũng đặt bàn.\nCòn một chuyện nhỏ: anh ấy hỏi bạn có thể giải thích \"đám mây\" trong một câu không. Anh ấy nói là cho nhà đầu tư. Mình nghĩ là cho anh ấy.\nCopter",
-      "guide_vi": "Giải thích khái niệm kỹ thuật cho người không làm kỹ thuật: một câu, không thuật ngữ, dùng hình ảnh đời thường.",
+      "npcLine": "Hi,\nFriday at 4, booked. P'Bank likes short Friday meetings. He leaves at 4:30 for \"a working dinner\". I make the reservation every week. I've checked the restaurant twice.\nSmall thing: he asked if you could explain \"the cloud\" in one sentence. He says it's for the investors. I can't lie: I think it's for him.\nCopter",
+      "npcLine_vi": "Chào bạn,\n4 giờ thứ Sáu, đã đặt. Anh Bank thích họp ngắn vào thứ Sáu. Anh ấy về lúc 4:30 để đi \"ăn tối công việc\". Tuần nào tôi cũng đặt bàn. Tôi đã kiểm tra nhà hàng hai lần.\nChuyện nhỏ: anh ấy hỏi bạn có thể giải thích \"đám mây\" (cloud) trong một câu không. Anh ấy nói là để nói với nhà đầu tư. Tôi không nói dối được: tôi nghĩ là cho chính anh ấy.\nCopter",
+      "guide_vi": "Giải thích \"the cloud\" trong một câu, không thuật ngữ. Sếp không chuyên kỹ thuật cần hình ảnh dễ hiểu (thuê thay vì mua).",
       "choices": [
         {
-          "text": "Hi Copter,\nOf course. \"The cloud means we rent servers from a big company, so we don't have to buy and fix our own.\" I'll put that at the top of the summary.\nBest regards",
+          "text": "Hi Copter,\nOf course: \"The cloud means we rent servers from a big company, so we don't have to buy and fix our own.\" I'll put it at the top of the summary.\nBest regards",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Một câu, không thuật ngữ, ai cũng hiểu. Giải thích kỹ thuật cho người không làm kỹ thuật là kỹ năng rất quý.",
-          "next": "end"
+          "explain_vi": "Một câu, không thuật ngữ, có hình ảnh thuê/mua dễ hiểu. Bank sẽ nhớ được.",
+          "next": "moved"
         },
         {
-          "text": "Hi Copter,\nThe cloud is complicated. I'll explain it in the meeting.\nBest regards",
+          "text": "Hi Copter,\nThe cloud is a bit complicated. I'll explain it in the meeting.\nBest regards",
           "score": 10,
-          "explain_vi": "P'Bank muốn một câu, trước buổi họp. Hãy thử giải thích thật đơn giản.",
-          "better": "Hi Copter,\nThe cloud means we rent servers from a big company, so we don't have to buy our own.\nBest regards",
-          "next": "end"
+          "explain_vi": "Bank muốn một câu, trước buổi họp. Thử giải thích bằng hình ảnh đơn giản.",
+          "better": "Hi Copter,\nOf course: \"The cloud means we rent servers from a big company, so we don't have to buy our own.\"\nBest regards",
+          "next": "moved"
         },
         {
           "text": "Hi Copter,\nThe cloud is where the rain comes from.\nBest regards",
           "score": 2,
-          "explain_vi": "Đúng về mặt khí tượng. Copter không biết nói dối, nên sẽ đọc nguyên văn câu này cho P'Bank.",
+          "explain_vi": "Copter sẽ đọc nguyên văn câu này cho Bank. Copter không biết nói dối. 😬",
+          "better": "Hi Copter,\nOf course: \"The cloud means we rent servers from a big company, so we don't have to buy our own.\"\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "moved",
+      "npcLine": "Hi,\nThank you. I'm embarrassed: the investors just moved their call again. Into your new slot. I checked twice. The original time, Thursday at 3, is free again. Would that still work?\nCopter",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn. Tôi ngại quá: nhà đầu tư vừa dời cuộc gọi lần nữa. Vào đúng giờ mới của bạn. Tôi đã kiểm tra hai lần. Giờ ban đầu, 3 giờ chiều thứ Năm, giờ lại trống. Giờ đó còn được với bạn không?\nCopter",
+      "guide_vi": "Lịch đổi qua đổi lại là chuyện thường ngày. Trả lời nhẹ nhàng, linh hoạt, không phàn nàn.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nNo problem at all. Thursday at 3 works. Back to the original plan! The summary will be ready by Wednesday.\nThanks",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Linh hoạt, vui vẻ, và xác nhận cả việc gửi tóm tắt. Copter nhẹ nhõm.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nSure, Thursday at 3 is fine.\nThanks",
+          "score": 20,
+          "explain_vi": "Ngắn gọn, lịch sự.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nSeriously? This is the third time.\nBest regards",
+          "score": 4,
+          "explain_vi": "Không phải lỗi của Copter. Và anh ấy đã xin lỗi rất thật lòng. 🥲",
+          "better": "Hi Copter,\nNo problem at all. Thursday at 3 works. Back to the original plan!\nThanks",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nPerfect. I read your sentence to P'Bank. He nodded. Then he asked if the cloud is expensive. I said yes. He stopped nodding.\nBest regards,\nCopter",
-      "npcLine_vi": "Chào bạn,\nHoàn hảo. Mình đọc câu của bạn cho P'Bank. Anh ấy gật đầu. Rồi anh ấy hỏi đám mây có đắt không. Mình nói có. Anh ấy ngừng gật đầu.\nTrân trọng,\nCopter",
+      "npcLine": "Hi,\nBooked. Again. I read your cloud sentence to P'Bank. He nodded. Then he asked if the cloud is expensive. I said yes. He stopped nodding.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐã đặt. Lần nữa. Tôi đã đọc câu giải thích đám mây của bạn cho anh Bank. Anh ấy gật đầu. Rồi anh ấy hỏi đám mây có đắt không. Tôi nói có. Anh ấy ngừng gật đầu.\nTrân trọng,\nCopter",
       "end": true
     }
   ]

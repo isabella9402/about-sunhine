@@ -4,8 +4,8 @@
   "day": 5,
   "kind": "review",
   "type": "conversation",
-  "title": "Performance Review: Intern",
-  "title_vi": "Đánh giá năng lực: Thực tập sinh",
+  "title": "Performance Review: Intern (with a surprise guest)",
+  "title_vi": "Đánh giá năng lực: Thực tập sinh (có khách mời bất ngờ)",
   "npc": "jin",
   "location": "hr",
   "requires": [
@@ -17,109 +17,127 @@
     "goal",
     "unit-test",
     "speak-up",
-    "promote"
+    "promote",
+    "double-check"
   ],
   "xp": 60,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Come in, have a seat! Don't worry, this isn't scary. It's your first performance review. How would you describe your first week?",
-      "npcLine_vi": "Vào đi, ngồi đi! Đừng lo, không đáng sợ đâu. Đây là buổi đánh giá hiệu suất đầu tiên của bạn. Bạn thấy tuần đầu tiên thế nào?",
-      "guide_vi": "Performance Review (đánh giá năng lực) với HR. Hãy tóm tắt tuần đầu một cách tích cực, có ví dụ cụ thể.",
+      "npcLine": "Come in, have a seat! Tea? This is your first performance review. It's not scary. Well, only a little. How would you describe your first week?",
+      "npcLine_vi": "Mời vào, ngồi đi! Uống trà nhé? Đây là buổi đánh giá năng lực đầu tiên của bạn. Không đáng sợ đâu. À, chỉ hơi hơi thôi. Bạn mô tả tuần đầu tiên thế nào?",
+      "guide_vi": "\"Performance review\" = buổi đánh giá năng lực. Tóm tắt tuần đầu bằng vài thành tích cụ thể. \"Workflow\" = quy trình làm việc (ticket → branch → PR → review).",
       "choices": [
         {
-          "text": "It's been a great week. I set up my environment, fixed my first bug, and learned a lot about our workflow.",
-          "score": 30,
-          "rep": {
-            "boss": 3
-          },
-          "explain_vi": "Tích cực, có dẫn chứng cụ thể. \"workflow\" = quy trình làm việc.",
-          "next": "learn"
+          "text": "Busy but great! I fixed my first bug, did my first demo, and learned our workflow: ticket, branch, pull request, review.",
+          "score": 25,
+          "rep": { "boss": 2 },
+          "explain_vi": "Tích cực, có thành tích cụ thể, và cho thấy bạn hiểu quy trình. Mở đầu rất mạnh.",
+          "next": "feedback"
         },
         {
-          "text": "It was OK, I guess.",
-          "score": 8,
-          "explain_vi": "Thiếu nhiệt tình và thiếu dẫn chứng. Đây là lúc bạn kể về thành tích của mình!",
-          "better": "It's been a great week. I fixed my first bug and learned a lot.",
-          "next": "learn"
-        },
-        {
-          "text": "Very good. I am the best intern.",
-          "score": 5,
-          "explain_vi": "Tự khen mà không có dẫn chứng nghe thiếu chuyên nghiệp. Hãy để thành tích tự nói lên.",
-          "better": "It's been a great week. I set up my environment and fixed my first bug.",
-          "retry": true
+          "text": "Good, I think.",
+          "score": 10,
+          "explain_vi": "Quá chung chung cho một buổi đánh giá. Hãy kể việc cụ thể bạn đã làm.",
+          "better": "Busy but great! I fixed my first bug, did my first demo, and learned our workflow.",
+          "next": "feedback"
         }
       ]
     },
     {
-      "id": "learn",
-      "npcLine": "Wonderful. What's the most important thing you learned?",
-      "npcLine_vi": "Tuyệt vời. Điều quan trọng nhất bạn học được là gì?",
-      "guide_vi": "Nêu một bài học có ý nghĩa, ví dụ: hỏi sớm khi chưa rõ, đón nhận góp ý trong code review.",
+      "id": "feedback",
+      "npcLine": "Lovely. I asked the team for feedback. RM: \"asks for help early\". V: \"thanks QA, never blames Kevin\". Copter: \"honest\". And Jungkook: \"once said a fix was live, but it was on staging\". What do you think about that last one?",
+      "npcLine_vi": "Tuyệt. Tôi đã hỏi ý kiến cả team. RM: \"biết hỏi giúp đỡ sớm\". V: \"biết cảm ơn QA, không bao giờ đổ lỗi cho Kevin\". Copter: \"thật thà\". Và Jungkook: \"có lần nói bản sửa đã lên thật, nhưng thật ra mới ở staging\". Bạn nghĩ sao về điều cuối?",
+      "guide_vi": "Nhận góp ý tiêu cực một cách trưởng thành: công nhận, nói bạn đã học được gì, và sẽ làm khác thế nào. Đừng bào chữa.",
       "choices": [
         {
-          "text": "I learned that asking questions early and welcoming feedback in code reviews really helps me improve.",
-          "score": 30,
-          "rep": {
-            "boss": 3
-          },
-          "explain_vi": "Bài học sâu sắc, thể hiện tinh thần cầu tiến (growth mindset) mà nhà tuyển dụng rất thích.",
+          "text": "That's fair. Next time I'll double-check the environment before I answer.",
+          "score": 25,
+          "rep": { "boss": 2 },
+          "explain_vi": "Công nhận ngắn gọn và có hành động cụ thể. Đây là điều người đánh giá muốn nghe nhất.",
           "next": "goals"
         },
         {
-          "text": "I learned Git.",
-          "score": 10,
-          "explain_vi": "Đúng nhưng quá ngắn. Hãy nói thêm vì sao điều đó quan trọng.",
-          "better": "I learned how to use Git and how code reviews help me improve.",
-          "next": "goals"
-        },
-        {
-          "text": "Nothing, I already knew everything.",
-          "score": 0,
-          "explain_vi": "Không ai biết hết mọi thứ, nhất là trong tuần đầu tiên. Câu này nghe kiêu ngạo.",
-          "better": "I learned that asking questions early really helps.",
+          "text": "That wasn't my fault. The URLs look the same.",
+          "score": 3,
+          "explain_vi": "Bào chữa trong buổi đánh giá là điểm trừ lớn. Ai cũng nhầm, quan trọng là học được gì.",
+          "better": "That's fair. Next time I'll double-check the environment before I answer.",
           "retry": true
         }
       ]
     },
     {
       "id": "goals",
-      "npcLine": "And what are your goals for the next few weeks?",
-      "npcLine_vi": "Còn mục tiêu của bạn cho vài tuần tới là gì?",
-      "guide_vi": "Đặt mục tiêu cụ thể: nhận ticket lớn hơn, viết unit test, chủ động phát biểu hơn trong cuộc họp. Dùng \"I'd like to...\".",
+      "npcLine": "Very mature. RM said you would say that. He owes me a trà sữa now. And what are your goals for the next few weeks?",
+      "npcLine_vi": "Rất trưởng thành. RM đoán bạn sẽ nói vậy. Giờ anh ấy nợ tôi một ly trà sữa. Còn mục tiêu của bạn trong vài tuần tới là gì?",
+      "guide_vi": "\"Goal\" = mục tiêu. Nêu 1–2 mục tiêu cụ thể, đo được. \"Unit test\" = kiểm thử từng phần nhỏ của code.",
       "choices": [
         {
-          "text": "I'd like to take on bigger tickets, write unit tests, and speak up more in meetings.",
-          "score": 30,
-          "rep": {
-            "boss": 3
-          },
-          "explain_vi": "Mục tiêu cụ thể, đo lường được. \"take on\" = đảm nhận, \"speak up\" = mạnh dạn phát biểu.",
+          "text": "I'd like to write my first unit tests, and take a bigger ticket on my own.",
+          "score": 25,
+          "rep": { "boss": 2 },
+          "explain_vi": "Hai mục tiêu cụ thể, có tham vọng vừa phải. Người đánh giá có thể theo dõi được.",
+          "next": "bank"
+        },
+        {
+          "text": "I want to be CEO.",
+          "score": 8,
+          "explain_vi": "Tham vọng lớn 😄 nhưng mục tiêu vài tuần tới nên cụ thể và thực tế hơn.",
+          "better": "I'd like to write my first unit tests, and take a bigger ticket on my own.",
+          "next": "bank"
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "npcLine": "Oh. Mr. Bank is here. He says he was \"just walking past\". The CEO office is on the other side. He has one question for you: \"What should we change in this team? Be honest.\"",
+      "npcLine_vi": "Ồ. Anh Bank tới. Anh ấy bảo chỉ \"tình cờ đi ngang qua\". Phòng CEO ở phía bên kia mà. Anh ấy có một câu hỏi cho bạn: \"Team mình nên thay đổi điều gì? Nói thật nhé.\"",
+      "guide_vi": "Bất ngờ: CEO hỏi trực tiếp! \"Speak up\" = mạnh dạn lên tiếng. Nêu một điều nhỏ, có thật (link wiki cũ trong checklist), và đề nghị tự làm.",
+      "choices": [
+        {
+          "text": "One small thing: the onboarding checklist had an old wiki link. I'd like to update the New Starter page for the next intern.",
+          "score": 25,
+          "rep": { "boss": 3 },
+          "explain_vi": "Dám nói, góp ý cụ thể, và tự nhận việc sửa. Đúng thứ CEO muốn thấy.",
           "next": "end"
         },
         {
-          "text": "I want to get more money.",
-          "score": 4,
-          "explain_vi": "Lương là chuyện quan trọng, nhưng đây là lúc nói về mục tiêu phát triển bản thân.",
-          "better": "I'd like to take on bigger tickets and write unit tests.",
-          "retry": true
+          "text": "Nothing! Everything is perfect.",
+          "score": 8,
+          "explain_vi": "Bank ghét khen cho có. Một góp ý nhỏ, thật, sẽ ấn tượng hơn nhiều.",
+          "better": "One small thing: the onboarding checklist had an old wiki link. I'd like to update it.",
+          "next": "fake"
+        }
+      ]
+    },
+    {
+      "id": "fake",
+      "npcLine": "Mr. Bank says: \"Nothing is perfect. My cookie jar is half empty right now.\" He's waiting. He's very good at waiting.",
+      "npcLine_vi": "Anh Bank nói: \"Không có gì hoàn hảo. Hũ bánh quy của anh giờ còn có một nửa.\" Anh ấy đang chờ. Anh ấy chờ rất giỏi.",
+      "guide_vi": "Thử lại: nêu một điều nhỏ có thật bạn gặp trong tuần (link wiki cũ, cổng HR không nhận số 10 chữ số...).",
+      "choices": [
+        {
+          "text": "Okay, honestly: the HR portal doesn't accept 10-digit phone numbers. Could we ask IT to fix it?",
+          "score": 25,
+          "rep": { "boss": 2 },
+          "explain_vi": "Góp ý cụ thể, có thật, kèm đề xuất. Lên tiếng đúng lúc.",
+          "next": "end"
         },
         {
-          "text": "My goal is to finish the job.",
-          "score": 8,
-          "explain_vi": "Quá mơ hồ. Mục tiêu tốt cần cụ thể.",
-          "better": "I'd like to take on bigger tickets and speak up more in meetings.",
+          "text": "Maybe more cookies?",
+          "score": 10,
+          "explain_vi": "Bank sẽ cười thầm 😄 nhưng anh ấy muốn một góp ý về công việc.",
+          "better": "Honestly, the HR portal doesn't accept 10-digit phone numbers. Could we ask IT to fix it?",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Excellent. Based on feedback from RM and the team, I'm happy to tell you that you've been promoted to Fresher. Congratulations, well deserved!",
-      "npcLine_vi": "Xuất sắc. Dựa trên nhận xét của RM và cả team, tôi rất vui báo rằng bạn đã được thăng lên Fresher. Chúc mừng, bạn xứng đáng!",
-      "guide_vi": "🎉 Bạn đã được thăng chức lên Fresher! \"I'm pleased to tell you...\" là cách báo tin vui trang trọng. 💬 \"well deserved\" = hoàn toàn xứng đáng.",
+      "npcLine": "Mr. Bank nodded. Twice. That's a record. So, based on feedback from RM and the team, I'm happy to tell you: you're promoted to Fresher! Congratulations! Mr. Bank says you may take one cookie. One.",
+      "npcLine_vi": "Anh Bank gật đầu. Hai lần. Kỷ lục đấy. Vậy, dựa trên đánh giá của RM và cả team, tôi rất vui được báo: bạn được thăng chức lên Fresher! Chúc mừng! Anh Bank nói bạn được lấy một cái bánh quy. Một cái thôi.",
+      "guide_vi": "\"Promote\" = thăng chức. Bài học tuần 1: kể thành tích cụ thể, nhận góp ý không bào chữa, mục tiêu rõ ràng, và dám lên tiếng (speak up).",
       "end": true
     }
   ]

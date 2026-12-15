@@ -4,8 +4,8 @@
   "day": 10,
   "kind": "review",
   "type": "conversation",
-  "title": "Performance Review: Fresher",
-  "title_vi": "Đánh giá năng lực: Fresher",
+  "title": "Performance Review: Fresher (with one guest)",
+  "title_vi": "Đánh giá năng lực: Fresher (có một vị khách)",
   "npc": "jin",
   "location": "hr",
   "requires": [
@@ -21,71 +21,89 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Welcome to your Fresher performance review! You've done a lot this sprint. What are you most proud of?",
-      "npcLine_vi": "Chào mừng đến buổi đánh giá năng lực Fresher! Sprint này em đã làm rất nhiều việc. Em tự hào nhất về điều gì?",
+      "npcLine": "Welcome to your Fresher performance review! 🌸 Tissues are on the table. For happy tears, I hope. First: what are you most proud of this sprint?",
+      "npcLine_vi": "Chào mừng tới buổi đánh giá năng lực Fresher! 🌸 Khăn giấy ở trên bàn. Cho nước mắt hạnh phúc, mình hy vọng vậy. Đầu tiên: sprint này bạn tự hào nhất về điều gì?",
       "guide_vi": "Kể thành tích bằng ví dụ cụ thể và kết quả. Dùng \"I\" cho phần việc của mình, \"we\" khi nói về team.",
       "choices": [
         {
-          "text": "I'm proud of how I handled the incident. I helped with the rollback and wrote the status update for the client.",
+          "text": "I'm proud of the incident day. I tested the login, wrote the status updates, and gave Mr. Bank the real number, not a guess.",
           "score": 25,
-          "rep": {
-            "boss": 2
-          },
-          "explain_vi": "Cụ thể, có hành động và kết quả. Thể hiện rõ ownership (tinh thần trách nhiệm) với công việc.",
-          "next": "grow"
-        },
-        {
-          "text": "Everything. I'm perfect.",
-          "score": 6,
-          "explain_vi": "Tự tin là tốt, nhưng đây hơi quá. 😄 Hãy kể một ví dụ cụ thể.",
-          "better": "I'm proud of how I handled the incident and the status update.",
-          "retry": true
+          "rep": { "boss": 2 },
+          "explain_vi": "Cụ thể, có hành động và kết quả, có cả bài học (số thật, không đoán). Thể hiện rõ ownership.",
+          "next": "feedback"
         },
         {
           "text": "I did some tickets.",
           "score": 10,
-          "explain_vi": "Khiêm tốn quá! Hãy nói rõ bạn đã làm được gì.",
-          "better": "I'm proud of how I helped with the incident and kept the client updated.",
-          "next": "grow"
+          "explain_vi": "Khiêm tốn quá! Hãy nói rõ bạn đã làm được gì và kết quả ra sao.",
+          "better": "I'm proud of the incident day. I tested the login and wrote the status updates.",
+          "next": "feedback"
+        },
+        {
+          "text": "Everything. I'm perfect.",
+          "score": 5,
+          "explain_vi": "Tự tin là tốt, nhưng thế này hơi quá. 😄 Hãy kể một ví dụ cụ thể.",
+          "better": "I'm proud of the incident day. I tested the login and wrote the status updates.",
+          "retry": true
         }
       ]
     },
     {
-      "id": "grow",
-      "npcLine": "That's impressive! As a Junior Developer, you'll own features from start to finish. What do you want to improve?",
-      "npcLine_vi": "Ấn tượng đấy! Là Junior Developer, em sẽ phụ trách tính năng từ đầu đến cuối. Em muốn cải thiện điều gì?",
-      "guide_vi": "Nói điểm cần cải thiện một cách tích cực, kèm kế hoạch cụ thể. Đây là dấu hiệu của sự trưởng thành.",
+      "id": "feedback",
+      "npcLine": "I asked the team for feedback. 📋 V: \"Writes great test cases.\" Copter: \"Numbers are now correct. Not at first.\" Suga: \"Good.\" ...From Suga, that's a novel. But one note: \"Sometimes says 'done' too early.\"",
+      "npcLine_vi": "Mình đã xin nhận xét từ team. 📋 V: \"Viết test case rất tốt.\" Copter: \"Số liệu giờ đã chính xác. Lúc đầu thì không.\" Suga: \"Tốt.\" ...Từ Suga thì đó là cả một cuốn tiểu thuyết. Nhưng có một góp ý: \"Đôi khi nói 'xong' hơi sớm.\"",
+      "guide_vi": "Nhận góp ý trong buổi review: cảm ơn, thừa nhận bằng ví dụ thật, và nói cách bạn sẽ cải thiện. Đừng phòng thủ.",
       "choices": [
         {
-          "text": "I want to be more confident in client calls, so I'll prepare questions before each meeting.",
+          "text": "That's fair. This morning I almost said \"100% done\" when the error messages weren't ready. Now I say what's done and what's in progress.",
           "score": 25,
-          "rep": {
-            "boss": 2
-          },
-          "explain_vi": "Thật lòng, cụ thể, có kế hoạch hành động. Câu trả lời hoàn hảo cho một buổi review.",
-          "next": "end"
+          "rep": { "boss": 2, "team": 1 },
+          "explain_vi": "Nhận góp ý bằng một ví dụ thật, và cho thấy đã thay đổi. Rất trưởng thành.",
+          "next": "bank"
         },
         {
-          "text": "Nothing. I'm already great.",
-          "score": 5,
-          "explain_vi": "Ai cũng có thứ để học thêm, kể cả Jin \"worldwide handsome\".",
-          "better": "I want to be more confident in client calls.",
+          "text": "Who said that? I want to know.",
+          "score": 6,
+          "explain_vi": "Hỏi ai góp ý làm mọi người ngại nói thật. Hãy tập trung vào nội dung.",
+          "better": "That's fair. Now I say what's done and what's in progress.",
           "retry": true
         },
         {
-          "text": "My English, maybe.",
-          "score": 15,
-          "explain_vi": "Thật lòng! Thêm kế hoạch cụ thể sẽ thuyết phục hơn.",
-          "better": "I want to improve my English, so I'll practice speaking in every stand-up.",
+          "text": "Okay. Thank you.",
+          "score": 12,
+          "explain_vi": "Lịch sự, nhưng chưa cho thấy bạn hiểu và sẽ thay đổi thế nào.",
+          "better": "That's fair. This morning I almost said \"done\" too early. Now I say what's done and what's in progress.",
+          "next": "bank"
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "npcLine": "Knock knock. Mr. Bank walks in and sits down. Jin, whispering: \"He's never come to a Fresher review before.\" Mr. Bank: \"One question. What will you do better as a Junior Developer?\"",
+      "npcLine_vi": "Cốc cốc. Anh Bank bước vào và ngồi xuống. Jin thì thầm: \"Anh ấy chưa bao giờ dự buổi review của Fresher.\" Anh Bank: \"Một câu hỏi. Là Junior Developer, bạn sẽ làm gì tốt hơn?\"",
+      "guide_vi": "Bất ngờ: CEO vào dự! Trả lời tự tin (confident), ngắn gọn, có kế hoạch cụ thể. Junior Developer sẽ phụ trách tính năng từ đầu đến cuối.",
+      "choices": [
+        {
+          "text": "I'll take ownership of my features from start to finish. And I'll be more confident in client calls, so I'll prepare my questions before every meeting.",
+          "score": 25,
+          "rep": { "boss": 3 },
+          "explain_vi": "Tự tin, cụ thể, có hành động. Đúng kiểu câu trả lời CEO muốn nghe: ngắn và làm được.",
+          "next": "end"
+        },
+        {
+          "text": "Um... everything? I'll try my best, Mr. Bank!",
+          "score": 10,
+          "explain_vi": "Nhiệt tình, nhưng \"everything\" và \"try my best\" không phải kế hoạch. Hãy chọn 1–2 điều cụ thể.",
+          "better": "I'll take ownership of my features from start to finish, and prepare my questions before every client call.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Congratulations! 🎉 You are now a Junior Developer! Your own features, your own tickets, and... your own coffee mug. Mr. Bank picked it himself. It says \"Junior Dev. Don't break prod.\"",
-      "npcLine_vi": "Chúc mừng! 🎉 Em đã chính thức là Junior Developer! Tính năng của riêng em, ticket của riêng em, và... cốc cà phê của riêng em. Anh Bank tự tay chọn đấy. Trên cốc ghi \"Junior Dev. Đừng làm sập prod.\"",
-      "guide_vi": "Prod = production, môi trường thật mà khách hàng đang dùng. Chúc mừng bạn đã lên Stage 3!",
+      "npcLine": "Mr. Bank stands up. \"Promoted.\" He leaves. Then comes back and puts one cookie on the table. Leaves again. Jin uses a tissue: \"Congratulations, Junior Developer! 🎉 Your new mug says: \\\"Junior Dev. Don't deploy on Friday.\\\"\"",
+      "npcLine_vi": "Anh Bank đứng dậy. \"Thăng chức.\" Anh đi ra. Rồi quay lại, đặt một cái bánh quy lên bàn. Lại đi ra. Jin rút một tờ khăn giấy: \"Chúc mừng Junior Developer! 🎉 Cốc mới của bạn ghi: \\\"Junior Dev. Đừng deploy ngày thứ Sáu.\\\"\"",
+      "guide_vi": "Buổi review: thành tích cụ thể → nhận góp ý bằng ví dụ thật → kế hoạch cải thiện rõ ràng. Chúc mừng bạn đã lên Stage 3!",
       "end": true
     }
   ]

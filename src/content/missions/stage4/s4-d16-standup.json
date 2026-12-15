@@ -5,149 +5,145 @@
   "kind": "main",
   "type": "conversation",
   "channel": "talk",
-  "title": "Your first stand-up as a Middle Developer",
-  "title_vi": "Buổi stand-up đầu tiên với vai trò Middle Developer",
+  "title": "First stand-up as a Middle Developer",
+  "title_vi": "Stand-up đầu tiên ở vị trí Middle Developer",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
     "hard-stop",
-    "derail"
+    "derail",
+    "quick-sync"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, team! 🌞 Stand-up time. Fifteen minutes, hard stop. Our new Middle Developer goes first, then Jimin, Jungkook and V. Yesterday, today, blockers. Go!",
-      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Đến giờ stand-up. Mười lăm phút, hết giờ là dừng. Middle Developer mới của chúng ta nói trước, sau đó là Jimin, Jungkook và V. Hôm qua, hôm nay, vướng mắc. Bắt đầu!",
-      "guide_vi": "Stand-up: mỗi người nói ngắn gọn ba ý: Yesterday (hôm qua làm gì), Today (hôm nay làm gì), Blockers (đang bị chặn bởi điều gì). Nhớ: sau \"Yesterday\" dùng thì quá khứ, nói về hôm nay thì dùng \"Today I'm...\" hoặc \"Today I'll...\". Hard stop = giờ kết thúc cứng, đến giờ là dừng.",
+      "npcLine": "Morning, team! 🌞 First stand-up with our new Middle Developer! Fifteen minutes, hard stop, because Sales booked this room at 9:15 and they knock like the police. You first: yesterday, today, blockers. Go!",
+      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Stand-up đầu tiên với Middle Developer mới của chúng ta! Mười lăm phút, kết thúc đúng giờ, vì bên Sales đặt phòng này lúc 9:15 và họ gõ cửa như cảnh sát. Bạn trước: hôm qua, hôm nay, vướng mắc. Bắt đầu!",
+      "guide_vi": "Cấu trúc stand-up: yesterday / today / blockers, mỗi người khoảng một phút. 💬 \"hard stop\" = phải kết thúc đúng giờ, không kéo dài. 💬 \"blocker\" = thứ đang chặn bạn làm việc. Nếu có vướng mắc, nói rõ cần ai giúp.",
       "choices": [
         {
-          "text": "Morning! Yesterday I finished my review prep and closed two small bugs. Today I'm starting Scheduled Reports: reading the old code and planning with J-Hope. No blockers yet.",
+          "text": "Yesterday I handed over my old tickets. Today I'm starting Scheduled Reports. One blocker: I can't open Linh's Figma file yet.",
           "score": 25,
-          "explain_vi": "Đủ ba phần, đúng thì (quá khứ cho hôm qua, \"I'm starting\" cho hôm nay), ngắn gọn. Một bản cập nhật stand-up mẫu.",
-          "next": "jimin"
-        },
-        {
-          "text": "Yesterday I closed the last two bugs on the old dashboard. Today I'm on Scheduled Reports. One small blocker: I don't have access to Figma yet. Could someone help?",
-          "score": 22,
-          "explain_vi": "Cũng rất tốt: nêu vướng mắc cụ thể và nhờ giúp ngay trong buổi họp. Đó chính là mục đích của phần Blockers.",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đủ ba phần, ngắn gọn, nêu vướng mắc cụ thể để người khác giúp được ngay.",
           "next": "figma"
         },
         {
-          "text": "Same as yesterday. Coding.",
-          "score": 8,
-          "explain_vi": "Quá ngắn, không ai biết bạn đang làm gì. Hãy nói cụ thể hôm qua xong gì, hôm nay làm gì.",
-          "better": "Yesterday I closed two bugs. Today I'm starting Scheduled Reports. No blockers.",
+          "text": "Yesterday I handed over my old tickets. Today I'm reading the Scheduled Reports spec. No blockers so far.",
+          "score": 22,
+          "explain_vi": "Ngắn gọn, rõ ràng. (Thật ra bạn chưa có quyền mở file Figma, nhưng sẽ phát hiện sau.)",
           "next": "jimin"
         },
         {
-          "text": "Yesterday I was promoted, so today I'm resting.",
-          "score": 2,
-          "explain_vi": "J-Hope cười to. Rồi J-Hope chờ câu trả lời thật.",
+          "text": "Okay, so first, let me explain the whole history of the reports system. It started in 2019, when...",
+          "score": 3,
+          "explain_vi": "Stand-up không phải lớp lịch sử. Một phút thôi: hôm qua, hôm nay, vướng mắc.",
+          "better": "Yesterday I handed over my old tickets. Today I'm starting Scheduled Reports. No blockers.",
           "retry": true
         }
       ]
     },
     {
       "id": "figma",
-      "npcLine": "Sorted. V, can you add our owner to the Figma team? ...V says done. 🎨 Next, Jimin. ...Uh-oh. He's talking about three pixels on the date picker again. Four minutes now. The stand-up is starting to derail. Help me out?",
-      "npcLine_vi": "Xong. V, thêm bạn ấy vào team Figma được không? ...V bảo xong rồi. 🎨 Tiếp theo, Jimin. ...Ôi không. Cậu ấy lại nói về ba pixel trên bộ chọn ngày. Bốn phút rồi. Buổi stand-up bắt đầu trật đường ray. Giúp mình với?",
-      "guide_vi": "Derail = làm trật hướng. Khi một người nói quá dài trong stand-up, hãy ngắt lời lịch sự và đề nghị bàn riêng sau buổi họp.",
+      "npcLine": "Sorted. V just added you to the Figma team. 🎨 See? Blockers are easy when people say them out loud. Jimin's turn. ...Jimin: 'So the date picker is three pixels off on Android, and I think it's the font, or maybe the line height, or...' Four minutes. He's at the whiteboard now. Help me out?",
+      "npcLine_vi": "Xong. V vừa thêm bạn vào team Figma. 🎨 Thấy chưa? Vướng mắc dễ gỡ khi được nói ra. Đến lượt Jimin. ...Jimin: \"Date picker lệch ba pixel trên Android, mình nghĩ do font, hoặc có thể là line height, hoặc...\" Bốn phút rồi. Cậu ấy đang vẽ lên bảng trắng. Giúp anh với?",
+      "guide_vi": "Stand-up đang bị \"derail\" (đi chệch hướng). Cách lịch sự: ghi nhận vấn đề quan trọng, rồi hẹn nói riêng sau. 💬 \"quick sync\" = trao đổi nhanh vài phút. 💬 \"help me out\" = giúp tôi một tay.",
       "choices": [
         {
-          "text": "Jimin, sorry to jump in, it sounds important. Could we take the pixel question after stand-up? I'll stay and look at it with you.",
+          "text": "Jimin, that sounds important. Can we do a quick sync right after stand-up? I'd like to see it on your phone.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Ngắt lời lịch sự: xin lỗi, công nhận vấn đề quan trọng, rồi đề nghị bàn sau buổi stand-up và hứa ở lại giúp. Jimin không hề phật lòng.",
-          "next": "jungkook"
+          "explain_vi": "Ghi nhận vấn đề của Jimin, hẹn trao đổi riêng, và kéo stand-up về đúng hướng. Không ai mất mặt.",
+          "next": "knock"
         },
         {
-          "text": "Jimin, nobody cares about three pixels.",
-          "score": 10,
-          "rep": {
-            "team": -1
-          },
-          "explain_vi": "Đúng là cần ngắt, nhưng câu này làm Jimin tổn thương. Hãy đề nghị bàn sau buổi họp.",
-          "better": "Sorry to jump in, Jimin. Could we take the pixel question after stand-up?",
-          "next": "jungkook"
+          "text": "Jimin, please stop. We don't have time for this.",
+          "score": 12,
+          "explain_vi": "Đúng ý nhưng hơi gắt trước cả team. Nên hẹn một buổi trao đổi riêng thay vì chỉ bảo dừng.",
+          "better": "Jimin, that sounds important. Can we do a quick sync right after stand-up?",
+          "next": "knock"
         },
         {
-          "text": "Let's vote on the pixels now. All in favour?",
-          "score": 3,
-          "explain_vi": "Bỏ phiếu về ba pixel ngay giữa stand-up? Buổi họp 15 phút vừa thành 45 phút.",
+          "text": "Ooh, maybe it's the line height! Wait, let me open my laptop and check.",
+          "score": 4,
+          "explain_vi": "Bạn vừa nhảy vào cùng Jimin. Giờ stand-up bị derail gấp đôi. 😅",
+          "better": "Can we do a quick sync right after stand-up? I'd like to see it on your phone.",
           "retry": true
         }
       ]
     },
     {
       "id": "jimin",
-      "npcLine": "Short and clear, love it. Jimin, your turn. ...Uh-oh. He's talking about three pixels on the date picker again. Four minutes now. The stand-up is starting to derail. Help me out?",
-      "npcLine_vi": "Ngắn gọn, rõ ràng, tuyệt. Jimin, đến lượt bạn. ...Ôi không. Cậu ấy lại nói về ba pixel trên bộ chọn ngày. Bốn phút rồi. Buổi stand-up bắt đầu trật đường ray. Giúp mình với?",
-      "guide_vi": "Derail = làm trật hướng. Khi một người nói quá dài trong stand-up, hãy ngắt lời lịch sự và đề nghị bàn riêng sau buổi họp.",
+      "npcLine": "Short and clear. Love it. Jimin's turn. ...Jimin: 'So the date picker is three pixels off on Android, and I think it's the font, or maybe the line height, or...' Four minutes. He's at the whiteboard now. Help me out?",
+      "npcLine_vi": "Ngắn và rõ. Thích lắm. Đến lượt Jimin. ...Jimin: \"Date picker lệch ba pixel trên Android, mình nghĩ do font, hoặc có thể là line height, hoặc...\" Bốn phút rồi. Cậu ấy đang vẽ lên bảng trắng. Giúp anh với?",
+      "guide_vi": "Stand-up đang bị \"derail\" (đi chệch hướng). Cách lịch sự: ghi nhận vấn đề quan trọng, rồi hẹn nói riêng sau. 💬 \"quick sync\" = trao đổi nhanh vài phút. 💬 \"help me out\" = giúp tôi một tay.",
       "choices": [
         {
-          "text": "Jimin, sorry to jump in, it sounds important. Could we take the pixel question after stand-up? I'll stay and look at it with you.",
+          "text": "Jimin, that sounds important. Can we do a quick sync right after stand-up? I'd like to see it on your phone.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Ngắt lời lịch sự: xin lỗi, công nhận vấn đề quan trọng, rồi đề nghị bàn sau buổi stand-up và hứa ở lại giúp. Jimin không hề phật lòng.",
-          "next": "jungkook"
+          "explain_vi": "Ghi nhận vấn đề của Jimin, hẹn trao đổi riêng, và kéo stand-up về đúng hướng. Không ai mất mặt.",
+          "next": "knock"
         },
         {
-          "text": "Jimin, nobody cares about three pixels.",
-          "score": 10,
-          "rep": {
-            "team": -1
-          },
-          "explain_vi": "Đúng là cần ngắt, nhưng câu này làm Jimin tổn thương. Hãy đề nghị bàn sau buổi họp.",
-          "better": "Sorry to jump in, Jimin. Could we take the pixel question after stand-up?",
-          "next": "jungkook"
+          "text": "Jimin, please stop. We don't have time for this.",
+          "score": 12,
+          "explain_vi": "Đúng ý nhưng hơi gắt trước cả team. Nên hẹn một buổi trao đổi riêng thay vì chỉ bảo dừng.",
+          "better": "Jimin, that sounds important. Can we do a quick sync right after stand-up?",
+          "next": "knock"
         },
         {
-          "text": "Let's vote on the pixels now. All in favour?",
-          "score": 3,
-          "explain_vi": "Bỏ phiếu về ba pixel ngay giữa stand-up? Buổi họp 15 phút vừa thành 45 phút.",
+          "text": "Ooh, maybe it's the line height! Wait, let me open my laptop and check.",
+          "score": 4,
+          "explain_vi": "Bạn vừa nhảy vào cùng Jimin. Giờ stand-up bị derail gấp đôi. 😅",
+          "better": "Can we do a quick sync right after stand-up? I'd like to see it on your phone.",
           "retry": true
         }
       ]
     },
     {
-      "id": "jungkook",
-      "npcLine": "Thanks, mate. 🙏 Jungkook now: 'Staging database has been down since 8 a.m. I'm blocked.' And our feature owner needs staging next week. Anything to add?",
-      "npcLine_vi": "Cảm ơn nhé. 🙏 Giờ đến Jungkook: \"Database staging sập từ 8 giờ sáng. Tôi đang bị chặn.\" Mà chủ tính năng của chúng ta cần staging vào tuần sau. Bạn có muốn nói thêm gì không?",
+      "id": "knock",
+      "npcLine": "*Knock, knock.* 🚪 It's Sales. Their meeting moved earlier: they need the room now, not at 9:15. Jungkook still has his update: 'Staging database down since 8. I'm blocked.' You need staging next week too. One minute. What do we do?",
+      "npcLine_vi": "*Cốc, cốc.* 🚪 Bên Sales. Cuộc họp của họ bị dời sớm hơn: họ cần phòng ngay bây giờ, không phải 9:15. Jungkook vẫn chưa báo cáo: \"Database staging chết từ 8 giờ. Mình bị chặn.\" Tuần sau bạn cũng cần staging. Một phút. Làm sao đây?",
+      "guide_vi": "Tình huống thật: phòng họp bị lấy sớm. Đừng giành phòng; hãy chốt nhanh việc quan trọng nhất (vướng mắc của Jungkook) rồi chuyển phần còn lại sang Slack. 💬 \"ping\" = nhắn nhanh cho ai đó.",
       "choices": [
         {
-          "text": "That affects me too. Jungkook, can we look at it right after this? If it's still down at lunch, I'll tell Daniel, so he knows it's blocking two people.",
+          "text": "Let's give them the room. Jungkook, I need staging too, so let's ping Daniel together right now. Everyone else, post your update in Slack?",
           "score": 25,
           "rep": {
-            "team": 1
+            "team": 1,
+            "boss": 1
           },
-          "explain_vi": "Nhận ra vướng mắc của người khác ảnh hưởng tới mình, đề nghị cùng xử lý sau buổi họp, và có kế hoạch báo lên nếu chưa xong.",
+          "explain_vi": "Nhường phòng lịch sự, xử lý vướng mắc quan trọng nhất, và chuyển phần còn lại sang Slack. Rất chủ động.",
           "next": "end"
         },
         {
-          "text": "I hope it gets fixed soon.",
-          "score": 10,
-          "explain_vi": "Lịch sự nhưng thụ động. Vướng mắc này cũng sẽ chặn bạn, hãy đề nghị cùng xử lý.",
-          "better": "That affects me too. Jungkook, can we look at it right after this?",
+          "text": "Jungkook, I'll come to your desk after this and we'll talk to Daniel about staging. Let's finish in Slack.",
+          "score": 22,
+          "explain_vi": "Hợp lý: không giữ phòng, vẫn lo được vấn đề staging.",
           "next": "end"
         },
         {
-          "text": "Not my feature, not my database.",
-          "score": 2,
-          "explain_vi": "Tinh thần đồng đội vừa giảm một vạch. J-Hope ghi chú lại.",
+          "text": "Can Sales wait five more minutes? We're almost done.",
+          "score": 5,
+          "explain_vi": "Phòng là của họ và họ đang đứng ở cửa. 😬 Hãy kết thúc nhanh và chuyển sang Slack.",
+          "better": "Let's give them the room. Jungkook, let's ping Daniel together right now. Everyone else, post your update in Slack?",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Fourteen minutes! A new record. 🏆 Jimin, pixels after stand-up. Jungkook and our owner, staging. Everyone else: go build things. Hope is my strategy. Hard stops are my secret weapon.",
-      "npcLine_vi": "Mười bốn phút! Kỷ lục mới. 🏆 Jimin, chuyện pixel để sau stand-up. Jungkook và chủ tính năng, lo staging. Mọi người còn lại: đi làm thôi. Hy vọng là chiến lược của mình. Dừng đúng giờ là vũ khí bí mật.",
+      "npcLine": "Out in eleven minutes, and Sales only glared a little. 🏆 Jimin, pixels at your desk. Jungkook, staging with Daniel. Updates in Slack. Hope is my strategy. Booking the room until 9:30 is my new strategy.",
+      "npcLine_vi": "Ra khỏi phòng sau mười một phút, và Sales chỉ lườm một chút. 🏆 Jimin, chuyện pixel nói ở bàn. Jungkook, staging với Daniel. Cập nhật trên Slack. Hy vọng là chiến lược của anh. Đặt phòng đến 9:30 là chiến lược mới.",
       "end": true
     }
   ]

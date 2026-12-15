@@ -4,85 +4,71 @@
   "day": 10,
   "kind": "side",
   "type": "conversation",
-  "title": "Pair programming with Jimin",
-  "title_vi": "Lập trình cặp với Jimin",
+  "title": "Pair programming with Jimin (and a duck)",
+  "title_vi": "Lập trình cặp với Jimin (và một chú vịt)",
   "npc": "jimin",
   "location": "open_space",
   "vocab": [
     "pair-programming",
     "refactor",
-    "readable"
+    "readable",
+    "nested"
   ],
   "xp": 20,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi! Want to do some pair programming? I'm stuck on this function. It's 200 lines long and it's called doEverything(). I didn't write it. I swear.",
-      "npcLine_vi": "Chào! Lập trình cặp với mình không? Mình bị kẹt ở function này. Nó dài 200 dòng và tên là doEverything(). Không phải mình viết đâu. Thề luôn.",
-      "guide_vi": "Pair programming = hai người cùng code trên một máy: một người gõ (driver), một người quan sát và góp ý (navigator). Refactor = viết lại code cho gọn, dễ đọc mà không đổi chức năng.",
+      "npcLine": "Pair programming time! 💻 Your error message code works, but look: five nested \"if\"s. An \"if\" inside an \"if\" inside an \"if\". My eyes hurt. Can we refactor it together?",
+      "npcLine_vi": "Giờ lập trình cặp! 💻 Code thông báo lỗi của bạn chạy được, nhưng nhìn này: năm cái \"if\" lồng nhau. Một \"if\" trong một \"if\" trong một \"if\". Mắt mình đau quá. Mình refactor cùng nhau nhé?",
+      "guide_vi": "Pair programming = hai người cùng code trên một máy. Refactor = viết lại code cho gọn mà không đổi chức năng. Nested = lồng vào nhau. Readable = dễ đọc. Nhận góp ý vui vẻ và đề xuất cách làm.",
       "choices": [
         {
-          "text": "Sure! Let's refactor it into smaller functions with clear names. Can I be the navigator first?",
+          "text": "Yes, please! I wrote it fast for the demo. Maybe we can use a simple list of error codes and messages instead of all the \"if\"s?",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Đề xuất refactor rõ ràng và chủ động nhận vai trò. Pair programming đúng nghĩa!",
-          "next": "name"
+          "explain_vi": "Nhận góp ý, giải thích ngắn, và đề xuất cách refactor cụ thể. Jimin gật đầu lia lịa.",
+          "next": "duck"
         },
         {
-          "text": "Delete it and go home.",
-          "score": 5,
-          "explain_vi": "Tiếc là xóa function quan trọng thì cả app sẽ sập. 😅",
-          "better": "Let's refactor it into smaller functions.",
-          "retry": true
-        },
-        {
-          "text": "Wow, 200 lines. Good luck!",
-          "score": 8,
-          "explain_vi": "Bạn được mời pair programming, không phải để chúc may mắn. 😄",
-          "better": "Sure! Let's refactor it together.",
-          "retry": true
+          "text": "It works, so why change it?",
+          "score": 10,
+          "explain_vi": "Chạy được chưa đủ: người sau (có khi là chính bạn) phải đọc được code.",
+          "better": "Yes, please! Maybe we can use a simple list of error codes and messages instead of all the \"if\"s?",
+          "next": "duck"
         }
       ]
     },
     {
-      "id": "name",
-      "npcLine": "Okay, navigator! The first part checks the email. What should we name the new function?",
-      "npcLine_vi": "Được rồi, navigator! Phần đầu tiên kiểm tra email. Mình nên đặt tên function mới là gì?",
-      "guide_vi": "Tên function tốt mô tả đúng việc nó làm, bắt đầu bằng động từ. Code readable (dễ đọc) giúp cả team.",
+      "id": "duck",
+      "npcLine": "Nice idea! But one test fails now, and I don't know why. 🤔 Jimin puts a small yellow rubber duck on the desk. \"Explain the code to the duck. Line by line. It works, I promise.\"",
+      "npcLine_vi": "Ý hay! Nhưng giờ có một test bị fail, mà mình không biết tại sao. 🤔 Jimin đặt một chú vịt cao su vàng nhỏ lên bàn. \"Giải thích code cho con vịt. Từng dòng một. Cách này hiệu quả lắm, thề.\"",
+      "guide_vi": "💬 \"rubber duck debugging\" = giải thích code từng dòng cho một con vịt cao su (hay bất kỳ ai). Khi nói ra thành lời, bạn thường tự thấy lỗi.",
       "choices": [
         {
-          "text": "How about validateEmail()? It says exactly what it does.",
+          "text": "Okay, duck. Line 1 gets the error code. Line 2 finds the message... oh! The list has \"429\" as a number, but the API sends it as text. That's the bug!",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Tên ngắn, bắt đầu bằng động từ, mô tả chính xác. Code dễ đọc hơn hẳn!",
+          "explain_vi": "Thử phương pháp mới một cách nghiêm túc, và tìm ra lỗi thật (số vs chữ). Đúng là vịt có tác dụng!",
           "next": "end"
         },
         {
-          "text": "function1()",
-          "score": 6,
-          "explain_vi": "function1 không nói lên điều gì. Sau 6 tháng không ai hiểu nó làm gì.",
-          "better": "How about validateEmail()?",
-          "retry": true
-        },
-        {
-          "text": "checkStuff()",
-          "score": 12,
-          "explain_vi": "Có động từ nhưng \"stuff\" quá mơ hồ.",
-          "better": "How about validateEmail()? It says exactly what it does.",
+          "text": "I'm not talking to a duck. 😅",
+          "score": 8,
+          "explain_vi": "Nghe kỳ, nhưng đây là kỹ thuật thật mà developer khắp thế giới dùng. Thử đi!",
+          "better": "Okay, duck. Line 1 gets the error code. Line 2 finds the message...",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "validateEmail() ✨ so clean, so readable. 199 lines to go! ...Okay, coffee first. Refactoring is a marathon, not a sprint. Wait, it IS a sprint. You know what I mean.",
-      "npcLine_vi": "validateEmail() ✨ gọn gàng quá, dễ đọc quá. Còn 199 dòng nữa! ...Thôi, cà phê trước đã. Refactor là chạy marathon, không phải chạy nước rút (sprint). Khoan, nó ĐÚNG LÀ sprint mà. Bạn hiểu ý mình rồi đó.",
-      "guide_vi": "Chơi chữ với \"sprint\": vừa là chạy nước rút, vừa là chu kỳ làm việc trong Scrum.",
+      "npcLine": "Tests are green! ✅ 40 lines became 12. Jimin: \"Readable AND 1 pixel perfect.\" He gives you the duck. \"Keep him. His name is Kevin. Everybody's bugs end up with Kevin.\"",
+      "npcLine_vi": "Test xanh hết! ✅ 40 dòng còn 12. Jimin: \"Dễ đọc VÀ hoàn hảo tới từng pixel.\" Cậu ấy đưa bạn con vịt. \"Giữ nó đi. Tên nó là Kevin. Bug của ai rồi cũng đến tay Kevin.\"",
       "end": true
     }
   ]

@@ -24,223 +24,203 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nP'Bank enjoyed the charter meeting (he didn't say so, but he ate two cookies afterwards). Now he wants a stakeholder map: who decides, who does the work, who must be asked and who just gets told.\nHe called it 'a RACI thing'. I googled it.\nAlso, am I on the map? No pressure.\nBest regards,\nCopter",
-      "npcLine_vi": "Chào bạn,\nP'Bank rất thích buổi họp hiến chương (anh ấy không nói vậy, nhưng sau đó ăn hai cái bánh quy). Giờ anh ấy muốn một bản đồ các bên liên quan: ai quyết định, ai làm, ai phải được hỏi ý kiến và ai chỉ cần được báo.\nAnh ấy gọi nó là 'cái RACI gì đó'. Mình đã tra Google.\nÀ, mình có trong bản đồ không? Không áp lực đâu.\nThân,\nCopter",
-      "guide_vi": "RACI matrix = ma trận RACI: Responsible (người làm), Accountable (người chịu trách nhiệm cuối, chỉ một người), Consulted (người được hỏi ý kiến), Informed (người được thông báo). Viết theo gạch đầu dòng cho dễ đọc.",
+      "npcLine": "Hi,\nP'Bank enjoyed the charter meeting. He didn't say so, but he ate two cookies afterwards. Now he wants a stakeholder map: who decides, who does the work, who must be asked and who just gets told.\nHe called it 'a RACI thing'. I googled it. Then I googled 'how to pronounce RACI'.\nAlso, am I on the map? No pressure.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank rất hài lòng với buổi họp charter. Anh ấy không nói ra, nhưng sau đó ăn hai cái bánh quy. Giờ anh ấy muốn một bản đồ các bên liên quan: ai quyết định, ai làm, ai phải được hỏi ý kiến và ai chỉ cần được thông báo.\nAnh ấy gọi nó là 'cái RACI ấy'. Em đã google. Rồi em google tiếp 'RACI đọc thế nào'.\nÀ, em có trong bản đồ không? Không áp lực đâu.\nTrân trọng,\nCopter",
+      "guide_vi": "RACI matrix = bảng phân vai: Responsible (người làm), Accountable (người chịu trách nhiệm cuối cùng, chỉ MỘT người cho mỗi việc), Consulted (được hỏi ý kiến), Informed (được thông báo). Decision-maker = người ra quyết định.",
       "choices": [
         {
-          "text": "Hi Copter,\nHappy to help! First draft:\n- Accountable: Bank for budget and scope, Mara for designs.\n- Responsible: me and the team.\n- Consulted: Linh and Daniel.\n- Informed: Mara's VP and Jin.\nCould you check it with P'Bank?\nBest regards",
+          "text": "Hi Copter,\nHappy to help! First draft:\n- Accountable: Bank for budget and scope, Mara for designs.\n- Responsible: me and the team.\n- Consulted: Linh, Daniel, and you for P'Bank's calendar.\n- Informed: Mr. Hùng and Jin.\nCould you check it with P'Bank?\nBest regards",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Bản nháp rõ ràng theo bốn vai trò, mỗi việc chỉ một người chịu trách nhiệm cuối, và nhờ Copter kiểm tra với sếp. Đọc trên điện thoại cũng hiểu.",
+          "explain_vi": "Bản nháp rõ ràng, mỗi mảng chỉ một người Accountable, và còn cho Copter một vai trò thật. Anh ấy sẽ in email này ra.",
           "next": "accountable"
         },
         {
-          "text": "Hi Copter,\nOf course. Before I draft it: should the map cover only Project Lotus, or the whole client account? I'll send it by three either way.\nBest regards",
+          "text": "Hi Copter,\nOf course. Before I draft it: should the map cover only Project Lotus, or the whole client account? I'll send it by three either way. And yes, you're on it.\nBest regards",
           "score": 22,
-          "explain_vi": "Hỏi rõ phạm vi trước khi làm, kèm cam kết thời gian. Copter thích người hỏi trước.",
+          "explain_vi": "Hỏi phạm vi trước khi làm và hứa mốc thời gian. Còn trả lời câu hỏi của Copter. Chu đáo.",
           "next": "scope"
         },
         {
           "text": "Hi Copter,\nEveryone decides everything together. Teamwork!\nBest regards",
           "score": 8,
-          "explain_vi": "Ai cũng quyết định nghĩa là không ai quyết định. Ma trận RACI tồn tại chính là để tránh điều này.",
-          "better": "Hi Copter,\nHappy to help! First draft:\n- Accountable: Bank for budget and scope, Mara for designs.\n- Responsible: me and the team.\n- Consulted: Linh and Daniel.\n- Informed: Mara's VP and Jin.\nCould you check it with P'Bank?\nBest regards",
+          "explain_vi": "\"Ai cũng quyết định mọi thứ\" nghĩa là không ai quyết định gì. Đó chính là thứ RACI sinh ra để tránh.",
+          "better": "Hi Copter,\nFirst draft: Accountable: Bank for budget and scope, Mara for designs. Responsible: me and the team. Consulted: Linh and Daniel. Informed: Mr. Hùng and Jin.\nBest regards",
           "next": "confusion"
         },
         {
           "text": "Hi Copter,\nYou're on the map. You ARE the map.\nBest regards",
           "score": 3,
-          "explain_vi": "Copter đỏ mặt, nhưng vẫn cần một bản đồ thật cho P'Bank. 🗺️",
+          "explain_vi": "Copter sẽ cảm động, rồi hỏi lại bản đồ thật ở đâu. Anh ấy không biết nói dối, nên sẽ hỏi rất thẳng.",
+          "better": "Hi Copter,\nHappy to help! Here's a first draft with names for each role.\nBest regards",
           "retry": true
         }
       ]
     },
     {
       "id": "scope",
-      "npcLine": "Hi,\nJust Project Lotus, he says. He also says 'by two', not 'by three'. I can't lie: he said 'by one' first, then I gave him a cookie.\nCopter",
-      "npcLine_vi": "Chào bạn,\nAnh ấy nói chỉ Project Lotus thôi. Anh ấy cũng nói 'trước hai giờ', không phải 'trước ba giờ'. Mình không biết nói dối: lúc đầu anh ấy nói 'trước một giờ', rồi mình đưa anh ấy một cái bánh quy.\nCopter",
+      "npcLine": "Hi,\nJust Project Lotus, he says. He also says 'by two', not 'by three'. I can't lie: he said 'by one' first. Then I gave him a cookie and he said 'by two'.\nCopter",
+      "npcLine_vi": "Chào bạn,\nChỉ dự án Lotus thôi, anh ấy nói vậy. Anh ấy còn nói 'trước hai giờ', không phải ba giờ. Em không nói dối được: lúc đầu anh ấy nói 'trước một giờ'. Rồi em đưa anh ấy một cái bánh quy, và anh ấy nói 'trước hai giờ'.\nCopter",
       "choices": [
         {
-          "text": "Hi Copter,\nThank you, and thanks for the cookie negotiation. Draft:\n- Accountable: Bank for budget and scope, Mara for designs.\n- Responsible: me and the team.\n- Consulted: Linh and Daniel.\n- Informed: Mara's VP and Jin.\nBest regards",
+          "text": "Hi Copter,\nHappy to help! First draft:\n- Accountable: Bank for budget and scope, Mara for designs.\n- Responsible: me and the team.\n- Consulted: Linh, Daniel, and you for P'Bank's calendar.\n- Informed: Mr. Hùng and Jin.\nCould you check it with P'Bank?\nBest regards",
           "score": 25,
-          "explain_vi": "Gửi ngay, gọn gàng, kèm lời cảm ơn cho \"nhà đàm phán bánh quy\".",
+          "explain_vi": "Gửi ngay bản nháp, rõ ràng và sớm hơn hạn. Cuộc đàm phán bằng bánh quy của Copter không uổng phí.",
           "next": "accountable"
         },
         {
           "text": "Hi Copter,\nOkay, I'll send something soon.\nBest regards",
           "score": 10,
-          "explain_vi": "\"Sớm thôi\" khi hạn đã bị kéo lên trước hai giờ? Gửi luôn bản nháp.",
-          "better": "Hi Copter,\nHappy to help! First draft:\n- Accountable: Bank for budget and scope, Mara for designs.\n- Responsible: me and the team.\n- Consulted: Linh and Daniel.\n- Informed: Mara's VP and Jin.\nCould you check it with P'Bank?\nBest regards",
+          "explain_vi": "\"Something soon\" sau khi hạn đã bị kéo sớm lên? Gửi bản nháp luôn đi.",
+          "better": "Hi Copter,\nThanks for the cookie negotiation. Draft: Accountable: Bank for budget and scope, Mara for designs. Responsible: me and the team.\nBest regards",
           "next": "accountable"
         }
       ]
     },
     {
       "id": "confusion",
-      "npcLine": "Hi,\nI showed P'Bank your email. He read 'everyone decides everything' out loud, twice, very slowly. Then he asked me to book you a 'chat'.\nCould you try again, with names?\nCopter",
-      "npcLine_vi": "Chào bạn,\nMình đã cho P'Bank xem email của bạn. Anh ấy đọc to câu 'ai cũng quyết định mọi thứ', hai lần, rất chậm. Rồi anh ấy nhờ mình đặt lịch cho bạn một buổi 'nói chuyện'.\nBạn thử lại được không, có tên người nhé?\nCopter",
+      "npcLine": "Hi,\nI showed P'Bank your email. He read 'everyone decides everything' out loud, twice, very slowly. Then he asked me to book you a 'chat'. The chat is fifteen minutes. He booked a room for an hour.\nCould you try again, with names?\nCopter",
+      "npcLine_vi": "Chào bạn,\nEm đã cho anh Bank xem email của bạn. Anh ấy đọc to câu 'ai cũng quyết định mọi thứ', hai lần, rất chậm. Rồi anh ấy nhờ em đặt cho bạn một buổi 'nói chuyện'. Buổi nói chuyện mười lăm phút. Anh ấy đặt phòng một tiếng.\nBạn thử lại, có tên người được không?\nCopter",
       "choices": [
         {
-          "text": "Hi Copter,\nSorry, here it is properly:\n- Accountable: Bank for budget and scope, Mara for designs.\n- Responsible: me and the team.\n- Consulted: Linh and Daniel.\n- Informed: Mara's VP and Jin.\nCould you check it with P'Bank?\nBest regards",
+          "text": "Hi Copter,\nSorry, here it is properly:\n- Accountable: Bank for budget and scope, Mara for designs.\n- Responsible: me and the team.\n- Consulted: Linh, Daniel, and you for P'Bank's calendar.\n- Informed: Mr. Hùng and Jin.\nCould you check it with P'Bank?\nBest regards",
           "score": 25,
-          "explain_vi": "Xin lỗi ngắn gọn và gửi ngay bản đúng. Không cần giải thích dài dòng.",
+          "explain_vi": "Xin lỗi ngắn gọn rồi đưa ngay bản đúng. Buổi 'nói chuyện' có thể sẽ được huỷ.",
           "next": "accountable"
         },
         {
           "text": "Hi Copter,\nBank decides, the team works. Is that enough?\nBest regards",
           "score": 10,
-          "explain_vi": "Thiếu người được hỏi ý kiến và người được thông báo, và Mara biến mất khỏi bản đồ.",
-          "better": "Hi Copter,\nHappy to help! First draft:\n- Accountable: Bank for budget and scope, Mara for designs.\n- Responsible: me and the team.\n- Consulted: Linh and Daniel.\n- Informed: Mara's VP and Jin.\nCould you check it with P'Bank?\nBest regards",
+          "explain_vi": "Vẫn thiếu người được hỏi ý kiến và người được thông báo. Mara đâu?",
+          "better": "Hi Copter,\nSorry, here it is properly: Accountable: Bank for budget and scope, Mara for designs. Responsible: me and the team.\nBest regards",
           "next": "accountable"
         }
       ]
     },
     {
       "id": "accountable",
-      "npcLine": "Hi,\nThank you! P'Bank has one change: he wants to be 'Accountable' for everything. Including the colour of the buttons.\nCopter",
-      "npcLine_vi": "Chào bạn,\nCảm ơn bạn! P'Bank có một chỉnh sửa: anh ấy muốn là người 'chịu trách nhiệm cuối' cho mọi thứ. Kể cả màu của các nút bấm.\nCopter",
-      "guide_vi": "Decision-maker = người ra quyết định. Khi sếp muốn quyết mọi thứ, hãy chỉ ra cái giá của việc đó (chậm trễ) thay vì từ chối thẳng.",
+      "npcLine": "Hi,\nThank you! I'm Consulted. I feel taller.\nP'Bank has one change: he wants to be 'Accountable' for everything. Including the colour of the buttons. He says, quote, 'I have opinions about teal.'\nCopter",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn! Em được 'Consulted'. Em thấy mình cao thêm.\nAnh Bank có một thay đổi: anh ấy muốn 'Accountable' cho mọi thứ. Kể cả màu nút bấm. Nguyên văn: 'Tôi có quan điểm về màu xanh mòng két.'\nCopter",
+      "guide_vi": "Khi sếp muốn ôm hết quyền quyết định, đừng nói \"không\". Hãy chỉ ra cái giá (sếp thành nút thắt cổ chai) và đề xuất cách giữ sếp được cập nhật. 💬 \"bottleneck\" = nút thắt cổ chai.",
       "choices": [
         {
-          "text": "Hi Copter,\nCould you share a thought with P'Bank? If he's accountable for button colours, every design waits for him, and he hates waiting. I'd suggest he stays the decision-maker for budget and scope.\nBest regards",
+          "text": "Hi Copter,\nCould you share a thought with P'Bank? If he's accountable for button colours, every design waits for him, and he hates waiting. I'd suggest he stays the decision-maker for budget and scope, with a weekly design summary.\nBest regards",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Thuyết phục CEO bằng chính điều anh ấy ghét: chờ đợi. Ngoại giao, không nói \"không\" trực tiếp.",
-          "next": "informed"
+          "explain_vi": "Thuyết phục bằng chính tính cách của Bank (ghét chờ đợi), giữ cho anh ấy quyền quan trọng và vẫn được cập nhật.",
+          "next": "twist"
         },
         {
-          "text": "Hi Copter,\nOne accountable person per decision keeps us fast. Could we offer P'Bank a weekly design summary instead? He stays informed, without becoming the bottleneck.\nBest regards",
+          "text": "Hi Copter,\nOne accountable person per decision keeps us fast. Could we offer P'Bank a weekly design summary instead? He stays informed without becoming the bottleneck.\nBest regards",
           "score": 22,
-          "explain_vi": "Nêu nguyên tắc và đưa ra phương án thay thế để CEO vẫn nắm được tình hình.",
-          "next": "informed"
+          "explain_vi": "Nêu nguyên tắc và đưa giải pháp thay thế. Rất chuyên nghiệp.",
+          "next": "twist"
         },
         {
           "text": "Hi Copter,\nFine, Bank can approve everything.\nBest regards",
           "score": 8,
-          "explain_vi": "CEO duyệt cả màu nút nghĩa là mọi thiết kế phải xếp hàng chờ. Dự án sẽ chậm lại.",
-          "better": "Hi Copter,\nIf P'Bank approves button colours, every design waits for him. I'd suggest he stays the decision-maker for budget and scope.\nBest regards",
+          "explain_vi": "Nhượng bộ ngay, và giờ mọi thiết kế phải xếp hàng chờ CEO. Hãy xem chuyện gì xảy ra.",
+          "better": "Hi Copter,\nIf P'Bank approves button colours, every design waits for him. Could he stay the decision-maker for budget and scope instead?\nBest regards",
           "next": "slow"
         },
         {
           "text": "Hi Copter,\nTell him no. Politely. Or not politely.\nBest regards",
           "score": 2,
-          "explain_vi": "Copter sẽ chuyển lời nguyên văn. Anh ấy không biết nói dối, kể cả để cứu bạn. 😬",
+          "explain_vi": "Copter không nói dối, nên anh ấy sẽ chuyển nguyên văn cả vế \"không lịch sự\". 😬",
+          "better": "Hi Copter,\nOne accountable person per decision keeps us fast. Could we offer P'Bank a weekly summary instead?\nBest regards",
           "retry": true
         }
       ]
     },
     {
       "id": "slow",
-      "npcLine": "Hi,\nUpdate: Linh sent P'Bank fourteen button colours to approve. He's been staring at two blues for forty minutes. He just asked me if 'teal' is a real word.\nCan we revisit?\nCopter",
-      "npcLine_vi": "Chào bạn,\nCập nhật: Linh gửi P'Bank mười bốn màu nút để duyệt. Anh ấy đã nhìn chằm chằm hai màu xanh suốt bốn mươi phút. Anh ấy vừa hỏi mình 'teal' có phải từ thật không.\nMình xem lại được không?\nCopter",
+      "npcLine": "Hi,\nUpdate: Linh sent P'Bank fourteen button colours to approve. He has been staring at two blues for forty minutes. He just asked me if 'teal' is a real word. Linh has stopped working and is eating bánh tráng trộn.\nCan we revisit?\nCopter",
+      "npcLine_vi": "Chào bạn,\nCập nhật: Linh gửi anh Bank mười bốn màu nút để duyệt. Anh ấy đã nhìn chằm chằm vào hai màu xanh suốt bốn mươi phút. Vừa nãy anh ấy hỏi em 'teal' có phải từ thật không. Linh đã ngừng làm việc và đang ăn bánh tráng trộn.\nMình xem lại được không?\nCopter",
       "choices": [
         {
-          "text": "Hi Copter,\nYes, my mistake. Let's make Mara accountable for designs and send P'Bank a weekly summary instead. Teal is real, by the way.\nBest regards",
+          "text": "Hi Copter,\nYes, my mistake. Let's make Mara accountable for designs and send P'Bank a weekly summary instead. Teal is real, by the way. So is Linh's deadline.\nBest regards",
           "score": 25,
-          "explain_vi": "Nhận sai, sửa ngay, và vẫn giữ CEO trong vòng thông tin. Kèm câu trả lời về màu teal.",
-          "next": "informed"
+          "explain_vi": "Nhận sai nhanh, sửa ngay, và kết bằng một câu đùa nhẹ. Linh có thể quay lại làm việc.",
+          "next": "twist"
         },
         {
           "text": "Hi Copter,\nHe'll get faster with practice.\nBest regards",
           "score": 10,
-          "explain_vi": "Bốn mươi phút cho hai màu xanh là dấu hiệu quy trình sai, không phải thiếu luyện tập.",
-          "better": "Hi Copter,\nYes, my mistake. Let's make Mara accountable for designs and send P'Bank a weekly summary instead.\nBest regards",
-          "next": "informed"
+          "explain_vi": "Dự án có chín tuần. Bank không có thời gian luyện tập chọn màu xanh.",
+          "better": "Hi Copter,\nMy mistake. Let's make Mara accountable for designs and send P'Bank a weekly summary instead.\nBest regards",
+          "next": "twist"
         }
       ]
     },
     {
-      "id": "informed",
-      "npcLine": "Hi,\nHe agreed! Personal question: you put me under 'Informed'. Is that bad? In my last job I was 'Consulted'. I miss being consulted.\nCopter",
-      "npcLine_vi": "Chào bạn,\nAnh ấy đồng ý rồi! Câu hỏi riêng: bạn xếp mình vào nhóm 'được thông báo'. Thế có tệ không? Ở chỗ làm cũ mình được 'hỏi ý kiến'. Mình nhớ cảm giác được hỏi ý kiến.\nCopter",
+      "id": "twist",
+      "npcLine": "Hi,\nP'Bank agreed. But Mara just forwarded some news: her company has a new Head of Digital, Ms. Phương. She starts Monday and will 'review all vendor projects'. Mara added: 'She used to work with Nimbus.' Nimbus is our competitor.\nP'Bank's face did the thing. You know the thing.\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank đồng ý rồi. Nhưng Mara vừa chuyển tiếp một tin: công ty cô ấy có Giám đốc Digital mới, chị Phương. Chị ấy bắt đầu làm từ thứ Hai và sẽ 'rà soát mọi dự án với nhà cung cấp'. Mara thêm: 'Chị ấy từng làm với Nimbus.' Nimbus là đối thủ của mình.\nMặt anh Bank làm cái biểu cảm đó. Bạn biết biểu cảm nào rồi đấy.\nCopter",
+      "guide_vi": "Twist thật: một stakeholder mới, có quyền lực, có thể không thiện cảm. Đừng giấu bà ấy khỏi bản đồ. Hãy đưa vào đúng ô, keep in the loop (giữ được cập nhật), và chủ động gặp sớm.",
       "choices": [
         {
-          "text": "Hi Copter,\nInformed is important: you hear everything first. But you're right, we should consult you on P'Bank's calendar, since you control it. I'll add that row today.\nBest regards",
+          "text": "Hi Copter,\nLet's add Ms. Phương as Consulted on scope and keep her in the loop from day one. I'd like a short intro call with her next week, with Mara. Better she hears about Lotus from us than from Nimbus.\nBest regards",
           "score": 25,
-          "explain_vi": "Trấn an, công nhận giá trị của Copter, và sửa bản đồ cho đúng thực tế: Copter giữ lịch của CEO.",
-          "next": "daniel"
-        },
-        {
-          "text": "Hi Copter,\nNot bad at all. Is there an area where you'd like to be consulted? You know P'Bank's schedule better than anyone.\nBest regards",
-          "score": 22,
-          "explain_vi": "Hỏi lại Copter muốn đóng góp ở đâu. Tôn trọng và tinh tế.",
-          "next": "daniel"
-        },
-        {
-          "text": "Hi Copter,\nIt's just a spreadsheet, don't take it personally.\nBest regards",
-          "score": 8,
-          "explain_vi": "Đúng là bảng tính, nhưng Copter đang hỏi về giá trị của mình. Hãy trả lời tử tế hơn.",
-          "better": "Hi Copter,\nInformed is important: you hear everything first. And we should consult you on P'Bank's calendar.\nBest regards",
-          "next": "daniel"
-        }
-      ]
-    },
-    {
-      "id": "daniel",
-      "npcLine": "Hi,\nThank you. I'm Consulted now. I feel taller.\nQuick one from Daniel, who read the map over my shoulder: 'Why am I Consulted on design? I do servers.'\nCopter",
-      "npcLine_vi": "Chào bạn,\nCảm ơn bạn. Giờ mình được hỏi ý kiến rồi. Mình thấy mình cao lên.\nCâu hỏi nhanh từ Daniel, người vừa đọc trộm bản đồ qua vai mình: 'Sao tôi lại được hỏi ý kiến về thiết kế? Tôi làm máy chủ mà.'\nCopter",
-      "guide_vi": "Keep someone in the loop = giữ ai đó trong vòng thông tin, cập nhật cho họ thường xuyên. Chỉ hỏi ý kiến người có chuyên môn với quyết định đó.",
-      "choices": [
-        {
-          "text": "Hi Copter,\nDaniel's right. Let's keep him in the loop on design, but consult him on hosting, releases and anything that touches infrastructure. I'll update the map.\nBest regards",
-          "score": 25,
-          "explain_vi": "Điều chỉnh đúng chuyên môn: hỏi ý kiến Daniel ở việc anh ấy giỏi, chỉ thông báo ở việc khác.",
+          "rep": {
+            "boss": 1,
+            "client": 1
+          },
+          "explain_vi": "Đưa người mới vào bản đồ, chủ động gặp sớm, và nói ra điều mọi người đang nghĩ một cách khéo léo.",
           "next": "need"
         },
         {
-          "text": "Hi Copter,\nFair point. Could Daniel tell me which decisions he'd like a say in? I'll adjust the map around that.\nBest regards",
+          "text": "Hi Copter,\nThanks for flagging it. Could I ask Mara what Ms. Phương cares about most? Then I'll place her on the map and prepare a one-page intro to Lotus for her first week.\nBest regards",
           "score": 22,
-          "explain_vi": "Hỏi thẳng người liên quan. Bản đồ chính xác hơn khi người trong đó góp ý.",
+          "explain_vi": "Tìm hiểu người mới qua người trong cuộc trước khi hành động. Cẩn thận, chu đáo.",
           "next": "need"
         },
         {
-          "text": "Hi Copter,\nTell Daniel that design is everyone's job.\nBest regards",
+          "text": "Hi Copter,\nShe's new, so let's leave her off the map for now.\nBest regards",
           "score": 8,
-          "explain_vi": "Hỏi ý kiến quá nhiều người làm mọi quyết định chậm lại. Chỉ hỏi người thật sự cần.",
-          "better": "Hi Copter,\nDaniel's right. Let's keep him in the loop on design, but consult him on hosting and releases.\nBest regards",
+          "explain_vi": "Bỏ qua người có quyền \"rà soát mọi dự án\" là cách nhanh nhất để bị bất ngờ vào tuần sau.",
+          "better": "Hi Copter,\nLet's add Ms. Phương as Consulted and keep her in the loop. I'd like a short intro call with her next week.\nBest regards",
           "next": "need"
         }
       ]
     },
     {
       "id": "need",
-      "npcLine": "Hi,\nLast one: Mara's VP wants to see the full budget breakdown. Every line. P'Bank's face did the thing. You know the thing.\nCopter",
-      "npcLine_vi": "Chào bạn,\nCâu cuối: VP của Mara muốn xem chi tiết toàn bộ ngân sách. Từng dòng một. Mặt P'Bank làm cái biểu cảm đó. Bạn biết biểu cảm đó mà.\nCopter",
-      "guide_vi": "On a need-to-know basis = chỉ chia sẻ cho người thật sự cần biết. Minh bạch với khách hàng không có nghĩa là gửi mọi con số nội bộ.",
+      "npcLine": "Hi,\nLast one: Mr. Hùng wants to see the full budget breakdown. Every line. Including our day rates. P'Bank asked me to 'find out why'. I asked Mara. She said 'he likes spreadsheets'.\nCopter",
+      "npcLine_vi": "Chào bạn,\nCâu cuối: anh Hùng muốn xem toàn bộ chi tiết ngân sách. Từng dòng. Kể cả đơn giá ngày công của mình. Anh Bank nhờ em 'tìm hiểu vì sao'. Em hỏi Mara. Cô ấy nói 'anh ấy thích bảng tính'.\nCopter",
+      "guide_vi": "Need-to-know = chỉ chia sẻ cho người thực sự cần biết. Khách hàng cần biết dự án có đúng ngân sách không, không nhất thiết cần đơn giá nội bộ.",
       "choices": [
         {
-          "text": "Hi Copter,\nLet's keep the VP informed with a monthly summary: total spend against budget, plus any risks. The line-by-line detail stays internal, on a need-to-know basis. Would P'Bank be comfortable with that?\nBest regards",
+          "text": "Hi Copter,\nLet's keep Mr. Hùng informed with a monthly summary: total spend against budget, plus any risks. Our day rates stay internal, on a need-to-know basis. Would P'Bank be comfortable with that?\nBest regards",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Minh bạch ở mức khách hàng cần, bảo mật chi tiết nội bộ, và hỏi ý sếp. Cân bằng rất khéo.",
+          "explain_vi": "Minh bạch đúng mức: khách hàng biết điều họ cần, công ty giữ thông tin nội bộ. Và hỏi lại ý sếp.",
           "next": "end"
         },
         {
-          "text": "Hi Copter,\nCould I ask Mara what the VP actually needs? If it's 'are we on budget?', a one-line summary answers it without opening every spreadsheet.\nBest regards",
+          "text": "Hi Copter,\nCould I ask Mara what Mr. Hùng actually needs? If the question is 'are we on budget?', a one-page summary answers it without opening our rate card.\nBest regards",
           "score": 22,
-          "explain_vi": "Tìm hiểu nhu cầu thật phía sau yêu cầu. Thường câu trả lời ngắn hơn nhiều.",
+          "explain_vi": "Tìm nhu cầu thật đằng sau yêu cầu. Thường thì người ta chỉ cần một câu trả lời, không cần cả bảng tính.",
           "next": "end"
         },
         {
           "text": "Hi Copter,\nSure, send him everything. Transparency!\nBest regards",
           "score": 8,
-          "explain_vi": "Minh bạch tốt, nhưng chi phí nội bộ và biên lợi nhuận không phải để gửi cho khách hàng.",
-          "better": "Hi Copter,\nLet's send the VP a monthly summary. The line-by-line detail stays internal, on a need-to-know basis.\nBest regards",
+          "explain_vi": "Minh bạch là tốt, nhưng gửi đơn giá nội bộ cho khách mà chưa hỏi CEO thì không. Copter đã không bấm gửi.",
+          "better": "Hi Copter,\nLet's send Mr. Hùng a monthly summary of spend against budget. Our day rates stay internal, on a need-to-know basis.\nBest regards",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nP'Bank approved the map. He printed it. He laminated it. It's now on his wall, next to the cookie jar.\nHe also wrote 'good' in the corner, in pencil. Small, but I saw it. I see everything.\nCopter",
-      "npcLine_vi": "Chào bạn,\nP'Bank đã duyệt bản đồ. Anh ấy in ra. Anh ấy ép plastic. Giờ nó được treo trên tường, cạnh hũ bánh quy.\nAnh ấy còn viết chữ 'tốt' ở góc, bằng bút chì. Nhỏ thôi, nhưng mình thấy. Mình thấy hết.\nCopter",
+      "npcLine": "Hi,\nP'Bank approved the map. He printed it. He laminated it. It's on his wall now, next to the cookie jar.\nHe also wrote 'good' in the corner, in pencil. Small, but I saw it. I see everything.\nPS: He moved Nimbus's logo off his dartboard 'for diplomatic reasons'.\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank đã duyệt bản đồ. Anh ấy in ra. Ép plastic. Giờ nó treo trên tường, cạnh hũ bánh quy.\nAnh ấy còn viết chữ 'tốt' ở góc, bằng bút chì. Nhỏ thôi, nhưng em thấy. Em thấy hết.\nTB: Anh ấy đã gỡ logo Nimbus khỏi bảng phi tiêu 'vì lý do ngoại giao'.\nCopter",
       "end": true
     }
   ]

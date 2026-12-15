@@ -5,100 +5,76 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Explain the code freeze to Hana",
-  "title_vi": "Giải thích code freeze cho Hana",
+  "title": "Hana wants to ship it. Today.",
+  "title_vi": "Hana muốn ship luôn. Hôm nay.",
   "npc": "hana",
   "location": "open_space",
   "vocab": [
-    "hold-off"
+    "hold-off",
+    "one-liner"
   ],
   "xp": 15,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hi!! 👋 i have a question. actually 11. first one: i fixed a typo in the footer. can i deploy it now? it's tiny!",
-      "npcLine_vi": "chào!! 👋 em có một câu hỏi. thật ra là 11. câu đầu: em sửa lỗi chính tả ở footer. em deploy luôn bây giờ được không? nhỏ xíu à!",
-      "guide_vi": "Code freeze = tạm dừng đưa code mới lên production (khi có sự cố hoặc trước bản release lớn). \"Hold off\" = tạm hoãn, chờ đã.",
+      "npcLine": "hiii! question 1 of 11 today 🙋‍♀️ my PR fixes a typo on the login page: \"Pasword\" → \"Password\". it's a one-liner! Jungkook approved it. can i ship it now? 🚀",
+      "npcLine_vi": "chàooo! câu hỏi số 1 trên 11 của hôm nay 🙋‍♀️ PR của em sửa lỗi chính tả trên trang đăng nhập: \"Pasword\" → \"Password\". Chỉ sửa một dòng! Jungkook đã approve. Em ship luôn bây giờ được không? 🚀",
+      "guide_vi": "💬 \"one-liner\" = thay đổi chỉ một dòng code. 💬 \"ship it\" = phát hành. Sau sự cố sáng nay, J-Hope vừa thông báo code freeze (tạm dừng mọi thay đổi trên prod) tới hết ngày. Hold off = tạm hoãn, chờ đã. Một dòng cũng phải chờ.",
       "choices": [
         {
-          "text": "Not right now, Hana. We have a code freeze, so let's hold off until the incident is closed.",
+          "text": "nice fix! 👀 but please hold off for now. after this morning's incident, we have a code freeze until tomorrow. you can ship it in the morning",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Từ chối rõ ràng, có lý do và thời điểm thay thế. Hana hiểu ngay.",
-          "next": "pr"
+          "explain_vi": "Khen trước, giải thích lý do, và nói rõ khi nào được ship. Hana không bị hụt hẫng.",
+          "next": "why"
         },
         {
-          "text": "Hmm, maybe ask Suga?",
-          "score": 12,
-          "explain_vi": "Đẩy sang Suga lúc anh ấy đang bận nhất ngày... Bạn có thể tự trả lời.",
-          "better": "Not right now, Hana. We have a code freeze until the incident is closed.",
-          "next": "suga"
-        },
-        {
-          "text": "Sure, deploy everything!",
-          "score": 3,
-          "explain_vi": "Deploy giữa lúc sự cố? Suga sẽ tỉnh ngủ hẳn luôn. 😱",
-          "better": "Not right now, Hana. We have a code freeze until the incident is closed.",
+          "text": "sure, ship it 🚀",
+          "score": 4,
+          "explain_vi": "Đang code freeze sau sự cố! Deploy lúc này, dù chỉ một chữ, cũng có thể làm mọi người hoảng.",
+          "better": "nice fix! but please hold off for now. we have a code freeze until tomorrow",
           "retry": true
-        }
-      ]
-    },
-    {
-      "id": "suga",
-      "npcLine": "i asked Suga. he said \"zzz... no. code freeze.\" 😅 what is a code freeze?",
-      "npcLine_vi": "em hỏi anh Suga rồi. anh ấy nói \"zzz... không. code freeze.\" 😅 code freeze là gì vậy ạ?",
-      "guide_vi": "Giải thích khái niệm bằng câu đơn giản: nó là gì + vì sao cần.",
-      "choices": [
-        {
-          "text": "It means nobody deploys new code until things are stable again. It keeps production safe.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Giải thích đơn giản, dễ hiểu, có lý do. Hana ghi chép lia lịa.",
-          "next": "pr"
         },
         {
-          "text": "It's when the code gets very cold.",
-          "score": 8,
-          "explain_vi": "Đùa vui, nhưng Hana có thể tin thật đấy. 🧊",
-          "better": "It means nobody deploys new code until things are stable again.",
-          "next": "pr"
+          "text": "no.",
+          "score": 10,
+          "explain_vi": "Đúng, nhưng cụt lủn và không giải thích. Hana sẽ hỏi thêm 10 câu.",
+          "better": "nice fix! but please hold off for now. we have a code freeze until tomorrow",
+          "next": "why"
         }
       ]
     },
     {
-      "id": "pr",
-      "npcLine": "ohh got it! 🧊 question 2: so what should i do with my fix now?",
-      "npcLine_vi": "à em hiểu rồi! 🧊 câu 2: vậy giờ em nên làm gì với bản sửa của mình ạ?",
-      "guide_vi": "Trong lúc freeze vẫn có thể chuẩn bị: mở pull request, nhờ review, deploy sau.",
+      "id": "why",
+      "npcLine": "ok 🥲 question 2: why freeze for one letter? it's literally one \"s\"",
+      "npcLine_vi": "dạ 🥲 câu hỏi số 2: sao lại đóng băng chỉ vì một chữ cái? Đúng nghĩa là một chữ \"s\" thôi mà",
+      "guide_vi": "Giải thích bằng lý do thật: sau sự cố, team cần biết chắc mọi thay đổi trên prod. Một thay đổi nhỏ cũng làm việc điều tra khó hơn.",
       "choices": [
         {
-          "text": "Open a pull request now, so we can review it today and deploy it after the freeze.",
+          "text": "because after an incident, we want prod to be stable. if something breaks today, we need to know it's not a new change. even one \"s\" 🙂",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Không lãng phí thời gian mà vẫn an toàn. Hướng dẫn rất chuẩn.",
+          "explain_vi": "Giải thích đúng bản chất, ngắn gọn, thân thiện. Hana hiểu ngay.",
           "next": "end"
         },
         {
-          "text": "Just keep it on your laptop.",
+          "text": "because J-Hope said so",
           "score": 10,
-          "explain_vi": "Code chỉ nằm trên laptop dễ bị quên hoặc mất. Hãy mở pull request.",
-          "better": "Open a pull request now, so we can review it today and deploy it after the freeze.",
+          "explain_vi": "Đúng, nhưng Hana không học được gì. Hãy giải thích lý do.",
+          "better": "after an incident, we want prod to be stable. if something breaks, we need to know it's not a new change",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "pull request opened! ✅ only 9 questions left. question 3: why is the coffee machine making a sad noise? ...never mind, Tomás is already there 😅",
-      "npcLine_vi": "đã mở pull request! ✅ chỉ còn 9 câu hỏi. câu 3: sao máy pha cà phê kêu buồn thế ạ? ...thôi khỏi, anh Tomás đứng đó rồi 😅",
-      "guide_vi": "Code freeze: không deploy, nhưng vẫn có thể mở PR và review để sẵn sàng.",
+      "npcLine": "got it! 🧊 freeze = no changes, not even one letter. i wrote it in my notebook. question 3: is the coffee machine also frozen? it's not working since 9 a.m. 😅",
+      "npcLine_vi": "em hiểu rồi! 🧊 freeze = không thay đổi gì, kể cả một chữ cái. Em ghi vào sổ rồi. Câu hỏi số 3: máy pha cà phê cũng bị đóng băng ạ? Nó không chạy từ 9 giờ sáng 😅",
       "end": true
     }
   ]

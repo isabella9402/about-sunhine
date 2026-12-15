@@ -5,7 +5,7 @@
   "kind": "main",
   "type": "conversation",
   "title": "Stand-up on hiring day",
-  "title_vi": "Stand-up trong ngày tuyển dụng",
+  "title_vi": "Stand-up trong ngày phỏng vấn",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -18,131 +18,104 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, team! 🌞 Hiring day! Our Senior co-interviews a candidate with Jin at ten. Yesterday, today, blockers. Go!",
-      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Ngày tuyển dụng đây! Senior của chúng ta cùng Jin phỏng vấn một ứng viên lúc mười giờ. Hôm qua, hôm nay, vướng mắc. Bắt đầu!",
-      "guide_vi": "Uninterrupted = không bị gián đoạn. Loop someone in = cho ai đó cùng nắm thông tin.",
+      "npcLine": "Morning! 🌞 Hiring day. You're on Minh's interview panel with Jin at ten. Jin has been practising his 'friendly but serious' face in the bathroom mirror since eight. Your update?",
+      "npcLine_vi": "Chào buổi sáng! 🌞 Hôm nay là ngày tuyển dụng. Bạn ngồi hội đồng phỏng vấn Minh cùng anh Jin lúc mười giờ. Anh Jin đã tập vẻ mặt \"thân thiện nhưng nghiêm túc\" trước gương nhà vệ sinh từ tám giờ. Cập nhật của bạn?",
+      "guide_vi": "Uninterrupted = không bị gián đoạn. Khi cần thời gian tập trung, nói rõ khung giờ và lý do, để team biết khi nào nên nhắn bạn.",
       "choices": [
         {
-          "text": "Morning! Yesterday I finished the capacity estimate, and Daniel approved it. Today I'm interviewing with Jin, then I need two uninterrupted hours for the queue code. No blockers.",
+          "text": "Morning! The capacity estimate was approved yesterday. Today I'm interviewing at ten, so I'd like an uninterrupted hour from nine to prepare. No blockers.",
           "score": 25,
-          "explain_vi": "Đủ ba phần, có kết quả cụ thể (Daniel đã duyệt) và báo trước buổi chiều sẽ tập trung code.",
-          "next": "jungkook"
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đủ ý, đúng thì, và xin thời gian tập trung có khung giờ rõ ràng. Team biết lúc nào không nên làm phiền bạn.",
+          "next": "tomas"
         },
         {
-          "text": "Yesterday I sent the cost estimate. Today I'm interviewing at ten. Small blocker: I haven't seen the candidate's CV yet. Can someone loop me in?",
-          "score": 22,
-          "explain_vi": "Nêu blocker thật và nhờ giúp ngay. Đi phỏng vấn mà chưa đọc CV thì nguy to.",
-          "next": "cv"
+          "text": "Interview prep all morning. Please don't message me unless production is on fire.",
+          "score": 20,
+          "explain_vi": "Rõ ràng và có chút hài hước. Chỉ thiếu phần hôm qua bạn đã làm gì.",
+          "next": "tomas"
         },
         {
-          "text": "Interview. Then code.",
+          "text": "Busy. Interview.",
           "score": 8,
-          "explain_vi": "Quá ngắn, thiếu phần hôm qua và vướng mắc.",
-          "better": "Yesterday I finished the estimate. Today I'm interviewing with Jin. No blockers.",
-          "next": "jungkook"
+          "explain_vi": "Hai từ thì quá ít cho một Senior. Hôm qua xong gì? Hôm nay cần gì?",
+          "better": "The capacity estimate was approved yesterday. Today I'm interviewing at ten, so I'd like an uninterrupted hour from nine.",
+          "next": "tomas"
         },
         {
-          "text": "Yesterday I estimated costs. Today I'm estimating my new salary.",
-          "score": 2,
-          "explain_vi": "J-Hope cười to. Jin, đang đứng ngoài cửa, không cười. 😅",
+          "text": "I'll ask Minh all the questions I couldn't answer in my own interview.",
+          "score": 3,
+          "explain_vi": "Một cách trả thù rất sáng tạo. Nhưng Jin đang nghe. 😅",
           "retry": true
         }
       ]
     },
     {
-      "id": "cv",
-      "npcLine": "Oops, my bad! Jin sent it to me only. Forwarding it now. 📎 Next, Jungkook. ...Oh no. He wants a debate: Kafka or a simple queue for the workers. 'Five minutes, max,' he says. It's never five minutes. Thoughts?",
-      "npcLine_vi": "Ôi, lỗi của mình! Jin chỉ gửi cho mình. Đang chuyển tiếp đây. 📎 Tiếp theo, Jungkook. ...Ôi không. Cậu ấy muốn tranh luận: Kafka hay một hàng đợi đơn giản cho worker. \"Tối đa năm phút,\" cậu ấy nói. Không bao giờ là năm phút. Bạn nghĩ sao?",
-      "guide_vi": "Time-box = đặt giới hạn thời gian cho một cuộc thảo luận. Chủ đề lớn thì đưa ra ngoài stand-up.",
+      "id": "tomas",
+      "npcLine": "Good morning! Tomás here. I broke three things before coffee. Highlight: the new report charts crash on Safari. Only Safari. Only on iPads. Mara's boss uses an iPad. Who should I loop in?",
+      "npcLine_vi": "Chào buổi sáng! Tomás đây. Trước khi uống cà phê mình đã làm hỏng ba thứ. Nổi bật nhất: biểu đồ báo cáo mới bị crash trên Safari. Chỉ Safari. Chỉ trên iPad. Mà sếp của Mara dùng iPad. Mình nên kéo ai vào cuộc?",
+      "guide_vi": "💬 \"Loop in\" = kéo ai đó vào cuộc trao đổi để họ nắm thông tin. Gợi ý đúng người và hẹn thời gian cụ thể, đừng giải quyết bug ngay trong stand-up.",
       "choices": [
         {
-          "text": "It's a good topic, Jungkook, but it's too big for stand-up. Let's time-box it: thirty minutes at two o'clock, and I'll bring the design doc.",
+          "text": "Good find, Tomás! Loop in Jimin, since the charts are his. Could you two take it after stand-up? Ping me if it touches the backend.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Công nhận chủ đề, chuyển ra ngoài buổi họp, và giới hạn thời gian rõ ràng. Jungkook đồng ý ngay vì có hẹn giờ cụ thể.",
-          "next": "hana"
+          "explain_vi": "Khen phát hiện, chỉ đúng người, đưa việc ra sau stand-up và để ngỏ nếu cần bạn. Jimin đã tháo tai nghe ra.",
+          "next": "jin"
         },
         {
-          "text": "Jungkook, we don't have time for this.",
-          "score": 10,
-          "explain_vi": "Đúng là không có thời gian, nhưng nghe như gạt đi. Hãy hẹn một khung giờ khác.",
-          "better": "Good topic, but too big for stand-up. Let's time-box it: thirty minutes at two?",
-          "next": "hana"
+          "text": "Let's debug it now, everyone. Share your screen.",
+          "score": 8,
+          "explain_vi": "Debug ngay trong stand-up thì mười người ngồi xem một người. Hãy đưa ra sau họp.",
+          "better": "Loop in Jimin, since the charts are his. Could you two take it after stand-up?",
+          "next": "jin"
         },
         {
-          "text": "Kafka, definitely. Let's discuss it now. All of it.",
+          "text": "Tell Mara's boss to buy a laptop.",
           "score": 2,
-          "explain_vi": "Stand-up mười lăm phút vừa thành hội thảo hai tiếng. J-Hope ôm đầu. 🤯",
+          "explain_vi": "Khách hàng không đổi thiết bị vì bug của mình. 🙃",
           "retry": true
         }
       ]
     },
     {
-      "id": "jungkook",
-      "npcLine": "Clear and short! 👏 Next, Jungkook. ...Oh no. He wants a debate: Kafka or a simple queue for the workers. 'Five minutes, max,' he says. It's never five minutes. Thoughts?",
-      "npcLine_vi": "Rõ ràng, ngắn gọn! 👏 Tiếp theo, Jungkook. ...Ôi không. Cậu ấy muốn tranh luận: Kafka hay một hàng đợi đơn giản cho worker. \"Tối đa năm phút,\" cậu ấy nói. Không bao giờ là năm phút. Bạn nghĩ sao?",
-      "guide_vi": "Time-box = đặt giới hạn thời gian cho một cuộc thảo luận. Chủ đề lớn thì đưa ra ngoài stand-up.",
+      "id": "jin",
+      "npcLine": "Interruption! 🚪 Jin pops his head in: 'Minh is here. Forty minutes early. And Jungkook just called in sick. He was our second technical interviewer.' So you're the only backend person on the panel now. Everyone looks at you.",
+      "npcLine_vi": "Có người chen ngang! 🚪 Anh Jin ló đầu vào: \"Minh đến rồi. Sớm bốn mươi phút. Và Jungkook vừa báo ốm. Cậu ấy là người phỏng vấn kỹ thuật thứ hai.\" Vậy giờ bạn là người duy nhất về backend trong hội đồng. Cả phòng nhìn bạn.",
+      "guide_vi": "Time-box = giới hạn thời gian cho một việc. Khi có biến: rút ngắn họp, giao việc nhỏ cho đúng người, và điều chỉnh kế hoạch phỏng vấn.",
       "choices": [
         {
-          "text": "It's a good topic, Jungkook, but it's too big for stand-up. Let's time-box it: thirty minutes at two o'clock, and I'll bring the design doc.",
+          "text": "Okay, let's time-box the rest to two minutes. Jin, could you offer Minh a coffee and a quick tour? I'll cover the technical part. Daniel, could you join for one systems question?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Công nhận chủ đề, chuyển ra ngoài buổi họp, và giới hạn thời gian rõ ràng. Jungkook đồng ý ngay vì có hẹn giờ cụ thể.",
-          "next": "hana"
-        },
-        {
-          "text": "Jungkook, we don't have time for this.",
-          "score": 10,
-          "explain_vi": "Đúng là không có thời gian, nhưng nghe như gạt đi. Hãy hẹn một khung giờ khác.",
-          "better": "Good topic, but too big for stand-up. Let's time-box it: thirty minutes at two?",
-          "next": "hana"
-        },
-        {
-          "text": "Kafka, definitely. Let's discuss it now. All of it.",
-          "score": 2,
-          "explain_vi": "Stand-up mười lăm phút vừa thành hội thảo hai tiếng. J-Hope ôm đầu. 🤯",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "hana",
-      "npcLine": "Booked. ⏱️ Last, Hana, very quietly: 'My laptop hasn't built the project since yesterday's update. I didn't want to bother anyone.' 🥺 She's been stuck for a whole day.",
-      "npcLine_vi": "Đã đặt lịch. ⏱️ Cuối cùng, Hana, rất khẽ: \"Laptop của em không build được dự án từ bản cập nhật hôm qua. Em không muốn làm phiền ai.\" 🥺 Cô ấy đã bị kẹt cả một ngày.",
-      "guide_vi": "Senior giúp người mới: không trách, nhắc nhẹ rằng hỏi sớm là tốt, và đề nghị giúp cụ thể.",
-      "choices": [
-        {
-          "text": "Hana, you never bother us. Please ask after one hour, not one day! I had the same problem last week. Come to my desk after this, it's a five-minute fix.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Ấm áp, dạy một quy tắc rõ ràng (hỏi sau một tiếng), và giúp ngay. Hana sẽ nhớ bạn mãi.",
+          "explain_vi": "Rút ngắn họp, lo cho ứng viên, và tìm người thay thế cho phần kỹ thuật. Bình tĩnh như một Tech Lead tương lai.",
           "next": "end"
         },
         {
-          "text": "Ask Suga.",
+          "text": "Can we postpone the interview until Jungkook is back?",
           "score": 10,
-          "explain_vi": "Không sai, nhưng bạn biết cách sửa. Và Suga đang ngủ.",
-          "better": "I had the same problem last week. Come to my desk after this, it's a quick fix.",
+          "explain_vi": "Ứng viên đã đến rồi. Hoãn lúc này là trải nghiệm rất tệ cho Minh. Hãy điều chỉnh, đừng hủy.",
+          "better": "Let's time-box stand-up to two minutes. Jin, could you offer Minh a coffee? I'll cover the technical part.",
           "next": "end"
         },
         {
-          "text": "Have you tried turning Hana off and on again?",
-          "score": 2,
-          "explain_vi": "Hana không có nút nguồn. Hana chỉ có mười một câu hỏi. 😅",
+          "text": "Forty minutes early? Red flag. Who does that?",
+          "score": 3,
+          "explain_vi": "Đến sớm không phải là dấu hiệu xấu. Hồi đi phỏng vấn, chính bạn cũng đến sớm năm mươi phút. Jin nhớ. 😏",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Fourteen minutes! 🏆 Kafka is time-boxed, Hana is unblocked, and our Senior is ready for the interview. Remember, team: we're not just hiring a developer. We're hiring someone who'll share our lunch table. Choose wisely.",
-      "npcLine_vi": "Mười bốn phút! 🏆 Kafka đã được giới hạn thời gian, Hana đã được gỡ vướng, và Senior của chúng ta sẵn sàng phỏng vấn. Nhớ nhé cả team: chúng ta không chỉ tuyển một lập trình viên. Chúng ta tuyển một người sẽ ngồi chung bàn ăn trưa. Chọn cho kỹ.",
+      "npcLine": "Stand-up done in eleven minutes! 🏆 Daniel says yes, but only if he can ask about DNS. Jin is taking Minh to see the coffee machine, which works today. Tomás broke a fourth thing on the way out. It was the door.",
+      "npcLine_vi": "Stand-up xong trong mười một phút! 🏆 Daniel đồng ý, nhưng chỉ khi được hỏi về DNS. Anh Jin đưa Minh đi xem máy pha cà phê, hôm nay nó chạy được. Tomás làm hỏng thứ thứ tư trên đường ra. Là cái cửa.",
       "end": true
     }
   ]

@@ -4,86 +4,115 @@
   "day": 16,
   "kind": "side",
   "type": "conversation",
-  "title": "Give career advice to the intern",
-  "title_vi": "Cho thực tập sinh lời khuyên nghề nghiệp",
+  "title": "Career advice for the intern",
+  "title_vi": "Tư vấn nghề nghiệp cho thực tập sinh",
   "npc": "hana",
   "location": "open_space",
   "vocab": [
     "career-path",
     "soft-skills",
     "imposter-syndrome",
-    "learning-curve"
+    "learning-curve",
+    "rubber-duck"
   ],
   "xp": 20,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Congratulations on your promotion! I have a question. Actually, I have eleven. Number one: how do I become a Middle Developer like you? Is there a career path? A map? A cheat code?",
-      "npcLine_vi": "Chúc mừng bạn được thăng chức! Em có một câu hỏi. Thật ra là mười một câu. Câu số một: làm sao để trở thành Middle Developer giống bạn? Có lộ trình sự nghiệp không? Một tấm bản đồ? Hay mã gian lận?",
-      "guide_vi": "Career path = lộ trình sự nghiệp. Soft skills = kỹ năng mềm (giao tiếp, làm việc nhóm). Lời khuyên tốt: cụ thể, làm được ngay, và thật lòng.",
+      "npcLine": "Congratulations on your promotion! I have a question. Actually, I have eleven. Number one: how did you become a Middle Developer? Is there a career path? A map? A cheat code?",
+      "npcLine_vi": "Chúc mừng anh/chị được thăng chức! Em có một câu hỏi. À không, mười một câu. Câu một: làm sao để thành Middle Developer ạ? Có lộ trình sự nghiệp không? Bản đồ? Mã gian lận?",
+      "guide_vi": "\"Career path\" = lộ trình sự nghiệp. \"Soft skills\" = kỹ năng mềm (giao tiếp, làm việc nhóm). \"Learning curve\" = quá trình học, lúc đầu dốc rồi thoải dần.",
       "choices": [
         {
-          "text": "No cheat code, sadly. Focus on a few things: write clean code, ask good questions, and learn to explain your work. Soft skills matter as much as code.",
+          "text": "No cheat code, sorry! 😄 There is a career path, but it's not only code. Soft skills matter too: asking for help, explaining things, keeping promises.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Lời khuyên cụ thể, làm được ngay, và nhắc đến kỹ năng mềm mà nhiều người mới hay quên. Hana đang ghi chép bằng ba màu bút.",
+          "explain_vi": "Trả lời vui, thật, và có nội dung: nhắc đến kỹ năng mềm mà người mới hay bỏ quên.",
           "next": "doubt"
         },
         {
-          "text": "Just work hard and you'll be fine.",
-          "score": 10,
-          "explain_vi": "Đúng nhưng chung chung quá. Hana cần biết \"chăm chỉ\" vào việc gì.",
-          "better": "Write clean code, ask good questions, and learn to explain your work. Soft skills matter too.",
+          "text": "Ask good questions, read other people's code, and say yes to scary tickets. The learning curve is steep at first, then it gets easier.",
+          "score": 22,
+          "explain_vi": "Lời khuyên cụ thể, thực tế. Hana ghi chép lia lịa.",
           "next": "doubt"
         },
         {
-          "text": "Easy. Just wait three weeks. It worked for me.",
+          "text": "Easy. Just work every weekend.",
           "score": 3,
-          "explain_vi": "Bạn vừa khiến Hana đánh dấu lịch đúng ba tuần nữa. Cô ấy sẽ quay lại đòi thăng chức. 😅",
-          "better": "No cheat code, sadly. Write clean code, ask good questions, and learn to explain your work.",
+          "explain_vi": "Lời khuyên dẫn thẳng tới kiệt sức. Hãy nói về kỹ năng và cách học.",
+          "better": "There is a career path, but it's not only code. Soft skills matter too: asking for help, explaining things.",
           "retry": true
         }
       ]
     },
     {
       "id": "doubt",
-      "npcLine": "Okay. Question two... Sometimes I feel everyone here is smarter than me. Yesterday I googled \"what is a for loop\". Again. Am I a fake developer?",
-      "npcLine_vi": "Dạ. Câu hai... Đôi khi em cảm thấy ai ở đây cũng giỏi hơn em. Hôm qua em lại google \"vòng lặp for là gì\". Lần nữa. Em có phải là developer \"rởm\" không?",
-      "guide_vi": "Imposter syndrome = hội chứng kẻ mạo danh (luôn sợ mình không đủ giỏi). Learning curve = đường cong học tập. Hãy đồng cảm, chia sẻ trải nghiệm thật, và động viên cụ thể.",
+      "npcLine": "Okay, writing that down. 📝 Question two... Sometimes I feel everyone here is smarter than me. Yesterday I googled \"what is a for loop\". Again. Am I a fake developer?",
+      "npcLine_vi": "Dạ, em ghi lại. 📝 Câu hai... Đôi khi em thấy ai ở đây cũng giỏi hơn em. Hôm qua em google \"vòng lặp for là gì\". Lần nữa. Em có phải lập trình viên giả không?",
+      "guide_vi": "\"Imposter syndrome\" = hội chứng kẻ mạo danh: cảm giác mình không đủ giỏi dù thật ra vẫn ổn. Trấn an bằng trải nghiệm thật của chính bạn.",
       "choices": [
         {
-          "text": "That's called imposter syndrome, and almost everyone has it. I still google basic things every day. The learning curve is steep at first, but you're improving fast.",
+          "text": "That's imposter syndrome, and almost everyone has it. I googled \"how to center a div\" this morning. Googling is part of the job.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Gọi tên cảm xúc, chia sẻ chính trải nghiệm của mình, và khen sự tiến bộ. Mentor đúng nghĩa!",
-          "next": "end"
+          "explain_vi": "Gọi tên cảm giác, cho biết ai cũng vậy, và chia sẻ chuyện thật của mình. Ấm áp và thuyết phục.",
+          "next": "duck"
         },
         {
-          "text": "Don't worry. Everyone googles things.",
+          "text": "Don't worry, it's normal.",
           "score": 12,
-          "explain_vi": "Có ý động viên, nhưng hơi ngắn. Thêm trải nghiệm của chính bạn sẽ khiến Hana tin hơn.",
-          "better": "That's imposter syndrome, and almost everyone has it. I still google basic things every day.",
+          "explain_vi": "Đúng nhưng hơi chung chung. Một ví dụ thật của bạn sẽ giúp Hana yên tâm hơn nhiều.",
+          "better": "That's imposter syndrome, and almost everyone has it. I googled \"how to center a div\" this morning.",
+          "next": "duck"
+        },
+        {
+          "text": "Well, you should really know that by now.",
+          "score": 2,
+          "explain_vi": "Câu này làm Hana muốn nghỉ việc. 😢 Hãy trấn an, đừng phán xét.",
+          "better": "That's imposter syndrome, and almost everyone has it. Googling is part of the job.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "duck",
+      "npcLine": "Really? You too? 😮 ...Okay. Question three. RM told me to \"rubber duck\" my bug. Do I need to buy a duck? There's a toy shop near Bến Thành market.",
+      "npcLine_vi": "Thật ạ? Anh/chị cũng vậy? 😮 ...Dạ. Câu ba. Anh RM bảo em \"rubber duck\" cái bug của em. Em có phải mua một con vịt không? Gần chợ Bến Thành có tiệm đồ chơi.",
+      "guide_vi": "💬 \"rubber duck debugging\" = giải thích code thành lời, từng dòng một (cho ai đó hoặc cho một con vịt cao su), và thường tự phát hiện ra lỗi giữa chừng.",
+      "choices": [
+        {
+          "text": "No duck needed! 😄 Rubber duck debugging means you explain your code out loud, line by line. Halfway through, you usually find the bug yourself.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải thích rõ, ngắn, đúng nghĩa thuật ngữ. Hana hiểu ngay.",
           "next": "end"
         },
         {
-          "text": "Yes. But don't worry, nobody has noticed yet.",
-          "score": 2,
-          "explain_vi": "Đùa kiểu này với người đang lo lắng là không ổn. Hana sắp khóc vào ly trà sữa. 🧋",
-          "better": "That's imposter syndrome, and almost everyone has it. You're improving fast.",
+          "text": "You can use a duck, or me. Explain your code to me slowly, and you'll probably spot the problem.",
+          "score": 22,
+          "explain_vi": "Thực tế và tốt bụng: tự nguyện làm \"con vịt\" cho Hana.",
+          "next": "end"
+        },
+        {
+          "text": "Yes, buy a big one. The bigger the duck, the bigger the bug it finds.",
+          "score": 4,
+          "explain_vi": "Hana sẽ tin thật đấy. Và sẽ mua thật. 🦆",
+          "better": "No duck needed! Rubber duck debugging means you explain your code out loud, line by line.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Thank you! That helps so much. Questions three to eleven can wait until tomorrow. ...Okay, one more. Do you also google \"how to exit Vim\"? ...Yes? Okay. I feel much better.",
-      "npcLine_vi": "Cảm ơn bạn! Giúp em nhiều lắm. Câu ba đến câu mười một để mai hỏi nhé. ...Thôi, thêm một câu. Bạn cũng google \"cách thoát Vim\" à? ...Có hả? Vậy thì em thấy nhẹ nhõm hẳn.",
-      "guide_vi": "Một Middle Developer giỏi không chỉ viết code tốt mà còn giúp người mới tự tin hơn.",
+      "npcLine": "Oh! So the duck is a metaphor. 🦆 ...I already bought one. Yellow. His name is Senior Duck. Questions four to eleven can wait until tomorrow. ...Okay, one more. How do you exit Vim?",
+      "npcLine_vi": "Ồ! Vậy con vịt chỉ là ẩn dụ. 🦆 ...Em lỡ mua rồi. Màu vàng. Tên nó là Senior Duck. Câu bốn đến mười một để mai nhé. ...Thôi, thêm một câu nữa. Làm sao để thoát khỏi Vim ạ?",
       "end": true
     }
   ]

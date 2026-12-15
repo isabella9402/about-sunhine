@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "slack",
   "title": "Set up the new repo with Daniel",
-  "title_vi": "Thiết lập repo mới cùng Daniel",
+  "title_vi": "Cùng Daniel dựng repo cho dự án mới",
   "npc": "daniel",
   "location": "open_space",
   "requires": [
@@ -15,62 +15,67 @@
   "vocab": [
     "branch-protection",
     "naming-convention",
-    "provision"
+    "provision",
+    "mirror-a-repo"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "new project = new repo. i need three answers before i provision anything. 1) name. 2) who gets write access. 3) branch rules. and please don't say 'new-app-final-v2'. we have four of those",
-      "npcLine_vi": "dự án mới = repo mới. tôi cần ba câu trả lời trước khi cấp hạ tầng. 1) tên. 2) ai có quyền ghi. 3) luật cho nhánh. và làm ơn đừng nói \"new-app-final-v2\". chúng ta có bốn cái như thế rồi",
-      "guide_vi": "Provision = chuẩn bị, cấp phát hạ tầng (repo, server, môi trường). Naming convention = quy ước đặt tên. Quyền truy cập: chỉ cấp đủ dùng.",
+      "npcLine": "new project = new repo. i need three answers before i provision anything: 1) name 2) who gets write access 3) branch rules. and please don't say 'new-app-final-v2'. we have four of those already",
+      "npcLine_vi": "dự án mới = repo mới. mình cần ba câu trả lời trước khi tạo bất cứ thứ gì: 1) tên 2) ai được quyền ghi 3) luật cho nhánh. và làm ơn đừng nói \"new-app-final-v2\". tụi mình có bốn cái như thế rồi",
+      "guide_vi": "Provision = cấp phát, dựng sẵn hạ tầng (repo, pipeline, server). Trên Slack, dân IT hay viết thường, không cần viết hoa đầu câu. Naming convention = quy tắc đặt tên.",
       "choices": [
         {
-          "text": "let's follow our naming convention: mara-manager-app. write access for the five of us on the project, read for everyone else. and please protect main",
+          "text": "let's follow our naming convention: mara-manager-app. write access for the five of us on the project, read for everyone else. rules coming in a sec",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Trả lời đủ ba câu, theo quy ước, quyền tối thiểu. Daniel không phải hỏi lại câu nào.",
+          "explain_vi": "Trả lời gọn hai câu đầu, tôn trọng quy tắc đặt tên sẵn có. Daniel thích người không bắt mình hỏi lại.",
           "next": "protect"
         },
         {
           "text": "good question. what's our naming convention for client repos? i'd rather match it than invent a new one",
           "score": 22,
-          "explain_vi": "Hỏi quy ước có sẵn thay vì tự đặt ra cái mới. Daniel rất quý điều này.",
+          "explain_vi": "Hỏi quy tắc có sẵn thay vì tự đặt: tránh thêm một cái \"final-v2\" nữa.",
           "next": "convention"
         },
         {
           "text": "call it new-app, give everyone access, we'll fix it later",
           "score": 8,
-          "explain_vi": "\"Fix later\" là cách bốn repo final-v2 ra đời. Và cấp quyền cho tất cả là không an toàn.",
+          "explain_vi": "\"Fix it later\" là cách nợ kỹ thuật ra đời. Và \"ai cũng có quyền\" là cách sự cố ra đời.",
           "better": "let's follow our naming convention: mara-manager-app. write access for the five of us on the project, read for everyone else",
           "next": "convention"
         },
         {
           "text": "call it 'my-precious' 💍",
           "score": 2,
-          "explain_vi": "Daniel không xem phim đó. Daniel chỉ xem log. 😐",
+          "explain_vi": "Daniel đã thấy repo tên \"test-test-test\" và \"dont-delete\". Anh ấy không cười. Anh ấy chỉ mệt. 😐",
+          "better": "let's follow our naming convention: mara-manager-app. write access for the five of us on the project, read for everyone else",
           "retry": true
         }
       ]
     },
     {
       "id": "convention",
-      "npcLine": "client, then purpose. so 'mara-manager-app'. the four 'final-v2' repos were Jungkook. he says they were 'drafts'. ok, and who gets write access?",
-      "npcLine_vi": "tên khách hàng, rồi mục đích. vậy là \"mara-manager-app\". bốn cái repo \"final-v2\" là của Jungkook. cậu ấy nói đó là \"bản nháp\". ok, vậy ai có quyền ghi?",
+      "npcLine": "client, then purpose. so 'mara-manager-app'. the four 'final-v2' repos were Jungkook. he says they were 'drafts'. one has 300 commits. ok, and who gets write access?",
+      "npcLine_vi": "tên khách, rồi mục đích. vậy là \"mara-manager-app\". bốn cái repo \"final-v2\" là của Jungkook. cậu ấy bảo đó là \"bản nháp\". một cái có 300 commit. ok, giờ ai được quyền ghi?",
       "choices": [
         {
-          "text": "write access for the five of us on the project, read access for everyone else. and could you protect main?",
+          "text": "write access for the five of us on the project, read access for everyone else. least privilege, like you always say",
           "score": 25,
-          "explain_vi": "Quyền tối thiểu cho đúng người, và chủ động đề nghị bảo vệ nhánh chính.",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đúng nguyên tắc quyền tối thiểu, lại nhắc câu cửa miệng của Daniel. Anh ấy suýt mỉm cười.",
           "next": "protect"
         },
         {
           "text": "everyone, i guess. it's easier",
           "score": 10,
-          "explain_vi": "Dễ hơn hôm nay, nguy hiểm hơn ngày mai. Chỉ người trong dự án cần quyền ghi.",
+          "explain_vi": "Dễ hơn, cho tới ngày có người xóa nhầm nhánh của người khác.",
           "better": "write access for the five of us on the project, read access for everyone else",
           "next": "protect"
         }
@@ -78,38 +83,137 @@
     },
     {
       "id": "protect",
-      "npcLine": "done 👍 for main: should i require a pull request with one approval and passing tests? Jungkook will complain. he likes pushing straight to main 'when it's small'",
-      "npcLine_vi": "xong 👍 với nhánh main: có bắt buộc pull request với một người duyệt và test phải qua không? Jungkook sẽ phàn nàn. cậu ấy thích đẩy thẳng lên main \"khi thay đổi nhỏ\"",
-      "guide_vi": "Branch protection = khóa nhánh chính: phải qua PR, có người duyệt, test phải xanh. Tech Lead tự nói chuyện với đồng đội, không đẩy việc khó cho DevOps.",
+      "npcLine": "noted 👍 for main: should i require a pull request with one approval and green tests? Jungkook will complain. he likes pushing straight to main 'when it's small'. his last small change took down login for 40 minutes",
+      "npcLine_vi": "ghi nhận 👍 với nhánh main: có bắt buộc pull request, một người duyệt và test xanh không? Jungkook sẽ kêu đấy. cậu ấy thích đẩy thẳng lên main \"khi thay đổi nhỏ\". lần thay đổi nhỏ gần nhất làm sập đăng nhập 40 phút",
+      "guide_vi": "Branch protection = khóa nhánh chính: phải qua pull request, có người duyệt, test phải pass. 💬 \"Green tests\" = test chạy xanh (thành công). \"Push to main\" = đẩy code thẳng lên nhánh chính, bỏ qua review.",
       "choices": [
         {
-          "text": "yes please: branch protection with one approval and green tests, no exceptions. i'll tell Jungkook myself. small changes break things too",
+          "text": "yes please: branch protection with one approval and green tests, no exceptions. i'll talk to Jungkook myself. small changes break things too",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Luật rõ ràng, áp dụng cho mọi người, và tự nhận phần nói chuyện khó. Daniel thả ngay một 👏.",
-          "next": "end"
+          "explain_vi": "Rõ ràng, không ngoại lệ, và tự mình nói chuyện với người hay phá luật. Đúng việc của Tech Lead.",
+          "next": "twist"
+        },
+        {
+          "text": "yes, but let's allow admins to bypass it for real emergencies, and log every bypass",
+          "score": 22,
+          "explain_vi": "Có lối thoát hiểm cho sự cố thật, nhưng có ghi lại. Thực tế và có kiểm soát.",
+          "next": "twist"
         },
         {
           "text": "maybe skip it for Jungkook, he's careful",
           "score": 10,
-          "explain_vi": "Ngoại lệ cho một người là hết luật. Và người cẩn thận cũng có ngày làm hỏng main.",
-          "better": "yes please: one approval and green tests, no exceptions. i'll tell Jungkook myself",
-          "next": "end"
+          "explain_vi": "40 phút sập đăng nhập nói điều ngược lại. Luật chung phải cho mọi người.",
+          "better": "yes please: branch protection with one approval and green tests, no exceptions. i'll talk to Jungkook myself",
+          "next": "twist"
         },
         {
           "text": "only protect it from Bank",
           "score": 2,
-          "explain_vi": "Bank không biết git là gì. Nhưng Copter biết. Và Copter đọc Slack. 👀",
+          "explain_vi": "Bank không có quyền ghi. Bank có quyền ký lương. Hai thứ đó đáng sợ khác nhau. 💸",
+          "better": "yes please: branch protection with one approval and green tests, no exceptions",
           "retry": true
         }
       ]
     },
     {
+      "id": "twist",
+      "npcLine": "uh. small problem. i just read appendix C of Mara's contract. 'all source code must be stored on the client's own GitLab, behind the client's VPN.' so our repo, our pipeline, our branch rules... not allowed. it's not DNS this time. it's legal",
+      "npcLine_vi": "ờ. có vấn đề nhỏ. mình vừa đọc phụ lục C hợp đồng của Mara. \"toàn bộ mã nguồn phải lưu trên GitLab riêng của khách, sau VPN của khách.\" vậy là repo của mình, pipeline của mình, luật nhánh của mình... không được phép. lần này không phải DNS. là pháp lý",
+      "guide_vi": "Twist rất thật: yêu cầu bảo mật/pháp lý của khách thay đổi cả hạ tầng. Đừng lách luật. Hỏi lại khách xem có phương án nào (mirror, runner riêng), hoặc xác nhận với người hiểu hợp đồng. 💬 \"It's always DNS\" = câu đùa \"lỗi gì cũng do DNS\".",
+      "choices": [
+        {
+          "text": "good catch. let's not fight the contract. could you ask Mara's IT if we can mirror the repo to their GitLab and keep our pipeline? if not, we move everything to theirs",
+          "score": 25,
+          "rep": {
+            "client": 1,
+            "team": 1
+          },
+          "explain_vi": "Tôn trọng hợp đồng, đưa ra phương án mirror trước, có phương án dự phòng. Rất chuyên nghiệp.",
+          "next": "access"
+        },
+        {
+          "text": "before we change anything, let's check with Copter. he handled the contract. does 'stored' mean the only copy, or just a copy?",
+          "score": 22,
+          "explain_vi": "Hỏi đúng người hiểu hợp đồng, và hỏi đúng chữ quan trọng. Cẩn thận như luật sư.",
+          "next": "legal"
+        },
+        {
+          "text": "nobody reads appendix C. let's just use our repo",
+          "score": 5,
+          "explain_vi": "Daniel vừa đọc. Và khách chắc chắn cũng đọc. Vi phạm hợp đồng ngay tuần đầu là kỷ lục không ai muốn.",
+          "better": "good catch. could you ask Mara's IT if we can mirror the repo to their GitLab? if not, we move everything to theirs",
+          "next": "access"
+        },
+        {
+          "text": "can we just delete appendix C?",
+          "score": 2,
+          "explain_vi": "Bạn không xóa được phụ lục hợp đồng bằng Ctrl+Z. Daniel đã thử với đời mình rồi. 🙃",
+          "better": "good catch. could you ask Mara's IT if we can mirror the repo to their GitLab? if not, we move everything to theirs",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "npcLine": "Copter replied in 40 seconds. Copter always replies in 40 seconds. 'it means the main copy must be theirs. a mirror is fine if they approve it. also P'Bank says: well done for reading appendix C. nobody reads appendix C'",
+      "npcLine_vi": "Copter trả lời trong 40 giây. Copter lúc nào cũng trả lời trong 40 giây. \"nghĩa là bản chính phải ở bên họ. mirror thì được nếu họ đồng ý. còn P'Bank bảo: giỏi lắm vì đã đọc phụ lục C. chẳng ai đọc phụ lục C cả\"",
+      "choices": [
+        {
+          "text": "perfect. then main copy on their GitLab, a mirror for our pipeline, and i'll email Mara today to get it approved in writing",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Chốt phương án và xin xác nhận bằng văn bản. Phụ lục C sẽ không bao giờ làm bạn bất ngờ nữa.",
+          "next": "access"
+        },
+        {
+          "text": "ok cool, we'll figure it out",
+          "score": 10,
+          "explain_vi": "Chưa có quyết định, chưa có người làm. \"Figure it out\" khi nào?",
+          "better": "then main copy on their GitLab, a mirror for our pipeline, and i'll email Mara today to get it approved in writing",
+          "next": "access"
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "npcLine": "Mara's IT says yes to the mirror. 🎉 but: every dev needs a named VPN account on their side, and new accounts take three working days. so today nobody can push anything. Jungkook is typing 'so i can't work?' with a lot of question marks",
+      "npcLine_vi": "Đội IT bên Mara đồng ý cho mirror. 🎉 nhưng: mỗi dev cần một tài khoản VPN đứng tên bên họ, và tạo tài khoản mới mất ba ngày làm việc. nên hôm nay không ai đẩy code được. Jungkook đang gõ \"vậy em không làm được à?\" với rất nhiều dấu hỏi",
+      "guide_vi": "Thiếu quyền truy cập là twist kinh điển của tuần đầu dự án. Tech Lead giỏi: yêu cầu cấp quyền ngay, và sắp xếp việc không cần quyền đó cho team trong lúc chờ.",
+      "choices": [
+        {
+          "text": "let's request all five accounts today. meanwhile Jungkook can build against mock data locally, and Jimin starts the UI. nobody is blocked, just a little slower",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Xin quyền ngay, đồng thời sắp việc thay thế cho từng người. Không ai bị kẹt, Jungkook ngừng gõ dấu hỏi.",
+          "next": "end"
+        },
+        {
+          "text": "ok, take three days off everyone 😎",
+          "score": 3,
+          "explain_vi": "Nghe hấp dẫn, nhưng Bank đọc được tin nhắn này thì bạn sẽ có nhiều ngày nghỉ hơn mong muốn. 😬",
+          "better": "let's request all five accounts today. meanwhile Jungkook can build against mock data locally, and Jimin starts the UI",
+          "retry": true
+        },
+        {
+          "text": "can you ask them to hurry up?",
+          "score": 10,
+          "explain_vi": "Hối thúc thì được, nhưng team vẫn ngồi chờ ba ngày. Hãy sắp xếp việc trong lúc chờ.",
+          "better": "let's request all five accounts today. meanwhile Jungkook can build against mock data locally, and Jimin starts the UI",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "provisioned: repo, pipeline, staging. branch protection is on. Jungkook already tried to push to main. it said no. he sent me a 😤. best day of my week",
-      "npcLine_vi": "đã cấp xong: repo, pipeline, staging. đã bật bảo vệ nhánh. Jungkook vừa thử đẩy thẳng lên main. hệ thống nói không. cậu ấy gửi tôi một 😤. ngày đẹp nhất tuần của tôi",
+      "npcLine": "done: accounts requested, mirror approved, branch protection on. Jungkook already tried to push to main on the mirror. it said no. he sent me a 😤. best day of my week. and for the record: it wasn't DNS",
+      "npcLine_vi": "xong: đã xin tài khoản, mirror được duyệt, khóa nhánh đã bật. Jungkook vừa thử đẩy thẳng lên main trên bản mirror. nó từ chối. cậu ấy gửi mình một cái 😤. ngày đẹp nhất tuần của mình. và ghi lại cho rõ: lần này không phải DNS",
       "end": true
     }
   ]

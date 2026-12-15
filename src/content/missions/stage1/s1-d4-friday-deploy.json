@@ -11,89 +11,83 @@
   "location": "pantry",
   "vocab": [
     "asap",
-    "deploy"
+    "deploy",
+    "code-freeze",
+    "rollback"
   ],
   "xp": 15,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "G'day! 🌞 Mate, the client wants your fix ASAP. Could we deploy it this Friday at 5 p.m.? Hope is my strategy! 😄",
-      "npcLine_vi": "Chào nhé! 🌞 Này, khách muốn bản sửa của bạn càng sớm càng tốt. Mình deploy vào 5 giờ chiều thứ Sáu này nhé? Hy vọng là chiến lược của mình! 😄",
-      "guide_vi": "Deploy chiều thứ Sáu là chuyện đùa kinh điển của dân IT: nếu có lỗi thì cả team mất cuối tuần. Đề xuất nhẹ nhàng một thời gian an toàn hơn. 💬 \"ASAP\" = as soon as possible = càng sớm càng tốt.",
+      "npcLine": "G'day! 🌞 the client wants the login fix ASAP. could we deploy it this Friday at 5pm? hope is my strategy 😄",
+      "npcLine_vi": "chào nhé! 🌞 khách muốn bản sửa nút đăng nhập càng sớm càng tốt. mình deploy lúc 5 giờ chiều thứ Sáu này được không? hy vọng là chiến lược của mình 😄",
+      "guide_vi": "\"ASAP\" = as soon as possible, càng sớm càng tốt. \"Deploy\" = đưa code lên hệ thống thật. Quy tắc ngầm của dân IT: không deploy chiều thứ Sáu, lỡ lỗi thì không ai trực cuối tuần. Góp ý khéo và đề xuất giờ khác.",
       "choices": [
         {
-          "text": "maybe we can deploy on Friday morning instead? then we have time to fix any problems",
+          "text": "hmm, Friday 5pm is risky. if something breaks, nobody is here. could we deploy Friday morning instead?",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Đề xuất lịch sự (\"maybe we can...\") kèm lý do rõ ràng.",
+          "rep": { "team": 2 },
+          "explain_vi": "Nêu rủi ro ngắn gọn và đề xuất phương án tốt hơn. Người mới dám góp ý với tech lead như vậy là rất tốt.",
           "next": "freeze"
         },
         {
-          "text": "sure, Friday at 5 p.m. works for me!",
+          "text": "sure, let's do it! 🚀",
           "score": 10,
-          "explain_vi": "Nhiệt tình, nhưng deploy cuối chiều thứ Sáu rất rủi ro. Có lỗi là cả team mất cuối tuần.",
-          "better": "maybe we can deploy on Friday morning instead?",
+          "explain_vi": "Nhiệt tình, nhưng deploy chiều thứ Sáu là công thức mất cuối tuần.",
+          "better": "Friday 5pm is risky. could we deploy Friday morning instead?",
           "next": "joke"
-        },
-        {
-          "text": "let's deploy on Saturday night, nobody is watching",
-          "score": 3,
-          "explain_vi": "Deploy lúc không ai theo dõi còn nguy hiểm hơn! 😱",
-          "better": "maybe we can deploy on Friday morning instead?",
-          "retry": true
         }
       ]
     },
     {
       "id": "freeze",
-      "npcLine": "Ha! Smart. Daniel from DevOps would cry happy tears. Oh, and there's a code freeze today at 6 p.m. Can your fix be merged before that?",
-      "npcLine_vi": "Haha! Thông minh. Daniel bên DevOps sẽ khóc vì sung sướng. À, hôm nay có code freeze lúc 6 giờ chiều. Bản sửa của bạn merge trước giờ đó được không?",
-      "guide_vi": "Code freeze = thời điểm \"đóng băng\" code trước phát hành, sau đó không merge thêm gì. Hãy xác nhận kế hoạch.",
+      "npcLine": "ha, you passed the test 😎 Friday morning it is. FYI, the code freeze is today at 6pm. no merges after that. can you merge before then?",
+      "npcLine_vi": "ha, bạn qua bài kiểm tra rồi 😎 chốt sáng thứ Sáu. báo để bạn biết, hôm nay 6 giờ chiều là code freeze. sau đó không được merge. bạn merge trước giờ đó được không?",
+      "guide_vi": "\"Code freeze\" = thời điểm khóa code trước khi phát hành, không merge thêm. Xác nhận kế hoạch có giờ cụ thể.",
       "choices": [
         {
-          "text": "yes, I'll get it reviewed and merged this afternoon, before the code freeze",
+          "text": "yes, V is retesting it now. I'll merge by 5pm and let you know.",
           "score": 25,
-          "explain_vi": "Kế hoạch rõ ràng, có thời gian cụ thể.",
+          "rep": { "team": 1 },
+          "explain_vi": "Có trạng thái hiện tại, có giờ cụ thể, có hứa báo lại. Tech lead yên tâm.",
           "next": "end"
         },
         {
-          "text": "I hope so!",
-          "score": 12,
-          "explain_vi": "\"Hope\" là chiến lược của J-Hope, không phải của bạn 😄 Hãy đưa ra kế hoạch cụ thể.",
-          "better": "yes, I'll get it merged this afternoon, before the code freeze",
+          "text": "I'll try. maybe 5:59?",
+          "score": 8,
+          "explain_vi": "Sát giờ quá thì không còn thời gian xử lý nếu có vấn đề. Đặt mốc sớm hơn.",
+          "better": "yes, V is retesting it now. I'll merge by 5pm and let you know.",
           "next": "end"
         }
       ]
     },
     {
       "id": "joke",
-      "npcLine": "Mate, I was joking! 😅 Friday 5 p.m. deploys are how weekends die. Let's do Friday morning. Oh, and there's a code freeze today at 6 p.m. Can you merge before that?",
-      "npcLine_vi": "Này, mình đùa đấy! 😅 Deploy 5 giờ chiều thứ Sáu là cách giết chết cuối tuần. Làm sáng thứ Sáu nhé. À, hôm nay có code freeze lúc 6 giờ chiều. Bạn merge trước giờ đó được không?",
-      "guide_vi": "Code freeze = thời điểm \"đóng băng\" code trước phát hành. Hãy xác nhận kế hoạch.",
+      "npcLine": "mate, I was testing you 😅 Friday 5pm deploys are how weekends die. let's do Friday morning. FYI, code freeze is today at 6pm. can you merge before then?",
+      "npcLine_vi": "bạn ơi, mình thử bạn thôi 😅 deploy 5 giờ chiều thứ Sáu là cách giết chết cuối tuần. làm sáng thứ Sáu nhé. báo để bạn biết, hôm nay 6 giờ chiều là code freeze. bạn merge trước giờ đó được không?",
+      "guide_vi": "J-Hope chỉ thử bạn. Ghi nhớ bài học và xác nhận kế hoạch merge có giờ cụ thể.",
       "choices": [
         {
-          "text": "haha, got it! I'll get it reviewed and merged this afternoon, before the code freeze",
+          "text": "got it, no Friday evening deploys. V is retesting now. I'll merge by 5pm and let you know.",
           "score": 25,
-          "explain_vi": "Vui vẻ và đưa ra kế hoạch rõ ràng.",
+          "explain_vi": "Nhận bài học và đưa kế hoạch rõ ràng.",
           "next": "end"
         },
         {
-          "text": "I hope so!",
-          "score": 12,
-          "explain_vi": "Hãy đưa ra kế hoạch cụ thể thay vì hy vọng.",
-          "better": "I'll get it merged this afternoon, before the code freeze",
+          "text": "I'll try. maybe 5:59?",
+          "score": 8,
+          "explain_vi": "Sát giờ quá thì không còn thời gian xử lý nếu có vấn đề. Đặt mốc sớm hơn.",
+          "better": "V is retesting now. I'll merge by 5pm and let you know.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Legend! 🙌 Merged before the code freeze, deployed on Friday morning. Hope is my strategy, but a plan is better.",
-      "npcLine_vi": "Huyền thoại! 🙌 Merge trước code freeze, deploy sáng thứ Sáu. Hy vọng là chiến lược của mình, nhưng có kế hoạch thì tốt hơn.",
-      "guide_vi": "Deploy vào buổi sáng, không phải chiều thứ Sáu, để còn thời gian xử lý nếu có lỗi.",
+      "npcLine": "legend 🙌 the last intern said yes to a Friday 5pm deploy. he spent Friday night doing a rollback with Daniel. they're best friends now. not by choice.",
+      "npcLine_vi": "đỉnh 🙌 thực tập sinh khóa trước đồng ý deploy 5 giờ chiều thứ Sáu. cậu ấy mất cả tối thứ Sáu ngồi rollback với Daniel. giờ họ là bạn thân. không phải do tự nguyện.",
+      "guide_vi": "💬 \"Rollback\" = quay lại phiên bản cũ khi bản mới lỗi. Bài học: tránh deploy chiều thứ Sáu, merge trước code freeze.",
       "end": true
     }
   ]

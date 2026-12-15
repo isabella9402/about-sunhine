@@ -7,7 +7,7 @@
   "channel": "email",
   "subject": "Your request for admin rights",
   "title": "Ask IT for the right access",
-  "title_vi": "Xin IT đúng quyền truy cập",
+  "title_vi": "Xin IT đúng quyền truy cập cần thiết",
   "npc": "suga",
   "location": "it_helpdesk",
   "vocab": [
@@ -20,79 +20,82 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nYou asked for full admin rights on the cloud console. I read it at 7 a.m. I was asleep at 6:59.\nOur policy is least privilege: you get only what you need. What exactly do you need to do?\nSuga",
-      "npcLine_vi": "Chào bạn,\nBạn xin toàn quyền quản trị trên trang quản lý cloud. Tôi đọc lúc 7 giờ sáng. Lúc 6 giờ 59 tôi còn đang ngủ.\nChính sách của chúng ta là quyền tối thiểu: bạn chỉ được cấp đúng thứ bạn cần. Chính xác thì bạn cần làm gì?\nSuga",
-      "guide_vi": "Least privilege = nguyên tắc quyền tối thiểu. Xin quyền: nói rõ việc cần làm, phạm vi (staging hay production), và không xin thừa.",
+      "npcLine": "Hi,\nYou asked for full admin rights on the cloud console. I read it at 7 a.m. I was asleep at 6:59.\nOur policy is least privilege: you get exactly what you need, nothing more. 'Senior' is a job title, not a permission.\nWhat exactly do you need to do?\nSuga",
+      "npcLine_vi": "Chào bạn,\nBạn xin toàn quyền admin trên cloud console. Tôi đọc lúc 7 giờ sáng. Lúc 6 giờ 59 tôi còn đang ngủ.\nChính sách của chúng ta là đặc quyền tối thiểu: bạn có đúng những gì cần, không hơn. \"Senior\" là chức danh, không phải quyền truy cập.\nChính xác thì bạn cần làm gì?\nSuga",
+      "guide_vi": "Least privilege = nguyên tắc đặc quyền tối thiểu. Khi xin quyền, nói rõ việc cần làm, ở môi trường nào (staging hay production), và trong bao lâu.",
       "choices": [
         {
-          "text": "Hi Suga,\nSorry for the early request. I only need to view the cost dashboard and create two test workers on staging. No production access.\nBest regards",
+          "text": "Hi Suga,\nFair. I need to view cloud costs for Bank's estimate, and create and delete worker servers on staging for a load test. No production access needed. Sorry about 7 a.m.\nThanks",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Xin lỗi, nói rõ việc cần làm, và tự giới hạn phạm vi. Suga duyệt mà không cần mở mắt hẳn.",
+          "explain_vi": "Rõ việc, rõ môi trường, tự giới hạn không cần production. Kèm lời xin lỗi vì làm phiền giấc ngủ. Suga cảm động. Trong im lặng.",
           "next": "grant"
         },
         {
-          "text": "Hi Suga,\nEverything, just in case.\nBest regards",
+          "text": "Hi Suga,\nJust in case. Seniors sometimes need to fix things fast.\nThanks",
           "score": 8,
-          "explain_vi": "\"Phòng khi cần\" là câu Suga sợ nhất. Hãy nói rõ bạn cần làm gì.",
-          "better": "Hi Suga,\nI only need to view the cost dashboard and create test workers on staging.\nBest regards",
+          "explain_vi": "\"Phòng khi cần\" chính là lý do mà nguyên tắc least privilege muốn tránh.",
+          "better": "Hi Suga,\nI need to view cloud costs and manage worker servers on staging for a load test. No production access needed.\nThanks",
           "next": "justincase"
         },
         {
-          "text": "Hi Suga,\nCan I just use your password? I'll be careful.\nBest regards",
-          "score": 2,
-          "explain_vi": "Suga tỉnh hẳn. Lần đầu tiên trong tuần. Không bao giờ xin mật khẩu của người khác. 😱",
+          "text": "Hi Suga,\nCan you just share your admin password? It's faster.\nThanks",
+          "score": 1,
+          "explain_vi": "Chia sẻ mật khẩu admin! Suga tỉnh ngủ hẳn. Lần đầu tiên trong năm. 😱",
           "retry": true
         }
       ]
     },
     {
       "id": "justincase",
-      "npcLine": "Hi,\n'Just in case' is how an intern deleted production in 2021. We don't talk about 2021.\nWhat do you actually need?\nSuga",
-      "npcLine_vi": "Chào bạn,\n\"Phòng khi cần\" chính là cách một bạn thực tập xóa mất production năm 2021. Chúng ta không nhắc đến năm 2021.\nThực sự bạn cần gì?\nSuga",
+      "npcLine": "Hi,\n'Just in case' is how an intern deleted production in 2021. Not Hana. A different intern. We don't talk about 2021. There's a plant on his old desk now.\nWhat do you actually need?\nSuga",
+      "npcLine_vi": "Chào bạn,\n\"Phòng khi cần\" chính là cách một thực tập sinh đã xóa production năm 2021. Không phải Hana. Một thực tập sinh khác. Chúng ta không nhắc đến năm 2021. Giờ trên bàn cũ của cậu ấy có một chậu cây.\nBạn thực sự cần gì?\nSuga",
       "choices": [
         {
-          "text": "Hi Suga,\nSorry for the early request. I only need to view the cost dashboard and create two test workers on staging. No production access.\nBest regards",
+          "text": "Hi Suga,\nUnderstood. Cost viewer for the estimate, and permission to manage worker servers on staging. Nothing in production.\nThanks",
           "score": 25,
-          "explain_vi": "Lần này rõ ràng và có giới hạn. Suga thở phào. Rồi ngáp.",
+          "explain_vi": "Sửa ngay thành yêu cầu cụ thể và tối thiểu.",
           "next": "grant"
         },
         {
-          "text": "Hi Suga,\nOkay, maybe staging and production?\nBest regards",
-          "score": 10,
-          "explain_vi": "Vẫn xin thừa. Bạn chỉ cần xem chi phí và làm việc trên staging.",
-          "better": "Hi Suga,\nI only need to view the cost dashboard and create test workers on staging.\nBest regards",
+          "text": "Hi Suga,\nOkay, maybe just admin on staging then.\nThanks",
+          "score": 12,
+          "explain_vi": "Tốt hơn, nhưng \"admin\" vẫn rộng quá. Nói rõ việc bạn cần làm.",
+          "better": "Hi Suga,\nCost viewer, and permission to manage worker servers on staging. Nothing in production.\nThanks",
           "next": "grant"
         }
       ]
     },
     {
       "id": "grant",
-      "npcLine": "Hi,\nDone. You can view costs and manage staging. Everything you do goes in the audit log, so please don't name your test servers after me. Jungkook did. 'suga-sleepy-01'.\nAnything else, or can I go back to sleep?\nSuga",
-      "npcLine_vi": "Chào bạn,\nXong. Bạn có thể xem chi phí và quản lý staging. Mọi thao tác của bạn đều được ghi vào nhật ký kiểm tra, nên làm ơn đừng đặt tên máy chủ test theo tên tôi. Jungkook từng làm vậy. \"suga-buon-ngu-01\".\nCòn gì nữa không, hay tôi được ngủ tiếp?\nSuga",
-      "guide_vi": "Audit log = nhật ký ghi lại ai làm gì, lúc nào. Kết thúc yêu cầu: cảm ơn, và đừng xin thêm.",
+      "npcLine": "Hi,\nDone. You can view costs and manage servers on staging until Friday. Everything you do goes in the audit log, so please don't name test servers after me. Jungkook did. 'suga-sleepy-01'.\nAnything else, or can I go back to monitoring?\nSuga",
+      "npcLine_vi": "Chào bạn,\nXong. Bạn được xem chi phí và quản lý server trên staging đến hết thứ Sáu. Mọi thao tác đều được ghi vào audit log, nên làm ơn đừng đặt tên server test theo tên tôi. Jungkook đã làm vậy. \"suga-sleepy-01\".\nCòn gì nữa không, hay tôi quay lại \"giám sát hệ thống\" được rồi?\nSuga",
+      "guide_vi": "Audit log = nhật ký kiểm toán, ghi lại ai làm gì, lúc nào. Kết thúc yêu cầu IT: cảm ơn, xác nhận đã nhận quyền, và hứa trả lại quyền khi xong.",
       "choices": [
         {
-          "text": "Hi Suga,\nThat's all, thank you! No funny server names, I promise. Sweet dreams.\nBest regards",
+          "text": "Hi Suga,\nThat's perfect, thank you. I'll tell you on Friday when the load test is done, so you can remove the access. My servers will be called 'load-test-01'. Very boring.\nThanks",
           "score": 25,
-          "explain_vi": "Cảm ơn, hứa hẹn, và một lời chúc ngủ ngon rất đúng với Suga. 😴",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn, chủ động hứa trả quyền khi xong, và đùa nhẹ đúng chỗ. Đúng tinh thần least privilege.",
           "next": "end"
         },
         {
-          "text": "Hi Suga,\nCould I also get production, just for Monday?\nBest regards",
+          "text": "Hi Suga,\nThanks. Can I keep it after Friday too?\nThanks",
           "score": 10,
-          "explain_vi": "Vừa được cấp đủ quyền đã xin thêm. Suga sẽ nhớ chuyện này.",
-          "better": "Hi Suga,\nThat's all, thank you!\nBest regards",
+          "explain_vi": "Vừa được cấp đã xin giữ lâu dài. Suga mở một mắt ra nhìn.",
+          "better": "Hi Suga,\nPerfect, thank you. I'll tell you on Friday when the load test is done, so you can remove the access.\nThanks",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nGood. I've added a note to the audit log: 'This one asked nicely.'\nzzz\nSuga",
-      "npcLine_vi": "Chào bạn,\nTốt. Tôi đã ghi chú vào nhật ký kiểm tra: \"Người này hỏi rất lịch sự.\"\nzzz\nSuga",
+      "npcLine": "Hi,\nGood. I've added a note to the audit log: 'This one asked nicely.'\nAlso, the audit log says someone created 'suga-sleepy-02' four minutes ago. Jungkook's coffee machine access has been revoked. Least privilege.\nzzz\nSuga",
+      "npcLine_vi": "Chào bạn,\nTốt. Tôi đã thêm một ghi chú vào audit log: \"Người này xin rất lịch sự.\"\nNgoài ra, audit log cho thấy có người vừa tạo \"suga-sleepy-02\" cách đây bốn phút. Quyền dùng máy pha cà phê của Jungkook đã bị thu hồi. Đặc quyền tối thiểu.\nzzz\nSuga",
       "end": true
     }
   ]

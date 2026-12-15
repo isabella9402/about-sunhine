@@ -5,99 +5,65 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Reboot for security updates",
-  "title_vi": "Khởi động lại máy để cập nhật bảo mật",
+  "title": "Reboot for security updates (you have 37 tabs)",
+  "title_vi": "Khởi động lại để cập nhật bảo mật (bạn đang mở 37 tab)",
   "npc": "daniel",
   "location": "open_space",
   "vocab": [
-    "reboot"
+    "reboot",
+    "brb"
   ],
   "xp": 15,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hey. Your laptop missed 3 security updates. It needs a reboot tonight. It's not DNS. It's you. 🙂 Can you reboot before you go home?",
-      "npcLine_vi": "Này. Laptop của bạn bỏ lỡ 3 bản cập nhật bảo mật. Tối nay nó cần khởi động lại. Không phải do DNS. Do bạn. 🙂 Bạn khởi động lại trước khi về được không?",
-      "guide_vi": "Reboot = khởi động lại máy. Xác nhận và hỏi thêm thông tin cần thiết (mất bao lâu).",
+      "npcLine": "hi 👋 your laptop is the last one without this week's security update. please reboot before 6 p.m. it takes about 10 minutes",
+      "npcLine_vi": "chào 👋 laptop của bạn là máy cuối cùng chưa cài bản cập nhật bảo mật tuần này. Vui lòng khởi động lại trước 6 giờ chiều. Mất khoảng 10 phút",
+      "guide_vi": "Reboot = khởi động lại máy. Cập nhật bảo mật là việc bắt buộc. Đồng ý, và nói rõ khi nào bạn làm.",
       "choices": [
         {
-          "text": "Sure, I'll save my work and reboot before I leave. How long does it usually take?",
+          "text": "sure! i'm in a call until 4:30. i'll save my work and reboot right after that 👍",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Hợp tác ngay và hỏi thông tin để chuẩn bị. Daniel hài lòng.",
-          "next": "long"
+          "rep": { "team": 2 },
+          "explain_vi": "Đồng ý, nêu giờ cụ thể và lý do. Daniel thích người trả lời rõ ràng như vậy.",
+          "next": "tabs"
         },
         {
-          "text": "Can I do it next week?",
+          "text": "can i skip it? i have 37 tabs open 😭",
           "score": 10,
-          "explain_vi": "Bản cập nhật bảo mật thì không nên chờ.",
-          "better": "Sure, I'll save my work and reboot before I leave.",
-          "next": "why"
-        },
-        {
-          "text": "My laptop is fine. Updates are for other people.",
-          "score": 3,
-          "explain_vi": "Câu nói nổi tiếng trước mỗi vụ bị hack. 🔓",
-          "better": "Sure, I'll save my work and reboot before I leave.",
-          "retry": true
+          "explain_vi": "Ai cũng có 37 tab. 😄 Cập nhật bảo mật thì không bỏ qua được.",
+          "better": "sure! i'll save my work and reboot at 4:30, after my call",
+          "next": "tabs"
         }
       ]
     },
     {
-      "id": "why",
-      "npcLine": "Next week? One of these updates fixes a big security hole. Hackers don't wait until next week. 🔓",
-      "npcLine_vi": "Tuần sau á? Một trong các bản cập nhật này vá một lỗ hổng bảo mật lớn. Hacker không chờ tới tuần sau đâu. 🔓",
+      "id": "tabs",
+      "npcLine": "thanks. tip: your browser can restore your tabs after the reboot. and please save your files first. last week Tomás lost a whole afternoon of work 😬",
+      "npcLine_vi": "cảm ơn. Mẹo nhỏ: trình duyệt có thể mở lại các tab sau khi khởi động lại. Và nhớ lưu file trước nhé. Tuần trước Tomás mất trắng cả buổi chiều làm việc 😬",
+      "guide_vi": "💬 \"brb\" (be right back) = \"mình quay lại ngay\", hay gõ trên Slack trước khi rời máy một lúc. Báo cho mọi người biết bạn sẽ offline vài phút.",
       "choices": [
         {
-          "text": "Fair point. I'll reboot tonight before I go home.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Nghe lý do và đồng ý ngay. Tốt.",
-          "next": "long"
-        },
-        {
-          "text": "Okay, maybe tomorrow.",
-          "score": 8,
-          "explain_vi": "\"Maybe\" và \"tomorrow\" là hai từ Daniel ghét nhất.",
-          "better": "Fair point. I'll reboot tonight before I go home.",
-          "next": "long"
-        }
-      ]
-    },
-    {
-      "id": "long",
-      "npcLine": "About 20 minutes. Don't close the lid in the middle, or I'll have to fix it by hand. And I'll be sad. What will you do while it updates?",
-      "npcLine_vi": "Khoảng 20 phút. Đừng gập máy giữa chừng, không thì tôi phải sửa bằng tay. Và tôi sẽ buồn. Bạn sẽ làm gì trong lúc máy cập nhật?",
-      "guide_vi": "Chuẩn bị chu đáo: cắm sạc, lưu bài, và dùng thời gian chờ hợp lý.",
-      "choices": [
-        {
-          "text": "I'll plug in the charger, start the update, and write my notes for tomorrow on paper.",
+          "text": "good tip, thanks! saving everything now. rebooting, brb in 10 minutes 🔄",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Cắm sạc, không gập máy, và tận dụng thời gian. Người dùng mẫu mực!",
+          "rep": { "team": 1 },
+          "explain_vi": "Cảm ơn, làm ngay, và báo bạn sẽ quay lại khi nào. Đúng kiểu Slack.",
           "next": "end"
         },
         {
-          "text": "I'll close the lid and go home.",
-          "score": 6,
-          "explain_vi": "Daniel vừa nói đừng gập máy mà! 😱",
-          "better": "I'll plug in the charger, start the update, and write my notes for tomorrow on paper.",
+          "text": "ok rebooting",
+          "score": 12,
+          "explain_vi": "Được, nhưng nhớ lưu file trước, và báo mọi người bạn sẽ offline bao lâu.",
+          "better": "saving everything now. rebooting, brb in 10 minutes",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Perfect. A charger and a plan. You're my favorite user this week. ...The list is short. Most people press \"Remind me tomorrow\" for 6 months.",
-      "npcLine_vi": "Hoàn hảo. Có sạc và có kế hoạch. Bạn là người dùng tôi thích nhất tuần này. ...Danh sách ngắn lắm. Hầu hết mọi người bấm \"Nhắc tôi ngày mai\" suốt 6 tháng.",
-      "guide_vi": "Cập nhật bảo mật: làm ngay, không trì hoãn. Reboot = khởi động lại.",
+      "npcLine": "update done ✅ 100% of laptops patched. first time this year. i'm taking a screenshot for the postmortem of... nothing. a day where nothing broke. and it wasn't DNS 🥲",
+      "npcLine_vi": "cập nhật xong ✅ 100% laptop đã được vá. Lần đầu tiên trong năm nay. Mình đang chụp màn hình để làm báo cáo cho... không có gì cả. Một ngày không có gì hỏng. Và không phải lỗi DNS 🥲",
       "end": true
     }
   ]

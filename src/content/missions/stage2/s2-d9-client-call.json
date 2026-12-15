@@ -4,195 +4,164 @@
   "day": 9,
   "kind": "main",
   "type": "conversation",
-  "title": "Join your first client call",
-  "title_vi": "Tham gia cuộc gọi đầu tiên với khách hàng",
+  "title": "Client call: RM drops out",
+  "title_vi": "Cuộc gọi khách hàng: RM rớt mạng",
   "npc": "rm",
   "location": "meeting_room",
   "vocab": [
     "agenda",
     "clarify",
     "scope",
-    "unmute"
+    "unmute",
+    "on-mute"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Big day! The call is starting... Hmm. Mara, the client, is talking, but we can't hear anything. Her mouth is moving. RM is pressing every button on the remote. What do you say?",
-      "npcLine_vi": "Ngày trọng đại! Cuộc gọi đang bắt đầu... Hmm. Mara, khách hàng, đang nói nhưng mình không nghe thấy gì. Miệng chị ấy đang mấp máy. RM đang bấm mọi nút trên điều khiển. Bạn nói gì?",
-      "guide_vi": "\"You're on mute\" = bạn đang tắt mic; unmute = bật mic. Câu kinh điển của mọi cuộc họp online. Nói lịch sự, không hét.",
+      "npcLine": "2 p.m. Call started. Mara is on the screen. Her lips move, but there's no sound. RM looks at you, then at the TV. \"I didn't touch it. I promise.\"",
+      "npcLine_vi": "2 giờ chiều. Cuộc gọi bắt đầu. Mara trên màn hình. Môi cô ấy cử động, nhưng không có tiếng. RM nhìn bạn, rồi nhìn cái TV. \"Mình không đụng vào nó. Thề đấy.\"",
+      "guide_vi": "💬 \"You're on mute\" = \"bạn đang tắt mic\", câu nói phổ biến nhất của thời họp online. Unmute = bật mic lên. Báo nhẹ nhàng, lịch sự.",
       "choices": [
         {
-          "text": "Sorry to interrupt, Mara, I think you're on mute. Could you unmute, please?",
+          "text": "Hi Mara! Sorry, I think you're on mute. Could you unmute, please?",
           "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Lịch sự, rõ ràng, giải quyết vấn đề ngay. Câu bạn sẽ dùng cả đời!",
+          "rep": { "client": 2 },
+          "explain_vi": "Chào, báo rõ, lịch sự. Câu tiếng Anh dùng nhiều nhất trong họp online!",
           "next": "agenda"
         },
         {
-          "text": "Can you hear us?",
-          "score": 12,
-          "explain_vi": "Được, nhưng vấn đề là mình không nghe thấy chị ấy. Hãy nói thẳng là chị ấy đang tắt mic.",
-          "better": "Sorry to interrupt, Mara, I think you're on mute. Could you unmute, please?",
-          "next": "agenda"
-        },
-        {
-          "text": "HELLO? CAN YOU HEAR US?",
-          "score": 4,
-          "explain_vi": "Hét vào micro không giúp chị ấy bật mic được đâu. 😅",
-          "better": "Sorry to interrupt, Mara, I think you're on mute.",
+          "text": "RM, I think you broke the TV again.",
+          "score": 6,
+          "explain_vi": "Lần này không phải lỗi của RM (lần này thôi). Mara chỉ đang tắt mic.",
+          "better": "Hi Mara! Sorry, I think you're on mute. Could you unmute, please?",
           "retry": true
         }
       ]
     },
     {
       "id": "agenda",
-      "npcLine": "Mara: \"Oops, sorry! Can you hear me now?\" RM: \"Yes! So, today's agenda is the new profile page.\" Mara: \"We want users to upload a photo. Easy, right?\" What do you say?",
-      "npcLine_vi": "Mara: \"Ối, xin lỗi! Giờ nghe thấy chưa?\" RM: \"Rồi ạ! Vậy, nội dung hôm nay là trang hồ sơ mới.\" Mara: \"Chúng tôi muốn người dùng tải ảnh lên. Dễ mà, đúng không?\" Bạn nói gì?",
-      "guide_vi": "Đừng hứa ngay! Hãy hỏi làm rõ (clarify) yêu cầu trước: kích thước file, có cần cắt ảnh không...",
+      "npcLine": "Mara: \"Oops, sorry! Can you hear me now?\" RM: \"Yes! Thanks, Mara.\" RM turns to you: \"Can you share the agenda? I'll start the demo after that.\"",
+      "npcLine_vi": "Mara: \"Ối, xin lỗi! Giờ nghe được chưa?\" RM: \"Được rồi! Cảm ơn Mara.\" RM quay sang bạn: \"Bạn chia sẻ agenda nhé? Sau đó mình bắt đầu demo.\"",
+      "guide_vi": "Agenda = chương trình cuộc họp. Nói ngắn gọn 2–3 mục và thời lượng, để ai cũng biết cuộc họp sẽ đi đâu.",
       "choices": [
         {
-          "text": "Sure! Just to clarify: what's the maximum file size, and do users need to crop the photo?",
+          "text": "Sure. We have three points today: a quick demo of the profile page, your feedback, and next steps. About 30 minutes in total.",
           "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Hỏi làm rõ thay vì hứa ngay. Đúng như RM dặn!",
-          "next": "scope"
+          "rep": { "client": 2 },
+          "explain_vi": "Rõ ràng, có số mục, có thời lượng. Khách hàng thấy cuộc họp được chuẩn bị kỹ.",
+          "next": "drop"
         },
         {
-          "text": "Upload a photo of what?",
+          "text": "We talk about the profile page and stuff.",
+          "score": 10,
+          "explain_vi": "\"And stuff\" làm agenda nghe thiếu chuẩn bị. Hãy liệt kê các mục cụ thể.",
+          "better": "We have three points: a quick demo of the profile page, your feedback, and next steps.",
+          "next": "drop"
+        }
+      ]
+    },
+    {
+      "id": "drop",
+      "npcLine": "RM starts the demo... and freezes. His face stops in a strange smile. A message on your phone: \"My internet died 😱 the building wifi. You lead, I'll be back in 5 min.\"",
+      "npcLine_vi": "RM bắt đầu demo... rồi đứng hình. Mặt anh ấy dừng lại ở một nụ cười kỳ lạ. Tin nhắn trên điện thoại bạn: \"Mạng mình chết rồi 😱 wifi tòa nhà. Bạn dẫn đi, 5 phút nữa mình vào lại.\"",
+      "guide_vi": "Bất ngờ: người dẫn họp rớt mạng, bạn phải tạm dẫn! Bình tĩnh: giải thích ngắn với khách, rồi đề xuất cách tiếp tục.",
+      "choices": [
+        {
+          "text": "Mara, sorry, RM has a connection problem. He'll be back in five minutes. Can I share my screen and continue the demo?",
+          "score": 25,
+          "rep": { "client": 2, "team": 2 },
+          "explain_vi": "Bình tĩnh, minh bạch, và chủ động tiếp quản. Đây là khoảnh khắc Fresher trưởng thành!",
+          "next": "ask"
+        },
+        {
+          "text": "Um... should we wait for RM?",
           "score": 12,
-          "explain_vi": "Hỏi lại là tốt, nhưng câu hỏi chưa giúp ước lượng công việc.",
-          "better": "Sure! Just to clarify: what's the maximum file size, and do users need to crop the photo?",
-          "next": "scope"
-        },
-        {
-          "text": "Yes, very easy! Done tomorrow!",
-          "score": 6,
-          "explain_vi": "Hứa khi chưa ước lượng là lỗi kinh điển. RM vừa đổ mồ hôi. 😅",
-          "better": "Sure! Just to clarify: what's the maximum file size, and do users need to crop the photo?",
-          "retry": true
+          "explain_vi": "Không sai, nhưng để khách chờ im lặng 5 phút thì khá ngại. Bạn có thể tự demo.",
+          "better": "RM has a connection problem. He'll be back in five minutes. Can I share my screen and continue?",
+          "next": "silence"
         }
       ]
     },
     {
-      "id": "scope",
-      "npcLine": "Mara: \"Max 5 MB, with cropping. Oh, and also filters. And stickers. And maybe a small AI that makes everyone look happy.\" RM is looking at you. 😅",
-      "npcLine_vi": "Mara: \"Tối đa 5 MB, có cắt ảnh. À, thêm bộ lọc nữa. Và sticker. Và có lẽ một AI nhỏ làm mọi người trông vui vẻ.\" RM đang nhìn bạn. 😅",
-      "guide_vi": "Scope creep = yêu cầu cứ phình to. Giữ phạm vi (scope) sprint này nhỏ, phần còn lại ước lượng riêng.",
+      "id": "silence",
+      "npcLine": "Mara: \"Sure, we can wait.\" ...Ten seconds of silence. Twenty. Mara drinks her coffee. You can hear the office aircon. Loudly.",
+      "npcLine_vi": "Mara: \"Được, chờ cũng được.\" ...Mười giây im lặng. Hai mươi giây. Mara uống cà phê. Bạn nghe rõ tiếng điều hòa văn phòng. Rất to.",
+      "guide_vi": "Im lặng kéo dài trong cuộc gọi rất ngại. Đề xuất làm gì đó có ích trong lúc chờ.",
       "choices": [
         {
-          "text": "Great ideas! For this sprint, let's keep the scope to upload and cropping. We can estimate filters and stickers separately.",
-          "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Khen ý tưởng, giữ phạm vi, đưa phương án. Khách hàng vẫn vui!",
-          "next": "date"
-        },
-        {
-          "text": "Hmm, the AI part sounds hard...",
-          "score": 14,
-          "explain_vi": "Đúng, nhưng chưa đưa ra hướng giải quyết cho phạm vi sprint này.",
-          "better": "Great ideas! For this sprint, let's keep the scope to upload and cropping.",
-          "next": "ai"
-        },
-        {
-          "text": "No. Too much.",
-          "score": 5,
-          "explain_vi": "Quá cộc với khách hàng. Hãy giữ phạm vi một cách lịch sự.",
-          "better": "Great ideas! For this sprint, let's keep the scope to upload and cropping.",
-          "retry": true
-        },
-        {
-          "text": "Sure, we can do everything!",
-          "score": 6,
-          "explain_vi": "Hứa làm tất cả là đặt cả team vào tình thế khó.",
-          "better": "For this sprint, let's keep the scope to upload and cropping. We can estimate the rest separately.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "ai",
-      "npcLine": "Mara: \"Hard? But it's just one small AI!\" RM is drinking his water very, very slowly. Help him.",
-      "npcLine_vi": "Mara: \"Khó á? Nhưng chỉ là một AI nhỏ thôi mà!\" RM đang uống nước rất, rất chậm. Giúp anh ấy đi.",
-      "choices": [
-        {
-          "text": "For this sprint, let's focus on upload and cropping. We can estimate filters, stickers and the AI separately.",
+          "text": "Actually, I can show you the demo now, and RM can join for the feedback part. Is that okay?",
           "score": 22,
-          "rep": {
-            "client": 1
-          },
-          "explain_vi": "Giữ phạm vi rõ ràng mà vẫn tôn trọng ý tưởng. RM thở phào.",
-          "next": "date"
+          "rep": { "client": 1, "team": 1 },
+          "explain_vi": "Phá vỡ im lặng bằng một đề xuất có ích. Tốt!",
+          "next": "ask"
         },
         {
-          "text": "Maybe next year?",
+          "text": "So... how's the weather?",
           "score": 8,
-          "explain_vi": "Nghe như đang né. Hãy nói rõ phạm vi sprint này.",
-          "better": "For this sprint, let's focus on upload and cropping. We can estimate the rest separately.",
-          "next": "date"
+          "explain_vi": "Small talk cứu được 30 giây. Nhưng còn 4 phút 30 giây nữa. 😅",
+          "better": "I can show you the demo now, and RM can join for the feedback part. Is that okay?",
+          "next": "ask"
         }
       ]
     },
     {
-      "id": "date",
-      "npcLine": "Mara: \"Okay, fine. But when can I see something?\" RM writes on a piece of paper: DON'T PROMISE A DATE. 😅",
-      "npcLine_vi": "Mara: \"Thôi được. Nhưng khi nào tôi được xem cái gì đó?\" RM viết lên một tờ giấy: ĐỪNG HỨA NGÀY. 😅",
-      "guide_vi": "Thay vì hứa ngày xong, hãy hẹn ngày gửi ước lượng.",
+      "id": "ask",
+      "npcLine": "You show the page. Mara: \"Love it! Can we add photo upload? And a \"share on Facebook\" button? Just small things.\"",
+      "npcLine_vi": "Bạn trình bày trang. Mara: \"Thích quá! Thêm phần tải ảnh lên được không? Và một nút \"chia sẻ lên Facebook\"? Mấy thứ nhỏ thôi.\"",
+      "guide_vi": "Scope = phạm vi công việc. Khách xin thêm tính năng: đừng hứa, cũng đừng từ chối. Hỏi để làm rõ (clarify), ghi lại, và nói sẽ ước lượng rồi trả lời.",
       "choices": [
         {
-          "text": "We'll share an estimate by Friday, and then we can agree on a date together.",
+          "text": "Good ideas! They're outside the current scope, so I can't promise today. Can I clarify: is photo upload for the profile picture only?",
           "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Hẹn điều chắc chắn làm được, rồi cùng thống nhất ngày. RM giơ ngón cái dưới gầm bàn. 👍",
-          "next": "recap"
+          "rep": { "client": 2, "team": 1 },
+          "explain_vi": "Ghi nhận, nói rõ về scope, không hứa, và đặt câu hỏi làm rõ. Đúng lời khuyên của RM trong email sáng nay!",
+          "next": "back"
         },
         {
-          "text": "Next Monday, I think!",
-          "score": 8,
-          "explain_vi": "RM vừa viết to hơn: ĐỪNG. HỨA. NGÀY. 😱",
-          "better": "We'll share an estimate by Friday, and then we can agree on a date together.",
-          "next": "recap"
+          "text": "Sure, no problem! We'll add them this week.",
+          "score": 6,
+          "explain_vi": "RM dặn rồi: đừng hứa thứ chưa ước lượng. Hai tính năng này không hề nhỏ.",
+          "better": "Good ideas! They're outside the current scope, so I can't promise today. Can I clarify what you need?",
+          "retry": true
+        },
+        {
+          "text": "No, that's too much work.",
+          "score": 10,
+          "explain_vi": "Từ chối thẳng làm khách mất hứng. Hãy ghi nhận và hẹn trả lời sau khi ước lượng.",
+          "better": "Good ideas! They're outside the current scope, so I can't promise today.",
+          "next": "back"
         }
       ]
     },
     {
-      "id": "recap",
-      "npcLine": "Mara: \"Friday works. Great call!\" Before everyone leaves, RM nods at you: you can close the meeting. What do you say?",
-      "npcLine_vi": "Mara: \"Thứ Sáu được. Cuộc gọi tốt lắm!\" Trước khi mọi người rời đi, RM gật đầu với bạn: bạn có thể kết thúc cuộc họp. Bạn nói gì?",
-      "guide_vi": "Kết thúc cuộc họp bằng một recap ngắn: đã thống nhất gì + bước tiếp theo.",
+      "id": "back",
+      "npcLine": "RM is back. 🙏 Mara: \"Yes, profile picture only.\" RM looks at your notes and nods. \"Great. Can you close the call for us?\"",
+      "npcLine_vi": "RM đã vào lại. 🙏 Mara: \"Đúng, chỉ ảnh đại diện thôi.\" RM nhìn ghi chú của bạn và gật đầu. \"Tốt lắm. Bạn kết thúc cuộc gọi giúp nhé?\"",
+      "guide_vi": "Kết thúc cuộc gọi: tóm tắt điều đã thống nhất, bước tiếp theo, ai làm gì, khi nào.",
       "choices": [
         {
-          "text": "Thanks, everyone! Quick recap: upload and cropping this sprint, and the estimate by Friday. I'll email the notes today.",
+          "text": "Sure. Mara is happy with the profile page. Next, we'll estimate photo upload and Facebook sharing, and send you a follow-up email by Friday. Thanks, everyone!",
           "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Tóm tắt rõ ràng và hứa gửi biên bản. Kết thúc cuộc họp chuyên nghiệp!",
+          "rep": { "client": 2, "boss": 1 },
+          "explain_vi": "Tóm tắt, bước tiếp theo, hạn chót, cảm ơn. Kết thúc chuyên nghiệp!",
           "next": "end"
         },
         {
-          "text": "Bye! Thanks!",
-          "score": 10,
-          "explain_vi": "Lịch sự, nhưng bỏ lỡ cơ hội tóm tắt những gì đã thống nhất.",
-          "better": "Thanks, everyone! Quick recap: upload and cropping this sprint, and the estimate by Friday.",
+          "text": "Okay, bye bye!",
+          "score": 8,
+          "explain_vi": "Kết thúc mà không tóm tắt thì mỗi người sẽ nhớ một kiểu.",
+          "better": "Next, we'll estimate photo upload and Facebook sharing, and send you a follow-up email by Friday.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "The client agreed! After the call, RM whispered: \"You just stopped a happy-face AI from entering our sprint. You're a hero.\" Then he stood up and knocked over the TV. Again.",
-      "npcLine_vi": "Khách hàng đồng ý! Sau cuộc gọi, RM thì thầm: \"Bạn vừa chặn một AI mặt cười lọt vào sprint của mình. Bạn là người hùng.\" Rồi anh ấy đứng dậy và làm đổ cái TV. Lại lần nữa.",
-      "guide_vi": "Cuộc gọi khách hàng: hỏi làm rõ → giữ phạm vi → không hứa ngày → recap cuối buổi.",
+      "npcLine": "Call ended. RM: \"You led half of my meeting. Better than me.\" He leans on the table. The TV turns off. \"...Okay, THAT one was me.\"",
+      "npcLine_vi": "Kết thúc cuộc gọi. RM: \"Bạn dẫn nửa cuộc họp của mình. Còn tốt hơn mình.\" Anh ấy tựa vào bàn. TV tắt phụt. \"...Được rồi, lần NÀY là tại mình.\"",
+      "guide_vi": "Cuộc gọi khách hàng: báo mute lịch sự → agenda rõ → bình tĩnh khi có sự cố → làm rõ yêu cầu, không hứa ngoài scope → tóm tắt và bước tiếp theo.",
       "end": true
     }
   ]

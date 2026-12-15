@@ -20,99 +20,94 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nCongratulations again! Your new title is effective immediately, and your business cards go to print at four.\nPlease confirm: 'Project Manager'. Not 'Manger'. Copter told me about the nameplate.\nYour new job description is attached. Section 3 says 'other duties as assigned'. Bank wrote that.\nBest regards,\nJin, HR Manager (still handsome)",
-      "npcLine_vi": "Chào bạn,\nChúc mừng lần nữa! Chức danh mới của bạn có hiệu lực ngay, và danh thiếp sẽ được in lúc bốn giờ.\nVui lòng xác nhận: 'Project Manager'. Không phải 'Manger'. Copter đã kể với tôi về tấm biển tên.\nBản mô tả công việc mới được đính kèm. Mục 3 ghi 'các nhiệm vụ khác được giao'. Anh Bank viết đấy.\nTrân trọng,\nJin, Trưởng phòng Nhân sự (vẫn đẹp trai)",
-      "guide_vi": "Effective immediately = có hiệu lực ngay lập tức. Job description = bản mô tả công việc. Đọc kỹ và hỏi lại những chỗ mơ hồ.",
+      "npcLine": "Hi,\nCongratulations again! Your new title is effective immediately, and your business cards go to print at four.\nThe proof says: 'Project Manger / Quản lý Dự án'. The Vietnamese is perfect. The English is Copter's nameplate again. I've asked the print shop to stop using his file.\nYour new job description is attached. Section 3 says 'other duties as assigned'. Bank wrote that part himself.\nBest regards,\nJin, HR Manager (still handsome)",
+      "npcLine_vi": "Chào bạn,\nChúc mừng lần nữa! Chức danh mới của bạn có hiệu lực ngay lập tức, và danh thiếp sẽ in lúc bốn giờ.\nBản in thử ghi: 'Project Manger / Quản lý Dự án'. Phần tiếng Việt hoàn hảo. Phần tiếng Anh lại là bảng tên của Copter. Tôi đã nhờ tiệm in đừng dùng file của cậu ấy nữa.\nBản mô tả công việc mới đính kèm. Mục 3 ghi 'các nhiệm vụ khác được giao'. Anh Bank tự tay viết phần đó.\nTrân trọng,\nJin, Trưởng phòng Nhân sự (vẫn đẹp trai)",
+      "guide_vi": "Effective immediately = có hiệu lực ngay lập tức. Job description = bản mô tả công việc. Kiểm tra bản in thử (proof) thật kỹ, và hỏi lại những mục mơ hồ trong mô tả công việc.",
       "choices": [
         {
-          "text": "Hi Jin,\nThank you! 'Project Manager' is correct, with an 'a'. One question about section 3: could we list the main duties more specifically? 'Other duties' could include Bank's cookie inventory.\nBest regards",
+          "text": "Hi Jin,\nThank you! Please change it to 'Project Manager', with an 'a'. One question about section 3: could we list the main duties more specifically? 'Other duties' could include Bank's cookie inventory.\nBest regards",
           "score": 25,
-          "rep": {
-            "boss": 1
-          },
-          "explain_vi": "Xác nhận rõ ràng, và lịch sự đề nghị làm rõ mô tả công việc. Câu đùa nhẹ hợp với Jin.",
+          "explain_vi": "Sửa lỗi rõ ràng, hỏi lại điều khoản mơ hồ một cách lịch sự, và đùa đúng mức với HR.",
           "next": "duties"
         },
         {
-          "text": "Hi Jin,\nConfirmed, thank you. Could you send me the proof before it goes to print? After the nameplate, I'd like to check every letter.\nBest regards",
+          "text": "Hi Jin,\nGood catch, thank you! Could you send me the corrected proof before it goes to print? After the nameplate, I'd like to check every letter myself.\nBest regards",
           "score": 22,
-          "explain_vi": "Cẩn thận, xin bản in thử. Hợp lý sau sự cố tấm biển tên.",
+          "explain_vi": "Yêu cầu xem lại bản in trước khi in: cẩn thận, rất đúng chất PM.",
           "next": "duties"
         },
         {
           "text": "Hi Jin,\nYeah fine, just print it.\nBest regards",
           "score": 8,
-          "explain_vi": "Không kiểm tra gì cả? Một chữ sai trên năm trăm tấm danh thiếp là chuyện thật.",
-          "better": "Hi Jin,\nConfirmed, thank you. Could you send me the proof before it goes to print?\nBest regards",
+          "explain_vi": "Bạn vừa đồng ý in 200 tấm danh thiếp ghi \"Manger\". Đọc kỹ bản in thử đã.",
+          "better": "Hi Jin,\nPlease change it to 'Project Manager', with an 'a'. Could you send me the corrected proof before it goes to print?\nBest regards",
           "next": "duties"
         },
         {
           "text": "Hi Jin,\nPlease change my title to 'Chief Everything Officer'.\nBest regards",
           "score": 3,
-          "explain_vi": "Jin bật cười, nhưng anh Bank chỉ có một chức Chief, và đó là của anh ấy. 👑",
+          "explain_vi": "Jin sẽ chuyển email này cho Bank. Bank sẽ trả lời bằng một chữ: \"No.\"",
+          "better": "Hi Jin,\nPlease change it to 'Project Manager', with an 'a'.\nBest regards",
           "retry": true
         }
       ]
     },
     {
       "id": "duties",
-      "npcLine": "Hi,\nHa, fair. I asked Bank. He replied: 'Other duties = whatever Copter says.' Copter replied: 'I would never abuse that power.' Then he added you to the snack committee.\nAnything else for the cards? Phone number? Zalo?\nBest regards,\nJin",
-      "npcLine_vi": "Chào bạn,\nHa, hợp lý. Tôi đã hỏi anh Bank. Anh ấy trả lời: 'Nhiệm vụ khác = bất cứ điều gì Copter nói.' Copter trả lời: 'Em sẽ không bao giờ lạm dụng quyền đó.' Rồi anh ấy thêm bạn vào ban đồ ăn vặt.\nCòn gì cho danh thiếp không? Số điện thoại? Zalo?\nTrân trọng,\nJin",
+      "npcLine": "Hi,\nHa, fair. I asked Bank about section 3. He replied: 'Other duties = whatever Copter says.' Copter replied: 'I would never abuse that power.' Then he added you to the snack committee.\nAnything else for the cards? Phone number? Zalo? Your Zalo avatar is a cat in sunglasses, just so you know.\nBest regards,\nJin",
+      "npcLine_vi": "Chào bạn,\nHa, hợp lý. Tôi đã hỏi anh Bank về mục 3. Anh ấy trả lời: 'Các nhiệm vụ khác = bất cứ điều gì Copter nói.' Copter trả lời: 'Em sẽ không bao giờ lạm dụng quyền đó.' Rồi cậu ấy thêm bạn vào ban phụ trách đồ ăn vặt.\nCòn gì cho danh thiếp không? Số điện thoại? Zalo? Nói cho bạn biết, ảnh đại diện Zalo của bạn là một con mèo đeo kính râm.\nTrân trọng,\nJin",
       "choices": [
         {
-          "text": "Hi Jin,\nI'm honoured to join the snack committee. For the cards, please add my work phone and email only. My Zalo is for my family and the coffee lady.\nBest regards",
+          "text": "Hi Jin,\nI'm honoured to join the snack committee. For the cards, please add my work phone and email only. My Zalo is for my family, the coffee lady and the cat.\nBest regards",
           "score": 25,
-          "explain_vi": "Vui vẻ, rõ ràng, và giữ ranh giới giữa công việc và đời tư.",
+          "explain_vi": "Tách bạch thông tin công việc và cá nhân, và đáp lại câu đùa rất duyên.",
           "next": "photo"
         },
         {
           "text": "Hi Jin,\nWork email and phone are perfect, thanks. Could you also add 'Project Lotus' on the back? It might help with Mara's team.\nBest regards",
           "score": 22,
-          "explain_vi": "Nghĩ đến cách danh thiếp giúp công việc với khách hàng. Chủ động.",
+          "explain_vi": "Nghĩ tới khách hàng ngay cả trên danh thiếp. Chuyên nghiệp.",
           "next": "photo"
         },
         {
           "text": "Hi Jin,\nPut my personal number and my home address.\nBest regards",
           "score": 8,
-          "explain_vi": "Danh thiếp sẽ đến tay khách hàng và nhà cung cấp. Thông tin cá nhân nên giữ riêng.",
-          "better": "Hi Jin,\nPlease add my work phone and email only, thank you.\nBest regards",
+          "explain_vi": "Địa chỉ nhà trên danh thiếp phát cho khách hàng và nhà cung cấp? Không nên.",
+          "better": "Hi Jin,\nPlease add my work phone and email only.\nBest regards",
           "next": "photo"
         }
       ]
     },
     {
       "id": "photo",
-      "npcLine": "Hi,\nLast thing: we need a photo for the cards. Our photographer is free at 3:30, or you can send your own. Please not the one from the year-end party.\nBest regards,\nJin",
-      "npcLine_vi": "Chào bạn,\nViệc cuối: chúng ta cần một tấm ảnh cho danh thiếp. Thợ ảnh rảnh lúc 3:30, hoặc bạn tự gửi ảnh. Làm ơn đừng gửi tấm ở tiệc cuối năm.\nTrân trọng,\nJin",
+      "npcLine": "Hi,\nLast thing: we need a photo for the cards. Our photographer is free at 3:30, or you can send your own. Please not the one from the Vũng Tàu team building. Everyone has seen it. Twice.\nBest regards,\nJin",
+      "npcLine_vi": "Chào bạn,\nViệc cuối: chúng ta cần ảnh cho danh thiếp. Thợ ảnh rảnh lúc 3:30, hoặc bạn tự gửi ảnh. Làm ơn đừng gửi tấm ở buổi team building Vũng Tàu. Ai cũng xem rồi. Hai lần.\nTrân trọng,\nJin",
       "choices": [
         {
-          "text": "Hi Jin,\n3:30 works, thank you. I'll bring a clean shirt and leave the party photo where it belongs: deep in the group chat.\nBest regards",
+          "text": "Hi Jin,\n3:30 works, thank you. I'll wear a clean shirt and leave the beach photo where it belongs: deep in the group chat.\nBest regards",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Nhận lịch nhanh, kèm câu đùa duyên dáng. Jin cười thành tiếng.",
+          "explain_vi": "Chốt lịch rõ ràng, kết bằng một câu đùa tự trào. Jin sẽ cười.",
           "next": "end"
         },
         {
-          "text": "Hi Jin,\nCould we do 4:00 instead? I have the charter follow-up until 3:45. If not, I'll send a photo by tonight.\nBest regards",
+          "text": "Hi Jin,\nCould we do 4:00 instead? I'm in the charter follow-up until 3:45. If not, I'll send a photo by tonight.\nBest regards",
           "score": 22,
-          "explain_vi": "Đề nghị giờ khác có lý do, và có phương án dự phòng.",
+          "explain_vi": "Đề xuất giờ khác kèm lý do và phương án dự phòng. Rất chuyên nghiệp.",
           "next": "end"
         },
         {
-          "text": "Hi Jin,\nJust use the party photo. It's my best angle.\nBest regards",
+          "text": "Hi Jin,\nJust use the Vũng Tàu photo. It's my best angle.\nBest regards",
           "score": 6,
-          "explain_vi": "Tấm ảnh đó có chiếc mũ sinh nhật và một chai nước ngọt. Không hợp với khách hàng. 🥳",
-          "better": "Hi Jin,\n3:30 works, thank you. I'll bring a clean shirt.\nBest regards",
+          "explain_vi": "Tấm ảnh đó có một quả dừa và một chiếc mũ bucket. Không dành cho khách hàng.",
+          "better": "Hi Jin,\n3:30 works, thank you. I'll wear a clean shirt.\nBest regards",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nBooked. Cards arrive Thursday. I checked every letter twice. Copter checked three times. Bank asked for one extra card with 'Manger' on it, 'for his collection'.\nBest regards,\nJin",
-      "npcLine_vi": "Chào bạn,\nĐã đặt lịch. Danh thiếp về vào thứ Năm. Tôi đã kiểm tra từng chữ hai lần. Copter kiểm tra ba lần. Anh Bank xin thêm một tấm ghi 'Manger', 'để sưu tầm'.\nTrân trọng,\nJin",
+      "npcLine": "Hi,\nBooked. Cards arrive Thursday. I checked every letter twice. Copter checked three times.\nBank asked for one extra card that says 'Manger', 'for his collection'. Copter says the collection already has four. One of them is Bank's own, from 2019.\nBest regards,\nJin",
+      "npcLine_vi": "Chào bạn,\nĐã đặt lịch. Danh thiếp về vào thứ Năm. Tôi kiểm tra từng chữ hai lần. Copter kiểm tra ba lần.\nAnh Bank xin thêm một tấm ghi 'Manger', 'cho bộ sưu tập'. Copter nói bộ sưu tập đã có bốn tấm. Một tấm là của chính anh Bank, từ năm 2019.\nTrân trọng,\nJin",
       "end": true
     }
   ]

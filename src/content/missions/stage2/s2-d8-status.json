@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Post a status update",
-  "title_vi": "Đăng cập nhật tình trạng sự cố",
+  "title": "Status update: the client is reading",
+  "title_vi": "Cập nhật tình hình: khách hàng đang đọc",
   "npc": "jhope",
   "location": "open_space",
   "requires": [
@@ -16,157 +16,163 @@
     "eta",
     "impact",
     "workaround",
-    "resolved"
+    "resolved",
+    "investigate"
   ],
   "xp": 35,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "🚨 thanks for helping with the incident! the client and the CEO are asking what happened. can you post a short status update in #general? what's the first line?",
-      "npcLine_vi": "🚨 cảm ơn bạn đã giúp xử lý sự cố! khách hàng và CEO đang hỏi chuyện gì xảy ra. bạn đăng một cập nhật ngắn trong kênh #general được không? dòng đầu tiên là gì?",
-      "guide_vi": "Dòng đầu của status update: trạng thái (Resolved / Investigating) + chuyện gì + bao lâu.",
+      "npcLine": "hey! can you write the status updates in #incident today? Suga is busy, and he types one word per minute 😅 first one: what's the impact?",
+      "npcLine_vi": "này! hôm nay bạn viết các bản cập nhật tình hình trong kênh #incident được không? Suga bận, mà anh ấy gõ mỗi phút một chữ 😅 bản đầu tiên: ảnh hưởng (impact) là gì?",
+      "guide_vi": "Impact = ảnh hưởng: ai bị ảnh hưởng, bị gì, từ khi nào. Status update tốt: ngắn, có thời gian, có con số. \"We're investigating\" = chúng tôi đang điều tra, câu chuẩn khi chưa biết nguyên nhân.",
       "choices": [
         {
-          "text": "Resolved: login was down for 20 minutes this morning. It's working again now.",
+          "text": "Impact: since 09:02, no users can log in to the web or the app. Users who are already logged in are not affected. We're investigating.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Trạng thái, sự việc, thời gian: đủ trong 2 câu. Ai đọc cũng hiểu ngay.",
-          "next": "impact"
+          "explain_vi": "Rõ ai bị ảnh hưởng, ai không, từ khi nào, và đang làm gì. Status update chuẩn!",
+          "next": "eta"
         },
         {
-          "text": "Login had a problem.",
-          "score": 12,
-          "explain_vi": "Quá mơ hồ: vấn đề gì, bao lâu, giờ đã ổn chưa?",
-          "better": "Resolved: login was down for 20 minutes this morning. It's working again now.",
-          "next": "vague"
+          "text": "login is broken, we're on it 🔥",
+          "score": 10,
+          "explain_vi": "Có tinh thần, nhưng thiếu thời gian và phạm vi ảnh hưởng.",
+          "better": "Impact: since 09:02, no users can log in. Users who are already logged in are not affected.",
+          "next": "eta"
+        }
+      ]
+    },
+    {
+      "id": "eta",
+      "npcLine": "great 👍 people are asking for an ETA. Suga says \"soon\". what do we post?",
+      "npcLine_vi": "tuyệt 👍 mọi người đang hỏi ETA. Suga nói \"sớm thôi\". Mình đăng gì đây?",
+      "guide_vi": "ETA = thời gian dự kiến hoàn thành. Khi chưa biết chắc, đừng bịa giờ. Hãy hẹn giờ cập nhật tiếp theo.",
+      "choices": [
+        {
+          "text": "No ETA yet, we're still looking for the root cause. Next update at 09:45, or earlier if we have news.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thành thật, và cho người đọc một mốc thời gian chắc chắn. Mọi người bớt hỏi ngay.",
+          "next": "workaround"
         },
         {
-          "text": "So this morning I came to work and Suga was looking at logs and...",
-          "score": 6,
-          "explain_vi": "Status update không phải nhật ký. Hãy nói kết quả trước.",
-          "better": "Resolved: login was down for 20 minutes this morning. It's working again now.",
+          "text": "ETA: 10 minutes!",
+          "score": 8,
+          "explain_vi": "Bịa ETA rồi trễ thì lần sau không ai tin bạn nữa.",
+          "better": "No ETA yet. Next update at 09:45, or earlier if we have news.",
           "retry": true
         }
       ]
     },
     {
-      "id": "vague",
-      "npcLine": "hmm, people will ask: what problem? is it still broken? 😅 can you make it clearer?",
-      "npcLine_vi": "hmm, mọi người sẽ hỏi: vấn đề gì? vẫn còn hỏng à? 😅 bạn viết rõ hơn được không?",
+      "id": "workaround",
+      "npcLine": "Sales team asks: \"we have a demo at 10. any workaround?\" hmm. people who are already logged in are fine...",
+      "npcLine_vi": "Đội sales hỏi: \"tụi mình có buổi demo lúc 10 giờ. Có cách nào tạm thời không?\" hừm. Ai đã đăng nhập sẵn thì vẫn ổn...",
+      "guide_vi": "Workaround = cách làm tạm để đi tiếp trong khi chờ sửa. Đưa ra một cách cụ thể, an toàn.",
       "choices": [
         {
-          "text": "Resolved: login was down from 9:02 to 9:22. It's working again now.",
+          "text": "Workaround: if you're still logged in, please don't log out. For the demo, you can use the staging site, it works fine.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "client": 1
+          },
+          "explain_vi": "Hai cách tạm thời cụ thể, dùng đúng dữ kiện bạn đã biết. Đội sales cứu được buổi demo.",
+          "next": "mara"
+        },
+        {
+          "text": "Maybe move the demo?",
+          "score": 12,
+          "explain_vi": "Một lựa chọn, nhưng bạn có workaround tốt hơn: đừng đăng xuất, hoặc dùng staging.",
+          "better": "If you're still logged in, please don't log out. For the demo, you can use the staging site.",
+          "next": "mara"
+        }
+      ]
+    },
+    {
+      "id": "mara",
+      "npcLine": "uh oh. Mara just joined the channel 👀 \"Hi all. My boss asks: were our users' passwords leaked?? Please explain simply.\"",
+      "npcLine_vi": "ôi. Mara vừa vào kênh 👀 \"Chào mọi người. Sếp tôi hỏi: mật khẩu người dùng của chúng tôi có bị lộ không?? Giải thích đơn giản giúp tôi.\"",
+      "guide_vi": "Bất ngờ: khách hàng đang đọc kênh! Trả lời bằng ngôn ngữ đơn giản, không thuật ngữ, trấn an bằng sự thật. 💬 \"FYI\" (for your information) = \"thông tin để bạn biết\".",
+      "choices": [
+        {
+          "text": "Hi Mara, no passwords were leaked. A security certificate on our login server expired, so the app couldn't connect. FYI, we're renewing it now.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Trả lời thẳng câu hỏi, giải thích bằng lời đơn giản, nói đang làm gì. Mara yên tâm.",
+          "next": "resolved"
+        },
+        {
+          "text": "The TLS handshake failed because the X.509 cert on the auth server expired.",
+          "score": 10,
+          "explain_vi": "Chính xác về kỹ thuật, nhưng Mara không hiểu chữ nào. 😵 Và bạn chưa trả lời câu hỏi về mật khẩu.",
+          "better": "No passwords were leaked. A security certificate on our login server expired, so the app couldn't connect.",
+          "next": "confused"
+        }
+      ]
+    },
+    {
+      "id": "confused",
+      "npcLine": "Mara: \"Sorry, I don't understand any of that. 😅 Yes or no: are the passwords safe?\"",
+      "npcLine_vi": "Mara: \"Xin lỗi, tôi không hiểu gì cả. 😅 Có hay không: mật khẩu có an toàn không?\"",
+      "guide_vi": "Khách hỏi có/không thì trả lời có/không trước, giải thích sau.",
+      "choices": [
+        {
+          "text": "Yes, the passwords are safe. It was an expired certificate, like an expired ID card. We're renewing it now.",
           "score": 22,
           "rep": {
-            "team": 1
+            "client": 1
           },
-          "explain_vi": "Rõ ràng, có thời gian cụ thể. Tốt lắm.",
-          "next": "impact"
+          "explain_vi": "Trả lời thẳng, rồi giải thích bằng hình ảnh dễ hiểu (thẻ căn cước hết hạn). Rất tốt.",
+          "next": "resolved"
         },
         {
-          "text": "Login had a big problem, but now it's fixed.",
-          "score": 10,
-          "explain_vi": "Tốt hơn, nhưng vẫn thiếu thời gian cụ thể.",
-          "better": "Resolved: login was down from 9:02 to 9:22. It's working again now.",
-          "next": "impact"
-        }
-      ]
-    },
-    {
-      "id": "impact",
-      "npcLine": "great start 👍 the client asks: \"was any data lost? and what if it happens again before the fix?\"",
-      "npcLine_vi": "mở đầu tốt 👍 khách hàng hỏi: \"có bị mất dữ liệu không? và nếu nó lại xảy ra trước khi sửa xong thì sao?\"",
-      "guide_vi": "Trả lời về impact rõ ràng, và đưa ra workaround (cách tạm thời) cùng ETA cho bản sửa chính thức.",
-      "choices": [
-        {
-          "text": "No data was lost. The permanent fix will be released today, ETA 5 p.m. Until then, we can roll back in 2 minutes if needed.",
-          "score": 25,
-          "rep": {
-            "team": 1,
-            "client": 2
-          },
-          "explain_vi": "Trả lời đủ: không mất dữ liệu, ETA bản sửa, và workaround nếu sự cố lặp lại. Khách hàng an tâm!",
-          "next": "cause"
-        },
-        {
-          "text": "Probably no data was lost. We'll fix it soon.",
-          "score": 10,
-          "explain_vi": "\"Probably\" và \"soon\" làm khách lo hơn. Hãy chính xác: có hay không, khi nào?",
-          "better": "No data was lost. The fix will be released today, ETA 5 p.m.",
-          "next": "cause"
-        },
-        {
-          "text": "Don't worry about it!",
+          "text": "It's complicated.",
           "score": 4,
-          "explain_vi": "Khách hàng hỏi cụ thể thì cần trả lời cụ thể.",
-          "better": "No data was lost. The permanent fix will be released today, ETA 5 p.m.",
+          "explain_vi": "Câu này làm khách lo hơn. Hãy trả lời có/không trước.",
+          "better": "Yes, the passwords are safe. It was an expired certificate, like an expired ID card.",
           "retry": true
         }
       ]
     },
     {
-      "id": "cause",
-      "npcLine": "the client loves it 🙌 now Mara asks in the thread: \"why did it happen?\" how much detail should we share?",
-      "npcLine_vi": "khách hàng thích lắm 🙌 giờ Mara hỏi trong thread: \"vì sao lại xảy ra?\" mình nên chia sẻ chi tiết tới mức nào?",
-      "guide_vi": "Với khách hàng: giải thích ngắn gọn nguyên nhân, không nêu tên người, hẹn báo cáo đầy đủ (postmortem).",
+      "id": "resolved",
+      "npcLine": "09:41: login works again! 🎉 time for the last update. make it count, Mr. Bank is in the channel too. he just reacted with 👀",
+      "npcLine_vi": "09:41: đăng nhập chạy lại rồi! 🎉 Đến bản cập nhật cuối. Viết cho chuẩn nhé, anh Bank cũng đang ở trong kênh. Anh ấy vừa thả 👀",
+      "guide_vi": "Resolved = đã giải quyết. Bản cuối: trạng thái, thời gian, nguyên nhân ngắn gọn, bước tiếp theo.",
       "choices": [
         {
-          "text": "A short version: a config file was missing after the release. We'll share a full postmortem by Friday.",
+          "text": "Resolved at 09:41. Login works for all users. Cause: an expired security certificate, now renewed. We'll add an alert, and share a postmortem tomorrow.",
           "score": 25,
           "rep": {
-            "client": 2
+            "team": 2,
+            "boss": 2
           },
-          "explain_vi": "Đủ thông tin, không đổ lỗi, có hẹn báo cáo chi tiết. Rất chuyên nghiệp.",
-          "next": "support"
-        },
-        {
-          "text": "Everything: the file name, the old script, and who wrote it.",
-          "score": 10,
-          "explain_vi": "Quá nhiều chi tiết nội bộ, và nêu tên người là đổ lỗi. Khách chỉ cần biết nguyên nhân chính.",
-          "better": "A short version: a config file was missing after the release. We'll share a full postmortem by Friday.",
-          "next": "support"
-        },
-        {
-          "text": "I don't know. Ask Suga.",
-          "score": 5,
-          "explain_vi": "Đẩy câu hỏi đi chỗ khác làm khách mất niềm tin.",
-          "better": "A short version: a config file was missing after the release.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "support",
-      "npcLine": "posted! 📮 oh wait, the support team says: \"some users got locked out after many failed logins during the outage.\" what do we do?",
-      "npcLine_vi": "đăng rồi! 📮 ôi khoan, bộ phận hỗ trợ nói: \"một số người dùng bị khóa tài khoản vì đăng nhập thất bại nhiều lần trong lúc sự cố.\" mình làm gì đây?",
-      "guide_vi": "Nghĩ tới người dùng bị ảnh hưởng: mở khóa cho họ và thông báo rõ ràng.",
-      "choices": [
-        {
-          "text": "Let's ask Suga to unlock those accounts today, and post a short message for users: \"Please try again now.\"",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Giải quyết hậu quả cho người dùng và thông báo rõ. Chu đáo!",
+          "explain_vi": "Đủ cả: trạng thái, giờ, nguyên nhân, cách phòng tránh, bước tiếp theo. Một bản cập nhật hoàn hảo.",
           "next": "end"
         },
         {
-          "text": "They can wait until tomorrow.",
-          "score": 8,
-          "explain_vi": "Người dùng đã khổ vì sự cố, giờ lại phải chờ thêm một ngày?",
-          "better": "Let's ask Suga to unlock those accounts today, and post a short message for users.",
+          "text": "fixed 🎉🎉🎉",
+          "score": 10,
+          "explain_vi": "Vui là đúng, nhưng CEO và khách hàng cần biết nguyên nhân và bước tiếp theo.",
+          "better": "Resolved at 09:41. Login works for all users. Cause: an expired certificate, now renewed.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "done! 🙌 the client replied with a thumbs up. the CEO replied with... a period. \".\" from Bank means he's happy. trust me. probably.",
-      "npcLine_vi": "xong! 🙌 khách hàng thả like. CEO trả lời bằng... một dấu chấm. \".\" từ anh Bank nghĩa là anh ấy vui. tin mình đi. chắc vậy.",
-      "guide_vi": "Status update tốt: trạng thái → impact → ETA/workaround → nguyên nhân ngắn gọn → xử lý hậu quả.",
+      "npcLine": "Mr. Bank changes his reaction from 👀 to 👍. J-Hope: \"in this company, that's basically a standing ovation.\" 👏",
+      "npcLine_vi": "Anh Bank đổi reaction từ 👀 sang 👍. J-Hope: \"ở công ty này, cái đó gần như là cả khán phòng đứng dậy vỗ tay đấy.\" 👏",
+      "guide_vi": "Status update: impact → ETA thật (hoặc giờ cập nhật tiếp) → workaround → giải thích đơn giản cho khách → resolved kèm nguyên nhân và bước tiếp theo.",
       "end": true
     }
   ]

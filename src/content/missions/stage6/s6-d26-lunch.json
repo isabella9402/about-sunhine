@@ -5,7 +5,7 @@
   "kind": "side",
   "type": "conversation",
   "title": "Team lunch with the new boss",
-  "title_vi": "Bữa trưa cùng team với vai trò sếp mới",
+  "title_vi": "Bữa trưa đầu tiên với sếp mới",
   "npc": "v",
   "location": "open_space",
   "requires": [
@@ -21,9 +21,9 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Team lunch! 🍜 Jungkook and I voted for bún chả at the place by the parking lot. Hana is coming, and she's nervous. It's her first lunch with 'the boss'. That's you now. Any ideas to break the ice?",
-      "npcLine_vi": "Ăn trưa cả team! 🍜 Jungkook và tôi bầu đi ăn bún chả ở quán cạnh bãi gửi xe. Hana cũng đi, và em ấy đang hồi hộp. Bữa trưa đầu tiên với \"sếp\". Sếp là bạn đấy. Có ý gì để phá băng không?",
-      "guide_vi": "Break the ice = phá băng, làm không khí bớt ngại. Sếp mới nên tự kể chuyện vui của mình trước và tránh nói chuyện công việc.",
+      "npcLine": "It's 11:29. In this office, that's basically lunchtime. 🍜 Jungkook and I voted for bún chả by the parking lot. Hana's coming too, and she's nervous: first lunch with 'the boss'. That's you now. Any ideas to break the ice?",
+      "npcLine_vi": "11 giờ 29. Ở văn phòng này thì coi như giờ ăn trưa rồi. 🍜 Jungkook với mình bầu bún chả cạnh bãi gửi xe. Hana cũng đi, và em ấy hơi run: bữa trưa đầu tiên với \"sếp\". Sếp là bạn đấy. Có ý gì để phá băng không?",
+      "guide_vi": "Break the ice = phá băng, làm không khí bớt ngại. Sếp mới nên mở đầu bằng chuyện nhẹ nhàng, tự trào một chút, không nói chuyện công việc ngay.",
       "choices": [
         {
           "text": "Easy: no work talk for the first ten minutes. Everyone shares the worst bug they ever shipped. I'll go first. Mine took down a payment page for an hour.",
@@ -31,99 +31,99 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Tự kể lỗi của mình trước: sếp mà cũng từng sai, mọi người thấy thoải mái ngay.",
+          "explain_vi": "Tự kể lỗi của mình trước: sếp mà dám tự trào thì ai cũng thoải mái. Rất khéo.",
           "next": "order"
         },
         {
           "text": "Let's ask Hana to choose the restaurant next time. Then it's her lunch too, not just 'the boss's lunch'.",
           "score": 22,
-          "explain_vi": "Cho người mới quyền chọn: một cách tinh tế để họ thấy mình thuộc về team.",
+          "explain_vi": "Trao quyền cho người mới: tinh tế và ấm áp.",
           "next": "order"
         },
         {
           "text": "Let's do a quick status update over lunch. Very efficient.",
           "score": 8,
-          "explain_vi": "Hiệu quả, nhưng bún chả không phải phòng họp. Hana sẽ càng căng thẳng.",
+          "explain_vi": "Họp trong giờ ăn trưa là cách nhanh nhất để không ai muốn ăn trưa với bạn nữa.",
           "better": "No work talk for the first ten minutes. Everyone shares the worst bug they ever shipped. I'll go first.",
           "next": "order"
         },
         {
           "text": "Let's skip lunch and order bánh mì to our desks. Leadership means saving time.",
           "score": 2,
-          "explain_vi": "V nhìn bạn như nhìn một con bug mới. Và bắt đầu nghĩ tên cho nó. 🐛",
+          "explain_vi": "V nhìn bạn như nhìn một con bug mới. Cậu ấy đang nghĩ tên cho nó. 🐛",
+          "better": "No work talk for the first ten minutes. Everyone shares the worst bug they ever shipped. I'll go first.",
           "retry": true
         }
       ]
     },
     {
       "id": "order",
-      "npcLine": "Bún chả for five, with extra nem. Hana is laughing at Jungkook's story: he deleted his own database in 2022. 😄 Then the bill arrives. Everyone looks at the new Tech Lead.",
-      "npcLine_vi": "Bún chả cho năm người, thêm nem. Hana đang cười câu chuyện của Jungkook: cậu ấy từng xóa nhầm database của chính mình năm 2022. 😄 Rồi hóa đơn tới. Cả bàn nhìn Tech Lead mới.",
-      "guide_vi": "My treat = để tôi mời. Mời bữa đầu tiên với vai trò mới là cử chỉ đẹp. Đề xuất ngân sách gắn kết team (team-bonding) cũng là một cách hay.",
+      "npcLine": "Bún chả for five, extra nem. Hana is laughing at Jungkook's story: he ran a migration on production in 2022 and 'tested it live'. V named that bug Kevin. 😄 Then the bill arrives. Everyone suddenly finds their phone very interesting.",
+      "npcLine_vi": "Bún chả năm suất, thêm nem. Hana đang cười câu chuyện của Jungkook: năm 2022 cậu ấy chạy migration thẳng trên production và \"test trực tiếp\". V đặt tên con bug đó là Kevin. 😄 Rồi hóa đơn tới. Tự nhiên ai cũng thấy điện thoại của mình rất thú vị.",
+      "guide_vi": "My treat = để tôi mời. Ở văn phòng Việt Nam, sếp mới thường \"khao\" bữa đầu tiên. 💬 \"Test in production\" = thử trực tiếp trên hệ thống thật, câu đùa kinh điển (và là điều không nên làm).",
       "choices": [
         {
-          "text": "This one's my treat. First lunch as your Tech Lead. Next time, Jungkook pays, because he deleted a database.",
+          "text": "This one's my treat. First lunch as your Tech Lead. Next time, Jungkook pays, because he tested in production.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Mời một cách tự nhiên, kèm câu đùa nhẹ. Jungkook giả vờ phản đối, nhưng cười toe.",
+          "explain_vi": "Khao bữa đầu, kèm một câu trêu nhẹ đúng lúc. Jungkook giơ tay đầu hàng.",
           "next": "hana"
         },
         {
           "text": "Shall we split it today? And next month, I'll ask Jin for a team-bonding budget, so the company buys lunch.",
           "score": 22,
-          "explain_vi": "Thực tế và công bằng, lại có kế hoạch dài hạn. Cả bàn vỗ tay vì chữ \"budget\".",
+          "explain_vi": "Thực tế và công bằng, lại có kế hoạch cho team. Ổn.",
           "next": "hana"
         },
         {
           "text": "Oh, I left my wallet at the office.",
           "score": 8,
-          "explain_vi": "Câu kinh điển. Không ai tin. V đặt tên cho nó là \"Wallet-gate\".",
+          "explain_vi": "Cả bàn biết đây là chiêu cũ. Bạn sẽ được nhắc lại chuyện này đến hết năm.",
           "better": "This one's my treat. First lunch as your Tech Lead.",
           "next": "hana"
         },
         {
           "text": "Let's send the bill to Bank. He loves numbers.",
           "score": 2,
-          "explain_vi": "Bank thích con số. Không thích con số trên hóa đơn của người khác. 🧾",
+          "explain_vi": "Bank yêu con số thật. Nhưng chỉ những con số không ghi tên anh ấy ở dòng \"người trả\". 🧾",
+          "better": "This one's my treat. First lunch as your Tech Lead.",
           "retry": true
         }
       ]
     },
     {
       "id": "hana",
-      "npcLine": "Back at the office, Hana whispers: 'Can I ask you something? Is it okay if I still ask a lot of questions? Now that you're the boss?' Jungkook pretends not to listen. Badly.",
-      "npcLine_vi": "Về đến văn phòng, Hana thì thầm: \"Em hỏi một chuyện được không? Em vẫn hỏi nhiều được chứ? Giờ anh/chị là sếp rồi mà?\" Jungkook giả vờ không nghe. Giả vờ rất dở.",
+      "npcLine": "Walking back, Hana whispers: 'Can I ask you something? Is it still okay if I ask a lot of questions? Now that you're the boss?' Jungkook pretends not to listen. Badly. He's walking backwards.",
+      "npcLine_vi": "Trên đường về, Hana thì thầm: \"Em hỏi một câu được không? Em vẫn được hỏi nhiều như trước chứ ạ? Giờ anh/chị là sếp rồi?\" Jungkook giả vờ không nghe. Diễn dở. Cậu ấy đang đi lùi.",
       "choices": [
         {
-          "text": "Of course! Questions are how you grow, and that doesn't change. Let's book a one-on-one tomorrow, so you have a time just for questions.",
+          "text": "Of course! Questions are how you grow, and that doesn't change. Let's book a one-on-one tomorrow, so you have time just for questions.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Trấn an và biến lời hứa thành hành động cụ thể: một buổi 1-1. Hana mở lịch ngay.",
+          "explain_vi": "Trấn an, rồi tạo hẳn một khung giờ cho câu hỏi. Đúng chất người dẫn dắt.",
           "next": "end"
         },
         {
           "text": "Sure, but maybe fewer questions now.",
           "score": 10,
-          "explain_vi": "Câu này khiến người mới ngại hỏi, và họ sẽ âm thầm mắc lỗi. Hãy khuyến khích họ.",
-          "better": "Of course! Questions are how you grow. Let's book a one-on-one tomorrow, just for questions.",
+          "explain_vi": "Hana sẽ ngừng hỏi, và ngừng hỏi là bắt đầu đoán. Đoán thì sinh bug.",
+          "better": "Of course! Questions are how you grow. Let's book a one-on-one tomorrow, so you have time just for questions.",
           "next": "end"
         },
         {
           "text": "Only on Tuesdays. Between 3 and 3:05.",
           "score": 2,
-          "explain_vi": "Hana ghi lại thật. Rồi hỏi: \"3:05 có tính không ạ?\" 😅",
+          "explain_vi": "Hana ghi lại thật. Em ấy sẽ đến đúng 3:00 với mười một câu hỏi. ⏱️",
+          "better": "Of course! Questions are how you grow. Let's book a one-on-one tomorrow, so you have time just for questions.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Great lunch. 🥢 Hana booked the one-on-one before you reached your desk. She attached a list. It has eleven questions. Number eleven is 'What is team bonding?' V answered for you: 'Bún chả.'",
-      "npcLine_vi": "Bữa trưa tuyệt vời. 🥢 Hana đặt lịch 1-1 trước cả khi bạn về tới bàn. Em ấy đính kèm một danh sách. Mười một câu hỏi. Câu mười một là \"Team bonding là gì?\". V trả lời giùm bạn: \"Bún chả.\"",
+      "npcLine": "Great lunch. 🥢 Hana booked the one-on-one before you reached your desk. She attached a list: eleven questions. Number eleven is 'What is team bonding?' V replied for you: 'Bún chả.'",
+      "npcLine_vi": "Bữa trưa tuyệt vời. 🥢 Hana đặt lịch 1-1 trước khi bạn kịp về tới bàn. Em ấy đính kèm một danh sách: mười một câu hỏi. Câu số mười một là \"Team bonding là gì?\" V trả lời hộ bạn: \"Bún chả.\"",
       "end": true
     }
   ]

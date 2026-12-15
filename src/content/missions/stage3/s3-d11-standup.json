@@ -4,8 +4,8 @@
   "day": 11,
   "kind": "main",
   "type": "conversation",
-  "title": "Daily stand-up: your update as a junior",
-  "title_vi": "Họp stand-up: báo cáo của một junior",
+  "title": "Stand-up: your PR, a red build and a flaky test",
+  "title_vi": "Stand-up: PR của bạn, build đỏ và một test chập chờn",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -18,136 +18,164 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Good morning, team! Stand-up time. Fifteen minutes, standing, no laptops. Jungkook, that includes your second laptop. Okay, you go first: yesterday, today, blockers?",
-      "npcLine_vi": "Chào buổi sáng cả team! Đến giờ stand-up. Mười lăm phút, đứng, không laptop. Jungkook, kể cả cái laptop thứ hai của cậu. Được rồi, bạn nói trước: hôm qua, hôm nay, vướng mắc?",
-      "guide_vi": "Stand-up chuẩn: hôm qua làm gì (quá khứ), hôm nay làm gì (will / going to), có blocker không. Ngắn gọn, cụ thể.",
+      "npcLine": "G'day, team! Stand-up. Fifteen minutes, standing, no laptops. Jungkook, that includes the laptop behind your back. You first, Junior Developer: yesterday, today, blockers?",
+      "npcLine_vi": "Chào cả team! Stand-up nào. Mười lăm phút, đứng, không laptop. Jungkook, kể cả cái laptop giấu sau lưng cậu. Bạn nói trước nhé, Junior Developer: hôm qua, hôm nay, vướng mắc?",
+      "guide_vi": "Daily stand-up chuẩn có ba ý: hôm qua làm gì (quá khứ), hôm nay làm gì (I'll...), có blocker không. Pending = đang chờ (ví dụ chờ review). 💬 \"PR\" = pull request, yêu cầu gộp code của bạn vào nhánh chính.",
       "choices": [
         {
-          "text": "Yesterday I finished the retry logic and opened a PR. Today I'll reply to RM's review comments and help Hana with her setup. No blockers.",
+          "text": "Yesterday I fixed the login validation and opened a PR. It's pending review. Today I'll reply to RM's comments. No blockers.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Chuẩn công thức: hôm qua (quá khứ), hôm nay (will), blocker. Ngắn và cụ thể.",
-          "next": "team"
+          "explain_vi": "Đủ ba ý, đúng thì: quá khứ cho hôm qua, \"I'll\" cho hôm nay. Dưới 20 giây. J-Hope gật gù với cái đồng hồ hình con kangaroo.",
+          "next": "interrupt"
         },
         {
-          "text": "Yesterday I worked. Today I'll work. No blockers.",
-          "score": 10,
-          "explain_vi": "Đúng cấu trúc nhưng không có thông tin gì. Cả team không biết bạn đang làm gì.",
-          "better": "Yesterday I finished the retry logic. Today I'll reply to RM's review comments. No blockers.",
-          "next": "team"
-        },
-        {
-          "text": "Can I go last? I haven't had coffee yet.",
-          "score": 4,
-          "explain_vi": "Ai cũng muốn cà phê 😄 nhưng stand-up không chờ ai cả.",
-          "better": "Yesterday I finished the retry logic. Today I'll reply to RM's comments. No blockers.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "team",
-      "npcLine": "Nice and short! Next: Jimin says his update is \"pixels\". Thank you, Jimin. Very detailed. Jungkook says the reports API is \"almost done\". Jungkook, it's been \"almost done\" since last Tuesday. Anything for them?",
-      "npcLine_vi": "Ngắn gọn, hay lắm! Tiếp theo: Jimin nói báo cáo của cậu ấy là \"pixel\". Cảm ơn Jimin. Rất chi tiết. Jungkook nói API báo cáo \"gần xong rồi\". Jungkook, nó \"gần xong\" từ thứ Ba tuần trước rồi. Bạn có gì cần hỏi họ không?",
-      "guide_vi": "Phản hồi đồng đội: nếu việc của bạn phụ thuộc vào họ, hỏi ngắn gọn và cụ thể, đừng phàn nàn.",
-      "choices": [
-        {
-          "text": "Jungkook, could you tell me when the API is ready? My next task depends on it, so even a rough time helps.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Lịch sự, nêu rõ lý do bạn cần biết, và không gây áp lực.",
-          "next": "ramble"
-        },
-        {
-          "text": "Jimin, could you look at my button PR after stand-up? It's only two lines, I promise.",
-          "score": 20,
+          "text": "Yesterday I opened my PR for the login form, but it's still pending. So the ticket might roll over to tomorrow.",
+          "score": 22,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Cũng tốt: nhờ việc cụ thể và hẹn sau stand-up, không làm buổi họp dài thêm.",
-          "next": "ramble"
+          "explain_vi": "Thật thà báo trước rằng ticket có thể chuyển sang ngày mai (roll over). Báo sớm luôn tốt hơn báo muộn.",
+          "next": "rollover"
         },
         {
-          "text": "Sorry, I wasn't listening. I was thinking about lunch.",
+          "text": "I did a lot of things. Coding, mostly. And some meetings.",
+          "score": 8,
+          "explain_vi": "\"Nhiều thứ\" không phải là cập nhật. Cả team không biết bạn làm gì, cũng không biết bạn có cần giúp không.",
+          "better": "Yesterday I fixed the login validation and opened a PR. It's pending review. Today I'll reply to RM's comments.",
+          "next": "interrupt"
+        },
+        {
+          "text": "Can I go last? My brain starts after the second coffee.",
           "score": 3,
-          "explain_vi": "Thành thật đấy 😅 nhưng stand-up là lúc lắng nghe đồng đội.",
-          "better": "Jungkook, could you tell me when the API is ready? My next task depends on it.",
+          "explain_vi": "Ai cũng cần cà phê, nhưng stand-up không chờ cà phê. Hãy nói ngắn gọn ba ý.",
+          "better": "Yesterday I fixed the login validation and opened a PR. Today I'll reply to RM's comments. No blockers.",
           "retry": true
         }
       ]
     },
     {
-      "id": "ramble",
-      "npcLine": "Good. Now Tomás is explaining a bug on the login page. In detail. With sound effects. It's minute nine. ...Hmm. Someone, help me.",
-      "npcLine_vi": "Tốt. Giờ Tomás đang giải thích một bug ở trang đăng nhập. Rất chi tiết. Có cả hiệu ứng âm thanh. Đã đến phút thứ chín. ...Hmm. Ai đó giúp mình với.",
-      "guide_vi": "\"Let's take it offline\" = bàn riêng sau buổi họp. Cách lịch sự để cắt một chủ đề quá dài trong stand-up.",
+      "id": "rollover",
+      "npcLine": "Rolling over is fine, mate, as long as we know why. Tickets roll over here more often than Jungkook's coffee cups. What's it waiting on?",
+      "npcLine_vi": "Chuyển sang ngày mai cũng được, miễn là biết lý do. Ở đây ticket bị chuyển ngày còn nhiều hơn số cốc cà phê của Jungkook. Nó đang chờ cái gì?",
+      "guide_vi": "Khi ticket bị roll over, hãy nói rõ nó đang chờ ai / chờ gì, và bạn sẽ làm gì để gỡ.",
       "choices": [
         {
-          "text": "Tomás, that sounds important. Could we take it offline after stand-up? I can stay and look at it with you.",
+          "text": "It's waiting on RM's review. He left comments last night, so I'll fix them this morning and ask him for a second look.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nói rõ đang chờ ai và bạn sẽ chủ động làm gì. Ticket không còn \"nằm im\" nữa.",
+          "next": "interrupt"
+        },
+        {
+          "text": "I don't know. It's just waiting.",
+          "score": 8,
+          "explain_vi": "Ticket không tự chờ được. Hãy nói nó chờ ai và bạn sẽ làm gì.",
+          "better": "It's waiting on RM's review. I'll fix his comments this morning and ask him for a second look.",
+          "next": "interrupt"
+        }
+      ]
+    },
+    {
+      "id": "interrupt",
+      "npcLine": "The door opens. Daniel from DevOps leans in: \"Sorry, quick one. Whose branch is 'fix-login-final-FINAL-v2'? CI is red on it.\" Everyone slowly turns to look at you.",
+      "npcLine_vi": "Cửa mở. Daniel bên DevOps ló đầu vào: \"Xin lỗi, hỏi nhanh. Nhánh 'fix-login-final-FINAL-v2' là của ai? CI đang báo đỏ.\" Cả phòng từ từ quay sang nhìn bạn.",
+      "guide_vi": "Bị ngắt giữa stand-up: nhận phần của mình, nhưng đừng sửa lỗi ngay trong buổi họp. 💬 \"CI is red\" = hệ thống build/test tự động báo lỗi. 💬 \"take this offline\" = nói riêng sau buổi họp. 💬 \"ping\" = nhắn nhanh cho ai đó.",
+      "choices": [
+        {
+          "text": "That's mine, sorry! Can we take this offline? I'll check the CI logs right after stand-up and ping you.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Lịch sự: công nhận vấn đề quan trọng, đề nghị bàn sau, và còn đề nghị giúp.",
-          "next": "carry"
+          "explain_vi": "Nhận trách nhiệm, không biến stand-up thành buổi debug, và hẹn thời gian cụ thể. Daniel giơ ngón cái.",
+          "next": "after"
         },
         {
-          "text": "Tomás, please stop talking.",
-          "score": 10,
-          "explain_vi": "Đúng mục đích nhưng nghe khá gắt. Hãy đề nghị bàn sau thay vì bảo người ta dừng.",
-          "better": "Tomás, could we take it offline after stand-up?",
-          "next": "carry"
+          "text": "It's mine. Is it blocking anyone right now? If yes, I'll revert my last commit first.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Hỏi ngay về ảnh hưởng tới người khác: đúng tư duy làm việc nhóm.",
+          "next": "after"
         },
         {
-          "text": "Wow, tell us more! What sound does the bug make?",
-          "score": 3,
-          "explain_vi": "Vui đấy, nhưng stand-up sẽ thành 45 phút. 😅",
-          "better": "Tomás, that sounds important. Could we take it offline after stand-up?",
+          "text": "Hmm. It works on my machine, though.",
+          "score": 8,
+          "explain_vi": "Câu kinh điển của dân IT, nhưng máy của bạn không phải là CI. Hãy nhận và hẹn kiểm tra.",
+          "better": "That's mine, sorry! I'll check the CI logs right after stand-up and ping you.",
+          "next": "machine"
+        },
+        {
+          "text": "Not mine. Probably Jungkook's. He names everything 'final'.",
+          "score": 2,
+          "explain_vi": "Tên nhánh có tên bạn trên đó. Jungkook đang nhìn bạn, tay cầm cốc cà phê thứ ba. 😐",
+          "better": "That's mine, sorry! I'll check the CI logs right after stand-up and ping you.",
           "retry": true
         }
       ]
     },
     {
-      "id": "carry",
-      "npcLine": "Thank you! Last thing: your ticket from last sprint, the date picker. Is it still pending, or should we roll it over to this sprint?",
-      "npcLine_vi": "Cảm ơn! Việc cuối: ticket của bạn từ sprint trước, cái chọn ngày. Nó vẫn đang chờ xử lý, hay mình chuyển nó sang sprint này?",
-      "guide_vi": "Pending = đang chờ, chưa xong. Roll over = chuyển (việc chưa xong) sang sprint sau. Trả lời rõ tình trạng + thời gian cần.",
+      "id": "machine",
+      "npcLine": "Daniel, very calmly: \"Everything works on someone's machine. CI is nobody's machine. That's the point of CI.\" J-Hope tries not to laugh and fails.",
+      "npcLine_vi": "Daniel nói rất bình tĩnh: \"Cái gì cũng chạy được trên máy của ai đó. CI không phải máy của ai cả. Đó chính là mục đích của CI.\" J-Hope cố nhịn cười và thất bại.",
+      "guide_vi": "💬 \"It works on my machine\" = \"máy em chạy được mà\", câu đùa nổi tiếng nhất ngành phần mềm. Nói xong thì nên kiểm tra thật.",
       "choices": [
         {
-          "text": "Let's roll it over. It's about half done, and I need one more day. I'll finish it after the review comments.",
+          "text": "Fair point. I'll check the CI logs right after stand-up and ping you with what I find.",
+          "score": 22,
+          "explain_vi": "Nhận góp ý nhẹ nhàng và đưa ra hành động cụ thể.",
+          "next": "after"
+        },
+        {
+          "text": "Maybe CI is broken, then.",
+          "score": 8,
+          "explain_vi": "Có thể, nhưng hãy kiểm tra trước khi đổ lỗi cho công cụ.",
+          "better": "Fair point. I'll check the CI logs right after stand-up and ping you.",
+          "next": "after"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "npcLine": "Daniel checks his phone. \"Oh. Never mind. It's the flaky date test again. It fails every eleventh run. Not you.\" He leaves. J-Hope: \"Right! Anything blocking you, or anyone you're waiting on?\"",
+      "npcLine_vi": "Daniel xem điện thoại. \"Ồ. Thôi bỏ đi. Lại là cái test ngày tháng chập chờn. Cứ mười một lần chạy thì nó hỏng một lần. Không phải tại bạn.\" Anh ấy đi ra. J-Hope: \"Được rồi! Có gì đang chặn bạn, hay bạn đang chờ ai không?\"",
+      "guide_vi": "💬 \"Flaky test\" = test lúc đỗ lúc trượt dù code không đổi. Tình huống bất ngờ: lỗi không phải của bạn! Giờ quay lại câu hỏi blocker.",
+      "choices": [
+        {
+          "text": "Just RM's review. I'll ping him after stand-up. And I'm happy to look at that flaky test later, if it helps.",
           "score": 25,
           "rep": {
-            "team": 2,
-            "boss": 1
+            "team": 2
           },
-          "explain_vi": "Rõ ràng: tình trạng (một nửa), thời gian cần (một ngày), và thứ tự ưu tiên.",
+          "explain_vi": "Trả lời blocker rõ ràng, lại còn chủ động đề nghị giúp sửa test chập chờn. Cả team thích bạn hơn hẳn.",
           "next": "end"
         },
         {
-          "text": "I forgot about it. Maybe someone else can take it?",
-          "score": 12,
-          "explain_vi": "Thành thật, nhưng hãy kiểm tra tình trạng trước khi đẩy việc cho người khác.",
-          "better": "Let's roll it over. It's about half done, and I need one more day.",
+          "text": "No blockers. Just RM's review, but I'll ping him after this.",
+          "score": 22,
+          "explain_vi": "Ngắn gọn và chủ động.",
           "next": "end"
         },
         {
-          "text": "What date picker?",
-          "score": 3,
-          "explain_vi": "J-Hope sẽ lo lắng đấy 😅 Hãy nắm rõ việc của mình.",
-          "better": "It's still pending. Let's roll it over. I need one more day.",
-          "retry": true
+          "text": "Phew. So it wasn't me. Great.",
+          "score": 10,
+          "explain_vi": "Nhẹ nhõm là dễ hiểu, nhưng J-Hope hỏi về blocker. Hãy trả lời câu hỏi.",
+          "better": "Just RM's review. I'll ping him after stand-up.",
+          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Roll over, one more day. Perfect. Stand-up done in twelve minutes! New record. ...The old record was forty-seven minutes. We don't talk about that day.",
-      "npcLine_vi": "Chuyển sang, thêm một ngày. Hoàn hảo. Stand-up xong trong mười hai phút! Kỷ lục mới. ...Kỷ lục cũ là bốn mươi bảy phút. Tụi mình không nhắc đến ngày đó.",
-      "guide_vi": "Stand-up tốt: cập nhật ngắn, lắng nghe đồng đội, chuyển chủ đề dài ra ngoài, và nắm rõ việc của mình.",
+      "npcLine": "J-Hope stops the kangaroo timer. \"Nine minutes! Personal best. And our first red build of the day wasn't even real. Hope is my strategy, and today hope is winning.\"",
+      "npcLine_vi": "J-Hope bấm dừng đồng hồ kangaroo. \"Chín phút! Kỷ lục cá nhân. Và cái build đỏ đầu tiên trong ngày thậm chí còn không phải thật. Hy vọng là chiến lược của tôi, và hôm nay hy vọng đang thắng.\"",
+      "guide_vi": "Stand-up gọn: báo cáo rõ, nhận việc khi bị hỏi, và không biến buổi họp thành buổi sửa lỗi.",
       "end": true
     }
   ]

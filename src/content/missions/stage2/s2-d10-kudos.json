@@ -5,99 +5,69 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Help Hana write kudos",
-  "title_vi": "Giúp Hana viết lời cảm ơn (kudos)",
+  "title": "Help Hana write kudos for Jimin",
+  "title_vi": "Giúp Hana viết lời khen cho Jimin",
   "npc": "hana",
   "location": "open_space",
   "vocab": [
-    "thank-you-note"
+    "thank-you-note",
+    "kudos"
   ],
   "xp": 15,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hi!! 👋 question: there's a kudos board for the end of the sprint. i want to thank Jimin for helping me with CSS. what should i write?",
-      "npcLine_vi": "chào!! 👋 câu hỏi: có một bảng kudos cho cuối sprint. em muốn cảm ơn anh Jimin vì đã giúp em làm CSS. em nên viết gì ạ?",
-      "guide_vi": "Kudos = lời khen, cảm ơn công khai. Một thank-you note (lời cảm ơn) hay: nêu cụ thể người đó đã làm gì.",
+      "npcLine": "hiii 🙋‍♀️ question 1 of today: i want to post kudos for Jimin in #kudos. he helped me with CSS for 2 hours! my draft: \"thanks Jimin you are good\". is it ok?",
+      "npcLine_vi": "chàooo 🙋‍♀️ câu hỏi số 1 hôm nay: em muốn đăng lời khen Jimin trong kênh #kudos. Anh ấy giúp em CSS suốt 2 tiếng! Bản nháp của em: \"thanks Jimin you are good\". Được không ạ?",
+      "guide_vi": "💬 \"kudos\" = lời khen, ghi nhận công khai (nhiều công ty có kênh #kudos). Thank-you note = lời cảm ơn. Lời khen tốt phải cụ thể: người đó đã làm gì, và nó giúp bạn thế nào.",
       "choices": [
         {
-          "text": "Great idea! Try something specific, like: \"Thanks, Jimin, for helping me fix the CSS layout. I learned a lot!\"",
+          "text": "nice idea! 😊 make it specific: what did he help with, and what changed for you? specific kudos feel much better",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Cụ thể, chân thành. Jimin sẽ rất cảm động.",
-          "next": "more"
+          "explain_vi": "Khen ý tưởng, rồi hướng dẫn bằng hai câu hỏi cụ thể. Hana tự viết được.",
+          "next": "draft"
         },
         {
-          "text": "Just write \"thanks\".",
+          "text": "it's fine, post it",
           "score": 10,
-          "explain_vi": "Ngắn quá, thiếu cụ thể. Kudos hay là kudos nói rõ lý do.",
-          "better": "Try something specific, like: \"Thanks, Jimin, for helping me fix the CSS layout.\"",
-          "next": "short"
+          "explain_vi": "Được, nhưng \"you are good\" hơi chung chung cho 2 tiếng giúp đỡ.",
+          "better": "nice idea! make it specific: what did he help with, and what changed for you?",
+          "next": "draft"
+        }
+      ]
+    },
+    {
+      "id": "draft",
+      "npcLine": "ok new draft ✍️ \"Thanks Jimin for 2 hours of help with my CSS. My login page is now perfect.\" but Jimin says nothing is perfect. what word do designers like?",
+      "npcLine_vi": "ok bản nháp mới ✍️ \"Cảm ơn anh Jimin đã giúp em CSS suốt 2 tiếng. Trang đăng nhập của em giờ hoàn hảo rồi.\" nhưng anh Jimin nói không gì hoàn hảo cả. Designer thích từ nào ạ?",
+      "guide_vi": "💬 \"pixel-perfect\" = chính xác tới từng pixel, đúng y bản thiết kế. Lời khen yêu thích của mọi designer và frontend dev.",
+      "choices": [
+        {
+          "text": "try \"pixel-perfect\"! 😄 like: \"Thanks Jimin for 2 hours of CSS help. My login page is now pixel-perfect, and I learned flexbox!\"",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Gợi ý đúng từ, kèm câu mẫu cụ thể có cả điều Hana học được. Lời khen hoàn chỉnh.",
+          "next": "end"
         },
         {
-          "text": "Kudos boards are silly.",
-          "score": 3,
-          "explain_vi": "Hana buồn rồi. 😢 Cảm ơn đồng nghiệp là điều tốt.",
-          "better": "Great idea! Try: \"Thanks, Jimin, for helping me fix the CSS layout.\"",
+          "text": "just say \"very very perfect\"",
+          "score": 6,
+          "explain_vi": "Jimin sẽ đo xem \"very very\" là bao nhiêu pixel. 😄 Thử từ \"pixel-perfect\".",
+          "better": "try \"pixel-perfect\"! like: \"My login page is now pixel-perfect, and I learned flexbox!\"",
           "retry": true
         }
       ]
     },
     {
-      "id": "short",
-      "npcLine": "only \"thanks\"? 🤔 it feels a bit... small. Jimin spent 2 hours with me!",
-      "npcLine_vi": "chỉ \"thanks\" thôi ạ? 🤔 em thấy hơi... nhỏ. anh Jimin dành cả 2 tiếng với em mà!",
-      "choices": [
-        {
-          "text": "You're right! Write what he did, like \"Thanks, Jimin, for spending 2 hours on my CSS bug.\"",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Đã cụ thể hơn nhiều. Tốt!",
-          "next": "more"
-        },
-        {
-          "text": "Add three emojis, then.",
-          "score": 8,
-          "explain_vi": "Emoji vui, nhưng không thay được lời cảm ơn cụ thể.",
-          "better": "Write what he did, like \"Thanks, Jimin, for spending 2 hours on my CSS bug.\"",
-          "next": "more"
-        }
-      ]
-    },
-    {
-      "id": "more",
-      "npcLine": "love it!! ✨ question 2: should i give kudos to someone else too? i have 3 stickers.",
-      "npcLine_vi": "thích quá!! ✨ câu 2: em có nên tặng kudos cho ai khác nữa không ạ? em có 3 sticker.",
-      "guide_vi": "Nghĩ tới người đã giúp cả nhóm trong sprint.",
-      "choices": [
-        {
-          "text": "Maybe give one to Suga too. He helped everyone during the incident.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Ghi nhận người làm việc thầm lặng. Rất tinh tế.",
-          "next": "end"
-        },
-        {
-          "text": "Keep them for yourself.",
-          "score": 8,
-          "explain_vi": "Sticker kudos là để tặng mà! 😄",
-          "better": "Maybe give one to Suga too. He helped everyone during the incident.",
-          "next": "end"
-        }
-      ]
-    },
-    {
       "id": "end",
-      "npcLine": "done!! ✨ one for Jimin, one for Suga, and one for you, for answering all my questions. that's 11 questions this week. ...ok, 12. i just thought of another one.",
-      "npcLine_vi": "xong!! ✨ một cho anh Jimin, một cho anh Suga, và một cho anh/chị, vì đã trả lời hết câu hỏi của em. tuần này là 11 câu. ...à, 12. em vừa nghĩ ra thêm một câu.",
-      "guide_vi": "Kudos tốt: cụ thể người đó đã làm gì và nó giúp bạn thế nào.",
+      "npcLine": "posted! 🎉 Jimin reacted in 3 seconds. then he edited his Slack status to: \"pixel-perfect (officially)\". he's been smiling for 20 minutes. question 2: is that normal?",
+      "npcLine_vi": "đăng rồi! 🎉 anh Jimin thả reaction sau 3 giây. Rồi anh ấy đổi trạng thái Slack thành: \"pixel-perfect (chính thức)\". Anh ấy cười suốt 20 phút rồi. Câu hỏi số 2: như vậy có bình thường không ạ?",
       "end": true
     }
   ]

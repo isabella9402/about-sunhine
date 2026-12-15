@@ -18,9 +18,9 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, legends! 🌞 Big one today: our new Tech Lead's first stand-up, and Mara's new project kicks off at ten. You go first. Yesterday, today, blockers. No pressure. Well, a bit of pressure.",
-      "npcLine_vi": "Chào buổi sáng các huyền thoại! 🌞 Hôm nay quan trọng: stand-up đầu tiên của Tech Lead mới, và dự án mới của Mara khởi động lúc mười giờ. Bạn nói trước nhé. Hôm qua, hôm nay, vướng mắc. Không áp lực đâu. À, hơi áp lực một chút.",
-      "guide_vi": "Lên Tech Lead, stand-up vẫn là ba ý: Yesterday / Today / Blockers. Blocker nên nói rõ cần ai giúp và bạn sẽ làm gì với nó.",
+      "npcLine": "Morning, legends! 🌞 Big one today: our new Tech Lead's first stand-up, and Mara's kickoff is at ten. You go first. Yesterday, today, blockers. No pressure. Well, a bit. Jungkook is on his second cà phê sữa đá already.",
+      "npcLine_vi": "Chào buổi sáng các huyền thoại! 🌞 Hôm nay quan trọng: stand-up đầu tiên của Tech Lead mới, và kickoff với Mara lúc mười giờ. Bạn nói trước nhé. Hôm qua, hôm nay, vướng mắc. Không áp lực đâu. À, hơi hơi. Jungkook đang uống ly cà phê sữa đá thứ hai rồi.",
+      "guide_vi": "Lên Tech Lead, stand-up vẫn là ba ý: Yesterday / Today / Blockers. Blocker nên nói rõ cần ai giúp. 💬 \"Blocker\" = việc đang chặn bạn, không tự gỡ được.",
       "choices": [
         {
           "text": "Morning! Yesterday I read Mara's brief and drafted the kickoff agenda. Today I'm running the kickoff at ten. One blocker: I still don't have the budget numbers from Copter.",
@@ -34,7 +34,7 @@
         {
           "text": "Yesterday I prepared the kickoff. Today I want to hit the ground running, so bear with me if my calendar looks chaotic. No blockers yet.",
           "score": 22,
-          "explain_vi": "Tốt: báo trước cho team biết hôm nay bạn sẽ bận. \"Hit the ground running\" = bắt tay vào việc ngay và hiệu quả.",
+          "explain_vi": "Báo trước cho team biết hôm nay bạn sẽ bận. \"Hit the ground running\" = bắt tay vào việc ngay và hiệu quả.",
           "next": "jungkook"
         },
         {
@@ -47,15 +47,16 @@
         {
           "text": "Yesterday I was a developer. Today I'm a leader. Blockers: other people.",
           "score": 2,
-          "explain_vi": "J-Hope cười, rồi chờ câu trả lời thật. Và \"other people\" là cả team đang ngồi trước mặt bạn đấy. 😅",
+          "explain_vi": "J-Hope cười, rồi chờ câu trả lời thật. Và \"other people\" là cả team đang đứng trước mặt bạn đấy. 😅",
+          "better": "Yesterday I drafted the kickoff agenda. Today I'm running the kickoff at ten. Blocker: I still need the budget numbers from Copter.",
           "retry": true
         }
       ]
     },
     {
       "id": "jungkook",
-      "npcLine": "Love it. Jungkook next: 'Yesterday, the login refactor. Today, the same refactor. Blocker: I'm not sure what the new project needs from me, so I'm just... refactoring harder.' He looks at you. Hopefully.",
-      "npcLine_vi": "Tuyệt. Tiếp theo Jungkook: \"Hôm qua, refactor phần đăng nhập. Hôm nay, vẫn refactor đó. Vướng mắc: em không rõ dự án mới cần gì ở em, nên em cứ... refactor mạnh hơn.\" Cậu ấy nhìn bạn. Đầy hy vọng.",
+      "npcLine": "Love it. Jungkook: 'Yesterday, the login refactor. Today, the same refactor. Blocker: I don't know what the new project needs from me, so I'm just... refactoring harder.' He looks at you over his cup. Hopefully.",
+      "npcLine_vi": "Tuyệt. Jungkook: \"Hôm qua, refactor phần đăng nhập. Hôm nay, vẫn refactor đó. Vướng mắc: em không rõ dự án mới cần gì ở em, nên em cứ... refactor mạnh hơn.\" Cậu ấy nhìn bạn qua miệng ly. Đầy hy vọng.",
       "guide_vi": "Set expectations = nói rõ kỳ vọng. Khi thành viên chưa rõ vai trò, hãy nói khi nào họ sẽ biết, và tạm thời nên làm gì.",
       "choices": [
         {
@@ -64,7 +65,7 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Thừa nhận khoảng trống, hẹn thời điểm cụ thể, và cho việc làm tạm thời. Jungkook thôi \"refactor mạnh hơn\".",
+          "explain_vi": "Thừa nhận khoảng trống, hẹn thời điểm cụ thể, cho việc làm tạm thời. Jungkook thôi \"refactor mạnh hơn\".",
           "next": "interrupt"
         },
         {
@@ -78,76 +79,76 @@
           "text": "Refactoring harder is a valid strategy. Keep going forever.",
           "score": 3,
           "explain_vi": "Jungkook sẽ làm thật đấy. Đến tháng Ba vẫn refactor. Hãy cho cậu ấy một mốc rõ ràng.",
+          "better": "I'll set expectations at the kickoff: goals, roles and who owns what. You'll know your part by lunch.",
           "retry": true
         }
       ]
     },
     {
       "id": "interrupt",
-      "npcLine": "Oh no. 🚨 Copter just opened the door: 'P'Bank asks if the new project can be finished by Friday. He's smiling. I can't tell if he's joking.' Everyone is looking at you, boss.",
-      "npcLine_vi": "Ôi không. 🚨 Copter vừa mở cửa: \"P'Bank hỏi dự án mới có xong được trước thứ Sáu không. Anh ấy đang cười. Mình không biết anh ấy có đùa không.\" Cả phòng đang nhìn bạn, sếp ạ.",
-      "guide_vi": "Bear with me/us = xin chờ một chút. Gặp yêu cầu bất ngờ trong stand-up: không hứa bừa, không từ chối cộc lốc. Hỏi lại cho rõ, hoặc hẹn câu trả lời có thời hạn.",
+      "npcLine": "Knock knock. 🚪 Copter, slightly out of breath: 'Sorry! Mara's CEO wants to join the kickoff, but he flies to Singapore at noon. So it's moved to 9:30. That's in twenty minutes. P'Bank is joining too. He's already ironing his tie. Mentally.'",
+      "npcLine_vi": "Cốc cốc. 🚪 Copter, hơi thở hổn hển: \"Xin lỗi! CEO bên Mara muốn dự kickoff, nhưng trưa nay anh ấy bay đi Singapore. Nên dời lên 9 giờ 30. Tức là còn hai mươi phút. P'Bank cũng dự. Anh ấy đang là cà vạt rồi. Trong đầu.\"",
+      "guide_vi": "Lịch họp bị dời gấp là chuyện thường ngày. Tech Lead cần: kết thúc stand-up gọn, chuyển phần còn lại sang chat, và ưu tiên chuẩn bị. 💬 \"Take it offline\" = bàn riêng sau, không bàn ở đây.",
       "choices": [
         {
-          "text": "Thanks, Copter! Please tell P'Bank: not this Friday, but he'll get a realistic roadmap from me by five today. Bear with us until then.",
+          "text": "Thanks, Copter, we'll be there at 9:30. Team, let's wrap up: everyone else, post your update in Slack. Jungkook and V, could you join me for the kickoff?",
           "score": 25,
           "rep": {
+            "team": 1,
             "boss": 1
           },
-          "explain_vi": "Lịch sự, rõ ràng, có mốc thời gian. Không hứa bừa với CEO, cũng không làm Copter khó xử.",
+          "explain_vi": "Phản ứng nhanh, không bỏ rơi team, và kéo đúng người vào cuộc họp. Copter gật đầu, rồi ghi chép.",
           "next": "end"
         },
         {
-          "text": "Copter, could you check one thing first? Does P'Bank mean the whole project, or just a first demo?",
+          "text": "Copter, quick check first: does their CEO want the whole agenda, or just the goal and the timeline? I'd like to plan for his fifteen minutes.",
           "score": 22,
-          "explain_vi": "Hỏi lại phạm vi trước khi trả lời. \"Xong\" của CEO nhiều khi chỉ là \"cho tôi xem cái gì đó\".",
+          "explain_vi": "Hỏi lại người quan trọng cần gì để chuẩn bị đúng trọng tâm. Rất chín chắn.",
           "next": "clarify"
         },
         {
-          "text": "Sure, Friday. Why not?",
+          "text": "Okay, but let's finish stand-up properly first. Everyone still gets two minutes.",
           "score": 8,
-          "rep": {
-            "team": -1
-          },
-          "explain_vi": "Hứa một dự án mười tuần trong bốn ngày. Team của bạn vừa đồng loạt tái mặt.",
-          "better": "Please tell P'Bank: not this Friday, but he'll get a realistic roadmap from me by five today.",
+          "explain_vi": "Quy trình quan trọng, nhưng còn hai mươi phút trước khi CEO khách tới. Chuyển phần còn lại sang chat.",
+          "better": "Thanks, Copter, we'll be there at 9:30. Team, let's wrap up: everyone else, post your update in Slack.",
           "next": "end"
         },
         {
-          "text": "*hides behind J-Hope*",
+          "text": "Can we move it back to ten? I'm not ready.",
           "score": 2,
-          "explain_vi": "J-Hope rất gầy. Bạn vẫn lộ ra. Copter vẫn đang chờ. 🙈",
+          "explain_vi": "Người kia đang ra sân bay. Bạn không dời được máy bay đâu. ✈️",
+          "better": "Thanks, Copter, we'll be there at 9:30. Team, let's wrap up and post the rest of our updates in Slack.",
           "retry": true
         }
       ]
     },
     {
       "id": "clarify",
-      "npcLine": "Copter checks. Copter always checks. 'He says: \"Whatever Mara sees first.\" He also says he was half joking. He wouldn't tell me which half.'",
-      "npcLine_vi": "Copter đi hỏi. Copter lúc nào cũng hỏi lại. \"Anh ấy nói: 'Cái gì Mara được xem đầu tiên.' Anh ấy còn nói mình đùa một nửa. Nhưng không chịu nói là nửa nào.\"",
+      "npcLine": "Copter checks. Copter always checks. 'He wants three things: the goal, the launch date, and who to blame. His words. P'Bank said to say \"who's accountable\" instead. P'Bank is learning.'",
+      "npcLine_vi": "Copter đi hỏi. Copter lúc nào cũng hỏi lại. \"Anh ấy muốn ba thứ: mục tiêu, ngày ra mắt, và đổ lỗi cho ai. Nguyên văn đấy. P'Bank bảo mình nói là 'ai chịu trách nhiệm' thôi. P'Bank đang học hỏi.\"",
       "choices": [
         {
-          "text": "Then a clickable prototype by Friday is realistic. The full project needs a proper roadmap, and I'll send it to P'Bank by five today.",
+          "text": "Then I'll open with those three: the north star, the March pilot date, and me as the accountable person. Team, please post the rest of your updates in Slack.",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Biến yêu cầu mơ hồ thành thứ làm được (prototype), và hẹn roadmap cho phần còn lại. Khéo léo.",
+          "explain_vi": "Trả đúng ba điều CEO cần, nhận trách nhiệm, và giải tán stand-up gọn gàng.",
           "next": "end"
         },
         {
-          "text": "Okay, we'll try.",
+          "text": "Okay, I'll try to cover that.",
           "score": 10,
-          "explain_vi": "\"Thử\" cái gì? Hãy nói rõ cái gì xong được trước thứ Sáu và cái gì cần roadmap.",
-          "better": "Then a clickable prototype by Friday is realistic. I'll send P'Bank the full roadmap by five today.",
+          "explain_vi": "\"Try\" chưa đủ. Hãy nói rõ bạn sẽ mở đầu bằng gì.",
+          "better": "Then I'll open with the goal, the March pilot date, and me as the accountable person.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Fourteen minutes, one CEO handled, zero panic. 🏆 That's how you hit the ground running. Copter left a cookie on your notebook. It's labelled 'Friday?'. Hope is my strategy. Roadmaps are yours now.",
-      "npcLine_vi": "Mười bốn phút, xử lý xong một CEO, không hoảng loạn. 🏆 Đó mới là bắt tay vào việc ngay. Copter để lại một chiếc bánh quy trên sổ của bạn. Có dán nhãn \"Thứ Sáu?\". Hy vọng là chiến lược của tôi. Còn roadmap giờ là của bạn.",
+      "npcLine": "Eleven minutes. A stand-up that actually stood up. 🏆 Copter left a cookie on your notebook, labelled '9:30'. Jungkook is already in the meeting room. He brought a third coffee. For you. Probably.",
+      "npcLine_vi": "Mười một phút. Một buổi stand-up đúng nghĩa đứng. 🏆 Copter để lại một chiếc bánh quy trên sổ của bạn, dán nhãn \"9:30\". Jungkook đã vào phòng họp trước. Cậu ấy mang theo ly cà phê thứ ba. Cho bạn. Chắc vậy.",
       "end": true
     }
   ]

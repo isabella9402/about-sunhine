@@ -11,82 +11,113 @@
   "vocab": [
     "a-lot-on-my-plate",
     "circle-back",
-    "go-off-on-a-tangent"
+    "go-off-on-a-tangent",
+    "rubber-duck-debugging"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, team! 🌞 Big day: our new Senior Developer presents a design at ten. Yesterday, today, blockers. You go first, and keep it short. I know you've got a lot on your plate.",
-      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Hôm nay là ngày lớn: Senior Developer mới của chúng ta trình bày thiết kế lúc mười giờ. Hôm qua, hôm nay, vướng mắc. Bạn nói trước nhé, và ngắn thôi. Mình biết bạn đang có cả núi việc.",
-      "guide_vi": "Stand-up lên Senior vẫn là ba ý: Yesterday / Today / Blockers. Nêu blocker cụ thể và cần ai giúp. \"A lot on my plate\" = có nhiều việc phải lo.",
+      "npcLine": "Morning, team! 🌞 Big day: our brand-new Senior presents a design at ten. Yesterday, today, blockers. You go first, and keep it short. I know you've got a lot on your plate. I can see the plate. It's your laptop.",
+      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Hôm nay là ngày lớn: Senior mới toanh của chúng ta trình bày thiết kế lúc mười giờ. Hôm qua, hôm nay, vướng mắc. Bạn nói trước nhé, và ngắn thôi. Mình biết bạn đang có cả núi việc. Mình thấy cái \"núi\" đó rồi. Chính là cái laptop của bạn.",
+      "guide_vi": "Stand-up lên Senior vẫn là ba ý: Yesterday / Today / Blockers. Blocker phải cụ thể và nói rõ cần ai giúp. 💬 \"A lot on my plate\" = có nhiều việc phải lo (nghĩa đen: đĩa đầy thức ăn).",
       "choices": [
         {
-          "text": "Morning! Yesterday I finished the design doc for the report workers. Today I'm presenting it at ten, then starting the cost estimate. One blocker: I still need Daniel's cloud pricing sheet.",
+          "text": "Morning! Yesterday I finished the design doc for the report workers. Today I'm presenting it at ten. One blocker: I still need Daniel's cloud pricing sheet for the cost slide.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đủ ba phần, đúng thì, và blocker có tên người cần giúp. Một bản cập nhật của Senior thực thụ.",
+          "explain_vi": "Đủ ba phần, đúng thì, và blocker có tên người cần giúp. Daniel giơ ngón cái: \"Gửi trong năm phút.\"",
           "next": "v"
         },
         {
-          "text": "Yesterday I wrote the design doc. Today I'm presenting it. No blockers, but I have a lot on my plate, so I may be slow with code reviews today.",
+          "text": "Design doc done, presenting at ten. Heads-up: I have a lot on my plate today, so my code reviews may be slow until this afternoon.",
           "score": 22,
-          "explain_vi": "Cũng rất tốt: báo trước cho team biết hôm nay bạn sẽ chậm review code. Quản lý kỳ vọng sớm là kỹ năng của Senior.",
-          "next": "v"
+          "explain_vi": "Báo trước cho team là hôm nay bạn review code chậm: quản lý kỳ vọng sớm là kỹ năng của Senior.",
+          "next": "slow"
         },
         {
-          "text": "Design stuff. Yesterday and today.",
+          "text": "Design stuff. Yesterday and today. Same as always.",
           "score": 8,
-          "explain_vi": "Quá chung chung. Hãy nói rõ hôm qua xong gì, hôm nay làm gì.",
-          "better": "Yesterday I finished the design doc. Today I'm presenting it at ten. No blockers.",
+          "explain_vi": "Quá chung chung. Hôm qua xong gì? Hôm nay làm gì? Có cần ai giúp không?",
+          "better": "Yesterday I finished the design doc. Today I'm presenting it at ten. One blocker: I need Daniel's pricing sheet.",
           "next": "v"
         },
         {
           "text": "Yesterday I became a Senior. Today I'm supervising.",
           "score": 2,
-          "explain_vi": "J-Hope cười. Rồi J-Hope chờ câu trả lời thật. Senior vẫn phải làm việc nhé. 😄",
+          "explain_vi": "J-Hope cười. Rồi J-Hope chờ câu trả lời thật. Lên Senior vẫn phải làm việc nhé. 😄",
           "retry": true
         }
       ]
     },
     {
-      "id": "v",
-      "npcLine": "Noted. 👌 Next, V: 'Kevin is back.' Kevin is the login bug. V names every bug. V says Kevin now only appears on Tuesdays. Today is Tuesday. Anything to add?",
-      "npcLine_vi": "Đã ghi. 👌 Tiếp theo, V: \"Kevin quay lại rồi.\" Kevin là con bug đăng nhập. V đặt tên cho mọi con bug. V nói Kevin giờ chỉ xuất hiện vào thứ Ba. Hôm nay là thứ Ba. Bạn muốn nói thêm gì không?",
-      "guide_vi": "Phản hồi đồng nghiệp trong stand-up: đề nghị giúp cụ thể, ngắn gọn, hẹn làm sau buổi họp.",
+      "id": "slow",
+      "npcLine": "Appreciated. Jimin immediately unmutes: 'So my PR waits until after lunch?' He has the face of a man whose pixels are waiting. Anything for him?",
+      "npcLine_vi": "Cảm ơn đã báo trước. Jimin lập tức bật mic: \"Vậy PR của mình phải chờ tới sau bữa trưa à?\" Mặt cậu ấy như người có cả đàn pixel đang xếp hàng chờ. Bạn có gì cho cậu ấy không?",
+      "guide_vi": "Khi bận, đừng chỉ nói \"chờ đi\". Đưa ra giờ cụ thể, hoặc gợi ý người khác review thay.",
       "choices": [
         {
-          "text": "Kevin again? V, I touched the login code last week. Can we pair for twenty minutes after stand-up? Let's catch him today.",
+          "text": "Sorry, Jimin! I'll review it at one. If it's urgent, Jungkook knows that component well. Could you take a look, Jungkook?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Nhận phần liên quan đến mình và đề nghị cùng xử lý ngay sau buổi họp. V vui đến mức đặt tên cho bạn luôn.",
+          "explain_vi": "Có giờ cụ thể và có phương án thay thế. Jungkook giơ cốc cà phê thay cho câu \"ok\".",
+          "next": "v"
+        },
+        {
+          "text": "Yes, after lunch. Sorry.",
+          "score": 10,
+          "explain_vi": "Thật thà nhưng chưa giúp được gì. Thêm giờ cụ thể hoặc người review thay.",
+          "better": "Sorry, Jimin! I'll review it at one. If it's urgent, could Jungkook take a look?",
+          "next": "v"
+        }
+      ]
+    },
+    {
+      "id": "v",
+      "npcLine": "Noted. 👌 Next, V: 'Kevin is back.' Kevin is the login test. It fails one run in five in CI, but passes locally. Jungkook says, 'Works on my machine.' V says, 'Then ship your machine.' Anything to add?",
+      "npcLine_vi": "Đã ghi. 👌 Tiếp theo, V: \"Kevin quay lại rồi.\" Kevin là bài test đăng nhập. Cứ năm lần chạy trên CI thì lỗi một lần, nhưng chạy trên máy thì qua. Jungkook nói: \"Máy mình chạy được mà.\" V đáp: \"Vậy giao luôn cái máy của cậu cho khách đi.\" Bạn muốn nói thêm gì không?",
+      "guide_vi": "💬 \"Works on my machine\" = câu cửa miệng khi code chạy trên máy mình nhưng lỗi ở nơi khác. 💬 \"Flaky test\" = test lúc qua lúc trượt. 💬 \"Rubber duck debugging\" = giải thích code cho một con vịt cao su (hoặc đồng nghiệp) để tự tìm ra lỗi. Hôm nay bạn bận, nên đề nghị giúp có giới hạn thời gian.",
+      "choices": [
+        {
+          "text": "I touched the login code last week, so I'm happy to be your rubber duck. Twenty minutes after stand-up, V? Then I really have to prepare.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận phần liên quan đến mình, giúp có giới hạn thời gian và vẫn giữ việc chính. V đặt tên cho bạn là \"Duck\". Đó là một vinh dự.",
+          "next": "mara"
+        },
+        {
+          "text": "Flaky tests are usually timing. V, check if the test waits for the page to load. I'll look properly after my review.",
+          "score": 22,
+          "explain_vi": "Gợi ý kỹ thuật hữu ích và hẹn xem sau. Rất \"Senior\".",
           "next": "mara"
         },
         {
           "text": "Good luck with Kevin.",
           "score": 10,
-          "explain_vi": "Lịch sự nhưng không giúp gì. Bạn từng sửa code đăng nhập, hãy đề nghị cùng xem.",
-          "better": "V, I touched the login code last week. Can we pair after stand-up?",
+          "explain_vi": "Lịch sự nhưng không giúp gì. Bạn vừa sửa code đăng nhập tuần trước mà.",
+          "better": "I touched the login code last week. Twenty minutes after stand-up, V?",
           "next": "mara"
         },
         {
-          "text": "Tell Kevin to take Tuesdays off.",
+          "text": "Just mark Kevin as skipped. Problem solved.",
           "score": 3,
-          "explain_vi": "V ghi chú lại: \"đề xuất cho bug nghỉ phép\". Không ai được giúp cả.",
+          "explain_vi": "Bỏ qua test lỗi = giấu bug dưới thảm. V nhìn bạn như nhìn một con bug mới. 🐛",
           "retry": true
         }
       ]
     },
     {
       "id": "mara",
-      "npcLine": "Oh! Mara just joined the call. 'Quick one: can we talk about dark mode colours? Just ten minutes.' It's a fifteen-minute stand-up. We're at minute nine. Please don't let us go off on a tangent.",
-      "npcLine_vi": "Ôi! Mara vừa vào cuộc gọi. \"Hỏi nhanh: mình bàn về màu chế độ tối được không? Mười phút thôi.\" Đây là stand-up mười lăm phút. Đang phút thứ chín rồi. Đừng để cả nhóm bị lạc đề nhé.",
-      "guide_vi": "Go off on a tangent = nói lạc đề. Circle back = quay lại bàn sau. Với khách hàng: chào thân thiện, giải thích ngắn, hẹn giờ cụ thể.",
+      "npcLine": "Ooh, interruption! 📞 Mara just joined the call: 'Quick one: can we talk about dark mode colours? Ten minutes, max.' It's a fifteen-minute stand-up. We're at minute nine. Please don't let us go off on a tangent.",
+      "npcLine_vi": "Ồ, có người chen ngang! 📞 Mara vừa vào cuộc gọi: \"Hỏi nhanh: bàn về màu chế độ tối được không? Tối đa mười phút.\" Stand-up có mười lăm phút. Đang phút thứ chín rồi. Đừng để cả nhóm lạc đề nhé.",
+      "guide_vi": "💬 \"Go off on a tangent\" = nói lạc đề. 💬 \"Circle back\" = quay lại bàn sau. Với khách hàng: chào thân thiện, giải thích ngắn, hẹn giờ cụ thể.",
       "choices": [
         {
           "text": "Hi Mara, good to see you! We're in the middle of stand-up. Could we circle back at eleven? I'll send you an invite right after this.",
@@ -95,7 +126,7 @@
             "client": 1
           },
           "explain_vi": "Thân thiện, rõ ràng, có giờ cụ thể và hành động tiếp theo. Mara không thấy bị từ chối chút nào.",
-          "next": "end"
+          "next": "moved"
         },
         {
           "text": "Mara, this isn't the right meeting.",
@@ -105,7 +136,7 @@
           },
           "explain_vi": "Đúng, nhưng cụt lủn với khách hàng. Hãy chào và hẹn giờ khác.",
           "better": "Hi Mara! We're in stand-up now. Could we circle back at eleven?",
-          "next": "end"
+          "next": "moved"
         },
         {
           "text": "*mutes Mara*",
@@ -116,9 +147,40 @@
       ]
     },
     {
+      "id": "moved",
+      "npcLine": "Mara sends three emojis and leaves. Then everyone's phone buzzes. Copter: 'FYI: P'Bank will join the design review. It is now at 9:30.' That's in twenty-two minutes. J-Hope stops hoping for a second. What's your plan?",
+      "npcLine_vi": "Mara gửi ba emoji rồi rời đi. Rồi điện thoại cả phòng cùng rung. Copter: \"Thông báo: anh Bank sẽ dự buổi review thiết kế. Giờ họp đổi thành 9 giờ 30.\" Tức là còn hai mươi hai phút. J-Hope ngừng hy vọng một giây. Kế hoạch của bạn là gì?",
+      "guide_vi": "Họp bị dời sớm hơn là chuyện thật ở công sở. Đừng hoảng: sắp xếp lại ưu tiên, hủy hoặc dời việc phụ một cách lịch sự. 💬 \"FYI\" = for your information, để bạn biết.",
+      "choices": [
+        {
+          "text": "Okay, change of plan. V, can we move our debugging to eleven-thirty? I'll spend the next twenty minutes on the cost slide, because Bank will ask about money first.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Bình tĩnh dời việc phụ, báo cho người bị ảnh hưởng, và đoán đúng câu hỏi đầu tiên của Bank. Đúng phong cách Senior.",
+          "next": "end"
+        },
+        {
+          "text": "No problem. I'll present what I have and follow up on the cost later.",
+          "score": 12,
+          "explain_vi": "Bình tĩnh là tốt, nhưng bạn quên báo V rằng buổi debug bị dời. Và Bank luôn hỏi tiền trước.",
+          "better": "V, can we move our debugging to eleven-thirty? I'll use the next twenty minutes on the cost slide.",
+          "next": "end"
+        },
+        {
+          "text": "Can we tell Bank to come at ten like everyone else?",
+          "score": 2,
+          "explain_vi": "Copter đọc to câu này cho Bank nghe. Copter không biết nói dối. 😬",
+          "retry": true
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Thirteen minutes! 🏆 Mara accepted the eleven o'clock invite with three emojis. V and our Senior go hunting for Kevin. Everyone else, go build things. Hope is my strategy. Calendar invites are my shield.",
-      "npcLine_vi": "Mười ba phút! 🏆 Mara đã chấp nhận lời mời lúc mười một giờ kèm ba emoji. V và Senior của chúng ta đi săn Kevin. Mọi người còn lại, đi làm thôi. Hy vọng là chiến lược của mình. Lời mời họp là tấm khiên của mình.",
+      "npcLine": "Thirteen minutes! 🏆 Stand-up over. V has a new nickname for you. Mara has an invite. Bank has a seat. Daniel says the pricing sheet is in your inbox. Hope is my strategy. Calendar invites are my shield. Go get 'em!",
+      "npcLine_vi": "Mười ba phút! 🏆 Hết stand-up. V có biệt danh mới cho bạn. Mara có lời mời họp. Bank có ghế ngồi. Daniel nói bảng giá đã nằm trong hộp thư của bạn. Hy vọng là chiến lược của mình. Lời mời họp là tấm khiên của mình. Lên đi!",
       "end": true
     }
   ]

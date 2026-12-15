@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "talk",
   "title": "Stand-up: first day as PM",
-  "title_vi": "Stand-up: ngày đầu làm Quản lý dự án",
+  "title_vi": "Stand-up: ngày đầu làm PM",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -19,9 +19,9 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, legends! Big news before we start: as of today, our Tech Lead is our new Project Manager. 🎉 Round of applause. Okay, that's enough applause. Yesterday, today, blockers. New PM first!",
-      "npcLine_vi": "Chào buổi sáng các huyền thoại! Tin lớn trước khi bắt đầu: kể từ hôm nay, Tech Lead của chúng ta là Quản lý dự án mới. 🎉 Một tràng pháo tay nào. Được rồi, đủ pháo tay rồi. Hôm qua, hôm nay, vướng mắc. PM mới nói trước!",
-      "guide_vi": "Learn the ropes = làm quen với công việc mới, học cách mọi thứ vận hành. Ngày đầu ở vai trò mới: nói rõ bạn đã bàn giao gì và hôm nay làm gì.",
+      "npcLine": "J-Hope taps the whiteboard. \"Morning, legends! Big news: as of today, our Tech Lead is our new Project Manager. 🎉 Okay, applause over, Jungkook's coffee is getting cold. Yesterday, today, blockers. New PM goes first!\"",
+      "npcLine_vi": "J-Hope gõ lên bảng trắng. \"Chào buổi sáng các huyền thoại! Tin lớn: từ hôm nay, Tech Lead của chúng ta là Project Manager mới. 🎉 Thôi, vỗ tay xong rồi, cà phê của Jungkook nguội mất. Hôm qua, hôm nay, vướng mắc. PM mới nói trước!\"",
+      "guide_vi": "Stand-up chuẩn: hôm qua làm gì, hôm nay làm gì, có blocker (vướng mắc) không. Ngắn gọn, dưới một phút. 💬 \"blocker\" = việc đang chặn bạn, cần người khác gỡ.",
       "choices": [
         {
           "text": "Thanks, everyone! Yesterday I handed my tech lead tasks over to Jungkook. Today I'm drafting the project charter with Bank and Mara at ten. No blockers yet. Ask me again tomorrow.",
@@ -29,136 +29,139 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đủ ba phần, có bàn giao rõ ràng, có việc chính trong ngày, và một câu đùa nhẹ về vai trò mới. Gọn gàng.",
+          "explain_vi": "Đủ ba ý, có giờ cụ thể, kết bằng một câu đùa nhẹ. Stand-up đầu tiên mà gọn như vậy là ghi điểm.",
           "next": "hana"
         },
         {
-          "text": "I'm still learning the ropes, so bear with me. Today: the charter at ten. Yesterday: handover to Jungkook. Blocker: I don't know where the PM templates live.",
+          "text": "I'm still learning the ropes, so bear with me. Today: the charter at ten. Yesterday: handover to Jungkook. Blocker: I can't find the PM templates.",
           "score": 22,
-          "explain_vi": "Thành thật rằng mình đang làm quen, vẫn đủ hôm qua, hôm nay, vướng mắc. Vướng mắc nhỏ nhưng có thật.",
+          "explain_vi": "Thừa nhận mình đang học việc (learn the ropes) rất thật, và có một blocker cụ thể ai cũng giúp được.",
           "next": "hana"
         },
         {
           "text": "Same as yesterday, but with a new title.",
           "score": 8,
-          "explain_vi": "Vai trò mới mà cập nhật thì như cũ? Team cần biết bạn làm gì hôm nay và bàn giao việc cũ cho ai.",
-          "better": "Yesterday I handed my tech lead tasks over to Jungkook. Today I'm drafting the project charter with Bank and Mara at ten.",
+          "explain_vi": "Vui, nhưng không ai biết hôm nay bạn làm gì. Ngày đầu làm PM, team cần nghe kế hoạch.",
+          "better": "Yesterday I handed my tasks over to Jungkook. Today I'm drafting the charter with Bank and Mara at ten. No blockers yet.",
           "next": "hana"
         },
         {
           "text": "As Project Manager, my first decision is: stand-ups are cancelled. Forever.",
           "score": 2,
-          "explain_vi": "J-Hope ôm ngực như vừa bị phản bội. Quyết định đầu tiên của PM không nên là xóa buổi họp của người khác. 😅",
+          "explain_vi": "Cả team vỗ tay lần nữa, J-Hope thì không. PM bỏ stand-up ngày đầu tiên là tín hiệu rất xấu. 😅",
+          "better": "Thanks, everyone! Today I'm drafting the charter at ten. No blockers yet.",
           "retry": true
         }
       ]
     },
     {
       "id": "hana",
-      "npcLine": "Hana raises her hand. \"Um, question one of eleven. If you're the PM now, who do I report to? You? J-Hope? Bank? I made a diagram. It has arrows going everywhere.\"",
-      "npcLine_vi": "Hana giơ tay. \"Ừm, câu hỏi một trên mười một. Nếu giờ anh/chị là PM, thì em báo cáo cho ai? Anh/chị? J-Hope? Anh Bank? Em vẽ sơ đồ rồi. Mũi tên chỉ khắp nơi.\"",
-      "guide_vi": "Reporting line = tuyến báo cáo, ai là quản lý trực tiếp của ai. PM quản lý công việc của dự án, không nhất thiết quản lý con người.",
+      "npcLine": "Hana raises her hand. \"Question one of eleven. If you're the PM now, who do I report to? You? J-Hope? Bank? I drew a diagram. The arrows go everywhere. One of them points at the coffee machine.\"",
+      "npcLine_vi": "Hana giơ tay. \"Câu hỏi một trên mười một. Nếu anh/chị là PM rồi thì em báo cáo cho ai? Anh/chị? J-Hope? Anh Bank? Em vẽ sơ đồ rồi. Mũi tên đi khắp nơi. Có một cái chỉ vào máy pha cà phê.\"",
+      "guide_vi": "Reporting line = tuyến báo cáo, ai là quản lý trực tiếp của bạn. PM quản lý dự án, không nhất thiết quản lý con người. Trả lời rõ, đừng làm thực tập sinh rối thêm.",
       "choices": [
         {
-          "text": "Good question, Hana. Your reporting line doesn't change: J-Hope is still your manager. I'll only ask you for status on project tasks. Shall we redraw that diagram together after stand-up?",
+          "text": "Good question, Hana. Your reporting line doesn't change: J-Hope is still your manager. I'll only ask you for status on project tasks. Shall we fix that diagram after stand-up?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Trả lời thẳng, tách rõ quản lý con người và quản lý dự án, và đề nghị giúp Hana vẽ lại. Hana thở phào.",
+          "explain_vi": "Phân biệt rõ quản lý con người (J-Hope) và quản lý dự án (bạn). Còn đề nghị giúp sửa sơ đồ, rất tử tế.",
           "next": "jungkook"
         },
         {
-          "text": "Let's clear it up: J-Hope manages people, I manage the project plan. If those two ever clash, come to either of us. Arrows optional.",
+          "text": "Short version: J-Hope manages people, I manage the project plan. If those ever clash, come to either of us. The coffee machine manages nobody.",
           "score": 22,
-          "explain_vi": "Phân biệt vai trò gọn gàng, kèm một câu đùa nhẹ về sơ đồ.",
+          "explain_vi": "Rõ ràng và có chút hài hước. Hana sẽ xoá mũi tên chỉ vào máy pha cà phê.",
           "next": "jungkook"
         },
         {
           "text": "Report to whoever is nearest.",
           "score": 8,
-          "explain_vi": "Hana sẽ báo cáo cho cái máy pha cà phê. Hãy nói rõ ai là quản lý của Hana.",
+          "explain_vi": "Câu này làm sơ đồ của Hana thêm mười mũi tên nữa. Tuyến báo cáo phải rõ ràng.",
           "better": "Your reporting line doesn't change: J-Hope is still your manager. I'll only ask you for status on project tasks.",
           "next": "jungkook"
         },
         {
           "text": "Report to Copter. He reports everything anyway.",
           "score": 2,
-          "explain_vi": "Đúng là Copter ghi lại mọi thứ, nhưng anh ấy không phải quản lý của Hana. 📋",
+          "explain_vi": "Đúng là Copter báo cáo mọi thứ, nhưng anh ấy không phải quản lý của Hana. Đừng đùa kiểu này với thực tập sinh đang lo lắng.",
+          "better": "Your reporting line doesn't change: J-Hope is still your manager.",
           "retry": true
         }
       ]
     },
     {
       "id": "jungkook",
-      "npcLine": "Jungkook: \"Yesterday I inherited your old code. Today I'm reading your comments. One of them says 'sorry, future me'. Blocker: I am future me now.\"",
-      "npcLine_vi": "Jungkook: \"Hôm qua tôi thừa kế code cũ của bạn. Hôm nay tôi đọc comment của bạn. Một cái ghi 'xin lỗi nhé, tôi của tương lai'. Vướng mắc: giờ tôi chính là người tương lai đó.\"",
-      "guide_vi": "Settle in = ổn định, quen dần với chỗ làm hoặc vai trò mới. Đổi vai trò vẫn phải bàn giao tử tế.",
+      "npcLine": "Jungkook lifts his third iced coffee. \"Yesterday I inherited your old code. Today I'm reading your comments. One says 'TODO: fix later, sorry future me'. Blocker: I am future me now. Also the handover doc is just a link to another doc.\"",
+      "npcLine_vi": "Jungkook nâng ly cà phê đá thứ ba. \"Hôm qua tôi thừa kế code cũ của bạn. Hôm nay tôi đọc comment của bạn. Có một cái ghi 'TODO: sửa sau, xin lỗi tôi của tương lai'. Blocker: giờ tôi chính là tôi của tương lai. Mà tài liệu bàn giao chỉ là một đường link tới tài liệu khác.\"",
+      "guide_vi": "Handover = bàn giao. Khi chuyển vai trò, bàn giao đàng hoàng là trách nhiệm của bạn. 💬 \"TODO\" = ghi chú việc còn dang dở trong code; \"future me\" = câu đùa quen thuộc của dev về việc để lại nợ cho chính mình.",
       "choices": [
         {
-          "text": "Ha, guilty. That's the payment retry module. Let's book thirty minutes today, and I'll walk you through it before I disappear into meetings.",
+          "text": "Ha, guilty. That's the payment retry module. Let's book thirty minutes today and I'll walk you through it. I'll also fix the handover doc so it stops linking to itself.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Nhận lỗi vui vẻ, và hẹn giờ bàn giao cụ thể. Bàn giao tốt là việc đầu tiên của người vừa đổi vai trò.",
+          "explain_vi": "Nhận lỗi vui vẻ, đưa giải pháp cụ thể (30 phút, hôm nay) và sửa tài liệu bàn giao. Đúng tinh thần PM có trách nhiệm.",
           "next": "copter"
         },
         {
-          "text": "Fair. I'm still settling in as PM, but I'm around for questions. Drop them in a thread, and I'll answer by lunch.",
+          "text": "Fair. I'm still settling in as PM, but I'm around. Drop your questions in a thread and I'll answer them by lunch.",
           "score": 22,
-          "explain_vi": "Vẫn hỗ trợ người nhận bàn giao, với kênh và thời hạn rõ ràng.",
+          "explain_vi": "Settle in = ổn định vai trò mới. Có mốc thời gian rõ ràng (by lunch), Jungkook yên tâm.",
           "next": "copter"
         },
         {
           "text": "Good luck with that.",
           "score": 8,
-          "explain_vi": "Bỏ mặc người nhận code của mình là cách nhanh nhất để mất lòng team ngay ngày đầu.",
-          "better": "Ha, guilty. Let's book thirty minutes today, and I'll walk you through it.",
+          "explain_vi": "Đây là code của bạn. \"Chúc may mắn\" nghe như bỏ chạy khỏi hiện trường. 🏃",
+          "better": "Ha, guilty. Let's book thirty minutes today and I'll walk you through it.",
           "next": "copter"
         }
       ]
     },
     {
       "id": "copter",
-      "npcLine": "Suddenly Copter knocks on the glass. He's holding a shiny new nameplate that says \"PROJECT MANGER\". \"P'Bank ordered it this morning. I told him it was spelled wrong. He said 'it's motivational'. I can't lie: I think he's joking. I think.\"",
-      "npcLine_vi": "Bỗng Copter gõ cửa kính. Anh ấy cầm một tấm biển tên mới tinh ghi \"PROJECT MANGER\" (máng cỏ). \"P'Bank đặt sáng nay. Mình nói với anh ấy là sai chính tả. Anh ấy bảo 'để tạo động lực'. Mình không biết nói dối: mình nghĩ anh ấy đùa. Mình nghĩ vậy.\"",
-      "guide_vi": "Sự cố nhỏ giữa stand-up: cảm ơn, xử lý gọn trong một câu, và để chi tiết sau buổi họp.",
+      "npcLine": "Copter knocks on the glass, holding a laptop and a shiny nameplate that says \"PROJECT MANGER\". \"Sorry to interrupt. Mara's VP wants to join the charter meeting, so it's moved to 9:30, on Teams. That's in twenty minutes. Also, P'Bank ordered this. I told him it was misspelled. He said 'it's motivational'.\"",
+      "npcLine_vi": "Copter gõ cửa kính, tay cầm laptop và một tấm bảng tên bóng loáng ghi \"PROJECT MANGER\". \"Xin lỗi đã cắt ngang. VP của Mara muốn tham gia buổi họp hiến chương, nên họp dời lên 9:30, trên Teams. Tức là hai mươi phút nữa. À, anh Bank đặt cái này. Em đã nói là sai chính tả. Anh ấy bảo 'để tạo động lực'.\"",
+      "guide_vi": "Tình huống thật: họp bị dời sớm hơn và thêm người quan trọng. Bình tĩnh: cảm ơn, xác nhận, và nói bạn sẽ chuẩn bị gì. 💬 \"Manger\" = máng cỏ, sai chính tả của \"Manager\" (một câu đùa kinh điển về bảng tên).",
       "choices": [
         {
-          "text": "Thank you, Copter! Could we keep this one for the team photo, and order a corrected one? I'll thank P'Bank in person at ten.",
+          "text": "Thanks for the heads-up, Copter. 9:30 on Teams works. I'll send the VP the one-page draft first. And please keep the nameplate. It's going in the team photo.",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Cảm ơn, giữ không khí vui, và đề nghị sửa một cách lịch sự. Không làm stand-up kéo dài.",
+          "explain_vi": "Xác nhận giờ mới, chủ động gửi tài liệu cho người mới tham gia, và xử lý tấm bảng tên bằng sự hài hước. Bình tĩnh dưới áp lực.",
           "next": "end"
         },
         {
-          "text": "Ha! Please tell P'Bank I'll treasure it. Could we fix the spelling before it goes on my desk, though? Mara visits today.",
+          "text": "Got it, 9:30. J-Hope, can we finish the round in five minutes? I'd like ten minutes to prep before a VP joins.",
           "score": 22,
-          "explain_vi": "Vui vẻ nhận quà, nhưng vẫn nghĩ đến khách hàng sẽ nhìn thấy nó.",
+          "explain_vi": "Ưu tiên đúng: rút ngắn stand-up một cách lịch sự để chuẩn bị cho cuộc họp quan trọng hơn.",
           "next": "end"
         },
         {
           "text": "This is unacceptable. Take it back.",
           "score": 8,
-          "explain_vi": "Đó là quà của CEO, và anh ấy có lẽ đang đùa. Phản ứng gắt khiến bạn trông thiếu hài hước.",
-          "better": "Thank you, Copter! Could we keep this one for the team photo, and order a corrected one?",
+          "explain_vi": "Copter chỉ là người đưa tin, và chẳng ai biết bạn đang nói về cuộc họp hay tấm bảng tên. Hãy xác nhận giờ họp trước.",
+          "better": "Thanks for the heads-up, Copter. 9:30 on Teams works. I'll send the VP the one-page draft first.",
           "next": "end"
         },
         {
-          "text": "Perfect. Next, could you order one that says 'Supreme Leader'?",
+          "text": "Perfect. Could you also order one that says 'Supreme Leader'?",
           "score": 3,
-          "explain_vi": "Copter đã ghi lại yêu cầu này. Và anh ấy sẽ kể cho P'Bank. Chắc chắn. 👀",
+          "explain_vi": "Copter không biết nói dối, nên anh ấy sẽ kể lại nguyên văn cho anh Bank nghe. Ngày đầu làm PM, đừng. 👑",
+          "better": "Thanks for the heads-up, Copter. 9:30 on Teams works.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "J-Hope: \"Eight minutes, a new PM and a nameplate with a typo. Honestly? Best Monday ever.\" Copter, leaving: \"I've noted that the PM said thank you. P'Bank will want to know.\"",
-      "npcLine_vi": "J-Hope: \"Tám phút, một PM mới và một tấm biển tên sai chính tả. Nói thật nhé? Thứ Hai tuyệt nhất từ trước tới giờ.\" Copter vừa đi vừa nói: \"Mình đã ghi lại là PM nói cảm ơn. P'Bank sẽ muốn biết.\"",
+      "npcLine": "J-Hope: \"Nine minutes, a new PM, a moved meeting and a nameplate with a typo. Honestly? Best Monday ever.\" Copter, leaving: \"I've noted that the PM said thank you. P'Bank will want to know. He'll pretend he doesn't.\"",
+      "npcLine_vi": "J-Hope: \"Chín phút, một PM mới, một cuộc họp bị dời và một bảng tên sai chính tả. Nói thật nhé? Thứ Hai tuyệt nhất từ trước tới giờ.\" Copter vừa đi vừa nói: \"Em đã ghi lại là PM nói cảm ơn. Anh Bank sẽ muốn biết. Rồi anh ấy sẽ giả vờ là không quan tâm.\"",
       "end": true
     }
   ]

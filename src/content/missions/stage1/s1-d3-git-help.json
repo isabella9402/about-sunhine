@@ -4,8 +4,8 @@
   "day": 3,
   "kind": "main",
   "type": "conversation",
-  "title": "Ask for help with Git",
-  "title_vi": "Nhờ giúp đỡ về Git",
+  "title": "Git help: wrong branch!",
+  "title_vi": "Nhờ giúp Git: nhầm nhánh rồi!",
   "npc": "jungkook",
   "location": "open_space",
   "vocab": [
@@ -13,168 +13,168 @@
     "push",
     "pull-request",
     "commit-message",
-    "ping"
+    "ping",
+    "branch"
   ],
   "xp": 30,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Yo! RM said you're on your first ticket. Need a hand with Git?",
-      "npcLine_vi": "Ê! RM bảo bạn đang làm ticket đầu tiên. Cần giúp vụ Git không?",
-      "guide_vi": "Jungkook (backend dev) rành Git. Bạn đã sửa xong lỗi chính tả nhưng chưa biết cách đẩy code lên (push) và tạo pull request. 💬 \"Need a hand?\" = cần giúp không?",
+      "npcLine": "Yo! RM said you need a hand with Git. I'm on my third coffee, so I'm at full power. What's up?",
+      "npcLine_vi": "Chào! RM bảo bạn cần giúp về Git. Mình đang ly cà phê thứ ba, nên đang full năng lượng. Có chuyện gì thế?",
+      "guide_vi": "Nói rõ bạn đã làm gì và cần giúp gì: đã sửa theo review, nhưng chưa chắc cách commit và push.",
       "choices": [
         {
-          "text": "Yes, please! I've fixed the typo, but I'm not sure how to push my changes.",
+          "text": "Hi Jungkook! I fixed the review comments, but I'm not sure how to commit and push. Can you show me?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Nói rõ mình đã làm được gì và đang vướng ở đâu, giúp người khác hỗ trợ đúng chỗ.",
-          "next": "steps"
+          "rep": { "team": 1 },
+          "explain_vi": "Nói rõ tình trạng và điều cần giúp. Người giúp biết ngay phải bắt đầu từ đâu.",
+          "next": "status"
         },
         {
-          "text": "Yes. Git is very hard, I hate it.",
-          "score": 5,
-          "explain_vi": "Than phiền không giúp giải quyết vấn đề. Hãy nói cụ thể bạn cần giúp gì.",
-          "better": "Yes, please! I'm not sure how to push my changes.",
-          "retry": true
-        },
-        {
-          "text": "I already push code yesterday.",
-          "score": 0,
-          "explain_vi": "Vừa sai sự thật (bạn chưa push), vừa sai thì: phải là \"I pushed\".",
-          "better": "Yes, please! I'm not sure how to push my changes.",
-          "retry": true
+          "text": "Git hates me.",
+          "score": 12,
+          "explain_vi": "Ai cũng từng thấy vậy 😄 nhưng hãy nói cụ thể bạn cần giúp gì.",
+          "better": "I fixed the review comments, but I'm not sure how to commit and push. Can you show me?",
+          "next": "status"
         }
       ]
     },
     {
-      "id": "steps",
-      "npcLine": "No worries, it's easy once you get it. First, commit your changes with a clear message. Then push your branch and open a pull request on GitHub.",
-      "npcLine_vi": "Không sao, quen rồi thì dễ lắm. Đầu tiên, commit thay đổi với một message rõ ràng. Sau đó push nhánh lên và mở pull request trên GitHub.",
-      "guide_vi": "Quy trình: commit (lưu thay đổi kèm mô tả) → push (đẩy nhánh lên server) → mở pull request (nhờ review và gộp code). Hãy nhắc lại để xác nhận.",
+      "id": "status",
+      "npcLine": "Sure. Rule number one: always check first. Type \"git status\". What does the first line say?",
+      "npcLine_vi": "Được. Quy tắc số một: luôn kiểm tra trước. Gõ \"git status\". Dòng đầu tiên ghi gì?",
+      "guide_vi": "Màn hình ghi \"On branch main\". Đọc lại chính xác cho Jungkook.",
       "choices": [
         {
-          "text": "Got it: commit with a clear message, push the branch, then open a pull request.",
+          "text": "It says \"On branch main\". Is that okay?",
           "score": 25,
-          "explain_vi": "Nhắc lại đúng thứ tự các bước. Kỹ năng xác nhận (confirm) này cực kỳ hữu ích.",
-          "next": "try"
+          "explain_vi": "Đọc đúng thông tin và hỏi lại. Đơn giản và chính xác.",
+          "next": "twist"
         },
         {
-          "text": "OK, I will push first and commit later.",
-          "score": 4,
-          "explain_vi": "Sai thứ tự: phải commit trước rồi mới push được.",
-          "better": "Got it: commit first, then push, then open a pull request.",
-          "retry": true
-        },
-        {
-          "text": "Sorry, what's a commit message?",
-          "score": 18,
-          "explain_vi": "Hỏi lại thuật ngữ chưa biết là rất tốt!",
-          "better": "Got it: commit with a clear message, push the branch, then open a pull request.",
-          "next": "msg"
-        }
-      ]
-    },
-    {
-      "id": "msg",
-      "npcLine": "It's a short description of what you changed, like \"Fix typo on login button\". Start it with a verb. Keep it short, no essays!",
-      "npcLine_vi": "Là một mô tả ngắn về những gì bạn đã sửa, ví dụ \"Fix typo on login button\". Bắt đầu bằng động từ. Ngắn thôi, đừng viết văn!",
-      "guide_vi": "Commit message ngắn gọn, bắt đầu bằng động từ nguyên mẫu: \"Fix...\", \"Add...\", \"Update...\".",
-      "choices": [
-        {
-          "text": "That makes sense. I'll write \"Fix typo on login button\".",
-          "score": 22,
-          "explain_vi": "Chuẩn. \"That makes sense\" = hợp lý / tôi hiểu rồi.",
-          "next": "try"
-        },
-        {
-          "text": "So I write \"I fixed some things\"?",
+          "text": "Lots of words. I don't know.",
           "score": 6,
-          "explain_vi": "Quá chung chung và không bắt đầu bằng động từ nguyên mẫu. Người đọc không biết bạn đã sửa gì.",
-          "better": "I'll write \"Fix typo on login button\".",
-          "next": "try"
-        }
-      ]
-    },
-    {
-      "id": "try",
-      "npcLine": "Okay, try it now. I'll watch. ...You typed \"git push\". Hmm. What does the terminal say?",
-      "npcLine_vi": "Ok, thử luôn đi. Mình xem. ...Bạn gõ \"git push\". Hừm. Terminal báo gì thế?",
-      "guide_vi": "Terminal báo: \"fatal: The current branch fix/login-typo has no upstream branch.\" Hãy đọc lại thông báo và hỏi khi không hiểu. Đọc lỗi to rõ giúp người khác hỗ trợ nhanh.",
-      "choices": [
-        {
-          "text": "It says my branch has no upstream branch. What does that mean?",
-          "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Đọc đúng lỗi và hỏi ý nghĩa. Đây là cách hỏi về lỗi hiệu quả nhất.",
-          "next": "upstream"
-        },
-        {
-          "text": "It says \"fatal\". Did I break everything?",
-          "score": 15,
-          "explain_vi": "Đúng là chữ \"fatal\" nghe đáng sợ! Nhưng hãy đọc tiếp dòng lỗi để biết vấn đề cụ thể.",
-          "better": "It says my branch has no upstream branch. What does that mean?",
-          "next": "panic"
-        },
-        {
-          "text": "Nothing. I closed the terminal.",
-          "score": 3,
-          "explain_vi": "Đóng terminal là mất luôn thông báo lỗi. Hãy đọc lỗi trước.",
-          "better": "It says my branch has no upstream branch. What does that mean?",
+          "explain_vi": "Chỉ cần đọc dòng đầu tiên thôi. Thử lại nhé.",
+          "better": "It says \"On branch main\". Is that okay?",
           "retry": true
         }
       ]
     },
     {
-      "id": "panic",
-      "npcLine": "Haha, no! \"Fatal\" sounds scary, but Git is just dramatic. Read the rest of the line. It says your branch has no upstream branch.",
-      "npcLine_vi": "Haha, không! \"Fatal\" nghe đáng sợ, nhưng Git chỉ hay làm quá thôi. Đọc nốt dòng đó đi. Nó bảo nhánh của bạn chưa có upstream.",
-      "guide_vi": "Git hay dùng chữ \"fatal\" cho cả lỗi nhỏ. Hãy bình tĩnh và hỏi tiếp.",
+      "id": "twist",
+      "npcLine": "Ah. Stop! You're on main, not on your branch. If you push now, your change goes straight to main. No review. RM would cry. Then I would cry.",
+      "npcLine_vi": "À. Dừng lại! Bạn đang ở main, không phải nhánh của bạn. Push bây giờ là code đi thẳng vào main. Không qua review. RM sẽ khóc. Rồi mình cũng khóc.",
+      "guide_vi": "Lỗi rất hay gặp: sửa code ngay trên nhánh main thay vì nhánh riêng (branch). Bình tĩnh, hỏi cách chuyển thay đổi sang nhánh của bạn.",
       "choices": [
         {
-          "text": "Phew. Okay, so what's an upstream branch?",
-          "score": 22,
-          "explain_vi": "Bình tĩnh lại và hỏi đúng thuật ngữ chưa hiểu.",
+          "text": "Oh no, good catch. How do I move my changes to my branch?",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Cảm ơn ngầm (\"good catch\" = phát hiện hay) và hỏi ngay cách sửa. Không hoảng.",
+          "next": "switch"
+        },
+        {
+          "text": "Is it a big problem? It's just a typo.",
+          "score": 10,
+          "explain_vi": "Lỗi nhỏ hay lớn thì mọi thay đổi vào main đều phải qua review.",
+          "better": "Oh no, good catch. How do I move my changes to my branch?",
+          "next": "why"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "npcLine": "Even a typo needs a review. Last year someone \"fixed a typo\" on main and broke the payment page. On a Friday. Nobody talks about it.",
+      "npcLine_vi": "Lỗi chính tả cũng phải review. Năm ngoái có người \"sửa lỗi chính tả\" trên main và làm hỏng trang thanh toán. Vào thứ Sáu. Không ai nhắc lại chuyện đó.",
+      "guide_vi": "Hiểu ra vấn đề. Hỏi cách chuyển sang nhánh đúng.",
+      "choices": [
+        {
+          "text": "Okay, I understand. How do I move my changes to my branch?",
+          "score": 25,
+          "explain_vi": "Chấp nhận góp ý và đi tiếp. Tốt.",
+          "next": "switch"
+        },
+        {
+          "text": "Was it you?",
+          "score": 8,
+          "explain_vi": "Câu hỏi tò mò buồn cười 😄 nhưng code của bạn vẫn đang ở main!",
+          "better": "Okay, I understand. How do I move my changes to my branch?",
+          "next": "switch"
+        }
+      ]
+    },
+    {
+      "id": "switch",
+      "npcLine": "Easy. Type \"git switch fix/login-typo\". Your changes come with you. Now commit. What's your commit message?",
+      "npcLine_vi": "Dễ thôi. Gõ \"git switch fix/login-typo\". Thay đổi của bạn đi theo luôn. Giờ commit. Commit message của bạn là gì?",
+      "guide_vi": "\"Commit message\" = mô tả ngắn thay đổi. Bắt đầu bằng động từ, ngắn gọn, nói rõ đã làm gì.",
+      "choices": [
+        {
+          "text": "How about \"Fix login typo and update snapshots\"?",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Bắt đầu bằng động từ, ngắn, mô tả đủ. Commit message mẫu.",
+          "next": "push"
+        },
+        {
+          "text": "\"stuff\"",
+          "score": 3,
+          "explain_vi": "Sáu tháng sau không ai hiểu \"stuff\" là gì, kể cả bạn.",
+          "better": "How about \"Fix login typo and update snapshots\"?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "push",
+      "npcLine": "Clean. Now type \"git push\". ...What does it say?",
+      "npcLine_vi": "Gọn. Giờ gõ \"git push\". ...Nó báo gì?",
+      "guide_vi": "Màn hình ghi: \"fatal: no upstream branch\". Chữ \"fatal\" nghe đáng sợ! Đọc lại và hỏi.",
+      "choices": [
+        {
+          "text": "It says \"fatal: no upstream branch\". Did I break something?",
+          "score": 25,
+          "explain_vi": "Đọc chính xác thông báo lỗi, rồi hỏi. Dân IT nào cũng thích kiểu báo lỗi này.",
           "next": "upstream"
         },
         {
-          "text": "Git is so dramatic. What do I do now?",
-          "score": 20,
-          "explain_vi": "Hài hước và hỏi bước tiếp theo.",
-          "next": "upstream"
+          "text": "Fatal?! I'm leaving.",
+          "score": 6,
+          "explain_vi": "Bình tĩnh 😄 Đọc cả dòng và hỏi Jungkook.",
+          "better": "It says \"fatal: no upstream branch\". Did I break something?",
+          "retry": true
         }
       ]
     },
     {
       "id": "upstream",
-      "npcLine": "It means GitHub doesn't know your branch yet. Just push with \"-u origin\" and your branch name. First time only. After that, plain \"git push\" works.",
-      "npcLine_vi": "Nghĩa là GitHub chưa biết nhánh của bạn. Chỉ cần push kèm \"-u origin\" và tên nhánh. Chỉ lần đầu thôi. Sau đó \"git push\" bình thường là chạy.",
-      "guide_vi": "Lần đầu push một nhánh mới cần \"git push -u origin <tên nhánh>\". Hãy xác nhận lệnh bạn sẽ chạy.",
+      "npcLine": "Nah. Git is just dramatic. GitHub doesn't know your branch yet. First time only: \"git push -u origin fix/login-typo\". Then open the pull request.",
+      "npcLine_vi": "Không đâu. Git chỉ thích làm quá thôi. GitHub chưa biết nhánh của bạn. Chỉ lần đầu: \"git push -u origin fix/login-typo\". Rồi mở pull request.",
+      "guide_vi": "Push thành công! Báo kết quả và bước tiếp: mở pull request (PR, yêu cầu gộp code) và nhắn RM review. 💬 \"ping\" = nhắn nhanh cho ai đó.",
       "choices": [
         {
-          "text": "Got it. I'll run \"git push -u origin fix/login-typo\" this time.",
+          "text": "It worked! I'll open the pull request and ping RM for a review.",
           "score": 25,
-          "explain_vi": "Nhắc lại đúng lệnh, và hiểu là chỉ lần đầu (this time).",
+          "rep": { "team": 1 },
+          "explain_vi": "Báo kết quả và nói bước tiếp theo. Đúng quy trình.",
           "next": "end"
         },
         {
-          "text": "So I have to type that every time?",
-          "score": 12,
-          "explain_vi": "Jungkook vừa nói: chỉ lần đầu thôi. Nghe kỹ trước khi hỏi lại nhé.",
-          "better": "Got it. I'll run \"git push -u origin fix/login-typo\" this time.",
+          "text": "Done. Can I merge it myself now?",
+          "score": 8,
+          "explain_vi": "Chưa được! Phải có người review và duyệt trước khi merge.",
+          "better": "It worked! I'll open the pull request and ping RM for a review.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Perfect! Your branch is on GitHub now. Open the PR, and RM will review it. Ping me if you get stuck, fr.",
-      "npcLine_vi": "Chuẩn! Nhánh của bạn đã lên GitHub rồi. Mở PR đi, RM sẽ review. Bí thì nhắn mình nhé, thật đấy.",
-      "guide_vi": "PR = pull request. \"Ping me\" = nhắn cho tôi (thường qua Slack). Kiểm tra 💻 Laptop để xem RM review. 💬 \"fr\" = for real = thật đấy (Gen Z).",
+      "npcLine": "Legend. Remember: \"git status\" first. Every time. I learned that the hard way. Now I need coffee number four. Ping me anytime.",
+      "npcLine_vi": "Đỉnh. Nhớ nhé: \"git status\" trước tiên. Lần nào cũng vậy. Mình học được điều đó theo cách đau đớn. Giờ mình cần ly cà phê thứ tư. Cứ ping mình bất cứ lúc nào.",
+      "guide_vi": "Bài học: luôn \"git status\" trước khi commit. Làm việc trên branch riêng, commit message bắt đầu bằng động từ, rồi mở pull request.",
       "end": true
     }
   ]

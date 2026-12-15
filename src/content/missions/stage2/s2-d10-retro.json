@@ -4,8 +4,8 @@
   "day": 10,
   "kind": "main",
   "type": "conversation",
-  "title": "Speak up in the sprint retrospective",
-  "title_vi": "Phát biểu trong buổi sprint retrospective",
+  "title": "Retro: the action item nobody did",
+  "title_vi": "Retro: action item không ai làm",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -19,179 +19,126 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Retro time! 🎉 Three questions: what went well, what didn't go well, and what we can improve. You first! What went well?",
-      "npcLine_vi": "Tới giờ retro! 🎉 Ba câu hỏi: điều gì tốt, điều gì chưa tốt, và chúng ta có thể cải thiện gì. Bạn trước nhé! Điều gì đã làm tốt?",
-      "guide_vi": "Retrospective = buổi nhìn lại sprint. Nêu ví dụ cụ thể, khen đúng người đúng việc.",
+      "npcLine": "Welcome to the sprint retrospective! 🗒️ Sticky notes, markers, and Jungkook's cookies. First column: what went well? Fresher, you start.",
+      "npcLine_vi": "Chào mừng tới buổi sprint retrospective! 🗒️ Giấy nhớ, bút dạ, và bánh quy của Jungkook. Cột đầu tiên: điều gì đã làm tốt (went well)? Fresher, bạn bắt đầu nhé.",
+      "guide_vi": "Retrospective (retro) = buổi nhìn lại sau mỗi sprint: điều làm tốt, điều cần cải thiện, và hành động cụ thể. Nói về sự việc cụ thể, khen cả người khác.",
       "choices": [
         {
-          "text": "The incident went well, actually. Suga rolled back in minutes, and our status update kept the client calm.",
+          "text": "The incident went well, in a strange way. Suga read the logs, we found the real cause in 39 minutes, and the status updates kept everyone calm.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Ví dụ cụ thể, ghi nhận đồng đội. Retro mở đầu tuyệt vời!",
-          "next": "didnt"
+          "rep": { "team": 2 },
+          "explain_vi": "Cụ thể, có con số, và ghi nhận công của người khác. Suga mở một mắt, vẻ hài lòng.",
+          "next": "prev"
         },
         {
-          "text": "Everything was good.",
+          "text": "Everything went well! Great sprint, team!",
           "score": 10,
-          "explain_vi": "Quá chung chung, không giúp team học được gì.",
-          "better": "The incident went well, actually. Suga rolled back in minutes, and our status update kept the client calm.",
-          "next": "didnt"
-        },
-        {
-          "text": "Lunch. Lunch went well.",
-          "score": 6,
-          "explain_vi": "Vui đấy, nhưng hãy nói về công việc. 😄",
-          "better": "The incident went well, actually. Suga rolled back in minutes.",
-          "retry": true
+          "explain_vi": "Tích cực, nhưng chung chung. Retro cần ví dụ cụ thể để lặp lại điều tốt.",
+          "better": "The incident went well: we found the real cause in 39 minutes, and the status updates kept everyone calm.",
+          "next": "prev"
         }
       ]
     },
     {
-      "id": "didnt",
-      "npcLine": "Love it! Now the honest part: what didn't go well?",
-      "npcLine_vi": "Thích quá! Giờ tới phần thật lòng: điều gì chưa tốt?",
-      "guide_vi": "Nói về vấn đề của quy trình, không chỉ trích cá nhân (blameless).",
+      "id": "prev",
+      "npcLine": "Love it! ✨ Before the next column, let's check the action items from the last retro. Number one: \"Add an alert for expiring certificates.\" Owner: ...nobody. Status: not done.",
+      "npcLine_vi": "Thích quá! ✨ Trước cột tiếp theo, mình xem lại các action item của buổi retro trước. Số một: \"Thêm cảnh báo cho chứng chỉ sắp hết hạn.\" Người phụ trách: ...không ai cả. Trạng thái: chưa làm.",
+      "guide_vi": "Bất ngờ: sự cố hôm thứ Tư đã được dự đoán từ retro trước, nhưng không ai làm vì không có người phụ trách! Hãy chỉ ra vấn đề một cách xây dựng, không đổ lỗi.",
       "choices": [
         {
-          "text": "The setup docs were out of date, so the new intern lost a whole day. Also, we found the config problem too late.",
+          "text": "Wow, so we saw this problem last sprint. I think the action item had no owner, so nobody did it. Maybe every action item needs a name and a date?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Thật thà, cụ thể, và tập trung vào quy trình. Retro đúng nghĩa!",
-          "next": "reaction"
+          "rep": { "team": 2 },
+          "explain_vi": "Chỉ ra nguyên nhân gốc (không có người phụ trách) mà không đổ lỗi cho ai, kèm đề xuất cụ thể. Xuất sắc!",
+          "next": "improve"
         },
         {
-          "text": "Some people made mistakes.",
+          "text": "Who was supposed to do it?",
           "score": 10,
-          "explain_vi": "Chung chung và nghe như đang chỉ trích người khác.",
-          "better": "The setup docs were out of date, so the new intern lost a whole day.",
-          "next": "blame"
-        },
-        {
-          "text": "RM's old script deleted the config file.",
-          "score": 4,
-          "explain_vi": "Đúng sự thật, nhưng retro là blameless: nói về quy trình, không gọi tên người.",
-          "better": "Our release process didn't check the config file, so a small mistake became a big outage.",
-          "retry": true
+          "explain_vi": "Câu hỏi này khiến cả phòng nhìn xuống đất. Retro tốt tìm vấn đề của quy trình, không tìm người có lỗi.",
+          "better": "The action item had no owner, so nobody did it. Maybe every action item needs a name and a date?",
+          "next": "silence"
         }
       ]
     },
     {
-      "id": "blame",
-      "npcLine": "Hmm. Retros are blameless. We talk about processes, not people. Can you say it in a different way?",
-      "npcLine_vi": "Hmm. Retro là blameless. Chúng ta nói về quy trình, không nói về con người. Bạn nói lại theo cách khác được không?",
+      "id": "silence",
+      "npcLine": "Silence. Everyone looks at their sticky notes. Jungkook eats a cookie very slowly. J-Hope: \"Um. In a retro, we look at the process, not at people.\"",
+      "npcLine_vi": "Im lặng. Ai cũng nhìn xuống giấy nhớ của mình. Jungkook ăn bánh quy rất chậm. J-Hope: \"Ờm. Trong retro, mình nhìn vào quy trình, không nhìn vào con người.\"",
+      "guide_vi": "Retro là \"blameless\" (không đổ lỗi). Sửa lại câu hỏi theo hướng quy trình.",
       "choices": [
         {
-          "text": "Sorry. Our release process didn't check the config file, so a small mistake became a big outage.",
+          "text": "Sorry, you're right. Let me ask again: what can we change, so action items don't get lost?",
           "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Chuyển từ \"người\" sang \"quy trình\". Chính xác tinh thần blameless.",
-          "next": "reaction"
+          "rep": { "team": 1 },
+          "explain_vi": "Nhận góp ý và đặt lại câu hỏi đúng tinh thần retro. Không khí dịu lại.",
+          "next": "improve"
         },
         {
-          "text": "Okay, things went wrong.",
+          "text": "I was only asking.",
           "score": 8,
-          "explain_vi": "Không còn đổ lỗi nhưng cũng không còn thông tin. Hãy nêu quy trình nào có vấn đề.",
-          "better": "Our release process didn't check the config file, so a small mistake became a big outage.",
-          "next": "reaction"
+          "explain_vi": "Phòng thủ làm không khí nặng hơn. Hãy chuyển sang câu hỏi về quy trình.",
+          "better": "Sorry. What can we change, so action items don't get lost?",
+          "next": "improve"
         }
       ]
     },
     {
-      "id": "reaction",
-      "npcLine": "Jungkook adds: \"Also, the API docs were on a sticky note.\" Everybody laughs. 😅 Okay! Now the big one: what can we improve next sprint?",
-      "npcLine_vi": "Jungkook nói thêm: \"Còn nữa, tài liệu API nằm trên tờ giấy nhớ.\" Cả phòng cười. 😅 Được rồi! Giờ câu quan trọng: sprint sau chúng ta cải thiện gì?",
-      "guide_vi": "Đề xuất cải thiện phải cụ thể và làm được ngay trong sprint tới.",
+      "id": "improve",
+      "npcLine": "Good. Second column: what can we improve? Write one idea. Then everyone votes with three dots. 🔴🔴🔴",
+      "npcLine_vi": "Tốt. Cột thứ hai: điều gì có thể cải thiện (improvement)? Viết một ý. Rồi mọi người bỏ phiếu bằng ba chấm tròn. 🔴🔴🔴",
+      "guide_vi": "Improvement = cải thiện. Ý tưởng tốt trong retro: nhỏ, cụ thể, làm được trong sprint tới.",
       "choices": [
         {
-          "text": "We could improve our release process. Let's add an automatic check for config files, so we don't need another rollback.",
+          "text": "My idea: a release checklist. Check certificates, test the login in prod, and post in #incident before every release.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Cụ thể, làm được, giải quyết đúng vấn đề. Đây là action item mẫu!",
+          "rep": { "team": 2 },
+          "explain_vi": "Cụ thể, học từ sự cố thật, làm được ngay. Đúng loại ý tưởng retro cần.",
           "next": "vote"
         },
         {
-          "text": "The release process could be better.",
-          "score": 14,
-          "explain_vi": "Đúng hướng, nhưng \"better\" thế nào?",
-          "better": "Let's add an automatic check for config files, so we don't need another rollback.",
-          "next": "how"
-        },
-        {
-          "text": "Some people should work harder.",
-          "score": 4,
-          "explain_vi": "Đổ lỗi, không cụ thể. Không khí retro vừa lạnh đi 10 độ. 🥶",
-          "better": "Let's add an automatic check for config files, so we don't need another rollback.",
-          "retry": true
-        },
-        {
-          "text": "Maybe more meetings?",
-          "score": 8,
-          "explain_vi": "Cả phòng nhìn bạn với ánh mắt tuyệt vọng. 😅",
-          "better": "Let's add an automatic check for config files, so we don't need another rollback.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "how",
-      "npcLine": "Could be better... how? We need something we can actually do next sprint.",
-      "npcLine_vi": "Có thể tốt hơn... bằng cách nào? Chúng ta cần thứ có thể làm thật trong sprint tới.",
-      "choices": [
-        {
-          "text": "Let's add an automatic config check to the pipeline, and keep the setup docs up to date.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Giờ thì cụ thể và làm được rồi.",
-          "next": "vote"
-        },
-        {
-          "text": "We try harder?",
+          "text": "My idea: no more incidents.",
           "score": 6,
-          "explain_vi": "\"Cố gắng hơn\" không đo được. Hãy đề xuất một thay đổi cụ thể.",
-          "better": "Let's add an automatic config check to the pipeline.",
+          "explain_vi": "Ai cũng muốn vậy, nhưng đây là mong ước, không phải hành động. 😄",
+          "better": "My idea: a release checklist. Check certificates and test the login before every release.",
+          "retry": true
+        },
+        {
+          "text": "My idea: fewer meetings.",
+          "score": 12,
+          "explain_vi": "Ý tưởng được yêu thích nhất mọi thời đại! Nhưng cần cụ thể hơn: họp nào, bớt thế nào?",
+          "better": "My idea: a release checklist. Check certificates and test the login before every release.",
           "next": "vote"
         }
       ]
     },
     {
       "id": "vote",
-      "npcLine": "The team voted with sticky dots, and your idea got the most votes: 6 out of 7! Now, who will own this action item?",
-      "npcLine_vi": "Cả nhóm đã bỏ phiếu bằng chấm dán, và ý tưởng của bạn được nhiều phiếu nhất: 6 trên 7! Giờ, ai sẽ phụ trách action item này?",
-      "guide_vi": "Action item cần có người phụ trách (owner) và thời hạn, nếu không sẽ bị quên.",
+      "npcLine": "Votes are in! 🗳️ Your idea has 9 dots, the most. \"Fewer meetings\" has 8. J-Hope: \"Great! So, following your new rule... who owns the checklist?\" Everyone looks at you.",
+      "npcLine_vi": "Kết quả bỏ phiếu! 🗳️ Ý tưởng của bạn có 9 chấm, nhiều nhất. \"Bớt họp\" có 8. J-Hope: \"Tuyệt! Vậy theo quy tắc mới của bạn... ai phụ trách checklist?\" Mọi người nhìn bạn.",
+      "guide_vi": "Quy tắc của bạn quay lại với chính bạn! Nhận việc, đặt mốc thời gian cụ thể, và nhờ người có kinh nghiệm giúp.",
       "choices": [
         {
-          "text": "I can own it. I'll write the config check with Daniel and show the team next Monday.",
+          "text": "Fair enough, I'll own it! 😄 I'll write the first version by next Wednesday and ask Suga and Daniel to review it.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Chủ động nhận việc, có người hỗ trợ và có hạn. Junior Developer tương lai đây rồi!",
+          "rep": { "team": 2, "boss": 1 },
+          "explain_vi": "Nhận việc vui vẻ, có hạn chót, có người review. Đây chính là ownership.",
           "next": "end"
         },
         {
-          "text": "Maybe Daniel? He likes pipelines.",
+          "text": "Maybe someone more senior should do it?",
           "score": 10,
-          "explain_vi": "Đề xuất người phù hợp là được, nhưng đây là ý tưởng của bạn. Hãy chủ động nhận.",
-          "better": "I can own it. I'll write the config check with Daniel and show the team next Monday.",
+          "explain_vi": "Khiêm tốn, nhưng đây là ý tưởng của bạn và cơ hội để thể hiện. Bạn có thể nhờ người senior review.",
+          "better": "I'll own it! I'll write the first version by next Wednesday and ask Suga and Daniel to review it.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Added to the board as an action item, with an owner! And for the record: nobody suggested more meetings. The team thanks you. 🙏",
-      "npcLine_vi": "Đã thêm vào bảng như một action item, có người phụ trách! Và xin ghi nhận: không ai đề xuất họp thêm. Cả nhóm cảm ơn bạn. 🙏",
-      "guide_vi": "Retro tốt: ví dụ cụ thể → nói về quy trình, không đổ lỗi → cải thiện làm được → có người phụ trách.",
+      "npcLine": "Action item written: \"Release checklist. Owner: Fresher. Due: Wednesday.\" J-Hope: \"Name and date! The first real action item of 2026. And for \\\"fewer meetings\\\"... let's book a meeting to discuss it.\" Everyone groans. 😩",
+      "npcLine_vi": "Action item đã ghi: \"Checklist phát hành. Phụ trách: Fresher. Hạn: thứ Tư.\" J-Hope: \"Có tên và có ngày! Action item thật sự đầu tiên của năm 2026. Còn vụ \\\"bớt họp\\\"... mình đặt một cuộc họp để bàn nhé.\" Cả phòng rên lên. 😩",
+      "guide_vi": "Retro tốt: went well (cụ thể) → xem lại action item cũ → improvement nhỏ, làm được → vote → mỗi action item có người phụ trách và hạn chót.",
       "end": true
     }
   ]

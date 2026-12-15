@@ -6,23 +6,24 @@
   "type": "conversation",
   "channel": "talk",
   "title": "Agree the project charter with the CEO and the client",
-  "title_vi": "Thống nhất hiến chương dự án với CEO và khách hàng",
+  "title_vi": "Thống nhất project charter với CEO và khách hàng",
   "npc": "bank",
   "location": "ceo_office",
   "vocab": [
     "project-charter",
     "project-sponsor",
     "measurable",
-    "non-goal"
+    "non-goal",
+    "hard-deadline"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Bank is behind his desk. Mara is on the sofa with a latte. Copter has a new notebook. Bank: \"A project charter. One page. Why we're doing this, what 'done' means and who to blame. Copter suggested I say 'who is accountable'. Begin.\"",
-      "npcLine_vi": "Bank ngồi sau bàn làm việc. Mara ngồi trên sofa với ly latte. Copter cầm một cuốn sổ mới. Bank: \"Hiến chương dự án. Một trang. Vì sao làm, thế nào là 'xong', và đổ lỗi cho ai. Copter gợi ý tôi nói 'ai chịu trách nhiệm'. Bắt đầu đi.\"",
-      "guide_vi": "Project charter = hiến chương dự án, tài liệu ngắn chính thức khởi động dự án: mục tiêu, phạm vi, tiêu chí thành công, vai trò. Project sponsor = người bảo trợ dự án, cấp tiền và có tiếng nói cuối cùng.",
+      "npcLine": "Bank is behind his desk. Mara is on the sofa with a latte. Her VP, Mr. Hùng, is on the Teams screen with his camera off. Copter has a new notebook. Bank: \"A project charter. One page. Why we're doing this, what 'done' means, and who to blame. Copter suggested 'who is accountable'. Begin.\"",
+      "npcLine_vi": "Bank ngồi sau bàn. Mara ngồi sofa với ly latte. VP của cô ấy, anh Hùng, đang ở trên màn hình Teams, tắt camera. Copter cầm một cuốn sổ mới. Bank: \"Project charter. Một trang. Vì sao làm, thế nào là 'xong', và đổ lỗi cho ai. Copter gợi ý nói là 'ai chịu trách nhiệm'. Bắt đầu đi.\"",
+      "guide_vi": "Project charter = tài liệu ngắn chính thức khởi động dự án: mục tiêu, phạm vi, tiêu chí thành công, vai trò. Project sponsor = người bảo trợ dự án, cấp tiền và có tiếng nói cuối cùng. PM giỏi dẫn dắt cuộc họp bằng một khung rõ ràng.",
       "choices": [
         {
           "text": "I'd suggest four parts: the goal, measurable success criteria, what's out of scope, and roles. As project sponsor, Bank has the final say. Shall we start with the goal?",
@@ -30,45 +31,47 @@
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Đưa ra khung rõ ràng ngay từ đầu, xác nhận vai trò người bảo trợ, và dẫn dắt cuộc họp. Rất PM.",
+          "explain_vi": "Đưa ra khung rõ ràng, xác nhận vai trò người bảo trợ, và dẫn dắt cuộc họp. Rất PM.",
           "next": "goal"
         },
         {
           "text": "Before we write anything, could I ask what success looks like for each of you, six months from now?",
           "score": 22,
-          "explain_vi": "Hỏi kỳ vọng của từng người trước khi viết. Khôn khéo, chỉ cần sau đó biến chúng thành con số.",
+          "explain_vi": "Hỏi kỳ vọng của từng người trước khi viết. Khôn khéo, miễn là sau đó biến chúng thành con số.",
           "next": "visions"
         },
         {
           "text": "Let's just list all the features and get started.",
           "score": 8,
-          "explain_vi": "Danh sách tính năng chưa phải hiến chương. Thiếu lý do, tiêu chí thành công và điều không làm.",
+          "explain_vi": "Danh sách tính năng chưa phải charter: thiếu lý do, tiêu chí thành công và những điều không làm.",
           "better": "I'd suggest four parts: the goal, measurable success criteria, what's out of scope, and roles. Shall we start with the goal?",
           "next": "features"
         },
         {
           "text": "Who to blame? Easy. Kevin the bug.",
           "score": 2,
-          "explain_vi": "Kevin là bug của V, và nó không có mặt để tự bào chữa. Bank không cười. 🐛",
+          "explain_vi": "Kevin là con bug của V, và nó không có mặt để tự bào chữa. Bank không cười. VP của Mara cũng không, dù camera tắt. 🐛",
+          "better": "I'd suggest four parts: the goal, success criteria, scope, and roles.",
           "retry": true
         }
       ]
     },
     {
       "id": "visions",
-      "npcLine": "Mara: \"Success? My VP stops emailing me at midnight.\" Bank: \"Success is spending less than I fear.\" Copter, without looking up: \"For the record, he fears a lot.\"",
-      "npcLine_vi": "Mara: \"Thành công à? VP của tôi thôi gửi email cho tôi lúc nửa đêm.\" Bank: \"Thành công là tiêu ít hơn mức tôi sợ.\" Copter, không ngẩng lên: \"Xin ghi nhận, anh ấy sợ nhiều lắm.\"",
+      "npcLine": "Mara: \"Success? My VP stops emailing me at midnight.\" A cough from the Teams screen. Bank: \"Success is spending less than I fear.\" Copter, without looking up: \"For the record, he fears a lot.\"",
+      "npcLine_vi": "Mara: \"Thành công à? VP của tôi thôi gửi email cho tôi lúc nửa đêm.\" Một tiếng ho vang lên từ màn hình Teams. Bank: \"Thành công là tiêu ít hơn mức tôi sợ.\" Copter, không ngẩng lên: \"Xin ghi nhận, anh ấy sợ nhiều lắm.\"",
+      "guide_vi": "Measurable = đo lường được. Biến mong muốn mơ hồ thành con số cụ thể, có thời hạn.",
       "choices": [
         {
           "text": "So: customers come back more, and we stay within budget. Let's make both measurable: fifty thousand members in three months, and no spending above the agreed budget. Fair?",
           "score": 25,
-          "explain_vi": "Tóm tắt mong muốn của cả hai người, rồi biến chúng thành con số đo được. Chuẩn.",
+          "explain_vi": "Tóm tắt mong muốn của cả hai bên rồi biến chúng thành con số đo được. Chuẩn.",
           "next": "outscope"
         },
         {
           "text": "Okay, so everyone will be happy. Moving on.",
           "score": 12,
-          "explain_vi": "\"Ai cũng vui\" không đo được. Hãy biến mong muốn thành con số cụ thể.",
+          "explain_vi": "\"Ai cũng vui\" không đo được, và VP vừa ho một tiếng rất có ý nghĩa.",
           "better": "Let's make both measurable: fifty thousand members in three months, and no spending above the agreed budget.",
           "next": "outscope"
         }
@@ -76,181 +79,224 @@
     },
     {
       "id": "features",
-      "npcLine": "Bank: \"Features are not a charter. Features are a shopping list. I asked why, what 'done' means and who decides.\" Copter writes 'shopping list' and underlines it twice.",
-      "npcLine_vi": "Bank: \"Tính năng không phải hiến chương. Tính năng là danh sách đi chợ. Tôi hỏi vì sao, thế nào là 'xong', và ai quyết định.\" Copter ghi 'danh sách đi chợ' và gạch chân hai lần.",
+      "npcLine": "Bank: \"Features are not a charter. Features are a shopping list. I asked why, what 'done' means, and who decides.\" Copter writes 'shopping list' and underlines it twice. The Teams screen says nothing, loudly.",
+      "npcLine_vi": "Bank: \"Tính năng không phải charter. Tính năng là danh sách đi chợ. Tôi hỏi vì sao, thế nào là 'xong', và ai quyết định.\" Copter ghi 'danh sách đi chợ' và gạch chân hai lần. Màn hình Teams im lặng, một cách rất to.",
       "choices": [
         {
-          "text": "Fair point. Let's start with why: what problem should this app solve for Mara's customers, and how will we know it worked?",
+          "text": "Fair point. Let's start with why: customers should come back more often. Success means fifty thousand members in three months. Does that match what you need, Mara?",
           "score": 25,
-          "explain_vi": "Nhận góp ý và quay lại đúng câu hỏi quan trọng nhất: vì sao, và đo thế nào.",
-          "next": "goal"
+          "explain_vi": "Nhận góp ý nhanh, quay về mục tiêu và tiêu chí đo được, rồi hỏi lại khách hàng.",
+          "next": "outscope"
         },
         {
           "text": "Okay, but the features are quite important too.",
           "score": 10,
-          "explain_vi": "Tính năng quan trọng, nhưng chưa phải lúc. Bank đang chờ câu \"vì sao\".",
-          "better": "Fair point. Let's start with why: what problem should this app solve, and how will we know it worked?",
-          "next": "goal"
+          "explain_vi": "Cãi lại CEO trước mặt khách hàng về việc mình làm chưa đúng. Hãy quay về mục tiêu.",
+          "better": "Fair point. Let's start with why, and how we'll measure it.",
+          "next": "outscope"
         }
       ]
     },
     {
       "id": "goal",
-      "npcLine": "Mara: \"The goal is simple: a loyalty app for all four hundred stores, so customers come back more often. My VP says 'more often' a lot. He's never said a number.\" Bank: \"I like numbers.\"",
-      "npcLine_vi": "Mara: \"Mục tiêu đơn giản thôi: một app khách hàng thân thiết cho cả bốn trăm cửa hàng, để khách quay lại thường xuyên hơn. VP của tôi nói 'thường xuyên hơn' suốt. Anh ấy chưa bao giờ nói một con số.\" Bank: \"Tôi thích con số.\"",
-      "guide_vi": "Measurable = đo lường được. Mục tiêu trong hiến chương cần con số và thời hạn, để sau này không ai cãi nhau về chuyện \"đã xong chưa\".",
+      "npcLine": "Mara: \"The goal is simple: a loyalty app for all four hundred stores, so customers come back more often. My VP says 'more often' a lot.\" Mr. Hùng, unmuting: \"More often.\" He mutes again. Bank: \"I like numbers.\"",
+      "npcLine_vi": "Mara: \"Mục tiêu đơn giản thôi: một app khách hàng thân thiết cho cả bốn trăm cửa hàng, để khách quay lại thường xuyên hơn. VP của tôi hay nói 'thường xuyên hơn' lắm.\" Anh Hùng bật mic: \"Thường xuyên hơn.\" Rồi tắt mic. Bank: \"Tôi thích con số.\"",
+      "guide_vi": "\"Thường xuyên hơn\" không phải tiêu chí thành công. Đề xuất con số, rồi hỏi người có quyền duyệt.",
       "choices": [
         {
-          "text": "Then let's make it measurable: fifty thousand members in the first three months, and repeat visits up ten percent. Mara, would your VP sign off on those numbers?",
+          "text": "Then let's make it measurable: fifty thousand members in the first three months, and repeat visits up ten percent. Mr. Hùng, would you sign off on those numbers?",
           "score": 25,
           "rep": {
             "client": 1
           },
-          "explain_vi": "Biến mục tiêu mơ hồ thành hai con số đo được, và hỏi người có quyền duyệt. Bank gật đầu nhẹ.",
+          "explain_vi": "Biến mục tiêu thành hai con số, và hỏi thẳng người có quyền quyết định. Rất tự tin.",
           "next": "outscope"
         },
         {
           "text": "'More often' is hard to test. Could we agree a baseline first? If we know today's repeat-visit rate, we can set a realistic target.",
           "score": 22,
-          "explain_vi": "Muốn đặt mục tiêu thì cần điểm xuất phát. Câu hỏi rất chuyên nghiệp.",
+          "explain_vi": "Đề xuất đo mốc hiện tại trước khi đặt mục tiêu. Rất thực tế.",
           "next": "outscope"
         },
         {
           "text": "Great, more often it is. Next point.",
           "score": 8,
-          "explain_vi": "Ba tháng nữa, ai sẽ quyết định \"thường xuyên hơn\" đã đạt hay chưa? Cần một con số.",
-          "better": "Then let's make it measurable: fifty thousand members in the first three months, and repeat visits up ten percent.",
+          "explain_vi": "Ba tháng nữa, ai sẽ nói được dự án thành công hay thất bại? Không ai cả.",
+          "better": "Let's make it measurable: fifty thousand members in three months, and repeat visits up ten percent.",
           "next": "outscope"
         }
       ]
     },
     {
       "id": "outscope",
-      "npcLine": "Bank: \"Good. Now the dangerous part.\" Mara: \"Can the app also take payments? And show a store map? And maybe you could redesign our website, while you're in there?\" Bank looks at you. The cookie jar stays closed.",
-      "npcLine_vi": "Bank: \"Tốt. Giờ đến phần nguy hiểm.\" Mara: \"App có nhận thanh toán luôn được không? Có bản đồ cửa hàng nữa? Và tiện thể các bạn thiết kế lại website của chúng tôi luôn nhé?\" Bank nhìn bạn. Hũ bánh quy vẫn đóng.",
-      "guide_vi": "Non-goal = điều cố ý KHÔNG làm trong dự án. Ghi rõ non-goals vào hiến chương là cách tốt nhất để chống phình phạm vi (scope creep).",
+      "npcLine": "Bank: \"Good. Now the dangerous part.\" Mara: \"Can the app also take payments? And show a store map? And maybe you could refresh our website, while you're in there?\" Bank looks at you. The cookie jar stays closed.",
+      "npcLine_vi": "Bank: \"Tốt. Giờ tới phần nguy hiểm.\" Mara: \"App có nhận thanh toán luôn được không? Có bản đồ cửa hàng nữa? Tiện thể làm mới website của chúng tôi luôn nhé?\" Bank nhìn bạn. Hũ bánh quy vẫn đóng.",
+      "guide_vi": "Non-goal = điều dự án chủ động KHÔNG làm. Ghi non-goal vào charter là cách chặn scope creep (phạm vi phình dần) từ ngày đầu. 💬 \"while you're in there\" = \"tiện tay làm luôn\", câu kinh điển mở đầu scope creep.",
       "choices": [
         {
-          "text": "Those are good ideas, but let's list them as non-goals for this phase: no payments and no website redesign. The store map could be a stretch goal. That keeps the launch date safe.",
+          "text": "Those are good ideas, but let's list them as non-goals for this phase: no payments and no website. The store map can be a stretch goal. That keeps the launch safe.",
           "score": 25,
           "rep": {
-            "boss": 1,
-            "client": 1
+            "boss": 1
           },
-          "explain_vi": "Ghi nhận ý tưởng, ghi rõ điều không làm vào hiến chương, và giải thích vì lợi ích chung: giữ ngày ra mắt.",
+          "explain_vi": "Từ chối khéo: ghi nhận ý tưởng, ghi thành non-goal, để lại một stretch goal. Ngày ra mắt được bảo vệ.",
           "next": "twist"
         },
         {
-          "text": "Could we rank them? If we must launch in twelve weeks, which one would your VP miss least? The others go on a 'not now' list.",
+          "text": "Could we rank them? If we only have twelve weeks, which one would your customers miss least? The others go on a 'not now' list.",
           "score": 22,
-          "explain_vi": "Để khách hàng tự xếp ưu tiên trong giới hạn thời gian. Khéo léo.",
+          "explain_vi": "Để khách hàng tự xếp hạng: họ tự thấy cái giá của mỗi yêu cầu.",
           "next": "twist"
         },
         {
           "text": "Sure, we can do all of that.",
           "score": 8,
-          "explain_vi": "Bạn vừa nhận thêm hai dự án mà không có thêm ngày hay ngân sách. Copter đã ngừng viết.",
-          "better": "Those are good ideas, but let's list them as non-goals for this phase: no payments and no website redesign.",
-          "next": "creep"
+          "explain_vi": "Copter lặng lẽ viết 'ngân sách website' vào sổ. Đó là một ngân sách khác. Lớn hơn nhiều.",
+          "better": "Let's list payments and the website as non-goals for this phase. The store map can be a stretch goal.",
+          "next": "twist"
         },
         {
           "text": "No. Next question.",
           "score": 2,
-          "explain_vi": "Đúng ý, sai cách. Từ chối khách hàng cộc lốc ngay buổi đầu tiên là mất điểm lớn. 🥶",
+          "explain_vi": "Đúng ý, sai cách. Nói \"không\" trống trơn với khách hàng trước mặt VP của họ là mất điểm.",
+          "better": "Good ideas, but let's list them as non-goals for this phase.",
           "retry": true
         }
       ]
     },
     {
-      "id": "creep",
-      "npcLine": "Copter, quietly: \"Sir, should I add 'website redesign' to the budget? It's a different budget. It's a bigger budget.\" Bank's eyebrow rises exactly one millimetre.",
-      "npcLine_vi": "Copter nói khẽ: \"Thưa anh, em có nên thêm 'thiết kế lại website' vào ngân sách không? Đó là ngân sách khác. Một ngân sách lớn hơn.\" Lông mày của Bank nhướng lên đúng một milimét.",
+      "id": "twist",
+      "npcLine": "Mr. Hùng's camera suddenly turns on. He's in a car. \"One thing. We already told the stores: the app is live before Tết. The posters are printed.\" Mara goes pale. Bank counts on his fingers. Copter, quietly: \"That's nine weeks. Not twelve.\"",
+      "npcLine_vi": "Camera của anh Hùng bất ngờ bật lên. Anh ấy đang ngồi trên ô tô. \"Một chuyện. Chúng tôi đã thông báo cho các cửa hàng: app chạy trước Tết. Poster in xong rồi.\" Mara tái mặt. Bank đếm ngón tay. Copter nói khẽ: \"Vậy là chín tuần. Không phải mười hai.\"",
+      "guide_vi": "Twist thật: một hard deadline (hạn chót cứng, không dời được) xuất hiện giữa cuộc họp. Đừng hứa bừa, cũng đừng hoảng. Cách chuẩn: giữ ngày, cắt phạm vi thành giai đoạn, và xác nhận lại bằng văn bản.",
       "choices": [
         {
-          "text": "Let me correct myself: payments and the website are out of scope for this phase. We can revisit them after launch, with their own estimate.",
+          "text": "Understood, Tết is a hard deadline. Phase one is sign-up, points and rewards, live before Tết. Everything else moves to phase two. I'll confirm the plan in writing by Friday.",
           "score": 25,
-          "explain_vi": "Sửa sai ngay trước CEO, rõ ràng và có hướng xử lý sau. Dám sửa sai là điểm cộng.",
-          "next": "twist"
+          "rep": {
+            "client": 1,
+            "boss": 1
+          },
+          "explain_vi": "Chấp nhận ràng buộc, cắt phạm vi thay vì hứa làm hết, và có mốc xác nhận. Bank khẽ gật đầu.",
+          "next": "roles"
         },
         {
-          "text": "Maybe we'll squeeze the website in somehow.",
-          "score": 10,
-          "explain_vi": "\"Bằng cách nào đó\" không phải kế hoạch. Hãy ghi nó ra ngoài phạm vi.",
-          "better": "Let me correct myself: payments and the website are out of scope for this phase.",
-          "next": "twist"
+          "text": "Thank you for telling us now, not in week eight. Before I commit, could I ask what exactly the posters promise? That tells us what must be live.",
+          "score": 22,
+          "explain_vi": "Hỏi đúng câu: poster hứa gì thì đó mới là phạm vi bắt buộc. Rất tỉnh táo.",
+          "next": "posters"
+        },
+        {
+          "text": "No problem, we'll just work faster.",
+          "score": 8,
+          "explain_vi": "\"Làm nhanh hơn\" không phải kế hoạch, và team chưa được hỏi ý kiến. Copter đã ghi lại câu này.",
+          "better": "Understood, Tết is a hard deadline. Then phase one is sign-up, points and rewards. Everything else moves to phase two.",
+          "next": "roles"
+        },
+        {
+          "text": "Then reprint the posters.",
+          "score": 3,
+          "explain_vi": "Bảo VP của khách hàng in lại poster cho bốn trăm cửa hàng. Camera của anh ấy tắt lại, kèm theo cả hợp đồng. 😬",
+          "better": "Understood, Tết is a hard deadline. Let's phase the scope so the core is live before Tết.",
+          "retry": true
         }
       ]
     },
     {
-      "id": "twist",
-      "npcLine": "Bank: \"One more thing. I'll approve the budget. But I also want to approve every screen design. And the font.\" Mara puts her latte down. \"...I thought I was approving the designs?\"",
-      "npcLine_vi": "Bank: \"Một chuyện nữa. Tôi sẽ duyệt ngân sách. Nhưng tôi cũng muốn duyệt mọi màn hình thiết kế. Và cả phông chữ.\" Mara đặt ly latte xuống. \"...Tôi tưởng tôi là người duyệt thiết kế?\"",
-      "guide_vi": "Hai người cùng muốn quyền quyết định: tách rõ ai quyết việc gì, kèm lý do. Mỗi quyết định chỉ nên có một người chịu trách nhiệm cuối cùng.",
+      "id": "posters",
+      "npcLine": "Mr. Hùng holds a poster up to the camera: 'Scan, join, get your first reward!' Mara: \"So... sign-up, points and one reward.\" Bank: \"Not payments.\" Mara: \"Not payments.\" Copter writes 'NOT PAYMENTS' in capitals.",
+      "npcLine_vi": "Anh Hùng giơ poster lên camera: 'Quét mã, tham gia, nhận phần thưởng đầu tiên!' Mara: \"Vậy là... đăng ký, tích điểm và một phần thưởng.\" Bank: \"Không có thanh toán.\" Mara: \"Không có thanh toán.\" Copter viết 'KHÔNG THANH TOÁN' bằng chữ in hoa.",
       "choices": [
         {
-          "text": "Let's split it clearly: Mara approves the designs, since her customers use them. Bank, as sponsor, you approve budget and scope changes. Fonts we leave to Linh, our designer.",
+          "text": "Perfect, the poster is our scope. Phase one: scan, join, earn and redeem, live before Tết. Everything else is phase two. I'll put that in the charter today.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Biến tấm poster thành phạm vi giai đoạn một. Ai cũng hiểu, không ai cãi được.",
+          "next": "roles"
+        },
+        {
+          "text": "Okay, so we'll try to do everything on the poster and more.",
+          "score": 12,
+          "explain_vi": "\"And more\" chính là scope creep. Poster đã cho bạn phạm vi, đừng tự thêm vào.",
+          "better": "The poster is our scope. Phase one: scan, join, earn and redeem, live before Tết.",
+          "next": "roles"
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "npcLine": "Bank: \"Acceptable. One more thing. I'll approve the budget. I also want to approve every screen design. And the font.\" Mara puts her latte down. \"...I thought I was approving the designs?\" On Teams, Mr. Hùng's camera goes off again.",
+      "npcLine_vi": "Bank: \"Chấp nhận được. Thêm một chuyện. Tôi sẽ duyệt ngân sách. Tôi cũng muốn duyệt từng màn hình thiết kế. Và cả font chữ.\" Mara đặt ly latte xuống. \"...Tôi tưởng tôi là người duyệt thiết kế?\" Trên Teams, camera của anh Hùng lại tắt.",
+      "guide_vi": "Mỗi quyết định nên có một người chịu trách nhiệm cuối cùng. Hai người cùng duyệt một thứ = mọi thứ chậm gấp đôi.",
+      "choices": [
+        {
+          "text": "Let's split it clearly: Mara approves the designs, since her customers use them. Bank, as sponsor, you approve budget and scope changes. Fonts we leave to Linh.",
           "score": 25,
           "rep": {
             "boss": 1,
             "client": 1
           },
-          "explain_vi": "Mỗi quyết định một người, có lý do cho từng người. Không ai mất mặt, kể cả phông chữ.",
+          "explain_vi": "Chia quyền rõ ràng và có lý do. Bank giữ quyền quan trọng nhất, Mara giữ thể diện, Linh giữ font chữ.",
           "next": "close"
         },
         {
-          "text": "Could we have one decision-maker per area? Mara for designs, Bank for money and scope. Otherwise every screen needs two signatures, and we'll miss the launch.",
+          "text": "Could we have one decision-maker per area? With nine weeks, if every screen needs two signatures, we'll miss Tết.",
           "score": 22,
-          "explain_vi": "Nêu nguyên tắc và hậu quả của việc hai người cùng duyệt. Thuyết phục.",
+          "explain_vi": "Dùng chính hard deadline vừa xuất hiện làm lý do. Thuyết phục.",
           "next": "close"
         },
         {
           "text": "Bank is the CEO, so Bank decides everything.",
           "score": 8,
-          "explain_vi": "Mara là khách hàng và là người dùng thiết kế. Gạt cô ấy ra sẽ làm chậm và mất lòng khách.",
-          "better": "Let's split it clearly: Mara approves the designs. Bank, as sponsor, you approve budget and scope changes.",
+          "explain_vi": "Mara vừa mất quyền duyệt thiết kế trước mặt VP của mình. Không khí trong phòng lạnh hơn cả điều hoà.",
+          "better": "Mara approves the designs. Bank, as sponsor, approves budget and scope changes.",
           "next": "close"
         },
         {
           "text": "Let's settle it with rock, paper, scissors.",
           "score": 3,
-          "explain_vi": "Copter đã lấy sẵn giấy. Nhưng hiến chương không nên được quyết bằng oẳn tù tì. ✂️",
+          "explain_vi": "Copter đã đứng dậy để làm trọng tài. Đừng. ✂️",
+          "better": "Let's split it clearly: Mara approves designs, Bank approves budget and scope.",
           "retry": true
         }
       ]
     },
     {
       "id": "close",
-      "npcLine": "Bank: \"Acceptable. Summarise the charter. One sentence. Copter is timing you.\" Copter holds up his phone. The stopwatch is already running.",
-      "npcLine_vi": "Bank: \"Chấp nhận được. Tóm tắt hiến chương. Một câu. Copter đang bấm giờ.\" Copter giơ điện thoại lên. Đồng hồ bấm giờ đã chạy.",
+      "npcLine": "Bank: \"Summarise the charter. One sentence. Copter is timing you.\" Copter holds up his phone. The stopwatch is already running. It was running before he asked.",
+      "npcLine_vi": "Bank: \"Tóm tắt charter. Một câu. Copter đang bấm giờ.\" Copter giơ điện thoại lên. Đồng hồ bấm giờ đã chạy. Nó đã chạy từ trước khi anh ấy được yêu cầu.",
+      "guide_vi": "Tóm tắt dự án trong một câu: mục tiêu, thời hạn, thước đo, giới hạn, người quyết định.",
       "choices": [
         {
-          "text": "A loyalty app for four hundred stores, live in twelve weeks, fifty thousand members in three months, no payments or website, Bank owns budget, Mara owns designs.",
+          "text": "A loyalty app for four hundred stores, live before Tết, fifty thousand members in three months, no payments or website, Bank owns budget, Mara owns designs.",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Một câu chứa đủ mục tiêu, thời hạn, con số, điều không làm và vai trò. Ấn tượng.",
+          "explain_vi": "Một câu chứa đủ mục tiêu, hard deadline, thước đo, non-goal và vai trò. Đúng chuẩn charter.",
           "next": "end"
         },
         {
-          "text": "In short: launch a loyalty app in twelve weeks, measure success by members and repeat visits, and keep everything else for phase two. I'll send the one-page version today.",
+          "text": "In short: core loyalty features live before Tết, success measured by members and repeat visits, everything else in phase two. I'll send the one-page version today.",
           "score": 22,
-          "explain_vi": "Tóm tắt rõ ràng, kèm cam kết gửi bản viết trong ngày.",
+          "explain_vi": "Gọn, rõ, có hành động tiếp theo. Hơi thiếu phần vai trò, nhưng vẫn rất tốt.",
           "next": "end"
         },
         {
           "text": "It's a long story, so I'll email it.",
           "score": 6,
-          "explain_vi": "Hiến chương mà không tóm được trong một câu thì có lẽ chưa đủ rõ.",
-          "better": "A loyalty app for four hundred stores, live in twelve weeks, fifty thousand members in three months, no payments or website.",
+          "explain_vi": "Charter một trang mà \"chuyện dài\" thì có vấn đề. Copter dừng đồng hồ với vẻ thất vọng.",
+          "better": "A loyalty app for four hundred stores, live before Tết, fifty thousand members in three months, no payments or website.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Copter: \"Nineteen seconds. New record.\" Bank opens the cookie jar, looks inside, closes it again. \"Next time, fifteen.\" Mara, whispering: \"Was that a yes?\" Copter: \"That was an enthusiastic yes. For him.\"",
-      "npcLine_vi": "Copter: \"Mười chín giây. Kỷ lục mới.\" Bank mở hũ bánh quy, nhìn vào trong, rồi đóng lại. \"Lần sau, mười lăm.\" Mara thì thầm: \"Thế là đồng ý à?\" Copter: \"Đó là một lời đồng ý rất nhiệt tình. Với anh ấy.\"",
+      "npcLine": "Copter: \"Nineteen seconds. New record.\" Bank opens the cookie jar, looks inside, closes it again. \"Next time, fifteen.\" Mara, whispering: \"Was that a yes?\" Copter: \"That was an enthusiastic yes. For him.\" On Teams, Mr. Hùng types: 'ok'. Mara: \"...That's his enthusiastic yes.\"",
+      "npcLine_vi": "Copter: \"Mười chín giây. Kỷ lục mới.\" Bank mở hũ bánh quy, nhìn vào trong, rồi đóng lại. \"Lần sau, mười lăm.\" Mara thì thầm: \"Vậy là đồng ý hả?\" Copter: \"Đó là một cái gật đầu nhiệt tình. Theo kiểu của anh ấy.\" Trên Teams, anh Hùng gõ: 'ok'. Mara: \"...Đó là kiểu đồng ý nhiệt tình của anh ấy.\"",
       "end": true
     }
   ]

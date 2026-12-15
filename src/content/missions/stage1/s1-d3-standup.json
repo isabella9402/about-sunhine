@@ -5,43 +5,35 @@
   "kind": "main",
   "type": "conversation",
   "title": "Stand-up: staging is down",
-  "title_vi": "Stand-up: server staging bị sập",
+  "title_vi": "Stand-up: staging bị sập",
   "npc": "rm",
   "location": "meeting_room",
   "vocab": [
     "staging",
-    "blocker"
+    "blocker",
+    "its-always-dns"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, everyone! J-Hope is stuck in another meeting, so I'm running stand-up today. Short and sweet, I promise. Jimin just said \"pixels, pixels, more pixels.\" Thanks, Jimin. You're up! What did you do yesterday?",
-      "npcLine_vi": "Chào buổi sáng mọi người! J-Hope đang kẹt ở cuộc họp khác, nên hôm nay mình chủ trì stand-up. Ngắn gọn thôi, hứa đấy. Jimin vừa nói \"pixel, pixel, thêm pixel.\" Cảm ơn Jimin. Đến lượt bạn! Hôm qua bạn làm gì?",
-      "guide_vi": "Hôm qua bạn nhận ticket đầu tiên và sửa lỗi chính tả trên nút đăng nhập và đăng ký. Việc đã làm dùng thì quá khứ. 💬 \"You're up\" = đến lượt bạn.",
+      "npcLine": "Morning! J-Hope is stuck on a client call, so I'm running stand-up. Jimin's update was one word: \"pixels\". Thanks, Jimin. Your turn! What did you do yesterday?",
+      "npcLine_vi": "Chào buổi sáng! J-Hope đang kẹt cuộc gọi với khách, nên anh chủ trì stand-up. Cập nhật của Jimin chỉ có một chữ: \"pixel\". Cảm ơn Jimin. Đến lượt bạn! Hôm qua bạn làm gì?",
+      "guide_vi": "Hôm qua bạn sửa lỗi chính tả, cập nhật snapshot test, và mở pull request đầu tiên. Dùng thì quá khứ.",
       "choices": [
         {
-          "text": "Yesterday I took my first ticket and fixed the typo on the login and sign-up buttons.",
+          "text": "Yesterday I fixed the login typo, updated the snapshot tests, and opened my first pull request.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Cụ thể, đúng thì quá khứ (took, fixed), đúng phong cách stand-up.",
+          "rep": { "team": 2 },
+          "explain_vi": "Ba việc cụ thể, đúng thì quá khứ. Stand-up chuẩn.",
           "next": "today"
         },
         {
-          "text": "Some typo stuff.",
-          "score": 10,
-          "explain_vi": "Quá mơ hồ. Hãy nói rõ ticket nào, đã làm gì.",
-          "better": "Yesterday I fixed the typo on the login and sign-up buttons.",
-          "next": "today"
-        },
-        {
-          "text": "Yesterday I fix the typo.",
-          "score": 3,
-          "explain_vi": "Có \"yesterday\" thì phải dùng quá khứ: \"Yesterday I fixed the typo.\"",
-          "better": "Yesterday I fixed the typo on the login button.",
+          "text": "Pixels too.",
+          "score": 6,
+          "explain_vi": "Đùa theo Jimin thì vui 😄 nhưng team cần biết bạn đã làm gì.",
+          "better": "Yesterday I fixed the login typo and opened my first pull request.",
           "retry": true
         }
       ]
@@ -49,90 +41,71 @@
     {
       "id": "today",
       "npcLine": "Nice, clean work. And what's the plan for today?",
-      "npcLine_vi": "Gọn gàng lắm. Còn kế hoạch hôm nay thì sao?",
-      "guide_vi": "Hôm nay bạn sẽ push nhánh code và mở pull request (PR) đầu tiên. Nếu hơi lo về Git, cứ nói thật.",
+      "npcLine_vi": "Gọn gàng đấy. Còn kế hoạch hôm nay?",
+      "guide_vi": "Hôm nay bạn xử lý góp ý review trên PR. Bạn hơi lo về Git. Có thể nói thật điều đó.",
       "choices": [
         {
-          "text": "Today I'll push my branch and open my first pull request. Jungkook offered to help me with Git.",
+          "text": "Today I'll work on the review comments on my PR. Then I'll test the fix on staging.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Kế hoạch rõ ràng, và cho team biết bạn đã có người hỗ trợ.",
+          "explain_vi": "Kế hoạch rõ ràng, theo thứ tự. Dùng \"I'll\" cho việc sẽ làm.",
           "next": "staging"
         },
         {
-          "text": "I'll open a pull request, I think. But I'm a bit nervous about Git.",
-          "score": 20,
-          "explain_vi": "Thật thà về cảm xúc trong stand-up cũng tốt: team sẽ biết để giúp bạn.",
+          "text": "Review comments on my PR. And honestly, I'm a bit scared of Git.",
+          "score": 22,
+          "explain_vi": "Thật thà về điểm yếu là dũng cảm, và giúp team hỗ trợ đúng lúc.",
           "next": "nervous"
-        },
-        {
-          "text": "Today I'm going to rewrite the whole app.",
-          "score": 3,
-          "explain_vi": "Một intern viết lại toàn bộ ứng dụng trong một ngày? RM vừa làm rơi cốc cà phê. 😅",
-          "better": "Today I'll push my branch and open my first pull request.",
-          "retry": true
         }
       ]
     },
     {
       "id": "nervous",
       "npcLine": "Totally normal. Everyone is scared of Git. Even Git is scared of Git. Jungkook can sit with you after this. Okay?",
-      "npcLine_vi": "Hoàn toàn bình thường. Ai cũng sợ Git. Đến Git cũng sợ Git. Sau buổi này Jungkook có thể ngồi cùng bạn. Được chứ?",
-      "guide_vi": "RM đề nghị Jungkook giúp bạn. Hãy cảm ơn.",
+      "npcLine_vi": "Hoàn toàn bình thường. Ai cũng sợ Git. Đến Git cũng sợ Git. Họp xong Jungkook có thể ngồi cùng bạn. Được chứ?",
+      "guide_vi": "Cảm ơn và nhận lời giúp.",
       "choices": [
         {
-          "text": "Thanks, that would really help!",
-          "score": 22,
-          "explain_vi": "Nhận lời giúp đỡ một cách vui vẻ. \"That would really help\" = vậy thì giúp được nhiều lắm.",
+          "text": "Yes, please! Thank you, that really helps.",
+          "score": 25,
+          "explain_vi": "Nhận lời giúp và cảm ơn. Đơn giản, chân thành.",
           "next": "staging"
         },
         {
-          "text": "Okay, I'll ask him.",
-          "score": 15,
-          "explain_vi": "Được, nhưng thêm lời cảm ơn sẽ ấm áp hơn.",
-          "better": "Thanks, that would really help!",
+          "text": "No, it's okay. I'll watch YouTube.",
+          "score": 10,
+          "explain_vi": "Tự học tốt, nhưng có người giỏi ngồi cùng thì nhanh hơn nhiều.",
+          "better": "Yes, please! Thank you, that really helps.",
           "next": "staging"
         }
       ]
     },
     {
       "id": "staging",
-      "npcLine": "Great. Oh, V has a hand up. V says: \"The staging server is down, so nobody can test.\" Hmm, that's a blocker for the whole team. Does it block you today?",
-      "npcLine_vi": "Tốt. Ồ, V đang giơ tay. V nói: \"Server staging bị sập, nên không ai test được.\" Hừm, đó là blocker của cả team. Nó có chặn việc của bạn hôm nay không?",
-      "guide_vi": "Staging = môi trường thử nghiệm giống thật, trước khi lên production. Bạn chỉ cần staging sau khi PR được merge, nên hôm nay nó chưa chặn bạn. Hãy trả lời chính xác, không phóng đại.",
+      "npcLine": "Oh, V has a hand up. V says: \"Staging is down. Nobody can test.\" And Jungkook just shouted \"It's DNS!\" from his desk. Of course it is. Does this block you today?",
+      "npcLine_vi": "Ồ, V đang giơ tay. V nói: \"Staging sập rồi. Không ai test được.\" Và Jungkook vừa hét từ bàn: \"Tại DNS!\" Tất nhiên rồi. Việc này có chặn bạn hôm nay không?",
+      "guide_vi": "Bị cắt ngang: staging (môi trường thử nghiệm trước khi lên thật) bị sập. Trả lời khéo: việc nào vẫn làm được (sửa theo review), việc nào bị chặn (test trên staging). 💬 \"It's always DNS\" = lúc nào cũng tại DNS.",
       "choices": [
         {
-          "text": "Not today. I only need staging after my PR is merged. So no blockers for me.",
+          "text": "Not right now. I can work on the review comments. But I need staging to test my fix later.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Phân tích đúng ảnh hưởng tới mình, không phóng đại. Rất chuyên nghiệp.",
+          "rep": { "team": 2 },
+          "explain_vi": "Tách rõ việc làm được và việc bị chặn. Đây là cách báo blocker của người có kinh nghiệm.",
           "next": "end"
         },
         {
-          "text": "Should I try to fix the server?",
+          "text": "Yes. I can't do anything today.",
           "score": 10,
-          "explain_vi": "Nhiệt tình, nhưng sửa server không phải việc của intern ngày thứ ba. Hãy nói nó có ảnh hưởng tới bạn không.",
-          "better": "Not today. I only need staging after my PR is merged.",
+          "explain_vi": "Bạn vẫn sửa được theo review mà! Chỉ phần test là bị chặn.",
+          "better": "Not right now. I can work on the review comments. But I need staging to test later.",
           "next": "end"
-        },
-        {
-          "text": "Yes! Then I can't do anything today.",
-          "score": 5,
-          "explain_vi": "Không đúng: hôm nay bạn vẫn push code và mở PR được. Phóng đại blocker làm team rối thêm.",
-          "better": "Not today. I only need staging after my PR is merged.",
-          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Perfect answer. Jungkook, can you check staging? ...He's already typing. Okay, let's take the details offline. Stand-up done in eight minutes. A new record!",
-      "npcLine_vi": "Trả lời chuẩn. Jungkook, cậu xem staging được không? ...Cậu ấy đang gõ rồi. Ok, chi tiết thì bàn riêng sau. Stand-up xong trong tám phút. Kỷ lục mới!",
-      "guide_vi": "Trong stand-up, nói rõ blocker có ảnh hưởng tới mình hay không giúp cả team ưu tiên đúng việc.",
+      "npcLine": "Perfect answer: what's blocked and what isn't. ...Jungkook says staging is back. It was DNS. It's always DNS. Stand-up done in eight minutes. New record!",
+      "npcLine_vi": "Trả lời hoàn hảo: cái gì bị chặn, cái gì không. ...Jungkook bảo staging chạy lại rồi. Là tại DNS. Lúc nào cũng tại DNS. Stand-up xong trong tám phút. Kỷ lục mới!",
+      "guide_vi": "Bài học: khi có sự cố, báo rõ việc nào bị chặn và việc nào vẫn làm được. Staging = môi trường thử nghiệm.",
       "end": true
     }
   ]

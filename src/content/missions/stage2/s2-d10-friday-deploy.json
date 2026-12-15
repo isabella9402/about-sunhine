@@ -5,102 +5,154 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Say no to a Friday deploy",
-  "title_vi": "Từ chối deploy chiều thứ Sáu",
+  "title": "A one-line fix at 4:45 on Friday",
+  "title_vi": "Sửa một dòng lúc 4:45 chiều thứ Sáu",
   "npc": "jungkook",
   "location": "open_space",
   "requires": [
     "s2-d10-retro"
   ],
   "vocab": [
-    "release-window"
+    "release-window",
+    "read-only-friday"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hey!! it's Friday, 4:30 p.m. my new caching code is ready 🚀 can you approve my PR so i can deploy before the weekend? it's only 400 lines.",
-      "npcLine_vi": "này!! thứ Sáu rồi, 4:30 chiều. code caching mới của tôi xong rồi 🚀 bạn approve PR giúp để tôi deploy trước cuối tuần nhé? chỉ 400 dòng thôi.",
-      "guide_vi": "Deploy chiều thứ Sáu là rủi ro: nếu hỏng, không ai ở lại sửa. Từ chối lịch sự và đề xuất thời điểm khác.",
+      "npcLine": "yo ☕☕ (coffee number 5) quick favor: can you approve my PR? it's ONE line. it changes the session timeout from 30 to 60 minutes. i want to deploy it before i go home. it's 4:45",
+      "npcLine_vi": "ê ☕☕ (ly cà phê thứ 5) nhờ chút: approve PR giúp mình nhé? Chỉ MỘT dòng. Nó đổi thời gian hết phiên đăng nhập từ 30 lên 60 phút. Mình muốn deploy trước khi về. Giờ là 4:45",
+      "guide_vi": "💬 \"read-only Friday\" = quy tắc vui của dân IT: chiều thứ Sáu chỉ \"đọc\", không deploy lên prod, vì nếu hỏng thì không ai sửa cuối tuần. Release window = khung giờ được phép phát hành. Hãy hỏi lý do gấp trước khi từ chối.",
       "choices": [
         {
-          "text": "I'd love to help, but deploying at 4:30 on Friday is risky. Can we deploy on Monday morning instead?",
+          "text": "i can review it now 👀 but deploying at 4:45 on a Friday is risky. our release window is Tuesday and Thursday mornings. why is it urgent?",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Lịch sự, nêu rủi ro, đưa phương án. Cuối tuần của cả team được cứu!",
-          "next": "window"
+          "explain_vi": "Sẵn sàng giúp, nêu rủi ro và quy định, rồi hỏi lý do. Không từ chối cứng nhắc.",
+          "next": "bank"
         },
         {
-          "text": "Sure, but did anyone test it?",
+          "text": "approved ✅ have a good weekend!",
+          "score": 6,
+          "explain_vi": "Một dòng code về phiên đăng nhập, deploy lúc 4:45 thứ Sáu, ngay sau tuần có sự cố? Retro vừa xong mà! 😬",
+          "better": "i can review it now, but deploying at 4:45 on a Friday is risky. why is it urgent?",
+          "retry": true
+        },
+        {
+          "text": "no. read-only Friday.",
           "score": 12,
-          "explain_vi": "Hỏi về test là tốt, nhưng vấn đề lớn hơn là thời điểm deploy.",
-          "better": "I'd love to help, but deploying at 4:30 on Friday is risky. Can we deploy on Monday morning instead?",
-          "next": "test"
+          "explain_vi": "Đúng quy tắc, nhưng cụt. Hỏi lý do sẽ giúp tìm giải pháp tốt hơn.",
+          "better": "deploying at 4:45 on a Friday is risky. our release window is Tuesday and Thursday. why is it urgent?",
+          "next": "bank"
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "npcLine": "because Mr. Bank asked for it! 😤 he said users log out too often. it's the CEO. we can't say no to the CEO, right?",
+      "npcLine_vi": "vì anh Bank yêu cầu đấy! 😤 anh ấy nói người dùng bị đăng xuất quá thường xuyên. Là CEO đấy. Mình đâu thể từ chối CEO, đúng không?",
+      "guide_vi": "Bất ngờ: yêu cầu \"từ CEO\"! Đừng đoán anh Bank muốn gì. Hỏi người biết chắc: Copter quản lý lịch và yêu cầu của anh Bank.",
+      "choices": [
+        {
+          "text": "fair, but let's check the deadline first. can we ask Copter if Mr. Bank needs it today or just soon?",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Không tranh cãi, đi kiểm tra sự thật với đúng người. Rất khôn ngoan.",
+          "next": "copter"
         },
         {
-          "text": "LGTM! Deploy it! 🚀",
-          "score": 3,
-          "explain_vi": "400 dòng, chưa đọc, chiều thứ Sáu... Daniel vừa ngất xỉu. 😱",
-          "better": "I'd love to help, but deploying at 4:30 on Friday is risky.",
+          "text": "oh, the CEO? ok then, deploy it 🚀",
+          "score": 8,
+          "explain_vi": "Chữ \"CEO\" không làm một bản deploy chiều thứ Sáu an toàn hơn. Hãy kiểm tra hạn thật.",
+          "better": "let's check the deadline first. can we ask Copter if Mr. Bank needs it today?",
+          "next": "deployed"
+        }
+      ]
+    },
+    {
+      "id": "deployed",
+      "npcLine": "deploying... 🚀 5:10 p.m. V in the channel: \"why is everyone on staging logged out?\" uh oh. Jungkook: \"...it was supposed to be one line\"",
+      "npcLine_vi": "đang deploy... 🚀 5:10 chiều. V trong kênh: \"sao mọi người trên staging bị đăng xuất hết vậy?\" ôi không. Jungkook: \"...đáng lẽ chỉ có một dòng thôi mà\"",
+      "guide_vi": "May mà lỗi mới xuất hiện ở staging. Dừng lại ngay, đề xuất rollback, và kiểm tra lại hạn thật với Copter.",
+      "choices": [
+        {
+          "text": "let's stop and roll back staging now. then we ask Copter when Mr. Bank really needs this",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Dừng đúng lúc, khôi phục trước, rồi kiểm tra sự thật. Tốt.",
+          "next": "copter"
+        },
+        {
+          "text": "let's push it to prod anyway, staging is always weird",
+          "score": 4,
+          "explain_vi": "Staging hỏng là lời cảnh báo miễn phí. Đưa lên prod thì cả cuối tuần mất.",
+          "better": "let's stop and roll back staging now. then we ask Copter when Mr. Bank needs this",
           "retry": true
         }
       ]
     },
     {
-      "id": "test",
-      "npcLine": "test? 😅 well... it works on my laptop. my laptop is very fast.",
-      "npcLine_vi": "test á? 😅 thì... nó chạy trên laptop của tôi. laptop tôi nhanh lắm.",
+      "id": "copter",
+      "npcLine": "Copter replies in 30 seconds: \"Mr. Bank said: 'When the team has time.' Those were his exact words. I wrote them down. He did not say 'Friday'. He never says 'Friday'.\"",
+      "npcLine_vi": "Copter trả lời sau 30 giây: \"Anh Bank nói: 'Khi nào team có thời gian.' Đó là nguyên văn. Tôi đã ghi lại. Anh ấy không nói 'thứ Sáu'. Anh ấy không bao giờ nói 'thứ Sáu'.\"",
+      "guide_vi": "Sự thật: không hề gấp! Đề xuất kế hoạch an toàn: review hôm nay, test kỹ, phát hành trong release window tuần sau.",
       "choices": [
         {
-          "text": "Then let's wait. V can test it on staging, and we can deploy on Monday morning.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Bình tĩnh đưa ra quy trình đúng. Jungkook không cãi được.",
-          "next": "window"
-        },
-        {
-          "text": "Okay, your laptop is fast. Let's go.",
-          "score": 6,
-          "explain_vi": "\"Chạy trên máy tôi\" không phải là test! 😅",
-          "better": "Then let's wait. V can test it on staging, and we can deploy on Monday morning.",
-          "next": "window"
-        }
-      ]
-    },
-    {
-      "id": "window",
-      "npcLine": "hmm. Daniel just wrote in the channel: \"our release window is Monday to Thursday, 10 to 3. no Friday deploys. it's not DNS, it's policy.\" 😭 so what now?",
-      "npcLine_vi": "hmm. Daniel vừa viết trong kênh: \"khung giờ release của mình là thứ Hai tới thứ Năm, 10 giờ tới 3 giờ. không deploy thứ Sáu. không phải DNS, là quy định.\" 😭 giờ sao đây?",
-      "guide_vi": "\"Release window\" = khung thời gian được phép đưa code lên production.",
-      "choices": [
-        {
-          "text": "Let's ask V to test it on staging today, and deploy in Monday's release window. I can review the PR this afternoon.",
+          "text": "great, no rush then! 😄 i'll review it today, V can test it on Monday, and we release it on Tuesday morning in the release window",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Một kế hoạch rõ ràng, đúng quy định, và bạn vẫn giúp Jungkook. Đồng đội tuyệt vời!",
+          "explain_vi": "Kế hoạch rõ ràng: review, test, phát hành đúng khung giờ. Cả team được nghỉ cuối tuần yên ổn.",
+          "next": "note"
+        },
+        {
+          "text": "ok, let's forget about it",
+          "score": 10,
+          "explain_vi": "Không gấp, nhưng vẫn là yêu cầu của CEO. Hãy lên kế hoạch phát hành.",
+          "better": "no rush then! i'll review it today, V can test on Monday, and we release on Tuesday morning",
+          "next": "note"
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "npcLine": "ok ok 🙃 but if Mr. Bank asks on Monday \"where is my change?\", what do i say? he does the silent stare. it's scary",
+      "npcLine_vi": "ok ok 🙃 nhưng nếu thứ Hai anh Bank hỏi \"thay đổi của tôi đâu?\" thì mình nói gì? Anh ấy sẽ nhìn chằm chằm im lặng. Đáng sợ lắm",
+      "guide_vi": "Chủ động báo trước kế hoạch cho người yêu cầu, như vậy không ai phải hỏi. Ngắn gọn: việc gì, khi nào.",
+      "choices": [
+        {
+          "text": "let's tell him first: a short message to Copter today. \"Session timeout change: reviewed today, tested Monday, released Tuesday morning.\" no silent stare needed",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "team": 1
+          },
+          "explain_vi": "Chủ động, ngắn gọn, đủ mốc thời gian. Anh Bank sẽ không cần hỏi.",
           "next": "end"
         },
         {
-          "text": "Let's ask Daniel nicely for an exception.",
-          "score": 10,
-          "explain_vi": "Quy định có lý do của nó. Hãy lên kế hoạch cho thứ Hai.",
-          "better": "Let's ask V to test it on staging today, and deploy in Monday's release window.",
-          "next": "end"
+          "text": "just hide when he comes",
+          "score": 6,
+          "explain_vi": "Anh Bank luôn tìm ra. Copter cũng không thể nói dối là bạn không có ở đây. 😅",
+          "better": "let's send Copter a short message today: reviewed today, tested Monday, released Tuesday morning",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "okay okay 🙃 Monday at 10. V is testing it now and already found a bug. he named it \"Weekend\". ...i'm glad it's not in production. thanks for saving my weekend 😅",
-      "npcLine_vi": "thôi được thôi được 🙃 10 giờ thứ Hai. V đang test và đã tìm ra một bug. cậu ấy đặt tên nó là \"Weekend\". ...may mà nó chưa lên production. cảm ơn đã cứu cuối tuần của tôi 😅",
-      "guide_vi": "Không deploy chiều thứ Sáu: test trên staging, deploy trong release window.",
+      "npcLine": "Jungkook: \"ok you're right 😮‍💨 Tuesday it is.\" He closes his laptop. Then opens it again. \"i'm not deploying. i'm just... looking.\" Then closes it again. 5:30 p.m. Weekend. 🎉",
+      "npcLine_vi": "Jungkook: \"ok bạn đúng 😮‍💨 vậy thứ Ba.\" Cậu ấy gập laptop. Rồi mở ra lại. \"mình không deploy đâu. mình chỉ... nhìn thôi.\" Rồi gập lại. 5:30 chiều. Cuối tuần. 🎉",
+      "guide_vi": "Deploy chiều thứ Sáu: hỏi lý do gấp → kiểm tra hạn thật với đúng người → phát hành trong release window sau khi test.",
       "end": true
     }
   ]

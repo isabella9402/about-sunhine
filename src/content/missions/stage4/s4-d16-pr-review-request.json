@@ -5,117 +5,198 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Handle a \"small\" review request",
-  "title_vi": "Xử lý một yêu cầu review \"nhỏ\"",
+  "title": "A \"small\" review request",
+  "title_vi": "Một yêu cầu review \"nhỏ xíu\"",
   "npc": "jimin",
   "location": "open_space",
   "requires": [
     "s4-d16-ownership"
   ],
   "vocab": [
-    "split-up"
+    "split-up",
+    "side-effect",
+    "pixel-perfect"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hey!! 🎨 can you review my PR for the date picker? it's small. tiny. like 3 pixels small. need it merged today pls 🙏",
-      "npcLine_vi": "này!! 🎨 bạn review giúp mình PR cho bộ chọn ngày được không? nhỏ thôi. xíu xiu. kiểu nhỏ như 3 pixel. cần merge trong hôm nay nha 🙏",
-      "guide_vi": "Yêu cầu review đến khi bạn đang tập trung? Nhận lời, nhưng hẹn giờ cụ thể. Split up = chia nhỏ ra.",
+      "npcLine": "hey!! 🎨 can you review my PR for the date picker? it's small. tiny. like 3 pixels small. need it merged today pls 🙏 it's for Mara's demo screenshots",
+      "npcLine_vi": "chào!! 🎨 bạn review PR date picker giúp mình được không? nhỏ thôi. xíu xiu. kiểu nhỏ cỡ 3 pixel. cần merge hôm nay nha 🙏 để chụp ảnh demo cho Mara",
+      "guide_vi": "Nhận lời review, hẹn thời gian cụ thể, và hỏi cần tập trung vào đâu. 💬 \"PR\" = pull request, yêu cầu gộp code.",
       "choices": [
         {
-          "text": "Sure, happy to! I'm planning Scheduled Reports right now, so I can look at it at 3 p.m. Is that okay for you?",
+          "text": "sure! I can look at it at 3pm. anything I should focus on?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Nhận lời, nhưng nói rõ mình đang bận gì và hẹn giờ cụ thể. Bảo vệ thời gian của mình mà vẫn giúp đồng đội.",
-          "next": "big"
-        },
-        {
-          "text": "Sure! Send me the link. Quick question first: is there anything you'd like me to focus on?",
-          "score": 22,
-          "explain_vi": "Hỏi người viết muốn được review phần nào là thói quen rất tốt. Review nhanh và trúng hơn.",
+          "explain_vi": "Nhận lời, hẹn giờ rõ ràng, và hỏi trọng tâm review. Chuyên nghiệp.",
           "next": "focus"
         },
         {
-          "text": "I'm busy. Ask someone else.",
-          "score": 8,
-          "explain_vi": "Bận là thật, nhưng câu này nghe lạnh lùng. Hãy hẹn một giờ khác.",
-          "better": "Happy to! I'm busy right now, but I can look at it at 3 p.m.",
+          "text": "happy to! send me the link and I'll review it after lunch",
+          "score": 22,
+          "explain_vi": "Thân thiện và có thời gian cụ thể.",
           "next": "big"
         },
         {
-          "text": "Approved! I didn't open it, but I trust you. LGTM 👍",
-          "score": 2,
-          "explain_vi": "Duyệt mà không đọc là cách bug lên production nhanh nhất.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "big",
-      "npcLine": "3pm works!! 🙌 ok so... small update. the diff is 40 files 😅 I also moved some folders. and renamed the colours. but mostly 3 pixels",
-      "npcLine_vi": "3 giờ được!! 🙌 à mà... cập nhật nhỏ. diff có 40 file 😅 mình cũng chuyển vài thư mục. và đổi tên mấy màu. nhưng chủ yếu là 3 pixel",
-      "choices": [
-        {
-          "text": "No worries, but 40 files is a lot to review properly. Could you split it up into two PRs: the date picker fix, and the folder changes? I'll review the fix first.",
-          "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Đề nghị tách PR lớn thành PR nhỏ, có lý do rõ ràng. PR nhỏ được review kỹ hơn và merge nhanh hơn.",
-          "next": "end"
-        },
-        {
-          "text": "40 files?! That's not small, Jimin.",
-          "score": 10,
-          "explain_vi": "Đúng, nhưng chỉ phàn nàn thì chưa giúp gì. Hãy đề nghị tách PR.",
-          "better": "40 files is a lot. Could you split it up into two PRs, so I can review the fix first?",
-          "next": "end"
-        },
-        {
-          "text": "Sure, I'll approve all 40 files in one minute.",
-          "score": 2,
-          "explain_vi": "Một phút cho 40 file. Đó không phải review, đó là đóng dấu.",
+          "text": "can't, I'm busy. ask someone else",
+          "score": 3,
+          "explain_vi": "Đồng đội nhờ mà gạt đi ngay. Nếu bận, hãy hẹn một giờ khác.",
+          "better": "sure! I can look at it at 3pm. anything I should focus on?",
           "retry": true
         }
       ]
     },
     {
       "id": "focus",
-      "npcLine": "ooh good question 🤔 mostly the date picker on mobile. ok so... small update. the diff is 40 files 😅 I also moved some folders. and renamed the colours",
-      "npcLine_vi": "ồ câu hỏi hay 🤔 chủ yếu là bộ chọn ngày trên mobile. à mà... cập nhật nhỏ. diff có 40 file 😅 mình cũng chuyển vài thư mục. và đổi tên mấy màu",
+      "npcLine": "ooh good question 🤔 mostly the date picker on mobile. ok so... small update. the diff is 40 files 😅 I also moved some folders. and renamed the colours. but mostly 3 pixels",
+      "npcLine_vi": "ồ câu hỏi hay 🤔 chủ yếu là date picker trên điện thoại. ờ thì... cập nhật nhỏ. diff có 40 file 😅 mình còn chuyển vài thư mục. và đổi tên màu. nhưng chủ yếu là 3 pixel",
+      "guide_vi": "Một PR \"nhỏ\" hóa ra lớn. 💬 \"split up\" = chia nhỏ. 💬 \"LGTM\" = looks good to me, duyệt rồi. Đừng nói LGTM khi chưa đọc.",
       "choices": [
         {
-          "text": "No worries, but 40 files is a lot to review properly. Could you split it up into two PRs: the date picker fix, and the folder changes? I'll review the fix first.",
+          "text": "40 files is a lot to review well 😅 could you split it up? one PR for the date picker fix, one for the folders and colours",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đề nghị tách PR lớn thành PR nhỏ, có lý do rõ ràng. PR nhỏ được review kỹ hơn và merge nhanh hơn.",
-          "next": "end"
+          "explain_vi": "Nói thẳng nhưng thân thiện, và gợi ý cách chia cụ thể. PR nhỏ thì review kỹ được.",
+          "next": "twist"
         },
         {
-          "text": "40 files?! That's not small, Jimin.",
+          "text": "ok, I'll try to review all 40 files today",
           "score": 10,
-          "explain_vi": "Đúng, nhưng chỉ phàn nàn thì chưa giúp gì. Hãy đề nghị tách PR.",
-          "better": "40 files is a lot. Could you split it up into two PRs, so I can review the fix first?",
+          "explain_vi": "Tốt bụng, nhưng review 40 file trong một buổi chiều thì chắc chắn sẽ sót. Nên đề nghị chia nhỏ.",
+          "better": "40 files is a lot to review well. could you split it up? one PR for the date picker, one for the rest",
+          "next": "twist"
+        },
+        {
+          "text": "LGTM 👍",
+          "score": 2,
+          "explain_vi": "Duyệt 40 file mà không mở ra xem. Đây chính là \"rubber-stamp\". 😬",
+          "better": "40 files is a lot to review well. could you split it up? one PR for the date picker, one for the rest",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "big",
+      "npcLine": "after lunch works!! 🙌 ok so... small update. the diff is 40 files 😅 I also moved some folders. and renamed the colours. but spiritually it's 3 pixels",
+      "npcLine_vi": "sau bữa trưa được nha!! 🙌 ờ thì... cập nhật nhỏ. diff có 40 file 😅 mình còn chuyển vài thư mục. và đổi tên màu. nhưng về mặt tinh thần thì là 3 pixel",
+      "guide_vi": "Một PR \"nhỏ\" hóa ra lớn. 💬 \"split up\" = chia nhỏ. 💬 \"LGTM\" = looks good to me, duyệt rồi. Đừng nói LGTM khi chưa đọc.",
+      "choices": [
+        {
+          "text": "40 files is a lot to review well 😅 could you split it up? one PR for the date picker fix, one for the folders and colours",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nói thẳng nhưng thân thiện, và gợi ý cách chia cụ thể. PR nhỏ thì review kỹ được.",
+          "next": "twist"
+        },
+        {
+          "text": "ok, I'll try to review all 40 files today",
+          "score": 10,
+          "explain_vi": "Tốt bụng, nhưng review 40 file trong một buổi chiều thì chắc chắn sẽ sót. Nên đề nghị chia nhỏ.",
+          "better": "40 files is a lot to review well. could you split it up? one PR for the date picker, one for the rest",
+          "next": "twist"
+        },
+        {
+          "text": "LGTM 👍",
+          "score": 2,
+          "explain_vi": "Duyệt 40 file mà không mở ra xem. Đây chính là \"rubber-stamp\". 😬",
+          "better": "40 files is a lot to review well. could you split it up? one PR for the date picker, one for the rest",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "ok splitting now ✂️ ...wait. while splitting I noticed I also changed the shared Button component. the padding. it's used on... the checkout page 😳 Mara's customers pay there",
+      "npcLine_vi": "ok đang chia đây ✂️ ...khoan. lúc chia mình phát hiện mình còn sửa component Button dùng chung. phần padding. nó được dùng ở... trang thanh toán 😳 khách của Mara trả tiền ở đó",
+      "guide_vi": "Pha bất ngờ: thay đổi \"nhỏ\" chạm vào trang thanh toán. Hãy tách riêng thay đổi rủi ro và nhờ QA kiểm tra. 💬 \"side effect\" = tác dụng phụ. 💬 \"ship it\" = phát hành đi.",
+      "choices": [
+        {
+          "text": "good thing you noticed! that could have a side effect on checkout. let's keep the Button change out of this PR and ask V to test checkout first",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Khen Jimin đã phát hiện, gọi đúng rủi ro, tách thay đổi nguy hiểm ra, và nhờ QA. Rất trưởng thành.",
+          "next": "pixel"
+        },
+        {
+          "text": "ok, let's not touch Button today. date picker fix in its own PR, and we'll check Button with V tomorrow",
+          "score": 22,
+          "explain_vi": "An toàn và rõ ràng: phần demo cần thì làm trước, phần rủi ro để kiểm tra kỹ sau.",
+          "next": "pixel"
+        },
+        {
+          "text": "it's just padding, it's fine. ship it 🚀",
+          "score": 8,
+          "explain_vi": "\"Chỉ là padding\" trên trang thanh toán là câu mở đầu của nhiều sự cố. 😬",
+          "better": "that could have a side effect on checkout. let's keep the Button change out and ask V to test checkout first",
+          "next": "ship"
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "npcLine": "V just replied \"pls no\" 😭 he remembers the last \"just padding\" change. the Pay button went off-screen on small iPhones. for two days. Kevin was there",
+      "npcLine_vi": "V vừa trả lời \"làm ơn đừng\" 😭 cậu ấy còn nhớ lần sửa \"chỉ là padding\" trước. nút Pay bị đẩy ra ngoài màn hình trên iPhone nhỏ. suốt hai ngày. Kevin có mặt lúc đó",
+      "guide_vi": "Nhận sai nhanh và đổi hướng: tách thay đổi Button ra, nhờ V kiểm tra.",
+      "choices": [
+        {
+          "text": "ok, V is right 😅 let's take the Button change out of this PR and ask him to test checkout before it goes anywhere",
+          "score": 25,
+          "explain_vi": "Nhận sai nhanh, nghe QA, sửa hướng ngay. Không ai giận.",
+          "next": "pixel"
+        },
+        {
+          "text": "V worries too much",
+          "score": 2,
+          "explain_vi": "QA lo là đúng việc của họ. Và lần trước họ đã đúng. 😅",
+          "better": "V is right. let's take the Button change out and ask him to test checkout first",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "pixel",
+      "npcLine": "ok!! PR 1: date picker only, 3 files. Button goes to V tomorrow 🙏 one last thing... the picker is still 1 pixel off from Linh's design on Android 😩 should I fix it before the demo?",
+      "npcLine_vi": "ok!! PR 1: chỉ có date picker, 3 file. Button để mai V kiểm tra 🙏 còn một chuyện... date picker vẫn lệch 1 pixel so với thiết kế của Linh trên Android 😩 mình có nên sửa trước demo không?",
+      "guide_vi": "\"Pixel-perfect\" = chuẩn từng pixel. Biết ưu tiên: demo cần chạy ổn định, chi tiết nhỏ có thể làm ticket riêng.",
+      "choices": [
+        {
+          "text": "for the demo it doesn't need to be pixel-perfect, it needs to work. let's merge PR 1 today and make a ticket for the 1 pixel",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ưu tiên đúng: demo ổn định trước, chi tiết nhỏ được ghi lại để không bị quên.",
           "next": "end"
         },
         {
-          "text": "Sure, I'll approve all 40 files in one minute.",
-          "score": 2,
-          "explain_vi": "Một phút cho 40 file. Đó không phải review, đó là đóng dấu.",
+          "text": "if it's a five-minute fix, go for it. if not, let's make a ticket and keep the demo safe",
+          "score": 22,
+          "explain_vi": "Linh hoạt nhưng có giới hạn rõ ràng. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "yes, stay late until it's perfect",
+          "score": 3,
+          "explain_vi": "Khẩu hiệu của Jimin là \"lệch 1 pixel = mất ngủ cả đêm\". Đừng khuyến khích. 😴",
+          "better": "it doesn't need to be pixel-perfect for the demo. let's merge PR 1 and make a ticket for the 1 pixel",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "ok fair 😅 splitting it now. PR 1: 3 files. PR 2: 37 files and my dignity. thank u!! I owe you a bánh mì 🥖",
-      "npcLine_vi": "ok công bằng 😅 đang tách đây. PR 1: 3 file. PR 2: 37 file và lòng tự trọng của mình. cảm ơn nha!! mình nợ bạn một ổ bánh mì 🥖",
+      "npcLine": "approved and merged ✨ PR 1: 3 files. PR 2: 37 files and my dignity. the 1 pixel has its own ticket now. I named it \"The One\" 🥲 I owe you a bánh mì 🥖",
+      "npcLine_vi": "duyệt và merge rồi ✨ PR 1: 3 file. PR 2: 37 file và lòng tự trọng của mình. 1 pixel kia giờ có ticket riêng rồi. mình đặt tên nó là \"The One\" 🥲 mình nợ bạn một ổ bánh mì 🥖",
       "end": true
     }
   ]

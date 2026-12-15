@@ -4,8 +4,8 @@
   "day": 2,
   "kind": "side",
   "type": "conversation",
-  "title": "Lunch with the team",
-  "title_vi": "Đi ăn trưa cùng team",
+  "title": "Lunch at 11:30 (two more minutes)",
+  "title_vi": "Ăn trưa lúc 11:30 (thêm hai phút nữa)",
   "npc": "jimin",
   "location": "open_space",
   "vocab": [
@@ -17,40 +17,87 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hey! A few of us are grabbing pho for lunch. Wanna come with?",
-      "npcLine_vi": "Ê! Mấy đứa tụi mình đi ăn phở trưa nay. Đi chung không?",
-      "guide_vi": "Jimin rủ bạn đi ăn trưa. Đây là cơ hội làm quen đồng nghiệp. Hãy nhận lời lịch sự. 💬 \"grab (food)\" = đi ăn nhanh. \"Wanna come with?\" = Want to come with us? (văn nói Gen Z).",
+      "npcLine": "Hey! A few of us are heading out for lunch at 11:30. The cơm tấm place across the street. Want to join?",
+      "npcLine_vi": "Ê! Mấy đứa tụi mình 11:30 đi ăn trưa. Quán cơm tấm bên kia đường. Đi cùng không?",
+      "guide_vi": "\"Head out\" = ra ngoài, đi ra. \"Join\" = tham gia, đi cùng. Nhận lời và hỏi gặp nhau ở đâu.",
       "choices": [
         {
-          "text": "I'd love to! What time are you guys heading out?",
+          "text": "Sure, I'd love to join! Where should we meet?",
           "score": 25,
-          "rep": {
-            "team": 3
-          },
-          "explain_vi": "\"I'd love to\" là cách nhận lời rất tự nhiên. \"head out\" = rời đi, đi ra ngoài. \"you guys\" = các bạn (thân mật).",
-          "next": "end"
+          "rep": { "team": 2 },
+          "explain_vi": "Nhận lời nhiệt tình và hỏi thông tin cần thiết. Ăn trưa cùng team là cách hòa nhập nhanh nhất.",
+          "next": "time"
         },
         {
-          "text": "Yes, I want.",
-          "score": 8,
-          "explain_vi": "\"want\" cần tân ngữ hoặc \"to\": \"Yes, I want to.\" Tự nhiên và lịch sự hơn: \"Yes, I'd love to!\"",
-          "better": "Yes, I'd love to!",
-          "next": "end"
+          "text": "Maybe. I brought rice from home.",
+          "score": 12,
+          "explain_vi": "Không sao, nhưng lời mời ăn trưa ngày thứ hai là cơ hội làm quen hiếm có!",
+          "better": "Sure, I'd love to join! Where should we meet?",
+          "next": "time"
         },
         {
-          "text": "No. I eat alone.",
+          "text": "11:30? That's not lunch time, that's breakfast.",
           "score": 4,
-          "explain_vi": "Từ chối như vậy nghe lạnh lùng. Nếu không đi được, hãy cảm ơn và nêu lý do nhẹ nhàng.",
-          "better": "Thanks, but I brought lunch today. Maybe next time!",
+          "explain_vi": "Ở Việt Nam ăn trưa 11:30 là chuyện bình thường! Đừng chê lời mời nhé.",
+          "better": "Sure, I'd love to join! Where should we meet?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "npcLine": "By the elevator, 11:25. At 11:30 the whole building goes to lunch, and the elevator is a war. I just need two minutes. One button is one pixel too low.",
+      "npcLine_vi": "Ở thang máy, 11:25. 11:30 cả tòa nhà đi ăn trưa, thang máy thành chiến trường. Mình chỉ cần hai phút. Có một cái nút bị thấp một pixel.",
+      "guide_vi": "Jimin nổi tiếng soi từng pixel. Đồng ý và nói bạn sẽ đợi ở đâu.",
+      "choices": [
+        {
+          "text": "No problem, take your time. I'll wait by the elevator.",
+          "score": 25,
+          "explain_vi": "Thoải mái, rõ ràng. \"Take your time\" = cứ từ từ.",
+          "next": "late"
+        },
+        {
+          "text": "One pixel? Nobody will see it.",
+          "score": 8,
+          "explain_vi": "Với Jimin, một pixel là chuyện lớn 😄 Đừng chê việc của đồng nghiệp.",
+          "better": "No problem, take your time. I'll wait by the elevator.",
+          "next": "late"
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "npcLine": "Sorry, sorry! It's 11:41. The one pixel became twelve pixels. And look, the cơm tấm queue is out the door now.",
+      "npcLine_vi": "Xin lỗi, xin lỗi! 11:41 rồi. Một pixel thành mười hai pixel. Và nhìn kìa, hàng cơm tấm giờ dài ra tận cửa.",
+      "guide_vi": "Kế hoạch đổ vỡ. Đề xuất phương án khác (quán khác), thân thiện, không trách móc.",
+      "choices": [
+        {
+          "text": "No worries. How about the bún chả place next door? There's no queue.",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Không trách, đưa ra phương án B ngay. Ai cũng muốn đi ăn với người như bạn.",
+          "next": "end"
+        },
+        {
+          "text": "It's fine, we can wait in line.",
+          "score": 22,
+          "explain_vi": "Dễ chịu và linh hoạt. Cũng rất tốt.",
+          "next": "end"
+        },
+        {
+          "text": "You said two minutes. I'm so hungry.",
+          "score": 4,
+          "explain_vi": "Thật nhưng hơi gắt với đồng nghiệp mới quen. Đề xuất giải pháp sẽ tốt hơn.",
+          "better": "No worries. How about the bún chả place next door?",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Around twelve. We'll meet by the elevator. Honestly, it's the best pho around here, trust me!",
-      "npcLine_vi": "Khoảng 12 giờ. Gặp nhau ở thang máy nhé. Nói thật, đó là quán phở ngon nhất khu này, tin mình đi!",
-      "guide_vi": "\"See you then\" = hẹn gặp lúc đó. Ăn trưa cùng team là cách nhanh nhất để hòa nhập!",
+      "npcLine": "Deal! And a tip for next time: when a frontend developer says \"two minutes\", it means twenty.",
+      "npcLine_vi": "Chốt! Và mẹo cho lần sau: khi dân frontend nói \"hai phút\", nghĩa là hai mươi phút.",
+      "guide_vi": "Bài học: nhận lời mời ăn trưa để hòa nhập. Kế hoạch đổi thì đề xuất phương án khác, đừng trách móc.",
       "end": true
     }
   ]

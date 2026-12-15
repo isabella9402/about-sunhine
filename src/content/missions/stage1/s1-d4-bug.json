@@ -4,8 +4,8 @@
   "day": 4,
   "kind": "main",
   "type": "conversation",
-  "title": "A bug report from QA",
-  "title_vi": "QA báo lỗi",
+  "title": "A bug named Kevin (works on my phone?)",
+  "title_vi": "Con bug tên Kevin (trên máy mình chạy mà?)",
   "npc": "v",
   "location": "open_space",
   "vocab": [
@@ -13,171 +13,128 @@
     "reproduce",
     "overflow",
     "qa",
-    "wrap"
+    "wrap",
+    "works-on-my-machine",
+    "edge-case"
   ],
   "xp": 30,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hey, so... I found a bug after your PR got merged. On mobile, the login button text overflows. Could you take a look?",
-      "npcLine_vi": "Này... mình tìm thấy một con bug sau khi PR của bạn được merge. Trên điện thoại, chữ trên nút đăng nhập bị tràn. Bạn xem giúp nhé?",
-      "guide_vi": "V (QA) báo lỗi: trên điện thoại chữ ở nút đăng nhập bị tràn (overflow). Hãy tiếp nhận và hỏi các bước tái hiện lỗi (steps to reproduce).",
+      "npcLine": "Hey! V from QA. Bad news and good news. Bad news: I found a bug after your PR got merged. Good news: I already named it. Kevin. On mobile, the login button text overflows.",
+      "npcLine_vi": "Chào! V bên QA đây. Có tin xấu và tin tốt. Tin xấu: mình tìm thấy một con bug sau khi PR của bạn được merge. Tin tốt: mình đặt tên cho nó rồi. Kevin. Trên điện thoại, chữ trên nút đăng nhập bị tràn ra ngoài.",
+      "guide_vi": "QA = kiểm thử chất lượng. \"Overflow\" = tràn ra ngoài khung. \"Reproduce\" = làm lại để thấy lỗi. Cảm ơn QA và hỏi các bước tái hiện lỗi.",
       "choices": [
         {
-          "text": "Thanks for catching that! Could you tell me the steps to reproduce it?",
+          "text": "Thanks for finding it! Can you tell me the steps to reproduce it?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "\"Thanks for catching that\" = cảm ơn đã phát hiện ra. Hỏi steps to reproduce là bước đầu tiên khi sửa bug.",
+          "rep": { "team": 2 },
+          "explain_vi": "Cảm ơn QA (họ giúp bạn, không phải bắt lỗi bạn) và hỏi đúng thông tin dev cần nhất.",
           "next": "steps"
         },
         {
-          "text": "It's not my bug. It works on my computer.",
-          "score": 0,
-          "explain_vi": "\"It works on my machine\" là câu đổ lỗi kinh điển mà QA rất ghét. Hãy hợp tác tìm hiểu lỗi.",
-          "better": "Thanks for catching that! How can I reproduce it?",
+          "text": "That's not my bug. My PR was just a typo fix.",
+          "score": 4,
+          "rep": { "team": -1 },
+          "explain_vi": "Đổ lỗi trước khi xem xét là thói quen xấu. Cứ kiểm tra trước đã.",
+          "better": "Thanks for finding it! Can you tell me the steps to reproduce it?",
           "retry": true
-        },
-        {
-          "text": "Oh no. OK.",
-          "score": 8,
-          "explain_vi": "Chưa đủ: bạn cần biết cách tái hiện lỗi thì mới sửa được.",
-          "better": "Thanks for catching that! Could you tell me the steps to reproduce it?",
-          "next": "steps"
         }
       ]
     },
     {
       "id": "steps",
-      "npcLine": "Sure! Open the login page on an iPhone, switch the language to Vietnamese, and boom, the text gets cut off.",
-      "npcLine_vi": "Được! Mở trang đăng nhập trên iPhone, chuyển ngôn ngữ sang tiếng Việt, thế là chữ bị cắt mất.",
-      "guide_vi": "Lỗi chỉ xảy ra khi dùng tiếng Việt, vì chữ tiếng Việt dài hơn tiếng Anh. Hãy xác nhận đã tái hiện được, hoặc hỏi thêm về thiết bị khác. 💬 \"boom\" = thế là, ngay lập tức (văn nói).",
+      "npcLine": "Sure! iPhone 13, Safari, open the login page. Boom, the text goes outside the button. Kevin loves small screens. Can you try it?",
+      "npcLine_vi": "Được! iPhone 13, Safari, mở trang đăng nhập. Bùm, chữ tràn ra khỏi nút. Kevin thích màn hình nhỏ. Bạn thử xem?",
+      "guide_vi": "Bạn thử trên iPhone test, nhưng... mọi thứ trông bình thường! Đừng vội kết luận \"không có bug\". Hỏi xem điện thoại của V có cài đặt gì khác không.",
       "choices": [
         {
-          "text": "I can reproduce it now. The Vietnamese text is longer, so it doesn't fit.",
+          "text": "I tried it on the test iPhone, but it looks fine for me. Are you using any special settings?",
           "score": 25,
-          "explain_vi": "Xác nhận đã tái hiện được và nêu nguyên nhân. Rất chuyên nghiệp.",
-          "next": "android"
+          "rep": { "team": 2 },
+          "explain_vi": "Báo kết quả thật, không phủ nhận lỗi, và hỏi tìm điểm khác biệt. Cách debug chuẩn.",
+          "next": "twist"
         },
         {
-          "text": "Does it happen on Android too?",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Câu hỏi QA rất thích: phạm vi lỗi tới đâu?",
-          "next": "androidq"
+          "text": "It works on my machine! So it's not a bug.",
+          "score": 8,
+          "explain_vi": "\"Works on my machine\" là câu nổi tiếng nhất (và đáng sợ nhất) của dev. Máy bạn chạy được không có nghĩa là không có lỗi.",
+          "better": "It looks fine for me. Are you using any special settings?",
+          "next": "wom"
+        }
+      ]
+    },
+    {
+      "id": "wom",
+      "npcLine": "\"It works on my machine.\" Every developer's favorite sentence. 😄 Kevin is real, I promise. Look, here's my phone.",
+      "npcLine_vi": "\"Trên máy tôi chạy được mà.\" Câu cửa miệng yêu thích của mọi dev. 😄 Kevin có thật, mình hứa đấy. Nhìn này, điện thoại của mình đây.",
+      "guide_vi": "💬 \"It works on my machine\" = trên máy tôi chạy được mà, câu dân IT hay nói (và hay bị trêu). Xin lỗi và hỏi điện thoại của V khác gì.",
+      "choices": [
+        {
+          "text": "Sorry, you're right. What's different on your phone?",
+          "score": 25,
+          "explain_vi": "Nhận sai nhanh và quay lại tìm nguyên nhân.",
+          "next": "twist"
         },
         {
-          "text": "Why do you test in Vietnamese?",
-          "score": 4,
-          "explain_vi": "App hỗ trợ tiếng Việt thì QA phải test tiếng Việt. Câu hỏi này nghe như đang đổ lỗi cho QA.",
-          "better": "I can reproduce it now. The Vietnamese text is longer.",
+          "text": "Maybe your phone is broken?",
+          "score": 5,
+          "explain_vi": "Vẫn đổ lỗi cho thiết bị của người khác. Hãy tìm điểm khác biệt.",
+          "better": "Sorry, you're right. What's different on your phone?",
           "retry": true
         }
       ]
     },
     {
-      "id": "android",
-      "npcLine": "Yes, exactly! Did you check Android too? I only tested on my iPhone. My Android phone is... somewhere in my bag. Since March.",
-      "npcLine_vi": "Đúng vậy! Bạn đã kiểm tra trên Android chưa? Mình mới test trên iPhone. Điện thoại Android của mình thì... ở đâu đó trong túi. Từ tháng Ba.",
-      "guide_vi": "Kiểm tra lỗi trên cả thiết bị khác để biết phạm vi. Máy test Android có sẵn trên bàn.",
+      "id": "twist",
+      "npcLine": "Hmm... Oh! My phone is in Vietnamese. So the button says \"Đăng nhập vào tài khoản\". That's much longer than \"Log in\". Kevin was hiding in the translation!",
+      "npcLine_vi": "Hừm... À! Điện thoại mình để tiếng Việt. Nên nút ghi \"Đăng nhập vào tài khoản\". Dài hơn \"Log in\" nhiều. Kevin trốn trong bản dịch!",
+      "guide_vi": "Nguyên nhân thật: chuỗi tiếng Việt dài bạn thêm hôm qua không vừa nút. Nhận đó là từ PR của bạn và đề xuất cách sửa: cho chữ xuống dòng (wrap).",
       "choices": [
         {
-          "text": "Let me check on the test Android phone... Yes, same problem there.",
+          "text": "Ah, that's the new translation from my PR. The text is too long. I'll let it wrap to two lines.",
           "score": 25,
-          "explain_vi": "Kiểm tra ngay và báo kết quả. \"Let me check\" = để tôi kiểm tra.",
-          "next": "name"
+          "rep": { "team": 2 },
+          "explain_vi": "Nhận trách nhiệm, hiểu nguyên nhân, đề xuất cách sửa. Rất chuyên nghiệp.",
+          "next": "edge"
         },
         {
-          "text": "No, but I'll check it on Android later.",
-          "score": 15,
-          "explain_vi": "Ổn, nhưng máy test ngay trên bàn, kiểm tra luôn sẽ nhanh hơn.",
-          "better": "Let me check on the test Android phone... Yes, same problem there.",
-          "next": "name"
-        }
-      ]
-    },
-    {
-      "id": "androidq",
-      "npcLine": "Good question! I don't know. I only tested on my iPhone. My Android phone is... somewhere in my bag. Since March. Can you check?",
-      "npcLine_vi": "Câu hỏi hay! Mình không biết. Mình mới test trên iPhone. Điện thoại Android của mình thì... ở đâu đó trong túi. Từ tháng Ba. Bạn kiểm tra giúp nhé?",
-      "guide_vi": "Kiểm tra lỗi trên máy test Android và báo kết quả.",
-      "choices": [
-        {
-          "text": "Sure. Let me check... Yes, it happens on Android too.",
-          "score": 25,
-          "explain_vi": "Kiểm tra ngay và báo kết quả rõ ràng.",
-          "next": "name"
-        },
-        {
-          "text": "Okay, later.",
-          "score": 10,
-          "explain_vi": "Hơi chậm: máy test có sẵn, kiểm tra luôn sẽ tốt hơn.",
-          "better": "Sure. Let me check... Yes, it happens on Android too.",
-          "next": "name"
-        }
-      ]
-    },
-    {
-      "id": "name",
-      "npcLine": "Okay, I'm naming this bug Kevin. All my bugs have names. Kevin is a bad boy. So, how do you want to fix Kevin?",
-      "npcLine_vi": "Ok, mình đặt tên con bug này là Kevin. Bug nào của mình cũng có tên. Kevin hư lắm. Vậy bạn định sửa Kevin thế nào?",
-      "guide_vi": "Cách sửa hợp lý: cho chữ tự xuống dòng (wrap) khi không đủ chỗ, rồi test lại trên cả hai điện thoại. 💬 \"wrap\" = tự xuống dòng.",
-      "choices": [
-        {
-          "text": "I'll let the text wrap to two lines and test it on both phones.",
-          "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Giải pháp đúng và có kế hoạch kiểm thử. V rất hài lòng.",
-          "next": "when"
-        },
-        {
-          "text": "I'll make the font very small.",
-          "score": 10,
-          "explain_vi": "Chữ quá nhỏ thì khó đọc, nhất là trên điện thoại. Cho chữ tự xuống dòng tốt hơn.",
-          "better": "I'll let the text wrap to two lines and test it on both phones.",
-          "next": "when"
-        },
-        {
-          "text": "I'll delete the Vietnamese text.",
-          "score": 2,
-          "explain_vi": "Xóa tiếng Việt thì người dùng Việt Nam đọc gì? 😱",
-          "better": "I'll let the text wrap to two lines.",
+          "text": "So it's the client's fault. They chose the long text.",
+          "score": 6,
+          "explain_vi": "Khách chọn chữ, nhưng giao diện phải hiển thị được. Đó là việc của dev.",
+          "better": "The text is too long. I'll let it wrap to two lines.",
           "retry": true
         }
       ]
     },
     {
-      "id": "when",
-      "npcLine": "Wrap it, nice. Kevin is scared now. When can I test it?",
-      "npcLine_vi": "Cho xuống dòng, hay đấy. Kevin sợ rồi. Khi nào mình test được?",
-      "guide_vi": "Hẹn thời gian cụ thể và nói sẽ báo lại.",
+      "id": "edge",
+      "npcLine": "Wrap it, nice. Kevin is scared now. But did you think about Android? Or people with very big font settings? Kevin has cousins.",
+      "npcLine_vi": "Cho xuống dòng, hay đấy. Kevin sợ rồi. Nhưng bạn đã nghĩ tới Android chưa? Hay người dùng để cỡ chữ rất lớn? Kevin còn có anh em họ đấy.",
+      "guide_vi": "\"Edge case\" = trường hợp đặc biệt, ít gặp nhưng vẫn xảy ra (màn hình nhỏ, chữ to...). Nhận lời test thêm và hẹn báo lại.",
       "choices": [
         {
-          "text": "I'll fix it today and let you know when it's ready to test.",
+          "text": "Good point. I'll test on Android and with a large font too, then ping you.",
           "score": 25,
-          "explain_vi": "Cam kết rõ ràng, có thời gian và hứa báo lại.",
+          "rep": { "team": 1 },
+          "explain_vi": "Nghĩ đến các edge case và hẹn báo lại. QA nào cũng yêu dev như vậy.",
           "next": "end"
         },
         {
-          "text": "I will fix tomorrow maybe.",
-          "score": 8,
-          "explain_vi": "Thiếu tân ngữ (\"fix it\") và nghe không chắc chắn. Nên đưa ra cam kết rõ ràng.",
-          "better": "I'll fix it today and let you know.",
+          "text": "Android? I don't have an Android phone.",
+          "score": 12,
+          "explain_vi": "Team có máy test mà! Hỏi mượn thay vì bỏ qua.",
+          "better": "Good point. I'll borrow a test Android and try a large font too.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Love that, thanks! Oh, and add the bug number, BUG-202, to your commit message. Kevin deserves a proper goodbye.",
-      "npcLine_vi": "Tuyệt, cảm ơn nhé! À, thêm mã bug BUG-202 vào commit message nhé. Kevin xứng đáng có một lời từ biệt đàng hoàng.",
-      "guide_vi": "Ghi mã bug vào commit message giúp team dễ tra cứu lịch sử thay đổi.",
+      "npcLine": "Love it. And please add BUG-202 to your commit message. Kevin deserves a proper goodbye.",
+      "npcLine_vi": "Tuyệt. Và nhớ thêm BUG-202 vào commit message nhé. Kevin xứng đáng có một lời từ biệt tử tế.",
+      "guide_vi": "Bài học: cảm ơn QA, hỏi bước tái hiện. Không tái hiện được thì tìm điểm khác biệt (ngôn ngữ, thiết bị, cài đặt), đừng nói \"works on my machine\".",
       "end": true
     }
   ]

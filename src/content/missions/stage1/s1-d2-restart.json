@@ -5,90 +5,65 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Restart for a security update",
-  "title_vi": "Khởi động lại để cập nhật bảo mật",
+  "title": "Restart for a security update (47 tabs)",
+  "title_vi": "Khởi động lại để cập nhật bảo mật (47 tab)",
   "npc": "suga",
   "location": "it_helpdesk",
   "vocab": [
-    "restart"
+    "restart",
+    "turn-it-off-and-on"
   ],
   "xp": 15,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hey. your laptop needs a security update. it needs a restart. can you restart it tonight before you go home?",
-      "npcLine_vi": "chào. laptop của bạn cần cập nhật bảo mật. cần khởi động lại. tối nay trước khi về bạn khởi động lại được không?",
-      "guide_vi": "Suga nhờ bạn khởi động lại (restart) máy để cập nhật bảo mật. Đồng ý hoặc đề xuất thời gian khác hợp lý.",
+      "npcLine": "hey. your laptop missed a security update. it needs a restart. can you do it before you go home tonight?",
+      "npcLine_vi": "chào. laptop của bạn bị lỡ một bản cập nhật bảo mật. cần khởi động lại. tối nay trước khi về bạn làm giúp mình được không?",
+      "guide_vi": "\"Restart\" = khởi động lại. Đồng ý và nói bạn sẽ lưu công việc trước.",
       "choices": [
         {
-          "text": "sure, no problem! I'll restart it before I leave today",
+          "text": "sure! I'll save my work and restart before I leave.",
           "score": 25,
-          "explain_vi": "Đồng ý rõ ràng, có thời gian cụ thể.",
-          "next": "save"
+          "rep": { "team": 1 },
+          "explain_vi": "Đồng ý, có thời điểm rõ, và nhớ lưu công việc. Suga rất hài lòng.",
+          "next": "tabs"
         },
         {
-          "text": "can I do it now? I'm just reading code",
-          "score": 22,
-          "explain_vi": "Đề xuất làm ngay khi đang rảnh: rất hợp lý.",
-          "next": "now"
-        },
-        {
-          "text": "I never restart my laptop. it's fine",
-          "score": 3,
-          "explain_vi": "Cập nhật bảo mật là bắt buộc ở công ty. Bỏ qua là tạo lỗ hổng cho cả công ty.",
-          "better": "sure, no problem! I'll restart it before I leave today",
+          "text": "can I do it next week?",
+          "score": 4,
+          "explain_vi": "Cập nhật bảo mật thì không đợi được đến tuần sau. Làm tối nay nhé.",
+          "better": "sure! I'll save my work and restart before I leave.",
           "retry": true
         }
       ]
     },
     {
-      "id": "save",
-      "npcLine": "cool. save your work first. last week someone lost a whole day of code. he cried. I also cried. inside.",
-      "npcLine_vi": "ok. lưu việc đang làm trước nhé. tuần trước có người mất nguyên một ngày code. cậu ấy khóc. mình cũng khóc. trong lòng.",
-      "guide_vi": "Suga nhắc lưu công việc trước khi khởi động lại.",
+      "id": "tabs",
+      "npcLine": "thanks. one question. how many browser tabs do you have open right now? be honest. I won't judge. much.",
+      "npcLine_vi": "cảm ơn. một câu hỏi. bây giờ bạn đang mở bao nhiêu tab trình duyệt? nói thật đi. mình không phán xét đâu. nhiều.",
+      "guide_vi": "Thành thật đếm số tab (47!) và hỏi có mất không. Đây là nỗi sợ chung của dân văn phòng 😄",
       "choices": [
         {
-          "text": "thanks for the warning, I'll commit and save everything first",
-          "score": 22,
-          "explain_vi": "Cảm ơn và nói rõ sẽ commit, lưu hết trước.",
+          "text": "um, 47 tabs. will I lose them after the restart?",
+          "score": 25,
+          "explain_vi": "Thật thà và hỏi đúng điều bạn lo. Rất tự nhiên.",
           "next": "end"
         },
         {
-          "text": "noted 👍",
-          "score": 12,
-          "explain_vi": "Được, nhưng hơi ngắn. Nói rõ bạn sẽ lưu và commit trước.",
-          "better": "thanks for the warning, I'll commit and save everything first",
-          "next": "end"
-        }
-      ]
-    },
-    {
-      "id": "now",
-      "npcLine": "even better. save your work first. it takes about ten minutes. a good time for coffee ☕",
-      "npcLine_vi": "càng tốt. lưu việc đang làm trước nhé. mất khoảng mười phút. đúng lúc đi pha cà phê ☕",
-      "guide_vi": "Suga đồng ý cho làm ngay. Xác nhận các bước.",
-      "choices": [
-        {
-          "text": "perfect, I'll save everything, restart, and get a coffee",
-          "score": 22,
-          "explain_vi": "Xác nhận đủ các bước theo thứ tự. Gọn gàng.",
-          "next": "end"
-        },
-        {
-          "text": "ten minutes? okay...",
-          "score": 12,
-          "explain_vi": "Nghe hơi miễn cưỡng. Mười phút cập nhật bảo mật là rất đáng.",
-          "better": "perfect, I'll save everything, restart, and get a coffee",
+          "text": "just a few 😇",
+          "score": 10,
+          "explain_vi": "Suga sẽ thấy hết khi bạn khởi động lại 😅 Thật thà luôn tốt hơn.",
+          "better": "um, 47 tabs. will I lose them after the restart?",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "nice. you're my favourite user today. the bar is low, but still 😴",
-      "npcLine_vi": "tốt. hôm nay bạn là người dùng mình quý nhất. tiêu chuẩn thấp thôi, nhưng vẫn là quý 😴",
-      "guide_vi": "Restart = khởi động lại. Luôn lưu và commit công việc trước khi khởi động lại máy.",
+      "npcLine": "47 is fine. the browser opens them again. the update takes ten minutes. or forty. Windows doesn't know either. this is why I just say \"turn it off and on again\" 😴",
+      "npcLine_vi": "47 thì ổn. trình duyệt sẽ mở lại hết. cập nhật mất mười phút. hoặc bốn mươi. chính Windows cũng không biết. vì vậy nên mình chỉ nói \"tắt đi bật lại\" thôi 😴",
+      "guide_vi": "Bài học: cập nhật bảo mật thì làm ngay trong ngày, nhớ lưu công việc trước khi restart.",
       "end": true
     }
   ]

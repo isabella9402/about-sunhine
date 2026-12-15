@@ -12,16 +12,17 @@
     "drop-the-ball",
     "perfectionism",
     "good-enough",
-    "check-in"
+    "check-in",
+    "design-freeze"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "You wanted to talk? Is this about the login screen? It's almost ready. The shadow on the button was one pixel too soft. I couldn't sleep. One pixel off, zero sleep. You know my motto.",
-      "npcLine_vi": "Anh/chị muốn nói chuyện ạ? Về màn hình đăng nhập phải không? Sắp xong rồi. Bóng đổ của nút bị mềm hơn một pixel. Em không ngủ được. Lệch một pixel, mất ngủ cả đêm. Anh/chị biết châm ngôn của em mà.",
-      "guide_vi": "Nói chuyện với người hay trễ hạn: bắt đầu bằng sự việc cụ thể (facts), không phán xét con người, rồi hỏi để hiểu nguyên nhân.",
+      "npcLine": "You wanted to talk? Is this about the login screen? It's almost ready. The shadow on the button was one pixel too soft. I couldn't sleep. One pixel off, zero sleep. You know my motto. It's on my mug.",
+      "npcLine_vi": "Anh/chị muốn nói chuyện à? Về màn hình đăng nhập đúng không? Sắp xong rồi. Bóng đổ của nút mềm quá một pixel. Em mất ngủ. Lệch một pixel, mất ngủ cả đêm. Anh/chị biết châm ngôn của em mà. Nó in trên cốc của em đấy.",
+      "guide_vi": "Nói chuyện khó: bắt đầu bằng sự thật cụ thể (ngày nào, việc gì), không dùng \"always/never\", và thể hiện bạn muốn hiểu chứ không muốn phạt. Drop the ball = để rơi việc, làm hỏng việc được giao.",
       "choices": [
         {
           "text": "Yes, it is. Facts first: the login screen was due Monday, and the profile page last Friday. That's two in a row. I'm not angry. I'd like to understand what's happening.",
@@ -29,46 +30,49 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Sự việc cụ thể, không buộc tội, và mời Jimin giải thích. Rõ ràng mà vẫn an toàn.",
+          "explain_vi": "Sự thật cụ thể, giọng bình tĩnh, mục tiêu là hiểu. Mẫu mực của một cuộc nói chuyện khó.",
           "next": "why"
         },
         {
           "text": "It is. But first, how are you? You said you couldn't sleep. Is everything okay?",
           "score": 22,
-          "explain_vi": "Quan tâm đến con người trước khi nói đến công việc. Jimin bất ngờ, theo hướng tốt.",
+          "explain_vi": "Hỏi thăm con người trước. Ấm áp, và có khi mở ra nguyên nhân thật.",
           "next": "why"
         },
         {
           "text": "Jimin, you're always late. This has to stop.",
           "score": 8,
-          "explain_vi": "\"Always\" khiến người nghe phản bác ngay bằng một ngoại lệ. Hãy nói sự việc cụ thể.",
+          "explain_vi": "\"Always\" là từ khiến người nghe phòng thủ ngay lập tức. Dùng sự kiện cụ thể.",
           "better": "Facts first: the login screen was due Monday, and the profile page last Friday. I'd like to understand what's happening.",
           "next": "defensive"
         },
         {
           "text": "No, it's about your motto. Please change it.",
           "score": 2,
-          "explain_vi": "Jimin đã in châm ngôn đó lên cốc. Và áo. Và hình nền. 😅",
+          "explain_vi": "Jimin ôm chặt cái cốc. Châm ngôn này không đi đâu cả. ☕",
+          "better": "Facts first: the login screen was due Monday, and the profile page last Friday. I'd like to understand what's happening.",
           "retry": true
         }
       ]
     },
     {
       "id": "defensive",
-      "npcLine": "'Always'? Jimin's face goes stiff. 'I delivered the dashboard early in October. Nobody remembers that.' He crosses his arms. He learned it from Daniel.",
-      "npcLine_vi": "\"Lúc nào cũng\"? Mặt Jimin cứng lại. \"Em giao dashboard sớm hồi tháng Mười. Chẳng ai nhớ cả.\" Cậu ấy khoanh tay. Học từ Daniel đấy.",
-      "guide_vi": "Tránh \"always/never\" khi góp ý. Nếu lỡ nói, hãy thừa nhận và chuyển sang sự việc cụ thể.",
+      "npcLine": "'Always'? Jimin's face goes stiff. 'I delivered the dashboard early in October. Nobody remembers that.' He crosses his arms. He learned it from Daniel. Daniel is very good at crossing his arms.",
+      "npcLine_vi": "\"Luôn luôn\"? Mặt Jimin cứng lại. \"Em giao dashboard sớm hồi tháng Mười. Chẳng ai nhớ cả.\" Cậu ấy khoanh tay. Học từ Daniel đấy. Daniel khoanh tay rất chuyên nghiệp.",
       "choices": [
         {
           "text": "You're right, 'always' was unfair, and the dashboard was great. Let me be specific: the last two screens were late. What's slowing you down?",
           "score": 25,
-          "explain_vi": "Nhận lỗi dùng từ, ghi nhận thành tích, rồi quay lại sự việc. Jimin buông tay xuống.",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận sai một từ, ghi nhận công sức, rồi quay lại sự kiện cụ thể. Jimin buông tay xuống.",
           "next": "why"
         },
         {
           "text": "Okay, mostly late then.",
           "score": 10,
-          "explain_vi": "Vẫn là nhận xét chung chung về con người. Hãy nói sự việc cụ thể.",
+          "explain_vi": "Vẫn là một nhãn chung chung. Hãy nói cụ thể và hỏi nguyên nhân.",
           "better": "You're right, 'always' was unfair. The last two screens were late. What's slowing you down?",
           "next": "why"
         }
@@ -76,59 +80,121 @@
     },
     {
       "id": "why",
-      "npcLine": "*sighs* Honestly? I redo things. I finish a screen, then I see something tiny, and I start again. Linh says it's perfect. I say it's 'almost'. I think it's perfectionism. Is that bad?",
-      "npcLine_vi": "*thở dài* Thật lòng ạ? Em làm đi làm lại. Em làm xong một màn hình, rồi thấy một chi tiết nhỏ xíu, và em làm lại từ đầu. Linh nói nó hoàn hảo rồi. Em nói \"gần như\". Chắc em bị cầu toàn. Như vậy có tệ không ạ?",
-      "guide_vi": "Perfectionism = chủ nghĩa cầu toàn. Đồng cảm với điểm mạnh đằng sau nó, nhưng nói rõ tác động lên người khác.",
+      "npcLine": "*sighs* Honestly? I redo things. I finish a screen, then I see something tiny, and I start again. Linh says it's perfect. I say it's 'almost'. My git log is just 'fix padding' forty times. I think it's perfectionism.",
+      "npcLine_vi": "*thở dài* Thật lòng à? Em làm đi làm lại. Xong một màn hình, rồi em thấy một chi tiết nhỏ, thế là làm lại. Linh bảo hoàn hảo rồi. Em bảo \"gần như\". Git log của em toàn \"fix padding\" bốn mươi lần. Chắc em bị cầu toàn.",
+      "guide_vi": "Perfectionism = chủ nghĩa cầu toàn. Đừng phán xét; công nhận mặt tốt, rồi chỉ ra ảnh hưởng đến người khác.",
       "choices": [
         {
-          "text": "It's a strength that became a problem. Your eye for detail makes our app beautiful. But when a screen is late, Jungkook and V wait for you. We need to agree on 'good enough'.",
+          "text": "It's a strength that became a problem. Your eye for detail makes our app beautiful. But when a screen is late, V and Jungkook wait for you. Is perfectionism the whole story, though?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Ghi nhận điểm mạnh, nêu tác động cụ thể lên đồng đội, và hướng tới giải pháp. Hỗ trợ nhưng rõ ràng.",
-          "next": "impact"
+          "explain_vi": "Công nhận điểm mạnh, nói rõ ảnh hưởng, và hỏi thêm vì thấy có thể còn nguyên nhân khác. Rất tinh.",
+          "next": "twist"
         },
         {
           "text": "A bit. Just work faster.",
           "score": 10,
-          "explain_vi": "\"Làm nhanh hơn\" không giúp được người cầu toàn. Họ cần biết khi nào là đủ.",
-          "better": "It's a strength that became a problem. When a screen is late, the team waits. Let's agree on 'good enough'.",
-          "next": "impact"
+          "explain_vi": "\"Làm nhanh lên\" không giải quyết được thói quen làm lại. Hãy nói về ảnh hưởng và hỏi sâu hơn.",
+          "better": "It's a strength that became a problem. When a screen is late, V and Jungkook wait for you.",
+          "next": "twist"
         },
         {
           "text": "Very bad. I'm writing it in your file.",
           "score": 2,
-          "explain_vi": "Jimin vừa thành thật với bạn, và nhận về một lời đe dọa. Cậu ấy sẽ không thành thật lần nữa.",
+          "explain_vi": "Jimin tái mặt. Cuộc nói chuyện vừa biến thành biên bản kỷ luật. 📁",
+          "better": "It's a strength that became a problem. When a screen is late, V and Jungkook wait for you.",
           "retry": true
         }
       ]
     },
     {
-      "id": "impact",
-      "npcLine": "...I didn't know V was waiting for me. 😟 V never said anything. Okay. But how do I know when it's 'good enough'? My brain says it's never good enough.",
-      "npcLine_vi": "...Em không biết V đang phải chờ em. 😟 V chẳng nói gì cả. Được rồi. Nhưng làm sao em biết khi nào là \"đủ tốt\"? Đầu em lúc nào cũng nói là chưa đủ.",
-      "guide_vi": "Good enough = đủ tốt để phát hành. Biến khái niệm mơ hồ thành tiêu chí cụ thể, kiểm tra được.",
+      "id": "twist",
+      "npcLine": "...Not really. Jimin opens Figma. 'Login, version four. Mara messaged Linh directly for a new brand colour. Then a bigger logo. Then \"can the button feel more friendly?\" Linh sent me v4 on Sunday night. I didn't want to complain. So I just... redid it.'",
+      "npcLine_vi": "...Không hẳn. Jimin mở Figma. \"Màn đăng nhập, phiên bản bốn. Mara nhắn thẳng cho Linh đòi màu thương hiệu mới. Rồi logo to hơn. Rồi 'cái nút trông thân thiện hơn được không?' Linh gửi em bản v4 tối Chủ nhật. Em không muốn phàn nàn. Nên em cứ... làm lại.\"",
+      "guide_vi": "Twist: vấn đề không chỉ ở Jimin, mà ở quy trình: thay đổi thiết kế đi thẳng từ khách sang designer sang dev, bỏ qua Tech Lead. Đây là scope creep (phạm vi phình dần). Hãy nhận phần trách nhiệm của mình và sửa quy trình. Design freeze = chốt thiết kế.",
       "choices": [
         {
-          "text": "Let's make it concrete: when it matches Linh's design and passes V's tests, it's good enough, and you ship it. Extra polish goes into a separate ticket for later.",
+          "text": "Thank you for showing me. That's partly on me: changes reached you without a ticket. From now on, design changes come through me, and we agree on a design freeze before you start.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "client": 1
+          },
+          "explain_vi": "Nhận phần lỗi của mình, sửa quy trình gốc, bảo vệ thành viên. Jimin như vừa được cởi một tảng đá.",
+          "next": "good"
+        },
+        {
+          "text": "Four versions? How many of those changes came after you'd started coding? I'd like to see the real size of this.",
+          "score": 22,
+          "explain_vi": "Đo quy mô vấn đề trước khi kết luận. Cẩn thận và công bằng.",
+          "next": "versions"
+        },
+        {
+          "text": "You should have said no to Linh.",
+          "score": 8,
+          "explain_vi": "Đổ ngược lại cho Jimin, trong khi quy trình mới là vấn đề. Hãy sửa đường đi của thay đổi.",
+          "better": "That's partly on me: changes reached you without a ticket. From now on, design changes come through me, with a design freeze.",
+          "next": "good"
+        },
+        {
+          "text": "Can you make the button feel friendly by lunch?",
+          "score": 2,
+          "explain_vi": "Jimin nhìn bạn như thể bạn vừa trở thành phiên bản năm. 😶",
+          "better": "That's partly on me: changes reached you without a ticket. From now on, design changes come through me, with a design freeze.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "npcLine": "'All three. I'd finished v1 by Wednesday.' He scrolls. 'Here's \"friendly\". It's the same button, but rounder. I spent a day on rounder.'",
+      "npcLine_vi": "\"Cả ba. Em làm xong v1 từ thứ Tư rồi.\" Cậu ấy cuộn màn hình. \"Đây là bản 'thân thiện'. Vẫn cái nút đó, nhưng tròn hơn. Em mất một ngày cho chữ 'tròn hơn'.\"",
+      "choices": [
+        {
+          "text": "Then you weren't slow. The target kept moving. From now on, design changes come through me, with a ticket, and we agree on a design freeze before you start.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Tiêu chí rõ ràng, khách quan, và vẫn tôn trọng nhu cầu trau chuốt của Jimin bằng ticket riêng.",
+          "explain_vi": "Gỡ oan cho Jimin bằng dữ liệu, rồi sửa quy trình. Công bằng và rõ ràng.",
+          "next": "good"
+        },
+        {
+          "text": "Okay, I'll ask Linh to be careful.",
+          "score": 10,
+          "explain_vi": "Nhắc chung chung thì tuần sau lại có v5. Cần một quy trình rõ.",
+          "better": "From now on, design changes come through me, with a ticket, and we agree on a design freeze before you start.",
+          "next": "good"
+        }
+      ]
+    },
+    {
+      "id": "good",
+      "npcLine": "...Okay. That helps a lot. 😮‍💨 But even with a freeze, how do I know when it's 'good enough'? My brain says nothing is ever good enough. My brain also says my mug is slightly crooked.",
+      "npcLine_vi": "...Được ạ. Thế đỡ nhiều lắm. 😮‍💨 Nhưng kể cả khi chốt thiết kế, làm sao em biết khi nào là \"đủ tốt\"? Não em bảo chẳng có gì là đủ tốt cả. Não em còn bảo cái cốc của em hơi lệch.",
+      "guide_vi": "Good enough = đủ tốt để giao. Hãy cho một tiêu chí khách quan (khớp thiết kế, qua test) để thay cho cảm giác.",
+      "choices": [
+        {
+          "text": "Let's make it concrete: when it matches Linh's frozen design and passes V's tests, it's good enough, and you ship it. Extra polish goes into a separate ticket for later.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tiêu chí khách quan thay cho cảm giác, và vẫn có chỗ cho sự cầu toàn. Jimin ghi lại ngay.",
           "next": "plan"
         },
         {
-          "text": "Ask Linh. If the designer signs off, it's good enough. Would that help you stop the 'one more fix' loop?",
+          "text": "Ask Linh. If the designer signs off, it's good enough. Would that stop the 'one more fix' loop?",
           "score": 22,
-          "explain_vi": "Trao quyết định cho người có chuyên môn, và hỏi xem cách đó có hợp với Jimin không.",
+          "explain_vi": "Giao quyết định cho người có chuyên môn. Đơn giản và hiệu quả.",
           "next": "plan"
         },
         {
           "text": "When I say so.",
           "score": 8,
-          "explain_vi": "Jimin sẽ hỏi bạn mỗi giờ một lần. Cần tiêu chí mà cậu ấy tự kiểm tra được.",
+          "explain_vi": "Bạn sẽ thành nút thắt cổ chai mới. Cho Jimin một tiêu chí tự kiểm tra được.",
           "better": "When it matches Linh's design and passes V's tests, it's good enough, and you ship it.",
           "next": "plan"
         }
@@ -136,9 +202,9 @@
     },
     {
       "id": "plan",
-      "npcLine": "Okay. I'll try. 🙏 One more thing... I'm moving apartments this week, and my cat hates the new place. She screams at 3 a.m. That's part of the no-sleep thing. Sorry. I didn't want to make excuses.",
-      "npcLine_vi": "Dạ. Em sẽ cố. 🙏 Còn một chuyện... tuần này em chuyển nhà, và con mèo của em ghét chỗ mới. Nó gào lúc 3 giờ sáng. Đó cũng là một phần lý do mất ngủ. Xin lỗi. Em không muốn viện cớ.",
-      "guide_vi": "Drop the ball = để lỡ việc, sơ suất. Check-in = buổi trao đổi ngắn định kỳ. Khi biết lý do cá nhân: cảm ơn, linh hoạt hợp lý, nhưng vẫn giữ kỳ vọng rõ ràng.",
+      "npcLine": "Okay. I'll try. 🙏 One more thing, and it's not an excuse... I'm moving apartments this week, and my cat hates the new place. She screams at 3 a.m. That's the rest of the no-sleep thing.",
+      "npcLine_vi": "Dạ. Em sẽ cố. 🙏 Còn một chuyện, không phải viện cớ đâu ạ... Tuần này em chuyển nhà, và con mèo của em ghét chỗ mới. Nó gào lúc 3 giờ sáng. Đó là phần còn lại của chuyện mất ngủ.",
+      "guide_vi": "Check-in = buổi hỏi thăm ngắn, định kỳ. Tách bạch: hoàn cảnh cá nhân là bối cảnh, không phải lý do để bỏ qua kỳ vọng.",
       "choices": [
         {
           "text": "Thanks for telling me. That's not an excuse, it's context. Take Friday morning off to settle in. Then let's do a quick check-in every Monday, so nothing drops again.",
@@ -146,34 +212,35 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Thấu hiểu, linh hoạt, và vẫn có cơ chế theo dõi. Hỗ trợ và rõ ràng cùng lúc.",
+          "explain_vi": "Thông cảm thật lòng, hỗ trợ cụ thể, và vẫn giữ kỳ vọng bằng check-in định kỳ.",
           "next": "end"
         },
         {
           "text": "That sounds exhausting. Should we move the login screen to Thursday? I'd rather have a realistic date than drop the ball again.",
           "score": 22,
-          "explain_vi": "Điều chỉnh mốc cho thực tế thay vì ép. Một Tech Lead biết lắng nghe.",
+          "explain_vi": "Điều chỉnh hạn theo thực tế. Thẳng thắn và tử tế.",
           "next": "end"
         },
         {
           "text": "Okay, but deadlines are deadlines.",
           "score": 8,
-          "explain_vi": "Không sai, nhưng bỏ qua điều Jimin vừa dũng cảm chia sẻ. Hãy linh hoạt một chút.",
-          "better": "Thanks for telling me. Take Friday morning off, and let's do a quick check-in every Monday.",
+          "explain_vi": "Đúng, nhưng lạnh lùng. Có thể giữ kỳ vọng mà vẫn hỗ trợ.",
+          "better": "Thanks for telling me. That's context, not an excuse. Take Friday morning off, and let's check in every Monday.",
           "next": "end"
         },
         {
           "text": "Can the cat do code reviews? She's awake anyway.",
           "score": 2,
-          "explain_vi": "Buồn cười, nhưng không đúng lúc. Jimin vừa mở lòng. 🐱",
+          "explain_vi": "Jimin cười một chút, rồi nhớ ra là 3 giờ sáng thật sự rất mệt. 🐱",
+          "better": "Thanks for telling me. That's context, not an excuse. Take Friday morning off, and let's check in every Monday.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Jimin smiles for the first time today. 'Thank you. Nobody's ever said \"good enough\" to me nicely.' The login screen arrives at 4 p.m. It's perfect. Well, almost. The polish ticket is called 'Jimin's pixel'. 🐱",
-      "npcLine_vi": "Jimin mỉm cười lần đầu tiên trong ngày. \"Cảm ơn anh/chị. Chưa ai từng nói 'đủ tốt rồi' với em một cách nhẹ nhàng như vậy.\" Màn hình đăng nhập được giao lúc 4 giờ chiều. Hoàn hảo. À, gần như. Ticket trau chuốt tên là \"Pixel của Jimin\". 🐱",
+      "npcLine": "Jimin smiles for the first time today. 'Nobody's ever said \"good enough\" to me nicely.' The login screen arrives at 4 p.m. It's perfect. Well, almost. The polish ticket is called 'Jimin's pixel'. Mara's next design request comes to you. Of course it does. 🐱",
+      "npcLine_vi": "Jimin cười lần đầu tiên trong ngày. \"Chưa ai từng nói 'đủ tốt rồi' với em một cách tử tế như vậy.\" Màn hình đăng nhập xong lúc 4 giờ chiều. Hoàn hảo. À, gần như. Ticket chỉnh sửa thêm tên là \"Pixel của Jimin\". Yêu cầu thiết kế tiếp theo của Mara gửi thẳng cho bạn. Tất nhiên rồi. 🐱",
       "end": true
     }
   ]

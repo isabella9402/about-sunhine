@@ -5,8 +5,8 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Request a day off",
-  "title_vi": "Xin nghỉ phép một ngày",
+  "title": "A day off on team building day",
+  "title_vi": "Xin nghỉ đúng ngày team building",
   "npc": "jin",
   "location": "hr",
   "vocab": [
@@ -19,71 +19,74 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hi hi! 😊 Jin from HR here. I saw you haven't used any annual leave yet. working too hard is not handsome. do you want to take a day off soon?",
-      "npcLine_vi": "chào chào! 😊 Jin bên HR đây. Anh thấy em chưa dùng ngày phép năm nào. làm việc quá sức là không đẹp trai đâu. em có muốn nghỉ một ngày sớm không?",
-      "guide_vi": "Annual leave = phép năm. Khi xin nghỉ, nêu rõ ngày nghỉ và (nếu cần) cách bàn giao công việc. Lịch sự nhưng không cần giải thích quá nhiều lý do.",
+      "npcLine": "Hi hi 🌸 you wanted to ask HR something? I'm here. Also handsome. Both are true.",
+      "npcLine_vi": "Chào chào 🌸 bạn muốn hỏi HR chuyện gì à? Mình đây. Và đẹp trai nữa. Cả hai đều đúng.",
+      "guide_vi": "Xin nghỉ phép: nói ngày cụ thể, lý do ngắn gọn (không bắt buộc kể chi tiết), và hỏi quy trình. Annual leave = nghỉ phép năm. Day off = một ngày nghỉ.",
       "choices": [
         {
-          "text": "Yes, please! Could I take next Friday off? I'll finish my tasks before then.",
+          "text": "hi Jin! i'd like to take a day off next Friday for my cousin's wedding in Đà Nẵng. can i use my annual leave for that?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Rõ ràng: ngày nào, và cam kết hoàn thành việc trước. Đơn xin nghỉ mẫu mực!",
+          "rep": { "team": 1 },
+          "explain_vi": "Ngày cụ thể, lý do ngắn, câu hỏi rõ. Chuẩn cách xin nghỉ.",
+          "next": "teambuilding"
+        },
+        {
+          "text": "i won't come next Friday",
+          "score": 8,
+          "explain_vi": "Nghe như thông báo, không phải xin phép. Hãy hỏi lịch sự và hỏi quy trình.",
+          "better": "i'd like to take a day off next Friday. can i use my annual leave for that?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "teambuilding",
+      "npcLine": "Congrats to your cousin! 💐 You have 12 days of annual leave. But... next Friday is the team building trip to Vũng Tàu. The bus leaves at 6 a.m. 🚌",
+      "npcLine_vi": "Chúc mừng anh/chị họ của bạn! 💐 Bạn còn 12 ngày phép năm. Nhưng... thứ Sáu tuần sau là chuyến team building đi Vũng Tàu. Xe khởi hành lúc 6 giờ sáng. 🚌",
+      "guide_vi": "Bất ngờ: trùng ngày sự kiện công ty! Đám cưới gia đình thường quan trọng hơn. Hãy giữ lịch, nhưng báo trước cho người tổ chức.",
+      "choices": [
+        {
+          "text": "oh no, i didn't know! the wedding is important for my family, so i'll still take the day off. should i tell J-Hope so he can plan the bus seats?",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Giữ quyết định hợp lý, và nghĩ cho người tổ chức. Rất trưởng thành.",
           "next": "approve"
         },
         {
-          "text": "I want to sleep for a week.",
-          "score": 8,
-          "explain_vi": "Thật thà quá! 😄 Nhưng hãy nêu ngày cụ thể và lịch sự hơn.",
-          "better": "Could I take next Friday off?",
-          "retry": true
-        },
-        {
-          "text": "Maybe some day. I don't know.",
+          "text": "can i go to both? the wedding is at 6 p.m.",
           "score": 12,
-          "explain_vi": "Jin cần ngày cụ thể để duyệt (approve).",
-          "better": "Could I take next Friday off?",
+          "explain_vi": "Vũng Tàu tới Đà Nẵng trong một buổi chiều? Khó đấy. Hãy chọn một và báo trước.",
+          "better": "the wedding is important for my family, so i'll still take the day off. should i tell J-Hope?",
           "next": "approve"
         }
       ]
     },
     {
       "id": "approve",
-      "npcLine": "approved! ✅ one more thing: who will cover your work if there's an urgent issue?",
-      "npcLine_vi": "duyệt rồi! ✅ thêm một điều: nếu có việc gấp thì ai sẽ hỗ trợ phần việc của em?",
-      "guide_vi": "\"cover someone's work\" = làm thay, hỗ trợ khi người đó vắng mặt. Luôn sắp xếp người backup trước khi nghỉ.",
+      "npcLine": "Yes, please tell J-Hope. Then submit the request in the HR portal, and J-Hope will approve it. ...Done? Approved in 4 seconds. J-Hope says: \"Enjoy the wedding! We'll send you photos.\"",
+      "npcLine_vi": "Có, báo J-Hope nhé. Rồi gửi đơn trên cổng HR, J-Hope sẽ duyệt. ...Xong chưa? Được duyệt trong 4 giây. J-Hope nói: \"Đi đám cưới vui nhé! Tụi mình sẽ gửi ảnh cho.\"",
+      "guide_vi": "Approve = phê duyệt. Cảm ơn ngắn gọn khi được duyệt.",
       "choices": [
         {
-          "text": "I'll ask Jimin to cover for me, and I'll write a short handover note.",
+          "text": "thank you both! 🙏 and please save me some dried squid from Vũng Tàu 🦑",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Có người backup và ghi chú bàn giao (handover note). Chuyên nghiệp ngay cả khi đi nghỉ!",
+          "rep": { "team": 2 },
+          "explain_vi": "Cảm ơn cả hai, thêm một câu đùa đúng kiểu dân văn phòng Việt. Hoàn hảo.",
           "next": "end"
         },
         {
-          "text": "Nobody. I'll turn off my phone.",
-          "score": 5,
-          "explain_vi": "Nghỉ ngơi là đúng, nhưng team cần biết ai hỗ trợ khi có việc gấp.",
-          "better": "I'll ask Jimin to cover for me.",
-          "retry": true
-        },
-        {
-          "text": "I can check Slack on my day off.",
-          "score": 12,
-          "explain_vi": "Tận tâm đấy, nhưng ngày nghỉ là để nghỉ. Hãy nhờ đồng nghiệp hỗ trợ.",
-          "better": "I'll ask Jimin to cover for me and write a handover note.",
+          "text": "ok",
+          "score": 10,
+          "explain_vi": "Được duyệt nhanh như vậy, một lời cảm ơn sẽ đẹp hơn.",
+          "better": "thank you both! and please save me some dried squid from Vũng Tàu",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "perfect! enjoy your day off 🌴 here's my HR tip: drink water, sleep 8 hours, and look in the mirror like me. it helps. trust me. 😎",
-      "npcLine_vi": "hoàn hảo! tận hưởng ngày nghỉ nhé 🌴 mẹo HR của anh: uống nước, ngủ 8 tiếng, và soi gương như anh. có ích lắm. tin anh đi. 😎",
-      "guide_vi": "Jin là HR Manager, tự nhận mình là \"worldwide handsome\". Xin nghỉ đúng quy trình giúp team không bị bất ngờ.",
+      "npcLine": "Saturday morning, 7 a.m. Your phone: 214 new photos in \"Team Vũng Tàu 🏖️\". The first one is Suga. Asleep. On the bus. Before it left the office.",
+      "npcLine_vi": "Sáng thứ Bảy, 7 giờ. Điện thoại của bạn: 214 ảnh mới trong nhóm \"Team Vũng Tàu 🏖️\". Ảnh đầu tiên là Suga. Đang ngủ. Trên xe. Trước khi xe rời văn phòng.",
       "end": true
     }
   ]

@@ -20,79 +20,83 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Good morning!\nSorry for the short notice: my sister is getting married in Đà Lạt on January 8, and I'd like to take January 7 to 9 off. I know the prototype is due on the 9th. I already broke three things this morning, so maybe it's good for the project if I'm away?\nTomás",
-      "npcLine_vi": "Chào buổi sáng!\nXin lỗi vì báo gấp: em gái tôi cưới ở Đà Lạt ngày 8 tháng Một, và tôi muốn nghỉ từ ngày 7 đến ngày 9. Tôi biết bản prototype phải xong ngày 9. Sáng nay tôi đã làm hỏng ba thứ rồi, nên có khi tôi vắng mặt lại tốt cho dự án?\nTomás",
-      "guide_vi": "Short notice = báo gấp. Nhận đơn nghỉ phép: chúc mừng trước, rồi hỏi ai làm thay và bàn giao thế nào. Đừng bắt nhân viên chọn giữa gia đình và công việc.",
+      "npcLine": "Good morning!\nSorry for the short notice: my sister is getting married in Đà Lạt on January 8, and I'd like to take January 7 to 9 off. I know the prototype demo is on the 9th. I've already broken three things this morning, so maybe the project is safer without me?\nTomás",
+      "npcLine_vi": "Chào buổi sáng!\nXin lỗi vì báo gấp: chị gái mình cưới ở Đà Lạt ngày 8 tháng Một, mình muốn nghỉ từ ngày 7 đến ngày 9. Mình biết buổi demo prototype là ngày 9. Sáng nay mình đã làm hỏng ba thứ rồi, nên có khi dự án an toàn hơn khi vắng mình?\nTomás",
+      "guide_vi": "Short notice = báo gấp. Duyệt nghỉ phép kiểu Tech Lead: chúc mừng trước, rồi lo phần công việc (ai làm thay, bàn giao). 💬 \"Cover for someone\" = làm thay ai đó khi họ vắng.",
       "choices": [
         {
-          "text": "Hi Tomás,\nCongratulations to your sister! Yes, take the days. Could you agree with V who will cover for you, and write a short handover before you go?\nBest regards",
+          "text": "Hi Tomás,\nCongratulations to your sister! Yes, take the days. Could you agree with V who will cover for you on demo day, and write a short handover before you go?\nBest regards",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Chúc mừng, đồng ý, rồi hỏi người làm thay và bàn giao. Ấm áp mà vẫn chuyên nghiệp.",
+          "explain_vi": "Chúc mừng, duyệt luôn, rồi lo người làm thay và bàn giao. Đúng thứ tự của một người sếp tử tế.",
           "next": "cover"
         },
         {
-          "text": "Hi Tomás,\nThe timing isn't great. Can't she move the wedding?\nBest regards",
+          "text": "Hi Tomás,\nThe timing isn't great with the demo. Is there any chance the wedding could move?\nBest regards",
           "score": 8,
-          "explain_vi": "Đề nghị dời đám cưới của người khác vì một bản prototype? Tomás sẽ kể chuyện này ở đám cưới. 😬",
-          "better": "Hi Tomás,\nCongratulations to your sister! Yes, take the days. Could you agree with V who will cover for you, and write a short handover before you go?\nBest regards",
+          "explain_vi": "Đám cưới đã đặt nhà hàng, đặt vé, mời họ hàng. Không ai dời đám cưới vì một buổi demo.",
+          "better": "Hi Tomás,\nCongratulations to your sister! Yes, take the days. Could you agree with V who will cover for you, and write a short handover?\nBest regards",
           "next": "busy"
         },
         {
           "text": "Hi Tomás,\nApproved, but only if you bring the whole team strawberries from Đà Lạt. Ten kilos.\nBest regards",
           "score": 3,
-          "explain_vi": "Đáng yêu, nhưng duyệt nghỉ phép có điều kiện là quà thì không ổn. Và vẫn thiếu kế hoạch bàn giao. 🍓",
+          "explain_vi": "Đùa vui, nhưng duyệt nghỉ phép không đi kèm \"phí\" dâu tây. Và bạn chưa lo ai làm thay. 🍓",
+          "better": "Hi Tomás,\nCongratulations to your sister! Yes, take the days. Could you agree with V who will cover for you, and write a short handover?\nBest regards",
           "retry": true
         }
       ]
     },
     {
       "id": "busy",
-      "npcLine": "Hi,\nI asked her. She said no. Then she asked who you are. Then my mother asked. 😅\nTomás",
-      "npcLine_vi": "Chào bạn,\nTôi hỏi em ấy rồi. Em ấy nói không. Rồi em ấy hỏi bạn là ai. Rồi mẹ tôi cũng hỏi. 😅\nTomás",
+      "npcLine": "Hi,\nI asked her. She said no. Then she asked who you are. Then my mother asked. Then my aunt in Đà Lạt asked. 😅 Also, my flight is already booked. It's non-refundable.\nTomás",
+      "npcLine_vi": "Chào bạn,\nMình hỏi chị rồi. Chị nói không. Rồi chị hỏi bạn là ai. Rồi mẹ mình hỏi. Rồi dì mình ở Đà Lạt cũng hỏi. 😅 Mà vé máy bay mình đặt rồi. Không hoàn tiền được.\nTomás",
       "choices": [
         {
-          "text": "Hi Tomás,\nSorry, that was a bad joke. Congratulations to your sister! Take the days. Please agree with V who will cover for you, and write a short handover.\nBest regards",
+          "text": "Hi Tomás,\nSorry, that was the wrong question. Congratulations to your sister! Take the days. Please agree with V who will cover for you, and write a short handover.\nBest regards",
           "score": 25,
-          "explain_vi": "Xin lỗi thẳng thắn, rồi làm đúng việc: đồng ý và sắp xếp người làm thay.",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận sai nhanh, sửa đúng cách. Cả nhà Tomás chắc sẽ tha cho bạn.",
           "next": "cover"
         },
         {
           "text": "Hi Tomás,\nOkay, fine, go.\nBest regards",
           "score": 10,
-          "explain_vi": "Đồng ý nhưng nghe miễn cưỡng, và chưa có kế hoạch bàn giao.",
-          "better": "Hi Tomás,\nCongratulations to your sister! Yes, take the days. Could you agree with V who will cover for you, and write a short handover before you go?\nBest regards",
+          "explain_vi": "Duyệt rồi nhưng nghe miễn cưỡng, và chưa lo ai làm thay.",
+          "better": "Hi Tomás,\nSorry, that was the wrong question. Congratulations to your sister! Take the days, and please agree with V who will cover for you.\nBest regards",
           "next": "cover"
         }
       ]
     },
     {
       "id": "cover",
-      "npcLine": "Hi,\nThank you!! V will cover for me, and the handover is in the wiki. I'll set an out-of-office reply. Should it say 'at a wedding' or just 'out of office'?\nTomás",
-      "npcLine_vi": "Chào bạn,\nCảm ơn bạn nhiều!! V sẽ làm thay tôi, và tài liệu bàn giao đã có trên wiki. Tôi sẽ cài trả lời tự động khi vắng mặt. Nên ghi \"đi đám cưới\" hay chỉ \"vắng mặt\"?\nTomás",
-      "guide_vi": "Out-of-office reply = thư trả lời tự động khi vắng mặt. Mẫu chuẩn: vắng đến ngày nào, việc gấp liên hệ ai.",
+      "npcLine": "Hi,\nThank you!! V will cover for me, and the handover is in the wiki, with screenshots. Even the bugs have screenshots. Last question: should my out-of-office reply say 'at a wedding' or just 'out of office'?\nTomás",
+      "npcLine_vi": "Chào bạn,\nCảm ơn nhiều!! V sẽ làm thay mình, bản bàn giao ở trên wiki, có ảnh chụp màn hình. Cả bug cũng có ảnh. Câu cuối: tin nhắn tự động báo vắng nên ghi \"đi đám cưới\" hay chỉ \"vắng mặt\"?\nTomás",
+      "guide_vi": "Out-of-office (OOO) reply = email trả lời tự động khi vắng mặt. Nên ghi: vắng đến khi nào, việc gấp liên hệ ai. Không cần kể lý do riêng. 💬 \"OOO\" = out of office.",
       "choices": [
         {
-          "text": "Hi Tomás,\nKeep it simple: 'Out of office until January 12. For urgent testing questions, please contact V.' Enjoy the wedding!\nBest regards",
+          "text": "Hi Tomás,\nKeep it simple: 'Out of office until January 12. For urgent testing questions, please contact V.' No need to share the reason. Enjoy the wedding!\nBest regards",
           "score": 25,
-          "explain_vi": "Mẫu trả lời tự động chuẩn: ngày quay lại và người liên hệ. Kèm lời chúc vui vẻ.",
+          "explain_vi": "Ngắn, đủ thông tin, tôn trọng chuyện riêng. Mẫu OOO chuẩn.",
           "next": "end"
         },
         {
           "text": "Hi Tomás,\nJust write 'away'.\nBest regards",
           "score": 10,
-          "explain_vi": "Quá ngắn: người gửi không biết khi nào bạn quay lại, hay cần hỏi ai.",
-          "better": "Hi Tomás,\n'Out of office until January 12. For urgent testing questions, please contact V.'\nBest regards",
+          "explain_vi": "\"Away\" đến bao giờ? Gấp thì hỏi ai? Thiếu hai thông tin quan trọng nhất.",
+          "better": "Hi Tomás,\nKeep it simple: 'Out of office until January 12. For urgent testing questions, please contact V.' Enjoy the wedding!\nBest regards",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nDone! My out-of-office reply is very professional. V added one line: 'Tomás cannot break anything until January 12.' I think it's a compliment.\nTomás",
-      "npcLine_vi": "Chào bạn,\nXong rồi! Thư trả lời tự động của tôi rất chuyên nghiệp. V thêm một dòng: \"Tomás không thể làm hỏng gì cho đến ngày 12 tháng Một.\" Tôi nghĩ đó là lời khen.\nTomás",
+      "npcLine": "Hi,\nDone! My out-of-office reply is very professional. V added one line to the handover: 'While Tomás is away, nothing will break. If something breaks, it was Tomás, remotely.'\nI'll bring strawberries anyway. 🍓\nTomás",
+      "npcLine_vi": "Chào bạn,\nXong! Tin nhắn báo vắng của mình rất chuyên nghiệp. V thêm một dòng vào bản bàn giao: \"Trong lúc Tomás vắng, sẽ không có gì hỏng. Nếu có gì hỏng, là do Tomás, làm từ xa.\"\nDù sao mình vẫn sẽ mang dâu tây về. 🍓\nTomás",
       "end": true
     }
   ]

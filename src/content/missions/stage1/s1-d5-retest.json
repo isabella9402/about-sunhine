@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Help QA close the bug",
-  "title_vi": "Giúp QA đóng bug",
+  "title": "Retest: Kevin has a little brother",
+  "title_vi": "Test lại: Kevin có em trai",
   "npc": "v",
   "location": "open_space",
   "requires": [
@@ -14,89 +14,149 @@
   ],
   "vocab": [
     "retest",
-    "staging"
+    "staging",
+    "release"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hey! 👋 great demo! quick one: your fix is on staging now. what should I retest before I close BUG-202?",
-      "npcLine_vi": "chào! 👋 demo hay lắm! hỏi nhanh: bản sửa của bạn đã lên staging rồi. mình nên test lại những gì trước khi đóng BUG-202?",
-      "guide_vi": "Retest = kiểm thử lại sau khi sửa. Hãy nói cụ thể: trang nào, ngôn ngữ nào, thiết bị nào, chiều màn hình nào (portrait = dọc, landscape = ngang).",
+      "npcLine": "hey! 👋 great demo! the cache moment was my favorite part. your fix is on staging. what should I retest before I close BUG-202?",
+      "npcLine_vi": "chào! 👋 demo hay lắm! đoạn cache là đoạn mình thích nhất. bản sửa của bạn đã lên staging. mình nên test lại những gì trước khi đóng BUG-202?",
+      "guide_vi": "\"Retest\" = kiểm thử lại sau khi sửa. Nói rõ cho QA: thiết bị nào, ngôn ngữ nào, cài đặt nào.",
       "choices": [
         {
-          "text": "thanks! please retest the login page in Vietnamese on iPhone and Android, in portrait and landscape",
+          "text": "thanks! please check the login page in Vietnamese on iPhone 13 and Android, and with a large font.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Cụ thể từng điều kiện test. QA rất thích nhận yêu cầu kiểu này.",
+          "explain_vi": "Cụ thể: ngôn ngữ, thiết bị, cài đặt. QA biết chính xác phải làm gì.",
           "next": "english"
         },
         {
-          "text": "just open the login page, it should be fine",
+          "text": "it should be fine 😇",
           "score": 10,
-          "explain_vi": "\"It should be fine\" là câu QA sợ nhất. Hãy nói rõ cần test ở điều kiện nào.",
-          "better": "please retest the login page in Vietnamese on iPhone and Android",
+          "explain_vi": "QA cần biết test cái gì. \"Should be fine\" không giúp được ai.",
+          "better": "please check the login page in Vietnamese on iPhone 13 and Android, and with a large font.",
           "next": "kevin"
-        },
-        {
-          "text": "no need to retest, I tested it already",
-          "score": 3,
-          "explain_vi": "Developer tự test chưa đủ: QA cần kiểm tra độc lập trước khi đóng bug.",
-          "better": "please retest the login page in Vietnamese on iPhone and Android",
-          "retry": true
         }
       ]
     },
     {
       "id": "kevin",
       "npcLine": "\"should be fine\" is exactly what Kevin wants you to say 😈 which devices? which language?",
-      "npcLine_vi": "\"chắc là ổn\" chính là câu Kevin muốn bạn nói đấy 😈 thiết bị nào? ngôn ngữ nào?",
-      "guide_vi": "V hỏi cụ thể. Hãy liệt kê điều kiện test.",
+      "npcLine_vi": "\"chắc ổn thôi\" chính là câu Kevin muốn bạn nói đấy 😈 thiết bị nào? ngôn ngữ nào?",
+      "guide_vi": "Nói cụ thể thiết bị và ngôn ngữ.",
       "choices": [
         {
-          "text": "you're right. iPhone and Android, in Vietnamese, portrait and landscape",
-          "score": 22,
-          "explain_vi": "Nhận ra và trả lời đầy đủ.",
+          "text": "sorry! Vietnamese, on iPhone 13 and Android, and with a large font please.",
+          "score": 25,
+          "explain_vi": "Sửa lại nhanh, đủ thông tin.",
           "next": "english"
         },
         {
           "text": "all of them?",
-          "score": 10,
-          "explain_vi": "Quá mơ hồ. Hãy nói rõ thiết bị và ngôn ngữ cần test.",
-          "better": "iPhone and Android, in Vietnamese, portrait and landscape",
-          "next": "english"
+          "score": 6,
+          "explain_vi": "\"Tất cả\" thì QA test đến tuần sau. Chọn những trường hợp liên quan đến lỗi.",
+          "better": "Vietnamese, on iPhone 13 and Android, and with a large font please.",
+          "retry": true
         }
       ]
     },
     {
       "id": "english",
       "npcLine": "got it. should I also check English? sometimes when we fix one language, another one breaks 🫠",
-      "npcLine_vi": "rõ rồi. mình có nên kiểm tra cả tiếng Anh không? đôi khi sửa ngôn ngữ này thì ngôn ngữ khác lại hỏng 🫠",
-      "guide_vi": "Khi sửa lỗi, nên kiểm tra cả những chỗ có thể bị ảnh hưởng theo (regression). Đồng ý kiểm tra thêm tiếng Anh.",
+      "npcLine_vi": "rõ. có nên kiểm tra cả tiếng Anh không? đôi khi sửa ngôn ngữ này lại làm hỏng ngôn ngữ khác 🫠",
+      "guide_vi": "QA nghĩ đến lỗi hồi quy (regression): sửa chỗ này hỏng chỗ khác. Đồng ý và cảm ơn.",
       "choices": [
         {
-          "text": "good point. yes, please check English too, just to be safe",
+          "text": "good idea, yes please. English too. thanks for thinking of that!",
           "score": 25,
-          "explain_vi": "Đồng ý và cảm ơn ý hay. \"just to be safe\" = cho chắc ăn.",
+          "explain_vi": "Đồng ý và ghi nhận ý tưởng của QA. Hợp tác tốt.",
+          "next": "se"
+        },
+        {
+          "text": "no need, I didn't touch English",
+          "score": 8,
+          "explain_vi": "Bạn đổi cách hiển thị nút, ảnh hưởng mọi ngôn ngữ. Kiểm tra thêm không bao giờ thừa.",
+          "better": "good idea, yes please. English too.",
+          "next": "se"
+        }
+      ]
+    },
+    {
+      "id": "se",
+      "npcLine": "results: iPhone 13 ✅ Android ✅ English ✅ ...but on the small iPhone SE, the two lines push \"Forgot password?\" lower. still visible, but close. Kevin has a little brother 🐛",
+      "npcLine_vi": "kết quả: iPhone 13 ✅ Android ✅ tiếng Anh ✅ ...nhưng trên iPhone SE nhỏ, hai dòng chữ đẩy link \"Quên mật khẩu?\" xuống thấp. vẫn thấy được, nhưng sát lắm. Kevin có em trai rồi 🐛",
+      "guide_vi": "Bất ngờ: bản sửa đạt, nhưng QA thấy một vấn đề nhỏ khác. Bản phát hành là hôm nay. Đề xuất: đóng BUG-202 (đã sửa đúng), mở ticket mới ưu tiên thấp cho vấn đề mới.",
+      "choices": [
+        {
+          "text": "thanks for catching that! it's a different issue. could we close BUG-202 and open a new low-priority ticket?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cảm ơn QA, tách vấn đề rõ ràng, đề xuất hợp lý. Không làm chậm bản phát hành vì lỗi nhỏ.",
+          "next": "jhope"
+        },
+        {
+          "text": "oh no, I'll fix it now before the release!",
+          "score": 10,
+          "explain_vi": "Nhiệt tình, nhưng sửa vội trước giờ phát hành có thể gây lỗi mới.",
+          "better": "it's a different issue. could we close BUG-202 and open a new ticket?",
+          "next": "rush"
+        }
+      ]
+    },
+    {
+      "id": "rush",
+      "npcLine": "brave 😅 but the release is in two hours. J-Hope says no new changes now. new ticket instead?",
+      "npcLine_vi": "dũng cảm đấy 😅 nhưng hai tiếng nữa là phát hành. J-Hope bảo giờ không thêm thay đổi nào nữa. tạo ticket mới nhé?",
+      "guide_vi": "Chấp nhận quyết định của tech lead.",
+      "choices": [
+        {
+          "text": "you're right. let's open a new ticket for next sprint.",
+          "score": 25,
+          "explain_vi": "Chấp nhận nhanh, không cố chấp.",
+          "next": "jhope"
+        },
+        {
+          "text": "but it's only five minutes!",
+          "score": 4,
+          "explain_vi": "\"Chỉ năm phút\" là câu nổi tiếng trước mọi sự cố 😅",
+          "better": "you're right. let's open a new ticket for next sprint.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "jhope",
+      "npcLine": "J-Hope agrees 👍 new ticket: BUG-207. I'm naming it Kevin Jr. can you add the details?",
+      "npcLine_vi": "J-Hope đồng ý 👍 ticket mới: BUG-207. mình đặt tên nó là Kevin Jr. bạn thêm chi tiết vào được không?",
+      "guide_vi": "Một ticket tốt có: các bước tái hiện, thiết bị, ảnh chụp màn hình.",
+      "choices": [
+        {
+          "text": "sure! I'll add the steps, the device and a screenshot.",
+          "score": 25,
+          "explain_vi": "Đúng ba thứ một ticket tốt cần có.",
           "next": "end"
         },
         {
-          "text": "no, English was fine before",
+          "text": "can you write it? you found it.",
           "score": 10,
-          "explain_vi": "Trước đó ổn không có nghĩa là bây giờ vẫn ổn. Kiểm tra thêm cho chắc.",
-          "better": "good point. yes, please check English too, just to be safe",
+          "explain_vi": "V tìm ra, nhưng bạn hiểu code nhất. Cùng làm sẽ nhanh hơn.",
+          "better": "sure! I'll add the steps, the device and a screenshot.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "ok! retesting now... all green ✅ BUG-202 is closed. Kevin is gone. goodbye, Kevin 🪦",
-      "npcLine_vi": "ok! đang test lại... xanh hết ✅ BUG-202 đã đóng. Kevin đi rồi. tạm biệt Kevin 🪦",
-      "guide_vi": "Retest = kiểm thử lại. Hướng dẫn retest càng cụ thể, bug càng được đóng nhanh.",
+      "npcLine": "perfect. BUG-202 closed ✅ goodbye, Kevin 🪦 ship it! 🚀",
+      "npcLine_vi": "hoàn hảo. BUG-202 đã đóng ✅ tạm biệt, Kevin 🪦 cho lên thôi! 🚀",
+      "guide_vi": "💬 \"Ship it!\" = phát hành đi, cho lên thôi! Bài học: nói rõ cho QA cần test gì. Lỗi mới, nhỏ thì tách ticket riêng, đừng sửa vội trước giờ phát hành.",
       "end": true
     }
   ]

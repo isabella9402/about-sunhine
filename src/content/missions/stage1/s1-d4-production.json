@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "A question about production",
-  "title_vi": "Câu hỏi về môi trường production",
+  "title": "Is it live? (staging vs production)",
+  "title_vi": "Lên thật chưa? (staging hay production)",
   "npc": "jungkook",
   "location": "open_space",
   "requires": [
@@ -14,92 +14,125 @@
   ],
   "vocab": [
     "production",
-    "double-check"
+    "double-check",
+    "staging",
+    "hotfix"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "yo, quick q 👀 a user says the login button looks weird in production. is your fix live already?",
-      "npcLine_vi": "ê, hỏi nhanh 👀 có người dùng bảo nút đăng nhập trên production trông lạ lắm. bản sửa của bạn đã lên chưa?",
-      "guide_vi": "Production = môi trường thật mà người dùng đang dùng. Bản sửa của bạn chưa lên production, nó sẽ có trong bản phát hành thứ Sáu. 💬 \"quick q\" = quick question. \"live\" = đã chạy thật.",
+      "npcLine": "yo, quick q 👀 support says a user sees the login button text cut off in production. is your fix live already?",
+      "npcLine_vi": "chào, hỏi nhanh 👀 bên hỗ trợ khách hàng báo có người dùng thấy chữ trên nút đăng nhập bị cắt trên production. bản sửa của bạn lên chưa?",
+      "guide_vi": "\"Production\" (prod) = hệ thống thật, người dùng thật đang dùng. Khác với staging (môi trường thử nghiệm). Không chắc thì đừng đoán: hẹn kiểm tra lại (double-check) và trả lời sau.",
       "choices": [
         {
-          "text": "not yet. the fix is in progress and it's planned for Friday's release",
+          "text": "not yet, I think. let me double-check and get back to you in 5 minutes.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Rõ ràng, chính xác: trạng thái hiện tại và thời gian dự kiến.",
+          "rep": { "team": 2 },
+          "explain_vi": "Không đoán, hẹn kiểm tra với thời gian cụ thể. Rất đáng tin cậy.",
           "next": "check"
         },
         {
-          "text": "not sure. what exactly is production?",
-          "score": 15,
-          "explain_vi": "Hỏi thuật ngữ là tốt, nhưng hãy nói luôn bạn biết gì về tình trạng bản sửa.",
-          "better": "not yet. the fix is in progress and it's planned for Friday's release",
+          "text": "yes, it's live! I saw it this morning ✅",
+          "score": 10,
+          "explain_vi": "Chắc chưa? Bạn đã xem đúng môi trường chưa? Trả lời nhanh mà sai còn tệ hơn trả lời chậm.",
+          "better": "not yet, I think. let me double-check and get back to you in 5 minutes.",
+          "next": "oops"
+        }
+      ]
+    },
+    {
+      "id": "oops",
+      "npcLine": "hmm, are you sure? which URL did you check? 👀 because the user's screenshot shows the old button",
+      "npcLine_vi": "hừm, chắc không? bạn xem ở URL nào? 👀 vì ảnh chụp của người dùng vẫn là nút cũ",
+      "guide_vi": "Lỗi rất hay gặp: xem staging tưởng là production. Nhận ngay và sửa lại thông tin.",
+      "choices": [
+        {
+          "text": "oh wait, I checked staging, not production. sorry! the fix is not live yet.",
+          "score": 25,
+          "explain_vi": "Nhận nhầm ngay, sửa lại thông tin chính xác. Thật thà là cách tốt nhất.",
           "next": "prod"
         },
         {
-          "text": "it works on my laptop, so it's fine",
-          "score": 3,
-          "explain_vi": "Laptop của bạn không phải production! Người dùng thật đang thấy lỗi.",
-          "better": "not yet. the fix is planned for Friday's release",
+          "text": "it's the same thing, right?",
+          "score": 4,
+          "explain_vi": "Không giống đâu! Staging là để thử, production là người dùng thật.",
+          "better": "oh wait, I checked staging, not production. sorry! the fix is not live yet.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "npcLine": "sure, take your time ☕ I'm on coffee number three anyway. ...so?",
+      "npcLine_vi": "được, cứ từ từ ☕ dù sao mình cũng đang ly cà phê thứ ba. ...thế nào?",
+      "guide_vi": "Bạn đã kiểm tra: bản sửa chỉ có trên staging, production vẫn là bản cũ. Báo lại chính xác.",
+      "choices": [
+        {
+          "text": "I checked. the fix is on staging only. production still has the old version.",
+          "score": 25,
+          "explain_vi": "Rõ ràng, chính xác, phân biệt đúng hai môi trường.",
+          "next": "prod"
+        },
+        {
+          "text": "it's somewhere 🤷",
+          "score": 4,
+          "explain_vi": "Jungkook cần biết chính xác bản sửa đang ở môi trường nào.",
+          "better": "I checked. the fix is on staging only. production still has the old version.",
           "retry": true
         }
       ]
     },
     {
       "id": "prod",
-      "npcLine": "production = the real app that real users use. not your laptop, not staging. the scary one 😅 so, is your fix there?",
-      "npcLine_vi": "production = ứng dụng thật mà người dùng thật đang dùng. không phải laptop của bạn, không phải staging. cái đáng sợ đó 😅 vậy bản sửa của bạn đã lên đó chưa?",
-      "guide_vi": "Giờ bạn đã hiểu production. Bản sửa chưa lên đó, nó sẽ đi cùng bản phát hành thứ Sáu.",
+      "npcLine": "got it. now support asks: can we hotfix it in production today? the user is from a big client 😬",
+      "npcLine_vi": "hiểu rồi. giờ bên hỗ trợ hỏi: mình hotfix trên production hôm nay được không? người dùng đó thuộc một khách hàng lớn 😬",
+      "guide_vi": "\"Hotfix\" = bản sửa khẩn, đưa thẳng lên production ngoài lịch phát hành. Áp lực có thật! Nhưng thực tập sinh ngày thứ tư không nên tự quyết. Đề nghị hỏi tech lead và nhắc lịch phát hành thứ Sáu.",
       "choices": [
         {
-          "text": "ah, got it. no, it's not in production yet. it goes out on Friday",
-          "score": 22,
-          "explain_vi": "Hiểu ngay và trả lời chính xác.",
-          "next": "check"
+          "text": "I'd rather not hotfix alone on day four 😅 could we ask J-Hope? the fix is already in Friday's release.",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Biết giới hạn của mình, đưa người có quyền quyết định vào, và cho thông tin hữu ích. Rất chín chắn.",
+          "next": "same"
         },
         {
-          "text": "I think no?",
-          "score": 10,
-          "explain_vi": "Nghe không chắc chắn. Bạn biết rõ bản sửa chưa được phát hành mà.",
-          "better": "no, it's not in production yet. it goes out on Friday",
-          "next": "check"
+          "text": "sure, I'll push it to production now!",
+          "score": 4,
+          "explain_vi": "Tự đưa code lên production mà không hỏi ai, không qua quy trình. Rủi ro rất lớn.",
+          "better": "could we ask J-Hope? the fix is already in Friday's release.",
+          "retry": true
         }
       ]
     },
     {
-      "id": "check",
-      "npcLine": "ok cool. so the user sees the old bug. can you double-check it's the same problem? screenshot: text cut off on an iPhone, Vietnamese",
-      "npcLine_vi": "ok. vậy người dùng đang thấy lỗi cũ. bạn kiểm tra lại giúp xem có đúng cùng một lỗi không? ảnh chụp: chữ bị cắt trên iPhone, tiếng Việt",
-      "guide_vi": "So sánh ảnh chụp với BUG-202: cùng một lỗi. Hãy xác nhận và đề xuất cập nhật ticket để bộ phận hỗ trợ (support) biết.",
+      "id": "same",
+      "npcLine": "good call. J-Hope says: wait for Friday, users can still log in. but can you double-check it's the same bug? screenshot: iPhone, Vietnamese, text cut off",
+      "npcLine_vi": "quyết định đúng. J-Hope bảo: chờ đến thứ Sáu, người dùng vẫn đăng nhập được. nhưng bạn kiểm tra lại giúp xem có đúng cùng một bug không? ảnh chụp: iPhone, tiếng Việt, chữ bị cắt",
+      "guide_vi": "So sánh với BUG-202: cùng thiết bị nhỏ, tiếng Việt, chữ dài. Xác nhận là cùng một lỗi.",
       "choices": [
         {
-          "text": "yes, that's the same bug, BUG-202. I'll add a note on the ticket so support knows",
+          "text": "yes, it's the same bug: long Vietnamese text on a small screen. my fix will solve it.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Xác nhận chính xác, có mã bug, và chủ động cập nhật ticket.",
+          "explain_vi": "Xác nhận có lý do cụ thể. Support có thể trả lời khách tự tin.",
           "next": "end"
         },
         {
-          "text": "looks the same, I think",
-          "score": 15,
-          "explain_vi": "Ổn, nhưng hãy nói rõ mã bug và việc bạn sẽ làm tiếp.",
-          "better": "yes, that's the same bug, BUG-202. I'll add a note on the ticket",
+          "text": "probably the same",
+          "score": 10,
+          "explain_vi": "\"Probably\" chưa đủ để báo khách. Nêu lý do vì sao bạn chắc.",
+          "better": "yes, it's the same bug: long Vietnamese text on a small screen.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "perfect 🙌 I'll tell support \"fix coming Friday\". and pls never hotfix production alone on day four. that's how legends are born. bad legends",
-      "npcLine_vi": "chuẩn 🙌 mình sẽ báo support là \"thứ Sáu có bản sửa\". và làm ơn đừng bao giờ tự hotfix production một mình vào ngày thứ tư đi làm. huyền thoại ra đời kiểu đó đấy. huyền thoại xấu",
-      "guide_vi": "Production = môi trường thật. Khi được hỏi về lỗi trên production, hãy trả lời chính xác trạng thái, kiểm tra lại (double-check) rồi cập nhật ticket.",
+      "npcLine": "perfect 🙌 I'll tell support: fix coming Friday. and don't worry about mixing up staging and prod. I did it once for a whole week 😅",
+      "npcLine_vi": "hoàn hảo 🙌 mình sẽ báo support: thứ Sáu có bản sửa. và đừng lo chuyện nhầm staging với prod. mình từng nhầm suốt một tuần đấy 😅",
+      "guide_vi": "Bài học: phân biệt staging và production. Không chắc thì double-check. Hotfix không tự quyết một mình.",
       "end": true
     }
   ]
