@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "A \"tiny\" code review request",
-  "title_vi": "Yêu cầu review code \"nhỏ xíu\"",
+  "title": "A \"one-line\" PR with 1,200 changed lines",
+  "title_vi": "Một PR \"chỉ một dòng\" nhưng đổi 1.200 dòng",
   "npc": "jimin",
   "location": "open_space",
   "requires": [
@@ -14,109 +14,157 @@
   ],
   "vocab": [
     "code-review",
-    "whitespace"
+    "whitespace",
+    "diff"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hiii 🙏 can you review my PR? it's tiny. just a small CSS change. ...the diff is 412 lines. but most of them are whitespace. probably. 👉👈",
-      "npcLine_vi": "chào 🙏 bạn review PR của mình được không? nhỏ xíu à. chỉ sửa CSS chút thôi. ...diff có 412 dòng. nhưng phần lớn là dấu cách. chắc vậy. 👉👈",
-      "guide_vi": "Whitespace = khoảng trắng (dấu cách, tab, xuống dòng). Nhận lời giúp, nhưng có quyền xin thêm thông tin để review cho tốt.",
+      "npcLine": "hey!! PTAL? 🙏 tiny PR, literally one line. moving the Save button 1px to the left. it's been 1px wrong since March and i can't sleep",
+      "npcLine_vi": "này!! xem giúp mình với? 🙏 PR bé xíu, đúng một dòng thôi. dời nút Save sang trái 1px. nó lệch 1px từ tháng Ba rồi và mình không ngủ được",
+      "guide_vi": "💬 \"PTAL\" = please take a look, nhờ xem giúp (thường là nhờ review code). Trên Slack có thể trả lời thoải mái, nhưng vẫn nên rõ ràng: nhận lời và hẹn thời gian.",
       "choices": [
         {
-          "text": "sure, happy to help! 412 lines is a lot, though. could you add a short description of what changed and why? then i'll review it after lunch.",
+          "text": "Sure, I'll take a look now! Send me the link 👀",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Sẵn lòng giúp, nhưng xin mô tả để review hiệu quả, và hẹn thời gian rõ ràng.",
-          "next": "split"
+          "explain_vi": "Nhận lời nhanh, gọn, đúng chất Slack.",
+          "next": "diff"
         },
         {
-          "text": "ok, i'll look at all 412 lines now.",
-          "score": 12,
-          "explain_vi": "Nhiệt tình, nhưng review 412 dòng không có mô tả rất dễ bỏ sót lỗi.",
-          "better": "sure! could you add a short description first? then i'll review it after lunch.",
-          "next": "split"
+          "text": "Happy to! Is it urgent, or is after lunch okay? I'm finishing RM's comments.",
+          "score": 22,
+          "explain_vi": "Hỏi mức độ gấp và nói rõ mình đang bận gì. Quản lý thời gian tốt.",
+          "next": "urgent"
         },
         {
-          "text": "LGTM 👍 (i didn't read it)",
+          "text": "1px? nobody will ever notice lol",
           "score": 3,
-          "explain_vi": "Duyệt mà không đọc là nguy hiểm: bug sẽ lọt vào main, và tên bạn ở trên đó.",
-          "better": "sure, happy to help! could you add a short description first?",
+          "explain_vi": "Jimin sẽ nhận ra. Jimin luôn nhận ra. Khẩu hiệu của cậu ấy là \"lệch 1 pixel = 0 giờ ngủ\". 😤",
+          "better": "Sure, I'll take a look now! Send me the link 👀",
           "retry": true
         }
       ]
     },
     {
-      "id": "split",
-      "npcLine": "description added ✨ also, i found the problem. my editor changed all the tabs to spaces 😭 so 400 lines are just spaces, and 12 lines are the real change. sorry!!",
-      "npcLine_vi": "đã thêm mô tả ✨ mà mình tìm ra vấn đề rồi. editor của mình đổi hết tab thành dấu cách 😭 nên 400 dòng chỉ là dấu cách, còn 12 dòng mới là thay đổi thật. xin lỗi nha!!",
-      "guide_vi": "Đề xuất tách PR: thay đổi định dạng riêng, thay đổi logic riêng. Diff nhỏ dễ review hơn nhiều.",
+      "id": "urgent",
+      "npcLine": "after lunch is fine 🙂 i won't sleep tonight either way. here: PR #482",
+      "npcLine_vi": "sau bữa trưa cũng được 🙂 đằng nào tối nay mình cũng không ngủ được. đây: PR #482",
       "choices": [
         {
-          "text": "no worries! could you split it into two PRs: one for the format change and one for the CSS fix? then the real diff is much easier to review.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Thực tế và tử tế: tách PR giúp người review tập trung vào thay đổi thật.",
-          "next": "comment"
+          "text": "Great, I'll review it right after lunch, around 1 p.m.",
+          "score": 22,
+          "explain_vi": "Hẹn giờ cụ thể. Jimin yên tâm (nhưng vẫn không ngủ).",
+          "next": "diff"
         },
         {
-          "text": "fine, i'll review all of it anyway.",
+          "text": "ok",
           "score": 10,
-          "explain_vi": "Được thôi, nhưng 12 dòng quan trọng sẽ bị chìm giữa 400 dòng dấu cách.",
-          "better": "no worries! could you split it into two PRs: one for the format and one for the CSS fix?",
-          "next": "comment"
+          "explain_vi": "Hơi cụt. Một mốc giờ cụ thể sẽ giúp Jimin yên tâm hơn.",
+          "better": "Great, I'll review it right after lunch, around 1 p.m.",
+          "next": "diff"
+        }
+      ]
+    },
+    {
+      "id": "diff",
+      "npcLine": "(You open PR #482. Files changed: 14. Lines: +1,214 −1,198.) jimin: so?? LGTM? 👀 standup demo in 20 min",
+      "npcLine_vi": "(Bạn mở PR #482. Số file thay đổi: 14. Số dòng: +1.214 −1.198.) jimin: sao?? ổn chứ? 👀 20 phút nữa demo ở stand-up",
+      "guide_vi": "Bất ngờ: \"một dòng\" thành 1.200 dòng. Thường là do editor tự định dạng lại khoảng trắng (whitespace). 💬 \"diff\" = phần khác biệt giữa code cũ và mới. 💬 \"LGTM\" = looks good to me. Đừng duyệt khi chưa đọc!",
+      "choices": [
+        {
+          "text": "The diff is 1,200 lines, not one 😅 I think your editor changed the whitespace. Could you remove the formatting so I can see the real change?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Chỉ ra vấn đề cụ thể, đoán đúng nguyên nhân, và đề nghị cách sửa lịch sự.",
+          "next": "hidden"
         },
         {
-          "text": "please don't send me PRs like this again.",
-          "score": 4,
-          "explain_vi": "Nghe hơi gắt với đồng nghiệp đã xin lỗi. Hãy đề xuất cách tốt hơn.",
-          "better": "no worries! could you split it into two PRs?",
+          "text": "Hmm, 14 files changed. Did your formatter run on save? Could you put the formatting in a separate PR?",
+          "score": 22,
+          "explain_vi": "Tách thay đổi định dạng ra PR riêng là thói quen rất chuyên nghiệp.",
+          "next": "hidden"
+        },
+        {
+          "text": "LGTM 👍 ship it",
+          "score": 3,
+          "explain_vi": "Bạn vừa duyệt 1.200 dòng mà không đọc. Đây gọi là \"rubber-stamp\", đóng dấu cho có. 😬",
+          "better": "The diff is 1,200 lines, not one. Could you remove the formatting so I can see the real change?",
           "retry": true
         }
       ]
     },
     {
-      "id": "comment",
-      "npcLine": "done! two PRs 🎉 the CSS one is 12 lines now. any comments? be gentle. i'm a frontend developer. we have feelings 🥺",
-      "npcLine_vi": "xong! hai PR 🎉 cái CSS giờ chỉ còn 12 dòng. có góp ý gì không? nhẹ nhàng nha. mình là dev frontend. tụi mình có cảm xúc 🥺",
-      "guide_vi": "Góp ý review tốt: cụ thể (dòng nào, sai gì), lịch sự, và nói rõ đã approve hay chưa.",
+      "id": "hidden",
+      "npcLine": "omg my new editor turned all the tabs into spaces 😱 fixed! now it's 3 lines. ...wait. why does it say checkout.ts?",
+      "npcLine_vi": "trời ơi editor mới của mình đổi hết tab thành dấu cách 😱 sửa rồi! giờ còn 3 dòng. ...khoan. sao lại có checkout.ts ở đây?",
+      "guide_vi": "Bất ngờ thứ hai: trong ba dòng còn lại có một dòng chạm vào trang thanh toán. Thay đổi \"nhỏ\" ở code thanh toán luôn cần kiểm tra kỹ.",
       "choices": [
         {
-          "text": "looks great! one small nitpick: the button padding is 15px here, but 16px in the design. after that, it's approved ✅",
+          "text": "Good thing we checked! Line 2 changes the checkout button's click handler. Was that on purpose? If yes, let's ask V to test payment first.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Cụ thể, nhẹ nhàng, và rõ ràng về việc approve. Review mẫu mực!",
+          "explain_vi": "Chỉ đúng dòng có vấn đề, hỏi thay vì kết tội, và đề xuất QA kiểm tra. Review thật sự có giá trị.",
+          "next": "approve"
+        },
+        {
+          "text": "Not sure, but checkout is risky. Could you remove that line from this PR?",
+          "score": 20,
+          "explain_vi": "Thận trọng và đúng. Có thể hỏi thêm xem thay đổi đó có cố ý không.",
+          "next": "approve"
+        },
+        {
+          "text": "probably fine",
+          "score": 5,
+          "explain_vi": "\"Chắc là ổn\" với code thanh toán? Đây là nơi tệ nhất để đoán.",
+          "better": "Line 2 changes the checkout button. Was that on purpose? Let's ask V to test payment first.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "approve",
+      "npcLine": "NOT on purpose 😭 my cat walked on the keyboard during lunch. reverted! now it's really one line. approve pls? demo in 5 min",
+      "npcLine_vi": "KHÔNG cố ý 😭 con mèo của mình đi qua bàn phím lúc ăn trưa. hoàn tác rồi! giờ đúng thật là một dòng. duyệt giúp nhé? 5 phút nữa demo",
+      "guide_vi": "Giờ PR đã sạch. Duyệt, và gợi ý một cách để lần sau không bị nữa. 💬 \"format on save\" = tự định dạng code khi lưu file.",
+      "choices": [
+        {
+          "text": "Approved ✅ Nice work! Maybe turn off format-on-save for old files, so your next PR stays small.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Duyệt nhanh khi đã kiểm tra xong, kèm một gợi ý thân thiện. Lần sau PR sẽ sạch ngay từ đầu.",
           "next": "end"
         },
         {
-          "text": "LGTM",
-          "score": 12,
-          "explain_vi": "Ngắn gọn, nhưng nếu thấy lỗi nhỏ thì nên nói ra.",
-          "better": "looks great! one small nitpick: the padding is 15px, but 16px in the design.",
+          "text": "Approved! Good luck with the demo 🍀",
+          "score": 20,
+          "explain_vi": "Ổn và dễ thương. Có thể thêm gợi ý để lần sau không bị nữa.",
           "next": "end"
         },
         {
-          "text": "the whole thing is wrong. start again.",
-          "score": 2,
-          "explain_vi": "Không cụ thể và rất làm mất tinh thần. Hãy chỉ ra vấn đề rõ ràng.",
-          "better": "looks great! one small nitpick: the padding should be 16px.",
+          "text": "Only if you give me your cat.",
+          "score": 3,
+          "explain_vi": "Mèo không phải là điều kiện duyệt code. Jimin còn 5 phút. 🐈",
+          "better": "Approved ✅ Nice work! Maybe turn off format-on-save for old files.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "15px?? 😱 ONE PIXEL?? you found my one pixel?? i'm so proud and so ashamed at the same time. fixed. you're my favorite reviewer now. don't tell RM 🤫",
-      "npcLine_vi": "15px?? 😱 MỘT PIXEL?? bạn tìm ra đúng một pixel của mình?? mình vừa tự hào vừa xấu hổ. sửa rồi. giờ bạn là người review mình thích nhất. đừng nói với RM nha 🤫",
-      "guide_vi": "Review code tốt: xin mô tả, đề nghị tách PR lớn, góp ý cụ thể và tử tế.",
+      "npcLine": "you just saved the checkout AND my 1px 🫶 the cat says sorry. she doesn't. she's sitting on my keyboard again",
+      "npcLine_vi": "bạn vừa cứu trang thanh toán VÀ 1px của mình 🫶 con mèo xin lỗi. không đâu, nó không xin lỗi. nó lại đang ngồi trên bàn phím của mình rồi",
+      "guide_vi": "Review thật: đọc diff, hỏi khi thấy lạ, tách định dạng ra khỏi thay đổi thật, và cẩn thận gấp đôi với code thanh toán.",
       "end": true
     }
   ]

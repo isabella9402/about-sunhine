@@ -18,9 +18,9 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, legends! 🌞 Big tech day: a vendor pitch at ten, and Suga is running a security audit, which means Suga is awake. Historic. Yesterday, today, blockers. Go!",
-      "npcLine_vi": "Chào buổi sáng các huyền thoại! 🌞 Hôm nay là ngày kỹ thuật lớn: một nhà cung cấp đến chào hàng lúc mười giờ, và Suga đang kiểm tra bảo mật, nghĩa là Suga đang thức. Lịch sử. Hôm qua, hôm nay, vướng mắc. Bắt đầu!",
-      "guide_vi": "Sit in on = ngồi dự (một cuộc họp) để quan sát, góp ý. Gut feeling = linh cảm. Mời đúng chuyên gia dự họp là một kỹ năng của Tech Lead.",
+      "npcLine": "Morning, legends! 🌞 Big tech day: a vendor pitch at ten, and Suga is running a security audit, which means Suga is awake. Historic. Someone take a photo. Yesterday, today, blockers. Go!",
+      "npcLine_vi": "Chào buổi sáng các huyền thoại! 🌞 Ngày kỹ thuật lớn: mười giờ có nhà cung cấp đến chào hàng, và Suga đang kiểm tra bảo mật, nghĩa là Suga đang thức. Lịch sử đấy. Ai chụp ảnh lại đi. Hôm qua, hôm nay, vướng mắc. Bắt đầu!",
+      "guide_vi": "Sit in on = ngồi dự (họp) để nghe, góp ý. Gut feeling = linh cảm. Nhờ người có chuyên môn dự cùng là cách Tech Lead tự bảo vệ mình trước lời chào hàng.",
       "choices": [
         {
           "text": "Morning! Yesterday I reviewed Jungkook's sync PRs. Today I'm running the vendor call at ten. Daniel, could you sit in on it? I'd like your eyes on their pricing.",
@@ -28,65 +28,67 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đủ ba phần, và mời đúng người dự họp. Daniel gật đầu, rất nhẹ, rất Daniel.",
+          "explain_vi": "Gọn, đủ ba phần, và kéo đúng chuyên gia vào cuộc gọi quan trọng.",
           "next": "daniel"
         },
         {
           "text": "Yesterday was mostly people. Today is mostly tech: the vendor call. No blockers, but my gut feeling says their price is too good.",
           "score": 22,
-          "explain_vi": "Ngắn gọn, và chia sẻ linh cảm để team cùng cảnh giác. Hay.",
+          "explain_vi": "Chia sẻ linh cảm để team cùng cảnh giác. Ổn.",
           "next": "daniel"
         },
         {
           "text": "Vendor. Audit. Coffee.",
           "score": 8,
-          "explain_vi": "Ba danh từ không phải là một bản cập nhật. Hôm qua làm gì, hôm nay làm gì?",
-          "better": "Yesterday I reviewed Jungkook's sync PRs. Today I'm running the vendor call at ten.",
+          "explain_vi": "Ba danh từ không phải là một bản cập nhật. Hôm qua xong gì, hôm nay làm gì?",
+          "better": "Yesterday I reviewed the sync PRs. Today I'm running the vendor call at ten. Daniel, could you sit in on it?",
           "next": "daniel"
         },
         {
           "text": "Yesterday I was a people person. Today I'm a robot. Beep.",
           "score": 2,
-          "explain_vi": "J-Hope trả lời \"boop\". Rồi chờ bản cập nhật thật. 🤖",
+          "explain_vi": "J-Hope beep lại. Rồi chờ câu trả lời thật. 🤖",
+          "better": "Yesterday I reviewed the sync PRs. Today I'm running the vendor call at ten. Daniel, could you sit in on it?",
           "retry": true
         }
       ]
     },
     {
       "id": "daniel",
-      "npcLine": "Daniel: 'Yesterday, I fixed the staging certificate. Today, I'll sit in on the vendor call. My gut feeling: they'll say \"seamless\" at least nine times.' V is already making a bingo card. 🎯",
-      "npcLine_vi": "Daniel: \"Hôm qua, tôi sửa chứng chỉ của staging. Hôm nay, tôi sẽ dự buổi gọi với nhà cung cấp. Linh cảm của tôi: họ sẽ nói 'liền mạch' ít nhất chín lần.\" V đã bắt đầu làm phiếu bingo. 🎯",
-      "guide_vi": "Phản hồi đồng nghiệp: cảm ơn, giao việc cụ thể, và hùa theo một chút niềm vui cũng không sao.",
+      "npcLine": "Daniel: 'Yesterday I fixed the staging certificate. Today I sit in on the vendor call. Prediction: they'll say \"seamless\" at least nine times.' V is already making a bingo card. 🎯 It has 'AI-powered' in the free square.",
+      "npcLine_vi": "Daniel: \"Hôm qua mình sửa chứng chỉ staging. Hôm nay dự cuộc gọi với nhà cung cấp. Dự đoán: họ sẽ nói 'seamless' ít nhất chín lần.\" V đã làm xong một tấm thẻ bingo. 🎯 Ô miễn phí ở giữa ghi \"AI-powered\".",
+      "guide_vi": "💬 Bingo buzzword = trò đếm từ sáo rỗng của dân bán hàng (seamless, AI-powered, enterprise-grade...). Vui trong nội bộ, nhưng đừng để khách thấy.",
       "choices": [
         {
-          "text": "Thanks, Daniel. Bring your toughest pricing question. V, add 'AI-powered' and 'enterprise-grade' to the bingo card. The winner gets a bánh mì from me.",
+          "text": "Thanks, Daniel. Bring your toughest pricing question. V, the bingo stays on mute and off-camera. The winner gets a bánh mì from me.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Giao việc cho Daniel, giữ không khí vui với V. Một team vừa nghiêm túc vừa vui.",
+          "explain_vi": "Hưởng ứng sự hài hước của team nhưng đặt giới hạn chuyên nghiệp. Ai cũng vui.",
           "next": "weeds"
         },
         {
           "text": "Okay, thanks.",
           "score": 10,
-          "explain_vi": "Lịch sự nhưng bỏ lỡ cơ hội chuẩn bị cho buổi gọi. Daniel cần biết bạn muốn gì.",
-          "better": "Thanks, Daniel. Bring your toughest pricing question to the call.",
+          "explain_vi": "Bỏ lỡ cơ hội gắn kết và dặn dò. Thêm một câu sẽ tốt hơn.",
+          "better": "Thanks, Daniel. Bring your toughest pricing question. V, the bingo stays off-camera.",
           "next": "weeds"
         },
         {
           "text": "Bingo during a client call? Let's bet money on it.",
           "score": 3,
-          "explain_vi": "Cá cược trong giờ làm, trước mặt Tech Lead cũ. J-Hope ho rất to. 😬",
+          "explain_vi": "Cá cược tiền trong giờ làm, trong cuộc gọi với đối tác. Jin vừa xuất hiện ở cửa như có phép. 😬",
+          "better": "Thanks, Daniel. Bring your toughest pricing question. V, the bingo stays off-camera.",
           "retry": true
         }
       ]
     },
     {
       "id": "weeds",
-      "npcLine": "Interruption! 🚨 Jungkook starts explaining his sync conflict idea. In detail. He's drawing on the whiteboard. Minute twelve. Hana is taking notes in three colours. We're getting deep in the weeds.",
-      "npcLine_vi": "Có người xen ngang! 🚨 Jungkook bắt đầu giải thích ý tưởng xử lý xung đột đồng bộ. Rất chi tiết. Cậu ấy đang vẽ lên bảng. Phút thứ mười hai. Hana ghi chép bằng ba màu bút. Chúng ta đang sa đà vào chi tiết.",
-      "guide_vi": "In the weeds = sa đà vào chi tiết kỹ thuật. Cắt ngang lịch sự: ghi nhận giá trị, hẹn buổi riêng có giờ cụ thể, mời đúng người.",
+      "npcLine": "Before V can answer, Jungkook jumps in: 'Wait, about sync, I have an idea.' He's drawing on the whiteboard. Vector clocks. Arrows. More arrows. Minute twelve. Hana is taking notes in three colours. We're deep in the weeds.",
+      "npcLine_vi": "Chưa kịp để V trả lời, Jungkook chen vào: \"Khoan, về đồng bộ, em có một ý tưởng.\" Cậu ấy đang vẽ lên bảng. Vector clock. Mũi tên. Thêm mũi tên. Phút thứ mười hai. Hana ghi chép bằng ba màu bút. Chúng ta đang lún sâu vào chi tiết.",
+      "guide_vi": "In the weeds = sa đà vào chi tiết kỹ thuật. Tech Lead cần cắt ngang lịch sự: ghi nhận ý tưởng, rồi hẹn thời gian riêng. 💬 \"Take it offline\" = bàn riêng sau.",
       "choices": [
         {
           "text": "Jungkook, this is great, but we're getting into the weeds. Let's take it offline: you, me and Hana, thirty minutes after lunch. Bring the drawing.",
@@ -94,28 +96,59 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Ghi nhận, cắt đúng lúc, hẹn giờ cụ thể, và mời cả Hana để em ấy học. Stand-up được cứu.",
+          "explain_vi": "Cắt đúng lúc, ghi nhận ý tưởng, hẹn giờ cụ thể, kéo cả Hana vào học. Ba điểm cộng.",
           "next": "end"
+        },
+        {
+          "text": "Quick question first, Jungkook: does this change what anyone does today? If not, let's park it until after lunch.",
+          "score": 22,
+          "explain_vi": "Một câu hỏi lọc rất hay: nếu không ảnh hưởng hôm nay thì để sau.",
+          "next": "park"
         },
         {
           "text": "Jungkook, stop. Too much detail.",
           "score": 10,
-          "explain_vi": "Đúng, nhưng cộc. Jungkook sẽ ngại chia sẻ lần sau. Hãy hẹn buổi riêng.",
-          "better": "This is great, but we're in the weeds. Let's take it offline after lunch.",
+          "explain_vi": "Đúng là cần dừng, nhưng cụt quá. Jungkook sẽ ngại chia sẻ ý tưởng lần sau.",
+          "better": "Jungkook, this is great, but we're getting into the weeds. Let's take it offline after lunch.",
           "next": "end"
         },
         {
           "text": "*slowly walks out of the room*",
           "score": 2,
-          "explain_vi": "Jungkook vẫn vẽ tiếp. Giờ chỉ còn Hana nghe. Bằng ba màu bút. 🖍️",
+          "explain_vi": "Bạn là Tech Lead. Phòng họp là của bạn. Bạn không được bỏ chạy. 🚪",
+          "better": "Jungkook, this is great, but we're getting into the weeds. Let's take it offline after lunch.",
           "retry": true
         }
       ]
     },
     {
+      "id": "park",
+      "npcLine": "Jungkook freezes, marker in the air. '...It changes nothing today.' He caps the marker. 'But it's very cool.' J-Hope nods: 'Cool things go in the parking lot, mate.'",
+      "npcLine_vi": "Jungkook đứng hình, bút còn giơ lơ lửng. \"...Hôm nay không thay đổi gì ạ.\" Cậu ấy đậy nắp bút. \"Nhưng nó rất ngầu.\" J-Hope gật đầu: \"Thứ gì ngầu thì vào bãi đỗ xe nhé, bạn.\"",
+      "guide_vi": "Parking lot = danh sách chủ đề tạm gác lại để bàn sau, không làm mất ý tưởng.",
+      "choices": [
+        {
+          "text": "Very cool, and it goes first on the parking lot. You, me and Hana after lunch, thirty minutes. Bring the drawing.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Gác lại nhưng không bỏ quên, hẹn giờ cụ thể. Jungkook hài lòng.",
+          "next": "end"
+        },
+        {
+          "text": "Okay, maybe later.",
+          "score": 10,
+          "explain_vi": "\"Maybe later\" nghe như \"không bao giờ\". Hẹn giờ cụ thể.",
+          "better": "It goes first on the parking lot. You, me and Hana after lunch, thirty minutes.",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Fourteen minutes. 🏆 Jungkook took a photo of the whiteboard 'for after lunch'. Hana took three. V printed the bingo cards on RM's printer. It works now. Nobody knows why.",
-      "npcLine_vi": "Mười bốn phút. 🏆 Jungkook chụp ảnh bảng trắng \"để dành sau bữa trưa\". Hana chụp ba tấm. V in phiếu bingo bằng máy in của RM. Giờ nó chạy rồi. Không ai biết tại sao.",
+      "npcLine": "Fourteen minutes. 🏆 Jungkook photographed the whiteboard 'for after lunch'. Hana took three photos. V printed the bingo cards on RM's printer. It worked first time. RM is suspicious. He thinks it's a trap.",
+      "npcLine_vi": "Mười bốn phút. 🏆 Jungkook chụp ảnh bảng trắng \"để chiều bàn\". Hana chụp ba tấm. V in thẻ bingo bằng máy in của RM. Máy in chạy ngay lần đầu. RM đang nghi ngờ. Anh ấy nghĩ đó là cái bẫy.",
       "end": true
     }
   ]

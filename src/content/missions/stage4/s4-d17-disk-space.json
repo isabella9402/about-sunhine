@@ -4,8 +4,8 @@
   "day": 17,
   "kind": "side",
   "type": "conversation",
-  "title": "Explain a full disk to IT",
-  "title_vi": "Giải thích với IT vì sao ổ đĩa đầy",
+  "title": "A full disk at 6 a.m.",
+  "title_vi": "Ổ đĩa đầy lúc 6 giờ sáng",
   "npc": "suga",
   "location": "it_helpdesk",
   "vocab": [
@@ -19,70 +19,97 @@
     {
       "id": "start",
       "npcLine": "*yawn* ...Your laptop sent me an alert at 6 a.m. It says \"disk full\". I was sleeping. Now I'm awake. And sad. What did you put on it?",
-      "npcLine_vi": "*ngáp* ...Laptop của bạn gửi cảnh báo cho tôi lúc 6 giờ sáng. Nó báo \"ổ đĩa đầy\". Lúc đó tôi đang ngủ. Giờ tôi tỉnh rồi. Và buồn. Bạn đã chứa gì trong đó vậy?",
-      "guide_vi": "Disk space = dung lượng ổ đĩa. Giải thích nguyên nhân ngắn gọn, nhận trách nhiệm, và xin lỗi vì đã đánh thức Suga (tội nặng nhất ở Sunshine Software).",
+      "npcLine_vi": "*ngáp* ...Laptop của bạn gửi cảnh báo cho tôi lúc 6 giờ sáng. Nó ghi \"ổ đĩa đầy\". Tôi đang ngủ. Giờ tôi tỉnh rồi. Và buồn. Bạn đã cho gì vào đó vậy?",
+      "guide_vi": "Xin lỗi trước, rồi nói nguyên nhân bạn nghĩ tới. \"Disk space\" = dung lượng ổ đĩa.",
       "choices": [
         {
-          "text": "Sorry, Suga. I think it's the Docker containers from testing the pipeline. I created a lot of them and forgot to delete them.",
+          "text": "Sorry for waking you! 😅 I think it's Docker. I pulled a lot of images for the pipeline yesterday, and the old containers are still there.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Xin lỗi, nêu nguyên nhân cụ thể, nhận trách nhiệm. Suga ngáp nhẹ hơn một chút. Đó là dấu hiệu tốt.",
-          "next": "cleanup"
+          "explain_vi": "Xin lỗi, đoán đúng nguyên nhân, giải thích ngắn gọn.",
+          "next": "docker"
         },
         {
-          "text": "No idea. Maybe it's full of cat photos?",
-          "score": 8,
-          "explain_vi": "Có thể đúng (ai mà biết), nhưng hãy kiểm tra trước khi đoán. Suga không có thời gian. Suga có giấc ngủ.",
-          "better": "Sorry, Suga. I think it's the Docker containers from testing the pipeline.",
-          "next": "cleanup"
+          "text": "Sorry! I'm not sure. Can you show me what's using the most space?",
+          "score": 20,
+          "explain_vi": "Thành thật và muốn xem dữ liệu. Tốt.",
+          "next": "scan"
         },
         {
-          "text": "Can you just buy me a bigger laptop?",
-          "score": 2,
-          "explain_vi": "Suga ngừng ngáp để nhìn bạn. Lần đầu tiên trong năm nay. Hãy tìm nguyên nhân trước.",
-          "better": "Sorry, Suga. I think it's the Docker containers. I forgot to delete them.",
+          "text": "Nothing, I promise. Maybe it's a virus?",
+          "score": 3,
+          "explain_vi": "Suga không tin. Và ổ đĩa cũng không tin. 😴",
+          "better": "Sorry for waking you! I think it's Docker. The old containers are still there.",
           "retry": true
         }
       ]
     },
     {
-      "id": "cleanup",
-      "npcLine": "Docker. Of course. Docker eats disk space like I eat sleep. How will you free up space? Explain slowly, please. I'm listening from my nap position.",
-      "npcLine_vi": "Docker. Tất nhiên rồi. Docker ngốn dung lượng như tôi ngốn giấc ngủ. Bạn sẽ giải phóng dung lượng thế nào? Giải thích chậm thôi nhé. Tôi đang nghe ở tư thế ngủ trưa.",
-      "guide_vi": "Free up space = giải phóng dung lượng. Container = môi trường đóng gói để chạy ứng dụng. Nêu cách dọn dẹp ngay và cách tránh lặp lại.",
+      "id": "scan",
+      "npcLine": "*types very slowly* ...Docker: 38 gigabytes. And a folder called \"node_modules backup backup FINAL\". 9 gigabytes. ...Why. Just why. How will you free up space?",
+      "npcLine_vi": "*gõ rất chậm* ...Docker: 38 gigabyte. Và một thư mục tên \"node_modules backup backup FINAL\". 9 gigabyte. ...Tại sao. Tại sao chứ. Bạn sẽ giải phóng dung lượng thế nào?",
+      "guide_vi": "\"Free up space\" = giải phóng dung lượng. \"Container\" = môi trường chạy ứng dụng của Docker; container đã dừng và image cũ vẫn chiếm ổ cứng. 💬 \"prune\" = dọn bớt (lệnh docker system prune).",
       "choices": [
         {
-          "text": "I'll remove the old containers and images now. I'll also add a cleanup step to my script, so it doesn't happen again.",
+          "text": "I'll remove stopped containers and old images with docker system prune, and keep only the images I need this week.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Dọn ngay + phòng ngừa lâu dài. Suga có thể ngủ yên đến 6 giờ sáng mai. Hoặc 11 giờ.",
+          "explain_vi": "Giải thích rõ cách làm, bằng đúng thuật ngữ, và có giới hạn hợp lý.",
           "next": "end"
         },
         {
-          "text": "I'll delete some random files and see what happens.",
-          "score": 8,
-          "explain_vi": "Xóa ngẫu nhiên là cách nhanh nhất để mất thứ quan trọng. Hãy dọn đúng chỗ.",
-          "better": "I'll remove the old containers and images, and add a cleanup step to my script.",
+          "text": "I'll delete the old images I don't need, and that old backup folder too.",
+          "score": 20,
+          "explain_vi": "Đúng hướng, dễ hiểu.",
           "next": "end"
         },
         {
-          "text": "I'll delete the System32 folder. It looks big.",
+          "text": "I'll delete the System folder. It's huge.",
           "score": 1,
-          "explain_vi": "Suga đã tỉnh hẳn. Lần đầu tiên trong năm. Làm ơn đừng. 😱",
-          "better": "I'll remove the old containers and images, and add a cleanup step to my script.",
+          "explain_vi": "Suga vừa tỉnh hẳn. Vì sợ. 😱 Đừng bao giờ xóa thư mục hệ thống.",
+          "better": "I'll remove stopped containers and old images with docker system prune.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "npcLine": "Docker. Of course. Docker eats disk space like I eat sleep. How will you free up space? Explain slowly, please. I'm listening from my nap position.",
+      "npcLine_vi": "Docker. Dĩ nhiên. Docker ăn dung lượng như tôi ăn giấc ngủ. Bạn sẽ giải phóng dung lượng thế nào? Giải thích chậm thôi. Tôi đang nghe trong tư thế ngủ trưa.",
+      "guide_vi": "\"Free up space\" = giải phóng dung lượng. \"Container\" = môi trường chạy ứng dụng của Docker; container đã dừng và image cũ vẫn chiếm ổ cứng. 💬 \"prune\" = dọn bớt (lệnh docker system prune).",
+      "choices": [
+        {
+          "text": "I'll remove stopped containers and old images with docker system prune, and keep only the images I need this week.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải thích rõ cách làm, bằng đúng thuật ngữ, và có giới hạn hợp lý.",
+          "next": "end"
+        },
+        {
+          "text": "I'll delete the old images I don't need, and that old backup folder too.",
+          "score": 20,
+          "explain_vi": "Đúng hướng, dễ hiểu.",
+          "next": "end"
+        },
+        {
+          "text": "I'll delete the System folder. It's huge.",
+          "score": 1,
+          "explain_vi": "Suga vừa tỉnh hẳn. Vì sợ. 😱 Đừng bao giờ xóa thư mục hệ thống.",
+          "better": "I'll remove stopped containers and old images with docker system prune.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Good. Forty gigabytes free. That's more free space than my calendar. ...Now please leave quietly. Like a background process.",
-      "npcLine_vi": "Tốt. Trống bốn mươi gigabyte. Còn nhiều chỗ trống hơn lịch làm việc của tôi. ...Giờ làm ơn đi nhẹ nhàng. Như một tiến trình chạy nền.",
-      "guide_vi": "Báo sự cố với IT: xin lỗi, nguyên nhân cụ thể, cách xử lý và cách phòng ngừa.",
+      "npcLine": "Good. Forty-seven gigabytes free. That's more free space than my calendar. ...Now please leave quietly. Like a background process.",
+      "npcLine_vi": "Tốt. Trống bốn mươi bảy gigabyte. Còn trống hơn cả lịch của tôi. ...Giờ thì làm ơn rời đi thật nhẹ nhàng. Như một tiến trình chạy nền.",
       "end": true
     }
   ]

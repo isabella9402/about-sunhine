@@ -7,7 +7,7 @@
   "channel": "email",
   "subject": "P'Bank would like to meet the candidate",
   "title": "The CEO wants a final round",
-  "title_vi": "CEO muốn phỏng vấn vòng cuối",
+  "title_vi": "CEO muốn có vòng phỏng vấn cuối",
   "npc": "copter",
   "location": "ceo_office",
   "requires": [
@@ -23,100 +23,114 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nP'Bank heard about this morning's interview. He wants a final round with Minh, 'just a chat'. I can't lie: his chats include a logic puzzle about cookies.\nIs Minh on the shortlist? And when could you join?\nBest regards,\nCopter",
-      "npcLine_vi": "Chào bạn,\nP'Bank nghe nói về buổi phỏng vấn sáng nay. Anh ấy muốn một vòng cuối với Minh, \"chỉ trò chuyện thôi\". Mình không biết nói dối: những cuộc trò chuyện của anh ấy có cả câu đố logic về bánh quy.\nMinh có trong danh sách rút gọn không? Và khi nào bạn tham gia được?\nTrân trọng,\nCopter",
-      "guide_vi": "Shortlist = danh sách rút gọn ứng viên. Debrief = buổi họp tổng kết sau phỏng vấn. Đừng hứa trước khi team quyết định.",
+      "npcLine": "Hi,\nP'Bank heard about this morning's interview. He wants a final round with Minh, 'just a chat'. I can't lie: his chats include a logic puzzle about cookies. Nobody has ever solved it. Including P'Bank.\nIs Minh on the shortlist? And when could you join?\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank nghe về buổi phỏng vấn sáng nay. Anh ấy muốn có vòng cuối với Minh, \"chỉ nói chuyện thôi\". Tôi không biết nói dối: các cuộc \"nói chuyện\" của anh ấy có một câu đố logic về bánh quy. Chưa ai từng giải được. Kể cả anh Bank.\nMinh có trong danh sách rút gọn không? Và khi nào bạn tham gia được?\nTrân trọng,\nCopter",
+      "guide_vi": "Shortlist = danh sách ứng viên rút gọn. Debrief = buổi họp tổng kết sau phỏng vấn. Quy trình tốt: hội đồng debrief trước, rồi mới đến vòng cuối, để CEO có đủ thông tin.",
       "choices": [
         {
-          "text": "Hi Copter,\nMinh is on the shortlist, pending our debrief at 4 p.m. today. If the debrief is positive, I can join on Thursday at 2.\nBest regards",
+          "text": "Hi Copter,\nYes, Minh is on the shortlist. Before P'Bank meets him, Jin and I would like a quick debrief, so he gets our notes first. Could the final round be Thursday at 2 p.m.? I can join.\nBest regards",
           "score": 25,
-          "explain_vi": "Trả lời đủ hai câu hỏi, nói rõ điều kiện (sau buổi tổng kết), và đưa giờ cụ thể.",
-          "next": "puzzle"
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Trả lời đủ hai câu hỏi, đề xuất quy trình đúng (debrief trước) và một khung giờ cụ thể.",
+          "next": "offer"
         },
         {
-          "text": "Hi Copter,\nWe haven't decided yet. Could we wait until after our debrief at 4 p.m.? I'll confirm the shortlist by 5.\nBest regards",
-          "score": 22,
-          "explain_vi": "Không hứa vội, đưa mốc thời gian rõ ràng. Một cách trả lời cẩn thận khác.",
-          "next": "wait"
+          "text": "Hi Copter,\nSure, any time works for me.\nBest regards",
+          "score": 10,
+          "explain_vi": "Dễ chịu nhưng thiếu thông tin: Minh có trong shortlist không? Debrief lúc nào?",
+          "better": "Hi Copter,\nYes, Minh is on the shortlist. We'd like a quick debrief first. Could the final round be Thursday at 2 p.m.?\nBest regards",
+          "next": "offer"
         },
         {
-          "text": "Hi Copter,\nSure, any time. He's great.\nBest regards",
-          "score": 8,
-          "explain_vi": "Hứa trước khi team họp tổng kết. Và \"lúc nào cũng được\" làm Copter phải hỏi lại.",
-          "better": "Hi Copter,\nMinh is on the shortlist, pending our debrief at 4 p.m. I can join on Thursday at 2.\nBest regards",
-          "next": "puzzle"
-        },
-        {
-          "text": "Hi Copter,\nCan P'Bank skip the cookie puzzle? Nobody has ever solved it.\nBest regards",
-          "score": 3,
-          "explain_vi": "Copter không thể bỏ câu đố. Copter đã thử. Năm 2020. Bạn chưa trả lời câu hỏi nào cả.",
+          "text": "Hi Copter,\nCould you send me the cookie puzzle first, so I can tell Minh the answer?\nBest regards",
+          "score": 2,
+          "explain_vi": "Copter không biết nói dối, nên sẽ chuyển nguyên văn email này cho Bank. Bank sẽ đổi câu đố. 🍪",
           "retry": true
         }
       ]
     },
     {
-      "id": "wait",
-      "npcLine": "Hi,\nOf course. P'Bank said: 'Debrief first, cookies second.' He has never said 'cookies second' before. I wrote it down.\nOne more question from him: should the final round be technical, or about values?\nCopter",
-      "npcLine_vi": "Chào bạn,\nTất nhiên. P'Bank nói: \"Tổng kết trước, bánh quy sau.\" Anh ấy chưa bao giờ nói \"bánh quy sau\". Mình đã ghi lại.\nAnh ấy hỏi thêm một câu: vòng cuối nên về kỹ thuật, hay về giá trị?\nCopter",
+      "id": "offer",
+      "npcLine": "Hi,\nThursday was my plan too. Then Jin forwarded this: Minh has another offer. It expires on Friday at 5 p.m.\nAlso, P'Bank flies to Đà Nẵng on Thursday morning. His only free slot is tomorrow at 8 a.m. That is before your debrief.\nWhat do we do?\nCopter",
+      "npcLine_vi": "Chào bạn,\nThứ Năm cũng là kế hoạch của tôi. Rồi anh Jin chuyển tiếp cái này: Minh có một lời mời làm việc khác. Hạn chót là 5 giờ chiều thứ Sáu.\nNgoài ra, anh Bank bay ra Đà Nẵng sáng thứ Năm. Khung giờ trống duy nhất của anh ấy là 8 giờ sáng mai. Tức là trước buổi debrief của bạn.\nChúng ta làm gì?\nCopter",
+      "guide_vi": "Ứng viên có offer khác là chuyện rất thật. Đừng bỏ quy trình, hãy nén nó lại: dời debrief sớm hơn, nói rõ mốc quyết định. Bring forward = dời lên sớm hơn.",
       "choices": [
         {
-          "text": "Hi Copter,\nValues, please. We've covered the technical part. P'Bank could ask how Minh handles pressure and mistakes. I'll send him three questions tomorrow.\nBest regards",
+          "text": "Hi Copter,\nLet's keep the order but move faster. Jin and I can debrief today at 5 p.m., fifteen minutes. Then P'Bank meets Minh tomorrow at 8, and we decide by Thursday noon, well before Friday.\nBest regards",
           "score": 25,
           "rep": {
-            "boss": 1
+            "boss": 1,
+            "team": 1
           },
-          "explain_vi": "Chọn rõ, giải thích lý do, và chủ động giúp CEO chuẩn bị. Copter rất thích người làm việc có hệ thống.",
-          "next": "end"
+          "explain_vi": "Giữ đúng thứ tự (debrief trước), nén thời gian lại, và có mốc quyết định trước hạn của ứng viên. Copter kiểm tra lịch hai lần và hài lòng.",
+          "next": "format"
         },
         {
-          "text": "Hi Copter,\nTechnical, so he can ask about Kafka.\nBest regards",
+          "text": "Hi Copter,\nThen let's skip the debrief. P'Bank can decide alone.\nBest regards",
           "score": 10,
-          "explain_vi": "Phần kỹ thuật đã xong, và công việc không dùng Kafka. Vòng của CEO nên tập trung vào giá trị.",
-          "better": "Hi Copter,\nValues, please. We've covered the technical part.\nBest regards",
-          "next": "end"
+          "explain_vi": "Nhanh, nhưng Bank sẽ gặp ứng viên mà không có ghi chú của hội đồng. Có thể dời debrief lên sớm hơn.",
+          "better": "Hi Copter,\nJin and I can debrief today at 5 p.m. Then P'Bank meets Minh tomorrow at 8, and we decide by Thursday noon.\nBest regards",
+          "next": "format"
         },
         {
-          "text": "Hi Copter,\nLet P'Bank ask about cookies for an hour.\nBest regards",
-          "score": 2,
-          "explain_vi": "Copter đọc to email này cho P'Bank. P'Bank thấy đó là ý hay. Copter thì không. 😅",
+          "text": "Hi Copter,\nCan we ask Minh to reject the other offer first?\nBest regards",
+          "score": 3,
+          "explain_vi": "Bắt ứng viên từ chối offer khác khi mình chưa hứa gì. Jin sẽ không bao giờ gửi email đó. 🙅",
           "retry": true
+        }
+      ]
+    },
+    {
+      "id": "format",
+      "npcLine": "Hi,\nBooked. P'Bank said: 'Debrief first, cookies second.' He has never said 'cookies second' before. I wrote it down. Twice.\nHis question: should the final round be technical, or about values? He says he can do both. He cannot do both.\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐã đặt lịch. Anh Bank nói: \"Debrief trước, bánh quy sau.\" Anh ấy chưa bao giờ nói \"bánh quy sau\". Tôi đã ghi lại. Hai lần.\nCâu hỏi của anh ấy: vòng cuối nên về kỹ thuật hay về giá trị? Anh ấy nói anh ấy làm được cả hai. Anh ấy không làm được cả hai.\nCopter",
+      "guide_vi": "Mỗi vòng phỏng vấn nên có mục tiêu riêng, không lặp lại vòng trước. Kỹ thuật đã kiểm tra rồi, vòng CEO nên về giá trị và cách làm việc.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nValues, please. We covered the technical side this morning. I'd suggest three questions: a mistake he owned, a time he disagreed with his boss, and why he wants to work here.\nBest regards",
+          "score": 25,
+          "explain_vi": "Không lặp lại vòng trước, và gợi ý ba câu hỏi cụ thể Bank có thể dùng ngay.",
+          "next": "puzzle"
+        },
+        {
+          "text": "Hi Copter,\nBoth, to be safe.\nBest regards",
+          "score": 10,
+          "explain_vi": "Copter vừa nói Bank không làm được cả hai. Hãy chọn và giải thích.",
+          "better": "Hi Copter,\nValues, please. We covered the technical side this morning. I'd suggest three questions about ownership, disagreement and motivation.\nBest regards",
+          "next": "puzzle"
         }
       ]
     },
     {
       "id": "puzzle",
-      "npcLine": "Hi,\nThursday at 2 is booked, if the debrief is positive. One more question from P'Bank: should the final round be technical, or about values? He says he can do both. He cannot do both.\nCopter",
-      "npcLine_vi": "Chào bạn,\nĐã đặt thứ Năm lúc 2 giờ, nếu buổi tổng kết tích cực. P'Bank hỏi thêm một câu: vòng cuối nên về kỹ thuật, hay về giá trị? Anh ấy nói làm được cả hai. Anh ấy không làm được cả hai.\nCopter",
-      "guide_vi": "Final round = vòng phỏng vấn cuối. Gợi ý cho CEO: tập trung vào giá trị và cách ứng viên xử lý áp lực.",
+      "npcLine": "Hi,\nP'Bank liked the three questions. But he still wants to do the cookie puzzle. 'It shows how people think.' I can't lie: it mostly shows how people sweat.\nShould I say something?\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank thích ba câu hỏi đó. Nhưng anh ấy vẫn muốn ra câu đố bánh quy. \"Nó cho thấy người ta suy nghĩ thế nào.\" Tôi không biết nói dối: chủ yếu nó cho thấy người ta đổ mồ hôi thế nào.\nTôi có nên nói gì không?\nCopter",
+      "guide_vi": "Góp ý với sếp lớn: tôn trọng, đưa ra lý do, và đề xuất một lựa chọn thay thế để sếp vẫn giữ được điều sếp thích.",
       "choices": [
         {
-          "text": "Hi Copter,\nValues, please. We've covered the technical part. P'Bank could ask how Minh handles pressure and mistakes. I'll send him three questions tomorrow.\nBest regards",
+          "text": "Hi Copter,\nMaybe as an icebreaker at the end, not as a test? Puzzles don't predict job performance very well, and Minh already has another offer. We want him to leave smiling.\nBest regards",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Chọn rõ, giải thích lý do, và chủ động giúp CEO chuẩn bị. Copter rất thích người làm việc có hệ thống.",
+          "explain_vi": "Không cấm Bank, mà đổi vai trò câu đố, kèm lý do rõ ràng. Bank vẫn có bánh quy của mình.",
           "next": "end"
         },
         {
-          "text": "Hi Copter,\nTechnical, so he can ask about Kafka.\nBest regards",
+          "text": "Hi Copter,\nIt's his company. Let him do the puzzle.\nBest regards",
           "score": 10,
-          "explain_vi": "Phần kỹ thuật đã xong, và công việc không dùng Kafka. Vòng của CEO nên tập trung vào giá trị.",
-          "better": "Hi Copter,\nValues, please. We've covered the technical part.\nBest regards",
+          "explain_vi": "Né góp ý trong khi ứng viên đang có offer khác. Một gợi ý nhẹ nhàng sẽ giúp cả hai bên.",
+          "better": "Hi Copter,\nMaybe as an icebreaker at the end, not as a test? Minh already has another offer.\nBest regards",
           "next": "end"
-        },
-        {
-          "text": "Hi Copter,\nLet P'Bank ask about cookies for an hour.\nBest regards",
-          "score": 2,
-          "explain_vi": "Copter đọc to email này cho P'Bank. P'Bank thấy đó là ý hay. Copter thì không. 😅",
-          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nP'Bank liked the three-question idea. He asked if he could add a fourth: 'Do you like cookies?' I told him that's not a value. He said it is in this company.\nBest regards,\nCopter",
-      "npcLine_vi": "Chào bạn,\nP'Bank thích ý tưởng ba câu hỏi. Anh ấy hỏi có thể thêm câu thứ tư không: \"Bạn có thích bánh quy không?\" Mình bảo đó không phải là giá trị. Anh ấy nói ở công ty này thì có.\nTrân trọng,\nCopter",
+      "npcLine": "Hi,\nP'Bank agreed. The puzzle is now an 'icebreaker'. He asked if he could add a fourth question: 'Do you like cookies?' I told him that's not a value. He said it is in this company.\nI checked the company values page. He added it at 9:14.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank đồng ý. Câu đố giờ là \"phần làm quen\". Anh ấy hỏi có thể thêm câu thứ tư không: \"Bạn có thích bánh quy không?\" Tôi nói đó không phải là giá trị. Anh ấy nói ở công ty này thì phải.\nTôi đã kiểm tra trang giá trị công ty. Anh ấy thêm vào lúc 9 giờ 14.\nTrân trọng,\nCopter",
       "end": true
     }
   ]
