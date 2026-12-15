@@ -354,9 +354,9 @@ export type FloorKind = 'wood' | 'hr' | 'it' | 'pantry' | 'meeting' | 'mat' | 'r
 /** Thảm tròn ở khu thư giãn (3×3 ô), góc trên-trái */
 /** Thảm màu theo squad dưới mỗi dãy bàn (khu làm việc chung) */
 export const SQUADS = [
-  { name: 'MOBILE', x0: 10, x1: 28, y0: 3, y1: 4, col: '#ffb4a2', edge: '#e5806b' },
+  { name: 'APP', x0: 10, x1: 28, y0: 3, y1: 4, col: '#ffd3c4', edge: '#e5957f' },
   { name: 'WEB', x0: 12, x1: 26, y0: 7, y1: 8, col: '#9ee6cf', edge: '#4fb894' },
-  { name: 'DATA', x0: 10, x1: 28, y0: 13, y1: 14, col: '#c3b5f5', edge: '#8b77d9' },
+  { name: 'DATA', x0: 10, x1: 28, y0: 13, y1: 14, col: '#ffe7a3', edge: '#e0b44a' },
 ];
 export const RUG = { x: 12, y: 20 };
 
@@ -874,6 +874,25 @@ function teamSign(text: string, col: string): PropArt {
   };
 }
 
+function screenArt(label: string, col: string): PropArt {
+  return {
+    w: 48, h: 20,
+    draw: (c) => {
+      rect(c, 2, 0, 44, 16, '#2a2438');
+      rect(c, 3, 1, 42, 13, '#1d2d55');
+      rect(c, 3, 1, 42, 1, '#2c4074');
+      pixelText(c, label, 6, 3, col);
+      // biểu đồ burndown
+      const hs = [9, 8, 7, 7, 5, 4, 3];
+      hs.forEach((h, i) => rect(c, 6 + i * 5, 13 - h + 2, 3, h - 2, i % 2 ? '#84dcc6' : '#5fc9a8'));
+      rect(c, 40, 4, 3, 1, '#ff8fab');
+      rect(c, 3, 13, 42, 1, '#14203f');
+      rect(c, 21, 16, 6, 2, '#4a4458');
+      rect(c, 17, 18, 14, 2, '#3a3448');
+    },
+  };
+}
+
 export const PROPS: Record<string, PropArt> = {
   desk: {
     w: 48, h: 28,
@@ -1186,22 +1205,9 @@ export const PROPS: Record<string, PropArt> = {
       rect(c, 57, 30, 4, 2, '#7a6650');
     },
   },
-  screen: {
-    w: 48, h: 20,
-    draw: (c) => {
-      rect(c, 2, 0, 44, 16, '#2a2438');
-      rect(c, 3, 1, 42, 13, '#1d2d55');
-      rect(c, 3, 1, 42, 1, '#2c4074');
-      pixelText(c, 'SPRINT', 6, 3, '#ffd166');
-      // biểu đồ burndown
-      const hs = [9, 8, 7, 7, 5, 4, 3];
-      hs.forEach((h, i) => rect(c, 6 + i * 5, 13 - h + 2, 3, h - 2, i % 2 ? '#84dcc6' : '#5fc9a8'));
-      rect(c, 40, 4, 3, 1, '#ff8fab');
-      rect(c, 3, 13, 42, 1, '#14203f');
-      rect(c, 21, 16, 6, 2, '#4a4458');
-      rect(c, 17, 18, 14, 2, '#3a3448');
-    },
-  },
+  screen: screenArt('SPRINT', '#ffd166'),
+  screenBoard: screenArt('BOARD', '#7ee8fa'),
+
   roundTable: {
     w: 32, h: 20,
     draw: (c) => {
@@ -1736,9 +1742,23 @@ export const PROPS: Record<string, PropArt> = {
       rect(c, 9, 0, 1, 18, '#8f9cab');
     },
   },
-  signMobile: teamSign('MOBILE', '#e5806b'),
+  signMobile: teamSign('APP', '#e5806b'),
   signWeb: teamSign('WEB', '#3fa886'),
-  signData: teamSign('DATA', '#7a66cc'),
+  signData: teamSign('DATA', '#d49a1e'),
+  plantSnake: {
+    w: 16, h: 24,
+    draw: (c) => {
+      // lưỡi hổ: lá dựng đứng, viền vàng
+      const leaves: [number, number][] = [[4, 6], [6, 1], [8, 3], [10, 0], [12, 5]];
+      leaves.forEach(([lx, top], i) => {
+        rect(c, lx, top, 2, 16 - top, i % 2 ? '#3f9d55' : '#2f7d46');
+        rect(c, lx, top + 2, 1, 14 - top, '#78cf7a');
+        rect(c, lx + 1, top, 1, 1, '#d9e27a');
+      });
+      pot(c, 3, 15, 11, 9, '#f4f1ea');
+      rect(c, 4, 19, 9, 1, '#5fc9a8');
+    },
+  },
   whiteboard: {
     w: 32, h: 30,
     draw: (c) => {

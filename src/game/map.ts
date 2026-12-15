@@ -117,18 +117,21 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'armchair', x: 0, y: 13 },
   { art: 'armchair', x: 3, y: 13 },
   { art: 'beanbagBlue', x: 1, y: 16 },
-  { art: 'plant', x: 7, y: 17 },
+  { art: 'plantSnake', x: 7, y: 17 },
+  // góc làm việc yên tĩnh
+  { art: 'standDesk', x: 4, y: 16, fw: 2 },
+  { art: 'armchair', x: 6, y: 15 },
 
   // Khu làm việc chung
   ...pods(3, 4),
   ...pods(7, 8, [12, 16, 20, 24]),
-  { art: 'signMobile', x: 29, y: 3, fw: 2 },
+  { art: 'signMobile', x: 29, y: 4 },
   { art: 'signWeb', x: 11, y: 8 },
-  { art: 'signData', x: 29, y: 14, fw: 2 },
+  { art: 'signData', x: 29, y: 15, fw: 2 },
   ...pods(13, 14),
   { art: 'printer', x: 29, y: 2 },
   { art: 'plant', x: 9, y: 2 },
-  { art: 'plant', x: 30, y: 2 },
+  { art: 'plantSnake', x: 30, y: 2 },
   { art: 'bigPlant', x: 30, y: 8 },
   { art: 'bigPlant', x: 9, y: 11 },
   { art: 'standDesk', x: 28, y: 11, fw: 2 },
@@ -176,6 +179,7 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'beanbagYellow', x: 16, y: 17 },
   { art: 'foosball', x: 20, y: 16, fw: 2 },
   { art: 'bikeRack', x: 27, y: 17, fw: 2 },
+  { art: 'standDesk', x: 23, y: 16, fw: 2 },
 
   // Phòng ăn uống (cửa ở x=10, y=22..23)
   ...vwall('wallV', 10, 19, 27, [22, 23]),
@@ -191,6 +195,9 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'stool', x: 8, y: 25 },
   { art: 'sofa', x: 0, y: 27, fw: 2 },
   { art: 'plant', x: 9, y: 19 },
+  { art: 'roundTable', x: 6, y: 22, fw: 2 },
+  { art: 'stool', x: 5, y: 22 },
+  { art: 'stool', x: 8, y: 22 },
 
   // Khu thư giãn
   { art: 'beanbagPink', x: 12, y: 20 },
@@ -203,7 +210,7 @@ export const PROPS_LAYOUT: PropPlacement[] = [
 
   // Sảnh lễ tân
   { art: 'receptionDesk', x: 19, y: 25, fw: 4, counter: true },
-  { art: 'flagStand', x: 21, y: 24, fw: 2 },
+  { art: 'flagStand', x: 20, y: 27, fw: 2 },
   { art: 'helloBoard', x: 12, y: 24, fw: 3 },
   { art: 'sofa', x: 11, y: 26, fw: 2 },
   { art: 'armchair', x: 13, y: 26 },
@@ -220,14 +227,19 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'stool', x: 25, y: 23 },
   { art: 'stool', x: 26, y: 23 },
   { art: 'stool', x: 28, y: 23 },
-  { art: 'plant', x: 31, y: 27 },
-  { art: 'screen', x: 35, y: 20, fw: 3 },
+  { art: 'plantSnake', x: 31, y: 27 },
+  { art: 'sofa', x: 25, y: 26, fw: 2 },
+  { art: 'plant', x: 24, y: 27 },
+  { art: 'screenBoard', x: 35, y: 20, fw: 3 },
   { art: 'meetingTable', x: 34, y: 22, fw: 4, fh: 2 },
   { art: 'stool', x: 34, y: 24 },
   { art: 'stool', x: 35, y: 24 },
   { art: 'stool', x: 36, y: 24 },
   { art: 'stool', x: 37, y: 24 },
   { art: 'bigPlant', x: 39, y: 27 },
+  { art: 'armchair', x: 34, y: 26 },
+  { art: 'armchair', x: 36, y: 26 },
+  { art: 'plantSnake', x: 33, y: 27 },
 ];
 
 export const NPC_LAYOUT: NpcPlacement[] = [

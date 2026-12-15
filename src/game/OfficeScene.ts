@@ -22,7 +22,7 @@ import { guideLevelFor } from '../systems/progression';
 
 const STEP_MS = 150;
 /** đồ phẳng / gắn tường không cần bóng */
-const NO_SHADOW = new Set(['glassH', 'glassV', 'screen', 'server']);
+const NO_SHADOW = new Set(['glassH', 'glassV', 'screen', 'screenBoard', 'server']);
 
 interface NpcObj {
   id: string;
