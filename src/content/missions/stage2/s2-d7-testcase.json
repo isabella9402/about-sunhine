@@ -4,85 +4,89 @@
   "day": 7,
   "kind": "side",
   "type": "conversation",
-  "title": "Write a test case with QA",
-  "title_vi": "Viết test case cùng QA",
+  "title": "\"It's not a bug, it's a feature\"",
+  "title_vi": "\"Đó không phải bug, đó là tính năng\"",
   "npc": "v",
   "location": "open_space",
   "vocab": [
     "test-case",
     "expected-result",
-    "actual-result"
+    "actual-result",
+    "not-a-bug-feature"
   ],
   "xp": 20,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hello, new Fresher. I'm writing test cases for your password reset. Test case 1: the user enters a valid email. What is the expected result?",
-      "npcLine_vi": "Chào Fresher mới. Anh đang viết test case cho tính năng đặt lại mật khẩu của em. Test case 1: người dùng nhập email hợp lệ. Expected result (kết quả mong đợi) là gì?",
-      "guide_vi": "Test case = kịch bản kiểm thử: các bước, expected result (kết quả mong đợi) và actual result (kết quả thực tế). Expected result phải cụ thể, kiểm tra được.",
+      "npcLine": "Hi! I found something on your reset screen. I give every bug a name. This one is \"Gerald\". Gerald lets you set your new password to... your old password. 🐛",
+      "npcLine_vi": "Chào! Mình tìm thấy một thứ trên màn hình reset của bạn. Mình đặt tên cho mọi con bug. Con này tên là \"Gerald\". Gerald cho phép bạn đặt mật khẩu mới... giống hệt mật khẩu cũ. 🐛",
+      "guide_vi": "💬 \"It's not a bug, it's a feature\" = câu đùa kinh điển của developer khi muốn chối lỗi. Đừng nói thật câu này với QA! Hãy cảm ơn và hỏi cách tái hiện.",
       "choices": [
         {
-          "text": "The user sees a success message and gets a reset email within 1 minute.",
+          "text": "Thanks, V! That's against our acceptance criteria. Can we write a test case for it together?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Cụ thể, đo được, khớp với acceptance criteria. V gật gù hài lòng.",
-          "next": "weird"
+          "rep": { "team": 2 },
+          "explain_vi": "Cảm ơn QA, đối chiếu với acceptance criteria, và muốn ghi lại bằng test case. Rất chuyên nghiệp.",
+          "next": "case"
         },
         {
-          "text": "It works.",
-          "score": 6,
-          "explain_vi": "\"It works\" không phải expected result. Cái gì xảy ra, khi nào?",
-          "better": "The user sees a success message and gets a reset email within 1 minute.",
-          "retry": true
-        },
-        {
-          "text": "An email is sent.",
-          "score": 14,
-          "explain_vi": "Đúng nhưng thiếu: người dùng thấy gì? Trong bao lâu?",
-          "better": "The user sees a success message and gets a reset email within 1 minute.",
-          "next": "weird"
+          "text": "It's not a bug, it's a feature! 😎",
+          "score": 10,
+          "explain_vi": "Câu đùa kinh điển, nhưng acceptance criteria bạn viết hôm qua nói rõ là không được dùng lại mật khẩu cũ. 😅",
+          "better": "Thanks, V! That's against our acceptance criteria. Can we write a test case for it together?",
+          "next": "feature"
         }
       ]
     },
     {
-      "id": "weird",
-      "npcLine": "Good. Test case 2: I typed 500 emojis in the email field. The actual result: the page turned purple and my computer started singing. Is that a bug?",
-      "npcLine_vi": "Tốt. Test case 2: anh gõ 500 emoji vào ô email. Actual result (kết quả thực tế): trang chuyển màu tím và máy tính của anh bắt đầu hát. Đó có phải bug không?",
-      "guide_vi": "Khi actual result khác expected result, đó là bug. Đừng chối, hãy ghi nhận và hỏi thêm thông tin để tái hiện (reproduce).",
+      "id": "feature",
+      "npcLine": "V opens your acceptance criteria and reads it out loud: \"It can't be the same as the old password.\" ...Written by you. Yesterday. 🙂",
+      "npcLine_vi": "V mở acceptance criteria của bạn và đọc to: \"Mật khẩu mới không được trùng mật khẩu cũ.\" ...Do bạn viết. Hôm qua. 🙂",
+      "guide_vi": "Bị bắt bài bằng chính tài liệu của mình. Cười và nhận lỗi là cách tốt nhất.",
       "choices": [
         {
-          "text": "Yes, that's a bug. Could you share the exact steps so I can reproduce it?",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Nhận lỗi thẳng thắn và xin các bước để reproduce. QA và Dev hợp tác đẹp!",
-          "next": "end"
+          "text": "Okay, you got me. 😄 It's a bug. Let's write the test case so it doesn't come back.",
+          "score": 22,
+          "rep": { "team": 1 },
+          "explain_vi": "Nhận lỗi vui vẻ và chuyển ngay sang hành động. QA thích người như vậy.",
+          "next": "case"
         },
         {
-          "text": "That's not a bug, that's a feature.",
-          "score": 8,
-          "explain_vi": "Câu đùa kinh điển, nhưng nếu nói thật thì QA sẽ không vui đâu. 😄",
-          "better": "Yes, that's a bug. Could you share the exact steps?",
-          "next": "end"
-        },
-        {
-          "text": "Why would anyone type 500 emojis?!",
-          "score": 5,
-          "explain_vi": "Người dùng sẽ làm mọi thứ. Đó là việc của QA: nghĩ như người dùng \"lạ\" nhất.",
-          "better": "Yes, that's a bug. Could you share the steps to reproduce it?",
+          "text": "Maybe someone changed my document.",
+          "score": 4,
+          "explain_vi": "Lịch sử chỉnh sửa có tên bạn. 😄 Nhận lỗi đi.",
+          "better": "Okay, you got me. It's a bug. Let's write the test case so it doesn't come back.",
           "retry": true
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "npcLine": "Great. Steps: log in, reset password, type the old password as the new one. Now tell me the expected result and the actual result.",
+      "npcLine_vi": "Tuyệt. Các bước: đăng nhập, đặt lại mật khẩu, gõ mật khẩu cũ làm mật khẩu mới. Giờ bạn nói kết quả mong đợi và kết quả thực tế.",
+      "guide_vi": "Test case = các bước + expected result (kết quả mong đợi, theo yêu cầu) + actual result (kết quả thực tế, điều đang xảy ra).",
+      "choices": [
+        {
+          "text": "Expected result: an error message says \"Please choose a new password.\" Actual result: the old password is saved, and no error is shown.",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Hai kết quả rõ ràng, tách bạch, có cả nội dung thông báo lỗi. Test case chuẩn!",
+          "next": "end"
+        },
+        {
+          "text": "Expected: it works. Actual: it doesn't work.",
+          "score": 8,
+          "explain_vi": "Quá chung chung. \"Works\" là thế nào? Hãy mô tả cụ thể điều nhìn thấy trên màn hình.",
+          "better": "Expected result: an error message says \"Please choose a new password.\" Actual result: the old password is saved.",
+          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Steps are in the ticket. I named this bug \"Barney\" because it's purple. Barney will be very happy to meet you.",
-      "npcLine_vi": "Các bước có trong ticket rồi. Anh đặt tên con bug này là \"Barney\" vì nó màu tím. Barney sẽ rất vui khi được gặp em.",
-      "guide_vi": "V là QA Engineer, có thói quen đặt tên cho mọi con bug. Đừng thắc mắc, cứ chấp nhận thôi. 🐛",
+      "npcLine": "Perfect test case. 👏 You fix it in 10 minutes, and Gerald is closed. V: \"Rest in peace, Gerald.\" He writes the name on his whiteboard, under \"Kevin\". Kevin is still open. Since 2019.",
+      "npcLine_vi": "Test case hoàn hảo. 👏 Bạn sửa trong 10 phút, và Gerald được đóng lại. V: \"Yên nghỉ nhé, Gerald.\" Cậu ấy ghi tên lên bảng trắng, dưới tên \"Kevin\". Kevin vẫn đang mở. Từ năm 2019.",
       "end": true
     }
   ]
