@@ -1,0 +1,146 @@
+{
+  "id": "s3-d12-cpu-spike",
+  "stage": 3,
+  "day": 12,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "A production question from DevOps",
+  "title_vi": "Câu hỏi về production từ DevOps",
+  "npc": "daniel",
+  "location": "open_space",
+  "requires": [
+    "s3-d12-estimate"
+  ],
+  "vocab": [
+    "spike",
+    "rule-out"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey, quick prod question 🔥 CPU on the reports service jumped to 95% at 10:02. did anything change? i'm not saying it's you. i'm just saying you're the only one who deployed today. 🙂",
+      "npcLine_vi": "chào, hỏi nhanh về production 🔥 CPU của service báo cáo vọt lên 95% lúc 10:02. có gì thay đổi không? mình không nói là do bạn. mình chỉ nói bạn là người duy nhất deploy hôm nay. 🙂",
+      "guide_vi": "Spike = tăng vọt đột ngột. Khi có sự cố production: cung cấp thông tin chính xác (giờ, thay đổi gì), không chối, không hoảng.",
+      "choices": [
+        {
+          "text": "hi daniel, yes, i deployed a small change at 10:00: the new report filter. it could be related. what can i check to help?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thành thật, chính xác về thời gian, và chủ động giúp. Đúng chuẩn khi xử lý sự cố.",
+          "next": "logs"
+        },
+        {
+          "text": "it wasn't me, i think. i only changed a filter.",
+          "score": 12,
+          "explain_vi": "\"I think\" không giúp được gì khi có sự cố. Hãy đưa thông tin chính xác.",
+          "better": "yes, i deployed the new report filter at 10:00. it could be related.",
+          "next": "exact"
+        },
+        {
+          "text": "maybe it's DNS?",
+          "score": 4,
+          "explain_vi": "Daniel sẽ cười... rồi khóc 😅 Đừng đoán khi bạn vừa deploy.",
+          "better": "yes, i deployed a small change at 10:00. it could be related.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "exact",
+      "npcLine": "\"i think\" is my least favorite phrase in production 😅 when exactly did you deploy, and what does the change do?",
+      "npcLine_vi": "\"mình nghĩ\" là cụm từ mình ghét nhất trên production 😅 chính xác thì bạn deploy lúc nào, và thay đổi đó làm gì?",
+      "choices": [
+        {
+          "text": "sorry, to be exact: i deployed at 10:00. the change adds a new filter to the reports page, and it runs a database query on every page load.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giờ thì chính xác và đủ thông tin để Daniel điều tra.",
+          "next": "logs"
+        },
+        {
+          "text": "this morning. it's just a filter.",
+          "score": 4,
+          "explain_vi": "Vẫn chưa chính xác. Daniel cần giờ cụ thể và thay đổi đó làm gì.",
+          "better": "i deployed at 10:00. the change adds a filter that runs a query on every page load.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "logs",
+      "npcLine": "ok thanks. the spike started 2 minutes after your deploy. suspicious 🕵️ but jungkook's report job also starts at 10:00. how do we rule one out?",
+      "npcLine_vi": "ok cảm ơn. CPU tăng vọt 2 phút sau khi bạn deploy. đáng ngờ đấy 🕵️ nhưng job báo cáo của jungkook cũng chạy lúc 10:00. làm sao loại trừ một trong hai?",
+      "guide_vi": "Rule out = loại trừ (một khả năng). Đề xuất một cách kiểm tra an toàn, nhanh, có kết quả rõ ràng.",
+      "choices": [
+        {
+          "text": "we could turn off my filter with the feature flag for ten minutes. if the CPU goes down, it's my change. if not, we can rule it out.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cách kiểm tra an toàn, nhanh, kết quả rõ ràng. Tư duy của kỹ sư thật sự!",
+          "next": "result"
+        },
+        {
+          "text": "let's just restart the server.",
+          "score": 10,
+          "explain_vi": "Restart có thể làm CPU giảm tạm thời, nhưng không cho biết nguyên nhân.",
+          "better": "we could turn off my filter with the feature flag. if the CPU goes down, it's my change.",
+          "next": "result"
+        },
+        {
+          "text": "it's probably jungkook's job. let's ask him to fix it.",
+          "score": 4,
+          "explain_vi": "Đổ cho người khác khi chưa kiểm tra. Hãy loại trừ bằng dữ liệu.",
+          "better": "we could turn off my filter for ten minutes to rule it out.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "npcLine": "flag off... CPU back to 30% 📉 congrats, it was you 🎉 so, what now?",
+      "npcLine_vi": "tắt flag... CPU về lại 30% 📉 chúc mừng, đúng là do bạn 🎉 vậy giờ sao?",
+      "guide_vi": "Khi xác nhận lỗi là của mình: xin lỗi ngắn gọn + kế hoạch sửa + kiểm tra trước khi bật lại.",
+      "choices": [
+        {
+          "text": "sorry about that! i'll keep the flag off, add an index for the filter query, and test it on staging with real data before i turn it on again.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận lỗi gọn gàng, kế hoạch sửa cụ thể, và kiểm tra cẩn thận trước khi bật lại.",
+          "next": "end"
+        },
+        {
+          "text": "ok, i'll look at it later.",
+          "score": 12,
+          "explain_vi": "\"Later\" quá mơ hồ cho một sự cố production. Hãy nói kế hoạch cụ thể.",
+          "better": "i'll keep the flag off, add an index, and test it on staging before i turn it on again.",
+          "next": "end"
+        },
+        {
+          "text": "great, let's blame the report job anyway.",
+          "score": 2,
+          "explain_vi": "Dữ liệu vừa chứng minh ngược lại 😅",
+          "better": "sorry about that! i'll keep the flag off and fix the query.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "perfect. clear timeline, fast rollback, no drama. ...and it wasn't DNS. i'm almost disappointed 🥲",
+      "npcLine_vi": "hoàn hảo. mốc thời gian rõ ràng, rollback nhanh, không drama. ...và lần này không phải do DNS. mình gần như thất vọng 🥲",
+      "guide_vi": "Hỗ trợ sự cố production: thông tin chính xác → đề xuất cách loại trừ → nhận lỗi → kế hoạch sửa an toàn.",
+      "end": true
+    }
+  ]
+}

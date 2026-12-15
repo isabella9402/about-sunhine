@@ -1,0 +1,123 @@
+{
+  "id": "s3-d11-review-request",
+  "stage": 3,
+  "day": 11,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "A \"tiny\" code review request",
+  "title_vi": "Yêu cầu review code \"nhỏ xíu\"",
+  "npc": "jimin",
+  "location": "open_space",
+  "requires": [
+    "s3-d11-pr-review"
+  ],
+  "vocab": [
+    "code-review",
+    "diff"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hiii 🙏 can you review my PR? it's tiny. just a small CSS change. ...the diff is 412 lines. but most of them are spaces. probably. 👉👈",
+      "npcLine_vi": "chào 🙏 bạn review PR của mình được không? nhỏ xíu à. chỉ sửa CSS chút thôi. ...diff có 412 dòng. nhưng phần lớn là dấu cách. chắc vậy. 👉👈",
+      "guide_vi": "Diff = phần khác biệt giữa code cũ và mới. Nhận lời giúp, nhưng có quyền xin thêm thông tin để review cho tốt.",
+      "choices": [
+        {
+          "text": "sure, happy to help! 412 lines is a lot, though. could you add a short description of what changed and why? then i'll review it after lunch.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Sẵn lòng giúp, nhưng xin mô tả để review hiệu quả, và hẹn thời gian rõ ràng.",
+          "next": "split"
+        },
+        {
+          "text": "ok, i'll look at all 412 lines now.",
+          "score": 12,
+          "explain_vi": "Nhiệt tình, nhưng review 412 dòng không có mô tả rất dễ bỏ sót lỗi.",
+          "better": "sure! could you add a short description first? then i'll review it after lunch.",
+          "next": "split"
+        },
+        {
+          "text": "LGTM 👍 (i didn't read it)",
+          "score": 3,
+          "explain_vi": "Duyệt mà không đọc là nguy hiểm: bug sẽ lọt vào main, và tên bạn ở trên đó.",
+          "better": "sure, happy to help! could you add a short description first?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "npcLine": "description added ✨ also, i found the problem. my editor changed all the tabs to spaces 😭 so 400 lines are just spaces, and 12 lines are the real change. sorry!!",
+      "npcLine_vi": "đã thêm mô tả ✨ mà mình tìm ra vấn đề rồi. editor của mình đổi hết tab thành dấu cách 😭 nên 400 dòng chỉ là dấu cách, còn 12 dòng mới là thay đổi thật. xin lỗi nha!!",
+      "guide_vi": "Đề xuất tách PR: thay đổi định dạng riêng, thay đổi logic riêng. Diff nhỏ dễ review hơn nhiều.",
+      "choices": [
+        {
+          "text": "no worries! could you split it into two PRs: one for the format change and one for the CSS fix? then the real diff is much easier to review.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thực tế và tử tế: tách PR giúp người review tập trung vào thay đổi thật.",
+          "next": "comment"
+        },
+        {
+          "text": "fine, i'll review all of it anyway.",
+          "score": 10,
+          "explain_vi": "Được thôi, nhưng 12 dòng quan trọng sẽ bị chìm giữa 400 dòng dấu cách.",
+          "better": "no worries! could you split it into two PRs: one for the format and one for the CSS fix?",
+          "next": "comment"
+        },
+        {
+          "text": "please don't send me PRs like this again.",
+          "score": 4,
+          "explain_vi": "Nghe hơi gắt với đồng nghiệp đã xin lỗi. Hãy đề xuất cách tốt hơn.",
+          "better": "no worries! could you split it into two PRs?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "comment",
+      "npcLine": "done! two PRs 🎉 the CSS one is 12 lines now. any comments? be gentle. i'm a frontend developer. we have feelings 🥺",
+      "npcLine_vi": "xong! hai PR 🎉 cái CSS giờ chỉ còn 12 dòng. có góp ý gì không? nhẹ nhàng nha. mình là dev frontend. tụi mình có cảm xúc 🥺",
+      "guide_vi": "Góp ý review tốt: cụ thể (dòng nào, sai gì), lịch sự, và nói rõ đã approve hay chưa.",
+      "choices": [
+        {
+          "text": "looks great! one small nitpick: the button padding is 15px here, but 16px in the design. after that, it's approved ✅",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cụ thể, nhẹ nhàng, và rõ ràng về việc approve. Review mẫu mực!",
+          "next": "end"
+        },
+        {
+          "text": "LGTM",
+          "score": 12,
+          "explain_vi": "Ngắn gọn, nhưng nếu thấy lỗi nhỏ thì nên nói ra.",
+          "better": "looks great! one small nitpick: the padding is 15px, but 16px in the design.",
+          "next": "end"
+        },
+        {
+          "text": "the whole thing is wrong. start again.",
+          "score": 2,
+          "explain_vi": "Không cụ thể và rất làm mất tinh thần. Hãy chỉ ra vấn đề rõ ràng.",
+          "better": "looks great! one small nitpick: the padding should be 16px.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "15px?? 😱 ONE PIXEL?? you found my one pixel?? i'm so proud and so ashamed at the same time. fixed. you're my favorite reviewer now. don't tell RM 🤫",
+      "npcLine_vi": "15px?? 😱 MỘT PIXEL?? bạn tìm ra đúng một pixel của mình?? mình vừa tự hào vừa xấu hổ. sửa rồi. giờ bạn là người review mình thích nhất. đừng nói với RM nha 🤫",
+      "guide_vi": "Review code tốt: xin mô tả, đề nghị tách PR lớn, góp ý cụ thể và tử tế.",
+      "end": true
+    }
+  ]
+}

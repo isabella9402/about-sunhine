@@ -1,0 +1,105 @@
+{
+  "id": "s2-d8-code-freeze",
+  "stage": 2,
+  "day": 8,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Explain the code freeze to Hana",
+  "title_vi": "Giải thích code freeze cho Hana",
+  "npc": "hana",
+  "location": "open_space",
+  "vocab": [
+    "hold-off"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hi!! 👋 i have a question. actually 11. first one: i fixed a typo in the footer. can i deploy it now? it's tiny!",
+      "npcLine_vi": "chào!! 👋 em có một câu hỏi. thật ra là 11. câu đầu: em sửa lỗi chính tả ở footer. em deploy luôn bây giờ được không? nhỏ xíu à!",
+      "guide_vi": "Code freeze = tạm dừng đưa code mới lên production (khi có sự cố hoặc trước bản release lớn). \"Hold off\" = tạm hoãn, chờ đã.",
+      "choices": [
+        {
+          "text": "Not right now, Hana. We have a code freeze, so let's hold off until the incident is closed.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Từ chối rõ ràng, có lý do và thời điểm thay thế. Hana hiểu ngay.",
+          "next": "pr"
+        },
+        {
+          "text": "Hmm, maybe ask Suga?",
+          "score": 12,
+          "explain_vi": "Đẩy sang Suga lúc anh ấy đang bận nhất ngày... Bạn có thể tự trả lời.",
+          "better": "Not right now, Hana. We have a code freeze until the incident is closed.",
+          "next": "suga"
+        },
+        {
+          "text": "Sure, deploy everything!",
+          "score": 3,
+          "explain_vi": "Deploy giữa lúc sự cố? Suga sẽ tỉnh ngủ hẳn luôn. 😱",
+          "better": "Not right now, Hana. We have a code freeze until the incident is closed.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "suga",
+      "npcLine": "i asked Suga. he said \"zzz... no. code freeze.\" 😅 what is a code freeze?",
+      "npcLine_vi": "em hỏi anh Suga rồi. anh ấy nói \"zzz... không. code freeze.\" 😅 code freeze là gì vậy ạ?",
+      "guide_vi": "Giải thích khái niệm bằng câu đơn giản: nó là gì + vì sao cần.",
+      "choices": [
+        {
+          "text": "It means nobody deploys new code until things are stable again. It keeps production safe.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải thích đơn giản, dễ hiểu, có lý do. Hana ghi chép lia lịa.",
+          "next": "pr"
+        },
+        {
+          "text": "It's when the code gets very cold.",
+          "score": 8,
+          "explain_vi": "Đùa vui, nhưng Hana có thể tin thật đấy. 🧊",
+          "better": "It means nobody deploys new code until things are stable again.",
+          "next": "pr"
+        }
+      ]
+    },
+    {
+      "id": "pr",
+      "npcLine": "ohh got it! 🧊 question 2: so what should i do with my fix now?",
+      "npcLine_vi": "à em hiểu rồi! 🧊 câu 2: vậy giờ em nên làm gì với bản sửa của mình ạ?",
+      "guide_vi": "Trong lúc freeze vẫn có thể chuẩn bị: mở pull request, nhờ review, deploy sau.",
+      "choices": [
+        {
+          "text": "Open a pull request now, so we can review it today and deploy it after the freeze.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Không lãng phí thời gian mà vẫn an toàn. Hướng dẫn rất chuẩn.",
+          "next": "end"
+        },
+        {
+          "text": "Just keep it on your laptop.",
+          "score": 10,
+          "explain_vi": "Code chỉ nằm trên laptop dễ bị quên hoặc mất. Hãy mở pull request.",
+          "better": "Open a pull request now, so we can review it today and deploy it after the freeze.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "pull request opened! ✅ only 9 questions left. question 3: why is the coffee machine making a sad noise? ...never mind, Tomás is already there 😅",
+      "npcLine_vi": "đã mở pull request! ✅ chỉ còn 9 câu hỏi. câu 3: sao máy pha cà phê kêu buồn thế ạ? ...thôi khỏi, anh Tomás đứng đó rồi 😅",
+      "guide_vi": "Code freeze: không deploy, nhưng vẫn có thể mở PR và review để sẵn sàng.",
+      "end": true
+    }
+  ]
+}

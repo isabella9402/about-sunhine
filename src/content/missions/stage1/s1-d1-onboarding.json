@@ -1,0 +1,102 @@
+{
+  "id": "s1-d1-onboarding",
+  "stage": 1,
+  "day": 1,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Your onboarding checklist",
+  "title_vi": "Danh sách việc cần làm ngày đầu",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [
+    "s1-meet-mentor"
+  ],
+  "vocab": [
+    "checklist",
+    "wiki"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hello and welcome! 🌞 Here's your onboarding checklist for today: 1) laptop and badge (see me), 2) VPN (see Suga), 3) read the team wiki. Does that all make sense?",
+      "npcLine_vi": "Xin chào và chào mừng! 🌞 Đây là danh sách việc cần làm hôm nay: 1) nhận laptop và thẻ (gặp tôi), 2) cài VPN (gặp Suga), 3) đọc wiki của team. Bạn thấy rõ cả chứ?",
+      "guide_vi": "Jin gửi checklist (danh sách việc cần làm) qua Slack. Hãy xác nhận và cho biết bạn sẽ làm gì trước. Jin nói chuyện khá trang trọng, nên trả lời lịch sự.",
+      "choices": [
+        {
+          "text": "Yes, thank you! I'm on my way to HR now for the laptop and badge.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Xác nhận, cảm ơn và nói luôn bước đầu tiên. \"on my way\" = đang trên đường đến.",
+          "next": "wiki"
+        },
+        {
+          "text": "Yes, thanks. What is the team wiki?",
+          "score": 20,
+          "explain_vi": "Hỏi ngay điều chưa biết là rất tốt.",
+          "next": "wikiq"
+        },
+        {
+          "text": "Too many things. Can I do it tomorrow?",
+          "score": 3,
+          "explain_vi": "Chỉ có 3 việc thôi, và đều cần cho ngày đầu! Hãy xác nhận và bắt đầu.",
+          "better": "Yes, thank you! I'm on my way to HR now.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "wiki",
+      "npcLine": "Splendid. And after that, the wiki: it's where we keep guides, team rules and the lunch menu. The lunch menu is the most popular page. Sadly.",
+      "npcLine_vi": "Tuyệt vời. Sau đó là wiki: nơi chúng ta lưu hướng dẫn, quy định của team và thực đơn bữa trưa. Thực đơn bữa trưa là trang được xem nhiều nhất. Thật đáng buồn.",
+      "guide_vi": "Wiki = trang web nội bộ chứa tài liệu của công ty. Hãy cho biết khi nào bạn sẽ đọc.",
+      "choices": [
+        {
+          "text": "Great, I'll read the wiki after I set up my laptop.",
+          "score": 22,
+          "explain_vi": "Nói rõ kế hoạch và thứ tự. \"after I set up...\" dùng hiện tại đơn sau \"after\" dù nói về tương lai.",
+          "next": "end"
+        },
+        {
+          "text": "The lunch menu first, then!",
+          "score": 12,
+          "explain_vi": "Vui đấy, nhưng hãy cho Jin biết bạn sẽ đọc cả phần hướng dẫn.",
+          "better": "Great, I'll read the wiki after I set up my laptop.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "wikiq",
+      "npcLine": "Good question! The wiki is our internal website with guides and team rules. Also the lunch menu. That's the most popular page. Sadly.",
+      "npcLine_vi": "Câu hỏi hay! Wiki là trang web nội bộ có hướng dẫn và quy định của team. Có cả thực đơn bữa trưa. Đó là trang được xem nhiều nhất. Thật đáng buồn.",
+      "guide_vi": "Wiki = trang web nội bộ chứa tài liệu của công ty. Hãy cho biết khi nào bạn sẽ đọc.",
+      "choices": [
+        {
+          "text": "I see, thanks! I'll read it after I set up my laptop.",
+          "score": 22,
+          "explain_vi": "Cảm ơn và nói rõ kế hoạch. Rất gọn.",
+          "next": "end"
+        },
+        {
+          "text": "Okay, the lunch menu first!",
+          "score": 12,
+          "explain_vi": "Vui đấy, nhưng hãy cho Jin biết bạn sẽ đọc cả phần hướng dẫn.",
+          "better": "I see, thanks! I'll read it after I set up my laptop.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Lovely. See you in a minute. I'll put the kettle on. ☕",
+      "npcLine_vi": "Tuyệt lắm. Lát gặp nhé. Tôi đi đun nước pha trà đây. ☕",
+      "guide_vi": "Checklist giúp bạn không quên việc. Giờ hãy đến khu HR gặp Jin. 💬 \"put the kettle on\" = đun nước pha trà (rất kiểu Anh).",
+      "end": true
+    }
+  ]
+}

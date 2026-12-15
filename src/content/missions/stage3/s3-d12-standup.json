@@ -1,0 +1,146 @@
+{
+  "id": "s3-d12-standup",
+  "stage": 3,
+  "day": 12,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Stand-up: park it and time-box it",
+  "title_vi": "Stand-up: tạm gác lại và giới hạn thời gian",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "park-a-topic",
+    "time-box"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning! Stand-up, day twelve. Today we have the PDF estimate, so let's be quick. Your update, please. And Jungkook, put the croissant down. You can eat after \"blockers\".",
+      "npcLine_vi": "Chào buổi sáng! Stand-up ngày mười hai. Hôm nay có ước lượng cho tính năng PDF, nên nhanh lên nhé. Bạn cập nhật đi. Và Jungkook, đặt bánh sừng bò xuống. Ăn sau phần \"vướng mắc\" nhé.",
+      "guide_vi": "Nếu có thể có blocker, hãy báo sớm trong stand-up, kể cả khi chưa chắc chắn.",
+      "choices": [
+        {
+          "text": "Yesterday I fixed RM's comments, and my PR was merged. Today I'll prepare the PDF estimate. One possible blocker: I need to see the report design.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Rõ ràng, và báo trước một blocker có thể xảy ra. Rất chủ động.",
+          "next": "design"
+        },
+        {
+          "text": "Yesterday, PR. Today, estimate. Blockers, maybe.",
+          "score": 10,
+          "explain_vi": "Quá cụt, và \"blockers, maybe\" khiến J-Hope phải hỏi lại.",
+          "better": "Yesterday my PR was merged. Today I'll prepare the PDF estimate. I need to see the report design.",
+          "next": "design"
+        },
+        {
+          "text": "Same as yesterday. Next person.",
+          "score": 3,
+          "explain_vi": "Không ai biết hôm qua bạn nói gì đâu 😅",
+          "better": "Yesterday my PR was merged. Today I'll prepare the PDF estimate.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "npcLine": "Good flag! Mara sent the design last night. I'll forward it after stand-up. ...Now V is asking: \"Who changed the test database password?\" And everyone is suddenly looking at the ceiling.",
+      "npcLine_vi": "Báo hay đấy! Mara đã gửi thiết kế tối qua. Mình sẽ chuyển tiếp sau stand-up. ...Giờ V đang hỏi: \"Ai đã đổi mật khẩu database test?\" Và tự nhiên ai cũng nhìn lên trần nhà.",
+      "guide_vi": "Khi có vấn đề chung: giúp nếu có thông tin, đừng đổ lỗi cho người khác.",
+      "choices": [
+        {
+          "text": "Not me, but I used the test database yesterday. If it helps, I can check my config after stand-up.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thành thật và chủ động giúp, không đổ lỗi.",
+          "next": "debate"
+        },
+        {
+          "text": "V, maybe Daniel knows? He changed some staging settings last week.",
+          "score": 20,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Gợi ý hữu ích dựa trên thông tin thật, không buộc tội ai.",
+          "next": "debate"
+        },
+        {
+          "text": "Definitely Jungkook. Look at his face.",
+          "score": 3,
+          "explain_vi": "Buộc tội đồng nghiệp trước cả team không vui đâu (dù mặt Jungkook đúng là đáng ngờ 😄).",
+          "better": "Not me, but I can check my config after stand-up.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "debate",
+      "npcLine": "Thanks. Okay, and now Jimin and Jungkook are arguing about dark mode. Again. It's been four minutes. This is a stand-up, not a talk show.",
+      "npcLine_vi": "Cảm ơn. Được rồi, giờ Jimin và Jungkook đang cãi nhau về dark mode. Lại nữa. Đã bốn phút rồi. Đây là stand-up, không phải talk show.",
+      "guide_vi": "Park a topic = tạm gác một chủ đề để bàn sau. Time-box = giới hạn thời gian cho một việc. Hai cụm từ cứu sống mọi buổi họp!",
+      "choices": [
+        {
+          "text": "Can we park the dark mode topic? It sounds important, so maybe we can time-box it: fifteen minutes after stand-up, just the three of them.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Hoàn hảo: tạm gác chủ đề, công nhận nó quan trọng, và đề xuất thời gian cụ thể.",
+          "next": "hana"
+        },
+        {
+          "text": "Guys, please stop. Nobody cares about dark mode.",
+          "score": 10,
+          "explain_vi": "Dừng cuộc tranh luận là đúng, nhưng \"nobody cares\" làm hai người kia tự ái.",
+          "better": "Can we park the dark mode topic and discuss it after stand-up?",
+          "next": "hana"
+        },
+        {
+          "text": "Dark mode is better. Fight me.",
+          "score": 3,
+          "explain_vi": "Bạn vừa tham gia cuộc chiến thay vì kết thúc nó 😅",
+          "better": "Can we park the dark mode topic and time-box it after stand-up?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "hana",
+      "npcLine": "Parked and time-boxed! Beautiful words. Last one: Hana says she's blocked. Her laptop can't connect to the VPN. Who can help her today?",
+      "npcLine_vi": "Đã tạm gác và giới hạn thời gian! Những từ thật đẹp. Việc cuối: Hana nói cô ấy bị chặn. Laptop của cô ấy không kết nối được VPN. Ai giúp cô ấy hôm nay được?",
+      "guide_vi": "Là mentor: nhận giúp nhưng thực tế về thời gian, gợi ý người phù hợp nếu cần gấp.",
+      "choices": [
+        {
+          "text": "I can help her after the estimate. If it's urgent, Suga could look at it this morning.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận trách nhiệm, thực tế về thời gian, và có phương án nếu gấp.",
+          "next": "end"
+        },
+        {
+          "text": "Not me. I'm busy today.",
+          "score": 10,
+          "explain_vi": "Bạn là mentor của Hana mà. Ít nhất hãy gợi ý ai có thể giúp.",
+          "better": "I can help her after the estimate. If it's urgent, Suga could help this morning.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Done! Dark mode is parked, Hana gets help, and the password mystery continues. Like a TV show. Season two after lunch.",
+      "npcLine_vi": "Xong! Dark mode đã tạm gác, Hana có người giúp, còn bí ẩn mật khẩu thì vẫn tiếp tục. Như phim truyền hình. Phần hai sau bữa trưa.",
+      "guide_vi": "Giữ stand-up ngắn: \"Can we park this?\" và \"Let's time-box it\" giúp buổi họp không biến thành talk show.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "s3-d15-date-format",
+  "stage": 3,
+  "day": 15,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Bug or by design? A date format question",
+  "title_vi": "Bug hay thiết kế? Câu hỏi về định dạng ngày",
+  "npc": "tomas",
+  "location": "open_space",
+  "requires": [
+    "s3-d15-tech-talk"
+  ],
+  "vocab": [
+    "triage",
+    "by-design",
+    "severity"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Good afternoon! 🐞 A user in the UK says the PDF shows dates like 03/04/2025. They think it's the 3rd of April. We mean March 4th. Or the opposite. Now I'm confused too. Bug or by design?",
+      "npcLine_vi": "Chào buổi chiều! 🐞 Một người dùng ở Anh nói file PDF hiện ngày kiểu 03/04/2025. Họ nghĩ đó là ngày 3 tháng 4. Ý mình là ngày 4 tháng 3. Hoặc ngược lại. Giờ mình cũng rối luôn. Bug hay do thiết kế?",
+      "guide_vi": "By design = cố ý thiết kế như vậy. Triage = phân loại, đánh giá mức độ ưu tiên của bug. Trước khi quyết định, hãy hỏi phạm vi ảnh hưởng.",
+      "choices": [
+        {
+          "text": "good question. it's by design for US users, but it's confusing in the UK. let's triage it: how many users are affected, and is anyone getting wrong data?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thành thật về thiết kế, nhận ra vấn đề, và bắt đầu triage bằng câu hỏi đúng.",
+          "next": "triage"
+        },
+        {
+          "text": "it's by design. users should read the dates correctly.",
+          "score": 12,
+          "explain_vi": "Đúng về kỹ thuật, nhưng nếu người dùng hiểu sai thì đó vẫn là vấn đề.",
+          "better": "it's by design for the US, but confusing in the UK. let's triage it.",
+          "next": "design"
+        },
+        {
+          "text": "not my bug. ask jimin.",
+          "score": 3,
+          "explain_vi": "Đẩy việc khi chưa xem xét. Hãy cùng tìm hiểu trước.",
+          "better": "good question. let's triage it: how many users are affected?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "npcLine": "By design? Mara's finance team is in London. They just paid an invoice one month early. Very early. \"Surprise!\" early. 😬",
+      "npcLine_vi": "Do thiết kế à? Team tài chính của Mara ở London. Họ vừa thanh toán một hoá đơn sớm một tháng. Rất sớm. Sớm kiểu \"Bất ngờ chưa!\". 😬",
+      "choices": [
+        {
+          "text": "oh no, then it's a real problem, not just design. let's triage it now: how many of our users are outside the US?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thay đổi quan điểm khi có dữ kiện mới và bắt đầu triage. Chín chắn!",
+          "next": "triage"
+        },
+        {
+          "text": "that's their problem, not ours.",
+          "score": 3,
+          "explain_vi": "Mara là khách hàng của mình mà 😅 Vấn đề của họ là vấn đề của mình.",
+          "better": "then it's a real problem. let's triage it now.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "triage",
+      "npcLine": "I checked: about 30% of our users are outside the US. And yes, one client paid an invoice a month early. So, what's the severity?",
+      "npcLine_vi": "Mình kiểm tra rồi: khoảng 30% người dùng ở ngoài nước Mỹ. Và đúng, một khách hàng đã thanh toán hoá đơn sớm một tháng. Vậy mức độ nghiêm trọng là gì?",
+      "guide_vi": "Đánh giá severity: có mất dữ liệu không, có ảnh hưởng tiền bạc không, bao nhiêu người bị ảnh hưởng. Có thể có nhiều đáp án hợp lý nếu bạn giải thích.",
+      "choices": [
+        {
+          "text": "i'd say medium. no data is lost, but people can make wrong decisions. let's fix it this sprint, but not as an emergency hotfix.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đánh giá cân bằng, có lý do, và đề xuất thời gian hợp lý.",
+          "next": "fix"
+        },
+        {
+          "text": "high, because money is involved. i'd fix it today and release a hotfix tomorrow.",
+          "score": 20,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cũng hợp lý: có liên quan đến tiền nên ưu tiên cao. Lý do rõ ràng.",
+          "next": "fix"
+        },
+        {
+          "text": "low. it's just dates.",
+          "score": 4,
+          "explain_vi": "Một khách hàng đã trả tiền sai ngày! Đó không phải \"chỉ là ngày tháng\".",
+          "better": "medium: no data is lost, but people can make wrong decisions.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "npcLine": "Okay! So what's the fix? Please don't say \"tell the British to read differently\".",
+      "npcLine_vi": "Được! Vậy cách sửa là gì? Làm ơn đừng nói \"bảo người Anh đọc khác đi\".",
+      "guide_vi": "Đề xuất giải pháp đơn giản, rõ ràng cho mọi người dùng.",
+      "choices": [
+        {
+          "text": "we can show dates with the month name, like \"4 Mar 2025\". it's clear in every country, and it's a small change.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đơn giản, rõ ràng cho mọi quốc gia, và dễ làm.",
+          "next": "end"
+        },
+        {
+          "text": "we can add a time zone setting.",
+          "score": 10,
+          "explain_vi": "Múi giờ không liên quan đến thứ tự ngày/tháng. Vấn đề là định dạng.",
+          "better": "we can show dates with the month name, like \"4 Mar 2025\".",
+          "next": "end"
+        },
+        {
+          "text": "tell the British to read differently.",
+          "score": 2,
+          "explain_vi": "Tomás đã xin bạn đừng nói câu này mà 😄",
+          "better": "we can show dates with the month name, like \"4 Mar 2025\".",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "\"4 Mar 2025\". Nobody can misread that. I tried. For ten minutes. I failed. Ticket created! Now excuse me, I need to break something else. It's been an hour.",
+      "npcLine_vi": "\"4 Mar 2025\". Không ai đọc nhầm được. Mình đã thử. Mười phút. Thất bại. Đã tạo ticket! Giờ xin phép nhé, mình cần làm hỏng thứ gì đó khác. Đã một tiếng rồi.",
+      "guide_vi": "Triage bug: hỏi phạm vi ảnh hưởng → đánh giá severity có lý do → đề xuất cách sửa đơn giản.",
+      "end": true
+    }
+  ]
+}

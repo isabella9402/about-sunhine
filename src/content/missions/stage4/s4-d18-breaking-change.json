@@ -16,7 +16,8 @@
     "breaking-change",
     "deprecate",
     "backward-compatible",
-    "migrate"
+    "migrate",
+    "grace-period"
   ],
   "xp": 40,
   "start": "start",
@@ -34,20 +35,70 @@
             "team": 2
           },
           "explain_vi": "Nhận lỗi nhanh, giải thích lý do, và đưa cách khắc phục ngay trong hôm nay. V gửi lại một trái tim tím. 💜",
-          "next": "announce"
+          "next": "why"
         },
         {
           "text": "Maybe? Lots of people touch the API.",
           "score": 8,
           "explain_vi": "Né tránh khi chính mình đã đổi tên field khiến team mất lòng tin. Git log sẽ nói sự thật thôi. 😅",
           "better": "Yes, that was me, sorry! I'll add the old field back for now, so your tests pass again.",
-          "next": "announce"
+          "next": "blame"
         },
         {
           "text": "Not my problem. Just update the tests.",
           "score": 2,
           "explain_vi": "Thay đổi của bạn làm hỏng việc của người khác, nên đó chính là việc của bạn. Kevin đã ghi tên bạn vào sổ.",
           "better": "Yes, that was me, sorry! I'll add the old field back for now.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "blame",
+      "npcLine": "lol I checked git blame 👀 it says... you. yesterday, 6:42 pm. Kevin saw everything",
+      "npcLine_vi": "haha mình xem git blame rồi 👀 nó ghi là... bạn. hôm qua, 6 giờ 42 tối. Kevin thấy hết rồi",
+      "guide_vi": "Git blame cho biết ai sửa dòng code nào. Khi bị \"bắt quả tang\", cách tốt nhất vẫn là nhận lỗi và nói cách sửa.",
+      "choices": [
+        {
+          "text": "Okay, that was me, sorry! I renamed it to match our naming rules, and I forgot the mobile view uses it. I'll add the old field back today.",
+          "score": 25,
+          "explain_vi": "Nhận lỗi thẳng thắn, nói lý do và cách khắc phục. Muộn một nhịp, nhưng vẫn rất chuyên nghiệp.",
+          "next": "why"
+        },
+        {
+          "text": "Oh. Right. Sorry.",
+          "score": 10,
+          "explain_vi": "Có xin lỗi nhưng chưa nói sẽ làm gì. V vẫn đang chờ test xanh lại.",
+          "better": "That was me, sorry! I'll add the old field back today, so your tests pass again.",
+          "next": "why"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "npcLine": "ok thank u 💜 but why rename it at all? schedule_time worked fine. Kevin liked it. it had character",
+      "npcLine_vi": "ok cảm ơn nha 💜 mà sao lại đổi tên vậy? schedule_time vẫn chạy ngon mà. Kevin thích nó. nó có cá tính",
+      "choices": [
+        {
+          "text": "Fair question. All our other fields use camelCase, like createdAt. One naming rule makes the API easier for new teams. But I should've announced it first. That's on me.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải thích lý do kỹ thuật ngắn gọn, và tự nhận phần sai về cách làm (\"That's on me\" = lỗi ở tôi).",
+          "next": "announce"
+        },
+        {
+          "text": "Because camelCase is better.",
+          "score": 10,
+          "explain_vi": "Chỉ là ý kiến, chưa phải lý do. Hãy nói lợi ích: thống nhất, dễ dùng cho team mới.",
+          "better": "All our other fields use camelCase, so one naming rule makes the API easier to use.",
+          "next": "announce"
+        },
+        {
+          "text": "Because Kevin needed a challenge.",
+          "score": 2,
+          "explain_vi": "Kevin không cần thử thách. Kevin cần test xanh.",
           "retry": true
         }
       ]
@@ -65,14 +116,14 @@
             "team": 2
           },
           "explain_vi": "Thay đổi gì, dùng gì thay, hạn chót, và người liên hệ: một thông báo hoàn hảo. Không ai bị bất ngờ, kể cả anh họ của Kevin.",
-          "next": "end"
+          "next": "date"
         },
         {
           "text": "FYI, I changed a field. Good luck, everyone!",
           "score": 8,
           "explain_vi": "Field nào? Đổi thành gì? Đến khi nào? \"Good luck\" không phải là hướng dẫn chuyển đổi.",
           "better": "Heads-up: schedule_time is deprecated. Please use scheduledAt instead. Both work until March 1.",
-          "next": "end"
+          "next": "date"
         },
         {
           "text": "I'll keep it secret. If nobody notices, it's not a breaking change.",
@@ -84,10 +135,59 @@
       ]
     },
     {
+      "id": "date",
+      "npcLine": "nice 📢 the mobile team replied: 'March 1 is too soon, our release is March 10.' 😬 what now?",
+      "npcLine_vi": "hay 📢 team mobile trả lời: \"1/3 sớm quá, bản release của bọn mình là 10/3.\" 😬 giờ sao?",
+      "guide_vi": "Grace period = thời gian ân hạn / chuyển tiếp, khi cả cách cũ và cách mới đều còn chạy.",
+      "choices": [
+        {
+          "text": "No problem. Let's extend the grace period to March 31, so they have time after their release. I'll update the announcement and the API docs.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Linh hoạt gia hạn thời gian chuyển tiếp (grace period) và nhớ cập nhật cả thông báo lẫn tài liệu.",
+          "next": "end"
+        },
+        {
+          "text": "Could they tell me which screens use the old field? If it's only one or two, I can help them migrate before March 1.",
+          "score": 22,
+          "explain_vi": "Một hướng khác: tìm hiểu phạm vi ảnh hưởng và đề nghị giúp chuyển đổi. Rất có tinh thần đồng đội.",
+          "next": "help"
+        },
+        {
+          "text": "March 1 is the rule. Sorry.",
+          "score": 8,
+          "explain_vi": "Cứng nhắc. Mục đích của thời gian chuyển tiếp là để các team kịp chuyển, không phải để làm khó nhau.",
+          "better": "No problem. Let's extend the grace period to March 31, so they have time.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "npcLine": "omg they said yes 😭 it's just two screens. they're booking 30 min with you tomorrow. also they want the announcement to say who to ask",
+      "npcLine_vi": "trời ơi họ đồng ý rồi 😭 chỉ có hai màn hình thôi. họ đang đặt lịch 30 phút với bạn ngày mai. còn nữa, họ muốn thông báo ghi rõ hỏi ai",
+      "choices": [
+        {
+          "text": "Sure, I'll edit it: 'Questions about the migration? Ask me in #reports-api.' I'll also pin it, so new people can find it.",
+          "score": 25,
+          "explain_vi": "Cập nhật thông báo, ghi rõ kênh hỏi và ghim lại. Thông báo tốt luôn trả lời câu \"hỏi ai?\".",
+          "next": "end"
+        },
+        {
+          "text": "They can just DM me.",
+          "score": 10,
+          "explain_vi": "Được, nhưng câu trả lời nằm trong tin nhắn riêng thì người khác không thấy. Ghi vào thông báo công khai tốt hơn.",
+          "better": "I'll add 'Questions? Ask me in #reports-api' to the announcement and pin it.",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "perfect announcement ✨ the mobile team already said thanks. Kevin's tests are green again. he's a little disappointed tbh. he likes attention 🐛",
-      "npcLine_vi": "thông báo hoàn hảo ✨ team mobile cảm ơn rồi đó. test của Kevin xanh lại rồi. nói thật nó hơi thất vọng. nó thích được chú ý 🐛",
-      "guide_vi": "Thay đổi API: giữ tương thích ngược một thời gian, đánh dấu deprecated, và thông báo rõ ràng cho mọi team.",
+      "npcLine": "perfect ✨ the mobile team already said thanks. Kevin's tests are green again. he's a little disappointed tbh. he likes attention 🐛",
+      "npcLine_vi": "hoàn hảo ✨ team mobile cảm ơn rồi đó. test của Kevin xanh lại rồi. nói thật nó hơi thất vọng. nó thích được chú ý 🐛",
       "end": true
     }
   ]

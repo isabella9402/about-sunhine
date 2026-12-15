@@ -1,0 +1,86 @@
+{
+  "id": "s4-d16-hr-forms",
+  "stage": 4,
+  "day": 16,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Action needed: your promotion paperwork",
+  "title": "Promotion paperwork from HR",
+  "title_vi": "Giấy tờ thăng chức từ phòng HR",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [
+    "s4-d16-ownership"
+  ],
+  "vocab": [
+    "job-title",
+    "fill-out"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nCongratulations again on your promotion! There's a little paperwork: please fill out the new job title form, update your emergency contact, and sign the new laptop policy. All by Friday.\nBest regards,\nJin, HR Manager (handsome every day)",
+      "npcLine_vi": "Chào bạn,\nChúc mừng bạn lần nữa vì được thăng chức! Có chút giấy tờ: vui lòng điền mẫu chức danh mới, cập nhật người liên hệ khẩn cấp, và ký chính sách laptop mới. Tất cả trước thứ Sáu.\nTrân trọng,\nJin, Trưởng phòng Nhân sự (ngày nào cũng đẹp trai)",
+      "guide_vi": "Job title = chức danh. Paperwork = giấy tờ, thủ tục. Fill out a form = điền một mẫu đơn. Khi trả lời email có nhiều yêu cầu, hãy xác nhận từng việc.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nThanks for the reminder! I'll fill out the job title form and update my emergency contact today. One question: where can I find the new laptop policy?\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Xác nhận từng việc, có mốc thời gian, và hỏi đúng điều mình chưa biết. Jin thích những email như thế này.",
+          "next": "policy"
+        },
+        {
+          "text": "Hi Jin,\nOK, will do.\nBest regards",
+          "score": 10,
+          "explain_vi": "Lịch sự nhưng quá ngắn. Xác nhận cụ thể việc nào làm khi nào sẽ tốt hơn.",
+          "better": "Hi Jin,\nThanks! I'll fill out the forms today. Where can I find the laptop policy?\nBest regards",
+          "next": "policy"
+        },
+        {
+          "text": "Hi Jin,\nCan you fill out the forms for me? You know my details.\nBest regards",
+          "score": 2,
+          "explain_vi": "Jin biết thông tin của bạn. Jin cũng biết bạn đang lười.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "npcLine": "Hi,\nThe policy is in the HR portal, under \"Documents\". It's only 14 pages. Page 9 says you can't put stickers on your laptop. I was against that rule. Strongly.\nAlso, your emergency contact is still \"Mum (call only if very serious)\". Is that still correct?\nJin",
+      "npcLine_vi": "Chào bạn,\nChính sách nằm trong cổng HR, mục \"Documents\". Chỉ có 14 trang thôi. Trang 9 ghi là không được dán sticker lên laptop. Tôi đã phản đối quy định đó. Rất kịch liệt.\nCòn nữa, người liên hệ khẩn cấp của bạn vẫn là \"Mẹ (chỉ gọi khi rất nghiêm trọng)\". Vẫn đúng chứ?\nJin",
+      "choices": [
+        {
+          "text": "Hi Jin,\nThanks! I'll read it and sign it by Thursday. Yes, my emergency contact is still correct. I'll add her new phone number in the portal too.\nBest regards",
+          "score": 25,
+          "explain_vi": "Trả lời đủ cả hai câu hỏi, có hạn chót, gọn gàng.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nThanks, I found it. Actually, I'd like to change my emergency contact. I'll update it in the portal this afternoon and sign the policy too.\nBest regards",
+          "score": 22,
+          "explain_vi": "Cũng rất tốt: trả lời rõ và chủ động cập nhật thông tin.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nI'll read it someday.\nBest regards",
+          "score": 8,
+          "explain_vi": "\"Someday\" không phải là trước thứ Sáu. Hãy hứa một ngày cụ thể.",
+          "better": "Hi Jin,\nThanks! I'll read and sign it by Thursday.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nWonderful. All done before Friday. You're the first person this year. I'll tell Bank. He'll say \"good\". That's a big compliment from him.\nBest regards,\nJin",
+      "npcLine_vi": "Chào bạn,\nTuyệt vời. Xong hết trước thứ Sáu. Bạn là người đầu tiên trong năm nay đấy. Tôi sẽ kể với Bank. Anh ấy sẽ nói \"tốt\". Từ anh ấy thì đó là lời khen lớn.\nTrân trọng,\nJin",
+      "end": true
+    }
+  ]
+}

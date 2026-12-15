@@ -12,16 +12,71 @@
     "user-story",
     "story-point",
     "backlog",
-    "capacity"
+    "capacity",
+    "split-story"
   ],
   "xp": 35,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Welcome to your first sprint planning as a Fresher! Next story in the backlog: \"As a user, I want to reset my password by email.\" How many story points would you give it?",
-      "npcLine_vi": "Chào mừng đến buổi sprint planning đầu tiên với vai trò Fresher! Story tiếp theo trong backlog: \"Là người dùng, tôi muốn đặt lại mật khẩu qua email.\" Bạn cho nó bao nhiêu story point?",
-      "guide_vi": "Backlog = danh sách việc chờ làm. User story mô tả tính năng theo góc nhìn người dùng (\"As a user, I want...\"). Story point đo độ phức tạp, không phải số giờ. Khi ước lượng, hãy nêu con số kèm lý do.",
+      "npcLine": "Welcome to your first sprint planning as a Fresher! Next story in the backlog: \"As a user, I want to reset my password by email.\" Before we estimate: any questions about the story?",
+      "npcLine_vi": "Chào mừng buổi sprint planning đầu tiên của bạn với vai trò Fresher! User story tiếp theo trong backlog: \"Là người dùng, tôi muốn đặt lại mật khẩu qua email.\" Trước khi ước lượng: có câu hỏi gì về story này không?",
+      "guide_vi": "Hỏi làm rõ TRƯỚC khi ước lượng: hạn của link, ngôn ngữ email, giao diện... Hiểu đúng thì ước lượng mới đúng.",
+      "choices": [
+        {
+          "text": "Yes, two questions. Does the reset link expire, and do we send the email in English only?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Câu hỏi cụ thể, ảnh hưởng trực tiếp đến khối lượng công việc. Rất chuyên nghiệp!",
+          "next": "clarify"
+        },
+        {
+          "text": "No questions. Let's estimate.",
+          "score": 12,
+          "explain_vi": "Nhanh thì tốt, nhưng ước lượng khi chưa hiểu rõ yêu cầu rất dễ sai.",
+          "better": "Does the reset link expire, and do we send the email in English only?",
+          "next": "estimate"
+        },
+        {
+          "text": "What is a password?",
+          "score": 4,
+          "explain_vi": "Câu đùa này làm cả phòng im lặng. 😅 Hãy hỏi điều thật sự giúp ước lượng.",
+          "better": "Does the reset link expire, and do we send the email in English only?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "clarify",
+      "npcLine": "Great questions! The link expires after 30 minutes. Mara, the product owner, says English only for now. ...She also said \"maybe Japanese next month\". We'll ignore that today. Okay, everyone vote!",
+      "npcLine_vi": "Câu hỏi hay! Link hết hạn sau 30 phút. Mara, product owner, nói tạm thời chỉ tiếng Anh. ...Chị ấy cũng nói \"có thể thêm tiếng Nhật tháng sau\". Hôm nay ta bỏ qua chuyện đó. Được rồi, mọi người bỏ phiếu nào!",
+      "choices": [
+        {
+          "text": "Thanks! That helps. I'm ready to vote.",
+          "score": 20,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn và xác nhận đã sẵn sàng. Ngắn gọn, lịch sự.",
+          "next": "estimate"
+        },
+        {
+          "text": "Japanese? Then it's 100 points.",
+          "score": 6,
+          "explain_vi": "J-Hope vừa nói hôm nay bỏ qua tiếng Nhật rồi mà! 😅",
+          "better": "Thanks! That helps. I'm ready to vote.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "estimate",
+      "npcLine": "Everyone shows a card at the same time. Three, two, one... How many story points do you give it?",
+      "npcLine_vi": "Mọi người giơ thẻ cùng lúc. Ba, hai, một... Bạn cho story này bao nhiêu story point?",
+      "guide_vi": "Story point đo độ phức tạp, không phải số giờ. Nêu con số + lý do ngắn gọn.",
       "choices": [
         {
           "text": "I'd say 5 points. We need a new email template, a secure token and a reset page.",
@@ -29,61 +84,181 @@
           "rep": {
             "team": 2
           },
-          "explain_vi": "Đưa ra con số kèm lý do cụ thể: đây chính là cách team ước lượng. \"I'd say...\" = tôi nghĩ là..., lịch sự và tự tin.",
-          "next": "capacity"
+          "explain_vi": "Con số kèm lý do rõ ràng. Cả nhóm có thể thảo luận dựa trên đó.",
+          "next": "debate"
         },
         {
           "text": "Maybe 3? I'm not sure.",
           "score": 12,
-          "explain_vi": "Có con số nhưng thiếu lý do. Hãy giải thích vì sao để cả team cùng thảo luận.",
-          "better": "I'd say 3 points, because we can reuse the existing email service.",
-          "next": "capacity"
+          "explain_vi": "Không chắc cũng được, nhưng hãy giải thích bạn đã tính những phần nào.",
+          "better": "I'd say 5 points. We need a new email template, a secure token and a reset page.",
+          "next": "low"
         },
         {
           "text": "100 points. Passwords are scary.",
           "score": 4,
-          "explain_vi": "Vui đấy, nhưng ước lượng phải nghiêm túc và có căn cứ. 😄",
-          "better": "I'd say 5 points. We need an email template, a token and a reset page.",
+          "explain_vi": "Mật khẩu đáng sợ thật, nhưng 100 điểm thì cả sprint chỉ làm mỗi story này! 😱",
+          "better": "I'd say 5 points. We need a new email template, a secure token and a reset page.",
           "retry": true
         }
       ]
     },
     {
-      "id": "capacity",
-      "npcLine": "Nice reasoning! Team capacity this sprint is 30 points and we're already at 27. Can we still take it?",
-      "npcLine_vi": "Lập luận hay đấy! Capacity (năng lực) của team sprint này là 30 điểm và mình đã nhận 27 rồi. Mình còn nhận thêm được không?",
-      "guide_vi": "Capacity = tổng số điểm team làm được trong một sprint. 27 + 5 = 32 > 30. Một Fresher giỏi dám nói thật thay vì nhận quá sức.",
+      "id": "debate",
+      "npcLine": "Interesting! You showed 5, but Jungkook showed 8. He says the old token code is tricky. What do you say?",
+      "npcLine_vi": "Thú vị đấy! Bạn giơ 5, còn Jungkook giơ 8. Cậu ấy nói phần code token cũ rất khó nhằn. Bạn nói sao?",
+      "guide_vi": "Khi ước lượng chênh lệch, hãy lắng nghe lý do và đề xuất cách thống nhất. \"Spike\" = một việc nhỏ để tìm hiểu rủi ro trước.",
       "choices": [
         {
-          "text": "Not really. 27 plus 5 is 32, which is over our capacity. Can we move it to the next sprint?",
+          "text": "Good point, Jungkook. Let's agree on 8, or do a one-day spike on the token code first.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Dùng số liệu để nói \"không\" một cách lịch sự và đề xuất giải pháp. Tech Lead nào cũng thích câu trả lời này!",
-          "next": "end"
+          "explain_vi": "Tôn trọng người hiểu code hơn và đưa ra phương án giảm rủi ro. Đúng tinh thần planning!",
+          "next": "capacity"
         },
         {
-          "text": "Sure, we can just work on the weekend!",
-          "score": 6,
-          "explain_vi": "Nhận quá sức (overcommit) là sai lầm kinh điển. Làm thêm cuối tuần không phải kế hoạch tốt.",
-          "better": "It's over our capacity. Can we move it to the next sprint?",
-          "retry": true
+          "text": "Okay, 8. Jungkook is the expert.",
+          "score": 15,
+          "explain_vi": "Đồng ý thì nhanh, nhưng hãy cho thấy bạn hiểu vì sao (và đưa ra phương án nếu có).",
+          "better": "Good point, Jungkook. Let's agree on 8, or do a one-day spike on the token code first.",
+          "next": "capacity"
+        }
+      ]
+    },
+    {
+      "id": "low",
+      "npcLine": "Hmm, you showed 3 and Jungkook showed 8. That's a big gap! Can you explain your number?",
+      "npcLine_vi": "Hmm, bạn giơ 3 còn Jungkook giơ 8. Chênh nhau nhiều quá! Bạn giải thích con số của mình được không?",
+      "guide_vi": "Chênh lệch lớn là bình thường. Hãy thật thà và hỏi lại người kia để học hỏi.",
+      "choices": [
+        {
+          "text": "I only counted the reset page. I forgot the token part. Jungkook, what makes it tricky?",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thật thà nhận thiếu sót và hỏi lại để hiểu. Ai cũng quý người như vậy.",
+          "next": "capacity"
+        },
+        {
+          "text": "3 is fine. Trust me.",
+          "score": 8,
+          "explain_vi": "\"Trust me\" không phải lý do. Hãy giải thích hoặc hỏi lại.",
+          "better": "I only counted the reset page. Jungkook, what makes the token part tricky?",
+          "next": "capacity"
+        }
+      ]
+    },
+    {
+      "id": "capacity",
+      "npcLine": "Jungkook: \"The old token code has no tests. Kevin wrote it. Nobody has seen Kevin since 2019.\" Okay, the team agrees: 8 points. Now, team capacity is 30 points and we're already at 27. Can we still take it?",
+      "npcLine_vi": "Jungkook: \"Code token cũ không có test nào. Kevin viết đấy. Từ 2019 không ai thấy Kevin nữa.\" Được rồi, cả nhóm thống nhất: 8 điểm. Giờ, capacity của nhóm là 30 điểm và đã dùng 27. Ta còn nhận thêm được không?",
+      "guide_vi": "Capacity = sức chứa của sprint. Làm phép tính và đề xuất phương án thay vì hứa làm thêm giờ.",
+      "choices": [
+        {
+          "text": "Not really. 27 plus 8 is 35, which is over our capacity. Can we move it to the next sprint?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Tính đúng, nói thẳng, và đề xuất phương án. Sprint planning chuẩn!",
+          "next": "twist"
         },
         {
           "text": "Hmm, maybe we can split it into two smaller stories?",
           "score": 18,
-          "explain_vi": "Ý tưởng hay (split a story = chia nhỏ story)! Nhưng hãy nói rõ vấn đề capacity trước.",
-          "better": "27 plus 5 is over our capacity. Can we split it or move it to the next sprint?",
+          "explain_vi": "Ý hay! Nhưng hãy nói rõ con số trước: 27 + 8 = 35, vượt capacity.",
+          "better": "Not really. 27 plus 8 is 35, which is over our capacity. Can we split it or move it?",
+          "next": "split"
+        },
+        {
+          "text": "Sure, we can just work on the weekend!",
+          "score": 6,
+          "explain_vi": "Làm cuối tuần không phải kế hoạch. Đó là pizza và nước mắt. 🍕😭",
+          "better": "Not really. 27 plus 8 is 35, which is over our capacity.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Agreed. But wait... Mara just sent a message: \"Password reset is the top priority! Users call support every day!\" Hmm. Now what?",
+      "npcLine_vi": "Đồng ý. Nhưng khoan... Mara vừa nhắn: \"Đặt lại mật khẩu là ưu tiên số một! Ngày nào người dùng cũng gọi bộ phận hỗ trợ!\" Hmm. Giờ sao đây?",
+      "guide_vi": "Ưu tiên thay đổi: không nhồi thêm việc, mà đổi chỗ, đưa việc ít quan trọng hơn ra khỏi sprint.",
+      "choices": [
+        {
+          "text": "Then let's move a lower-priority story out of this sprint, so the reset story fits.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Giữ đúng capacity mà vẫn đáp ứng ưu tiên. Đây là cách tech lead suy nghĩ!",
+          "next": "swap"
+        },
+        {
+          "text": "Then we just work harder this sprint!",
+          "score": 10,
+          "explain_vi": "Làm chăm hơn không làm capacity to ra. Hãy đổi chỗ các story.",
+          "better": "Then let's move a lower-priority story out of this sprint, so the reset story fits.",
+          "next": "swap"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "npcLine": "Interesting! How would you split it?",
+      "npcLine_vi": "Thú vị! Bạn sẽ tách nó thế nào?",
+      "guide_vi": "Split a story = tách story thành các story nhỏ hơn, theo phần chức năng có thể giao riêng, mỗi phần vẫn có giá trị.",
+      "choices": [
+        {
+          "text": "Story one: send the reset email with a secure token. Story two: build the new reset page.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Mỗi story nhỏ hơn và vẫn có ý nghĩa riêng. Tách rất khéo!",
+          "next": "swap"
+        },
+        {
+          "text": "Half on Monday, half on Tuesday.",
+          "score": 8,
+          "explain_vi": "Tách theo ngày không phải tách story. Hãy tách theo chức năng.",
+          "better": "Story one: send the reset email with a secure token. Story two: build the new reset page.",
+          "next": "swap"
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "npcLine": "Okay! The dark mode story moves to the next sprint. Jimin is sad. He loves dark mode. 🌙 The reset story is in. Last question: who wants to own it?",
+      "npcLine_vi": "Được rồi! Story dark mode dời sang sprint sau. Jimin buồn lắm. Cậu ấy mê dark mode. 🌙 Story đặt lại mật khẩu được nhận. Câu hỏi cuối: ai muốn phụ trách nó?",
+      "guide_vi": "Chủ động nhận việc (ownership) và nói rõ bạn cần ai hỗ trợ.",
+      "choices": [
+        {
+          "text": "I'd like to take it, with Jungkook's help on the token part.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Chủ động nhận việc và biết nhờ đúng người. Fresher xịn!",
+          "next": "end"
+        },
+        {
+          "text": "Maybe someone else? I'm new.",
+          "score": 12,
+          "explain_vi": "Mới vào cũng có thể nhận việc, chỉ cần nói rõ bạn cần hỗ trợ.",
+          "better": "I'd like to take it, with Jungkook's help on the token part.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Exactly! Moving it to the next sprint. You know what? You just saved us from another weekend of pizza and tears. 🍕😭 Good job!",
-      "npcLine_vi": "Chính xác! Chuyển nó sang sprint sau. Biết gì không? Bạn vừa cứu cả team khỏi một cuối tuần pizza và nước mắt. 🍕😭 Làm tốt lắm!",
-      "guide_vi": "Nói \"không\" có căn cứ là kỹ năng quan trọng. \"move something to the next sprint\" = dời sang sprint sau.",
+      "npcLine": "Done! You just saved us from another weekend of pizza and tears. 🍕😭 And you own your first story. Welcome to the sprint, Fresher!",
+      "npcLine_vi": "Xong! Bạn vừa cứu cả nhóm khỏi thêm một cuối tuần pizza và nước mắt. 🍕😭 Và bạn đã nhận story đầu tiên. Chào mừng đến với sprint, Fresher!",
+      "guide_vi": "Sprint planning: hỏi làm rõ → ước lượng có lý do → kiểm tra capacity → nhận việc.",
       "end": true
     }
   ]

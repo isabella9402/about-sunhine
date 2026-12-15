@@ -1,0 +1,112 @@
+{
+  "id": "s3-d13-demo-summary",
+  "stage": 3,
+  "day": 13,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Bank would like a demo summary (40 seconds max)",
+  "title": "A demo summary for the CEO",
+  "title_vi": "Tóm tắt buổi demo cho CEO",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [
+    "s3-d13-demo"
+  ],
+  "vocab": [
+    "takeaway",
+    "brief"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nBank would like a summary of this morning's demo before 4 p.m. He reads emails in the elevator, so please keep it short. The elevator ride is 40 seconds. I timed it. Three times.\nKind regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank muốn có bản tóm tắt buổi demo sáng nay trước 4 giờ chiều. Anh ấy đọc email trong thang máy, nên vui lòng viết ngắn. Đi thang máy mất 40 giây. Mình đã bấm giờ. Ba lần.\nTrân trọng,\nCopter",
+      "guide_vi": "Takeaway = điều rút ra chính. Email cho sếp lớn: ngắn, gạch đầu dòng, kết quả chính trước, việc tiếp theo sau.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nThanks. Here's the summary:\n• The demo went well, and Mara liked the PDF export.\n• Key takeaway: the font needs to be bigger.\n• Mara asked for last year's data. We'll send an estimate by Thursday.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Hoàn hảo cho 40 giây: kết quả, điểm chính, và việc tiếp theo.",
+          "next": "happy"
+        },
+        {
+          "text": "Hi Copter,\nThe demo was fine. It's a long story. I'll tell him later.\nBest regards",
+          "score": 10,
+          "explain_vi": "Bank muốn đọc ngay, không phải nghe sau. Hãy tóm tắt 2–3 ý.",
+          "better": "Hi Copter,\n• The demo went well.\n• Key takeaway: the font needs to be bigger.\nBest regards",
+          "next": "happy"
+        },
+        {
+          "text": "Hi Copter,\nPlease see the attached 14 pages of meeting notes.\nBest regards",
+          "score": 3,
+          "explain_vi": "14 trang không đọc xong trong 40 giây được 😅",
+          "better": "Hi Copter,\nHere's a short summary: the demo went well, and the key takeaway is a bigger font.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "happy",
+      "npcLine": "Hi,\nThank you. Bank read it. Twice, because the elevator stopped on floor 3. He has one question: \"Is the client happy, yes or no?\"\nCopter",
+      "npcLine_vi": "Chào,\nCảm ơn bạn. Anh Bank đã đọc. Hai lần, vì thang máy dừng ở tầng 3. Anh ấy có một câu hỏi: \"Khách hàng có hài lòng không, có hay không?\"\nCopter",
+      "guide_vi": "Câu hỏi có/không: trả lời thẳng trước, rồi thêm một câu giải thích trung thực.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nMostly yes. Mara was happy with the feature, but she wants a few changes. We'll send her a clear plan this week.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Trả lời thẳng, trung thực, và có hành động tiếp theo.",
+          "next": "meet"
+        },
+        {
+          "text": "Hi Copter,\nYes, 100%.\nBest regards",
+          "score": 12,
+          "explain_vi": "Hơi phóng đại: Mara vẫn muốn thay đổi. Sếp cần bức tranh trung thực.",
+          "better": "Hi Copter,\nMostly yes. She was happy, but she wants a few changes.\nBest regards",
+          "next": "meet"
+        }
+      ]
+    },
+    {
+      "id": "meet",
+      "npcLine": "Hi,\nThank you. Bank would also like you to brief him in person tomorrow, for five minutes. 9:00 or 9:05? I double-checked both times. They are both real.\nCopter",
+      "npcLine_vi": "Chào,\nCảm ơn bạn. Anh Bank cũng muốn bạn báo cáo nhanh trực tiếp vào ngày mai, trong năm phút. 9:00 hay 9:05? Mình đã kiểm tra kỹ cả hai giờ. Cả hai đều có thật.\nCopter",
+      "guide_vi": "Brief (someone) = báo cáo ngắn gọn cho ai đó. Chọn giờ và nói bạn sẽ chuẩn bị gì.",
+      "choices": [
+        {
+          "text": "Hi Copter,\n9:00 works for me. I'll bring the latest version on my laptop.\nThanks",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Xác nhận nhanh và chuẩn bị cụ thể.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nCould we do 9:05? Our stand-up sometimes runs until 9:00.\nThanks",
+          "score": 20,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Chọn giờ phù hợp và giải thích lý do. Hoàn toàn ổn.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nConfirmed. I have written it in the calendar, in my notebook, and on a sticky note. If you see a fourth reminder, that's normal.\nKind regards,\nCopter",
+      "npcLine_vi": "Chào,\nĐã xác nhận. Mình đã ghi vào lịch, vào sổ tay, và lên một tờ giấy nhớ. Nếu bạn thấy lời nhắc thứ tư, đó là chuyện bình thường.\nTrân trọng,\nCopter",
+      "guide_vi": "Viết cho sếp lớn: ngắn, kết quả trước, trung thực, và có việc tiếp theo.",
+      "end": true
+    }
+  ]
+}

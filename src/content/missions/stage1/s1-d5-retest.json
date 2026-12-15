@@ -1,0 +1,103 @@
+{
+  "id": "s1-d5-retest",
+  "stage": 1,
+  "day": 5,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Help QA close the bug",
+  "title_vi": "Giúp QA đóng bug",
+  "npc": "v",
+  "location": "open_space",
+  "requires": [
+    "s1-d5-demo"
+  ],
+  "vocab": [
+    "retest",
+    "staging"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey! 👋 great demo! quick one: your fix is on staging now. what should I retest before I close BUG-202?",
+      "npcLine_vi": "chào! 👋 demo hay lắm! hỏi nhanh: bản sửa của bạn đã lên staging rồi. mình nên test lại những gì trước khi đóng BUG-202?",
+      "guide_vi": "Retest = kiểm thử lại sau khi sửa. Hãy nói cụ thể: trang nào, ngôn ngữ nào, thiết bị nào, chiều màn hình nào (portrait = dọc, landscape = ngang).",
+      "choices": [
+        {
+          "text": "thanks! please retest the login page in Vietnamese on iPhone and Android, in portrait and landscape",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cụ thể từng điều kiện test. QA rất thích nhận yêu cầu kiểu này.",
+          "next": "english"
+        },
+        {
+          "text": "just open the login page, it should be fine",
+          "score": 10,
+          "explain_vi": "\"It should be fine\" là câu QA sợ nhất. Hãy nói rõ cần test ở điều kiện nào.",
+          "better": "please retest the login page in Vietnamese on iPhone and Android",
+          "next": "kevin"
+        },
+        {
+          "text": "no need to retest, I tested it already",
+          "score": 3,
+          "explain_vi": "Developer tự test chưa đủ: QA cần kiểm tra độc lập trước khi đóng bug.",
+          "better": "please retest the login page in Vietnamese on iPhone and Android",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "kevin",
+      "npcLine": "\"should be fine\" is exactly what Kevin wants you to say 😈 which devices? which language?",
+      "npcLine_vi": "\"chắc là ổn\" chính là câu Kevin muốn bạn nói đấy 😈 thiết bị nào? ngôn ngữ nào?",
+      "guide_vi": "V hỏi cụ thể. Hãy liệt kê điều kiện test.",
+      "choices": [
+        {
+          "text": "you're right. iPhone and Android, in Vietnamese, portrait and landscape",
+          "score": 22,
+          "explain_vi": "Nhận ra và trả lời đầy đủ.",
+          "next": "english"
+        },
+        {
+          "text": "all of them?",
+          "score": 10,
+          "explain_vi": "Quá mơ hồ. Hãy nói rõ thiết bị và ngôn ngữ cần test.",
+          "better": "iPhone and Android, in Vietnamese, portrait and landscape",
+          "next": "english"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "npcLine": "got it. should I also check English? sometimes when we fix one language, another one breaks 🫠",
+      "npcLine_vi": "rõ rồi. mình có nên kiểm tra cả tiếng Anh không? đôi khi sửa ngôn ngữ này thì ngôn ngữ khác lại hỏng 🫠",
+      "guide_vi": "Khi sửa lỗi, nên kiểm tra cả những chỗ có thể bị ảnh hưởng theo (regression). Đồng ý kiểm tra thêm tiếng Anh.",
+      "choices": [
+        {
+          "text": "good point. yes, please check English too, just to be safe",
+          "score": 25,
+          "explain_vi": "Đồng ý và cảm ơn ý hay. \"just to be safe\" = cho chắc ăn.",
+          "next": "end"
+        },
+        {
+          "text": "no, English was fine before",
+          "score": 10,
+          "explain_vi": "Trước đó ổn không có nghĩa là bây giờ vẫn ổn. Kiểm tra thêm cho chắc.",
+          "better": "good point. yes, please check English too, just to be safe",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "ok! retesting now... all green ✅ BUG-202 is closed. Kevin is gone. goodbye, Kevin 🪦",
+      "npcLine_vi": "ok! đang test lại... xanh hết ✅ BUG-202 đã đóng. Kevin đi rồi. tạm biệt Kevin 🪦",
+      "guide_vi": "Retest = kiểm thử lại. Hướng dẫn retest càng cụ thể, bug càng được đóng nhanh.",
+      "end": true
+    }
+  ]
+}

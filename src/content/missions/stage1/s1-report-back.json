@@ -8,10 +8,6 @@
   "title_vi": "Báo cáo lại với mentor",
   "npc": "rm",
   "location": "open_space",
-  "requires": [
-    "s1-hr-laptop",
-    "s1-it-vpn"
-  ],
   "vocab": [
     "status-update",
     "daily-stand-up"
@@ -32,14 +28,14 @@
             "team": 3
           },
           "explain_vi": "Một status update mẫu: nói rõ đã làm gì (thì quá khứ: picked up, helped) và trạng thái hiện tại (Everything's working now).",
-          "next": "end"
+          "next": "problems"
         },
         {
           "text": "Yes, all done.",
           "score": 10,
           "explain_vi": "Đúng nhưng thiếu chi tiết. Một status update tốt cho người nghe biết cụ thể bạn đã làm gì.",
           "better": "Yes! I picked up my laptop from HR, and Suga helped me set up the VPN.",
-          "next": "end"
+          "next": "problems"
         },
         {
           "text": "Yes, I pick up laptop and Suga help me VPN.",
@@ -51,9 +47,135 @@
       ]
     },
     {
+      "id": "problems",
+      "npcLine": "Nice one! Any problems along the way? Be honest. On my first day I locked myself out of my own account. Three times.",
+      "npcLine_vi": "Tốt lắm! Có gặp vấn đề gì không? Nói thật nhé. Ngày đầu tiên của mình, mình tự khóa tài khoản của chính mình. Ba lần.",
+      "guide_vi": "Trong status update, nói cả vấn đề đã gặp và cách giải quyết. Hôm nay VPN đã báo lỗi vì bạn dùng Wi-Fi khách, Suga đã giúp sửa.",
+      "choices": [
+        {
+          "text": "Just one. The VPN showed an error, but Suga helped me fix it. I was on the guest Wi-Fi.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Trung thực, nói rõ vấn đề, cách xử lý và nguyên nhân. Đây là status update rất chuyên nghiệp.",
+          "next": "wifi"
+        },
+        {
+          "text": "No problems. Everything went smoothly.",
+          "score": 12,
+          "explain_vi": "Thực tế bạn đã gặp lỗi VPN. Kể cả vấn đề đã xử lý xong cũng nên nhắc, để team biết và tránh lặp lại.",
+          "better": "Just one. The VPN showed an error, but Suga helped me fix it.",
+          "next": "smooth"
+        },
+        {
+          "text": "Problems? Suga was sleeping.",
+          "score": 3,
+          "rep": {
+            "team": -1
+          },
+          "explain_vi": "Nói xấu đồng nghiệp trong buổi báo cáo không hay chút nào (dù có thể đúng 😅). Hãy tập trung vào công việc.",
+          "better": "Just one. The VPN showed an error, but Suga helped me fix it.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "wifi",
+      "npcLine": "Ha, the guest Wi-Fi trap! Everyone falls into it. Good job asking for help early. That's a real skill.",
+      "npcLine_vi": "Haha, cái bẫy Wi-Fi khách! Ai cũng dính. Làm tốt lắm khi hỏi nhờ sớm. Đó là một kỹ năng thật sự.",
+      "guide_vi": "RM khen bạn biết hỏi sớm. Đáp lại một cách khiêm tốn, có thể kể thêm một chi tiết.",
+      "choices": [
+        {
+          "text": "Thanks! I sent Suga a screenshot, so it was quick.",
+          "score": 22,
+          "explain_vi": "Đáp lại lời khen kèm chi tiết cụ thể. Gửi screenshot giúp sửa lỗi nhanh hơn.",
+          "next": "plan"
+        },
+        {
+          "text": "Thanks! I almost didn't ask. I didn't want to wake him up.",
+          "score": 22,
+          "explain_vi": "Hài hước và thật thà. Sau \"didn't\" dùng động từ nguyên mẫu: \"didn't want\".",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "smooth",
+      "npcLine": "Smooth? Really? Suga told me about a little VPN error... It's okay! Problems are normal. Just tell me about them, okay?",
+      "npcLine_vi": "Suôn sẻ á? Thật không? Suga có kể với mình về một lỗi VPN nhỏ... Không sao! Gặp vấn đề là bình thường. Cứ kể cho mình nghe, được chứ?",
+      "guide_vi": "RM biết chuyện lỗi VPN rồi. Hãy thừa nhận nhẹ nhàng và rút kinh nghiệm.",
+      "choices": [
+        {
+          "text": "You're right, sorry. There was a VPN error, but we fixed it.",
+          "score": 22,
+          "explain_vi": "Thừa nhận nhanh, gọn và nói rõ kết quả. Rất chuyên nghiệp.",
+          "next": "plan"
+        },
+        {
+          "text": "Okay, next time I'll tell you everything.",
+          "score": 20,
+          "explain_vi": "Rút kinh nghiệm rõ ràng. Tốt!",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "Okay, one more thing. Tomorrow at nine thirty we have our daily stand-up. Do you know what you'll say?",
+      "npcLine_vi": "Ok, thêm một việc. Sáng mai lúc 9 giờ 30 có buổi daily stand-up. Bạn biết mình sẽ nói gì chưa?",
+      "guide_vi": "Daily stand-up = họp nhanh mỗi sáng. Mỗi người nói 3 ý: hôm qua làm gì, hôm nay làm gì, có vướng mắc (blocker) không.",
+      "choices": [
+        {
+          "text": "I'll say what I did today, what I'll do tomorrow, and if I have any blockers.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Chính xác ba ý của stand-up. Bạn đã sẵn sàng!",
+          "next": "end"
+        },
+        {
+          "text": "Not really. What should I say?",
+          "score": 15,
+          "explain_vi": "Hỏi lại là tốt, nhưng bạn có thể đoán trước: stand-up luôn có 3 ý quen thuộc.",
+          "better": "I'll say what I did, what I'll do next, and if I have any blockers.",
+          "next": "explain"
+        },
+        {
+          "text": "I'll tell everyone my life story.",
+          "score": 3,
+          "explain_vi": "Stand-up chỉ khoảng 15 phút cho cả team. Kể chuyện đời thì J-Hope sẽ khóc mất. 😅",
+          "better": "I'll say what I did, what I'll do next, and if I have any blockers.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "npcLine": "Three things: what you did yesterday, what you'll do today, and any blockers. Short and simple. J-Hope hates long stand-ups. And long meetings. And Mondays.",
+      "npcLine_vi": "Ba ý: hôm qua làm gì, hôm nay làm gì, và có vướng mắc gì không. Ngắn gọn thôi. J-Hope ghét stand-up dài. Và họp dài. Và thứ Hai.",
+      "guide_vi": "Hãy nhắc lại 3 ý để xác nhận bạn đã hiểu.",
+      "choices": [
+        {
+          "text": "Got it: yesterday, today and blockers. Short and simple.",
+          "score": 22,
+          "explain_vi": "Nhắc lại ngắn gọn để xác nhận. Tuyệt!",
+          "next": "end"
+        },
+        {
+          "text": "Okay.",
+          "score": 10,
+          "explain_vi": "Đúng nhưng quá ngắn. Nhắc lại 3 ý giúp bạn nhớ lâu hơn.",
+          "better": "Got it: yesterday, today and blockers.",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Nice one! Tomorrow you'll join your first daily stand-up. See you at 9 a.m. sharp!",
-      "npcLine_vi": "Làm tốt lắm! Mai bạn sẽ dự buổi daily stand-up đầu tiên. Hẹn 9 giờ sáng đúng giờ nhé!",
+      "npcLine": "Perfect. Then go home and rest. See you at nine thirty sharp! And bring coffee. Not for you. For Suga.",
+      "npcLine_vi": "Tuyệt. Vậy về nhà nghỉ ngơi đi. Hẹn 9 giờ 30 đúng giờ nhé! Và mang theo cà phê. Không phải cho bạn. Cho Suga.",
       "guide_vi": "Bạn đã hoàn thành ngày làm việc đầu tiên! \"Daily stand-up\" là buổi họp nhanh mỗi sáng, ai cũng đứng nói ngắn gọn.",
       "end": true
     }

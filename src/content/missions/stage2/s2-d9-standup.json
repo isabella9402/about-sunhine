@@ -1,0 +1,129 @@
+{
+  "id": "s2-d9-standup",
+  "stage": 2,
+  "day": 9,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Daily stand-up: prepare for the client call",
+  "title_vi": "Daily stand-up: chuẩn bị cho cuộc gọi khách hàng",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "rehearse",
+    "talking-points"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning! Big day: client call at 2 p.m. 📞 Jimin just gave his update: the reset page design is finished. ✨ Your turn!",
+      "npcLine_vi": "Chào buổi sáng! Hôm nay quan trọng đây: 2 giờ chiều gọi với khách hàng. 📞 Jimin vừa cập nhật: thiết kế trang reset đã xong. ✨ Tới lượt bạn!",
+      "guide_vi": "Nhắc lại việc hôm qua, việc hôm nay (chuẩn bị cho cuộc gọi), và vướng mắc nếu có.",
+      "choices": [
+        {
+          "text": "Yesterday I helped with the incident and posted the status update. Today I'll prepare questions for the client call. No blockers.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Rõ ràng, đủ ý, và cho thấy bạn chuẩn bị trước. Tuyệt!",
+          "next": "prep"
+        },
+        {
+          "text": "Yesterday was the incident. Today is the client call. I'm nervous.",
+          "score": 14,
+          "explain_vi": "Thật thà là tốt, nhưng chưa nói bạn đã làm gì và sẽ làm gì.",
+          "better": "Yesterday I helped with the incident. Today I'll prepare questions for the client call.",
+          "next": "nervous"
+        },
+        {
+          "text": "Same as always. Nothing new.",
+          "score": 5,
+          "explain_vi": "Hôm qua vừa có sự cố lớn mà \"nothing new\"? 😅 Hãy cập nhật cụ thể.",
+          "better": "Yesterday I helped with the incident. Today I'll prepare questions for the client call.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "nervous",
+      "npcLine": "Totally normal! Everyone is nervous before their first client call. Even RM. Especially RM. What could help you feel ready?",
+      "npcLine_vi": "Hoàn toàn bình thường! Ai cũng hồi hộp trước cuộc gọi khách hàng đầu tiên. Kể cả RM. Nhất là RM. Điều gì giúp bạn thấy sẵn sàng hơn?",
+      "guide_vi": "Rehearse = tập dượt trước buổi thật.",
+      "choices": [
+        {
+          "text": "Maybe I can rehearse my questions with RM before the call?",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Biến lo lắng thành hành động cụ thể. Rất trưởng thành.",
+          "next": "blocker"
+        },
+        {
+          "text": "Maybe I can skip the call?",
+          "score": 6,
+          "explain_vi": "Trốn thì không bao giờ hết sợ. Hãy đề xuất tập dượt trước.",
+          "better": "Maybe I can rehearse my questions with RM before the call?",
+          "next": "blocker"
+        }
+      ]
+    },
+    {
+      "id": "prep",
+      "npcLine": "Love it. RM suggests a 15-minute dry run at 1 p.m., so you can rehearse your talking points. Can you join?",
+      "npcLine_vi": "Tuyệt. RM đề xuất tập dượt 15 phút lúc 1 giờ chiều, để bạn luyện các ý chính sẽ nói. Bạn tham gia được không?",
+      "guide_vi": "\"Talking points\" = các ý chính bạn định nói trong cuộc họp.",
+      "choices": [
+        {
+          "text": "Yes, 1 p.m. works for me. I'll bring my talking points and questions.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Xác nhận nhanh và chuẩn bị chu đáo.",
+          "next": "blocker"
+        },
+        {
+          "text": "Do I have to?",
+          "score": 6,
+          "explain_vi": "Nghe như bị ép buộc. Tập dượt là cơ hội tốt cho bạn đấy!",
+          "better": "Yes, 1 p.m. works for me. I'll bring my talking points and questions.",
+          "next": "blocker"
+        }
+      ]
+    },
+    {
+      "id": "blocker",
+      "npcLine": "Great. Oh, Jungkook just raised a blocker: \"The staging server is slow today. The demo for the client might be slow too.\" Hmm. Any ideas?",
+      "npcLine_vi": "Tuyệt. Ồ, Jungkook vừa nêu một vướng mắc: \"Server staging hôm nay chậm. Bản demo cho khách có thể cũng chậm.\" Hmm. Có ý gì không?",
+      "guide_vi": "Luôn có phương án dự phòng (backup) cho demo trước khách hàng.",
+      "choices": [
+        {
+          "text": "Could we record a short video of the demo as a backup, in case staging is slow?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Phương án dự phòng thông minh, ít tốn công. J-Hope vỗ tay!",
+          "next": "end"
+        },
+        {
+          "text": "Let's hope it's fast.",
+          "score": 10,
+          "explain_vi": "Hy vọng là chiến lược của J-Hope, nhưng không phải của demo. 😄 Hãy có phương án dự phòng.",
+          "better": "Could we record a short video of the demo as a backup, in case staging is slow?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hope is my strategy, but a backup is even better. 😄 Okay team, see you at 2. And nobody touches the meeting room TV. Looking at you, RM.",
+      "npcLine_vi": "Hy vọng là chiến lược của mình, nhưng có phương án dự phòng còn tốt hơn. 😄 Được rồi cả đội, gặp lại lúc 2 giờ. Và không ai được đụng vào TV phòng họp. Nói anh đấy, RM.",
+      "guide_vi": "Trước cuộc họp quan trọng: chuẩn bị talking points, tập dượt (dry run), và có phương án dự phòng.",
+      "end": true
+    }
+  ]
+}

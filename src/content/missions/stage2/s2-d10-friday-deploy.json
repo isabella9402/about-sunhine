@@ -1,0 +1,107 @@
+{
+  "id": "s2-d10-friday-deploy",
+  "stage": 2,
+  "day": 10,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Say no to a Friday deploy",
+  "title_vi": "Từ chối deploy chiều thứ Sáu",
+  "npc": "jungkook",
+  "location": "open_space",
+  "requires": [
+    "s2-d10-retro"
+  ],
+  "vocab": [
+    "release-window"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey!! it's Friday, 4:30 p.m. my new caching code is ready 🚀 can you approve my PR so i can deploy before the weekend? it's only 400 lines.",
+      "npcLine_vi": "này!! thứ Sáu rồi, 4:30 chiều. code caching mới của tôi xong rồi 🚀 bạn approve PR giúp để tôi deploy trước cuối tuần nhé? chỉ 400 dòng thôi.",
+      "guide_vi": "Deploy chiều thứ Sáu là rủi ro: nếu hỏng, không ai ở lại sửa. Từ chối lịch sự và đề xuất thời điểm khác.",
+      "choices": [
+        {
+          "text": "I'd love to help, but deploying at 4:30 on Friday is risky. Can we deploy on Monday morning instead?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Lịch sự, nêu rủi ro, đưa phương án. Cuối tuần của cả team được cứu!",
+          "next": "window"
+        },
+        {
+          "text": "Sure, but did anyone test it?",
+          "score": 12,
+          "explain_vi": "Hỏi về test là tốt, nhưng vấn đề lớn hơn là thời điểm deploy.",
+          "better": "I'd love to help, but deploying at 4:30 on Friday is risky. Can we deploy on Monday morning instead?",
+          "next": "test"
+        },
+        {
+          "text": "LGTM! Deploy it! 🚀",
+          "score": 3,
+          "explain_vi": "400 dòng, chưa đọc, chiều thứ Sáu... Daniel vừa ngất xỉu. 😱",
+          "better": "I'd love to help, but deploying at 4:30 on Friday is risky.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "npcLine": "test? 😅 well... it works on my laptop. my laptop is very fast.",
+      "npcLine_vi": "test á? 😅 thì... nó chạy trên laptop của tôi. laptop tôi nhanh lắm.",
+      "choices": [
+        {
+          "text": "Then let's wait. V can test it on staging, and we can deploy on Monday morning.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Bình tĩnh đưa ra quy trình đúng. Jungkook không cãi được.",
+          "next": "window"
+        },
+        {
+          "text": "Okay, your laptop is fast. Let's go.",
+          "score": 6,
+          "explain_vi": "\"Chạy trên máy tôi\" không phải là test! 😅",
+          "better": "Then let's wait. V can test it on staging, and we can deploy on Monday morning.",
+          "next": "window"
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "npcLine": "hmm. Daniel just wrote in the channel: \"our release window is Monday to Thursday, 10 to 3. no Friday deploys. it's not DNS, it's policy.\" 😭 so what now?",
+      "npcLine_vi": "hmm. Daniel vừa viết trong kênh: \"khung giờ release của mình là thứ Hai tới thứ Năm, 10 giờ tới 3 giờ. không deploy thứ Sáu. không phải DNS, là quy định.\" 😭 giờ sao đây?",
+      "guide_vi": "\"Release window\" = khung thời gian được phép đưa code lên production.",
+      "choices": [
+        {
+          "text": "Let's ask V to test it on staging today, and deploy in Monday's release window. I can review the PR this afternoon.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Một kế hoạch rõ ràng, đúng quy định, và bạn vẫn giúp Jungkook. Đồng đội tuyệt vời!",
+          "next": "end"
+        },
+        {
+          "text": "Let's ask Daniel nicely for an exception.",
+          "score": 10,
+          "explain_vi": "Quy định có lý do của nó. Hãy lên kế hoạch cho thứ Hai.",
+          "better": "Let's ask V to test it on staging today, and deploy in Monday's release window.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "okay okay 🙃 Monday at 10. V is testing it now and already found a bug. he named it \"Weekend\". ...i'm glad it's not in production. thanks for saving my weekend 😅",
+      "npcLine_vi": "thôi được thôi được 🙃 10 giờ thứ Hai. V đang test và đã tìm ra một bug. cậu ấy đặt tên nó là \"Weekend\". ...may mà nó chưa lên production. cảm ơn đã cứu cuối tuần của tôi 😅",
+      "guide_vi": "Không deploy chiều thứ Sáu: test trên staging, deploy trong release window.",
+      "end": true
+    }
+  ]
+}

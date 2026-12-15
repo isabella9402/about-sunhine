@@ -1,0 +1,104 @@
+{
+  "id": "s2-d9-reboot",
+  "stage": 2,
+  "day": 9,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Reboot for security updates",
+  "title_vi": "Khởi động lại máy để cập nhật bảo mật",
+  "npc": "daniel",
+  "location": "open_space",
+  "vocab": [
+    "reboot"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hey. Your laptop missed 3 security updates. It needs a reboot tonight. It's not DNS. It's you. 🙂 Can you reboot before you go home?",
+      "npcLine_vi": "Này. Laptop của bạn bỏ lỡ 3 bản cập nhật bảo mật. Tối nay nó cần khởi động lại. Không phải do DNS. Do bạn. 🙂 Bạn khởi động lại trước khi về được không?",
+      "guide_vi": "Reboot = khởi động lại máy. Xác nhận và hỏi thêm thông tin cần thiết (mất bao lâu).",
+      "choices": [
+        {
+          "text": "Sure, I'll save my work and reboot before I leave. How long does it usually take?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Hợp tác ngay và hỏi thông tin để chuẩn bị. Daniel hài lòng.",
+          "next": "long"
+        },
+        {
+          "text": "Can I do it next week?",
+          "score": 10,
+          "explain_vi": "Bản cập nhật bảo mật thì không nên chờ.",
+          "better": "Sure, I'll save my work and reboot before I leave.",
+          "next": "why"
+        },
+        {
+          "text": "My laptop is fine. Updates are for other people.",
+          "score": 3,
+          "explain_vi": "Câu nói nổi tiếng trước mỗi vụ bị hack. 🔓",
+          "better": "Sure, I'll save my work and reboot before I leave.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "npcLine": "Next week? One of these updates fixes a big security hole. Hackers don't wait until next week. 🔓",
+      "npcLine_vi": "Tuần sau á? Một trong các bản cập nhật này vá một lỗ hổng bảo mật lớn. Hacker không chờ tới tuần sau đâu. 🔓",
+      "choices": [
+        {
+          "text": "Fair point. I'll reboot tonight before I go home.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nghe lý do và đồng ý ngay. Tốt.",
+          "next": "long"
+        },
+        {
+          "text": "Okay, maybe tomorrow.",
+          "score": 8,
+          "explain_vi": "\"Maybe\" và \"tomorrow\" là hai từ Daniel ghét nhất.",
+          "better": "Fair point. I'll reboot tonight before I go home.",
+          "next": "long"
+        }
+      ]
+    },
+    {
+      "id": "long",
+      "npcLine": "About 20 minutes. Don't close the lid in the middle, or I'll have to fix it by hand. And I'll be sad. What will you do while it updates?",
+      "npcLine_vi": "Khoảng 20 phút. Đừng gập máy giữa chừng, không thì tôi phải sửa bằng tay. Và tôi sẽ buồn. Bạn sẽ làm gì trong lúc máy cập nhật?",
+      "guide_vi": "Chuẩn bị chu đáo: cắm sạc, lưu bài, và dùng thời gian chờ hợp lý.",
+      "choices": [
+        {
+          "text": "I'll plug in the charger, start the update, and write my notes for tomorrow on paper.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cắm sạc, không gập máy, và tận dụng thời gian. Người dùng mẫu mực!",
+          "next": "end"
+        },
+        {
+          "text": "I'll close the lid and go home.",
+          "score": 6,
+          "explain_vi": "Daniel vừa nói đừng gập máy mà! 😱",
+          "better": "I'll plug in the charger, start the update, and write my notes for tomorrow on paper.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect. A charger and a plan. You're my favorite user this week. ...The list is short. Most people press \"Remind me tomorrow\" for 6 months.",
+      "npcLine_vi": "Hoàn hảo. Có sạc và có kế hoạch. Bạn là người dùng tôi thích nhất tuần này. ...Danh sách ngắn lắm. Hầu hết mọi người bấm \"Nhắc tôi ngày mai\" suốt 6 tháng.",
+      "guide_vi": "Cập nhật bảo mật: làm ngay, không trì hoãn. Reboot = khởi động lại.",
+      "end": true
+    }
+  ]
+}

@@ -12,7 +12,8 @@
     "regression",
     "severity",
     "go-no-go",
-    "hotfix"
+    "hotfix",
+    "judgment-call"
   ],
   "xp": 40,
   "start": "start",
@@ -20,8 +21,8 @@
     {
       "id": "start",
       "npcLine": "Good morning! I have good news and bad news. Good news: I found a bug! Bad news: it's a regression. The \"Remember me\" checkbox worked last week, and now it doesn't. The release is in two hours. What do we do?",
-      "npcLine_vi": "Chào buổi sáng! Mình có tin tốt và tin xấu. Tin tốt: mình tìm thấy một bug! Tin xấu: đó là lỗi hồi quy. Ô \"Ghi nhớ tôi\" tuần trước còn chạy, giờ thì hết. Hai tiếng nữa là release. Mình làm gì đây?",
-      "guide_vi": "Regression = tính năng cũ đang chạy tốt bỗng bị hỏng. Trước khi quyết định go/no-go, hãy đánh giá severity (mức độ nghiêm trọng): ảnh hưởng bao nhiêu người, có cách tạm thời không, có mất dữ liệu không.",
+      "npcLine_vi": "Chào buổi sáng! Mình có tin tốt và tin xấu. Tin tốt: mình tìm ra một bug! Tin xấu: đó là regression (lỗi tái phát). Ô \"Remember me\" tuần trước còn chạy, giờ thì không. Hai tiếng nữa là release. Mình làm gì đây?",
+      "guide_vi": "Regression = tính năng từng chạy nay bị hỏng. Severity = mức độ nghiêm trọng. Đừng vội quyết: hãy thu thập dữ liệu trước. Có hai hướng tốt để bắt đầu.",
       "choices": [
         {
           "text": "Let's check the severity first. How many users does it affect, and is there a workaround? Then we can make the go/no-go decision with J-Hope.",
@@ -29,30 +30,70 @@
           "rep": {
             "team": 2
           },
-          "explain_vi": "Bình tĩnh, hỏi đúng câu hỏi để đánh giá rủi ro, và đưa Tech Lead vào quyết định. Rất chuyên nghiệp.",
-          "next": "decide"
+          "explain_vi": "Chuyên nghiệp: đánh giá mức độ nghiêm trọng bằng dữ liệu trước khi quyết định.",
+          "next": "data"
+        },
+        {
+          "text": "First, let's find what changed. Which commit broke it? If it's a small change, we could revert it before the release.",
+          "score": 20,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Hướng tốt: tìm nguyên nhân và cân nhắc revert. Nhưng hãy xem revert có ảnh hưởng gì khác không.",
+          "next": "revert"
         },
         {
           "text": "Let's release anyway. It's just a checkbox.",
           "score": 8,
-          "explain_vi": "Có thể đúng, nhưng bạn đang quyết định khi chưa có dữ liệu. Đánh giá mức độ nghiêm trọng trước đã.",
-          "better": "Let's check the severity first: how many users does it affect?",
-          "next": "decide"
+          "explain_vi": "Quyết định khi chưa có dữ liệu là rủi ro. Có thể nó ảnh hưởng nhiều hơn bạn nghĩ.",
+          "better": "Let's check the severity first: how many users, and is there a workaround?",
+          "next": "data"
         },
         {
           "text": "Can we pretend you didn't find it?",
           "score": 3,
-          "explain_vi": "Tomás không bao giờ quên một con bug. Không bao giờ. 🐛 Phải đối mặt với nó thôi.",
+          "explain_vi": "Giấu bug không bao giờ là lựa chọn! Người dùng sẽ tìm ra nó.",
           "better": "Let's check the severity first, then decide with J-Hope.",
           "retry": true
         }
       ]
     },
     {
-      "id": "decide",
-      "npcLine": "Smart! Here's the data: it affects everyone, but users can still log in. They just have to type their password every time. Annoying, not dangerous. Your call: go or no-go?",
-      "npcLine_vi": "Thông minh! Đây là dữ liệu: nó ảnh hưởng tất cả mọi người, nhưng người dùng vẫn đăng nhập được. Chỉ là phải gõ mật khẩu mỗi lần. Phiền, chứ không nguy hiểm. Bạn quyết: phát hành hay không?",
-      "guide_vi": "Dùng ngôn ngữ rủi ro rõ ràng: \"The risk is low/high because...\". Nếu phát hành với lỗi đã biết, hãy ghi nó là known issue và lên kế hoạch hotfix (bản vá nhanh).",
+      "id": "revert",
+      "npcLine": "I checked! It was a commit from yesterday... by you. Surprise! 🎉 The revert is easy, but the same commit also fixes the checkout bug. Revert one, lose both.",
+      "npcLine_vi": "Mình kiểm tra rồi! Đó là một commit hôm qua... của bạn. Bất ngờ chưa! 🎉 Revert thì dễ, nhưng chính commit đó cũng sửa bug ở trang thanh toán. Revert một, mất cả hai.",
+      "guide_vi": "Khi lỗi là của mình: nhận ngắn gọn, không bào chữa, rồi tập trung vào quyết định tiếp theo.",
+      "choices": [
+        {
+          "text": "Oops, sorry about that. Then reverting isn't a good idea, because the checkout fix is more important. Let's check how bad the checkbox bug really is.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận lỗi gọn gàng, cân nhắc đúng, và quay lại đánh giá mức độ nghiêm trọng.",
+          "next": "data"
+        },
+        {
+          "text": "Let's revert it anyway. The checkout bug can wait.",
+          "score": 10,
+          "explain_vi": "Revert sẽ đưa bug thanh toán quay lại, có thể nặng hơn bug checkbox.",
+          "better": "Then reverting isn't a good idea. Let's check how bad the checkbox bug is.",
+          "next": "data"
+        },
+        {
+          "text": "That commit was definitely Jimin's.",
+          "score": 3,
+          "explain_vi": "Git ghi tên mọi người đấy 😅 Đổ lỗi không giúp gì.",
+          "better": "Oops, sorry about that. Let's check how bad the bug is.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "npcLine": "Here's the data: it affects everyone, but users can still log in. They just have to type their password every time. Annoying, not dangerous. It's a judgment call. Your call: go or no-go?",
+      "npcLine_vi": "Đây là dữ liệu: nó ảnh hưởng tất cả mọi người, nhưng người dùng vẫn đăng nhập được. Họ chỉ phải gõ mật khẩu mỗi lần. Phiền, nhưng không nguy hiểm. Đây là quyết định cần cân nhắc. Bạn quyết: go hay no-go?",
+      "guide_vi": "Judgment call = quyết định dựa trên cân nhắc, không có đáp án tuyệt đối. Nêu quyết định + lý do + kế hoạch xử lý (known issue, hotfix).",
       "choices": [
         {
           "text": "I'd say go. The risk is low: nobody loses data, and users can still log in. Let's list it as a known issue in the release notes and ship a hotfix tomorrow morning.",
@@ -61,30 +102,85 @@
             "team": 2,
             "boss": 1
           },
-          "explain_vi": "Quyết định rõ ràng, giải thích rủi ro bằng dữ kiện, và có kế hoạch tiếp theo. Đúng chất một developer đáng tin cậy.",
-          "next": "end"
+          "explain_vi": "Hoàn hảo: quyết định rõ ràng, lý do dựa trên rủi ro, và có kế hoạch xử lý.",
+          "next": "jhope"
         },
         {
           "text": "No-go. We should never release with any bugs.",
           "score": 12,
-          "explain_vi": "Cẩn thận là tốt, nhưng phần mềm không bao giờ có 0 bug. Hãy cân nhắc rủi ro thực tế: lỗi này phiền nhưng không nguy hiểm.",
-          "better": "The risk is low, so I'd say go, with a hotfix tomorrow morning.",
-          "next": "end"
+          "explain_vi": "Cẩn thận là tốt, nhưng không phần mềm nào hết bug. Hãy cân nhắc cái giá của việc dời release.",
+          "better": "Go: the risk is low and there's a workaround. We'll list it as a known issue and ship a hotfix.",
+          "next": "nogo"
         },
         {
           "text": "Go, and let's not tell anyone.",
           "score": 2,
-          "explain_vi": "Giấu lỗi với người dùng sẽ làm mất niềm tin. Hãy minh bạch: ghi rõ trong release notes.",
-          "better": "Go, but let's list it as a known issue and ship a hotfix tomorrow.",
+          "explain_vi": "Phải minh bạch: ghi vào known issues để người dùng biết.",
+          "better": "Go, and let's list it as a known issue in the release notes.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "nogo",
+      "npcLine": "No-go? Okay... but remember, this release also has the checkout fix. Right now, some customers pay twice. Every day we wait, Mara gets more angry emails. Still no-go?",
+      "npcLine_vi": "No-go à? Được thôi... nhưng nhớ nhé, bản release này còn có bản sửa trang thanh toán. Hiện tại một số khách hàng bị trừ tiền hai lần. Mỗi ngày mình chờ, Mara nhận thêm nhiều email giận dữ. Vẫn no-go chứ?",
+      "guide_vi": "Có thêm thông tin mới thì thay đổi quyết định là chuyện bình thường, và là dấu hiệu chín chắn.",
+      "choices": [
+        {
+          "text": "Good point, I didn't think about that. Then go: paying twice is much worse than a checkbox. We'll add a known issue and ship a hotfix tomorrow.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Rất chín chắn: lắng nghe dữ kiện mới và thay đổi quyết định có lý do.",
+          "next": "jhope"
+        },
+        {
+          "text": "Still no-go. Rules are rules.",
+          "score": 4,
+          "explain_vi": "Giữ quy tắc một cách máy móc khiến khách hàng tiếp tục bị trừ tiền hai lần.",
+          "better": "Good point. Then go: paying twice is worse than a checkbox.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "jhope",
+      "npcLine": "J-Hope is on the phone. He says: \"Okay, go. But who owns the hotfix, and when?\" He's using his serious voice. It's the same as his normal voice, but slower.",
+      "npcLine_vi": "J-Hope đang gọi điện. Anh ấy nói: \"Được, go. Nhưng ai chịu trách nhiệm hotfix, và khi nào?\" Anh ấy đang dùng giọng nghiêm túc. Giống giọng bình thường, nhưng chậm hơn.",
+      "guide_vi": "Hotfix = bản sửa lỗi khẩn cấp. Nhận trách nhiệm rõ ràng: ai, làm gì, khi nào.",
+      "choices": [
+        {
+          "text": "I'll own it. The fix is small, so I'll have a PR ready tonight, and we can release the hotfix tomorrow at 10 after Tomás tests it.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Nhận trách nhiệm + kế hoạch có giờ cụ thể + có bước test. Tech lead nào cũng thích nghe câu này.",
+          "next": "end"
+        },
+        {
+          "text": "Someone from the team. Maybe tomorrow.",
+          "score": 12,
+          "explain_vi": "\"Someone\" và \"maybe\" nghĩa là không ai cả. Hãy nhận việc cụ thể.",
+          "better": "I'll own it. I'll have a PR ready tonight, and we'll release the hotfix tomorrow at 10.",
+          "next": "end"
+        },
+        {
+          "text": "Not me. I'm on lunch break until Friday.",
+          "score": 2,
+          "explain_vi": "Bug từ commit của bạn mà 😅 Hãy nhận trách nhiệm.",
+          "better": "I'll own it. I'll have a PR ready tonight.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Go it is! Known issue, hotfix tomorrow. Very clear. I'll tell J-Hope. Now excuse me, I need to break something else before lunch. I have a schedule.",
-      "npcLine_vi": "Vậy là phát hành! Lỗi đã biết, hotfix ngày mai. Rất rõ ràng. Mình sẽ báo J-Hope. Giờ xin phép nhé, mình cần làm hỏng thêm thứ gì đó trước bữa trưa. Mình có lịch trình hẳn hoi.",
-      "guide_vi": "Quyết định go/no-go dựa trên rủi ro thực tế, không dựa trên cảm xúc. Câu mẫu: \"The risk is low because... so I'd say go.\"",
+      "npcLine": "Go it is! Known issue in the notes, hotfix tomorrow at 10, and you own it. Very clear. I'll tell J-Hope. Now excuse me, I need to break something else before lunch. I have a schedule.",
+      "npcLine_vi": "Vậy là go! Known issue trong release notes, hotfix 10 giờ sáng mai, và bạn phụ trách. Rất rõ ràng. Mình sẽ báo J-Hope. Giờ xin phép nhé, mình cần làm hỏng thêm thứ gì đó trước bữa trưa. Mình có lịch hẳn hoi.",
+      "guide_vi": "Quyết định go/no-go tốt: dữ liệu → rủi ro → quyết định có lý do → kế hoạch xử lý → người chịu trách nhiệm.",
       "end": true
     }
   ]

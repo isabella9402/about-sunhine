@@ -1,0 +1,141 @@
+{
+  "id": "s4-d17-standup",
+  "stage": 4,
+  "day": 17,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up: the red pipeline",
+  "title_vi": "Stand-up: pipeline đỏ",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "deep-work",
+    "top-priority"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, legends! 🌞 Quick one today, because Daniel's pipeline alarm went off at 7. You first, then Daniel, V and Jungkook. Yesterday, today, blockers. Go!",
+      "npcLine_vi": "Chào buổi sáng các huyền thoại! 🌞 Hôm nay nhanh thôi, vì chuông báo pipeline của Daniel kêu từ 7 giờ. Bạn nói trước, sau đó là Daniel, V và Jungkook. Hôm qua, hôm nay, vướng mắc. Bắt đầu!",
+      "guide_vi": "Stand-up: mỗi người nói ngắn gọn ba ý: Yesterday (hôm qua làm gì), Today (hôm nay làm gì), Blockers (đang bị chặn bởi điều gì). Nhớ: sau \"Yesterday\" dùng thì quá khứ, nói về hôm nay thì dùng \"Today I'm...\" hoặc \"Today I'll...\". Top priority = ưu tiên hàng đầu. Deep work = làm việc tập trung sâu, không bị làm phiền.",
+      "choices": [
+        {
+          "text": "Morning! Yesterday I had the kick-off with Linh and Daniel. Today the red build on my branch is my top priority, because it might be blocking others too.",
+          "score": 25,
+          "explain_vi": "Thẳng thắn nhận việc sửa build là ưu tiên số một và nghĩ đến ảnh hưởng tới người khác. \"Top priority\" = ưu tiên hàng đầu.",
+          "next": "daniel"
+        },
+        {
+          "text": "Yesterday I finished the scheduler model. Today, honestly, the red pipeline is my fault, so I'll fix that first. Then I'll block the afternoon for deep work on the backend.",
+          "score": 22,
+          "explain_vi": "Nhận trách nhiệm thẳng thắn, rồi nói kế hoạch dành buổi chiều để làm việc tập trung (deep work). Rất chuyên nghiệp.",
+          "next": "v"
+        },
+        {
+          "text": "I'm not sure what I'm doing today. Something with reports.",
+          "score": 8,
+          "explain_vi": "Không rõ ràng, trong khi pipeline đang đỏ vì branch của bạn. Hãy nói rõ việc ưu tiên.",
+          "better": "Today the red build on my branch is my top priority.",
+          "next": "daniel"
+        },
+        {
+          "text": "The pipeline is red, but I didn't touch it. Probably DNS.",
+          "score": 2,
+          "explain_vi": "Daniel quay sang nhìn bạn. Chậm rãi. Không phải DNS.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "daniel",
+      "npcLine": "Honest. I like it. Daniel's update: 'Your branch broke the build. Also, it's not DNS.' He's looking at you. Kindly. Mostly. What do you say?",
+      "npcLine_vi": "Thành thật. Mình thích. Cập nhật của Daniel: \"Branch của bạn làm hỏng build. Còn nữa, không phải DNS.\" Anh ấy đang nhìn bạn. Hiền thôi. Phần lớn. Bạn nói gì?",
+      "choices": [
+        {
+          "text": "Sorry, Daniel. I'll come to your desk right after this, and we'll read the log together. I'll tell the team when it's green.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Xin lỗi ngắn gọn, đề nghị hành động ngay sau buổi họp, và hứa báo cho cả team. Không cần giải thích dài trong stand-up.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Can we talk about it later?",
+          "score": 10,
+          "explain_vi": "\"Later\" là bao giờ? Pipeline đỏ chặn cả team, hãy hẹn ngay sau buổi họp.",
+          "better": "Sorry, Daniel. I'll come to your desk right after this.",
+          "next": "jungkook"
+        }
+      ]
+    },
+    {
+      "id": "v",
+      "npcLine": "Ownership! 🙌 V's update: 'Kevin's tests are waiting for that pipeline too.' Daniel nods very slowly. What's the plan?",
+      "npcLine_vi": "Tinh thần làm chủ! 🙌 Cập nhật của V: \"Test của Kevin cũng đang chờ pipeline đó.\" Daniel gật đầu rất chậm. Kế hoạch là gì?",
+      "choices": [
+        {
+          "text": "I'll pair with Daniel right after stand-up and fix it first. V, I'll message you in Slack when it's green, so you can run Kevin's tests.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Kế hoạch rõ: làm cùng Daniel ngay sau họp, và báo cho V khi xong. Người bị ảnh hưởng luôn muốn biết khi nào được gỡ chặn.",
+          "next": "jungkook"
+        },
+        {
+          "text": "It'll be green soon. Probably.",
+          "score": 10,
+          "explain_vi": "\"Probably\" không làm V yên tâm. Hãy nói bạn sẽ làm gì và khi nào báo lại.",
+          "better": "I'll fix it with Daniel right after this, and I'll tell you when it's green.",
+          "next": "jungkook"
+        }
+      ]
+    },
+    {
+      "id": "jungkook",
+      "npcLine": "Lovely. Jungkook now. 'Yesterday I drank four coffees and looked into Rust. Rust is amazing. Did you know Rust...' Oh no. Five minutes of Rust incoming. What do you do?",
+      "npcLine_vi": "Tuyệt. Giờ đến Jungkook. \"Hôm qua tôi uống bốn ly cà phê và tìm hiểu Rust. Rust tuyệt lắm. Mọi người có biết Rust...\" Ôi không. Năm phút về Rust sắp đến. Bạn làm gì?",
+      "guide_vi": "Khi ai đó lạc đề trong stand-up, hãy ngắt lời nhẹ nhàng và hẹn nói chuyện vào lúc khác (bữa trưa, sau buổi họp).",
+      "choices": [
+        {
+          "text": "Jungkook, that sounds fun. Could we hear the Rust story at lunch? I'd like to hear everyone's blockers before the pipeline eats my morning.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ngắt lời vui vẻ, hẹn chuyện Rust vào bữa trưa, và kéo buổi họp về đúng mục đích. Jungkook gật đầu, vẫn còn hào hứng.",
+          "next": "end"
+        },
+        {
+          "text": "Sorry, Jungkook, quick question before Rust: are you blocked by the pipeline too? Then I'll add you to the fix.",
+          "score": 22,
+          "explain_vi": "Khéo léo đổi hướng câu chuyện về vướng mắc thật. Một cách ngắt lời rất tự nhiên.",
+          "next": "end"
+        },
+        {
+          "text": "Rust is boring, mate.",
+          "score": 8,
+          "explain_vi": "Ngắt được, nhưng chê sở thích của đồng nghiệp trước cả team thì không hay.",
+          "better": "That sounds fun, Jungkook. Could we hear the Rust story at lunch?",
+          "next": "end"
+        },
+        {
+          "text": "Let's all rewrite the backend in Rust today!",
+          "score": 2,
+          "explain_vi": "Jungkook mừng rỡ. J-Hope ngất xỉu. Daniel kiểm tra DNS.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Rust at lunch, pipeline after stand-up, Kevin's tests after that. Twelve minutes! 🏆 Daniel, you can stop staring now. Go, team. Hope is my strategy. Green pipelines are my dream.",
+      "npcLine_vi": "Rust vào bữa trưa, pipeline sau stand-up, test của Kevin sau đó. Mười hai phút! 🏆 Daniel, anh có thể thôi nhìn chằm chằm rồi đấy. Đi nào cả team. Hy vọng là chiến lược của mình. Pipeline xanh là giấc mơ của mình.",
+      "end": true
+    }
+  ]
+}

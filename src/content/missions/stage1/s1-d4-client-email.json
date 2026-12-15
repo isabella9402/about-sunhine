@@ -17,7 +17,8 @@
     "release",
     "release-notes",
     "in-progress",
-    "best-regards"
+    "best-regards",
+    "feature-request"
   ],
   "xp": 35,
   "start": "start",
@@ -38,6 +39,12 @@
           "next": "summary"
         },
         {
+          "text": "Hi Copter, I think so, but let me check with RM first. I'll reply within an hour. Best regards",
+          "score": 20,
+          "explain_vi": "Thận trọng, có hẹn thời gian: đúng tinh thần \"không hứa bừa\" của Copter.",
+          "next": "check"
+        },
+        {
           "text": "Yes sure 100% no problem!!!",
           "score": 5,
           "explain_vi": "Quá suồng sã cho email công việc, và hứa \"100%\" là rủi ro. Hãy trả lời rõ ràng, chuyên nghiệp.",
@@ -54,6 +61,30 @@
       ]
     },
     {
+      "id": "check",
+      "npcLine": "Of course, thank you for checking. That's the right way. I never guess either. I check everything twice.",
+      "npcLine_vi": "Tất nhiên rồi, cảm ơn bạn đã kiểm tra. Làm vậy là đúng. Mình cũng không bao giờ đoán. Mình kiểm tra mọi thứ hai lần.",
+      "guide_vi": "RM đã xác nhận: bản sửa đang làm và kịp bản phát hành thứ Sáu. Hãy báo lại Copter rõ ràng.",
+      "choices": [
+        {
+          "text": "RM confirmed: the fix is in progress and will be ready for Friday's release. I'll update you once it's merged.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Thông tin đã xác minh, rõ ràng, có cam kết cập nhật.",
+          "next": "summary"
+        },
+        {
+          "text": "Maybe tomorrow or Friday.",
+          "score": 10,
+          "explain_vi": "Copter cần câu trả lời chắc chắn để báo khách, \"maybe\" chưa đủ.",
+          "better": "RM confirmed: the fix will be ready for Friday's release.",
+          "next": "summary"
+        }
+      ]
+    },
+    {
       "id": "summary",
       "npcLine": "Great, thanks! Could you also send me a one-line summary of the issue for the release notes?",
       "npcLine_vi": "Tuyệt, cảm ơn! Bạn gửi giúp mình một câu tóm tắt về lỗi này để đưa vào release notes nhé?",
@@ -66,14 +97,14 @@
             "client": 2
           },
           "explain_vi": "Ngắn gọn, mô tả rõ lỗi và phạm vi. Release notes thường bắt đầu bằng động từ quá khứ: \"Fixed...\", \"Added...\".",
-          "next": "end"
+          "next": "darkmode"
         },
         {
           "text": "There was a bug and I fixed it.",
           "score": 8,
           "explain_vi": "Quá chung chung: khách không biết lỗi gì đã được sửa.",
           "better": "Fixed the login button text overflowing on mobile in Vietnamese.",
-          "next": "end"
+          "next": "darkmode"
         },
         {
           "text": "Summary: button bad, now good.",
@@ -85,10 +116,65 @@
       ]
     },
     {
+      "id": "darkmode",
+      "npcLine": "Thank you! Oh no. The client just replied again: \"Great! Can you also add dark mode by Friday?\" Mr. Bank looked at me. I looked at my coffee. What should I tell them?",
+      "npcLine_vi": "Cảm ơn bạn! Ôi không. Khách vừa trả lời tiếp: \"Tuyệt! Thêm luôn chế độ tối (dark mode) trước thứ Sáu được không?\" Anh Bank nhìn mình. Mình nhìn cốc cà phê. Mình nên trả lời họ thế nào?",
+      "guide_vi": "Tình huống rất thật: khách xin thêm tính năng vào phút chót (feature request = yêu cầu tính năng mới). Intern không tự hứa. Hãy nói rõ đây là tính năng mới, không kịp thứ Sáu, và kéo người phụ trách vào (loop in RM và J-Hope) để lên kế hoạch. 💬 \"loop in\" = thêm ai đó vào cuộc trao đổi.",
+      "choices": [
+        {
+          "text": "Dark mode is a new feature request, so it can't be in Friday's release. I'll loop in RM and J-Hope to plan it.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Không hứa bừa, giải thích ngắn gọn lý do, và kéo đúng người vào. Copter cực kỳ hài lòng.",
+          "next": "cc"
+        },
+        {
+          "text": "I'm not sure. Could you ask RM?",
+          "score": 12,
+          "explain_vi": "Không sai, nhưng bạn có thể chủ động hơn: nói rõ không kịp và tự kéo RM, J-Hope vào.",
+          "better": "Dark mode is a new feature, so it can't be in Friday's release. I'll loop in RM and J-Hope.",
+          "next": "cc"
+        },
+        {
+          "text": "Sure, I can add dark mode by Friday!",
+          "score": 3,
+          "rep": {
+            "client": -1
+          },
+          "explain_vi": "Hứa một tính năng mới trong một ngày, không hỏi ai? Copter vừa làm đổ cà phê. 😱",
+          "better": "Dark mode is a new feature, so it can't be in Friday's release.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "cc",
+      "npcLine": "Thank you, that's honest and clear. Could you CC me when you email RM and J-Hope? I like to know everything. Twice.",
+      "npcLine_vi": "Cảm ơn bạn, rất thật thà và rõ ràng. Khi bạn email cho RM và J-Hope, CC cho mình nhé? Mình thích biết mọi thứ. Hai lần.",
+      "guide_vi": "CC = gửi bản sao email cho người cần biết. Hãy xác nhận.",
+      "choices": [
+        {
+          "text": "Of course. I'll CC you on the email to RM and J-Hope.",
+          "score": 22,
+          "explain_vi": "Xác nhận rõ ràng, đúng yêu cầu.",
+          "next": "end"
+        },
+        {
+          "text": "Sure.",
+          "score": 10,
+          "explain_vi": "Đúng nhưng quá ngắn cho email công việc.",
+          "better": "Of course. I'll CC you on the email to RM and J-Hope.",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Perfect. I read it twice and it's clear and accurate. I'll pass this on to Mr. Bank and the client. Thank you for the quick reply!",
-      "npcLine_vi": "Hoàn hảo. Mình đọc lại hai lần rồi, rõ ràng và chính xác. Mình sẽ chuyển cho anh Bank và khách hàng. Cảm ơn bạn đã trả lời nhanh!",
-      "guide_vi": "\"pass on\" = chuyển tiếp thông tin. Trả lời email nhanh và rõ giúp bạn ghi điểm với cả khách hàng.",
+      "npcLine": "Perfect. I read your emails twice, and they're clear and accurate. I'll tell the client: login fix on Friday, dark mode later. Mr. Bank says thank you. He also says \"dark mode is cool\". I'm ignoring that.",
+      "npcLine_vi": "Hoàn hảo. Mình đọc email của bạn hai lần, rõ ràng và chính xác. Mình sẽ báo khách: sửa lỗi đăng nhập vào thứ Sáu, dark mode để sau. Anh Bank cảm ơn bạn. Anh ấy còn nói \"dark mode hay đấy\". Mình lờ câu đó đi.",
+      "guide_vi": "\"pass on\" = chuyển tiếp thông tin. Không hứa bừa với khách và kéo đúng người vào (loop in) giúp bạn ghi điểm với cả khách hàng và sếp.",
       "end": true
     }
   ]

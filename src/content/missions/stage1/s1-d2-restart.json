@@ -1,0 +1,95 @@
+{
+  "id": "s1-d2-restart",
+  "stage": 1,
+  "day": 2,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Restart for a security update",
+  "title_vi": "Khởi động lại để cập nhật bảo mật",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "vocab": [
+    "restart"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey. your laptop needs a security update. it needs a restart. can you restart it tonight before you go home?",
+      "npcLine_vi": "chào. laptop của bạn cần cập nhật bảo mật. cần khởi động lại. tối nay trước khi về bạn khởi động lại được không?",
+      "guide_vi": "Suga nhờ bạn khởi động lại (restart) máy để cập nhật bảo mật. Đồng ý hoặc đề xuất thời gian khác hợp lý.",
+      "choices": [
+        {
+          "text": "sure, no problem! I'll restart it before I leave today",
+          "score": 25,
+          "explain_vi": "Đồng ý rõ ràng, có thời gian cụ thể.",
+          "next": "save"
+        },
+        {
+          "text": "can I do it now? I'm just reading code",
+          "score": 22,
+          "explain_vi": "Đề xuất làm ngay khi đang rảnh: rất hợp lý.",
+          "next": "now"
+        },
+        {
+          "text": "I never restart my laptop. it's fine",
+          "score": 3,
+          "explain_vi": "Cập nhật bảo mật là bắt buộc ở công ty. Bỏ qua là tạo lỗ hổng cho cả công ty.",
+          "better": "sure, no problem! I'll restart it before I leave today",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "npcLine": "cool. save your work first. last week someone lost a whole day of code. he cried. I also cried. inside.",
+      "npcLine_vi": "ok. lưu việc đang làm trước nhé. tuần trước có người mất nguyên một ngày code. cậu ấy khóc. mình cũng khóc. trong lòng.",
+      "guide_vi": "Suga nhắc lưu công việc trước khi khởi động lại.",
+      "choices": [
+        {
+          "text": "thanks for the warning, I'll commit and save everything first",
+          "score": 22,
+          "explain_vi": "Cảm ơn và nói rõ sẽ commit, lưu hết trước.",
+          "next": "end"
+        },
+        {
+          "text": "noted 👍",
+          "score": 12,
+          "explain_vi": "Được, nhưng hơi ngắn. Nói rõ bạn sẽ lưu và commit trước.",
+          "better": "thanks for the warning, I'll commit and save everything first",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "now",
+      "npcLine": "even better. save your work first. it takes about ten minutes. a good time for coffee ☕",
+      "npcLine_vi": "càng tốt. lưu việc đang làm trước nhé. mất khoảng mười phút. đúng lúc đi pha cà phê ☕",
+      "guide_vi": "Suga đồng ý cho làm ngay. Xác nhận các bước.",
+      "choices": [
+        {
+          "text": "perfect, I'll save everything, restart, and get a coffee",
+          "score": 22,
+          "explain_vi": "Xác nhận đủ các bước theo thứ tự. Gọn gàng.",
+          "next": "end"
+        },
+        {
+          "text": "ten minutes? okay...",
+          "score": 12,
+          "explain_vi": "Nghe hơi miễn cưỡng. Mười phút cập nhật bảo mật là rất đáng.",
+          "better": "perfect, I'll save everything, restart, and get a coffee",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "nice. you're my favourite user today. the bar is low, but still 😴",
+      "npcLine_vi": "tốt. hôm nay bạn là người dùng mình quý nhất. tiêu chuẩn thấp thôi, nhưng vẫn là quý 😴",
+      "guide_vi": "Restart = khởi động lại. Luôn lưu và commit công việc trước khi khởi động lại máy.",
+      "end": true
+    }
+  ]
+}

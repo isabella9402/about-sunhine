@@ -15,7 +15,8 @@
   "vocab": [
     "eta",
     "impact",
-    "workaround"
+    "workaround",
+    "resolved"
   ],
   "xp": 35,
   "start": "start",
@@ -23,8 +24,8 @@
     {
       "id": "start",
       "npcLine": "🚨 thanks for helping with the incident! the client and the CEO are asking what happened. can you post a short status update in #general? what's the first line?",
-      "npcLine_vi": "🚨 cảm ơn bạn đã hỗ trợ xử lý sự cố! khách hàng và CEO đang hỏi chuyện gì đã xảy ra. bạn đăng giúp một cập nhật ngắn trên kênh #general nhé? dòng đầu tiên là gì?",
-      "guide_vi": "Status update sự cố thường có: chuyện gì xảy ra, impact (ảnh hưởng) tới ai, đã xử lý chưa, ETA (thời gian dự kiến) cho bước tiếp theo. Câu đầu tiên nên trả lời ngay câu hỏi \"bây giờ ổn chưa?\".",
+      "npcLine_vi": "🚨 cảm ơn bạn đã giúp xử lý sự cố! khách hàng và CEO đang hỏi chuyện gì xảy ra. bạn đăng một cập nhật ngắn trong kênh #general được không? dòng đầu tiên là gì?",
+      "guide_vi": "Dòng đầu của status update: trạng thái (Resolved / Investigating) + chuyện gì + bao lâu.",
       "choices": [
         {
           "text": "Resolved: login was down for 20 minutes this morning. It's working again now.",
@@ -32,21 +33,44 @@
           "rep": {
             "team": 2
           },
-          "explain_vi": "Câu đầu nói ngay điều quan trọng nhất: đã giải quyết xong, ảnh hưởng 20 phút. Người đọc yên tâm ngay.",
+          "explain_vi": "Trạng thái, sự việc, thời gian: đủ trong 2 câu. Ai đọc cũng hiểu ngay.",
           "next": "impact"
-        },
-        {
-          "text": "So this morning I came to work and Suga was looking at logs and...",
-          "score": 8,
-          "explain_vi": "Kể chuyện dài dòng. Người đọc muốn biết ngay hệ thống đã ổn chưa.",
-          "better": "Resolved: login was down for 20 minutes. It's working again now.",
-          "retry": true
         },
         {
           "text": "Login had a problem.",
           "score": 12,
-          "explain_vi": "Quá chung chung: bao lâu? Bây giờ thế nào?",
-          "better": "Resolved: login was down for 20 minutes this morning. It's working now.",
+          "explain_vi": "Quá mơ hồ: vấn đề gì, bao lâu, giờ đã ổn chưa?",
+          "better": "Resolved: login was down for 20 minutes this morning. It's working again now.",
+          "next": "vague"
+        },
+        {
+          "text": "So this morning I came to work and Suga was looking at logs and...",
+          "score": 6,
+          "explain_vi": "Status update không phải nhật ký. Hãy nói kết quả trước.",
+          "better": "Resolved: login was down for 20 minutes this morning. It's working again now.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "vague",
+      "npcLine": "hmm, people will ask: what problem? is it still broken? 😅 can you make it clearer?",
+      "npcLine_vi": "hmm, mọi người sẽ hỏi: vấn đề gì? vẫn còn hỏng à? 😅 bạn viết rõ hơn được không?",
+      "choices": [
+        {
+          "text": "Resolved: login was down from 9:02 to 9:22. It's working again now.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Rõ ràng, có thời gian cụ thể. Tốt lắm.",
+          "next": "impact"
+        },
+        {
+          "text": "Login had a big problem, but now it's fixed.",
+          "score": 10,
+          "explain_vi": "Tốt hơn, nhưng vẫn thiếu thời gian cụ thể.",
+          "better": "Resolved: login was down from 9:02 to 9:22. It's working again now.",
           "next": "impact"
         }
       ]
@@ -64,15 +88,15 @@
             "team": 1,
             "client": 2
           },
-          "explain_vi": "Trả lời đủ: không mất dữ liệu, ETA bản sửa, và workaround nếu sự cố lặp lại. Khách hàng an tâm tuyệt đối!",
-          "next": "end"
+          "explain_vi": "Trả lời đủ: không mất dữ liệu, ETA bản sửa, và workaround nếu sự cố lặp lại. Khách hàng an tâm!",
+          "next": "cause"
         },
         {
           "text": "Probably no data was lost. We'll fix it soon.",
           "score": 10,
           "explain_vi": "\"Probably\" và \"soon\" làm khách lo hơn. Hãy chính xác: có hay không, khi nào?",
           "better": "No data was lost. The fix will be released today, ETA 5 p.m.",
-          "next": "end"
+          "next": "cause"
         },
         {
           "text": "Don't worry about it!",
@@ -84,10 +108,65 @@
       ]
     },
     {
+      "id": "cause",
+      "npcLine": "the client loves it 🙌 now Mara asks in the thread: \"why did it happen?\" how much detail should we share?",
+      "npcLine_vi": "khách hàng thích lắm 🙌 giờ Mara hỏi trong thread: \"vì sao lại xảy ra?\" mình nên chia sẻ chi tiết tới mức nào?",
+      "guide_vi": "Với khách hàng: giải thích ngắn gọn nguyên nhân, không nêu tên người, hẹn báo cáo đầy đủ (postmortem).",
+      "choices": [
+        {
+          "text": "A short version: a config file was missing after the release. We'll share a full postmortem by Friday.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Đủ thông tin, không đổ lỗi, có hẹn báo cáo chi tiết. Rất chuyên nghiệp.",
+          "next": "support"
+        },
+        {
+          "text": "Everything: the file name, the old script, and who wrote it.",
+          "score": 10,
+          "explain_vi": "Quá nhiều chi tiết nội bộ, và nêu tên người là đổ lỗi. Khách chỉ cần biết nguyên nhân chính.",
+          "better": "A short version: a config file was missing after the release. We'll share a full postmortem by Friday.",
+          "next": "support"
+        },
+        {
+          "text": "I don't know. Ask Suga.",
+          "score": 5,
+          "explain_vi": "Đẩy câu hỏi đi chỗ khác làm khách mất niềm tin.",
+          "better": "A short version: a config file was missing after the release.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "npcLine": "posted! 📮 oh wait, the support team says: \"some users got locked out after many failed logins during the outage.\" what do we do?",
+      "npcLine_vi": "đăng rồi! 📮 ôi khoan, bộ phận hỗ trợ nói: \"một số người dùng bị khóa tài khoản vì đăng nhập thất bại nhiều lần trong lúc sự cố.\" mình làm gì đây?",
+      "guide_vi": "Nghĩ tới người dùng bị ảnh hưởng: mở khóa cho họ và thông báo rõ ràng.",
+      "choices": [
+        {
+          "text": "Let's ask Suga to unlock those accounts today, and post a short message for users: \"Please try again now.\"",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Giải quyết hậu quả cho người dùng và thông báo rõ. Chu đáo!",
+          "next": "end"
+        },
+        {
+          "text": "They can wait until tomorrow.",
+          "score": 8,
+          "explain_vi": "Người dùng đã khổ vì sự cố, giờ lại phải chờ thêm một ngày?",
+          "better": "Let's ask Suga to unlock those accounts today, and post a short message for users.",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "posted! 🙌 the client replied with a thumbs up. the CEO replied with... a period. \".\" from Bank means he's happy. trust me. probably.",
-      "npcLine_vi": "đăng rồi! 🙌 khách hàng phản hồi bằng một like. CEO phản hồi bằng... một dấu chấm. \".\" từ anh Bank nghĩa là anh ấy hài lòng. tin mình đi. chắc vậy.",
-      "guide_vi": "Bank ít nói, nhắn tin cực ngắn. Status update tốt: ngắn, rõ, có số liệu, có ETA.",
+      "npcLine": "done! 🙌 the client replied with a thumbs up. the CEO replied with... a period. \".\" from Bank means he's happy. trust me. probably.",
+      "npcLine_vi": "xong! 🙌 khách hàng thả like. CEO trả lời bằng... một dấu chấm. \".\" từ anh Bank nghĩa là anh ấy vui. tin mình đi. chắc vậy.",
+      "guide_vi": "Status update tốt: trạng thái → impact → ETA/workaround → nguyên nhân ngắn gọn → xử lý hậu quả.",
       "end": true
     }
   ]

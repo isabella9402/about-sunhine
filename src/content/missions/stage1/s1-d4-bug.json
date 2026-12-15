@@ -12,7 +12,8 @@
     "bug",
     "reproduce",
     "overflow",
-    "qa"
+    "qa",
+    "wrap"
   ],
   "xp": 30,
   "start": "start",
@@ -52,12 +53,115 @@
       "id": "steps",
       "npcLine": "Sure! Open the login page on an iPhone, switch the language to Vietnamese, and boom, the text gets cut off.",
       "npcLine_vi": "Được! Mở trang đăng nhập trên iPhone, chuyển ngôn ngữ sang tiếng Việt, thế là chữ bị cắt mất.",
-      "guide_vi": "Lỗi chỉ xảy ra khi dùng tiếng Việt, vì chữ tiếng Việt dài hơn tiếng Anh. Hãy xác nhận đã tái hiện được và hẹn thời gian sửa. 💬 \"boom\" = thế là, ngay lập tức (văn nói).",
+      "guide_vi": "Lỗi chỉ xảy ra khi dùng tiếng Việt, vì chữ tiếng Việt dài hơn tiếng Anh. Hãy xác nhận đã tái hiện được, hoặc hỏi thêm về thiết bị khác. 💬 \"boom\" = thế là, ngay lập tức (văn nói).",
       "choices": [
         {
-          "text": "I can reproduce it now. The Vietnamese text is longer. I'll fix it today and let you know.",
+          "text": "I can reproduce it now. The Vietnamese text is longer, so it doesn't fit.",
           "score": 25,
-          "explain_vi": "Xác nhận + nêu nguyên nhân + hẹn thời gian cụ thể. Đây là phản hồi bug mẫu mực.",
+          "explain_vi": "Xác nhận đã tái hiện được và nêu nguyên nhân. Rất chuyên nghiệp.",
+          "next": "android"
+        },
+        {
+          "text": "Does it happen on Android too?",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Câu hỏi QA rất thích: phạm vi lỗi tới đâu?",
+          "next": "androidq"
+        },
+        {
+          "text": "Why do you test in Vietnamese?",
+          "score": 4,
+          "explain_vi": "App hỗ trợ tiếng Việt thì QA phải test tiếng Việt. Câu hỏi này nghe như đang đổ lỗi cho QA.",
+          "better": "I can reproduce it now. The Vietnamese text is longer.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "android",
+      "npcLine": "Yes, exactly! Did you check Android too? I only tested on my iPhone. My Android phone is... somewhere in my bag. Since March.",
+      "npcLine_vi": "Đúng vậy! Bạn đã kiểm tra trên Android chưa? Mình mới test trên iPhone. Điện thoại Android của mình thì... ở đâu đó trong túi. Từ tháng Ba.",
+      "guide_vi": "Kiểm tra lỗi trên cả thiết bị khác để biết phạm vi. Máy test Android có sẵn trên bàn.",
+      "choices": [
+        {
+          "text": "Let me check on the test Android phone... Yes, same problem there.",
+          "score": 25,
+          "explain_vi": "Kiểm tra ngay và báo kết quả. \"Let me check\" = để tôi kiểm tra.",
+          "next": "name"
+        },
+        {
+          "text": "No, but I'll check it on Android later.",
+          "score": 15,
+          "explain_vi": "Ổn, nhưng máy test ngay trên bàn, kiểm tra luôn sẽ nhanh hơn.",
+          "better": "Let me check on the test Android phone... Yes, same problem there.",
+          "next": "name"
+        }
+      ]
+    },
+    {
+      "id": "androidq",
+      "npcLine": "Good question! I don't know. I only tested on my iPhone. My Android phone is... somewhere in my bag. Since March. Can you check?",
+      "npcLine_vi": "Câu hỏi hay! Mình không biết. Mình mới test trên iPhone. Điện thoại Android của mình thì... ở đâu đó trong túi. Từ tháng Ba. Bạn kiểm tra giúp nhé?",
+      "guide_vi": "Kiểm tra lỗi trên máy test Android và báo kết quả.",
+      "choices": [
+        {
+          "text": "Sure. Let me check... Yes, it happens on Android too.",
+          "score": 25,
+          "explain_vi": "Kiểm tra ngay và báo kết quả rõ ràng.",
+          "next": "name"
+        },
+        {
+          "text": "Okay, later.",
+          "score": 10,
+          "explain_vi": "Hơi chậm: máy test có sẵn, kiểm tra luôn sẽ tốt hơn.",
+          "better": "Sure. Let me check... Yes, it happens on Android too.",
+          "next": "name"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "npcLine": "Okay, I'm naming this bug Kevin. All my bugs have names. Kevin is a bad boy. So, how do you want to fix Kevin?",
+      "npcLine_vi": "Ok, mình đặt tên con bug này là Kevin. Bug nào của mình cũng có tên. Kevin hư lắm. Vậy bạn định sửa Kevin thế nào?",
+      "guide_vi": "Cách sửa hợp lý: cho chữ tự xuống dòng (wrap) khi không đủ chỗ, rồi test lại trên cả hai điện thoại. 💬 \"wrap\" = tự xuống dòng.",
+      "choices": [
+        {
+          "text": "I'll let the text wrap to two lines and test it on both phones.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải pháp đúng và có kế hoạch kiểm thử. V rất hài lòng.",
+          "next": "when"
+        },
+        {
+          "text": "I'll make the font very small.",
+          "score": 10,
+          "explain_vi": "Chữ quá nhỏ thì khó đọc, nhất là trên điện thoại. Cho chữ tự xuống dòng tốt hơn.",
+          "better": "I'll let the text wrap to two lines and test it on both phones.",
+          "next": "when"
+        },
+        {
+          "text": "I'll delete the Vietnamese text.",
+          "score": 2,
+          "explain_vi": "Xóa tiếng Việt thì người dùng Việt Nam đọc gì? 😱",
+          "better": "I'll let the text wrap to two lines.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "npcLine": "Wrap it, nice. Kevin is scared now. When can I test it?",
+      "npcLine_vi": "Cho xuống dòng, hay đấy. Kevin sợ rồi. Khi nào mình test được?",
+      "guide_vi": "Hẹn thời gian cụ thể và nói sẽ báo lại.",
+      "choices": [
+        {
+          "text": "I'll fix it today and let you know when it's ready to test.",
+          "score": 25,
+          "explain_vi": "Cam kết rõ ràng, có thời gian và hứa báo lại.",
           "next": "end"
         },
         {
@@ -66,20 +170,13 @@
           "explain_vi": "Thiếu tân ngữ (\"fix it\") và nghe không chắc chắn. Nên đưa ra cam kết rõ ràng.",
           "better": "I'll fix it today and let you know.",
           "next": "end"
-        },
-        {
-          "text": "Why do you test in Vietnamese?",
-          "score": 4,
-          "explain_vi": "App hỗ trợ tiếng Việt thì QA phải test tiếng Việt. Câu hỏi này nghe như đang đổ lỗi cho QA.",
-          "better": "I can reproduce it now. I'll fix it today.",
-          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Love that, thanks! Oh, and add the bug number, BUG-202, to your commit message.",
-      "npcLine_vi": "Tuyệt, cảm ơn nhé! À, thêm mã bug BUG-202 vào commit message nhé.",
+      "npcLine": "Love that, thanks! Oh, and add the bug number, BUG-202, to your commit message. Kevin deserves a proper goodbye.",
+      "npcLine_vi": "Tuyệt, cảm ơn nhé! À, thêm mã bug BUG-202 vào commit message nhé. Kevin xứng đáng có một lời từ biệt đàng hoàng.",
       "guide_vi": "Ghi mã bug vào commit message giúp team dễ tra cứu lịch sử thay đổi.",
       "end": true
     }

@@ -1,0 +1,142 @@
+{
+  "id": "s3-d13-reschedule",
+  "stage": 3,
+  "day": 13,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Reschedule a meeting with design",
+  "title_vi": "Dời lịch họp với team thiết kế",
+  "npc": "linh",
+  "location": "open_space",
+  "requires": [
+    "s3-d13-demo"
+  ],
+  "vocab": [
+    "clash",
+    "time-slot",
+    "reschedule"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hi! 👋 small problem: our design sync at 3 pm clashes with Mara's follow-up call. Mara wins, obviously. can we reschedule our meeting?",
+      "npcLine_vi": "chào! 👋 có vấn đề nhỏ: buổi họp thiết kế lúc 3 giờ chiều của tụi mình bị trùng với cuộc gọi tiếp theo của Mara. Mara thắng, đương nhiên rồi. mình dời lịch họp được không?",
+      "guide_vi": "Clash = bị trùng (lịch). Time slot = khung giờ. Khi dời lịch: đề xuất cụ thể 1–2 khung giờ, đừng chỉ hỏi \"khi nào?\".",
+      "choices": [
+        {
+          "text": "sure, no problem! i'm free tomorrow at 10 or at 2. which time slot works better for you?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Hợp tác, đưa ra hai khung giờ cụ thể để Linh chọn nhanh.",
+          "next": "slot"
+        },
+        {
+          "text": "ok, when?",
+          "score": 10,
+          "explain_vi": "Đẩy việc tìm giờ lại cho Linh. Hãy đề xuất giờ cụ thể.",
+          "better": "sure! i'm free tomorrow at 10 or 2. which slot works better for you?",
+          "next": "slot"
+        },
+        {
+          "text": "can't we just do both meetings at the same time?",
+          "score": 3,
+          "explain_vi": "Bạn chưa thể có mặt ở hai nơi cùng lúc 😄",
+          "better": "sure! i'm free tomorrow at 10 or 2. which works for you?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "slot",
+      "npcLine": "10 is perfect ☀️ oh wait. jimin wants to join, and he has a dentist appointment at 10. he says his tooth is \"one pixel off\" 🦷",
+      "npcLine_vi": "10 giờ là hoàn hảo ☀️ ôi khoan. jimin muốn tham gia, mà cậu ấy có hẹn nha sĩ lúc 10 giờ. cậu ấy nói răng mình bị \"lệch một pixel\" 🦷",
+      "guide_vi": "Có thay đổi: tìm giờ khác cho mọi người, hoặc đề xuất cách khác. Hai hướng đều được.",
+      "choices": [
+        {
+          "text": "then let's try 2 pm, so jimin can join too. i'll send a new calendar invite to both of you.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Linh hoạt, đảm bảo mọi người tham gia được, và nhận việc gửi lịch.",
+          "next": "agenda"
+        },
+        {
+          "text": "how about we keep 10, and i'll share the notes with jimin after the meeting?",
+          "score": 20,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ý tưởng hợp lý, nhưng hãy xem Jimin có đồng ý không.",
+          "next": "notes"
+        },
+        {
+          "text": "jimin can skip it. it's not important.",
+          "score": 4,
+          "explain_vi": "Jimin là dev frontend, ý kiến của cậu ấy quan trọng với thiết kế.",
+          "better": "then let's try 2 pm, so jimin can join too.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "npcLine": "hmm, jimin says notes are not the same. he needs to see the button sizes \"with his own eyes\" 👀",
+      "npcLine_vi": "hmm, jimin nói ghi chú không giống được. cậu ấy cần xem kích thước nút \"tận mắt\" 👀",
+      "choices": [
+        {
+          "text": "fair enough. let's move it to 2 pm then, so he can join. i'll update the invite.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Lắng nghe và điều chỉnh nhanh.",
+          "next": "agenda"
+        },
+        {
+          "text": "he can watch the recording later.",
+          "score": 10,
+          "explain_vi": "Có thể được, nhưng Jimin đã nói rõ cậu ấy muốn tham gia trực tiếp.",
+          "better": "fair enough. let's move it to 2 pm then.",
+          "next": "agenda"
+        }
+      ]
+    },
+    {
+      "id": "agenda",
+      "npcLine": "2 pm it is! could you add an agenda too? last time we planned 30 minutes for icons and talked for 90 minutes about one shade of grey 😅",
+      "npcLine_vi": "vậy 2 giờ chiều nhé! bạn thêm luôn agenda được không? lần trước tụi mình định dành 30 phút cho icon mà nói 90 phút về một tông màu xám 😅",
+      "guide_vi": "Agenda tốt: các mục cụ thể, có thời gian cho từng mục.",
+      "choices": [
+        {
+          "text": "good idea! agenda: 1. feedback from Mara's demo, 10 min. 2. font size changes, 10 min. 3. next steps, 10 min. anything else goes to the end.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Agenda rõ ràng, có thời gian cụ thể, và có chỗ cho chủ đề phát sinh.",
+          "next": "end"
+        },
+        {
+          "text": "let's just talk and see what happens.",
+          "score": 10,
+          "explain_vi": "Đó chính là lý do lần trước kéo dài 90 phút 😅",
+          "better": "agenda: 1. demo feedback, 10 min. 2. font changes, 10 min. 3. next steps, 10 min.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "an agenda with minutes next to each item 😍 i'm printing it and putting it on the wall. jimin already found a typo. there's no typo. he just wanted to find one.",
+      "npcLine_vi": "một agenda có số phút cho từng mục 😍 mình sẽ in ra và dán lên tường. jimin đã tìm ra một lỗi chính tả. không có lỗi nào cả. cậu ấy chỉ muốn tìm thôi.",
+      "guide_vi": "Dời lịch họp chuyên nghiệp: đề xuất giờ cụ thể, đảm bảo đúng người tham gia, gửi lịch mới và agenda.",
+      "end": true
+    }
+  ]
+}

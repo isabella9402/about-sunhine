@@ -1,0 +1,154 @@
+{
+  "id": "s3-d11-standup",
+  "stage": 3,
+  "day": 11,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Daily stand-up: your update as a junior",
+  "title_vi": "Họp stand-up: báo cáo của một junior",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "daily-stand-up",
+    "on-my-plate",
+    "carry-over"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Good morning, team! Stand-up time. Fifteen minutes, standing, no laptops. Jungkook, that includes your second laptop. Okay, you go first: yesterday, today, blockers?",
+      "npcLine_vi": "Chào buổi sáng cả team! Đến giờ stand-up. Mười lăm phút, đứng, không laptop. Jungkook, kể cả cái laptop thứ hai của cậu. Được rồi, bạn nói trước: hôm qua, hôm nay, vướng mắc?",
+      "guide_vi": "Stand-up chuẩn: hôm qua làm gì (quá khứ), hôm nay làm gì (will / going to), có blocker không. Ngắn gọn, cụ thể.",
+      "choices": [
+        {
+          "text": "Yesterday I finished the retry logic and opened a PR. Today I'll reply to RM's review comments and help Hana with her setup. No blockers.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Chuẩn công thức: hôm qua (quá khứ), hôm nay (will), blocker. Ngắn và cụ thể.",
+          "next": "team"
+        },
+        {
+          "text": "Yesterday I worked. Today I'll work. No blockers.",
+          "score": 10,
+          "explain_vi": "Đúng cấu trúc nhưng không có thông tin gì. Cả team không biết bạn đang làm gì.",
+          "better": "Yesterday I finished the retry logic. Today I'll reply to RM's review comments. No blockers.",
+          "next": "team"
+        },
+        {
+          "text": "Can I go last? I haven't had coffee yet.",
+          "score": 4,
+          "explain_vi": "Ai cũng muốn cà phê 😄 nhưng stand-up không chờ ai cả.",
+          "better": "Yesterday I finished the retry logic. Today I'll reply to RM's comments. No blockers.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "npcLine": "Nice and short! Next: Jimin says his update is \"pixels\". Thank you, Jimin. Very detailed. Jungkook says the reports API is \"almost done\". Jungkook, it's been \"almost done\" since last Tuesday. Anything for them?",
+      "npcLine_vi": "Ngắn gọn, hay lắm! Tiếp theo: Jimin nói báo cáo của cậu ấy là \"pixel\". Cảm ơn Jimin. Rất chi tiết. Jungkook nói API báo cáo \"gần xong rồi\". Jungkook, nó \"gần xong\" từ thứ Ba tuần trước rồi. Bạn có gì cần hỏi họ không?",
+      "guide_vi": "Phản hồi đồng đội: nếu việc của bạn phụ thuộc vào họ, hỏi ngắn gọn và cụ thể, đừng phàn nàn.",
+      "choices": [
+        {
+          "text": "Jungkook, could you tell me when the API is ready? My next task depends on it, so even a rough time helps.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Lịch sự, nêu rõ lý do bạn cần biết, và không gây áp lực.",
+          "next": "ramble"
+        },
+        {
+          "text": "Jimin, could you look at my button PR after stand-up? It's only two lines, I promise.",
+          "score": 20,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cũng tốt: nhờ việc cụ thể và hẹn sau stand-up, không làm buổi họp dài thêm.",
+          "next": "ramble"
+        },
+        {
+          "text": "Sorry, I wasn't listening. I was thinking about lunch.",
+          "score": 3,
+          "explain_vi": "Thành thật đấy 😅 nhưng stand-up là lúc lắng nghe đồng đội.",
+          "better": "Jungkook, could you tell me when the API is ready? My next task depends on it.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "ramble",
+      "npcLine": "Good. Now Tomás is explaining a bug on the login page. In detail. With sound effects. It's minute nine. ...Hmm. Someone, help me.",
+      "npcLine_vi": "Tốt. Giờ Tomás đang giải thích một bug ở trang đăng nhập. Rất chi tiết. Có cả hiệu ứng âm thanh. Đã đến phút thứ chín. ...Hmm. Ai đó giúp mình với.",
+      "guide_vi": "\"Let's take it offline\" = bàn riêng sau buổi họp. Cách lịch sự để cắt một chủ đề quá dài trong stand-up.",
+      "choices": [
+        {
+          "text": "Tomás, that sounds important. Could we take it offline after stand-up? I can stay and look at it with you.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Lịch sự: công nhận vấn đề quan trọng, đề nghị bàn sau, và còn đề nghị giúp.",
+          "next": "carry"
+        },
+        {
+          "text": "Tomás, please stop talking.",
+          "score": 10,
+          "explain_vi": "Đúng mục đích nhưng nghe khá gắt. Hãy đề nghị bàn sau thay vì bảo người ta dừng.",
+          "better": "Tomás, could we take it offline after stand-up?",
+          "next": "carry"
+        },
+        {
+          "text": "Wow, tell us more! What sound does the bug make?",
+          "score": 3,
+          "explain_vi": "Vui đấy, nhưng stand-up sẽ thành 45 phút. 😅",
+          "better": "Tomás, that sounds important. Could we take it offline after stand-up?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "carry",
+      "npcLine": "Thank you! Last thing: your ticket from last sprint, the date picker. Is it still on your plate, or should we carry it over to this sprint?",
+      "npcLine_vi": "Cảm ơn! Việc cuối: ticket của bạn từ sprint trước, cái chọn ngày. Nó vẫn đang trong danh sách việc của bạn, hay mình chuyển nó sang sprint này?",
+      "guide_vi": "On my plate = việc mình đang phải làm. Carry over = chuyển sang (sprint) sau. Trả lời rõ tình trạng + thời gian cần.",
+      "choices": [
+        {
+          "text": "Let's carry it over. It's about half done, and I need one more day. I'll finish it after the review comments.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Rõ ràng: tình trạng (một nửa), thời gian cần (một ngày), và thứ tự ưu tiên.",
+          "next": "end"
+        },
+        {
+          "text": "I forgot about it. Maybe someone else can take it?",
+          "score": 12,
+          "explain_vi": "Thành thật, nhưng hãy kiểm tra tình trạng trước khi đẩy việc cho người khác.",
+          "better": "Let's carry it over. It's about half done, and I need one more day.",
+          "next": "end"
+        },
+        {
+          "text": "What date picker?",
+          "score": 3,
+          "explain_vi": "J-Hope sẽ lo lắng đấy 😅 Hãy nắm rõ việc của mình.",
+          "better": "It's still on my plate. Let's carry it over. I need one more day.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Carry over, one more day. Perfect. Stand-up done in twelve minutes! New record. ...The old record was forty-seven minutes. We don't talk about that day.",
+      "npcLine_vi": "Chuyển sang, thêm một ngày. Hoàn hảo. Stand-up xong trong mười hai phút! Kỷ lục mới. ...Kỷ lục cũ là bốn mươi bảy phút. Tụi mình không nhắc đến ngày đó.",
+      "guide_vi": "Stand-up tốt: cập nhật ngắn, lắng nghe đồng đội, chuyển chủ đề dài ra ngoài, và nắm rõ việc của mình.",
+      "end": true
+    }
+  ]
+}

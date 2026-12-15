@@ -1,0 +1,146 @@
+{
+  "id": "s4-d20-standup",
+  "stage": 4,
+  "day": 20,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up: the intern's first stand-up",
+  "title_vi": "Stand-up: buổi stand-up đầu tiên của thực tập sinh",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "hats-off",
+    "flag"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, team! 🌞 It's Friday! Hana's joining her first stand-up today, so be nice. You first, then Hana and RM. Yesterday, today, blockers. Go!",
+      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Thứ Sáu rồi! Hôm nay Hana tham gia buổi stand-up đầu tiên, nên nhẹ nhàng nhé. Bạn nói trước, sau đó là Hana và RM. Hôm qua, hôm nay, vướng mắc. Bắt đầu!",
+      "guide_vi": "Stand-up: mỗi người nói ngắn gọn ba ý: Yesterday (hôm qua làm gì), Today (hôm nay làm gì), Blockers (đang bị chặn bởi điều gì). Nhớ: sau \"Yesterday\" dùng thì quá khứ, nói về hôm nay thì dùng \"Today I'm...\" hoặc \"Today I'll...\". Hats off to someone = ngả mũ, khen ngợi công khai ai đó.",
+      "choices": [
+        {
+          "text": "Morning! Yesterday Jungkook and I fixed the slow query: eight seconds down to 0.3. Today I'm reviewing Hana's first pull request with RM. No blockers.",
+          "score": 25,
+          "explain_vi": "Có kết quả bằng con số, ghi nhận người cùng làm, nói rõ việc hôm nay. Bản cập nhật rất mạnh.",
+          "next": "hana"
+        },
+        {
+          "text": "Yesterday the load test passed after the queue change. Hats off to Tomás for breaking it first. Today I'm reviewing Hana's PR.",
+          "score": 22,
+          "explain_vi": "Dành lời khen công khai (hats off to...) cho đồng nghiệp ngay trong stand-up. Văn hóa team tốt bắt đầu từ những câu như vậy.",
+          "next": "shout"
+        },
+        {
+          "text": "Same as always. Code and coffee.",
+          "score": 8,
+          "explain_vi": "Không ai biết bạn đã làm gì và sẽ làm gì. Hãy cụ thể hơn.",
+          "better": "Yesterday we fixed the slow query. Today I'm reviewing Hana's pull request.",
+          "next": "hana"
+        },
+        {
+          "text": "It's Friday, so today I'm mostly waiting for Monday.",
+          "score": 2,
+          "explain_vi": "Thật thà một cách nguy hiểm. J-Hope giả vờ không nghe thấy.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "shout",
+      "npcLine": "Hats off! 🙌 Tomás says, 'I just broke it professionally.' Okay, Hana, your turn. ...Hana: 'Yesterday I wrote a function. It's 300 lines. Is that... normal? Also, I have eleven questions.'",
+      "npcLine_vi": "Ngả mũ thán phục! 🙌 Tomás nói: \"Tôi chỉ phá nó một cách chuyên nghiệp thôi.\" Rồi, Hana, đến lượt em. ...Hana: \"Hôm qua em viết một hàm. Nó dài 300 dòng. Vậy có... bình thường không ạ? Còn nữa, em có mười một câu hỏi.\"",
+      "choices": [
+        {
+          "text": "Welcome, Hana! It's normal to have questions. Let's go through your PR together this morning, and we can do the questions then. Maybe not all eleven at once.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Chào đón người mới, trấn an, và hẹn thời gian cụ thể. Câu đùa cuối nhẹ nhàng làm Hana bớt căng thẳng.",
+          "next": "rm"
+        },
+        {
+          "text": "Three hundred lines is not normal, Hana.",
+          "score": 10,
+          "explain_vi": "Đúng, nhưng nói trước cả team trong buổi stand-up đầu tiên của Hana thì hơi phũ. Hãy góp ý riêng.",
+          "better": "Welcome, Hana! Let's go through your PR together this morning.",
+          "next": "rm"
+        },
+        {
+          "text": "Eleven questions? Stand-up is only fifteen minutes. Next!",
+          "score": 2,
+          "explain_vi": "Hana lặng lẽ cất sổ. J-Hope nhìn bạn đầy thất vọng.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "hana",
+      "npcLine": "Nice numbers! 🚀 Okay, Hana, your turn. ...Hana: 'Yesterday I wrote a function. It's 300 lines. Is that... normal? Also, I have eleven questions.'",
+      "npcLine_vi": "Con số đẹp! 🚀 Rồi, Hana, đến lượt em. ...Hana: \"Hôm qua em viết một hàm. Nó dài 300 dòng. Vậy có... bình thường không ạ? Còn nữa, em có mười một câu hỏi.\"",
+      "choices": [
+        {
+          "text": "Welcome, Hana! It's normal to have questions. Let's go through your PR together this morning, and we can do the questions then. Maybe not all eleven at once.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Chào đón người mới, trấn an, và hẹn thời gian cụ thể. Câu đùa cuối nhẹ nhàng làm Hana bớt căng thẳng.",
+          "next": "rm"
+        },
+        {
+          "text": "Three hundred lines is not normal, Hana.",
+          "score": 10,
+          "explain_vi": "Đúng, nhưng nói trước cả team trong buổi stand-up đầu tiên của Hana thì hơi phũ. Hãy góp ý riêng.",
+          "better": "Welcome, Hana! Let's go through your PR together this morning.",
+          "next": "rm"
+        },
+        {
+          "text": "Eleven questions? Stand-up is only fifteen minutes. Next!",
+          "score": 2,
+          "explain_vi": "Hana lặng lẽ cất sổ. J-Hope nhìn bạn đầy thất vọng.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "rm",
+      "npcLine": "Lovely. RM's update: 'I broke the printer. Again. Also, I'm blocked: Hana can't push to the repo.' Hana looks terrified. Ideas?",
+      "npcLine_vi": "Tuyệt. Cập nhật của RM: \"Mình làm hỏng máy in. Lần nữa. Còn nữa, mình đang bị chặn: Hana không push lên repo được.\" Hana trông hoảng sợ. Có ý gì không?",
+      "choices": [
+        {
+          "text": "Hana, it's not your fault, new accounts often need access. RM, I'll ask Suga to add her to the repo right after this. Thanks for flagging it.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Trấn an người mới trước, rồi gỡ vướng mắc với người phụ trách (Suga). \"Flag\" = nêu ra, báo động một vấn đề.",
+          "next": "end"
+        },
+        {
+          "text": "I can add her myself. I'm an admin on that repo now. Hana, you'll have access in five minutes.",
+          "score": 22,
+          "explain_vi": "Gỡ vướng mắc ngay lập tức. Rất nhanh, dù Hana vẫn cần một câu trấn an.",
+          "next": "end"
+        },
+        {
+          "text": "Hana, did you break something?",
+          "score": 8,
+          "explain_vi": "Hana đã hoảng sẵn rồi. Đây là chuyện quyền truy cập, không phải lỗi của cô ấy.",
+          "better": "Hana, it's not your fault. I'll ask Suga to add you to the repo right after this.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Access sorted, PR review at 10, printer... still broken. Ten minutes! A record. 🏆 And hats off to Hana for her first stand-up. Hope is my strategy. Fridays are my reward.",
+      "npcLine_vi": "Quyền truy cập xong, review PR lúc 10 giờ, máy in... vẫn hỏng. Mười phút! Kỷ lục. 🏆 Và ngả mũ trước Hana vì buổi stand-up đầu tiên. Hy vọng là chiến lược của mình. Thứ Sáu là phần thưởng của mình.",
+      "end": true
+    }
+  ]
+}

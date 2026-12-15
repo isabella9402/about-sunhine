@@ -1,0 +1,155 @@
+{
+  "id": "s4-d17-wrong-email-server",
+  "stage": 4,
+  "day": 17,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "A production question: who sent \"TEST TEST\"?",
+  "title_vi": "Câu hỏi production: ai gửi \"TEST TEST\"?",
+  "npc": "jungkook",
+  "location": "open_space",
+  "requires": [
+    "s4-d17-pipeline"
+  ],
+  "vocab": [
+    "environment-variable",
+    "misconfigured"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "yo 👀 quick prod question. Mara's managers are getting test emails from staging. 'TEST TEST hello'. is that your feature? Bank got one too 😬",
+      "npcLine_vi": "ê 👀 hỏi nhanh về production. các quản lý của Mara đang nhận email test từ staging. \"TEST TEST hello\". có phải tính năng của bạn không? Bank cũng nhận được một cái 😬",
+      "guide_vi": "Câu hỏi về production: đừng đoán, đừng đổ lỗi. Đối chiếu thời gian, kiểm tra cấu hình, và báo ngay khi biết.",
+      "choices": [
+        {
+          "text": "Oh no, possibly. My branch was deployed to staging today. Can you check if staging uses the production email server? I'll look at the config now.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Không chối, nhận khả năng là do mình, và hành động ngay. Khi có sự cố, tốc độ và sự thành thật quan trọng hơn sĩ diện.",
+          "next": "env"
+        },
+        {
+          "text": "Let me check right now. What time did the emails arrive? If it was after 2 p.m., it's probably my staging deploy.",
+          "score": 22,
+          "explain_vi": "Hỏi thời điểm để đối chiếu với lần deploy. Cách điều tra sự cố rất bài bản.",
+          "next": "time"
+        },
+        {
+          "text": "Not sure. Maybe someone else did it?",
+          "score": 8,
+          "explain_vi": "Đẩy cho người khác khi chưa kiểm tra. Hãy xem lại lần deploy của mình trước.",
+          "better": "Possibly. My branch was deployed to staging today. I'll check the config now.",
+          "next": "env"
+        },
+        {
+          "text": "Haha, Bank got a test email? Classic.",
+          "score": 2,
+          "explain_vi": "Buồn cười thật. Nhưng khách hàng đang nhận email rác, và Bank không cười.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "npcLine": "2:14 pm 🕑 your deploy was 2:10. so yeah 😅 looks like staging is talking to the real email server. someone set the wrong environment variable",
+      "npcLine_vi": "2 giờ 14 chiều 🕑 bạn deploy lúc 2 giờ 10. vậy là đúng rồi 😅 có vẻ staging đang nói chuyện với máy chủ email thật. ai đó đặt sai biến môi trường",
+      "guide_vi": "Environment variable = biến môi trường, chứa cấu hình khác nhau cho staging và production. Misconfigured = bị cấu hình sai.",
+      "choices": [
+        {
+          "text": "Then it's my deploy, sorry. The staging config is misconfigured. I'll switch the environment variable to the test mail server now and redeploy. Can you tell Daniel?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận trách nhiệm, gọi đúng tên vấn đề (cấu hình sai), sửa ngay, và báo cho người phụ trách hạ tầng.",
+          "next": "apology"
+        },
+        {
+          "text": "Weird. I'll look at it tomorrow.",
+          "score": 8,
+          "explain_vi": "Khách hàng đang nhận email rác ngay lúc này. Lỗi trên production phải xử lý ngay.",
+          "better": "It's my deploy, sorry. I'll fix the environment variable now and redeploy.",
+          "next": "apology"
+        },
+        {
+          "text": "Let's just turn off email for everyone.",
+          "score": 2,
+          "explain_vi": "Hết email rác, nhưng cũng hết luôn tính năng báo cáo qua email. Jungkook nhìn bạn rất lâu.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "env",
+      "npcLine": "checked 👀 staging is using the production email server. someone set the wrong environment variable. and the deploy was at 2:10, yours",
+      "npcLine_vi": "kiểm tra rồi 👀 staging đang dùng máy chủ email của production. ai đó đặt sai biến môi trường. và lần deploy lúc 2 giờ 10 là của bạn",
+      "guide_vi": "Environment variable = biến môi trường, chứa cấu hình khác nhau cho staging và production. Misconfigured = bị cấu hình sai.",
+      "choices": [
+        {
+          "text": "Then it's my deploy, sorry. The staging config is misconfigured. I'll switch the environment variable to the test mail server now and redeploy. Can you tell Daniel?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận trách nhiệm, gọi đúng tên vấn đề (cấu hình sai), sửa ngay, và báo cho người phụ trách hạ tầng.",
+          "next": "apology"
+        },
+        {
+          "text": "Weird. I'll look at it tomorrow.",
+          "score": 8,
+          "explain_vi": "Khách hàng đang nhận email rác ngay lúc này. Lỗi trên production phải xử lý ngay.",
+          "better": "It's my deploy, sorry. I'll fix the environment variable now and redeploy.",
+          "next": "apology"
+        },
+        {
+          "text": "Let's just turn off email for everyone.",
+          "score": 2,
+          "explain_vi": "Hết email rác, nhưng cũng hết luôn tính năng báo cáo qua email. Jungkook nhìn bạn rất lâu.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "apology",
+      "npcLine": "done, Daniel's on it 🛠️ emails stopped. but now Mara's asking in the client channel what 'TEST TEST hello' means 😂 can you reply to her?",
+      "npcLine_vi": "xong, Daniel đang xử lý 🛠️ email dừng rồi. nhưng giờ Mara đang hỏi trong kênh khách hàng \"TEST TEST hello\" nghĩa là gì 😂 bạn trả lời chị ấy được không?",
+      "guide_vi": "Giải thích sự cố cho khách hàng: xin lỗi, nói ngắn gọn chuyện gì xảy ra (không cần chi tiết kỹ thuật), đã sửa chưa, và có ảnh hưởng gì không.",
+      "choices": [
+        {
+          "text": "Sure. 'Hi Mara, sorry about the test emails. That was a staging setting on our side. It's fixed now, and no real data was sent.'",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Xin lỗi, giải thích ngắn gọn bằng ngôn ngữ không kỹ thuật, và trấn an điều khách lo nhất: không có dữ liệu thật bị gửi đi.",
+          "next": "end"
+        },
+        {
+          "text": "Tell her it was a secret feature.",
+          "score": 8,
+          "explain_vi": "Đùa với khách hàng về sự cố có thể làm mất lòng tin. Hãy xin lỗi và giải thích ngắn gọn.",
+          "better": "Hi Mara, sorry about the test emails. It was a staging setting, and it's fixed now.",
+          "next": "end"
+        },
+        {
+          "text": "Let's ignore it. She'll forget.",
+          "score": 2,
+          "explain_vi": "Mara không bao giờ quên. Mara còn có cả sơ đồ.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "perfect reply 👌 Mara said 'no worries, Bank already replied hello'. he's never answered an email that fast 😂",
+      "npcLine_vi": "trả lời chuẩn 👌 Mara bảo \"không sao, Bank đã trả lời hello rồi\". anh ấy chưa bao giờ trả lời email nhanh như vậy 😂",
+      "end": true
+    }
+  ]
+}

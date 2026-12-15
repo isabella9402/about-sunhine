@@ -12,7 +12,8 @@
     "sprint-review",
     "demo",
     "share-screen",
-    "device"
+    "device",
+    "wrap"
   ],
   "xp": 40,
   "start": "start",
@@ -30,14 +31,14 @@
             "boss": 2
           },
           "explain_vi": "Mở đầu chuẩn: chia sẻ màn hình và nói ngay mình sẽ trình bày gì.",
-          "next": "explain"
+          "next": "oops"
         },
         {
           "text": "OK, look at my screen, very simple.",
           "score": 8,
           "explain_vi": "Câu mệnh lệnh \"look at\" hơi cộc. Hãy giới thiệu nội dung bạn sẽ trình bày.",
           "better": "Let me share my screen. Today I'll show you the login button fix.",
-          "next": "explain"
+          "next": "oops"
         },
         {
           "text": "Can someone else do it? I'm shy.",
@@ -45,6 +46,60 @@
           "explain_vi": "Demo là cơ hội để team thấy đóng góp của bạn. Đừng bỏ lỡ!",
           "better": "Sure! Let me share my screen.",
           "retry": true
+        }
+      ]
+    },
+    {
+      "id": "oops",
+      "npcLine": "Uh... we can see your screen. But that's your chat with Jungkook. And a photo of a cat. A very cute cat. Maybe share the browser window?",
+      "npcLine_vi": "Ờ... bọn mình thấy màn hình của bạn rồi. Nhưng đó là đoạn chat với Jungkook. Và một tấm ảnh mèo. Một con mèo rất dễ thương. Chắc bạn chia sẻ cửa sổ trình duyệt nhé?",
+      "guide_vi": "Sự cố kinh điển khi share screen: chia sẻ nhầm cửa sổ! Xin lỗi ngắn gọn, bình tĩnh chia sẻ lại. Đùa nhẹ một câu cũng được.",
+      "choices": [
+        {
+          "text": "Oops, sorry! Let me share the browser window instead. Can everyone see the login page now?",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Xin lỗi gọn, sửa ngay, và hỏi lại để chắc mọi người thấy. Rất chuyên nghiệp.",
+          "next": "explain"
+        },
+        {
+          "text": "Sorry about that! That's my cat, Mochi. Okay, sharing the browser now.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Bình tĩnh và hài hước. Một chút đùa vui giúp không khí thoải mái.",
+          "next": "cat"
+        },
+        {
+          "text": "Who cares? Just look at the cat.",
+          "score": 2,
+          "explain_vi": "Sếp và cả team đang chờ xem demo đấy! 😅",
+          "better": "Oops, sorry! Let me share the browser window instead.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "npcLine": "Mochi is the star of this sprint review. 😂 Mr. Bank wants a copy of that photo. Okay, the login page is up. Let's go!",
+      "npcLine_vi": "Mochi là ngôi sao của buổi sprint review này. 😂 Anh Bank muốn xin tấm ảnh đó. Ok, trang đăng nhập hiện rồi. Bắt đầu thôi!",
+      "guide_vi": "Quay lại nội dung chính của buổi demo.",
+      "choices": [
+        {
+          "text": "Thanks! Okay, let me start with the problem.",
+          "score": 22,
+          "explain_vi": "Chuyển ý gọn gàng về nội dung chính.",
+          "next": "explain"
+        },
+        {
+          "text": "Mochi says hi.",
+          "score": 12,
+          "explain_vi": "Dễ thương, nhưng đến lúc quay lại demo rồi.",
+          "better": "Thanks! Okay, let me start with the problem.",
+          "next": "explain"
         }
       ]
     },
@@ -92,7 +147,7 @@
             "team": 2
           },
           "explain_vi": "Trả lời có bằng chứng cụ thể. Nhắc đến QA đã xác nhận làm câu trả lời đáng tin hơn.",
-          "next": "end"
+          "next": "when"
         },
         {
           "text": "No, but it should work.",
@@ -106,14 +161,38 @@
           "score": 8,
           "explain_vi": "Việc đã làm dùng thì quá khứ và cần tân ngữ: \"Yes, I tested it on all devices.\"",
           "better": "Yes, I tested it on all devices.",
+          "next": "when"
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "npcLine": "Great answer. One more from Mr. Bank, with his mouth full of cookie: \"When can the client see this?\"",
+      "npcLine_vi": "Trả lời hay. Thêm một câu từ anh Bank, miệng đầy bánh quy: \"Khi nào khách hàng xem được cái này?\"",
+      "guide_vi": "Bản sửa nằm trong bản phát hành hôm nay (thứ Sáu), deploy buổi sáng, nên chiều nay khách xem được. Trả lời cụ thể.",
+      "choices": [
+        {
+          "text": "It's in today's release, so the client can see it this afternoon.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Câu trả lời cụ thể, có thời gian rõ ràng. Sếp thích nhất kiểu này.",
+          "next": "end"
+        },
+        {
+          "text": "Soon, I hope!",
+          "score": 10,
+          "explain_vi": "\"Soon\" quá mơ hồ với CEO. Hãy nói thời gian cụ thể.",
+          "better": "It's in today's release, so the client can see it this afternoon.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Great demo! Oh, by the way, Jin from HR wants to see you for your performance review. Good luck, you got this!",
-      "npcLine_vi": "Demo hay lắm! À, Jin bên HR muốn gặp bạn để đánh giá hiệu suất. Chúc may mắn, bạn làm được mà!",
+      "npcLine": "Great demo! Oh, by the way, Jin from HR wants to see you for your performance review. Good luck, you got this! And please send Mr. Bank the cat photo.",
+      "npcLine_vi": "Demo hay lắm! À, Jin bên HR muốn gặp bạn để đánh giá hiệu suất. Chúc may mắn, bạn làm được mà! Và nhớ gửi anh Bank tấm ảnh mèo nhé.",
       "guide_vi": "Buổi demo thành công! Giờ hãy đến phòng HR gặp Jin cho buổi Performance Review. 💬 \"You got this!\" = bạn làm được mà!",
       "end": true
     }

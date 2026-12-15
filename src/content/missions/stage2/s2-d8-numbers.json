@@ -1,0 +1,115 @@
+{
+  "id": "s2-d8-numbers",
+  "stage": 2,
+  "day": 8,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Mr. Bank needs a number",
+  "title": "Give Mr. Bank a number",
+  "title_vi": "Báo con số cho anh Bank",
+  "npc": "copter",
+  "location": "open_space",
+  "requires": [
+    "s2-d8-incident"
+  ],
+  "vocab": [
+    "affected"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nMr. Bank would like to know how many users were affected by this morning's outage. He asked for \"a number, not a story\". I will check your answer twice.\nThanks,\nCopter\nPersonal Assistant to the CEO",
+      "npcLine_vi": "Chào bạn,\nAnh Bank muốn biết có bao nhiêu người dùng bị ảnh hưởng bởi sự cố sáng nay. Anh ấy yêu cầu \"một con số, không phải một câu chuyện\". Tôi sẽ kiểm tra câu trả lời của bạn hai lần.\nCảm ơn,\nCopter\nTrợ lý CEO",
+      "guide_vi": "Sếp muốn con số: đưa con số trước, kèm khoảng thời gian, và nói rõ nếu đó là ước tính.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nAbout 1,200 users were affected, from 9:02 to 9:22. No data was lost. I'll send the exact number after Suga checks the logs.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Con số, thời gian, không mất dữ liệu, và hẹn con số chính xác. Đúng kiểu anh Bank thích.",
+          "next": "double"
+        },
+        {
+          "text": "Hi Copter,\nA lot of users. Maybe all of them.\nBest regards",
+          "score": 10,
+          "explain_vi": "\"A lot\" không phải con số. Anh Bank sẽ nhăn mặt.",
+          "better": "Hi Copter,\nAbout 1,200 users were affected, from 9:02 to 9:22.\nBest regards",
+          "next": "vague"
+        },
+        {
+          "text": "Hi Copter,\nLet me tell you the whole story. It started at 9 a.m., when Suga was drinking tea...",
+          "score": 4,
+          "explain_vi": "Anh Bank đã nói rõ: con số, không phải câu chuyện!",
+          "better": "Hi Copter,\nAbout 1,200 users were affected, from 9:02 to 9:22.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "vague",
+      "npcLine": "Hi,\n\"A lot\" is not a number. Mr. Bank read it and made a face. I have never seen this face before. Could you give me a number, even an estimate?\nCopter",
+      "npcLine_vi": "Chào bạn,\n\"Nhiều\" không phải là con số. Anh Bank đọc xong và nhăn mặt. Tôi chưa từng thấy vẻ mặt này. Bạn cho tôi một con số được không, ước tính cũng được?\nCopter",
+      "choices": [
+        {
+          "text": "Hi Copter,\nSorry! About 1,200 users were affected for 20 minutes. I'll confirm the exact number this afternoon.\nBest regards",
+          "score": 22,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Sửa nhanh, có con số và thời gian. Tốt.",
+          "next": "double"
+        },
+        {
+          "text": "Hi Copter,\nMaybe 1,000? Or 2,000?\nBest regards",
+          "score": 10,
+          "explain_vi": "Hai con số cách nhau gấp đôi thì không giúp được ai. Hãy kiểm tra số liệu giám sát.",
+          "better": "Hi Copter,\nAbout 1,200 users were affected for 20 minutes.\nBest regards",
+          "next": "double"
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "npcLine": "Hi,\nI checked your number twice. The monitoring dashboard says 1,214. You were close. Mr. Bank asks one more thing: will this outage show up in the client's monthly report?\nCopter",
+      "npcLine_vi": "Chào bạn,\nTôi đã kiểm tra con số của bạn hai lần. Bảng giám sát ghi 1.214. Bạn đoán gần đúng. Anh Bank hỏi thêm một điều: sự cố này có xuất hiện trong báo cáo hàng tháng gửi khách hàng không?\nCopter",
+      "guide_vi": "Copter không bao giờ nói dối. Hãy trung thực: có, và giải thích ngắn gọn trong báo cáo.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nThanks for checking! Yes, the report will show 20 minutes of downtime. I'll add a short note about the cause and the fix.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Trung thực và chủ động giải thích. Copter rất hài lòng.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nI'm not sure. I'll ask J-Hope.\nBest regards",
+          "score": 14,
+          "explain_vi": "Hỏi người biết rõ là được, nhưng bạn có thể tự trả lời: báo cáo luôn ghi thời gian sự cố.",
+          "better": "Hi Copter,\nYes, the report will show 20 minutes of downtime. I'll add a short note about the cause.\nBest regards",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nCould we just not mention it in the report?",
+          "score": 3,
+          "explain_vi": "Giấu sự cố khỏi báo cáo? Copter không thể nói dối, và bạn cũng không nên. 😬",
+          "better": "Hi Copter,\nYes, the report will show 20 minutes of downtime. I'll add a short note.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nThank you. Honest and clear. Mr. Bank said \"Good.\" That is his second-best word. His best word is \"cookie\".\nCopter",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn. Trung thực và rõ ràng. Anh Bank nói \"Tốt.\" Đó là từ hay thứ hai của anh ấy. Từ hay nhất là \"bánh quy\".\nCopter",
+      "guide_vi": "Báo cáo cho sếp: con số trước, rõ ràng, trung thực, không kể lể.",
+      "end": true
+    }
+  ]
+}

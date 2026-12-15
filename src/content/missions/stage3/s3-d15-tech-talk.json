@@ -12,7 +12,8 @@
     "tech-talk",
     "knowledge-sharing",
     "elaborate",
-    "get-back-to"
+    "get-back-to",
+    "benchmark"
   ],
   "xp": 40,
   "start": "start",
@@ -20,8 +21,8 @@
     {
       "id": "start",
       "npcLine": "Great tech talk! Knowledge sharing is my favorite thing. After pixels. Everyone loved your slides. Except slide 4. It was one pixel off. I forgive you. Q&A time! First question: could you elaborate on why you chose that PDF library?",
-      "npcLine_vi": "Buổi tech talk hay lắm! Chia sẻ kiến thức là điều mình thích nhất. Sau pixel. Mọi người đều thích slide của bạn. Trừ slide 4. Nó lệch một pixel. Mình tha thứ cho bạn. Đến phần hỏi đáp! Câu hỏi đầu tiên: bạn có thể giải thích chi tiết hơn vì sao bạn chọn thư viện PDF đó không?",
-      "guide_vi": "Elaborate = giải thích chi tiết hơn. Trả lời câu hỏi kỹ thuật: cảm ơn câu hỏi, nêu cách bạn so sánh các lựa chọn, và lý do cụ thể (tốt nhất có số liệu).",
+      "npcLine_vi": "Tech talk tuyệt lắm! Chia sẻ kiến thức là thứ mình thích nhất. Sau pixel. Ai cũng thích slide của bạn. Trừ slide 4. Lệch một pixel. Mình tha thứ cho bạn. Đến phần hỏi đáp! Câu đầu tiên: bạn có thể nói rõ hơn vì sao chọn thư viện PDF đó không?",
+      "guide_vi": "Elaborate = giải thích chi tiết hơn. Trả lời: cảm ơn câu hỏi + lý do cụ thể + lợi ích.",
       "choices": [
         {
           "text": "Good question. We compared three libraries. This one was the fastest, and it supports charts, so it saved us about a week of work.",
@@ -29,30 +30,85 @@
           "rep": {
             "team": 2
           },
-          "explain_vi": "Có quy trình so sánh, có lý do, có con số. Câu trả lời của người hiểu rõ mình đang làm gì.",
-          "next": "unknown"
+          "explain_vi": "Lý do rõ ràng, có so sánh, có lợi ích đo được.",
+          "next": "benchmark"
         },
         {
           "text": "Because it was the first result on Google.",
           "score": 8,
-          "explain_vi": "Trung thực đến mức đáng yêu. 😄 Nhưng trong tech talk, hãy nói về tiêu chí lựa chọn.",
-          "better": "We compared three libraries. This one was the fastest and supports charts.",
-          "next": "unknown"
+          "explain_vi": "Thành thật nhưng nghe không chuyên nghiệp. Mọi người muốn biết lý do kỹ thuật.",
+          "better": "We compared three libraries, and this one was the fastest and supports charts.",
+          "next": "google"
         },
         {
           "text": "No questions, please. I'm shy.",
           "score": 4,
-          "explain_vi": "Phần hỏi đáp là phần quan trọng nhất của buổi chia sẻ! Hít thở sâu và trả lời nhé.",
+          "explain_vi": "Q&A là phần quan trọng của tech talk. Hãy tự tin trả lời!",
           "better": "Good question. We compared three libraries, and this one was the fastest.",
           "retry": true
         }
       ]
     },
     {
+      "id": "google",
+      "npcLine": "...The first result. On Google. Okay. Daniel is raising his hand. He looks worried. He's always worried, but now he looks extra worried. Can you give us a better reason?",
+      "npcLine_vi": "...Kết quả đầu tiên. Trên Google. Được thôi. Daniel đang giơ tay. Anh ấy trông lo lắng. Anh ấy lúc nào cũng lo, nhưng giờ còn lo hơn nữa. Bạn có thể đưa ra lý do tốt hơn không?",
+      "guide_vi": "Sửa lại câu trả lời: thành thật nhưng bổ sung dữ kiện bạn đã kiểm tra.",
+      "choices": [
+        {
+          "text": "Fair question. It was the first result, but then we compared it with two others, and it was the fastest. So it wasn't just luck. It was luck plus testing.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thành thật, có dữ kiện, và còn hài hước. Cả phòng sẽ cười (và Daniel bớt lo).",
+          "next": "benchmark"
+        },
+        {
+          "text": "Google is always right.",
+          "score": 3,
+          "explain_vi": "Daniel sẽ còn lo hơn nữa 😅 Hãy đưa ra dữ kiện.",
+          "better": "We compared it with two others, and it was the fastest.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "benchmark",
+      "npcLine": "Nice! Linh has a question: \"You said it was the fastest. How did you measure that?\" She's holding a pen. That means she's serious.",
+      "npcLine_vi": "Hay! Linh có câu hỏi: \"Bạn nói nó nhanh nhất. Bạn đo bằng cách nào?\" Cô ấy đang cầm bút. Nghĩa là cô ấy nghiêm túc đấy.",
+      "guide_vi": "Benchmark = bài đo hiệu năng. Mô tả cách đo (cùng dữ liệu, nhiều lần) và kết quả bằng con số.",
+      "choices": [
+        {
+          "text": "We ran a small benchmark: the same 50-page report in each library, five times. Ours took about two seconds. The others took four to six.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Rõ ràng: cách đo công bằng, có con số so sánh.",
+          "next": "unknown"
+        },
+        {
+          "text": "It just felt faster.",
+          "score": 10,
+          "explain_vi": "\"Cảm thấy\" không phải là phép đo. Hãy nói cách bạn kiểm tra.",
+          "better": "We ran a small benchmark with the same report in each library.",
+          "next": "unknown"
+        },
+        {
+          "text": "Trust me, I'm a developer.",
+          "score": 3,
+          "explain_vi": "Câu này làm mọi người càng không tin 😄",
+          "better": "We ran a small benchmark: the same report in each library, five times.",
+          "retry": true
+        }
+      ]
+    },
+    {
       "id": "unknown",
-      "npcLine": "Nice! Now a hard one from Jungkook. He asks: \"How much memory does the export use with ten thousand pages?\" ...Don't look at me. I only understand pixels.",
-      "npcLine_vi": "Hay! Giờ đến câu khó từ Jungkook. Cậu ấy hỏi: \"Bản xuất dùng bao nhiêu bộ nhớ với mười nghìn trang?\" ...Đừng nhìn mình. Mình chỉ hiểu pixel thôi.",
-      "guide_vi": "Không biết câu trả lời? Đừng đoán. Câu chuyên nghiệp nhất: \"That's a good question. I don't know yet. Let me check and get back to you.\" (trả lời lại sau) kèm thời hạn.",
+      "npcLine": "Now a hard one from Jungkook. He asks: \"How much memory does the export use with ten thousand pages?\" ...Don't look at me. I only understand pixels.",
+      "npcLine_vi": "Giờ là câu khó từ Jungkook. Cậu ấy hỏi: \"Bản xuất dùng bao nhiêu bộ nhớ với mười nghìn trang?\" ...Đừng nhìn mình. Mình chỉ hiểu pixel thôi.",
+      "guide_vi": "Get back to = phản hồi lại sau. Khi không biết: thành thật + hứa tìm hiểu + hạn trả lời. Đừng đoán bừa.",
       "choices": [
         {
           "text": "That's a really good question, and honestly, I don't know yet. We haven't tested it with ten thousand pages. Let me check and get back to you by Friday.",
@@ -60,30 +116,85 @@
           "rep": {
             "team": 2
           },
-          "explain_vi": "Thừa nhận không biết, giải thích vì sao, hứa trả lời kèm thời hạn. Đây là câu trả lời của người đáng tin.",
-          "next": "end"
+          "explain_vi": "Câu trả lời chuyên nghiệp nhất khi không biết: thành thật và có hạn trả lời.",
+          "next": "money"
         },
         {
           "text": "Probably not much?",
           "score": 8,
-          "explain_vi": "Đoán trong buổi chia sẻ kỹ thuật rất rủi ro: mọi người có thể tin và dùng con số sai.",
+          "explain_vi": "Đoán bừa trước cả team là rủi ro. Hãy thừa nhận chưa biết và hẹn trả lời.",
           "better": "I don't know yet. Let me check and get back to you by Friday.",
-          "next": "end"
+          "next": "money"
         },
         {
           "text": "Ten thousand pages? Nobody will ever do that.",
           "score": 4,
-          "explain_vi": "Tomás sẽ làm vậy. Ngay chiều nay. Chỉ để kiểm tra. 😈",
-          "better": "Good question. We haven't tested that yet. Let me check and get back to you.",
+          "explain_vi": "Người dùng luôn làm điều bạn không ngờ tới. Hãy tôn trọng câu hỏi.",
+          "better": "Good question. I don't know yet, but I'll check and get back to you.",
           "retry": true
         }
       ]
     },
     {
+      "id": "money",
+      "npcLine": "Uh-oh. Bank just walked in. He asks: \"Will this feature make us money?\" Everyone is looking at you. Including me. Especially me.",
+      "npcLine_vi": "Ối. Bank vừa bước vào. Anh ấy hỏi: \"Tính năng này có giúp mình kiếm tiền không?\" Mọi người đang nhìn bạn. Kể cả mình. Đặc biệt là mình.",
+      "guide_vi": "Câu hỏi bất ngờ từ sếp lớn: trả lời ngắn, nối tính năng với giá trị kinh doanh (khách hàng, doanh thu).",
+      "choices": [
+        {
+          "text": "Good question. Indirectly, yes. Clients asked for this feature, so it helps us keep them happy. And Mara's team already wants an Excel export next.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Ngắn, đúng trọng tâm, nối kỹ thuật với giá trị kinh doanh. CEO thích kiểu trả lời này.",
+          "next": "wrap"
+        },
+        {
+          "text": "That's a question for sales, not for me.",
+          "score": 10,
+          "explain_vi": "Đẩy câu hỏi đi nghe hơi né tránh. Developer cũng nên hiểu giá trị của tính năng mình làm.",
+          "better": "Indirectly, yes. Clients asked for it, so it helps us keep them happy.",
+          "next": "wrap"
+        },
+        {
+          "text": "I'm just a developer. Money is scary.",
+          "score": 3,
+          "explain_vi": "Đáng yêu 😄 nhưng Bank cần một câu trả lời.",
+          "better": "Indirectly, yes. Clients asked for this feature, so it helps us keep them.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "npcLine": "Bank nodded! He never nods! We're out of time. Any last words for the team? Keep it short. Like my patience with buttons that aren't centered.",
+      "npcLine_vi": "Bank gật đầu kìa! Anh ấy chưa bao giờ gật đầu! Hết giờ rồi. Có lời cuối nào cho cả team không? Ngắn thôi nhé. Như sự kiên nhẫn của mình với mấy cái nút không căn giữa.",
+      "guide_vi": "Kết thúc buổi chia sẻ: cảm ơn, chỉ chỗ xem tài liệu, và mời hỏi thêm.",
+      "choices": [
+        {
+          "text": "Thanks for all the questions. The slides and the benchmark are on the wiki. If you have more questions, send me a message, and I'll get back to you.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Kết thúc chuyên nghiệp: cảm ơn, chia sẻ tài liệu, mở đường cho câu hỏi sau.",
+          "next": "end"
+        },
+        {
+          "text": "That's all. Bye.",
+          "score": 12,
+          "explain_vi": "Hơi cụt. Một lời cảm ơn và chỗ để xem slide sẽ tốt hơn.",
+          "better": "Thanks for all the questions. The slides are on the wiki.",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "\"I don't know yet, I'll get back to you\" is the most senior sentence in tech. Great talk! ...Oh, and I fixed slide 4 while you were talking. You're welcome. 💛",
-      "npcLine_vi": "\"Mình chưa biết, mình sẽ trả lời lại sau\" là câu nói senior nhất trong ngành công nghệ. Buổi chia sẻ tuyệt lắm! ...À, mình đã sửa slide 4 trong lúc bạn đang nói rồi. Không có gì. 💛",
-      "guide_vi": "Chia sẻ kiến thức giúp cả team giỏi hơn, và giúp bạn được nhìn nhận như một người sẵn sàng lên cấp.",
+      "npcLine": "\"I don't know yet, I'll get back to you\" is the most senior sentence in tech. And you got a nod from Bank! Great talk! ...Oh, and I fixed slide 4 while you were talking. You're welcome. 💛",
+      "npcLine_vi": "\"Tôi chưa biết, tôi sẽ phản hồi lại sau\" là câu nói \"senior\" nhất trong ngành. Và bạn còn được Bank gật đầu! Bài nói tuyệt lắm! ...À, mình đã sửa slide 4 trong lúc bạn nói. Không có gì. 💛",
+      "guide_vi": "Q&A tốt: trả lời có dữ kiện, thành thật khi chưa biết, nối với giá trị kinh doanh, và kết thúc gọn gàng.",
       "end": true
     }
   ]

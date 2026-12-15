@@ -17,7 +17,8 @@
     "follow-up",
     "recap",
     "action-item",
-    "deadline"
+    "deadline",
+    "cc"
   ],
   "xp": 35,
   "start": "start",
@@ -25,8 +26,8 @@
     {
       "id": "start",
       "npcLine": "Hi,\nMr. Bank asked me to make sure the client gets a follow-up email after today's call. Could you send me a short recap first? I'll check it before it goes out. I always check everything twice.\nThanks,\nCopter\nPersonal Assistant to the CEO",
-      "npcLine_vi": "Chào bạn, anh Bank nhờ mình đảm bảo khách hàng nhận được email follow-up sau cuộc gọi hôm nay. Bạn gửi mình một bản tóm tắt ngắn trước nhé? Mình sẽ kiểm tra trước khi gửi đi. Mình luôn kiểm tra mọi thứ hai lần. Cảm ơn, Copter, Thư ký riêng của CEO",
-      "guide_vi": "Follow-up email = email gửi sau cuộc họp. Recap = tóm tắt. Một recap tốt có: những gì đã thống nhất và action items (việc cần làm) kèm người phụ trách và deadline.",
+      "npcLine_vi": "Chào bạn,\nAnh Bank nhờ tôi đảm bảo khách hàng nhận được email follow-up sau cuộc gọi hôm nay. Bạn gửi tôi một bản tóm tắt ngắn trước được không? Tôi sẽ kiểm tra trước khi gửi đi. Tôi luôn kiểm tra mọi thứ hai lần.\nCảm ơn,\nCopter\nTrợ lý CEO",
+      "guide_vi": "Recap tốt nói rõ đã THỐNG NHẤT điều gì (không chỉ \"đã nói về\" điều gì).",
       "choices": [
         {
           "text": "Hi Copter,\nHere's the recap: we agreed to build photo upload with cropping (max 5 MB) this sprint. Filters and stickers will be estimated separately.\nBest regards",
@@ -34,30 +35,53 @@
           "rep": {
             "client": 2
           },
-          "explain_vi": "Rõ ràng, có số liệu cụ thể, nói rõ cái gì trong scope và cái gì để sau. Copter đọc hai lần và vẫn thấy chuẩn!",
+          "explain_vi": "Ngắn gọn, nêu rõ quyết định và phạm vi. Copter đọc hai lần và gật đầu.",
           "next": "actions"
         },
         {
-          "text": "Hi Copter, the meeting was good. The client was happy. Thanks!",
-          "score": 8,
-          "explain_vi": "Thân thiện nhưng không có thông tin gì: đã thống nhất điều gì?",
-          "better": "Here's the recap: we agreed to build photo upload with cropping this sprint.",
-          "retry": true
+          "text": "Hi Copter,\nWe talked about photos, filters, stickers and an AI.\nBest regards",
+          "score": 12,
+          "explain_vi": "Chỉ liệt kê chủ đề, chưa nói đã thống nhất gì.",
+          "better": "Hi Copter,\nWe agreed to build photo upload with cropping (max 5 MB) this sprint. Filters and stickers will be estimated separately.\nBest regards",
+          "next": "missing"
         },
         {
-          "text": "Hi Copter, we talked about photos, filters, stickers and an AI.",
-          "score": 12,
-          "explain_vi": "Liệt kê chủ đề nhưng không nói rõ quyết định. Khách có thể hiểu là sẽ làm tất cả!",
-          "better": "We agreed to build photo upload with cropping. Filters and stickers will be estimated separately.",
+          "text": "Hi Copter, the meeting was good. The client was happy. Thanks!",
+          "score": 6,
+          "explain_vi": "Không có thông tin nào dùng được. Recap cần nêu quyết định.",
+          "better": "Hi Copter,\nWe agreed to build photo upload with cropping (max 5 MB) this sprint.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "npcLine": "Hi,\nThank you. I read it twice. But I still don't know what we agreed. Did we agree to build the AI? Mr. Bank will ask.\nCopter",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn. Tôi đã đọc hai lần. Nhưng tôi vẫn không biết mình đã thống nhất gì. Mình có đồng ý làm AI không? Anh Bank sẽ hỏi đấy.\nCopter",
+      "choices": [
+        {
+          "text": "Hi Copter,\nSorry for the confusion. We agreed on photo upload with cropping (max 5 MB) this sprint. Filters, stickers and the AI will be estimated separately.\nBest regards",
+          "score": 22,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Xin lỗi ngắn gọn và làm rõ quyết định. Tốt.",
+          "next": "actions"
+        },
+        {
+          "text": "Hi Copter,\nNo AI. Probably.\nBest regards",
+          "score": 8,
+          "explain_vi": "\"Probably\" là từ Copter ghét nhất trong email.",
+          "better": "Hi Copter,\nWe agreed on photo upload with cropping this sprint. The AI will be estimated separately.\nBest regards",
           "next": "actions"
         }
       ]
     },
     {
       "id": "actions",
-      "npcLine": "Thank you. I read it twice. One thing is missing: the action items. Who does what, and by when?",
-      "npcLine_vi": "Cảm ơn bạn. Mình đọc hai lần rồi. Thiếu một thứ: action items. Ai làm gì, và hạn khi nào?",
-      "guide_vi": "Action item = việc cụ thể cần làm. Công thức: [Người] + [việc] + [deadline].",
+      "npcLine": "Hi,\nThank you. I read it twice. One thing is missing: the action items. Who does what, and by when?\nCopter",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn. Tôi đã đọc hai lần. Còn thiếu một thứ: các action item. Ai làm gì, và hạn khi nào?\nCopter",
+      "guide_vi": "Action item = việc cần làm sau cuộc họp: AI làm + LÀM GÌ + HẠN (deadline).",
       "choices": [
         {
           "text": "Action items: I'll send the upload design by Wednesday, and RM will share the estimate for filters by Friday.",
@@ -66,30 +90,85 @@
             "client": 2,
             "boss": 1
           },
-          "explain_vi": "Hoàn hảo: người phụ trách, việc cụ thể, deadline rõ ràng. Không ai có thể hiểu nhầm.",
-          "next": "end"
-        },
-        {
-          "text": "We will do things soon.",
-          "score": 4,
-          "explain_vi": "Ai? Việc gì? \"Soon\" là khi nào? Copter không thể chấp nhận điều này. 😅",
-          "better": "I'll send the upload design by Wednesday, and RM will share the estimate by Friday.",
-          "retry": true
+          "explain_vi": "Đủ người làm, việc làm và hạn chót. Rõ ràng tuyệt đối!",
+          "next": "cc"
         },
         {
           "text": "I'll send the design. RM will do the estimate.",
           "score": 15,
           "explain_vi": "Có người và việc, nhưng thiếu deadline.",
-          "better": "I'll send the design by Wednesday, and RM will share the estimate by Friday.",
+          "better": "I'll send the upload design by Wednesday, and RM will share the estimate by Friday.",
+          "next": "cc"
+        },
+        {
+          "text": "We will do things soon.",
+          "score": 4,
+          "explain_vi": "Không ai, không gì, không khi nào. Copter đọc hai lần vẫn không hiểu. 😅",
+          "better": "I'll send the upload design by Wednesday, and RM will share the estimate by Friday.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "cc",
+      "npcLine": "Hi,\nClear owners, clear deadlines. Now, who should I CC on the email to the client? Mr. Bank wants to be in everything. Literally everything.\nCopter",
+      "npcLine_vi": "Chào bạn,\nNgười phụ trách rõ, hạn chót rõ. Giờ, tôi nên CC những ai trong email gửi khách hàng? Anh Bank muốn có mặt trong mọi thứ. Đúng nghĩa đen là mọi thứ.\nCopter",
+      "guide_vi": "CC (carbon copy) = gửi bản sao cho người cần biết. Chỉ CC người liên quan, không CC cả công ty.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nPlease send it to Mara and CC RM, J-Hope and Mr. Bank. That way everyone has the same information.\nThanks",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Đúng người, có lý do. Copter ghi chú lại.",
+          "next": "twist"
+        },
+        {
+          "text": "Hi Copter,\nCC the whole company, just in case.\nThanks",
+          "score": 10,
+          "explain_vi": "Cả công ty sẽ nhận email không liên quan tới mình. Chỉ CC người cần biết.",
+          "better": "Hi Copter,\nPlease send it to Mara and CC RM, J-Hope and Mr. Bank.\nThanks",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Hi,\nOne more thing. I checked twice: RM's notes say the estimate is due on Thursday, but your recap says Friday. Which one is correct? I cannot send something that might be wrong. I cannot lie, even by accident.\nCopter",
+      "npcLine_vi": "Chào bạn,\nThêm một chuyện. Tôi đã kiểm tra hai lần: ghi chú của RM nói hạn gửi ước lượng là thứ Năm, nhưng bản tóm tắt của bạn ghi thứ Sáu. Cái nào đúng? Tôi không thể gửi thứ có thể sai. Tôi không thể nói dối, kể cả vô tình.\nCopter",
+      "guide_vi": "Khi thông tin không khớp: cảm ơn người phát hiện, xác nhận thông tin đúng, và sửa nguồn còn lại.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nGood catch, thank you! We told the client Friday. I'll ask RM to update his notes, so everything matches.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Cảm ơn, xác nhận, và sửa cho đồng bộ. Copter cực kỳ hài lòng.",
           "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nEither one is fine.\nBest regards",
+          "score": 10,
+          "explain_vi": "Với Copter, \"cái nào cũng được\" là không được. Hãy xác nhận ngày đúng.",
+          "better": "Hi Copter,\nGood catch! We told the client Friday. I'll ask RM to update his notes.\nBest regards",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nJust pick one. Nobody will notice.",
+          "score": 3,
+          "explain_vi": "Copter sẽ để ý. Copter luôn để ý. 👀",
+          "better": "Hi Copter,\nGood catch! We told the client Friday.\nBest regards",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Perfect. Clear owners, clear deadlines. I'll send it to the client now and copy Mr. Bank. ...He likes it when people are this organized. So do I.",
-      "npcLine_vi": "Hoàn hảo. Người phụ trách rõ, deadline rõ. Mình sẽ gửi cho khách hàng ngay và CC anh Bank. ...Anh ấy thích những người ngăn nắp như vậy. Mình cũng thế.",
-      "guide_vi": "\"copy someone\" (CC) = gửi kèm một bản cho người đó. Copter cực kỳ tỉ mỉ, nên email của bạn phải chuẩn từng chữ.",
+      "npcLine": "Hi,\nEverything matches now. I'll send it to the client and copy Mr. Bank. He likes it when people are this organized. So do I.\nCopter",
+      "npcLine_vi": "Chào bạn,\nGiờ mọi thứ đã khớp. Tôi sẽ gửi cho khách hàng và CC anh Bank. Anh ấy thích những người ngăn nắp thế này. Tôi cũng vậy.\nCopter",
+      "guide_vi": "Email follow-up: quyết định → action item (ai, gì, khi nào) → đúng người nhận → thông tin khớp nhau.",
       "end": true
     }
   ]

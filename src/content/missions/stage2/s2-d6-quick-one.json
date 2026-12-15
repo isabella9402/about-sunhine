@@ -1,0 +1,110 @@
+{
+  "id": "s2-d6-quick-one",
+  "stage": 2,
+  "day": 6,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Quick one about the login page",
+  "title": "Answer the client's \"quick one\"",
+  "title_vi": "Trả lời yêu cầu \"nhanh thôi\" của khách hàng",
+  "npc": "mara",
+  "location": "open_space",
+  "requires": [
+    "s2-d6-planning"
+  ],
+  "vocab": [
+    "mid-sprint",
+    "sprint"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi!\nQuick one: can we add a \"Remember me\" checkbox to the login page this sprint? It's tiny. Like, 10 minutes tiny.\nQuick one number two: can it remember people for one year?\nThanks!\nMara",
+      "npcLine_vi": "Chào!\nNhanh thôi: mình thêm ô \"Ghi nhớ đăng nhập\" vào trang đăng nhập trong sprint này được không? Nhỏ xíu. Kiểu 10 phút là xong.\nNhanh thôi số hai: nó nhớ người dùng một năm được không?\nCảm ơn!\nMara",
+      "guide_vi": "Sprint vừa bắt đầu, không nên thêm việc mới giữa sprint (mid-sprint). Từ chối lịch sự: cảm ơn → giải thích → đưa phương án (backlog, ước lượng ở lần planning sau).",
+      "choices": [
+        {
+          "text": "Hi Mara,\nThanks for the idea! The sprint started today, and we try not to add new work mid-sprint. I'll add \"Remember me\" to the backlog, and we can estimate it at the next planning.\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Cảm ơn, giải thích lý do, đưa phương án rõ ràng. Từ chối mà khách vẫn vui!",
+          "next": "why"
+        },
+        {
+          "text": "Hi Mara,\nSure, we'll add it today!\nBest regards",
+          "score": 12,
+          "explain_vi": "Hứa ngay khi chưa ước lượng và sprint đã đầy. \"10 phút\" của khách hàng thường là 3 ngày của developer.",
+          "better": "Hi Mara,\nThanks for the idea! The sprint started today, so it's out of scope for now. I'll add it to the backlog.\nBest regards",
+          "next": "promise"
+        },
+        {
+          "text": "Hi Mara,\nNo. Please stop sending quick ones.",
+          "score": 4,
+          "explain_vi": "Quá cộc với khách hàng. Hãy cảm ơn và giải thích.",
+          "better": "Hi Mara,\nThanks for the idea! The sprint started today, so it's out of scope for now.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "npcLine": "Hi,\nOkay, okay. But honestly, our users forget their passwords every day. That's why I want \"Remember me\" so much. Can you at least tell me when?\nMara",
+      "npcLine_vi": "Chào,\nỜ, ờ. Nhưng thật lòng, người dùng của chúng tôi ngày nào cũng quên mật khẩu. Vì vậy tôi rất muốn có \"Ghi nhớ đăng nhập\". Ít nhất bạn cho tôi biết khi nào được không?\nMara",
+      "guide_vi": "Thể hiện bạn hiểu vấn đề của khách. Nhắc tới giải pháp đang làm (password reset) và hẹn thời điểm có ước lượng, không hứa ngày làm xong.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nI understand. Good news: the password reset is in this sprint, so it will help users soon. I'll ask J-Hope to put \"Remember me\" at the top of the backlog, and you'll get an estimate after the next planning.\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Đồng cảm, đưa tin tốt, và hứa điều nằm trong tầm tay (ước lượng, không phải ngày xong).",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nMaybe next month.\nBest regards",
+          "score": 12,
+          "explain_vi": "\"Maybe\" làm khách khó lên kế hoạch. Hãy nói khi nào họ có ước lượng.",
+          "better": "Hi Mara,\nI understand. You'll get an estimate after the next planning.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "promise",
+      "npcLine": "Hi,\nYAY! 🎉 I already told my boss it's coming on Friday.\n...Wait. Did you check with J-Hope first?\nMara",
+      "npcLine_vi": "Chào,\nYAY! 🎉 Tôi đã báo sếp là thứ Sáu sẽ có rồi.\n...Khoan. Bạn đã hỏi J-Hope chưa?\nMara",
+      "guide_vi": "Lỡ hứa sai thì sửa càng sớm càng tốt: xin lỗi, giải thích, hẹn thời điểm trả lời chắc chắn.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nSorry, I spoke too soon. I need to check with J-Hope first, because the sprint is already full. I'll get back to you today.\nBest regards",
+          "score": 22,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Nhận sai sớm, rõ ràng và hẹn thời gian trả lời. Khách sẽ tin bạn hơn.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nNo, but it's probably fine.\nBest regards",
+          "score": 8,
+          "explain_vi": "\"Probably fine\" và sếp của khách đã được hứa thứ Sáu... nguy hiểm! Hãy đính chính ngay.",
+          "better": "Hi Mara,\nSorry, I spoke too soon. I need to check with J-Hope first. I'll get back to you today.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nGot it, thank you! Clear answer, no surprises. I like that.\n...Quick one number three: do you like cats? Unrelated. Just asking.\nMara",
+      "npcLine_vi": "Chào,\nHiểu rồi, cảm ơn bạn! Trả lời rõ ràng, không bất ngờ. Tôi thích vậy.\n...Nhanh thôi số ba: bạn có thích mèo không? Không liên quan. Hỏi chơi thôi.\nMara",
+      "guide_vi": "Với yêu cầu ngoài phạm vi giữa sprint: cảm ơn → giải thích → đưa vào backlog → hẹn ước lượng.",
+      "end": true
+    }
+  ]
+}

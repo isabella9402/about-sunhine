@@ -12,7 +12,8 @@
     "bottleneck",
     "database-index",
     "latency",
-    "optimize"
+    "optimize",
+    "query-plan"
   ],
   "xp": 40,
   "start": "start",
@@ -30,20 +31,70 @@
             "team": 2
           },
           "explain_vi": "Đã đo, chỉ đúng chỗ, và giải thích nguyên nhân. Jungkook đặt ly cà phê xuống để lắng nghe. Hiếm lắm đấy.",
-          "next": "options"
+          "next": "proof"
         },
         {
           "text": "Maybe it's the internet? Or the frontend?",
           "score": 8,
           "explain_vi": "Đoán mò và đổ cho người khác. Jimin ở bàn bên đã nghe thấy chữ \"frontend\". 👀",
           "better": "I profiled it. The bottleneck is the database query: there's no index on the user_id column.",
-          "next": "options"
+          "next": "measure"
         },
         {
           "text": "It's probably DNS. Daniel says it's always DNS.",
           "score": 2,
           "explain_vi": "Daniel nói \"never DNS\". Và bây giờ Daniel đang nhìn bạn từ bên kia phòng. Hãy đo trước khi đoán.",
           "better": "I profiled it. The bottleneck is the database query: there's no index on the user_id column.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "npcLine": "The internet? Bro, my internet is faster than my legs. 😅 Let's check, not guess. How would you find out where the time goes?",
+      "npcLine_vi": "Mạng á? Ông ơi, mạng của tôi còn nhanh hơn chân tôi. 😅 Kiểm tra đi, đừng đoán. Bạn sẽ tìm xem thời gian bị tốn ở đâu bằng cách nào?",
+      "guide_vi": "Đừng đoán, hãy đo. Query plan = kế hoạch thực thi câu truy vấn, cho biết database đọc dữ liệu thế nào.",
+      "choices": [
+        {
+          "text": "I'd open the browser's network tab first. If the API call takes most of the eight seconds, I'll look at the query plan in the database.",
+          "score": 25,
+          "explain_vi": "Đo từng bước, từ ngoài vào trong: trình duyệt trước, rồi đến database. Đây là cách tìm nút thắt bài bản.",
+          "next": "proof"
+        },
+        {
+          "text": "I'll add some console.log lines everywhere.",
+          "score": 10,
+          "explain_vi": "Cũng là một cách, nhưng chậm và rối. Công cụ đo có sẵn (network tab, query plan) nhanh hơn nhiều.",
+          "better": "I'd check the browser's network tab first, then the query plan in the database.",
+          "next": "proof"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "npcLine": "Show me. ...Okay, the query plan says 'Seq Scan on reports'. Two million rows. Every time. Golden backend, rusty query. 😅 Why does that happen?",
+      "npcLine_vi": "Cho tôi xem. ...Rồi, query plan ghi \"Seq Scan on reports\". Hai triệu dòng. Lần nào cũng vậy. Backend vàng, câu truy vấn gỉ sét. 😅 Tại sao lại thế?",
+      "choices": [
+        {
+          "text": "Because there's no index on the user_id column, the database reads every row to find one user's reports. With an index, it can jump straight to them.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải thích nguyên nhân rõ ràng và dễ hiểu: không có index thì phải đọc từng dòng; có index thì nhảy thẳng tới dữ liệu cần.",
+          "next": "options"
+        },
+        {
+          "text": "Because the table is too big.",
+          "score": 10,
+          "explain_vi": "Bảng lớn không phải vấn đề, database xử lý hàng tỷ dòng mỗi ngày. Vấn đề là không có index.",
+          "better": "There's no index on user_id, so the database reads every row to find one user's reports.",
+          "next": "options"
+        },
+        {
+          "text": "Because the database is lazy. Like me on Mondays.",
+          "score": 2,
+          "explain_vi": "Database không lười. Nó chỉ làm đúng những gì bạn bảo. Đó mới là vấn đề.",
           "retry": true
         }
       ]
@@ -61,14 +112,14 @@
             "team": 2
           },
           "explain_vi": "Hai phương án, trade-off rõ ràng, và một đề xuất cụ thể. Cách nói của người hiểu hệ thống.",
-          "next": "end"
+          "next": "twist"
         },
         {
           "text": "Let's rewrite the whole backend in Rust.",
           "score": 8,
           "explain_vi": "Viết lại toàn bộ backend để sửa một câu truy vấn? Jungkook sẽ cần thêm nhiều cà phê nữa. Hãy thử cách nhỏ nhất trước.",
           "better": "We could add an index, which should cut the latency to under a second.",
-          "next": "end"
+          "next": "twist"
         },
         {
           "text": "Let's ask the managers to open the page on Sunday night.",
@@ -80,10 +131,68 @@
       ]
     },
     {
+      "id": "twist",
+      "npcLine": "Wait. Adding an index to a table with two million rows... will that lock the table? Mara's users are online right now. I don't want to be the guy who broke reports at lunchtime.",
+      "npcLine_vi": "Khoan. Thêm index vào bảng hai triệu dòng... có khóa bảng không? Người dùng của Mara đang online đấy. Tôi không muốn thành người làm sập báo cáo vào giờ ăn trưa.",
+      "guide_vi": "Thay đổi database trên production cần cẩn thận: có khóa bảng không? Nên làm lúc nào? Thử trên staging chưa?",
+      "choices": [
+        {
+          "text": "Good point. We can create the index concurrently, so the table isn't locked. It takes longer, but users won't notice. Or we wait until tonight.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Biết cách tạo index mà không khóa bảng (concurrently), và còn đưa phương án dự phòng. Jungkook gật gù.",
+          "next": "test"
+        },
+        {
+          "text": "Let's be safe and add it tonight, after 10 p.m., when traffic is low. I'll test it on staging this afternoon first.",
+          "score": 22,
+          "explain_vi": "Cẩn thận: làm vào giờ ít người dùng và thử trên staging trước. Một lựa chọn an toàn khác.",
+          "next": "test"
+        },
+        {
+          "text": "It'll be fine. It's just an index.",
+          "score": 8,
+          "explain_vi": "Trên bảng lớn, tạo index có thể khóa bảng và làm chậm cả hệ thống. Đừng chủ quan với production.",
+          "better": "We can create the index concurrently, so the table isn't locked.",
+          "next": "test"
+        },
+        {
+          "text": "Let's add it at lunchtime and blame the internet.",
+          "score": 2,
+          "explain_vi": "Jungkook đã thử đổ lỗi cho mạng rồi. Không ăn thua.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "npcLine": "Nice. Staging first, always. Last thing: how will we know it actually worked? 'It feels faster' is not a metric. I tried that once. Bank said no.",
+      "npcLine_vi": "Hay. Luôn luôn staging trước. Cuối cùng: làm sao biết nó thật sự hiệu quả? \"Cảm giác nhanh hơn\" không phải là chỉ số. Tôi thử nói thế một lần rồi. Bank bảo không.",
+      "choices": [
+        {
+          "text": "We'll compare the latency before and after. It's eight seconds now, and our target is under one second. I'll check the dashboard on Monday at 8 a.m.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Có số liệu trước và sau, có mục tiêu rõ ràng, và kiểm tra đúng lúc cao điểm. Bank sẽ nói \"được\".",
+          "next": "end"
+        },
+        {
+          "text": "We'll ask Mara if it feels faster.",
+          "score": 10,
+          "explain_vi": "Cảm nhận của khách hàng quan trọng, nhưng cần số liệu đo được: độ trễ trước và sau.",
+          "better": "We'll compare the latency before and after. Our target is under one second.",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
       "npcLine": "Index added. Eight seconds down to 0.3. 🚀 That's faster than my coffee machine. I'm a bit jealous. Of the database. Not you. ...Okay, also you.",
       "npcLine_vi": "Đã thêm index. Từ tám giây xuống còn 0,3. 🚀 Nhanh hơn cả máy pha cà phê của tôi. Tôi hơi ghen tị. Với cái database. Không phải với bạn. ...Thôi được, cả với bạn nữa.",
-      "guide_vi": "Vấn đề hiệu năng: đo → tìm bottleneck → đưa phương án và trade-off → đề xuất.",
       "end": true
     }
   ]

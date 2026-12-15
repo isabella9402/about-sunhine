@@ -1,0 +1,101 @@
+{
+  "id": "s1-d1-ceo-welcome",
+  "stage": 1,
+  "day": 1,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Welcome coffee with Mr. Bank",
+  "title": "Welcome coffee with the CEO",
+  "title_vi": "Cà phê chào mừng với CEO",
+  "npc": "copter",
+  "location": "ceo_office",
+  "vocab": [
+    "available",
+    "calendar-invite"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nMr. Bank meets every new team member for a short welcome coffee. He has two time slots this week: Thursday at 10:00 or Friday at 15:00. Which one works for you?\nI checked his calendar twice, so both are really free.\nBest,\nCopter",
+      "npcLine_vi": "Chào bạn, anh Bank luôn uống cà phê chào mừng ngắn với mỗi thành viên mới. Tuần này anh ấy có hai khung giờ: thứ Năm lúc 10:00 hoặc thứ Sáu lúc 15:00. Bạn tiện giờ nào? Mình đã kiểm tra lịch anh ấy hai lần, nên cả hai đều trống thật. Thân, Copter",
+      "guide_vi": "Copter mời bạn chọn time slot (khung giờ) gặp CEO. Trả lời email: chào, cảm ơn, chọn một khung giờ, kết thư.",
+      "choices": [
+        {
+          "text": "Hi Copter, thank you for the invitation! Thursday at 10:00 works best for me. Best regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Email chuẩn: chào, cảm ơn, chọn rõ khung giờ, kết thư lịch sự. \"works best for me\" = tiện nhất với tôi.",
+          "next": "thu"
+        },
+        {
+          "text": "Hi Copter, thanks! Friday at 15:00 is better for me. Best regards",
+          "score": 22,
+          "explain_vi": "Cũng rất tốt: ngắn, rõ, lịch sự.",
+          "next": "fri"
+        },
+        {
+          "text": "Whatever time. I'm busy.",
+          "score": 2,
+          "rep": {
+            "boss": -2
+          },
+          "explain_vi": "\"Whatever\" nghe rất thờ ơ, nhất là khi trả lời lời mời của CEO!",
+          "better": "Hi Copter, thank you! Thursday at 10:00 works for me. Best regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "thu",
+      "npcLine": "Great, I've booked Thursday at 10:00. One small question from Mr. Bank: coffee or tea? He says it's a test. I don't think it's a test. But he is smiling strangely.",
+      "npcLine_vi": "Tuyệt, mình đã đặt thứ Năm lúc 10:00. Anh Bank có một câu hỏi nhỏ: cà phê hay trà? Anh ấy bảo đây là bài kiểm tra. Mình không nghĩ là kiểm tra đâu. Nhưng anh ấy đang cười rất lạ.",
+      "guide_vi": "Chọn đồ uống và trả lời lịch sự. Không có đáp án sai đâu (chắc vậy).",
+      "choices": [
+        {
+          "text": "Coffee, please. And I promise to pass the test!",
+          "score": 22,
+          "explain_vi": "Lịch sự và hài hước. \"promise to + động từ\".",
+          "next": "end"
+        },
+        {
+          "text": "Tea, please. Thank you!",
+          "score": 22,
+          "explain_vi": "Ngắn gọn, lịch sự.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "fri",
+      "npcLine": "Booked: Friday at 15:00. Just so you know, on Friday afternoons Mr. Bank eats a lot of cookies. He will offer you one. Please say yes. Coffee or tea?",
+      "npcLine_vi": "Đã đặt: thứ Sáu lúc 15:00. Để bạn biết trước, chiều thứ Sáu anh Bank ăn rất nhiều bánh quy. Anh ấy sẽ mời bạn một cái. Làm ơn nhận nhé. Cà phê hay trà?",
+      "guide_vi": "Chọn đồ uống và trả lời lịch sự.",
+      "choices": [
+        {
+          "text": "Coffee, please. And I'll happily say yes to the cookie!",
+          "score": 22,
+          "explain_vi": "Lịch sự và vui vẻ. \"happily\" = sẵn lòng.",
+          "next": "end"
+        },
+        {
+          "text": "Tea, please. Thank you!",
+          "score": 22,
+          "explain_vi": "Ngắn gọn, lịch sự.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Noted! I've sent you a calendar invite. Please don't be late. Mr. Bank is never late. Well, sometimes he is late. But I am never late.",
+      "npcLine_vi": "Đã ghi nhận! Mình đã gửi bạn lời mời trên lịch. Đừng đến muộn nhé. Anh Bank không bao giờ muộn. À, thỉnh thoảng anh ấy muộn. Nhưng mình thì không bao giờ.",
+      "guide_vi": "Calendar invite = lời mời họp trên lịch. Nhớ bấm \"Accept\" để xác nhận.",
+      "end": true
+    }
+  ]
+}

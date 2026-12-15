@@ -1,0 +1,139 @@
+{
+  "id": "s1-d3-standup",
+  "stage": 1,
+  "day": 3,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Stand-up: staging is down",
+  "title_vi": "Stand-up: server staging bị sập",
+  "npc": "rm",
+  "location": "meeting_room",
+  "vocab": [
+    "staging",
+    "blocker"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, everyone! J-Hope is stuck in another meeting, so I'm running stand-up today. Short and sweet, I promise. Jimin just said \"pixels, pixels, more pixels.\" Thanks, Jimin. You're up! What did you do yesterday?",
+      "npcLine_vi": "Chào buổi sáng mọi người! J-Hope đang kẹt ở cuộc họp khác, nên hôm nay mình chủ trì stand-up. Ngắn gọn thôi, hứa đấy. Jimin vừa nói \"pixel, pixel, thêm pixel.\" Cảm ơn Jimin. Đến lượt bạn! Hôm qua bạn làm gì?",
+      "guide_vi": "Hôm qua bạn nhận ticket đầu tiên và sửa lỗi chính tả trên nút đăng nhập và đăng ký. Việc đã làm dùng thì quá khứ. 💬 \"You're up\" = đến lượt bạn.",
+      "choices": [
+        {
+          "text": "Yesterday I took my first ticket and fixed the typo on the login and sign-up buttons.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cụ thể, đúng thì quá khứ (took, fixed), đúng phong cách stand-up.",
+          "next": "today"
+        },
+        {
+          "text": "Some typo stuff.",
+          "score": 10,
+          "explain_vi": "Quá mơ hồ. Hãy nói rõ ticket nào, đã làm gì.",
+          "better": "Yesterday I fixed the typo on the login and sign-up buttons.",
+          "next": "today"
+        },
+        {
+          "text": "Yesterday I fix the typo.",
+          "score": 3,
+          "explain_vi": "Có \"yesterday\" thì phải dùng quá khứ: \"Yesterday I fixed the typo.\"",
+          "better": "Yesterday I fixed the typo on the login button.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "npcLine": "Nice, clean work. And what's the plan for today?",
+      "npcLine_vi": "Gọn gàng lắm. Còn kế hoạch hôm nay thì sao?",
+      "guide_vi": "Hôm nay bạn sẽ push nhánh code và mở pull request (PR) đầu tiên. Nếu hơi lo về Git, cứ nói thật.",
+      "choices": [
+        {
+          "text": "Today I'll push my branch and open my first pull request. Jungkook offered to help me with Git.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Kế hoạch rõ ràng, và cho team biết bạn đã có người hỗ trợ.",
+          "next": "staging"
+        },
+        {
+          "text": "I'll open a pull request, I think. But I'm a bit nervous about Git.",
+          "score": 20,
+          "explain_vi": "Thật thà về cảm xúc trong stand-up cũng tốt: team sẽ biết để giúp bạn.",
+          "next": "nervous"
+        },
+        {
+          "text": "Today I'm going to rewrite the whole app.",
+          "score": 3,
+          "explain_vi": "Một intern viết lại toàn bộ ứng dụng trong một ngày? RM vừa làm rơi cốc cà phê. 😅",
+          "better": "Today I'll push my branch and open my first pull request.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "nervous",
+      "npcLine": "Totally normal. Everyone is scared of Git. Even Git is scared of Git. Jungkook can sit with you after this. Okay?",
+      "npcLine_vi": "Hoàn toàn bình thường. Ai cũng sợ Git. Đến Git cũng sợ Git. Sau buổi này Jungkook có thể ngồi cùng bạn. Được chứ?",
+      "guide_vi": "RM đề nghị Jungkook giúp bạn. Hãy cảm ơn.",
+      "choices": [
+        {
+          "text": "Thanks, that would really help!",
+          "score": 22,
+          "explain_vi": "Nhận lời giúp đỡ một cách vui vẻ. \"That would really help\" = vậy thì giúp được nhiều lắm.",
+          "next": "staging"
+        },
+        {
+          "text": "Okay, I'll ask him.",
+          "score": 15,
+          "explain_vi": "Được, nhưng thêm lời cảm ơn sẽ ấm áp hơn.",
+          "better": "Thanks, that would really help!",
+          "next": "staging"
+        }
+      ]
+    },
+    {
+      "id": "staging",
+      "npcLine": "Great. Oh, V has a hand up. V says: \"The staging server is down, so nobody can test.\" Hmm, that's a blocker for the whole team. Does it block you today?",
+      "npcLine_vi": "Tốt. Ồ, V đang giơ tay. V nói: \"Server staging bị sập, nên không ai test được.\" Hừm, đó là blocker của cả team. Nó có chặn việc của bạn hôm nay không?",
+      "guide_vi": "Staging = môi trường thử nghiệm giống thật, trước khi lên production. Bạn chỉ cần staging sau khi PR được merge, nên hôm nay nó chưa chặn bạn. Hãy trả lời chính xác, không phóng đại.",
+      "choices": [
+        {
+          "text": "Not today. I only need staging after my PR is merged. So no blockers for me.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Phân tích đúng ảnh hưởng tới mình, không phóng đại. Rất chuyên nghiệp.",
+          "next": "end"
+        },
+        {
+          "text": "Should I try to fix the server?",
+          "score": 10,
+          "explain_vi": "Nhiệt tình, nhưng sửa server không phải việc của intern ngày thứ ba. Hãy nói nó có ảnh hưởng tới bạn không.",
+          "better": "Not today. I only need staging after my PR is merged.",
+          "next": "end"
+        },
+        {
+          "text": "Yes! Then I can't do anything today.",
+          "score": 5,
+          "explain_vi": "Không đúng: hôm nay bạn vẫn push code và mở PR được. Phóng đại blocker làm team rối thêm.",
+          "better": "Not today. I only need staging after my PR is merged.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect answer. Jungkook, can you check staging? ...He's already typing. Okay, let's take the details offline. Stand-up done in eight minutes. A new record!",
+      "npcLine_vi": "Trả lời chuẩn. Jungkook, cậu xem staging được không? ...Cậu ấy đang gõ rồi. Ok, chi tiết thì bàn riêng sau. Stand-up xong trong tám phút. Kỷ lục mới!",
+      "guide_vi": "Trong stand-up, nói rõ blocker có ảnh hưởng tới mình hay không giúp cả team ưu tiên đúng việc.",
+      "end": true
+    }
+  ]
+}

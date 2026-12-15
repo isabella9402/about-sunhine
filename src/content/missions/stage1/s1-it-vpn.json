@@ -8,9 +8,6 @@
   "title_vi": "Xin quyền truy cập VPN",
   "npc": "suga",
   "location": "it_helpdesk",
-  "requires": [
-    "s1-hr-laptop"
-  ],
   "vocab": [
     "it-helpdesk",
     "vpn",
@@ -98,14 +95,14 @@
             "team": 2
           },
           "explain_vi": "Xác nhận đúng hướng dẫn. Cấu trúc \"I'll... if I get...\" là câu điều kiện loại 1, nói về việc có thể xảy ra trong tương lai.",
-          "next": "end"
+          "next": "error"
         },
         {
           "text": "OK, if error I call you.",
           "score": 8,
           "explain_vi": "Ý đúng nhưng sai ngữ pháp. Câu điều kiện loại 1: \"If I get an error, I'll call you.\" Và Suga muốn bạn gửi screenshot, không phải gọi điện.",
           "better": "OK. If I get an error, I'll send you a screenshot.",
-          "next": "end"
+          "next": "error"
         },
         {
           "text": "Can't you install it for me?",
@@ -117,9 +114,91 @@
       ]
     },
     {
+      "id": "error",
+      "npcLine": "...Wow, you installed it already? Fast. I was halfway through a nap. Wait, your face looks worried. What does it say on your screen?",
+      "npcLine_vi": "...Ồ, bạn cài xong rồi à? Nhanh thế. Mình mới ngủ trưa được một nửa. Khoan, mặt bạn trông lo lắng. Màn hình hiện gì thế?",
+      "guide_vi": "Màn hình báo: \"Error 809: connection failed\". Hãy đọc chính xác thông báo lỗi và gửi screenshot như Suga dặn. Mô tả lỗi chính xác giúp IT sửa nhanh hơn rất nhiều.",
+      "choices": [
+        {
+          "text": "It says \"Error 809: connection failed\". Here's a screenshot.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đọc đúng mã lỗi và gửi kèm screenshot: đúng như Suga dặn. Dân IT rất quý người báo lỗi kiểu này.",
+          "next": "fix"
+        },
+        {
+          "text": "It says something red. I closed it.",
+          "score": 8,
+          "explain_vi": "\"Something red\" không giúp được gì, và đóng thông báo lỗi thì mất thông tin. Hãy đọc mã lỗi và chụp màn hình.",
+          "better": "It says \"Error 809: connection failed\". Here's a screenshot.",
+          "next": "fix"
+        },
+        {
+          "text": "Nothing. It's fine.",
+          "score": 3,
+          "explain_vi": "Giấu lỗi thì chẳng ai giúp được bạn. Hãy nói thật và mô tả lỗi.",
+          "better": "It says \"Error 809: connection failed\". Here's a screenshot.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "npcLine": "Ah, 809. Classic. You're on the guest Wi-Fi. The VPN hates the guest Wi-Fi. Switch to \"Sunshine-Staff\" and try again.",
+      "npcLine_vi": "À, lỗi 809. Kinh điển. Bạn đang dùng Wi-Fi cho khách. VPN ghét Wi-Fi cho khách. Chuyển sang mạng \"Sunshine-Staff\" rồi thử lại đi.",
+      "guide_vi": "Suga tìm ra nguyên nhân: bạn đang dùng Wi-Fi khách. Hãy làm theo, hoặc hỏi mật khẩu Wi-Fi nhân viên nếu chưa có. 💬 \"switch to\" = chuyển sang.",
+      "choices": [
+        {
+          "text": "Okay, I'm switching to the staff Wi-Fi now... It's connected!",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Làm theo ngay và báo kết quả. Thì hiện tại tiếp diễn \"I'm switching\" = đang chuyển.",
+          "next": "end"
+        },
+        {
+          "text": "What's the password for the staff Wi-Fi?",
+          "score": 20,
+          "explain_vi": "Câu hỏi hợp lý: bạn chưa biết mật khẩu thì phải hỏi.",
+          "next": "wifi"
+        },
+        {
+          "text": "Can you restart the internet?",
+          "score": 4,
+          "explain_vi": "Không ai \"khởi động lại internet\" được đâu! 😅 Suga đã chỉ cách: chuyển sang Wi-Fi nhân viên.",
+          "better": "Okay, I'm switching to the staff Wi-Fi now.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "wifi",
+      "npcLine": "It's on the back of your badge. Yes, really. Nobody reads the back of their badge. Nobody.",
+      "npcLine_vi": "Nó ở mặt sau thẻ của bạn. Thật đấy. Chẳng ai đọc mặt sau thẻ cả. Chẳng ai.",
+      "guide_vi": "Mật khẩu in ở mặt sau thẻ ra vào. Hãy xác nhận và báo kết quả.",
+      "choices": [
+        {
+          "text": "Oh, I see it. Okay, I'm connected now. Thanks!",
+          "score": 22,
+          "explain_vi": "Xác nhận, báo kết quả, cảm ơn: ngắn và đủ.",
+          "next": "end"
+        },
+        {
+          "text": "Can you just tell me?",
+          "score": 10,
+          "explain_vi": "Mật khẩu đang nằm ngay trên tay bạn! Tự xem trước khi hỏi giúp tiết kiệm thời gian của cả hai.",
+          "better": "Oh, I see it. Okay, I'm connected now. Thanks!",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Anytime. Oh, and never share your password with anyone. Not even me.",
-      "npcLine_vi": "Lúc nào cũng được. À, đừng bao giờ đưa mật khẩu cho ai. Kể cả mình.",
+      "npcLine": "Nice. You're in. Oh, and never share your password with anyone. Not even me. Especially not me. I forget everything.",
+      "npcLine_vi": "Ổn rồi. Bạn vào được rồi đấy. À, đừng bao giờ đưa mật khẩu cho ai. Kể cả mình. Nhất là mình. Mình quên hết mọi thứ.",
       "guide_vi": "VPN đã sẵn sàng! Quay lại báo cáo với RM. Nếu muốn, ghé pantry (góc dưới bên trái) trò chuyện với J-Hope.",
       "end": true
     }

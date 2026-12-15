@@ -1,0 +1,148 @@
+{
+  "id": "s4-d18-pdf-request",
+  "stage": 4,
+  "day": 18,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Quick one (after the meeting)",
+  "title": "The client's \"quick one\" after the meeting",
+  "title_vi": "Câu \"hỏi nhanh\" của khách sau cuộc họp",
+  "npc": "mara",
+  "location": "meeting_room",
+  "requires": [
+    "s4-d18-priorities"
+  ],
+  "vocab": [
+    "defer",
+    "approver"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nThanks for this morning. Lovely meeting. Quick one: for the demo, could the reports also export to PDF? Our board meets next Friday, and they love PDFs. They print them. Then they scan them.\nCheers,\nMara",
+      "npcLine_vi": "Chào bạn,\nCảm ơn buổi sáng nay. Cuộc họp rất tuyệt. Hỏi nhanh: cho buổi demo, báo cáo có thể xuất ra PDF không? Hội đồng quản trị bên tôi họp thứ Sáu tới, và họ mê PDF. Họ in ra. Rồi họ scan lại.\nThân,\nMara",
+      "guide_vi": "\"Quick one\" của khách hàng hiếm khi nhỏ. Ghi nhận ý tưởng, nhắc lại phạm vi đã thống nhất, hoặc hỏi nhu cầu thật phía sau.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nThanks for the great meeting! PDF export is a good idea, but it isn't part of the demo. We agreed on the mobile view this morning. Could we defer PDF to the next sprint?\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Ghi nhận ý tưởng, nhắc lại điều đã thống nhất, và đề xuất thời điểm khác. \"Defer\" = hoãn lại, dời sang sau.",
+          "next": "board"
+        },
+        {
+          "text": "Hi Mara,\nThanks! Before I answer, could you tell me what the board needs to see? If it's one or two reports, there might be a quicker way than a full PDF export.\nBest regards",
+          "score": 22,
+          "explain_vi": "Hỏi nhu cầu thật phía sau yêu cầu. Thường có cách đơn giản hơn điều khách đề nghị.",
+          "next": "need"
+        },
+        {
+          "text": "Hi Mara,\nSure, no problem!\nBest regards",
+          "score": 8,
+          "explain_vi": "Vừa thống nhất phạm vi sáng nay, chiều đã nhận thêm việc. Đó chính là scope creep.",
+          "better": "Hi Mara,\nGood idea, but it isn't part of the demo. Could we defer it to the next sprint?\nBest regards",
+          "next": "board"
+        },
+        {
+          "text": "Hi Mara,\nNo. We said no new ideas. Read the notes.\nBest regards",
+          "score": 2,
+          "explain_vi": "Đúng về nội dung, sai hoàn toàn về giọng điệu. Mara đang in email này ra để cho sếp xem.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "npcLine": "Hi,\nFair. But my boss says the board \"really, really\" needs it. He used two \"really\"s. That's serious for him. Is there anything you can do?\nMara",
+      "npcLine_vi": "Chào bạn,\nHợp lý. Nhưng sếp tôi nói hội đồng \"thật sự, thật sự\" cần nó. Anh ấy dùng hai chữ \"thật sự\". Với anh ấy thế là nghiêm trọng lắm rồi. Bạn có cách nào không?\nMara",
+      "choices": [
+        {
+          "text": "Hi Mara,\nHere's an idea: for the board, I can send the weekly sales report as a PDF by hand next Thursday. Then we build the real PDF export next sprint. Does that work?\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Giải pháp tạm thời (workaround) cho nhu cầu gấp, và tính năng thật để sprint sau. Khách có cái họ cần, demo vẫn an toàn.",
+          "next": "signoff"
+        },
+        {
+          "text": "Hi Mara,\nI'll try, but I can't promise anything.\nBest regards",
+          "score": 10,
+          "explain_vi": "Mơ hồ, khách không biết sẽ nhận được gì. Hãy đưa một phương án cụ thể.",
+          "better": "Hi Mara,\nFor the board, I can send the sales report as a PDF by hand next Thursday.\nBest regards",
+          "next": "signoff"
+        },
+        {
+          "text": "Hi Mara,\nThe board can take a screenshot.\nBest regards",
+          "score": 3,
+          "explain_vi": "Về kỹ thuật thì được. Về quan hệ khách hàng thì không.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "need",
+      "npcLine": "Hi,\nGood question! They only need the weekly sales report. One page. They'll look at it for about four seconds.\nMara",
+      "npcLine_vi": "Chào bạn,\nCâu hỏi hay! Họ chỉ cần báo cáo doanh số hằng tuần. Một trang. Họ sẽ nhìn nó khoảng bốn giây.\nMara",
+      "choices": [
+        {
+          "text": "Hi Mara,\nHere's an idea: for the board, I can send the weekly sales report as a PDF by hand next Thursday. Then we build the real PDF export next sprint. Does that work?\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Giải pháp tạm thời (workaround) cho nhu cầu gấp, và tính năng thật để sprint sau. Khách có cái họ cần, demo vẫn an toàn.",
+          "next": "signoff"
+        },
+        {
+          "text": "Hi Mara,\nI'll try, but I can't promise anything.\nBest regards",
+          "score": 10,
+          "explain_vi": "Mơ hồ, khách không biết sẽ nhận được gì. Hãy đưa một phương án cụ thể.",
+          "better": "Hi Mara,\nFor the board, I can send the sales report as a PDF by hand next Thursday.\nBest regards",
+          "next": "signoff"
+        },
+        {
+          "text": "Hi Mara,\nThe board can take a screenshot.\nBest regards",
+          "score": 3,
+          "explain_vi": "Về kỹ thuật thì được. Về quan hệ khách hàng thì không.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "signoff",
+      "npcLine": "Hi,\nThat's perfect. My boss is happy. He's already deciding which font to complain about.\nOne last thing: J-Hope said changes need an approver. Who approves them on your side?\nMara",
+      "npcLine_vi": "Chào bạn,\nHoàn hảo. Sếp tôi vui rồi. Anh ấy đang chọn xem sẽ phàn nàn về phông chữ nào.\nCòn một chuyện: J-Hope nói thay đổi cần có người phê duyệt. Bên bạn ai phê duyệt?\nMara",
+      "guide_vi": "Approver = người phê duyệt. Copy someone in = CC ai đó vào email.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nJ-Hope is the approver for scope changes. I'll send him a short note today with the plan: the manual PDF for the board, and the export in the next sprint. I'll copy you in.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Trả lời rõ ai phê duyệt, và chủ động gửi tóm tắt kế hoạch có CC khách hàng. Mọi thứ đều có giấy trắng mực đen.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nNo idea, honestly.\nBest regards",
+          "score": 10,
+          "explain_vi": "Là chủ tính năng, bạn nên biết quy trình phê duyệt thay đổi. Ở đây là J-Hope.",
+          "better": "Hi Mara,\nJ-Hope is the approver for scope changes. I'll send him the plan today.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nJ-Hope replied in two minutes: \"Approved! Hope is my strategy.\" I don't know what that means, but I like it.\nCheers,\nMara",
+      "npcLine_vi": "Chào bạn,\nJ-Hope trả lời trong hai phút: \"Duyệt! Hy vọng là chiến lược của tôi.\" Tôi không hiểu câu đó nghĩa là gì, nhưng tôi thích.\nThân,\nMara",
+      "end": true
+    }
+  ]
+}

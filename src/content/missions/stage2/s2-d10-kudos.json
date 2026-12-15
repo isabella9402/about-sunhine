@@ -1,0 +1,104 @@
+{
+  "id": "s2-d10-kudos",
+  "stage": 2,
+  "day": 10,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Help Hana write kudos",
+  "title_vi": "Giúp Hana viết lời cảm ơn (kudos)",
+  "npc": "hana",
+  "location": "open_space",
+  "vocab": [
+    "thank-you-note"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hi!! 👋 question: there's a kudos board for the end of the sprint. i want to thank Jimin for helping me with CSS. what should i write?",
+      "npcLine_vi": "chào!! 👋 câu hỏi: có một bảng kudos cho cuối sprint. em muốn cảm ơn anh Jimin vì đã giúp em làm CSS. em nên viết gì ạ?",
+      "guide_vi": "Kudos = lời khen, cảm ơn công khai. Một thank-you note (lời cảm ơn) hay: nêu cụ thể người đó đã làm gì.",
+      "choices": [
+        {
+          "text": "Great idea! Try something specific, like: \"Thanks, Jimin, for helping me fix the CSS layout. I learned a lot!\"",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cụ thể, chân thành. Jimin sẽ rất cảm động.",
+          "next": "more"
+        },
+        {
+          "text": "Just write \"thanks\".",
+          "score": 10,
+          "explain_vi": "Ngắn quá, thiếu cụ thể. Kudos hay là kudos nói rõ lý do.",
+          "better": "Try something specific, like: \"Thanks, Jimin, for helping me fix the CSS layout.\"",
+          "next": "short"
+        },
+        {
+          "text": "Kudos boards are silly.",
+          "score": 3,
+          "explain_vi": "Hana buồn rồi. 😢 Cảm ơn đồng nghiệp là điều tốt.",
+          "better": "Great idea! Try: \"Thanks, Jimin, for helping me fix the CSS layout.\"",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "npcLine": "only \"thanks\"? 🤔 it feels a bit... small. Jimin spent 2 hours with me!",
+      "npcLine_vi": "chỉ \"thanks\" thôi ạ? 🤔 em thấy hơi... nhỏ. anh Jimin dành cả 2 tiếng với em mà!",
+      "choices": [
+        {
+          "text": "You're right! Write what he did, like \"Thanks, Jimin, for spending 2 hours on my CSS bug.\"",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đã cụ thể hơn nhiều. Tốt!",
+          "next": "more"
+        },
+        {
+          "text": "Add three emojis, then.",
+          "score": 8,
+          "explain_vi": "Emoji vui, nhưng không thay được lời cảm ơn cụ thể.",
+          "better": "Write what he did, like \"Thanks, Jimin, for spending 2 hours on my CSS bug.\"",
+          "next": "more"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "npcLine": "love it!! ✨ question 2: should i give kudos to someone else too? i have 3 stickers.",
+      "npcLine_vi": "thích quá!! ✨ câu 2: em có nên tặng kudos cho ai khác nữa không ạ? em có 3 sticker.",
+      "guide_vi": "Nghĩ tới người đã giúp cả nhóm trong sprint.",
+      "choices": [
+        {
+          "text": "Maybe give one to Suga too. He helped everyone during the incident.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Ghi nhận người làm việc thầm lặng. Rất tinh tế.",
+          "next": "end"
+        },
+        {
+          "text": "Keep them for yourself.",
+          "score": 8,
+          "explain_vi": "Sticker kudos là để tặng mà! 😄",
+          "better": "Maybe give one to Suga too. He helped everyone during the incident.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "done!! ✨ one for Jimin, one for Suga, and one for you, for answering all my questions. that's 11 questions this week. ...ok, 12. i just thought of another one.",
+      "npcLine_vi": "xong!! ✨ một cho anh Jimin, một cho anh Suga, và một cho anh/chị, vì đã trả lời hết câu hỏi của em. tuần này là 11 câu. ...à, 12. em vừa nghĩ ra thêm một câu.",
+      "guide_vi": "Kudos tốt: cụ thể người đó đã làm gì và nó giúp bạn thế nào.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "s3-d13-standup",
+  "stage": 3,
+  "day": 13,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Stand-up before the client demo",
+  "title_vi": "Stand-up trước buổi demo với khách hàng",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "dry-run",
+    "fallback"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, everyone! Big day: the client demo is at 11. Let's keep stand-up short. Your update first, please.",
+      "npcLine_vi": "Chào buổi sáng mọi người! Ngày quan trọng: demo với khách hàng lúc 11 giờ. Giữ stand-up ngắn thôi. Bạn cập nhật trước nhé.",
+      "guide_vi": "Nói ra cảm xúc (hơi lo) trong stand-up là bình thường, miễn là cập nhật vẫn rõ ràng.",
+      "choices": [
+        {
+          "text": "Yesterday I fixed the CPU issue and finished the PDF charts. Today I'll do the demo with Mara at 11. No blockers, but I'm a bit nervous.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cập nhật đầy đủ và thành thật về cảm xúc. Rất con người.",
+          "next": "dryrun"
+        },
+        {
+          "text": "Demo today. That's it.",
+          "score": 10,
+          "explain_vi": "Quá ngắn. Team muốn biết hôm qua bạn đã hoàn thành gì.",
+          "better": "Yesterday I finished the PDF charts. Today I'll do the demo with Mara at 11.",
+          "next": "dryrun"
+        },
+        {
+          "text": "Can we cancel the demo? I'm not ready.",
+          "score": 3,
+          "explain_vi": "Khách hàng đã sắp xếp lịch rồi. Hãy chuẩn bị thay vì huỷ.",
+          "better": "Yesterday I finished the PDF charts. Today I'll do the demo at 11.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "dryrun",
+      "npcLine": "Nervous is normal! Did you do a dry run? Last time, someone did a demo without practice, and the app showed \"Hello World\" to the client. In Comic Sans.",
+      "npcLine_vi": "Lo lắng là bình thường! Bạn đã chạy thử chưa? Lần trước có người demo mà không tập trước, và ứng dụng hiện \"Hello World\" cho khách hàng xem. Bằng font Comic Sans.",
+      "guide_vi": "Dry run = buổi chạy thử trước sự kiện thật. Lên kế hoạch chạy thử ở đúng môi trường thật (phòng họp, màn hình, Wi-Fi).",
+      "choices": [
+        {
+          "text": "Not yet. I'll do a quick dry run at 10 in the meeting room, with the real screen. Could someone watch and give me feedback?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Kế hoạch cụ thể, đúng môi trường thật, và còn xin góp ý.",
+          "next": "fallback"
+        },
+        {
+          "text": "Yes, I tested it twice yesterday on my laptop. It worked both times.",
+          "score": 20,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tốt, nhưng laptop của bạn khác với phòng họp. J-Hope sẽ hỏi thêm.",
+          "next": "laptop"
+        },
+        {
+          "text": "A dry run? Real developers test in production.",
+          "score": 3,
+          "explain_vi": "Câu đùa nguy hiểm nhất ngành IT 😅",
+          "better": "Not yet. I'll do a quick dry run at 10 in the meeting room.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "laptop",
+      "npcLine": "On your laptop. And in the meeting room? Different screen, different Wi-Fi, different universe.",
+      "npcLine_vi": "Trên laptop của bạn. Còn trong phòng họp thì sao? Màn hình khác, Wi-Fi khác, vũ trụ khác.",
+      "choices": [
+        {
+          "text": "Good point. I'll do a dry run in the meeting room at 10, with the real screen and the real Wi-Fi.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tiếp thu nhanh, kế hoạch cụ thể.",
+          "next": "fallback"
+        },
+        {
+          "text": "It'll be fine. It's the same app.",
+          "score": 8,
+          "explain_vi": "Ứng dụng giống nhau, nhưng môi trường thì không. Đó là nơi demo hay hỏng nhất.",
+          "better": "Good point. I'll do a dry run in the meeting room at 10.",
+          "next": "fallback"
+        }
+      ]
+    },
+    {
+      "id": "fallback",
+      "npcLine": "Great. And what's your fallback plan if the test server goes down? Because servers love demos. They love to die during them.",
+      "npcLine_vi": "Tuyệt. Và kế hoạch dự phòng của bạn là gì nếu server test bị sập? Vì server rất thích demo. Chúng thích chết đúng lúc demo.",
+      "guide_vi": "Fallback (plan) = phương án dự phòng. Nêu cụ thể bạn sẽ chuẩn bị gì và dùng khi nào.",
+      "choices": [
+        {
+          "text": "I'll record a short video of the export today, and I'll have a few PDF files ready. If the server goes down, I'll show those.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Phương án dự phòng thực tế, chuẩn bị sẵn. Rất chuyên nghiệp.",
+          "next": "linh"
+        },
+        {
+          "text": "I'll say sorry and reschedule.",
+          "score": 10,
+          "explain_vi": "Có thể cần, nhưng khách hàng đã dành thời gian. Hãy chuẩn bị thứ gì đó để vẫn demo được.",
+          "better": "I'll record a short video and have some PDF files ready, just in case.",
+          "next": "linh"
+        }
+      ]
+    },
+    {
+      "id": "linh",
+      "npcLine": "Love it. Oh, one more thing: Linh is asking if she can join the demo and watch how Mara uses the export. Is that okay with you?",
+      "npcLine_vi": "Tuyệt. À, còn một việc: Linh hỏi cô ấy có thể tham gia demo để xem Mara dùng tính năng xuất như thế nào không. Bạn thấy ổn không?",
+      "guide_vi": "Hoan nghênh đồng nghiệp tham gia và giao cho họ vai trò cụ thể.",
+      "choices": [
+        {
+          "text": "Sure, that's a great idea. Linh can see where Mara gets confused. Linh, could you take notes about the user experience?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Hợp tác tốt: đồng ý, thấy được giá trị, và giao vai trò rõ ràng.",
+          "next": "end"
+        },
+        {
+          "text": "Only if she doesn't talk.",
+          "score": 10,
+          "explain_vi": "Nghe hơi khó chịu với đồng nghiệp. Hãy chào đón và giao việc cụ thể.",
+          "better": "Sure! Linh, could you take notes about the user experience?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Dry run at 10, fallback ready, Linh taking notes. This team! Hope is my strategy, but today we also have a plan. Two strategies!",
+      "npcLine_vi": "Chạy thử lúc 10 giờ, phương án dự phòng sẵn sàng, Linh ghi chú. Team này tuyệt quá! Hy vọng là chiến lược của mình, nhưng hôm nay mình còn có kế hoạch. Hai chiến lược!",
+      "guide_vi": "Trước sự kiện quan trọng: chạy thử ở môi trường thật + phương án dự phòng + đúng người tham gia.",
+      "end": true
+    }
+  ]
+}

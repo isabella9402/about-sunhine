@@ -1,0 +1,98 @@
+{
+  "id": "s1-d5-wiki",
+  "stage": 1,
+  "day": 5,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Add a line to the team wiki",
+  "title_vi": "Viết một dòng lên wiki của team",
+  "npc": "jimin",
+  "location": "open_space",
+  "vocab": [
+    "wiki"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hiii 🌸 every Friday, new people add one line to the team wiki: \"one thing I learned this week\". what's yours?",
+      "npcLine_vi": "chàooo 🌸 thứ Sáu nào người mới cũng viết một dòng lên wiki của team: \"một điều mình học được tuần này\". của bạn là gì?",
+      "guide_vi": "Chia sẻ một bài học của tuần. Viết ngắn, cụ thể, dùng thì quá khứ \"I learned...\".",
+      "choices": [
+        {
+          "text": "this week I learned to ask for help early. it saves a lot of time 🙏",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Bài học thật, cụ thể, có lý do. Cả team sẽ gật gù.",
+          "next": "nice"
+        },
+        {
+          "text": "I learned that Git is scary, but it's okay 😅",
+          "score": 20,
+          "explain_vi": "Thật thà và hài hước.",
+          "next": "git"
+        },
+        {
+          "text": "nothing, I already know everything",
+          "score": 2,
+          "explain_vi": "Tuần đầu đi làm mà không học được gì? Nghe hơi kiêu đấy.",
+          "better": "this week I learned to ask for help early",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "nice",
+      "npcLine": "aww, RM will cry happy tears 🥹 can you add it to the \"Week 1\" page? I made the page. the fonts are perfect. don't touch them",
+      "npcLine_vi": "ôi, RM sẽ khóc vì vui mất 🥹 bạn thêm nó vào trang \"Week 1\" nhé? mình làm trang đó. font chữ hoàn hảo rồi. đừng động vào",
+      "guide_vi": "Xác nhận đã thêm vào wiki (và không động vào font của Jimin).",
+      "choices": [
+        {
+          "text": "done! I added my line, and I didn't touch the fonts 😄",
+          "score": 22,
+          "explain_vi": "Xác nhận đã làm, đùa đúng kiểu Jimin.",
+          "next": "end"
+        },
+        {
+          "text": "okay, will do",
+          "score": 15,
+          "explain_vi": "Ổn, nhưng xác nhận khi đã làm xong sẽ rõ hơn.",
+          "better": "done! I added my line, and I didn't touch the fonts",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "npcLine": "relatable 😂 Git is scary for everyone. can you add it to the \"Week 1\" page? don't touch the fonts pls. they're perfect",
+      "npcLine_vi": "đồng cảm ghê 😂 Git đáng sợ với tất cả mọi người. bạn thêm nó vào trang \"Week 1\" nhé? đừng động vào font nha. chúng hoàn hảo rồi",
+      "guide_vi": "Xác nhận đã thêm vào wiki.",
+      "choices": [
+        {
+          "text": "done! I added my line, and I didn't touch the fonts 😄",
+          "score": 22,
+          "explain_vi": "Xác nhận đã làm, đùa đúng kiểu Jimin.",
+          "next": "end"
+        },
+        {
+          "text": "okay, will do",
+          "score": 15,
+          "explain_vi": "Ổn, nhưng xác nhận khi đã làm xong sẽ rõ hơn.",
+          "better": "done! I added my line, and I didn't touch the fonts",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "perfect 🥹 the page looks beautiful, and so does your sentence. see you at lunch! pho for me btw",
+      "npcLine_vi": "hoàn hảo 🥹 trang trông đẹp lắm, câu của bạn cũng vậy. hẹn gặp bữa trưa! mình ăn phở nhé",
+      "guide_vi": "Wiki = trang tài liệu nội bộ. Chia sẻ bài học giúp người mới sau bạn đỡ vất vả hơn.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "s2-d7-lunch-order",
+  "stage": 2,
+  "day": 7,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Team lunch order",
+  "title_vi": "Đặt cơm trưa cho cả nhóm",
+  "npc": "tomas",
+  "location": "open_space",
+  "vocab": [
+    "vegetarian"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Good morning! I'm ordering team lunch 🍕 I already broke the first order form, so this is attempt number 2. What would you like?",
+      "npcLine_vi": "Chào buổi sáng! Mình đang đặt cơm trưa cho cả nhóm 🍕 Mình đã làm hỏng form đặt hàng lần đầu rồi, nên đây là lần thứ 2. Bạn muốn ăn gì?",
+      "guide_vi": "Gọi món lịch sự: \"Could I get...\" / \"I'd like...\", kèm yêu cầu đặc biệt nếu có.",
+      "choices": [
+        {
+          "text": "Thanks, Tomás! Could I get the vegetarian pizza, please? No onions if possible.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Lịch sự, rõ ràng, có cả yêu cầu đặc biệt. Tomás ghi lại ngay.",
+          "next": "out"
+        },
+        {
+          "text": "Anything. I'm hungry.",
+          "score": 10,
+          "explain_vi": "\"Anything\" nghe dễ, nhưng làm người đặt đồ khó chọn. Hãy nói một món cụ thể.",
+          "better": "Thanks, Tomás! Could I get the vegetarian pizza, please?",
+          "next": "choose"
+        },
+        {
+          "text": "Five pizzas. All for me.",
+          "score": 4,
+          "explain_vi": "Tomás không chắc bạn đùa hay thật. 😅",
+          "better": "Could I get the vegetarian pizza, please?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "npcLine": "\"Anything\" is dangerous. Last time someone said \"anything\" and got fish cake with chocolate. Pizza, noodles, or salad?",
+      "npcLine_vi": "\"Gì cũng được\" là nguy hiểm đấy. Lần trước có người nói \"gì cũng được\" và nhận chả cá sốt sô-cô-la. Pizza, mì hay salad?",
+      "choices": [
+        {
+          "text": "Noodles, please! And thanks for organizing this.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Chọn rõ ràng và cảm ơn người tổ chức. Dễ thương!",
+          "next": "out"
+        },
+        {
+          "text": "Pizza, I guess.",
+          "score": 10,
+          "explain_vi": "Được, nhưng thêm \"please\" và lời cảm ơn sẽ dễ nghe hơn.",
+          "better": "Pizza, please! And thanks for organizing this.",
+          "next": "out"
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "npcLine": "Oops. The restaurant says your choice is sold out. I think I broke the restaurant too. 😅 What's your second choice?",
+      "npcLine_vi": "Ối. Nhà hàng nói món bạn chọn hết rồi. Chắc mình làm hỏng luôn cả nhà hàng. 😅 Lựa chọn thứ hai của bạn là gì?",
+      "guide_vi": "Linh hoạt khi có thay đổi nhỏ, và hỏi luôn chuyện trả tiền cho rõ ràng.",
+      "choices": [
+        {
+          "text": "No problem! I'll take the chicken rice, please. How much do I owe you?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Linh hoạt, lịch sự, và chủ động hỏi chuyện tiền nong. Chuẩn văn phòng!",
+          "next": "end"
+        },
+        {
+          "text": "Then I'm not eating.",
+          "score": 8,
+          "explain_vi": "Hơi dỗi rồi đó. 😅 Hãy chọn món khác.",
+          "better": "No problem! I'll take the chicken rice, please. How much do I owe you?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Chicken rice, done! 60,000 dong, pay me later. Lunch arrives at 12. If it doesn't, I probably broke the delivery app. 🛵",
+      "npcLine_vi": "Cơm gà, xong! 60.000 đồng, trả sau nhé. 12 giờ cơm tới. Nếu không tới, chắc mình làm hỏng luôn app giao đồ ăn. 🛵",
+      "guide_vi": "Gọi món: Could I get... / I'll take..., please. Hỏi tiền: How much do I owe you?",
+      "end": true
+    }
+  ]
+}

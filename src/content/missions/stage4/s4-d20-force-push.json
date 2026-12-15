@@ -1,0 +1,133 @@
+{
+  "id": "s4-d20-force-push",
+  "stage": 4,
+  "day": 20,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "The intern force-pushed your branch",
+  "title_vi": "Thực tập sinh force-push lên branch của bạn",
+  "npc": "hana",
+  "location": "open_space",
+  "requires": [
+    "s4-d20-mentoring"
+  ],
+  "vocab": [
+    "force-push"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi!! Sorry to bother you. I wanted to update my branch, and Google said 'git push --force'. Now your commits from this morning are gone?? 😰 Did I break everything?",
+      "npcLine_vi": "Chào!! Xin lỗi đã làm phiền. Em muốn cập nhật branch của mình, và Google bảo \"git push --force\". Giờ các commit sáng nay của bạn biến mất rồi?? 😰 Em làm hỏng hết rồi phải không?",
+      "guide_vi": "Force push = ghi đè lịch sử trên server. Khi người mới mắc lỗi: trấn an trước, sửa sau, rồi mới rút bài học.",
+      "choices": [
+        {
+          "text": "Don't panic, Hana, you didn't break everything. Git almost never really loses commits. Please don't push anything else for now. I'll check in five minutes.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trấn an trước, rồi đưa một chỉ dẫn quan trọng (đừng push thêm), và hẹn thời gian cụ thể.",
+          "next": "reflog"
+        },
+        {
+          "text": "Okay, deep breath. Which branch did you force-push to, yours or mine? Then I'll know where to look.",
+          "score": 22,
+          "explain_vi": "Bình tĩnh hỏi thông tin cần thiết trước khi xử lý. Cách xử lý sự cố rất chuẩn.",
+          "next": "which"
+        },
+        {
+          "text": "Hana! You deleted my work!",
+          "score": 8,
+          "explain_vi": "Đúng là vậy, nhưng Hana đang rất hoảng. Trấn an trước sẽ giúp xử lý nhanh hơn.",
+          "better": "Don't panic, Hana. Git almost never really loses commits. I'll check in five minutes.",
+          "next": "reflog"
+        },
+        {
+          "text": "Yes. Everything is gone. Forever.",
+          "score": 2,
+          "explain_vi": "Hana vừa viết đơn xin nghỉ việc trong đầu. Không đúng, và rất không tử tế.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "which",
+      "npcLine": "Yours 😭 feature/scheduled-reports. I thought it was mine because my name was in a comment",
+      "npcLine_vi": "Của bạn 😭 feature/scheduled-reports. Em tưởng là của em vì có tên em trong một comment",
+      "choices": [
+        {
+          "text": "No problem. I still have my commits on my laptop, so I'll push them back. Then let's protect the branch, so nobody can force-push to it by accident.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Bình tĩnh khôi phục, rồi ngăn chuyện lặp lại bằng cách bảo vệ branch. Sửa hệ thống, không trách người.",
+          "next": "lesson"
+        },
+        {
+          "text": "Next time, read the docs before you push.",
+          "score": 10,
+          "explain_vi": "Đúng nhưng chưa giúp gì lúc này, và Hana đang hoảng. Hãy khôi phục trước, dạy sau.",
+          "better": "No problem. I still have my commits, so I'll push them back.",
+          "next": "lesson"
+        }
+      ]
+    },
+    {
+      "id": "reflog",
+      "npcLine": "Okay 😰 not touching anything. It was your branch, feature/scheduled-reports. I thought it was mine because my name was in a comment",
+      "npcLine_vi": "Dạ 😰 em không đụng vào gì nữa. Đó là branch của bạn, feature/scheduled-reports. Em tưởng là của em vì có tên em trong một comment",
+      "choices": [
+        {
+          "text": "No problem. I still have my commits on my laptop, so I'll push them back. Then let's protect the branch, so nobody can force-push to it by accident.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Bình tĩnh khôi phục, rồi ngăn chuyện lặp lại bằng cách bảo vệ branch. Sửa hệ thống, không trách người.",
+          "next": "lesson"
+        },
+        {
+          "text": "Next time, read the docs before you push.",
+          "score": 10,
+          "explain_vi": "Đúng nhưng chưa giúp gì lúc này, và Hana đang hoảng. Hãy khôi phục trước, dạy sau.",
+          "better": "No problem. I still have my commits, so I'll push them back.",
+          "next": "lesson"
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "npcLine": "Thank you!! 😭🙏 It's back. I feel terrible. Can you tell me what I should do next time? I'm writing it in my notebook. The pink one, for important things.",
+      "npcLine_vi": "Cảm ơn bạn!! 😭🙏 Nó về rồi. Em thấy tệ quá. Bạn chỉ em lần sau nên làm gì được không? Em đang ghi vào sổ. Cuốn màu hồng, dành cho những điều quan trọng.",
+      "choices": [
+        {
+          "text": "Mistakes happen, and you told me fast. That's great. Next time, use your own branch, and if Git says 'force', ask someone first. Want to pair on Git basics on Monday?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Khen Hana vì đã báo ngay, đưa hai quy tắc dễ nhớ, và đề nghị kèm cặp. Người mới sẽ nhớ cách bạn phản ứng rất lâu.",
+          "next": "end"
+        },
+        {
+          "text": "Just never touch Git again.",
+          "score": 10,
+          "explain_vi": "Đùa thì được, nhưng Hana cần một quy tắc cụ thể, không phải nỗi sợ Git.",
+          "better": "Next time, use your own branch, and if Git says 'force', ask someone first.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Yes please!! Monday at 10. I'll bring my eleven questions. Okay, twelve now. Thank you for not being angry 🙏",
+      "npcLine_vi": "Dạ có ạ!! Thứ Hai lúc 10 giờ. Em sẽ mang theo mười một câu hỏi. À, giờ là mười hai câu rồi. Cảm ơn bạn đã không giận em 🙏",
+      "end": true
+    }
+  ]
+}

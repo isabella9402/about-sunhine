@@ -1,0 +1,134 @@
+{
+  "id": "s3-d14-freeze-exception",
+  "stage": 3,
+  "day": 14,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "A \"one-line\" change after code freeze",
+  "title_vi": "Thay đổi \"một dòng\" sau code freeze",
+  "npc": "jungkook",
+  "location": "open_space",
+  "requires": [
+    "s3-d14-go-no-go"
+  ],
+  "vocab": [
+    "make-an-exception",
+    "code-freeze"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey 👀 it's 12:20. i know, i know. code freeze. BUT. i have a tiny one-line fix for the payment bug. can we make an exception? it's one line. pinky promise 🤙",
+      "npcLine_vi": "này 👀 12 giờ 20 rồi. mình biết, mình biết. code freeze. NHƯNG. mình có một bản sửa một dòng cho bug thanh toán. mình có thể làm ngoại lệ không? chỉ một dòng thôi. hứa móc ngoéo 🤙",
+      "guide_vi": "Make an exception = làm ngoại lệ. Đừng đồng ý hay từ chối ngay: hỏi thay đổi gì, đã test chưa, và ai có quyền quyết định.",
+      "choices": [
+        {
+          "text": "hi, thanks for asking first! before we decide: what does the line change, and has it been tested? i can't approve it alone, but i can help you ask j-hope.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Tôn trọng quy trình, hỏi đúng câu hỏi, và vẫn hỗ trợ đồng nghiệp.",
+          "next": "details"
+        },
+        {
+          "text": "sure, push it! one line is fine.",
+          "score": 12,
+          "explain_vi": "\"Một dòng\" vẫn có thể làm hỏng cả bản release. Hãy hỏi thêm trước khi đồng ý.",
+          "better": "what does the line change, and has it been tested? let's ask j-hope.",
+          "next": "risky"
+        },
+        {
+          "text": "no. freeze means freeze. bye.",
+          "score": 5,
+          "explain_vi": "Đúng quy tắc nhưng quá lạnh lùng, và bug thanh toán có thể thật sự khẩn cấp.",
+          "better": "thanks for asking first! what does the line change, and has it been tested?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "risky",
+      "npcLine": "wait, really? 😅 tomás just reminded me: the last \"one-line fix\" broke the login for two hours. maybe we should be a bit careful?",
+      "npcLine_vi": "khoan, thật à? 😅 tomás vừa nhắc mình: lần \"sửa một dòng\" trước làm hỏng đăng nhập hai tiếng đồng hồ. có lẽ mình nên cẩn thận chút?",
+      "choices": [
+        {
+          "text": "you're right, sorry. let's check what the line changes and if it's tested. then we can ask j-hope for the exception.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận ra vấn đề và quay lại đúng quy trình.",
+          "next": "details"
+        },
+        {
+          "text": "it's fine, just push it.",
+          "score": 4,
+          "explain_vi": "Bỏ qua cảnh báo từ chính đồng nghiệp là rủi ro lớn ngày release.",
+          "better": "you're right. let's check what it changes and ask j-hope.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "npcLine": "it changes the payment timeout from 5 to 30 seconds. some payments fail because the bank's API is slow. tested on my laptop. not on staging yet 😬",
+      "npcLine_vi": "nó đổi thời gian chờ thanh toán từ 5 lên 30 giây. một số giao dịch bị lỗi vì API của ngân hàng chậm. đã test trên laptop của mình. chưa test trên staging 😬",
+      "guide_vi": "Cân nhắc: tầm quan trọng của bản sửa vs mức độ đã kiểm thử. Đặt điều kiện rõ ràng trước khi ủng hộ ngoại lệ.",
+      "choices": [
+        {
+          "text": "it sounds important, but it isn't tested on staging yet. could you deploy it to staging first? if tomás says it's ok, i'll support the exception with j-hope.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Cân bằng tốt: thấy được tầm quan trọng, nhưng đặt điều kiện kiểm thử rõ ràng.",
+          "next": "approved"
+        },
+        {
+          "text": "laptop testing is good enough.",
+          "score": 10,
+          "explain_vi": "Laptop khác staging rất nhiều. Ngày release không nên mạo hiểm.",
+          "better": "could you deploy it to staging first? if tomás says it's ok, let's ask j-hope.",
+          "next": "approved"
+        }
+      ]
+    },
+    {
+      "id": "approved",
+      "npcLine": "staging ✅ tomás ✅ j-hope says: \"ok, exception approved, but put it in the release notes.\" can you add it? you're the release notes person now 📝",
+      "npcLine_vi": "staging ✅ tomás ✅ j-hope nói: \"ok, duyệt ngoại lệ, nhưng phải ghi vào release notes.\" bạn thêm vào được không? giờ bạn là người phụ trách release notes rồi 📝",
+      "guide_vi": "Viết cho người dùng: nói lợi ích, không nói chi tiết kỹ thuật.",
+      "choices": [
+        {
+          "text": "sure! i'll add it under \"Fixed\": fewer failed payments when the bank is slow. thanks for doing it the right way.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Viết đúng ngôn ngữ người dùng và ghi nhận đồng nghiệp đã làm đúng quy trình.",
+          "next": "end"
+        },
+        {
+          "text": "can you do it yourself? i'm busy.",
+          "score": 10,
+          "explain_vi": "Bạn đang phụ trách release notes, và việc này chỉ mất một phút.",
+          "better": "sure! i'll add it under \"Fixed\": fewer failed payments when the bank is slow.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "added to v3.0 🚀 the first exception in sunshine history that was actually tested. we should put it in a museum 🏛️",
+      "npcLine_vi": "đã thêm vào v3.0 🚀 ngoại lệ đầu tiên trong lịch sử sunshine mà thật sự được test. nên đưa vào bảo tàng 🏛️",
+      "guide_vi": "Ngoại lệ sau code freeze: hỏi thay đổi gì, đã test chưa, người có quyền duyệt, và ghi lại minh bạch.",
+      "end": true
+    }
+  ]
+}

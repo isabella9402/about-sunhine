@@ -1,0 +1,108 @@
+{
+  "id": "s2-d9-reschedule",
+  "stage": 2,
+  "day": 9,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Move a design review",
+  "title_vi": "Dời lịch buổi review thiết kế",
+  "npc": "linh",
+  "location": "open_space",
+  "requires": [
+    "s2-d9-client-call"
+  ],
+  "vocab": [
+    "move-a-meeting",
+    "works-for-me"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi! 👋 The client call ran long, and RM broke the TV, so my afternoon is chaos. Can we move our profile page review from 4 p.m. today to tomorrow? I have two time slots: 10 a.m. or 3 p.m.",
+      "npcLine_vi": "Chào! 👋 Cuộc gọi khách hàng kéo dài, RM lại làm hỏng TV, nên buổi chiều của mình loạn hết. Mình dời buổi review trang hồ sơ từ 4 giờ chiều nay sang mai được không? Mình có hai khung giờ: 10 giờ sáng hoặc 3 giờ chiều.",
+      "guide_vi": "\"Works for me\" = giờ đó tôi được. Khi dời lịch: chọn một khung giờ rõ ràng, đề nghị chuẩn bị thêm gì.",
+      "choices": [
+        {
+          "text": "No problem! 10 a.m. works for me. Should I bring the photo upload notes from the client call?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Chọn giờ rõ ràng và chủ động chuẩn bị. Linh rất vui.",
+          "next": "jimin"
+        },
+        {
+          "text": "Okay, any time.",
+          "score": 10,
+          "explain_vi": "Dễ tính, nhưng Linh vẫn phải hỏi lại. Hãy chọn một khung giờ.",
+          "better": "No problem! 10 a.m. works for me.",
+          "next": "pick"
+        },
+        {
+          "text": "Again? This is the third time.",
+          "score": 4,
+          "explain_vi": "Có thể bạn đúng, nhưng phàn nàn không giúp lịch tốt hơn. 😅",
+          "better": "No problem! 10 a.m. works for me.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "pick",
+      "npcLine": "\"Any time\" is very kind, but my calendar needs a real answer 😅 10 or 3?",
+      "npcLine_vi": "\"Giờ nào cũng được\" thì tốt bụng thật, nhưng lịch của mình cần một câu trả lời thật 😅 10 giờ hay 3 giờ?",
+      "choices": [
+        {
+          "text": "Sorry! 10 a.m. works for me. See you then!",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Rõ ràng và thân thiện.",
+          "next": "jimin"
+        },
+        {
+          "text": "You choose.",
+          "score": 6,
+          "explain_vi": "Linh đã cho bạn chọn rồi mà! 😅",
+          "better": "Sorry! 10 a.m. works for me.",
+          "next": "jimin"
+        }
+      ]
+    },
+    {
+      "id": "jimin",
+      "npcLine": "Great, 10 a.m. it is! 📅 One problem: Jimin has another meeting at 10, and he built the page. What should we do?",
+      "npcLine_vi": "Tuyệt, chốt 10 giờ! 📅 Có một vấn đề: Jimin có cuộc họp khác lúc 10 giờ, mà cậu ấy là người làm trang này. Mình nên làm gì?",
+      "guide_vi": "Tìm giải pháp để người quan trọng vẫn tham gia được (một phần thời gian, hoặc gửi ghi chú sau).",
+      "choices": [
+        {
+          "text": "Let's ask Jimin to join for the first 15 minutes, and I'll share the notes with him after.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Linh hoạt và đảm bảo không ai bị bỏ lại. Rất chu đáo!",
+          "next": "end"
+        },
+        {
+          "text": "We can do it without him.",
+          "score": 10,
+          "explain_vi": "Được, nhưng người làm trang không có mặt thì dễ thiếu thông tin.",
+          "better": "Let's ask Jimin to join for the first 15 minutes, and I'll share the notes with him after.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect, calendar updated! ✅ Now I have exactly one free hour this week. I'll use it to fix the button that users keep missing. It's 2 pixels too small. Jimin noticed. Of course Jimin noticed.",
+      "npcLine_vi": "Hoàn hảo, đã cập nhật lịch! ✅ Giờ mình có đúng một giờ rảnh trong tuần. Mình sẽ dùng nó để sửa cái nút mà người dùng cứ bấm trượt. Nó nhỏ hơn 2 pixel. Jimin phát hiện ra. Tất nhiên là Jimin phát hiện ra.",
+      "guide_vi": "Dời lịch: chọn khung giờ rõ ràng (\"10 a.m. works for me\"), và nghĩ tới những người liên quan.",
+      "end": true
+    }
+  ]
+}

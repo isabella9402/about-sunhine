@@ -1,0 +1,114 @@
+{
+  "id": "s3-d12-team-lunch",
+  "stage": 3,
+  "day": 12,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Team lunch order",
+  "title_vi": "Đặt đồ ăn trưa cho team",
+  "npc": "v",
+  "location": "open_space",
+  "vocab": [
+    "headcount",
+    "dietary-restriction"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "lunch order time 🍜🍕 i'm doing the headcount for the team lunch on friday. are you in? any dietary restrictions? Kevin is vegan btw 🐛🌱",
+      "npcLine_vi": "đến giờ đặt đồ ăn trưa 🍜🍕 mình đang đếm số người cho bữa trưa của team vào thứ Sáu. bạn tham gia không? có kiêng ăn gì không? à Kevin ăn chay nhé 🐛🌱",
+      "guide_vi": "Headcount = số người tham gia. Dietary restriction = chế độ ăn kiêng / kiêng khem. Trả lời: có tham gia không + kiêng gì.",
+      "choices": [
+        {
+          "text": "count me in, thanks for organizing! no dietary restrictions for me, but i don't eat very spicy food. 🌶️",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Rõ ràng: tham gia, cảm ơn người tổ chức, và nói rõ sở thích ăn uống.",
+          "next": "food"
+        },
+        {
+          "text": "yes",
+          "score": 10,
+          "explain_vi": "V vẫn cần biết bạn có kiêng gì không.",
+          "better": "count me in! no dietary restrictions, but i don't eat very spicy food.",
+          "next": "food"
+        },
+        {
+          "text": "depends on the food. tell me first, then i'll decide.",
+          "score": 4,
+          "explain_vi": "Người tổ chức cần con số trước. Hãy trả lời rõ ràng.",
+          "better": "count me in, thanks for organizing! no dietary restrictions for me.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "npcLine": "noted 📝 now the hard part: pizza or pho? the team is 50/50. jimin wants \"something that looks nice in photos\" 📸",
+      "npcLine_vi": "đã ghi 📝 giờ đến phần khó: pizza hay phở? team chia đôi 50/50. jimin muốn \"món gì chụp ảnh đẹp\" 📸",
+      "guide_vi": "Đưa ra ý kiến hoặc đề xuất cách quyết định công bằng.",
+      "choices": [
+        {
+          "text": "how about both? we could order pho for everyone and a few pizzas to share. or we can do a quick poll to decide.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Giải pháp vui vẻ cho cả hai phía, kèm phương án bình chọn.",
+          "next": "budget"
+        },
+        {
+          "text": "pho, please! it's warm, healthy, and nobody fights over the last slice.",
+          "score": 20,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Có ý kiến rõ ràng và lý do vui. Hoàn toàn ổn.",
+          "next": "budget"
+        },
+        {
+          "text": "i don't care, just order something.",
+          "score": 4,
+          "explain_vi": "Nghe hơi thờ ơ với người đang tổ chức cho cả team.",
+          "better": "how about both? or we can do a quick poll to decide.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "npcLine": "problem: jin says the budget is 15 dollars per person 💸 jungkook alone eats 30 dollars of food. ideas?",
+      "npcLine_vi": "có vấn đề: jin nói ngân sách là 15 đô mỗi người 💸 riêng jungkook đã ăn hết 30 đô. có ý tưởng gì không?",
+      "choices": [
+        {
+          "text": "maybe we can order family-size dishes to share. it's usually cheaper, and jungkook can finish the leftovers.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thực tế, tiết kiệm, và vui vẻ.",
+          "next": "end"
+        },
+        {
+          "text": "jungkook can pay for himself.",
+          "score": 10,
+          "explain_vi": "Hiệu quả nhưng hơi lạnh lùng với đồng nghiệp. Hãy tìm giải pháp cho cả team.",
+          "better": "maybe we can order family-size dishes to share. it's usually cheaper.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "family-size, shared, leftovers to jungkook. you're a genius 🧠 lunch is on friday at 12. Kevin will bring his own leaves 🐛🍃",
+      "npcLine_vi": "phần ăn gia đình, ăn chung, đồ thừa cho jungkook. bạn là thiên tài 🧠 bữa trưa vào thứ Sáu lúc 12 giờ. Kevin sẽ tự mang lá cây theo 🐛🍃",
+      "guide_vi": "Chat công việc nhẹ nhàng cũng cần rõ ràng: tham gia hay không, kiêng gì, và góp ý tưởng.",
+      "end": true
+    }
+  ]
+}

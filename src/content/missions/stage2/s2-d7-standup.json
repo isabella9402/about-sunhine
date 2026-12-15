@@ -1,0 +1,135 @@
+{
+  "id": "s2-d7-standup",
+  "stage": 2,
+  "day": 7,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Daily stand-up: pick up your ticket",
+  "title_vi": "Daily stand-up: nhận ticket của bạn",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "pick-up",
+    "focus-time"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, team! ☀️ Stand-up time. V already shared: he found 3 bugs before coffee and named all of them. Your turn! Yesterday, today, blockers?",
+      "npcLine_vi": "Chào buổi sáng cả đội! ☀️ Tới giờ stand-up. V chia sẻ rồi: cậu ấy tìm ra 3 bug trước cả cà phê và đã đặt tên cho tất cả. Tới lượt bạn! Hôm qua, hôm nay, vướng mắc?",
+      "guide_vi": "Nói việc cụ thể: tên story / ticket, không nói chung chung \"stuff\".",
+      "choices": [
+        {
+          "text": "Yesterday I joined sprint planning and wrote the acceptance criteria. Today I'll connect the reset page to the new API. No blockers.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Ngắn gọn, đủ 3 phần, có tên việc cụ thể. Chuẩn!",
+          "next": "pair"
+        },
+        {
+          "text": "I'll do the API stuff today. Probably.",
+          "score": 12,
+          "explain_vi": "\"Stuff\" và \"probably\" làm tech lead lo lắng. Hãy nói cụ thể và chắc chắn hơn.",
+          "better": "Yesterday I wrote the acceptance criteria. Today I'll connect the reset page to the new API. No blockers.",
+          "next": "clarify"
+        },
+        {
+          "text": "Yesterday I sleep. Today I sleep again.",
+          "score": 4,
+          "explain_vi": "Vừa sai thì (sleep → slept), vừa không phải câu bạn muốn sếp nghe. 😴",
+          "better": "Yesterday I wrote the acceptance criteria. Today I'll connect the reset page to the API.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "npcLine": "Great! Jungkook says the API is on staging. Do you want to pick up the ticket now or after lunch?",
+      "npcLine_vi": "Tuyệt! Jungkook nói API đã lên staging. Bạn muốn nhận ticket ngay bây giờ hay sau bữa trưa?",
+      "guide_vi": "\"Pick up a ticket\" = nhận một đầu việc để làm. Nói rõ khi nào bắt đầu và sẽ làm gì nếu bị kẹt.",
+      "choices": [
+        {
+          "text": "I'll pick it up now, and I'll ask Jungkook if I get stuck.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Chủ động và biết khi nào cần hỏi. Tech lead nào cũng thích.",
+          "next": "hana"
+        },
+        {
+          "text": "After lunch. Mornings are hard.",
+          "score": 10,
+          "explain_vi": "Thật thà, nhưng buổi sáng là lúc đầu óc tỉnh táo nhất để code đấy!",
+          "better": "I'll pick it up now, and I'll ask Jungkook if I get stuck.",
+          "next": "hana"
+        }
+      ]
+    },
+    {
+      "id": "clarify",
+      "npcLine": "Which API stuff? \"Probably\" makes me nervous. 😅",
+      "npcLine_vi": "API gì cơ? Chữ \"probably\" làm mình hồi hộp quá. 😅",
+      "choices": [
+        {
+          "text": "Sorry! I'll pick up the password reset ticket and connect the page to the new API.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Sửa lại cụ thể và chắc chắn. J-Hope thở phào.",
+          "next": "hana"
+        },
+        {
+          "text": "The API stuff. You know.",
+          "score": 6,
+          "explain_vi": "J-Hope không đọc được suy nghĩ của bạn. Hãy nêu tên ticket.",
+          "better": "Sorry! I'll pick up the password reset ticket and connect the page to the new API.",
+          "next": "hana"
+        }
+      ]
+    },
+    {
+      "id": "hana",
+      "npcLine": "Thanks! Now Hana raises her hand: \"I have eleven questions about Git! Question one: what is Git?\" Stand-up is only 15 minutes. You helped Hana last week. What do you say?",
+      "npcLine_vi": "Cảm ơn! Giờ Hana giơ tay: \"Em có mười một câu hỏi về Git! Câu một: Git là gì?\" Stand-up chỉ có 15 phút. Tuần trước bạn đã giúp Hana. Bạn nói gì?",
+      "guide_vi": "Giữ stand-up ngắn nhưng vẫn giúp đồng nghiệp: hẹn một thời điểm cụ thể sau buổi họp.",
+      "choices": [
+        {
+          "text": "Hana, let's do your Git questions after stand-up. I'm free at 10, and I can show you on my screen.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Vừa giữ buổi họp ngắn, vừa giúp Hana với thời gian cụ thể. Đồng đội tuyệt vời!",
+          "next": "end"
+        },
+        {
+          "text": "Hana, maybe you can ask Google?",
+          "score": 12,
+          "explain_vi": "Không sai, nhưng hơi lạnh lùng với thực tập sinh. Hãy hẹn giúp sau buổi họp.",
+          "better": "Hana, let's do your Git questions after stand-up. I'm free at 10.",
+          "next": "end"
+        },
+        {
+          "text": "Eleven questions? No way.",
+          "score": 4,
+          "explain_vi": "Hana buồn rồi. 😢 Hãy hẹn trả lời sau stand-up.",
+          "better": "Hana, let's do your Git questions after stand-up. I'm free at 10.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect. Okay everyone, focus time until lunch: no meetings, no Slack memes. ...Okay, maybe ONE meme.",
+      "npcLine_vi": "Hoàn hảo. Được rồi cả nhà, giờ tập trung làm việc tới trưa: không họp, không meme trên Slack. ...Thôi được, có lẽ MỘT meme.",
+      "guide_vi": "\"Focus time\" = thời gian tập trung làm việc, không họp, không bị làm phiền.",
+      "end": true
+    }
+  ]
+}

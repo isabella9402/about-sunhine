@@ -1,0 +1,175 @@
+{
+  "id": "s1-d4-standup",
+  "stage": 1,
+  "day": 4,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Stand-up: the CEO walks in",
+  "title_vi": "Stand-up: CEO bất ngờ ghé qua",
+  "npc": "rm",
+  "location": "meeting_room",
+  "vocab": [
+    "blocker",
+    "device"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning! Quick stand-up today, someone booked this room at ten. Jungkook's update was one word: \"coffee\". Thanks, Jungkook. Your turn. What did you do yesterday?",
+      "npcLine_vi": "Chào buổi sáng! Hôm nay stand-up nhanh nhé, có người đặt phòng này lúc mười giờ. Cập nhật của Jungkook chỉ có một từ: \"cà phê\". Cảm ơn Jungkook. Đến lượt bạn. Hôm qua bạn làm gì?",
+      "guide_vi": "Hôm qua bạn mở pull request đầu tiên, RM review và PR đã được merge. Dùng thì quá khứ.",
+      "choices": [
+        {
+          "text": "Yesterday I opened my first pull request. RM reviewed it, and it got merged!",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cụ thể, đúng thì quá khứ, và có chút tự hào rất dễ thương.",
+          "next": "today"
+        },
+        {
+          "text": "PR merged.",
+          "score": 10,
+          "explain_vi": "Đúng nhưng quá cộc. Nói thành câu đầy đủ sẽ rõ ràng hơn.",
+          "better": "Yesterday I opened my first pull request, and it got merged!",
+          "next": "today"
+        },
+        {
+          "text": "Yesterday I am happy because my PR merged.",
+          "score": 3,
+          "explain_vi": "Có \"yesterday\" thì dùng quá khứ: \"Yesterday I was happy...\". Và PR \"got merged\" (được merge), không tự merge.",
+          "better": "Yesterday I opened my first pull request, and it got merged!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "npcLine": "Congrats! 🎉 And today? I hear V has a little present for you. It's a bug.",
+      "npcLine_vi": "Chúc mừng! 🎉 Còn hôm nay? Nghe nói V có một món quà nhỏ cho bạn. Là một con bug.",
+      "guide_vi": "V vừa giao BUG-202: chữ trên nút đăng nhập bị tràn trên điện thoại. Nói kế hoạch hôm nay.",
+      "choices": [
+        {
+          "text": "Today I'll work on BUG-202 from V. The login text overflows on mobile.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nói rõ việc gì, của ai, vấn đề là gì. Chuẩn stand-up.",
+          "next": "bank"
+        },
+        {
+          "text": "I'll ask V about the new bug first. I don't know the details yet.",
+          "score": 22,
+          "explain_vi": "Thật thà và có bước đầu tiên rõ ràng.",
+          "next": "bank"
+        },
+        {
+          "text": "Today I'll relax. My PR is merged.",
+          "score": 3,
+          "explain_vi": "Một PR được merge không có nghĩa là hết việc! 😅",
+          "better": "Today I'll work on BUG-202 from V.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "npcLine": "Oh! Mr. Bank just walked in with a cookie. He's asking: \"Is this login bug a big problem? The client is worried.\" ...Can you answer him? Short and calm, please.",
+      "npcLine_vi": "Ồ! Anh Bank vừa bước vào, tay cầm bánh quy. Anh ấy hỏi: \"Lỗi đăng nhập này có nghiêm trọng không? Khách hàng đang lo.\" ...Bạn trả lời anh ấy được không? Ngắn gọn và bình tĩnh nhé.",
+      "guide_vi": "Tình huống bất ngờ: CEO hỏi thẳng. Trả lời ngắn, bình tĩnh: lỗi là gì, mức độ ảnh hưởng, bạn sẽ làm gì. Nếu chưa biết thì nói thật và hẹn thời gian.",
+      "choices": [
+        {
+          "text": "It's a small display bug on mobile. Users can still log in. I'll check it with V today.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Ngắn, bình tĩnh, có mức độ ảnh hưởng (users can still log in) và kế hoạch. CEO rất thích kiểu trả lời này.",
+          "next": "blockers"
+        },
+        {
+          "text": "I'm not sure yet, but I'll find out today and tell RM.",
+          "score": 20,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Thật thà và có hành động cụ thể. Không biết thì nói không biết, đừng đoán bừa.",
+          "next": "calm"
+        },
+        {
+          "text": "It's a disaster. Everything is broken!",
+          "score": 2,
+          "rep": {
+            "boss": -2
+          },
+          "explain_vi": "Phóng đại làm sếp và khách lo thêm, mà lại không đúng: người dùng vẫn đăng nhập được.",
+          "better": "It's a small display bug on mobile. Users can still log in.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "calm",
+      "npcLine": "Mr. Bank says: \"Honest answer. I like it. Tell me before lunch.\" Then he took a cookie from the table and left. That was my cookie, by the way.",
+      "npcLine_vi": "Anh Bank nói: \"Trả lời thật thà. Tôi thích. Báo tôi trước bữa trưa nhé.\" Rồi anh ấy lấy một cái bánh quy trên bàn và đi mất. Mà đó là bánh của mình đấy.",
+      "guide_vi": "CEO muốn cập nhật trước bữa trưa. Xác nhận lại cho rõ.",
+      "choices": [
+        {
+          "text": "Sure, I'll send an update before lunch.",
+          "score": 22,
+          "explain_vi": "Xác nhận ngắn gọn, có thời hạn cụ thể.",
+          "next": "blockers"
+        },
+        {
+          "text": "Okay!",
+          "score": 10,
+          "explain_vi": "Hơi ngắn. Nhắc lại thời hạn giúp mọi người chắc chắn bạn đã nghe rõ.",
+          "better": "Sure, I'll send an update before lunch.",
+          "next": "blockers"
+        }
+      ]
+    },
+    {
+      "id": "blockers",
+      "npcLine": "Okay, back to stand-up. Any blockers?",
+      "npcLine_vi": "Ok, quay lại stand-up. Có gì đang vướng không?",
+      "guide_vi": "Lỗi xảy ra trên iPhone, mà bạn không có iPhone để test. Đó là một blocker nhỏ cần báo.",
+      "choices": [
+        {
+          "text": "Just a small one: I need an iPhone to test the bug. Does the team have a test device?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nêu blocker sớm và đề xuất cách gỡ luôn. Rất chủ động.",
+          "next": "end"
+        },
+        {
+          "text": "No blockers.",
+          "score": 15,
+          "explain_vi": "Thực tế bạn cần iPhone để test. Báo sớm thì team giúp được sớm.",
+          "better": "Just a small one: I need an iPhone to test the bug.",
+          "next": "end"
+        },
+        {
+          "text": "Blockers? Mr. Bank ate the cookie.",
+          "score": 4,
+          "explain_vi": "Buồn cười đấy 😄 nhưng không phải blocker công việc. Bạn cần thiết bị để test.",
+          "better": "Just a small one: I need an iPhone to test the bug.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good thinking. V keeps a test iPhone in the QA drawer, next to a photo of Kevin. Kevin is a bug. Okay, stand-up done. Go find V!",
+      "npcLine_vi": "Nghĩ hay đấy. V để một chiếc iPhone test trong ngăn kéo của QA, cạnh tấm ảnh của Kevin. Kevin là một con bug. Ok, xong stand-up. Đi tìm V đi!",
+      "guide_vi": "Trả lời CEO: ngắn, bình tĩnh, có mức độ ảnh hưởng và kế hoạch. Báo blocker sớm, kèm đề xuất.",
+      "end": true
+    }
+  ]
+}

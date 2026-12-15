@@ -1,0 +1,158 @@
+{
+  "id": "s1-d5-standup",
+  "stage": 1,
+  "day": 5,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Stand-up: \"You're on mute!\"",
+  "title_vi": "Stand-up: \"Bạn đang tắt mic!\"",
+  "npc": "rm",
+  "location": "meeting_room",
+  "vocab": [
+    "work-from-home",
+    "demo"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, team! Last stand-up of the week. Jimin is working from home today, so he's on the call. Okay, you first. What did you do yesterday?",
+      "npcLine_vi": "Chào buổi sáng cả team! Stand-up cuối cùng của tuần. Hôm nay Jimin làm ở nhà nên tham gia qua cuộc gọi. Ok, bạn trước nhé. Hôm qua bạn làm gì?",
+      "guide_vi": "Hôm qua bạn đã sửa BUG-202 và viết một câu tóm tắt cho release notes. Dùng thì quá khứ. 💬 \"work from home\" = làm việc ở nhà.",
+      "choices": [
+        {
+          "text": "Yesterday I fixed BUG-202 and wrote a short summary for the release notes.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cụ thể, đúng thì quá khứ (fixed, wrote).",
+          "next": "today"
+        },
+        {
+          "text": "Bug fixing.",
+          "score": 10,
+          "explain_vi": "Quá ngắn. Nói bug nào, đã xong chưa.",
+          "better": "Yesterday I fixed BUG-202.",
+          "next": "today"
+        },
+        {
+          "text": "Yesterday I am fixing a bug.",
+          "score": 3,
+          "explain_vi": "Có \"yesterday\" thì dùng quá khứ: \"Yesterday I fixed a bug.\"",
+          "better": "Yesterday I fixed BUG-202.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "npcLine": "Great. And today? Big day, right?",
+      "npcLine_vi": "Tuyệt. Còn hôm nay? Ngày quan trọng đúng không?",
+      "guide_vi": "Hôm nay bạn demo bản sửa nút đăng nhập ở buổi sprint review. Có thể xin tập thử trước.",
+      "choices": [
+        {
+          "text": "Today I'll demo my login fix at the sprint review. I'm a bit nervous, but ready.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Kế hoạch rõ ràng và thật thà về cảm xúc. Dễ thương.",
+          "next": "mute"
+        },
+        {
+          "text": "I'll prepare my demo. Could I practise it once with you, if you have time?",
+          "score": 22,
+          "explain_vi": "Chủ động xin tập thử, rất thông minh. \"if you have time\" giúp lời nhờ lịch sự.",
+          "next": "practice"
+        },
+        {
+          "text": "Today I'll leave early. It's Friday.",
+          "score": 3,
+          "explain_vi": "Hôm nay có demo của bạn đấy! 😅",
+          "better": "Today I'll demo my login fix at the sprint review.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "npcLine": "Sure, ten minutes after stand-up. Tip: show the bug first, then the fix. People love a \"before and after\".",
+      "npcLine_vi": "Được, mười phút sau stand-up. Mẹo: cho xem lỗi trước, rồi đến bản sửa. Mọi người thích kiểu \"trước và sau\" lắm.",
+      "guide_vi": "RM đồng ý và cho một mẹo demo. Cảm ơn và nhắc lại mẹo.",
+      "choices": [
+        {
+          "text": "Great tip, thanks! Before and after.",
+          "score": 22,
+          "explain_vi": "Cảm ơn và nhắc lại ý chính.",
+          "next": "mute"
+        },
+        {
+          "text": "Okay.",
+          "score": 10,
+          "explain_vi": "Hơi ngắn. Cảm ơn RM vì lời khuyên nhé.",
+          "better": "Great tip, thanks! Before and after.",
+          "next": "mute"
+        }
+      ]
+    },
+    {
+      "id": "mute",
+      "npcLine": "Okay, Jimin, your turn. ...Jimin? We can see your mouth moving, but we can't hear anything. Can you tell him?",
+      "npcLine_vi": "Ok, Jimin, đến lượt cậu. ...Jimin? Bọn mình thấy miệng cậu đang mấp máy, nhưng không nghe thấy gì cả. Bạn báo cậu ấy giúp được không?",
+      "guide_vi": "Câu kinh điển của họp online: \"You're on mute\" = bạn đang tắt mic. Nói nhẹ nhàng, rõ ràng.",
+      "choices": [
+        {
+          "text": "Jimin, I think you're on mute.",
+          "score": 25,
+          "explain_vi": "Câu chuẩn, ai họp online cũng nói câu này mỗi ngày. \"I think\" giúp câu mềm hơn.",
+          "next": "blockers"
+        },
+        {
+          "text": "Jimin, we can't hear you. Could you check your microphone?",
+          "score": 22,
+          "explain_vi": "Rõ ràng và lịch sự.",
+          "next": "blockers"
+        },
+        {
+          "text": "JIMIN! SPEAK LOUDER!",
+          "score": 2,
+          "explain_vi": "Hét to không giúp được gì khi cậu ấy đang tắt mic. 😅",
+          "better": "Jimin, I think you're on mute.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "blockers",
+      "npcLine": "Ha, classic. ...Okay, now we can hear him. He says the button looks perfect on his screen. High praise! Last thing: any blockers for your demo?",
+      "npcLine_vi": "Haha, kinh điển. ...Ok, giờ nghe được rồi. Cậu ấy bảo cái nút trông hoàn hảo trên màn hình của cậu ấy. Lời khen hiếm có đấy! Việc cuối: có gì vướng cho buổi demo không?",
+      "guide_vi": "Một vướng mắc nhỏ: bạn chưa biết cách nối laptop với màn hình lớn ở phòng họp.",
+      "choices": [
+        {
+          "text": "Just one: can someone help me connect my laptop to the big screen?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nêu vướng mắc cụ thể và nhờ giúp lịch sự.",
+          "next": "end"
+        },
+        {
+          "text": "No blockers. Everything is ready.",
+          "score": 20,
+          "explain_vi": "Tự tin! Nhưng kiểm tra màn hình trước sẽ an toàn hơn.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Suga can help with the screen. Don't worry, it's always the cable. Okay, see you at the sprint review. You got this!",
+      "npcLine_vi": "Suga sẽ giúp vụ màn hình. Đừng lo, lúc nào cũng là do cái dây cáp. Ok, hẹn gặp ở sprint review. Bạn làm được mà!",
+      "guide_vi": "Họp online: \"You're on mute\", \"Can you hear me?\", \"You're breaking up\" (tiếng bị ngắt quãng) là những câu dùng hằng ngày.",
+      "end": true
+    }
+  ]
+}

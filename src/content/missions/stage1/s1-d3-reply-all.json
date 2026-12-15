@@ -1,0 +1,87 @@
+{
+  "id": "s1-d3-reply-all",
+  "stage": 1,
+  "day": 3,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Team lunch on Friday: what would you like?",
+  "title": "Team lunch order (do not reply all)",
+  "title_vi": "Đặt món ăn trưa (đừng trả lời tất cả)",
+  "npc": "jin",
+  "location": "hr",
+  "vocab": [
+    "reply-all"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hello everyone,\nThis Friday we're having a team lunch to welcome our new intern. Please reply to me (not to everyone) with your choice: pho, pizza or salad.\nPlease do not use reply-all. Last time, 80 people received 80 emails about pizza.\nKind regards,\nJin",
+      "npcLine_vi": "Chào mọi người, thứ Sáu này chúng ta ăn trưa cả team để chào mừng bạn thực tập sinh mới. Vui lòng trả lời riêng cho tôi (không phải cho tất cả) món bạn chọn: phở, pizza hoặc salad. Làm ơn đừng dùng \"trả lời tất cả\". Lần trước, 80 người nhận 80 email về pizza. Trân trọng, Jin",
+      "guide_vi": "Reply-all = trả lời tất cả người nhận. Với email gửi cả công ty, chỉ trả lời người cần. Viết ngắn: chào, cảm ơn, chọn món, kết thư.",
+      "choices": [
+        {
+          "text": "Hi Jin, thank you for organising this! I'd like pho, please. Best regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Ngắn, lịch sự, đúng yêu cầu, và chỉ gửi cho Jin. \"I'd like...\" là cách gọi món lịch sự.",
+          "next": "food"
+        },
+        {
+          "text": "Hi Jin, thanks! Pizza for me, please. Best regards",
+          "score": 22,
+          "explain_vi": "Ngắn gọn, lịch sự.",
+          "next": "food"
+        },
+        {
+          "text": "Reply all: PIZZA!!!",
+          "score": 2,
+          "rep": {
+            "team": -1
+          },
+          "explain_vi": "Đúng điều Jin vừa xin đừng làm! Còn viết hoa và nhiều dấu chấm than nữa. 😱",
+          "better": "Hi Jin, thanks! Pizza for me, please. Best regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "npcLine": "Thank you, and you replied only to me. Excellent! Small question: any food allergies? Last year the pho had peanuts, and Jungkook's face became a balloon.",
+      "npcLine_vi": "Cảm ơn, và bạn chỉ trả lời riêng tôi. Xuất sắc! Câu hỏi nhỏ: bạn có dị ứng đồ ăn gì không? Năm ngoái phở có lạc, và mặt Jungkook phồng như quả bóng.",
+      "guide_vi": "Trả lời câu hỏi về dị ứng (allergy) một cách rõ ràng, lịch sự.",
+      "choices": [
+        {
+          "text": "No allergies, thank you. Thanks for checking!",
+          "score": 22,
+          "explain_vi": "Rõ ràng và cảm ơn sự chu đáo.",
+          "next": "end"
+        },
+        {
+          "text": "Yes, I'm allergic to shrimp. Thanks for asking!",
+          "score": 22,
+          "explain_vi": "Nói rõ món bị dị ứng. \"allergic to\" = dị ứng với.",
+          "next": "end"
+        },
+        {
+          "text": "No.",
+          "score": 10,
+          "explain_vi": "Đúng nhưng cụt lủn. Thêm lời cảm ơn sẽ lịch sự hơn.",
+          "better": "No allergies, thank you. Thanks for checking!",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Noted! See you on Friday. And thank you for not replying to all. You are a hero.",
+      "npcLine_vi": "Đã ghi nhận! Hẹn gặp thứ Sáu. Và cảm ơn bạn đã không \"trả lời tất cả\". Bạn là người hùng.",
+      "guide_vi": "Trước khi bấm Reply all, luôn tự hỏi: mọi người có thật sự cần đọc email này không?",
+      "end": true
+    }
+  ]
+}

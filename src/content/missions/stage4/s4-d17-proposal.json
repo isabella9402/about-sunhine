@@ -17,7 +17,8 @@
     "proposal",
     "cache",
     "run-in-parallel",
-    "pros-and-cons"
+    "pros-and-cons",
+    "rollout"
   ],
   "xp": 40,
   "start": "start",
@@ -36,14 +37,14 @@
             "boss": 1
           },
           "explain_vi": "Ngắn, có gạch đầu dòng, giải pháp cụ thể và một con số dễ nhớ (40 → 15 phút). Daniel in email này ra và dán lên tường.",
-          "next": "cons"
+          "next": "numbers"
         },
         {
           "text": "Hi Daniel,\nWe could buy faster servers.\nBest regards",
           "score": 12,
           "explain_vi": "Có thể đúng, nhưng tốn tiền và không có chi tiết hay con số nào. Một đề xuất cần giải pháp cụ thể và lợi ích rõ ràng.",
           "better": "Cache the npm packages and run the tests in parallel. This could cut the pipeline from 40 to 15 minutes.",
-          "next": "cons"
+          "next": "money"
         },
         {
           "text": "Hi Daniel,\nLet's just remove the tests. No tests, no waiting.\nBest regards",
@@ -55,9 +56,60 @@
       ]
     },
     {
+      "id": "money",
+      "npcLine": "Hi,\nFaster servers would help. Bank's face when he sees the bill would not. Is there anything we can do with the machines we already have?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nMáy chủ nhanh hơn thì có giúp. Mặt Bank khi thấy hóa đơn thì không. Có cách nào làm với những máy mình đang có không?\nDaniel",
+      "guide_vi": "Đề xuất kỹ thuật tốt thường bắt đầu bằng thứ rẻ nhất: tận dụng cái đang có trước khi xin mua thêm.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nGood point. We could cache the npm packages, so we don't download them on every run. That alone saves about ten minutes, and it's free.\nBest regards",
+          "score": 25,
+          "explain_vi": "Đổi hướng nhanh: một giải pháp miễn phí, có con số cụ thể. Daniel thích những thứ miễn phí.",
+          "next": "numbers"
+        },
+        {
+          "text": "Hi Daniel,\nMaybe we can delete some old tests?\nBest regards",
+          "score": 10,
+          "explain_vi": "Xóa test để pipeline nhanh hơn là đổi tốc độ lấy rủi ro. Hãy tìm chỗ lãng phí thật sự, như tải lại package mỗi lần.",
+          "better": "Hi Daniel,\nWe could cache the npm packages, so we don't download them on every run.\nBest regards",
+          "next": "numbers"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "npcLine": "Hi,\nNice. Quick question before I show Bank: where does the '15 minutes' come from? Bank loves numbers. He hates guesses that look like numbers.\nDaniel",
+      "npcLine_vi": "Chào bạn,\nHay đấy. Hỏi nhanh trước khi tôi trình Bank: con số \"15 phút\" ở đâu ra? Bank thích số liệu. Anh ấy ghét những phỏng đoán trông giống số liệu.\nDaniel",
+      "guide_vi": "Khi đưa con số vào đề xuất, hãy nói nó đến từ đâu: đã đo (measured), ước tính (estimated) hay giả định (assumed).",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nI measured it on my branch. Downloading packages takes 9 minutes, and the tests take 24. With a cache and three parallel machines, that's about 1 plus 8, plus 7 minutes for the other steps. So, roughly 16.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Số liệu có nguồn gốc rõ ràng (đã đo), có phép tính đơn giản. Đề xuất có số liệu thật dễ được duyệt hơn rất nhiều.",
+          "next": "cons"
+        },
+        {
+          "text": "Hi Daniel,\nIt's an estimate. It feels right.\nBest regards",
+          "score": 10,
+          "explain_vi": "\"Cảm thấy đúng\" không phải là số liệu. Hãy nói bạn đã đo ở đâu và tính thế nào.",
+          "better": "Hi Daniel,\nI measured it on my branch: packages take 9 minutes and tests take 24.\nBest regards",
+          "next": "cons"
+        },
+        {
+          "text": "Hi Daniel,\nI made it up. It sounded nice.\nBest regards",
+          "score": 2,
+          "explain_vi": "Thật thà đáng khen. Nhưng đề xuất này vừa mất hết độ tin cậy.",
+          "retry": true
+        }
+      ]
+    },
+    {
       "id": "cons",
-      "npcLine": "Hi,\nNice. I like it. Bank will ask one question, because he always asks exactly one question: \"What's the catch?\" So, what are the pros and cons?\nDaniel\nP.S. It wasn't DNS this time either. I'm almost disappointed.",
-      "npcLine_vi": "Chào bạn, hay đấy. Tôi thích. Anh Bank sẽ hỏi một câu, vì anh ấy luôn hỏi đúng một câu: \"Vướng ở đâu?\" Vậy ưu và nhược điểm là gì? Daniel. T.B. Lần này cũng không phải DNS. Tôi gần như thất vọng.",
+      "npcLine": "Hi,\nNumbers! Bank will be happy. Then he'll ask one question, because he always asks exactly one question: \"What's the catch?\" So, what are the pros and cons?\nDaniel\nP.S. It wasn't DNS this time either. I'm almost disappointed.",
+      "npcLine_vi": "Chào bạn,\nCó số liệu! Bank sẽ vui. Rồi anh ấy sẽ hỏi đúng một câu, vì anh ấy luôn hỏi đúng một câu: \"Vướng ở đâu?\" Vậy ưu và nhược điểm là gì?\nDaniel\nT.B. Lần này cũng không phải DNS. Tôi gần như thất vọng.",
       "guide_vi": "Pros and cons = ưu và nhược điểm. Một đề xuất đáng tin luôn nói thật về nhược điểm (chi phí, rủi ro) và cách giảm rủi ro.",
       "choices": [
         {
@@ -67,14 +119,14 @@
             "boss": 2
           },
           "explain_vi": "Trung thực về chi phí và rủi ro, kèm cách xử lý. Bank sẽ không tìm được \"cái vướng\" nào khác. Đó là lời khen cao nhất của anh ấy.",
-          "next": "end"
+          "next": "rollout"
         },
         {
           "text": "Hi Daniel,\nThere are no cons. It's perfect.\nBest regards",
           "score": 8,
           "explain_vi": "Không có giải pháp nào hoàn hảo. Bank sẽ đọc câu này và nhíu mày đúng một milimét.",
           "better": "Cons: the extra machines cost about $50 more per month, and the cache can sometimes be out of date.",
-          "next": "end"
+          "next": "rollout"
         },
         {
           "text": "Hi Daniel,\nThe catch is that I want a cookie from Bank's secret jar.\nBest regards",
@@ -86,10 +138,39 @@
       ]
     },
     {
+      "id": "rollout",
+      "npcLine": "Hi,\nApproved by Bank. He said \"fine\", which is his version of a standing ovation. 👏 One worry from the team: if the new pipeline breaks on Monday, nobody can release. How do we roll it out safely?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nBank duyệt rồi. Anh ấy nói \"được\", phiên bản vỗ tay đứng của anh ấy. 👏 Team có một nỗi lo: nếu pipeline mới hỏng vào thứ Hai, không ai release được. Mình triển khai thế nào cho an toàn?\nDaniel",
+      "guide_vi": "Rollout = triển khai dần. Thay đổi lớn nên đi từng bước: thử trên phạm vi nhỏ, chạy song song, và luôn có đường quay lại.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nLet's roll it out in steps. First, we run the new pipeline next to the old one for a week, only on my branch. If the results match, we switch everyone over. We keep the old one for one more week, just in case.\nBest regards",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Triển khai từng bước (rollout), có giai đoạn chạy song song và đường lui. Đây là cách người làm DevOps nghĩ.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Daniel,\nHow about a trial on one quiet afternoon, when fewer people are merging? If anything breaks, we switch back to the old pipeline in one click.\nBest regards",
+          "score": 20,
+          "explain_vi": "Cũng ổn: chọn lúc ít người dùng và có cách quay lại nhanh. Chạy song song một tuần thì an toàn hơn nữa.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Daniel,\nWe switch everyone on Monday morning and hope for the best.\nBest regards",
+          "score": 8,
+          "explain_vi": "\"Hope for the best\" là chiến lược của J-Hope, không phải của DevOps. Hãy triển khai từng bước.",
+          "better": "Hi Daniel,\nLet's run the new pipeline next to the old one for a week first, then switch everyone over.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Hi,\nApproved. I'll set it up this afternoon. If the pipeline gets faster, I'll buy you a cà phê sữa đá. If it gets slower, it was DNS.\nCheers,\nDaniel",
-      "npcLine_vi": "Chào bạn, duyệt. Chiều nay tôi sẽ cài đặt. Nếu pipeline nhanh hơn, tôi mời bạn một ly cà phê sữa đá. Nếu chậm hơn, thì là tại DNS. Thân, Daniel",
-      "guide_vi": "Đề xuất kỹ thuật tốt: giải pháp cụ thể + con số + ưu nhược điểm trung thực.",
+      "npcLine": "Hi,\nPerfect. Parallel run starts tomorrow. If the pipeline gets faster, I'll buy you a cà phê sữa đá. If it gets slower, it was DNS.\nCheers,\nDaniel",
+      "npcLine_vi": "Chào bạn, hoàn hảo. Mai bắt đầu chạy song song. Nếu pipeline nhanh hơn, tôi mời bạn một ly cà phê sữa đá. Nếu chậm hơn, thì là tại DNS. Thân, Daniel",
       "end": true
     }
   ]

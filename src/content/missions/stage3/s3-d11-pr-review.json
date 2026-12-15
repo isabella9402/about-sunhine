@@ -12,16 +12,17 @@
     "nitpick",
     "address-comment",
     "push-back",
-    "reasoning"
+    "reasoning",
+    "stale"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, Junior Developer! I reviewed your pull request. I left two comments. Well, one real comment and one nitpick: you named a variable \"thing2\". What happened to \"thing1\"? Should I be worried?",
-      "npcLine_vi": "Chào buổi sáng, Junior Developer! Mình đã review pull request của bạn. Mình để lại hai góp ý. À, một góp ý thật và một lỗi vặt: bạn đặt tên biến là \"thing2\". \"thing1\" đi đâu rồi? Mình có nên lo không?",
-      "guide_vi": "Nitpick = góp ý nhỏ nhặt (đặt tên, định dạng). Khi người review chỉ ra lỗi đúng: cảm ơn, nói rõ bạn sẽ address (xử lý) góp ý như thế nào. Không cần xin lỗi rối rít.",
+      "npcLine": "Morning, Junior Developer! I reviewed your pull request. I left a few comments. Let's start with the nitpick: you named a variable \"thing2\". What happened to \"thing1\"? Should I be worried?",
+      "npcLine_vi": "Chào buổi sáng, Junior Developer! Mình đã review pull request của bạn. Mình để lại vài góp ý. Bắt đầu với lỗi vặt nhé: bạn đặt tên biến là \"thing2\". \"thing1\" đi đâu rồi? Mình có nên lo không?",
+      "guide_vi": "Nitpick = góp ý nhỏ nhặt (đặt tên, định dạng). Khi người review chỉ ra lỗi đúng: cảm ơn, nói rõ bạn sẽ address (xử lý) góp ý như thế nào. Nếu bạn có ý tốt hơn, cứ đề xuất.",
       "choices": [
         {
           "text": "Good catch, thanks! I'll rename it to \"retryCount\" and push the fix in a few minutes.",
@@ -31,6 +32,15 @@
           },
           "explain_vi": "Cảm ơn + hành động cụ thể + thời gian. \"Good catch\" = phát hiện hay đấy, câu cửa miệng khi nhận góp ý đúng.",
           "next": "pushback"
+        },
+        {
+          "text": "Good catch! Actually, could we call it \"maxRetries\"? It's the limit, not the count.",
+          "score": 20,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Rất tốt: nhận góp ý và đề xuất tên chính xác hơn kèm lý do ngắn. RM sẽ phản hồi lại ý của bạn.",
+          "next": "naming"
         },
         {
           "text": "OK, fixed.",
@@ -56,41 +66,157 @@
       ]
     },
     {
+      "id": "naming",
+      "npcLine": "Ooh, pushing back on my nitpick already? I like it. \"maxRetries\" is better, you're right. But the comment above it still says \"retry count\". Code and comments that disagree are how bugs are born.",
+      "npcLine_vi": "Ồ, đã phản biện lại lỗi vặt của mình rồi à? Mình thích đấy. \"maxRetries\" hay hơn, bạn đúng. Nhưng comment phía trên vẫn ghi \"retry count\". Code và comment nói hai kiểu khác nhau là cách bug ra đời.",
+      "guide_vi": "RM đồng ý nhưng chỉ thêm một chi tiết. Hãy nhận và sửa luôn cho nhất quán.",
+      "choices": [
+        {
+          "text": "True. I'll update the comment too, so the code and the comment say the same thing.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Gọn và đúng: nhận ý, sửa cả comment để code và comment khớp nhau.",
+          "next": "pushback"
+        },
+        {
+          "text": "Sure, I'll delete the comment.",
+          "score": 12,
+          "explain_vi": "Cũng là một cách, nhưng comment có thể hữu ích. Sửa cho đúng thường tốt hơn là xoá.",
+          "better": "True. I'll update the comment too, so they say the same thing.",
+          "next": "pushback"
+        },
+        {
+          "text": "Comments are always wrong anyway. Nobody trusts them.",
+          "score": 4,
+          "explain_vi": "Nghe hơi bất cần. Comment sai là do không ai cập nhật, chính bạn có thể sửa nó.",
+          "better": "True. I'll update the comment too.",
+          "retry": true
+        }
+      ]
+    },
+    {
       "id": "pushback",
       "npcLine": "Ha! Thanks. Now the real comment. I wrote: \"Why not cache this API response for 24 hours?\" Be honest. If you disagree, tell me why. I'm a senior, not a printer. I can take it.",
       "npcLine_vi": "Ha! Cảm ơn. Giờ đến góp ý thật. Mình viết: \"Sao không cache response của API này trong 24 giờ?\" Thành thật nhé. Nếu bạn không đồng ý, hãy nói lý do. Mình là senior, không phải cái máy in. Mình chịu được.",
-      "guide_vi": "Push back = phản đối có lý lẽ. Công thức lịch sự: công nhận ý kiến (\"I see your point, but...\") + reasoning (lý do) + đề xuất phương án khác.",
+      "guide_vi": "Push back = phản đối có lý lẽ. Công thức lịch sự: công nhận ý kiến (\"I see your point, but...\") + reasoning (lý do) + đề xuất phương án khác. Stale data = dữ liệu cũ, đã lỗi thời.",
       "choices": [
         {
-          "text": "I see your point, but I'd rather not cache it for 24 hours. Prices change every hour, so users might see old data. How about caching it for five minutes instead?",
+          "text": "I see your point, but 24 hours is too long. Prices change every hour, so users might see stale prices. How about caching it for five minutes instead?",
           "score": 25,
           "rep": {
             "team": 2
           },
           "explain_vi": "Hoàn hảo: công nhận ý kiến, đưa lý do bằng dữ kiện, rồi đề xuất phương án trung gian. Đây chính là push back chuyên nghiệp.",
-          "next": "end"
+          "next": "evidence"
         },
         {
           "text": "I disagree.",
           "score": 10,
           "explain_vi": "Dám phản đối là tốt, nhưng không có lý do thì không ai thay đổi được ý kiến. Luôn kèm reasoning.",
-          "better": "I see your point, but prices change every hour, so a 24-hour cache might show old data.",
-          "next": "end"
+          "better": "I see your point, but prices change every hour, so a 24-hour cache might show stale data.",
+          "next": "evidence"
         },
         {
           "text": "Sure, I'll do whatever you say.",
           "score": 6,
           "explain_vi": "Đồng ý mù quáng có thể tạo ra bug (giá cũ hiển thị cả ngày!). RM đã mời bạn nói thật, hãy giải thích.",
-          "better": "I see your point, but I'd rather not. Prices change every hour, so users might see old data.",
+          "better": "I see your point, but I'd rather not. Prices change every hour, so users might see stale data.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "npcLine": "Prices change every hour? Interesting. Where does that come from? If it's data, I'll believe you. If it's a feeling, I'll ask J-Hope, and he'll say \"hope\", and we'll be here all day.",
+      "npcLine_vi": "Giá thay đổi mỗi giờ à? Thú vị đấy. Thông tin đó từ đâu ra? Nếu là dữ liệu, mình tin bạn. Nếu là cảm giác, mình sẽ hỏi J-Hope, anh ấy sẽ nói \"hy vọng\", và tụi mình sẽ ngồi đây cả ngày.",
+      "guide_vi": "Người review hỏi bằng chứng. Hãy chỉ ra nguồn cụ thể (tài liệu, người biết) và đề nghị ghi lại trong PR.",
+      "choices": [
+        {
+          "text": "It's in the pricing API docs: prices update at the start of every hour. I'll add the link to the PR description.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Xuất sắc: nguồn rõ ràng + ghi vào PR để người sau cũng hiểu lý do.",
+          "next": "tests"
+        },
+        {
+          "text": "Jungkook told me yesterday. The price job runs every hour, I think.",
+          "score": 15,
+          "explain_vi": "Có nguồn, nhưng \"I think\" làm câu trả lời yếu đi. RM sẽ muốn có xác nhận bằng văn bản.",
+          "better": "Jungkook confirmed it yesterday: the price job runs every hour. I can ask him to comment on the PR.",
+          "next": "jk"
+        },
+        {
+          "text": "I just feel it. Prices look like they change a lot.",
+          "score": 4,
+          "explain_vi": "Cảm giác không phải bằng chứng. Hãy tìm dữ liệu hoặc hỏi người phụ trách.",
+          "better": "It's in the pricing API docs: prices update every hour.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "jk",
+      "npcLine": "Jungkook said it? Then it's probably true. Unless he was hungry. When Jungkook is hungry, everything \"runs every hour\". Can we get it in writing?",
+      "npcLine_vi": "Jungkook nói à? Vậy chắc là đúng. Trừ khi lúc đó cậu ấy đói. Khi Jungkook đói, cái gì cũng \"chạy mỗi giờ\". Mình có thể có xác nhận bằng chữ không?",
+      "choices": [
+        {
+          "text": "Good idea. I'll tag him in the PR and ask him to confirm, so the decision is written down.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đúng chuẩn: quyết định quan trọng nên được ghi lại trong PR.",
+          "next": "tests"
+        },
+        {
+          "text": "Do we really need that? I trust him.",
+          "score": 10,
+          "explain_vi": "Tin đồng nghiệp là tốt, nhưng ghi lại giúp người khác hiểu quyết định sau này.",
+          "better": "Good idea. I'll tag him in the PR so it's written down.",
+          "next": "tests"
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "npcLine": "Perfect. Last comment, and it's a big one. Your PR has zero tests for the cache. Zero. I counted. Twice. Hana taught me that.",
+      "npcLine_vi": "Hoàn hảo. Góp ý cuối, và nó khá lớn. PR của bạn không có test nào cho phần cache. Không cái nào. Mình đếm rồi. Hai lần. Hana dạy mình đấy.",
+      "guide_vi": "Khi bị chỉ ra thiếu sót: thừa nhận (\"Fair point\"), nói sẽ làm gì cụ thể và khi nào.",
+      "choices": [
+        {
+          "text": "Fair point. I'll add two unit tests: one for a fresh cache and one for an expired cache. I'll push them before lunch.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thừa nhận + kế hoạch cụ thể + thời hạn. Người review không cần hỏi thêm gì nữa.",
+          "next": "end"
+        },
+        {
+          "text": "I'll add tests later, in another PR.",
+          "score": 12,
+          "explain_vi": "\"Later\" thường thành \"never\". Test cho tính năng mới nên đi cùng PR đó.",
+          "better": "Fair point. I'll add two unit tests to this PR before lunch.",
+          "next": "end"
+        },
+        {
+          "text": "It works on my machine, so it's tested.",
+          "score": 3,
+          "explain_vi": "Câu đùa kinh điển của dân IT 😅 nhưng \"chạy trên máy tôi\" không phải là test.",
+          "better": "Fair point. I'll add unit tests for the cache before lunch.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Prices change every hour? I didn't know that. That's a great reason. Five minutes it is. Approved! ...By the way, I pushed back on the coffee machine this morning. It lost. Please don't tell Suga.",
-      "npcLine_vi": "Giá thay đổi mỗi giờ à? Mình không biết điều đó. Lý do rất thuyết phục. Vậy năm phút nhé. Approved! ...À nhân tiện, sáng nay mình cũng \"push back\" với cái máy pha cà phê. Nó thua rồi. Đừng nói với Suga nhé.",
-      "guide_vi": "Code review là cuộc trao đổi hai chiều, không phải mệnh lệnh. Lý lẽ tốt thắng chức danh. (Còn máy pha cà phê thì... RM thắng theo kiểu khác. ☕💥)",
+      "npcLine": "Docs, five minutes of cache, two tests before lunch. That's a great reply to a review. Approved! ...By the way, I pushed back on the coffee machine this morning. It lost. Please don't tell Suga.",
+      "npcLine_vi": "Có tài liệu, cache năm phút, hai test trước bữa trưa. Đó là cách trả lời review tuyệt vời. Approved! ...À nhân tiện, sáng nay mình cũng \"push back\" với cái máy pha cà phê. Nó thua rồi. Đừng nói với Suga nhé.",
+      "guide_vi": "Code review là cuộc trao đổi hai chiều, không phải mệnh lệnh. Lý lẽ và bằng chứng tốt thắng chức danh. (Còn máy pha cà phê thì... RM thắng theo kiểu khác. ☕💥)",
       "end": true
     }
   ]

@@ -12,7 +12,8 @@
     "negotiate",
     "must-have",
     "nice-to-have",
-    "compromise"
+    "compromise",
+    "scope-creep"
   ],
   "xp": 40,
   "start": "start",
@@ -37,7 +38,7 @@
           "score": 8,
           "explain_vi": "Có thể đúng, nhưng cụt lủn khiến cuộc họp đóng băng. Hãy giải thích và đưa ra lựa chọn.",
           "better": "Those are great ideas, but we can't add all three in two weeks. Could we agree on the must-haves first?",
-          "next": "trade"
+          "next": "hurt"
         },
         {
           "text": "Of course! We'll do everything. Sleep is optional.",
@@ -45,6 +46,30 @@
           "explain_vi": "Hứa hết = hai tuần ăn bánh mì ở văn phòng lúc nửa đêm. Và demo vẫn có thể hỏng. 😵",
           "better": "Thanks, Mara. We can't add all three in two weeks. Could we agree on the must-haves first?",
           "retry": true
+        }
+      ]
+    },
+    {
+      "id": "hurt",
+      "npcLine": "Impossible? Goodness. That's a very short word for a very long diagram. Could you explain why, please? My boss will ask me the same question.",
+      "npcLine_vi": "Không thể ư? Trời. Một từ rất ngắn cho một sơ đồ rất dài. Bạn giải thích tại sao được không? Sếp tôi sẽ hỏi tôi đúng câu đó.",
+      "guide_vi": "Lỡ nói \"không\" quá cụt? Xin lỗi ngắn gọn, giải thích bằng lý do cụ thể, rồi mời đối phương cùng chọn.",
+      "choices": [
+        {
+          "text": "Sorry, that came out too short. We have two weeks and one team. If we add all three, the demo might not be stable. Could we choose the most important one together?",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Xin lỗi vì câu trả lời cụt, giải thích lý do bằng thực tế (thời gian, nhân lực) và mời khách cùng chọn. Lấy lại được thiện cảm.",
+          "next": "trade"
+        },
+        {
+          "text": "Because it's too much work.",
+          "score": 10,
+          "explain_vi": "Vẫn chưa giải thích rõ. Khách hàng cần lý do để mang về báo cáo với sếp.",
+          "better": "We have two weeks and one team. If we add all three, the demo might not be stable.",
+          "next": "trade"
         }
       ]
     },
@@ -62,14 +87,20 @@
             "boss": 1
           },
           "explain_vi": "Thỏa hiệp rõ ràng, ai cũng được thứ quan trọng nhất, và kết thúc bằng câu hỏi để khách chốt.",
-          "next": "end"
+          "next": "boss"
+        },
+        {
+          "text": "Then let's focus on the mobile view for the demo. For dark mode, could we show a mockup from Linh, so your boss can see his 'night mode' early?",
+          "score": 22,
+          "explain_vi": "Một kiểu thỏa hiệp khác: tập trung vào giao diện di động, và cho sếp của Mara xem trước bản thiết kế chế độ tối. Ai cũng có phần.",
+          "next": "mockup"
         },
         {
           "text": "We'll try to do everything and see what happens.",
           "score": 10,
           "explain_vi": "\"Try and see\" là cách nói khiến khách kỳ vọng tất cả. Hãy chốt rõ cái gì có trong demo, cái gì để sau.",
           "better": "Here's a compromise: the mobile view for the demo, and dark mode and SMS next sprint.",
-          "next": "end"
+          "next": "boss"
         },
         {
           "text": "Dark mode is easy. I'll just turn off the office lights.",
@@ -81,10 +112,98 @@
       ]
     },
     {
+      "id": "boss",
+      "npcLine": "Brilliant. Oh, wait. My boss just messaged me. He wants an export to Excel too. 'It's tiny,' he says. It's always tiny. What do I tell him?",
+      "npcLine_vi": "Tuyệt vời. Ôi, khoan. Sếp tôi vừa nhắn. Anh ấy muốn thêm xuất ra Excel. \"Nhỏ xíu thôi,\" anh ấy nói. Lúc nào cũng nhỏ xíu. Tôi trả lời anh ấy sao đây?",
+      "guide_vi": "Scope creep = phạm vi công việc cứ phình dần. Cách xử lý: ghi nhận ý tưởng, đưa vào backlog, và nếu gấp thì đổi (swap) với một việc khác chứ không thêm.",
+      "choices": [
+        {
+          "text": "Tell him it's a good idea for the backlog. If it's more important than the mobile view, we can swap them, but we can't add both before the demo.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Không từ chối thẳng, không nhận bừa: đưa ý tưởng vào backlog và đề nghị đổi (swap) chứ không thêm. Quy tắc vàng khi phạm vi cứ phình ra.",
+          "next": "written"
+        },
+        {
+          "text": "Okay, we'll add it. It's only one more thing.",
+          "score": 10,
+          "explain_vi": "\"Chỉ thêm một thứ\" nhiều lần là cách một buổi demo đổ vỡ. Hãy đề nghị đổi, không thêm.",
+          "better": "It's a good idea. If it's more important than the mobile view, we can swap them, but we can't add both.",
+          "next": "written"
+        },
+        {
+          "text": "Tell him to export it himself. With a pen.",
+          "score": 2,
+          "explain_vi": "Mara cười. Rồi Mara nhớ ra sếp mình không có khiếu hài hước.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "mockup",
+      "npcLine": "Oh, he'll love a mockup. He'll print it. Oh, wait. He just messaged me. He wants an export to Excel too. 'It's tiny,' he says. It's always tiny. What do I tell him?",
+      "npcLine_vi": "Ồ, anh ấy sẽ mê bản thiết kế. Anh ấy sẽ in ra. Ôi, khoan. Anh ấy vừa nhắn. Anh ấy muốn thêm xuất ra Excel. \"Nhỏ xíu thôi,\" anh ấy nói. Lúc nào cũng nhỏ xíu. Tôi trả lời anh ấy sao đây?",
+      "guide_vi": "Scope creep = phạm vi công việc cứ phình dần. Cách xử lý: ghi nhận ý tưởng, đưa vào backlog, và nếu gấp thì đổi (swap) với một việc khác chứ không thêm.",
+      "choices": [
+        {
+          "text": "Tell him it's a good idea for the backlog. If it's more important than the mobile view, we can swap them, but we can't add both before the demo.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Không từ chối thẳng, không nhận bừa: đưa ý tưởng vào backlog và đề nghị đổi (swap) chứ không thêm. Quy tắc vàng khi phạm vi cứ phình ra.",
+          "next": "written"
+        },
+        {
+          "text": "Okay, we'll add it. It's only one more thing.",
+          "score": 10,
+          "explain_vi": "\"Chỉ thêm một thứ\" nhiều lần là cách một buổi demo đổ vỡ. Hãy đề nghị đổi, không thêm.",
+          "better": "It's a good idea. If it's more important than the mobile view, we can swap them, but we can't add both.",
+          "next": "written"
+        },
+        {
+          "text": "Tell him to export it himself. With a pen.",
+          "score": 2,
+          "explain_vi": "Mara cười. Rồi Mara nhớ ra sếp mình không có khiếu hài hước.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "written",
+      "npcLine": "Swap, not add. I'm learning your language. So, to avoid any scope creep later, how do we make sure everyone remembers what we agreed today?",
+      "npcLine_vi": "Đổi, không thêm. Tôi đang học ngôn ngữ của bạn đấy. Vậy để tránh phạm vi phình ra sau này, làm sao để mọi người nhớ những gì mình thống nhất hôm nay?",
+      "choices": [
+        {
+          "text": "I'll send you a short summary today: what's in the demo, what's in the next sprint, and the swap rule for new ideas. Could you forward it to your boss?",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Chốt lại bằng văn bản và nhờ chuyển cho người ra quyết định. Lời nói bay đi, email ở lại.",
+          "next": "end"
+        },
+        {
+          "text": "We'll just remember it. It's simple.",
+          "score": 12,
+          "explain_vi": "Ba tuần nữa sẽ không ai nhớ giống nhau. Hãy gửi bản tóm tắt bằng văn bản.",
+          "better": "I'll send you a short summary today: what's in the demo and what's in the next sprint.",
+          "next": "end"
+        },
+        {
+          "text": "Let's record the meeting and never watch it.",
+          "score": 2,
+          "explain_vi": "Đó chính xác là điều mọi công ty đang làm. Nhưng không giúp được gì.",
+          "retry": true
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Brilliant. Mobile view for the demo, the rest next sprint. That's the most polite \"no\" I've heard this year. Please send me the notes. In bullet points. You know me.",
-      "npcLine_vi": "Tuyệt vời. Giao diện di động cho buổi demo, phần còn lại để sprint sau. Đó là lời \"không\" lịch sự nhất tôi nghe được trong năm nay. Nhớ gửi tôi biên bản nhé. Dạng gạch đầu dòng. Bạn biết tôi mà.",
-      "guide_vi": "Từ chối khéo: cảm ơn → giới hạn → must-have trước → thỏa hiệp cụ thể → hỏi lại để chốt.",
+      "npcLine": "Brilliant. Mobile view for the demo, the rest next sprint, and a swap rule. That's the most polite \"no\" I've heard this year. Please send me the notes. In bullet points. You know me.",
+      "npcLine_vi": "Tuyệt vời. Giao diện di động cho buổi demo, phần còn lại để sprint sau, và quy tắc đổi chỗ. Đó là lời \"không\" lịch sự nhất tôi nghe được trong năm nay. Nhớ gửi tôi biên bản nhé. Dạng gạch đầu dòng. Bạn biết tôi mà.",
       "end": true
     }
   ]

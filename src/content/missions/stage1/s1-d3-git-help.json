@@ -59,7 +59,7 @@
           "text": "Got it: commit with a clear message, push the branch, then open a pull request.",
           "score": 25,
           "explain_vi": "Nhắc lại đúng thứ tự các bước. Kỹ năng xác nhận (confirm) này cực kỳ hữu ích.",
-          "next": "end"
+          "next": "try"
         },
         {
           "text": "OK, I will push first and commit later.",
@@ -72,6 +72,7 @@
           "text": "Sorry, what's a commit message?",
           "score": 18,
           "explain_vi": "Hỏi lại thuật ngữ chưa biết là rất tốt!",
+          "better": "Got it: commit with a clear message, push the branch, then open a pull request.",
           "next": "msg"
         }
       ]
@@ -86,21 +87,93 @@
           "text": "That makes sense. I'll write \"Fix typo on login button\".",
           "score": 22,
           "explain_vi": "Chuẩn. \"That makes sense\" = hợp lý / tôi hiểu rồi.",
-          "next": "end"
+          "next": "try"
         },
         {
           "text": "So I write \"I fixed some things\"?",
           "score": 6,
           "explain_vi": "Quá chung chung và không bắt đầu bằng động từ nguyên mẫu. Người đọc không biết bạn đã sửa gì.",
           "better": "I'll write \"Fix typo on login button\".",
+          "next": "try"
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "npcLine": "Okay, try it now. I'll watch. ...You typed \"git push\". Hmm. What does the terminal say?",
+      "npcLine_vi": "Ok, thử luôn đi. Mình xem. ...Bạn gõ \"git push\". Hừm. Terminal báo gì thế?",
+      "guide_vi": "Terminal báo: \"fatal: The current branch fix/login-typo has no upstream branch.\" Hãy đọc lại thông báo và hỏi khi không hiểu. Đọc lỗi to rõ giúp người khác hỗ trợ nhanh.",
+      "choices": [
+        {
+          "text": "It says my branch has no upstream branch. What does that mean?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đọc đúng lỗi và hỏi ý nghĩa. Đây là cách hỏi về lỗi hiệu quả nhất.",
+          "next": "upstream"
+        },
+        {
+          "text": "It says \"fatal\". Did I break everything?",
+          "score": 15,
+          "explain_vi": "Đúng là chữ \"fatal\" nghe đáng sợ! Nhưng hãy đọc tiếp dòng lỗi để biết vấn đề cụ thể.",
+          "better": "It says my branch has no upstream branch. What does that mean?",
+          "next": "panic"
+        },
+        {
+          "text": "Nothing. I closed the terminal.",
+          "score": 3,
+          "explain_vi": "Đóng terminal là mất luôn thông báo lỗi. Hãy đọc lỗi trước.",
+          "better": "It says my branch has no upstream branch. What does that mean?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "panic",
+      "npcLine": "Haha, no! \"Fatal\" sounds scary, but Git is just dramatic. Read the rest of the line. It says your branch has no upstream branch.",
+      "npcLine_vi": "Haha, không! \"Fatal\" nghe đáng sợ, nhưng Git chỉ hay làm quá thôi. Đọc nốt dòng đó đi. Nó bảo nhánh của bạn chưa có upstream.",
+      "guide_vi": "Git hay dùng chữ \"fatal\" cho cả lỗi nhỏ. Hãy bình tĩnh và hỏi tiếp.",
+      "choices": [
+        {
+          "text": "Phew. Okay, so what's an upstream branch?",
+          "score": 22,
+          "explain_vi": "Bình tĩnh lại và hỏi đúng thuật ngữ chưa hiểu.",
+          "next": "upstream"
+        },
+        {
+          "text": "Git is so dramatic. What do I do now?",
+          "score": 20,
+          "explain_vi": "Hài hước và hỏi bước tiếp theo.",
+          "next": "upstream"
+        }
+      ]
+    },
+    {
+      "id": "upstream",
+      "npcLine": "It means GitHub doesn't know your branch yet. Just push with \"-u origin\" and your branch name. First time only. After that, plain \"git push\" works.",
+      "npcLine_vi": "Nghĩa là GitHub chưa biết nhánh của bạn. Chỉ cần push kèm \"-u origin\" và tên nhánh. Chỉ lần đầu thôi. Sau đó \"git push\" bình thường là chạy.",
+      "guide_vi": "Lần đầu push một nhánh mới cần \"git push -u origin <tên nhánh>\". Hãy xác nhận lệnh bạn sẽ chạy.",
+      "choices": [
+        {
+          "text": "Got it. I'll run \"git push -u origin fix/login-typo\" this time.",
+          "score": 25,
+          "explain_vi": "Nhắc lại đúng lệnh, và hiểu là chỉ lần đầu (this time).",
+          "next": "end"
+        },
+        {
+          "text": "So I have to type that every time?",
+          "score": 12,
+          "explain_vi": "Jungkook vừa nói: chỉ lần đầu thôi. Nghe kỹ trước khi hỏi lại nhé.",
+          "better": "Got it. I'll run \"git push -u origin fix/login-typo\" this time.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Perfect! Once your PR is up, RM will review it. Ping me if you get stuck, fr.",
-      "npcLine_vi": "Chuẩn! Mở PR xong thì RM sẽ review. Bí thì nhắn mình nhé, thật đấy.",
+      "npcLine": "Perfect! Your branch is on GitHub now. Open the PR, and RM will review it. Ping me if you get stuck, fr.",
+      "npcLine_vi": "Chuẩn! Nhánh của bạn đã lên GitHub rồi. Mở PR đi, RM sẽ review. Bí thì nhắn mình nhé, thật đấy.",
       "guide_vi": "PR = pull request. \"Ping me\" = nhắn cho tôi (thường qua Slack). Kiểm tra 💻 Laptop để xem RM review. 💬 \"fr\" = for real = thật đấy (Gen Z).",
       "end": true
     }

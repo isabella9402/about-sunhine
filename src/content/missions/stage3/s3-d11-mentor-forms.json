@@ -1,0 +1,113 @@
+{
+  "id": "s3-d11-mentor-forms",
+  "stage": 3,
+  "day": 11,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Mentor paperwork (only three forms, I promise)",
+  "title": "Mentor paperwork from HR",
+  "title_vi": "Giấy tờ mentor từ HR",
+  "npc": "jin",
+  "location": "hr",
+  "vocab": [
+    "paperwork",
+    "fill-in"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nCongratulations on becoming Hana's mentor! There's a little paperwork. Please fill in three forms by Friday: the mentor agreement, the training plan, and the \"Mentor Photo\" form. The photo form is optional. I created it. It's for the wall.\nBest regards,\nJin",
+      "npcLine_vi": "Chào bạn,\nChúc mừng bạn trở thành mentor của Hana! Có một chút giấy tờ. Vui lòng điền ba mẫu đơn trước thứ Sáu: thoả thuận mentor, kế hoạch đào tạo, và mẫu \"Ảnh Mentor\". Mẫu ảnh là không bắt buộc. Mình tự tạo đấy. Để treo lên tường.\nTrân trọng,\nJin",
+      "guide_vi": "Paperwork = giấy tờ, thủ tục. Fill in a form = điền mẫu đơn. Trả lời: xác nhận + hạn hoàn thành + hỏi rõ điều chưa hiểu.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nThanks! I'll fill in the agreement and the training plan by Thursday. Quick question: should the training plan cover one month or the whole internship?\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Xác nhận, có hạn cụ thể (sớm hơn deadline), và hỏi đúng điều cần làm rõ.",
+          "next": "plan"
+        },
+        {
+          "text": "Hi Jin,\nOK.\nBest regards",
+          "score": 10,
+          "explain_vi": "Quá ngắn. Jin không biết khi nào bạn gửi, và bạn chưa hiểu rõ mẫu đơn.",
+          "better": "Hi Jin,\nThanks! I'll fill in the forms by Thursday. Should the plan cover the whole internship?\nBest regards",
+          "next": "plan"
+        },
+        {
+          "text": "Hi Jin,\nI'm too busy for forms. Can Hana fill them in?\nBest regards",
+          "score": 3,
+          "explain_vi": "Đây là giấy tờ của mentor, không phải của thực tập sinh. 😅",
+          "better": "Hi Jin,\nThanks! I'll fill in the forms by Thursday.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "Hi,\nGood question! The whole internship: three months. Two or three simple goals for each month. Hana wrote her own goal for month one: \"Ask fewer than eleven questions a day.\" I think that's your goal, actually.\nJin",
+      "npcLine_vi": "Chào,\nCâu hỏi hay! Cả kỳ thực tập: ba tháng. Mỗi tháng hai hoặc ba mục tiêu đơn giản. Hana đã tự viết mục tiêu tháng đầu: \"Hỏi ít hơn mười một câu mỗi ngày.\" Thật ra mình nghĩ đó là mục tiêu của bạn.\nJin",
+      "guide_vi": "Viết mục tiêu theo từng tháng: cụ thể, tăng dần độ khó.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nGot it. Month one: Git basics and her first small ticket. Month two: code reviews. Month three: a small feature from start to finish. I'll put it in the form.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Kế hoạch rõ ràng, tăng dần, thực tế. HR sẽ rất hài lòng.",
+          "next": "photo"
+        },
+        {
+          "text": "Hi Jin,\nI'll write \"learn coding\" for every month.\nBest regards",
+          "score": 10,
+          "explain_vi": "Quá chung chung. Mục tiêu tốt phải cụ thể để đo được tiến bộ.",
+          "better": "Hi Jin,\nMonth one: Git basics. Month two: code reviews. Month three: a small feature.\nBest regards",
+          "next": "photo"
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "npcLine": "Hi,\nWonderful plan. Now, the photo form. It's optional, but everyone else did it. Even Suga. He was asleep in the photo, but he did it.\nJin",
+      "npcLine_vi": "Chào,\nKế hoạch tuyệt vời. Giờ đến mẫu ảnh. Không bắt buộc, nhưng ai cũng làm rồi. Kể cả Suga. Trong ảnh cậu ấy đang ngủ, nhưng cậu ấy vẫn làm.\nJin",
+      "guide_vi": "Việc không bắt buộc: bạn có thể đồng ý hoặc từ chối lịch sự. Cả hai đều ổn.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nHa, sure, I'll do the photo form too. Can I take the photo at my desk tomorrow morning?\nThanks",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Vui vẻ hợp tác và chủ động hẹn thời gian.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nThanks, but I'd prefer to skip the photo. I'll send the other two forms by Thursday.\nBest regards",
+          "score": 20,
+          "explain_vi": "Từ chối lịch sự việc không bắt buộc, và nhắc lại cam kết chính. Hoàn toàn ổn.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nPhotos are a waste of time.\nBest regards",
+          "score": 3,
+          "explain_vi": "Jin tạo mẫu này với nhiều tâm huyết 😅 Từ chối thì cũng nên lịch sự.",
+          "better": "Hi Jin,\nThanks, but I'd prefer to skip the photo.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nWonderful! I've added a gold star to your file. HR doesn't officially use gold stars. I do.\nWorldwide Handsome Regards,\nJin",
+      "npcLine_vi": "Chào,\nTuyệt vời! Mình đã thêm một ngôi sao vàng vào hồ sơ của bạn. HR không chính thức dùng sao vàng. Nhưng mình thì có.\nTrân trọng từ người Đẹp Trai Toàn Cầu,\nJin",
+      "guide_vi": "Email với HR: xác nhận, hẹn thời gian, hỏi rõ điều chưa hiểu, và từ chối lịch sự khi cần.",
+      "end": true
+    }
+  ]
+}

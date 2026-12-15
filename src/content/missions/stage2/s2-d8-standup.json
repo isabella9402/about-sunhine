@@ -1,0 +1,135 @@
+{
+  "id": "s2-d8-standup",
+  "stage": 2,
+  "day": 8,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Daily stand-up during an incident",
+  "title_vi": "Daily stand-up giữa lúc có sự cố",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "alert",
+    "on-it"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning! Quick stand-up. Very quick. The monitoring alert says login is down, and Suga is already looking. Daniel says it's not DNS. Your update, in 20 seconds?",
+      "npcLine_vi": "Chào buổi sáng! Stand-up nhanh. Rất nhanh. Cảnh báo giám sát báo đăng nhập bị sập, và Suga đang xem rồi. Daniel nói không phải DNS. Cập nhật của bạn, trong 20 giây nhé?",
+      "guide_vi": "Lúc có sự cố, cập nhật càng ngắn càng tốt, và cho biết bạn sẵn sàng giúp.",
+      "choices": [
+        {
+          "text": "Yesterday I connected the reset page to the API and updated the setup docs. Today I'll help with the login incident. No blockers.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Ngắn, đủ ý, và chủ động nhận giúp xử lý sự cố. Đúng lúc!",
+          "next": "printer"
+        },
+        {
+          "text": "Yesterday was good. Today... wait, is login down? Is it my fault?",
+          "score": 12,
+          "explain_vi": "Lo lắng là bình thường, nhưng chưa ai biết nguyên nhân. Hãy cập nhật ngắn gọn trước.",
+          "better": "Yesterday I connected the reset page to the API. Today I'll help with the login incident.",
+          "next": "calm"
+        },
+        {
+          "text": "Can we skip stand-up and go home?",
+          "score": 4,
+          "explain_vi": "Có sự cố mà về nhà thì... Suga sẽ không bao giờ tha thứ. 😅",
+          "better": "Yesterday I connected the reset page to the API. Today I'll help with the incident.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "calm",
+      "npcLine": "Breathe! 😮‍💨 Nobody knows the cause yet. Blaming is not a plan. Just give me a short update.",
+      "npcLine_vi": "Thở đi nào! 😮‍💨 Chưa ai biết nguyên nhân cả. Đổ lỗi không phải là kế hoạch. Chỉ cần cập nhật ngắn thôi.",
+      "choices": [
+        {
+          "text": "Sorry! Yesterday I finished the reset page. Today I'll help with the incident.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Bình tĩnh lại và cập nhật gọn gàng. Tốt lắm.",
+          "next": "printer"
+        },
+        {
+          "text": "Okay. Things. Stuff. Help.",
+          "score": 6,
+          "explain_vi": "Hoảng quá nên nói thành từng mảnh rồi. 😅",
+          "better": "Yesterday I finished the reset page. Today I'll help with the incident.",
+          "next": "printer"
+        }
+      ]
+    },
+    {
+      "id": "printer",
+      "npcLine": "Thanks. Now RM wants to talk about his printer. \"It's printing only the letter Q. Only Q!\" 🖨️ We have an incident. What do you say?",
+      "npcLine_vi": "Cảm ơn. Giờ RM muốn nói về cái máy in của anh ấy. \"Nó chỉ in chữ Q. Toàn chữ Q!\" 🖨️ Chúng ta đang có sự cố. Bạn nói gì?",
+      "guide_vi": "Ưu tiên việc quan trọng nhất. Đẩy chuyện khác ra sau một cách lịch sự.",
+      "choices": [
+        {
+          "text": "RM, can we talk about the printer after the incident? Right now login is more important.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Lịch sự mà rõ ràng về ưu tiên. RM gật đầu (và làm rơi bút).",
+          "next": "assign"
+        },
+        {
+          "text": "The printer is broken again? How?",
+          "score": 10,
+          "explain_vi": "Câu chuyện máy in rất hấp dẫn, nhưng không phải bây giờ.",
+          "better": "RM, can we talk about the printer after the incident? Right now login is more important.",
+          "next": "assign"
+        },
+        {
+          "text": "Let's all fix the printer first!",
+          "score": 3,
+          "explain_vi": "Cả công ty không đăng nhập được, còn cả nhóm đi sửa máy in? 😱",
+          "better": "RM, can we talk about the printer after the incident?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "assign",
+      "npcLine": "Exactly. Plan: Suga leads, Daniel checks the servers, and you go to the IT Helpdesk to help Suga. Can you go now?",
+      "npcLine_vi": "Chính xác. Kế hoạch: Suga chỉ huy, Daniel kiểm tra server, còn bạn tới IT Helpdesk giúp Suga. Đi ngay được không?",
+      "guide_vi": "\"I'm on it\" = tôi xử lý ngay đây. Câu ngắn, rất hay dùng trong công việc.",
+      "choices": [
+        {
+          "text": "I'm on it. I'll go to Suga now and post updates in the incident channel.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Hành động ngay và hứa cập nhật thông tin. Tuyệt vời!",
+          "next": "end"
+        },
+        {
+          "text": "Okay, after my coffee.",
+          "score": 10,
+          "explain_vi": "Cà phê có thể đợi, người dùng thì không. ☕",
+          "better": "I'm on it. I'll go to Suga now and post updates in the incident channel.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Love it. Stand-up over in 4 minutes! Hope is my strategy... but today, rollback is my strategy. Go, go, go! 🏃",
+      "npcLine_vi": "Tuyệt. Stand-up xong trong 4 phút! Hy vọng là chiến lược của mình... nhưng hôm nay, rollback mới là chiến lược. Đi, đi, đi! 🏃",
+      "guide_vi": "Stand-up lúc có sự cố: cập nhật thật ngắn, ưu tiên sự cố, ai làm gì phải rõ ràng.",
+      "end": true
+    }
+  ]
+}

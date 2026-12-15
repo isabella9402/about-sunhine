@@ -1,0 +1,128 @@
+{
+  "id": "s2-d10-standup",
+  "stage": 2,
+  "day": 10,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Daily stand-up: the last day of the sprint",
+  "title_vi": "Daily stand-up: ngày cuối sprint",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "in-progress",
+    "daily-stand-up"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning! Last day of the sprint! 🎉 Retro right after stand-up. V says the reset feature passed all his tests, and Barney the purple bug is fixed. Your turn!",
+      "npcLine_vi": "Chào buổi sáng! Ngày cuối sprint rồi! 🎉 Retro ngay sau stand-up. V nói tính năng reset đã qua hết test của cậu ấy, và bug tím Barney đã được sửa. Tới lượt bạn!",
+      "guide_vi": "Ngày cuối sprint: nói việc gì xong, việc gì còn dở, và đang chờ ai.",
+      "choices": [
+        {
+          "text": "Yesterday I joined the client call and sent the recap. Today I'll finish the reset page. One blocker: I'm waiting for Jimin's code review.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Rõ ràng, có blocker cụ thể và nêu đúng người. Chuẩn!",
+          "next": "review"
+        },
+        {
+          "text": "I'm almost done with everything.",
+          "score": 12,
+          "explain_vi": "\"Almost\" và \"everything\" quá mơ hồ cho ngày cuối sprint.",
+          "better": "Yesterday I sent the client recap. Today I'll finish the reset page. I'm waiting for Jimin's code review.",
+          "next": "almost"
+        },
+        {
+          "text": "Today I'm just here for the retro snacks.",
+          "score": 4,
+          "explain_vi": "Đồ ăn retro ngon thật, nhưng hãy cập nhật công việc trước. 🍪",
+          "better": "Yesterday I sent the client recap. Today I'll finish the reset page.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "almost",
+      "npcLine": "Almost? 😄 What's still open, exactly?",
+      "npcLine_vi": "Gần xong? 😄 Chính xác thì còn gì đang dở?",
+      "choices": [
+        {
+          "text": "The reset page is done, but it's waiting for Jimin's code review.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cụ thể và rõ đang chờ gì. Tốt.",
+          "next": "review"
+        },
+        {
+          "text": "Some small things.",
+          "score": 6,
+          "explain_vi": "Vẫn chưa nói được việc gì. Hãy nêu tên việc.",
+          "better": "The reset page is done, but it's waiting for Jimin's code review.",
+          "next": "review"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "npcLine": "Jimin says: \"I'll review it by 11!\" Great. Now, the profile photo ticket isn't finished. Should we carry it over to the next sprint?",
+      "npcLine_vi": "Jimin nói: \"Mình sẽ review trước 11 giờ!\" Tuyệt. Giờ, ticket ảnh hồ sơ chưa xong. Ta có nên chuyển nó sang sprint sau không?",
+      "guide_vi": "\"Carry over\" = chuyển việc chưa xong sang sprint sau. Trung thực tốt hơn là cố làm vội.",
+      "choices": [
+        {
+          "text": "Yes, let's carry it over. It's still in progress, and we can't finish it well today.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thật thà về tiến độ và ưu tiên chất lượng. Tech lead rất thích.",
+          "next": "ramble"
+        },
+        {
+          "text": "No, I'll stay late tonight and finish it.",
+          "score": 10,
+          "explain_vi": "Tinh thần đáng khen, nhưng làm vội tối thứ Sáu dễ sinh bug. Hãy chuyển sang sprint sau.",
+          "better": "Yes, let's carry it over. It's still in progress, and we can't finish it well today.",
+          "next": "ramble"
+        }
+      ]
+    },
+    {
+      "id": "ramble",
+      "npcLine": "Okay! Uh-oh. Tomás started a story about how he broke the coffee machine. We're at minute 3 of the story. The machine is still not in it. What do you do?",
+      "npcLine_vi": "Được rồi! Ối. Tomás bắt đầu kể chuyện anh ấy làm hỏng máy pha cà phê thế nào. Đã tới phút thứ 3 của câu chuyện. Cái máy vẫn chưa xuất hiện. Bạn làm gì?",
+      "guide_vi": "Khi ai đó nói lan man trong stand-up: khen nhẹ, rồi hẹn nghe tiếp sau.",
+      "choices": [
+        {
+          "text": "Tomás, great story! Can we hear the rest at the retro? We're almost out of time.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Vui vẻ mà vẫn giữ buổi họp đúng giờ. Rất khéo!",
+          "next": "end"
+        },
+        {
+          "text": "So does the coffee machine work now?",
+          "score": 10,
+          "explain_vi": "Câu hỏi này làm câu chuyện dài thêm 5 phút. 😅",
+          "better": "Tomás, great story! Can we hear the rest at the retro?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Ha! Perfect wrap-up. Stand-up done! See you in the retro. Bring ideas. And Tomás, bring the end of your story.",
+      "npcLine_vi": "Ha! Kết thúc hoàn hảo. Stand-up xong! Gặp lại ở retro. Mang theo ý tưởng nhé. Còn Tomás, mang theo đoạn kết câu chuyện của anh.",
+      "guide_vi": "\"Wrap up\" = kết thúc, tóm gọn lại. Stand-up ngày cuối sprint: việc xong, việc dở (carry over), blocker.",
+      "end": true
+    }
+  ]
+}

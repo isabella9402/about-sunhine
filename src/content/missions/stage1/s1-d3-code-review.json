@@ -35,7 +35,7 @@
             "team": 2
           },
           "explain_vi": "Cảm ơn góp ý và nói rõ sẽ làm gì. Đây là cách phản hồi code review chuẩn.",
-          "next": "done"
+          "next": "where"
         },
         {
           "text": "But it works fine. Why change it?",
@@ -49,6 +49,92 @@
           "score": 8,
           "explain_vi": "Không cần xin lỗi quá mức: code review là chuyện bình thường hằng ngày, kể cả với người giỏi.",
           "better": "Thanks for the feedback! I'll update the PR.",
+          "next": "sorry"
+        }
+      ]
+    },
+    {
+      "id": "sorry",
+      "npcLine": "hey, no need to say sorry! 😄 code review is normal. my first PR got 47 comments. I printed it and put it on my wall. so, can you move the text?",
+      "npcLine_vi": "này, không cần xin lỗi đâu! 😄 code review là bình thường mà. PR đầu tiên của mình bị 47 bình luận. mình in ra dán lên tường luôn. vậy bạn chuyển chữ sang file dịch được không?",
+      "guide_vi": "RM trấn an bạn. Hãy lấy lại tinh thần và xác nhận sẽ sửa.",
+      "choices": [
+        {
+          "text": "47 comments? okay, I feel better now. I'll move the text to the translation file",
+          "score": 22,
+          "explain_vi": "Phản ứng tự nhiên và quay lại việc chính. ",
+          "next": "where"
+        },
+        {
+          "text": "haha okay, thanks! I'll fix it",
+          "score": 20,
+          "explain_vi": "Vui vẻ và xác nhận. Có thể nói rõ hơn sẽ sửa gì.",
+          "next": "where"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "npcLine": "cool. do you know where the translation files are?",
+      "npcLine_vi": "ok. bạn biết file dịch nằm ở đâu không?",
+      "guide_vi": "Thử đoán dựa trên cấu trúc dự án: thư mục \"locales\" thường chứa file dịch, mỗi ngôn ngữ một file (en.json, vi.json). Tự tìm trước khi hỏi là thói quen tốt.",
+      "choices": [
+        {
+          "text": "I think they're in the locales folder: en.json for English and vi.json for Vietnamese?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tự tìm hiểu trước rồi xác nhận lại. Người review rất quý kiểu chủ động này.",
+          "next": "keys"
+        },
+        {
+          "text": "no idea. can you tell me?",
+          "score": 15,
+          "explain_vi": "Hỏi không sai, nhưng hãy thử tìm trong codebase trước.",
+          "better": "I think they're in the locales folder: en.json and vi.json?",
+          "next": "tell"
+        }
+      ]
+    },
+    {
+      "id": "tell",
+      "npcLine": "they're in src/locales. tip: try searching the codebase first, it's faster than waiting for me. I'm very slow before lunch 🐢",
+      "npcLine_vi": "chúng ở src/locales. mẹo: thử tìm trong codebase trước, nhanh hơn chờ mình. trước giờ ăn trưa mình chậm lắm 🐢",
+      "guide_vi": "RM góp ý nhẹ: tự tìm trước. Hãy tiếp nhận.",
+      "choices": [
+        {
+          "text": "good tip, thanks! I'll search the codebase first next time",
+          "score": 22,
+          "explain_vi": "Nhận góp ý và rút kinh nghiệm rõ ràng.",
+          "next": "keys"
+        },
+        {
+          "text": "ok",
+          "score": 10,
+          "explain_vi": "Hơi ngắn. Cho RM thấy bạn đã nhận lời khuyên.",
+          "better": "good tip, thanks! I'll search the codebase first next time",
+          "next": "keys"
+        }
+      ]
+    },
+    {
+      "id": "keys",
+      "npcLine": "yep! add a key like \"login.button\" in both files. the Vietnamese is \"Đăng nhập\". it's a bit longer than \"Login\"... hope it fits on small screens 🤞",
+      "npcLine_vi": "đúng rồi! thêm một key như \"login.button\" vào cả hai file. tiếng Việt là \"Đăng nhập\". nó dài hơn \"Login\" một chút... mong là vừa trên màn hình nhỏ 🤞",
+      "guide_vi": "RM hướng dẫn thêm key vào cả hai file dịch. Xác nhận các bước bạn sẽ làm.",
+      "choices": [
+        {
+          "text": "will do. I'll add the key to en.json and vi.json and update the PR",
+          "score": 25,
+          "explain_vi": "Xác nhận chính xác các bước. Gọn gàng.",
+          "next": "done"
+        },
+        {
+          "text": "I'll add it in English only for now",
+          "score": 8,
+          "explain_vi": "RM đã nói thêm vào cả hai file. Thiếu tiếng Việt thì người dùng Việt sẽ thấy lỗi.",
+          "better": "will do. I'll add the key to en.json and vi.json and update the PR",
           "next": "done"
         }
       ]

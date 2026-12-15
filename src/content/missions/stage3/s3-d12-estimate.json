@@ -12,7 +12,8 @@
     "trade-off",
     "risk",
     "buffer",
-    "assumption"
+    "assumption",
+    "worst-case"
   ],
   "xp": 40,
   "start": "start",
@@ -20,71 +21,164 @@
     {
       "id": "start",
       "npcLine": "New feature from the client: \"Export reports to PDF.\" They want a date. How long will it take? And please don't say \"two days\" just because it sounds nice. Hope is my strategy, but not for estimates.",
-      "npcLine_vi": "Tính năng mới từ khách hàng: \"Xuất báo cáo ra PDF.\" Họ muốn có ngày cụ thể. Mất bao lâu? Và làm ơn đừng nói \"hai ngày\" chỉ vì nghe cho hay. Hy vọng là chiến lược của anh, nhưng không phải cho ước lượng.",
-      "guide_vi": "\"It depends\" (còn tùy) là câu trả lời trung thực, nhưng phải nói rõ tùy vào điều gì. Nêu assumption (giả định) rồi đưa ra khoảng thời gian cho từng trường hợp.",
+      "npcLine_vi": "Tính năng mới từ khách hàng: \"Xuất báo cáo ra PDF.\" Họ muốn có ngày cụ thể. Mất bao lâu? Và làm ơn đừng nói \"hai ngày\" chỉ vì nghe hay. Hy vọng là chiến lược của mình, nhưng không phải cho việc ước lượng.",
+      "guide_vi": "Ước lượng tốt = khoảng thời gian + assumption (giả định) + rủi ro. Hỏi thêm thông tin trước khi đưa con số cũng là cách chuyên nghiệp.",
       "choices": [
         {
           "text": "It depends on the report design. Assuming we can use an existing PDF library, I'd say three to four days. If they need custom charts, it could take two weeks.",
           "score": 25,
           "rep": {
-            "team": 2
+            "boss": 2
           },
-          "explain_vi": "\"It depends\" + giả định rõ ràng + ước lượng cho từng kịch bản. Đúng chuẩn ước lượng của một Junior Developer.",
-          "next": "tradeoff"
+          "explain_vi": "Xuất sắc: có giả định, có khoảng thời gian, có kịch bản xấu hơn.",
+          "next": "assume"
+        },
+        {
+          "text": "Before I give a number, can I ask two questions? What does the report look like, and do they need charts?",
+          "score": 20,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Rất chuyên nghiệp: hỏi rõ yêu cầu trước khi ước lượng. J-Hope sẽ trả lời rồi vẫn cần con số.",
+          "next": "questions"
         },
         {
           "text": "About a week, I think.",
           "score": 12,
-          "explain_vi": "Có con số nhưng không có căn cứ hay giả định. Nếu thiết kế phức tạp hơn thì sao?",
-          "better": "It depends. Assuming we can use a PDF library, I'd say three to four days.",
-          "next": "tradeoff"
+          "explain_vi": "Có con số nhưng không có lý do hay giả định. Nếu yêu cầu thay đổi, con số này vô nghĩa.",
+          "better": "Assuming we can use an existing PDF library, I'd say three to four days.",
+          "next": "assume"
         },
         {
           "text": "Two hours. How hard can PDFs be?",
           "score": 4,
-          "explain_vi": "\"How hard can it be?\" là câu nói nổi tiếng cuối cùng của rất nhiều lập trình viên. 😅",
+          "explain_vi": "Ước lượng lạc quan quá mức là nguồn gốc của rất nhiều deadline bị trễ. 😅",
           "better": "It depends on the design. Assuming we use a PDF library, three to four days.",
           "retry": true
         }
       ]
     },
     {
+      "id": "questions",
+      "npcLine": "Questions before numbers! Respect. One: it's the monthly sales report, about ten pages. Two: yes, charts. Clients always want charts. So, your number?",
+      "npcLine_vi": "Hỏi trước, số sau! Nể đấy. Một: đó là báo cáo doanh số hàng tháng, khoảng mười trang. Hai: có, có biểu đồ. Khách hàng lúc nào cũng muốn biểu đồ. Vậy, con số của bạn?",
+      "choices": [
+        {
+          "text": "Thanks. Assuming we can use an existing PDF library, three to four days for the pages. Custom charts could add about a week.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Con số rõ ràng, dựa trên thông tin vừa hỏi được, có giả định.",
+          "next": "assume"
+        },
+        {
+          "text": "Okay, maybe a week or two.",
+          "score": 10,
+          "explain_vi": "Khoảng quá rộng và không giải thích. Bạn đã có thông tin, hãy dùng nó.",
+          "better": "Assuming we use an existing library, three to four days, plus about a week for charts.",
+          "next": "assume"
+        }
+      ]
+    },
+    {
+      "id": "assume",
+      "npcLine": "Good. Now, what exactly are you assuming? Write your assumptions down, because when an assumption breaks, the estimate breaks too. And then I cry. Quietly. In the meeting room.",
+      "npcLine_vi": "Tốt. Giờ thì chính xác bạn đang giả định những gì? Hãy ghi các giả định ra, vì khi một giả định sai, ước lượng cũng sai theo. Và rồi mình khóc. Lặng lẽ. Trong phòng họp.",
+      "guide_vi": "Assumption = giả định. Liệt kê 2–3 giả định quan trọng và nói điều gì xảy ra nếu chúng sai.",
+      "choices": [
+        {
+          "text": "I'm assuming the library supports charts, the design won't change, and Jungkook's API gives us the data. If one of those is wrong, the estimate changes.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Hoàn hảo: ba giả định rõ ràng + nói trước hậu quả nếu sai.",
+          "next": "tradeoff"
+        },
+        {
+          "text": "No assumptions. I'm sure about it.",
+          "score": 8,
+          "explain_vi": "Ước lượng nào cũng có giả định. Không nói ra không có nghĩa là không có.",
+          "better": "I'm assuming the library supports charts and the design won't change.",
+          "next": "tradeoff"
+        },
+        {
+          "text": "I assume everything will be fine. Hope is a strategy, right?",
+          "score": 4,
+          "explain_vi": "Dùng lại câu của J-Hope thì vui 😄 nhưng không giúp ước lượng.",
+          "better": "I'm assuming the library supports charts and the design won't change.",
+          "retry": true
+        }
+      ]
+    },
+    {
       "id": "tradeoff",
-      "npcLine": "Love it! Okay, the client sent the design. Custom charts. Lots of them. And they want everything by Friday. Friday! What are our options?",
-      "npcLine_vi": "Tuyệt! Được rồi, khách đã gửi thiết kế. Biểu đồ tùy chỉnh. Rất nhiều. Và họ muốn xong hết trước thứ Sáu. Thứ Sáu đấy! Mình có những lựa chọn nào?",
-      "guide_vi": "Trade-off = sự đánh đổi (nhanh hơn thì ít tính năng hơn). Nêu các phương án, risk (rủi ro) chính, và đề xuất buffer (thời gian dự phòng).",
+      "npcLine": "Love it! Bad news: the client sent the design. Custom charts. Lots of them. And they want everything by Friday. Friday! What are our options?",
+      "npcLine_vi": "Tuyệt! Tin xấu: khách hàng đã gửi thiết kế. Biểu đồ tuỳ chỉnh. Rất nhiều. Và họ muốn mọi thứ trước thứ Sáu. Thứ Sáu! Mình có những lựa chọn nào?",
+      "guide_vi": "Trade-off = đánh đổi. Buffer = thời gian dự phòng. Đưa ra các phương án, chỉ rõ rủi ro chính.",
       "choices": [
         {
           "text": "There's a trade-off: basic PDFs by Friday and charts next sprint, or everything in two weeks. The main risk is the chart library, so I'd add a two-day buffer.",
           "score": 25,
           "rep": {
-            "team": 2,
-            "boss": 1
+            "boss": 2
           },
-          "explain_vi": "Hai phương án rõ ràng, chỉ ra rủi ro chính, thêm thời gian dự phòng. J-Hope chỉ muốn nghe đúng như vậy.",
-          "next": "end"
+          "explain_vi": "Hai phương án rõ ràng, rủi ro chính, và buffer. Đúng kiểu developer có kinh nghiệm!",
+          "next": "worst"
         },
         {
           "text": "We can try to finish everything by Friday.",
           "score": 10,
-          "explain_vi": "\"Try\" nghe có vẻ tích cực, nhưng đây là hứa quá sức. Hãy đưa ra lựa chọn thay vì hy vọng.",
-          "better": "We can deliver basic PDFs by Friday and add the charts next sprint.",
-          "next": "end"
+          "explain_vi": "\"Try\" là hứa hẹn không có cơ sở. Khi có thay đổi lớn, hãy đưa ra lựa chọn.",
+          "better": "We could deliver basic PDFs by Friday and charts next sprint, or everything in two weeks.",
+          "next": "worst"
         },
         {
           "text": "Let's send them screenshots of the reports and call it a PDF.",
           "score": 3,
-          "explain_vi": "Sáng tạo đấy... nhưng khách hàng sẽ phát hiện ra. Ngay lập tức. 📸",
-          "better": "There's a trade-off: basic PDFs by Friday, or everything in two weeks.",
+          "explain_vi": "Khách hàng sẽ không vui đâu 😅 Hãy đưa ra phương án thật.",
+          "better": "Basic PDFs by Friday and charts next sprint, or everything in two weeks.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "worst",
+      "npcLine": "Options, risks, AND a buffer! Last thing. The client always asks one more question: \"What's the worst case?\" What do I tell them?",
+      "npcLine_vi": "Có lựa chọn, có rủi ro, VÀ có buffer! Một điều cuối. Khách hàng luôn hỏi thêm một câu: \"Trường hợp xấu nhất là gì?\" Mình trả lời họ thế nào?",
+      "guide_vi": "Worst case = trường hợp xấu nhất. Nói cụ thể điều gì có thể xảy ra, ảnh hưởng bao nhiêu, và khi nào bạn biết chắc.",
+      "choices": [
+        {
+          "text": "Worst case: the chart library can't do their design, and we build the charts ourselves. That adds about one week. I'll know by Wednesday after a quick test.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Cụ thể: nguyên nhân, ảnh hưởng, và thời điểm có câu trả lời chắc chắn.",
+          "next": "end"
+        },
+        {
+          "text": "Worst case, we're late.",
+          "score": 12,
+          "explain_vi": "Đúng nhưng mơ hồ: trễ bao lâu, vì sao? Khách hàng cần con số.",
+          "better": "Worst case, we build the charts ourselves, which adds about a week.",
+          "next": "end"
+        },
+        {
+          "text": "There is no worst case if we believe in ourselves.",
+          "score": 3,
+          "explain_vi": "Rất truyền cảm hứng, nhưng không phải là kế hoạch. 😄",
+          "better": "Worst case: we build the charts ourselves. That adds about a week.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Options, risks, AND a buffer! You sound like a real developer. I'll send both options to the client. ...And if anyone asks, the buffer was my idea. Hope is my strategy. Stealing good ideas is my backup strategy.",
-      "npcLine_vi": "Có lựa chọn, có rủi ro, CÓ CẢ thời gian dự phòng! Nghe bạn như một developer thực thụ. Anh sẽ gửi cả hai phương án cho khách. ...Và nếu ai hỏi, thời gian dự phòng là ý của anh nhé. Hy vọng là chiến lược của anh. Mượn ý tưởng hay là chiến lược dự phòng.",
-      "guide_vi": "Ước lượng tốt không phải là con số đẹp, mà là con số có giả định, rủi ro và dự phòng đi kèm.",
+      "npcLine": "Assumptions, options, a buffer and a worst case. You sound like a real developer. I'll send both options to the client. ...And if anyone asks, the buffer was my idea. Hope is my strategy. Stealing good ideas is my backup strategy.",
+      "npcLine_vi": "Có giả định, lựa chọn, buffer và trường hợp xấu nhất. Bạn nói chuyện như một developer thật sự rồi. Mình sẽ gửi cả hai phương án cho khách hàng. ...Và nếu ai hỏi, buffer là ý tưởng của mình nhé. Hy vọng là chiến lược của mình. Mượn ý tưởng hay là chiến lược dự phòng.",
+      "guide_vi": "Ước lượng tốt không phải là một con số, mà là một câu chuyện: giả định, rủi ro, lựa chọn, và kịch bản xấu nhất.",
       "end": true
     }
   ]

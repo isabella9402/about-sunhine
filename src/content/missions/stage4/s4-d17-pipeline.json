@@ -12,7 +12,8 @@
     "pipeline",
     "stack-trace",
     "flaky-test",
-    "deploy"
+    "deploy",
+    "re-run"
   ],
   "xp": 40,
   "start": "start",
@@ -30,14 +31,14 @@
             "team": 2
           },
           "explain_vi": "Test nào, lỗi gì, vì sao: đủ cả. Daniel gật đầu. Người đọc log trước khi hỏi là người Daniel quý nhất.",
-          "next": "fix"
+          "next": "flaky"
         },
         {
           "text": "It says something is red. Red is bad, right?",
           "score": 8,
           "explain_vi": "Đúng là đỏ thì không tốt. 😅 Nhưng hãy đọc log và nói cụ thể test nào lỗi, vì sao.",
           "better": "The log shows one failing test. The stack trace says the time zone is wrong.",
-          "next": "fix"
+          "next": "logs"
         },
         {
           "text": "It works on my machine, so the pipeline is wrong.",
@@ -49,26 +50,53 @@
       ]
     },
     {
-      "id": "fix",
-      "npcLine": "Classic time zone bug. Also, that test sometimes fails even on good days. It's flaky. So what's your fix? And please don't say \"just re-run it until it's green\". I can hear the pipeline crying.",
-      "npcLine_vi": "Lỗi múi giờ kinh điển. Mà test đó đôi khi lỗi ngay cả vào những ngày đẹp trời. Nó chập chờn. Vậy bạn sửa thế nào? Và làm ơn đừng nói \"cứ chạy lại đến khi xanh\". Tôi nghe thấy pipeline đang khóc.",
+      "id": "logs",
+      "npcLine": "Red is bad, yes. Thank you. Let's read it together. Scroll up from the bottom. See 'Expected 09:00, received 02:00'? That's in ReportScheduler. What does that tell you?",
+      "npcLine_vi": "Đỏ là xấu, đúng. Cảm ơn. Cùng đọc nhé. Cuộn từ dưới lên. Thấy dòng \"Expected 09:00, received 02:00\" không? Nó nằm trong ReportScheduler. Dòng đó cho bạn biết gì?",
+      "guide_vi": "Stack trace / log: đọc từ dưới lên, tìm dòng Expected (mong đợi) và Received (nhận được). Chênh lệch giữa hai giá trị thường là manh mối.",
+      "choices": [
+        {
+          "text": "It's seven hours off. That's exactly the difference between Vietnam time and UTC. So my test assumes local time, but the server runs in UTC.",
+          "score": 25,
+          "explain_vi": "Đọc log và suy luận ra nguyên nhân: lệch đúng bảy tiếng = múi giờ Việt Nam so với UTC. Daniel suýt mỉm cười.",
+          "next": "flaky"
+        },
+        {
+          "text": "That the test is wrong?",
+          "score": 10,
+          "explain_vi": "Gần đúng nhưng chưa chỉ ra tại sao. Chênh đúng bảy tiếng là manh mối về múi giờ.",
+          "better": "It's seven hours off, so my test assumes Vietnam time, but the server uses UTC.",
+          "next": "flaky"
+        },
+        {
+          "text": "That 02:00 is a good time to sleep.",
+          "score": 2,
+          "explain_vi": "Đúng, nhưng Daniel không ngủ được vì pipeline của bạn.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "flaky",
+      "npcLine": "Classic time zone bug. Also, that test sometimes fails even on good days. It's flaky. Jungkook re-ran it five times yesterday until it went green. So what's your fix? And please don't say 'just re-run it until it's green'. I can hear the pipeline crying.",
+      "npcLine_vi": "Lỗi múi giờ kinh điển. Thêm nữa, test đó thỉnh thoảng hỏng cả vào ngày đẹp trời. Nó chập chờn. Hôm qua Jungkook chạy lại năm lần đến khi nó xanh. Vậy bạn sửa thế nào? Và làm ơn đừng nói \"cứ chạy lại đến khi xanh\". Tôi nghe thấy pipeline đang khóc.",
       "guide_vi": "Flaky test = test lúc qua lúc trượt, không ổn định. Cách sửa tốt: xử lý nguyên nhân gốc, rồi kiểm tra lại pipeline trước khi deploy (triển khai).",
       "choices": [
         {
-          "text": "I'll make the test use a fixed time zone and a fake clock, so it isn't flaky anymore. Then I'll push again and check the pipeline before we deploy.",
+          "text": "I'll make the test use a fixed time zone and a fake clock, so it isn't flaky anymore. Then I'll push again and watch the pipeline.",
           "score": 25,
           "rep": {
             "team": 2
           },
           "explain_vi": "Sửa tận gốc, không chạy lại cầu may, và kiểm tra trước khi deploy. Daniel suýt mỉm cười.",
-          "next": "end"
+          "next": "twist"
         },
         {
           "text": "I'll skip that test for now and fix it later.",
           "score": 10,
           "explain_vi": "Tắt test là giấu vấn đề, và \"later\" thường có nghĩa là \"never\". Hãy sửa tận gốc.",
           "better": "I'll make the test use a fixed time zone and a fake clock, so it isn't flaky anymore.",
-          "next": "end"
+          "next": "skip"
         },
         {
           "text": "Let's deploy on Friday at 5 p.m. and see what happens.",
@@ -80,10 +108,123 @@
       ]
     },
     {
+      "id": "skip",
+      "npcLine": "Skip it? Then it's not a test. It's a decoration. 😐 If we skip it, the next time zone bug goes straight to Mara's managers. Want to try that again?",
+      "npcLine_vi": "Bỏ qua à? Vậy thì nó không còn là test nữa. Nó là đồ trang trí. 😐 Nếu bỏ qua, lỗi múi giờ tiếp theo sẽ đi thẳng tới các quản lý của Mara. Thử trả lời lại không?",
+      "choices": [
+        {
+          "text": "You're right. I'll fix it properly: a fixed time zone and a fake clock in the test. It'll take about an hour.",
+          "score": 25,
+          "explain_vi": "Nhận góp ý nhanh và đưa giải pháp đúng kèm thời gian ước tính.",
+          "next": "twist"
+        },
+        {
+          "text": "Okay, but can I fix it tomorrow? I'll add a ticket.",
+          "score": 10,
+          "explain_vi": "Có ticket là tốt, nhưng để test hỏng thêm một ngày thì cả team bị ảnh hưởng.",
+          "better": "You're right. I'll fix it properly now: a fixed time zone and a fake clock.",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Okay. While you were talking, the pipeline failed again. Different step this time: the deploy to staging. The log says 'permission denied' on the reports bucket. Your branch didn't touch that. Did it?",
+      "npcLine_vi": "Được. Trong lúc bạn nói, pipeline lại hỏng. Lần này ở bước khác: deploy lên staging. Log báo \"permission denied\" (không có quyền) trên bucket báo cáo. Branch của bạn đâu có đụng vào đó. Đúng không?",
+      "guide_vi": "Pipeline hỏng ở bước khác không phải do code của bạn? Đừng đổ lỗi, cũng đừng đoán mò: đưa giả thuyết có căn cứ hoặc kiểm tra bằng chứng.",
+      "choices": [
+        {
+          "text": "No, I didn't change any permissions. But it started failing after this morning's cloud update. Could the deploy key have expired? Can you check it?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả lời thẳng, rồi đưa giả thuyết có căn cứ (lỗi xuất hiện sau bản cập nhật sáng nay). Hỏi lại lịch sự.",
+          "next": "key"
+        },
+        {
+          "text": "I don't think so. Let me compare my branch with main to be sure, and I'll send you the diff in five minutes.",
+          "score": 22,
+          "explain_vi": "Không đoán mò mà kiểm tra bằng chứng: so sánh branch với main rồi gửi diff. Một hướng khác, cũng rất chuyên nghiệp.",
+          "next": "checked"
+        },
+        {
+          "text": "No idea. Maybe?",
+          "score": 8,
+          "explain_vi": "Không sai, nhưng chưa giúp được gì. Hãy kiểm tra hoặc đưa ra một giả thuyết.",
+          "better": "I didn't change any permissions. Could the deploy key have expired?",
+          "next": "key"
+        },
+        {
+          "text": "Not my problem. That's DevOps stuff.",
+          "score": 2,
+          "explain_vi": "Pipeline là của cả team. Daniel ghi nhớ câu này. Daniel nhớ rất lâu.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "npcLine": "...You're right. The deploy key expired at midnight. I set a reminder for it. The reminder also expired. Okay, I've rotated the key. So, before we deploy: what's your checklist?",
+      "npcLine_vi": "...Bạn nói đúng. Khóa deploy hết hạn lúc nửa đêm. Tôi có đặt nhắc nhở. Nhắc nhở cũng hết hạn luôn. Rồi, tôi đã thay khóa mới. Vậy trước khi deploy: danh sách kiểm tra của bạn là gì?",
+      "choices": [
+        {
+          "text": "First, I push the test fix. Then I check that every step is green, including staging. Last, I click through the reports page on staging before we deploy.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Một danh sách kiểm tra rõ ràng theo thứ tự First / Then / Last. Daniel lặng lẽ gật đầu, mức cao nhất của anh ấy.",
+          "next": "end"
+        },
+        {
+          "text": "Green pipeline, deploy, go home.",
+          "score": 10,
+          "explain_vi": "Ngắn gọn nhưng bỏ qua bước kiểm tra trên staging. Đi về nhà sớm, rồi quay lại lúc nửa đêm.",
+          "better": "I push the fix, check that every step is green, and test the page on staging before we deploy.",
+          "next": "end"
+        },
+        {
+          "text": "Deploy first, check later. Speed is everything.",
+          "score": 2,
+          "explain_vi": "Daniel nhìn bạn như nhìn một pipeline đỏ lúc 5 giờ chiều thứ Sáu.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "checked",
+      "npcLine": "Good, I like evidence. I checked too. Your diff only touches tests. It was the deploy key. It expired at midnight, and I've rotated it. So, before we deploy: what's your checklist?",
+      "npcLine_vi": "Tốt, tôi thích bằng chứng. Tôi cũng kiểm tra rồi. Diff của bạn chỉ đụng tới test. Là do khóa deploy. Nó hết hạn lúc nửa đêm, và tôi đã thay khóa mới. Vậy trước khi deploy: danh sách kiểm tra của bạn là gì?",
+      "choices": [
+        {
+          "text": "First, I push the test fix. Then I check that every step is green, including staging. Last, I click through the reports page on staging before we deploy.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Một danh sách kiểm tra rõ ràng theo thứ tự First / Then / Last. Daniel lặng lẽ gật đầu, mức cao nhất của anh ấy.",
+          "next": "end"
+        },
+        {
+          "text": "Green pipeline, deploy, go home.",
+          "score": 10,
+          "explain_vi": "Ngắn gọn nhưng bỏ qua bước kiểm tra trên staging. Đi về nhà sớm, rồi quay lại lúc nửa đêm.",
+          "better": "I push the fix, check that every step is green, and test the page on staging before we deploy.",
+          "next": "end"
+        },
+        {
+          "text": "Deploy first, check later. Speed is everything.",
+          "score": 2,
+          "explain_vi": "Daniel nhìn bạn như nhìn một pipeline đỏ lúc 5 giờ chiều thứ Sáu.",
+          "retry": true
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Fixed time zone, fake clock. I like you already. The pipeline is green. 🟢 If anything breaks tonight, I'll check DNS first. It's never DNS. ...It's sometimes DNS.",
-      "npcLine_vi": "Múi giờ cố định, đồng hồ giả. Tôi bắt đầu quý bạn rồi đấy. Pipeline xanh rồi. 🟢 Nếu tối nay có gì hỏng, tôi sẽ kiểm tra DNS đầu tiên. Không bao giờ là DNS. ...Thỉnh thoảng là DNS.",
-      "guide_vi": "Pipeline đỏ: đọc log → tìm nguyên nhân → sửa tận gốc → kiểm tra lại trước khi deploy.",
+      "npcLine": "Fixed time zone, fake clock, fresh deploy key. I like you already. The pipeline is green. 🟢 If anything breaks tonight, I'll check DNS first. It's never DNS. ...It's sometimes DNS.",
+      "npcLine_vi": "Cố định múi giờ, đồng hồ giả, khóa deploy mới. Tôi bắt đầu quý bạn rồi đấy. Pipeline xanh rồi. 🟢 Tối nay có gì hỏng, tôi sẽ kiểm tra DNS trước. Không bao giờ là DNS. ...Thỉnh thoảng là DNS.",
       "end": true
     }
   ]

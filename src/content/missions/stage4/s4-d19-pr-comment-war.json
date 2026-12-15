@@ -1,0 +1,122 @@
+{
+  "id": "s4-d19-pr-comment-war",
+  "stage": 4,
+  "day": 19,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Stop a comment war in a pull request",
+  "title_vi": "Dừng cuộc chiến bình luận trong pull request",
+  "npc": "v",
+  "location": "open_space",
+  "requires": [
+    "s4-d19-slow-query"
+  ],
+  "vocab": [
+    "settle-argument",
+    "linter"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "heyyy 👀 so... Jungkook and Jimin are fighting in a PR. 47 comments. about tabs vs spaces 😭 Kevin is scared. can you help?",
+      "npcLine_vi": "chàooo 👀 thì là... Jungkook và Jimin đang cãi nhau trong một PR. 47 bình luận. về tab hay dấu cách 😭 Kevin sợ lắm. bạn giúp được không?",
+      "guide_vi": "Tranh cãi kéo dài trong PR? Đừng thêm bình luận, hãy chuyển sang nói chuyện trực tiếp hoặc tìm quy tắc chung cho cả team.",
+      "choices": [
+        {
+          "text": "Oh no. 47 comments is a lot. Let's stop the thread and decide once for the whole team. I'll suggest a short call instead of more comments.",
+          "score": 25,
+          "explain_vi": "Dừng cuộc tranh cãi qua bình luận và chuyển sang nói chuyện trực tiếp. Viết qua lại 47 lần hiếm khi giải quyết được gì.",
+          "next": "call"
+        },
+        {
+          "text": "Sure. Is it blocking anything? If the PR is ready apart from formatting, maybe we merge it first and talk about style later.",
+          "score": 22,
+          "explain_vi": "Hỏi xem có đang chặn công việc không, tách chuyện quan trọng khỏi chuyện định dạng. Rất thực tế.",
+          "next": "blocking"
+        },
+        {
+          "text": "Spaces. Obviously. I'll comment too.",
+          "score": 8,
+          "explain_vi": "Bình luận thứ 48 chọn phe. Cuộc chiến vừa có thêm một người lính.",
+          "better": "Let's stop the thread and decide once for the whole team.",
+          "next": "call"
+        },
+        {
+          "text": "Let's add a 48th comment with a meme.",
+          "score": 2,
+          "explain_vi": "Kevin càng sợ hơn. Jimin và Jungkook giờ cãi nhau về cái meme.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "npcLine": "they agreed to a call 📞 but now they want YOU to decide. tabs or spaces. no pressure 😬",
+      "npcLine_vi": "họ đồng ý gọi rồi 📞 nhưng giờ họ muốn BẠN quyết định. tab hay dấu cách. không áp lực gì đâu 😬",
+      "guide_vi": "Linter = công cụ tự động kiểm tra và định dạng code theo quy tắc chung. Settle an argument = phân xử, chấm dứt một cuộc tranh cãi.",
+      "choices": [
+        {
+          "text": "Honestly, I don't want to pick a winner. Let's add a linter with the team's current setting, so the tool settles the argument and nobody has to argue again.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Không chọn phe, mà để công cụ (linter) quyết định. Giải quyết tận gốc, không chỉ cho lần này.",
+          "next": "end"
+        },
+        {
+          "text": "Let's settle the argument with a quick team vote. The result goes into the linter, and we never discuss it again.",
+          "score": 22,
+          "explain_vi": "Để cả team bỏ phiếu phân xử (settle the argument) rồi tự động hóa bằng linter. Cũng rất công bằng.",
+          "next": "end"
+        },
+        {
+          "text": "Tabs. Done. Jungkook will get over it.",
+          "score": 8,
+          "explain_vi": "Chọn phe làm một người không vui, và cuộc tranh cãi sẽ quay lại ở PR sau.",
+          "better": "Let's add a linter with the team's setting, so the tool decides.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "blocking",
+      "npcLine": "it's ready, yes. but they won't merge until someone wins 😤 and now they want YOU to decide. no pressure 😬",
+      "npcLine_vi": "xong rồi, đúng. nhưng họ không chịu merge đến khi có người thắng 😤 và giờ họ muốn BẠN quyết định. không áp lực gì đâu 😬",
+      "guide_vi": "Linter = công cụ tự động kiểm tra và định dạng code theo quy tắc chung. Settle an argument = phân xử, chấm dứt một cuộc tranh cãi.",
+      "choices": [
+        {
+          "text": "Honestly, I don't want to pick a winner. Let's add a linter with the team's current setting, so the tool settles the argument and nobody has to argue again.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Không chọn phe, mà để công cụ (linter) quyết định. Giải quyết tận gốc, không chỉ cho lần này.",
+          "next": "end"
+        },
+        {
+          "text": "Let's settle the argument with a quick team vote. The result goes into the linter, and we never discuss it again.",
+          "score": 22,
+          "explain_vi": "Để cả team bỏ phiếu phân xử (settle the argument) rồi tự động hóa bằng linter. Cũng rất công bằng.",
+          "next": "end"
+        },
+        {
+          "text": "Tabs. Done. Jungkook will get over it.",
+          "score": 8,
+          "explain_vi": "Chọn phe làm một người không vui, và cuộc tranh cãi sẽ quay lại ở PR sau.",
+          "better": "Let's add a linter with the team's setting, so the tool decides.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "linter added ✨ the PR is merged. Jimin and Jungkook are having lunch together. Kevin is crying happy tears 🐛💜",
+      "npcLine_vi": "đã thêm linter ✨ PR được merge rồi. Jimin và Jungkook đang ăn trưa cùng nhau. Kevin đang khóc vì hạnh phúc 🐛💜",
+      "end": true
+    }
+  ]
+}

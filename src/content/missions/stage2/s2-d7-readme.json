@@ -16,7 +16,8 @@
     "documentation",
     "readme",
     "step-by-step",
-    "dependency"
+    "dependency",
+    "troubleshooting"
   ],
   "xp": 35,
   "start": "start",
@@ -24,8 +25,8 @@
     {
       "id": "start",
       "npcLine": "hey, quick one 🙏 a new intern couldn't run the project yesterday. our README is out of date 😬 can you update the setup section? what will you add first?",
-      "npcLine_vi": "chào, việc nhanh thôi 🙏 hôm qua một bạn intern mới không chạy được project. README của mình cũ quá rồi 😬 bạn cập nhật phần setup giúp mình nhé? bạn sẽ thêm gì trước?",
-      "guide_vi": "README = file giới thiệu đầu tiên của một repository: dự án là gì, cài đặt thế nào. Documentation tốt giúp người mới tự làm được, không cần hỏi ai.",
+      "npcLine_vi": "này, nhờ chút 🙏 hôm qua một bạn thực tập mới không chạy được project. README của mình cũ quá rồi 😬 bạn cập nhật phần cài đặt được không? bạn sẽ thêm gì trước?",
+      "guide_vi": "README tốt có hướng dẫn từng bước (step-by-step): phiên bản Node, cài dependency, cách chạy app.",
       "choices": [
         {
           "text": "I'll add step-by-step setup instructions, including the Node version and how to install the dependencies.",
@@ -33,30 +34,101 @@
           "rep": {
             "team": 2
           },
-          "explain_vi": "Rất cụ thể: hướng dẫn từng bước, phiên bản Node, cách cài dependency (thư viện phụ thuộc). Đúng thứ người mới cần!",
-          "next": "check"
-        },
-        {
-          "text": "I'll write \"just run it\".",
-          "score": 4,
-          "explain_vi": "\"Just run it\" chính là lý do bạn intern kia bị kẹt. 😅",
-          "better": "I'll add step-by-step setup instructions.",
-          "retry": true
+          "explain_vi": "Cụ thể, đúng thứ người mới cần nhất.",
+          "next": "node"
         },
         {
           "text": "I'll add some more information.",
           "score": 12,
-          "explain_vi": "Đúng hướng nhưng mơ hồ: thông tin gì?",
-          "better": "I'll add step-by-step setup instructions and the list of dependencies.",
+          "explain_vi": "Quá chung chung. Thông tin gì?",
+          "better": "I'll add step-by-step setup instructions, including the Node version and how to install the dependencies.",
+          "next": "specific"
+        },
+        {
+          "text": "I'll write \"just run it\".",
+          "score": 4,
+          "explain_vi": "Câu này chính là lý do bạn thực tập kia không chạy được project! 😅",
+          "better": "I'll add step-by-step setup instructions, including the Node version and the dependencies.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "specific",
+      "npcLine": "hmm, like what? 😅 the intern's laptop said \"command not found\", and then she cried a little",
+      "npcLine_vi": "hmm, ví dụ? 😅 laptop của bạn thực tập báo \"command not found\", rồi bạn ấy khóc một chút",
+      "choices": [
+        {
+          "text": "Sorry! I'll add step-by-step instructions: the Node version, how to install the dependencies, and how to start the app.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giờ thì cụ thể rồi. Bạn thực tập sẽ không phải khóc nữa.",
+          "next": "node"
+        },
+        {
+          "text": "Information about the project.",
+          "score": 8,
+          "explain_vi": "Vẫn chưa cụ thể. Người mới cần các bước cài đặt.",
+          "better": "I'll add the Node version, how to install the dependencies, and how to start the app.",
+          "next": "node"
+        }
+      ]
+    },
+    {
+      "id": "node",
+      "npcLine": "nice 👌 quick question: which Node version do we use? i think 18. or 20. my laptop has 14, because i broke it again 🙃",
+      "npcLine_vi": "hay 👌 hỏi nhanh: mình dùng Node phiên bản nào nhỉ? anh nghĩ là 18. hoặc 20. laptop anh đang có bản 14, vì anh lại làm hỏng nó rồi 🙃",
+      "guide_vi": "Tài liệu phải dựa trên sự thật, không đoán. Kiểm tra file cấu hình trong repo (.nvmrc, package.json).",
+      "choices": [
+        {
+          "text": "Let me check the .nvmrc file in the repo, so we write the correct version, not a guess.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Kiểm tra nguồn chính xác thay vì đoán. Tài liệu đáng tin!",
+          "next": "errors"
+        },
+        {
+          "text": "Let's write 18. It's probably right.",
+          "score": 10,
+          "explain_vi": "Đoán sai một con số là người mới lại kẹt. Hãy kiểm tra trong repo.",
+          "better": "Let me check the .nvmrc file in the repo, so we write the correct version.",
+          "next": "errors"
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "npcLine": "good call, it's 20. ok what else? new people always see the same 3 errors 😬",
+      "npcLine_vi": "chuẩn, là 20. ok còn gì nữa? người mới lúc nào cũng gặp đúng 3 lỗi đó 😬",
+      "guide_vi": "Troubleshooting = phần \"xử lý sự cố\": liệt kê lỗi thường gặp và cách sửa.",
+      "choices": [
+        {
+          "text": "I'll add a troubleshooting section with the 3 common errors and how to fix each one.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Giải quyết vấn đề trước khi nó xảy ra. Người mới sẽ cảm ơn bạn.",
+          "next": "check"
+        },
+        {
+          "text": "They can ask on Slack.",
+          "score": 10,
+          "explain_vi": "Ai cũng hỏi cùng một câu thì tốn thời gian cả team. Viết vào README một lần là xong.",
+          "better": "I'll add a troubleshooting section with the 3 common errors and how to fix each one.",
           "next": "check"
         }
       ]
     },
     {
       "id": "check",
-      "npcLine": "nice 👌 how will you make sure the steps actually work?",
-      "npcLine_vi": "hay đó 👌 bạn sẽ làm sao để chắc chắn các bước thật sự chạy được?",
-      "guide_vi": "Cách tốt nhất để kiểm tra documentation: làm theo nó trên một máy \"sạch\", hoặc nhờ người mới thử.",
+      "npcLine": "love it 🙌 last thing: how will you make sure the steps actually work?",
+      "npcLine_vi": "thích quá 🙌 điều cuối: làm sao bạn chắc các bước thật sự chạy được?",
+      "guide_vi": "Kiểm tra tài liệu bằng cách làm theo nó trên máy sạch, và nhờ người mới thử.",
       "choices": [
         {
           "text": "I'll follow them on a clean machine, and then ask the new intern to try them too.",
@@ -64,30 +136,30 @@
           "rep": {
             "team": 2
           },
-          "explain_vi": "Kiểm tra trên máy sạch và nhờ đúng người dùng thật thử lại. Tư duy của một kỹ sư cẩn thận!",
+          "explain_vi": "Kiểm tra thực tế, và nhờ đúng người dùng tài liệu thử lại. Hoàn hảo!",
+          "next": "end"
+        },
+        {
+          "text": "I'll read them again carefully.",
+          "score": 14,
+          "explain_vi": "Đọc lại thì tốt, nhưng chạy thử thật mới chắc chắn.",
+          "better": "I'll follow them on a clean machine, and then ask the new intern to try them too.",
           "next": "end"
         },
         {
           "text": "They will work. Trust me.",
           "score": 6,
-          "explain_vi": "\"Trust me\" là câu nói nổi tiếng trước mỗi lần có bug. 😄 Hãy kiểm tra thật.",
-          "better": "I'll test the steps on a clean machine.",
+          "explain_vi": "\"Trust me\" là câu nói trước mọi thảm họa. 😅",
+          "better": "I'll follow them on a clean machine, and then ask the new intern to try them too.",
           "retry": true
-        },
-        {
-          "text": "I'll read them again carefully.",
-          "score": 14,
-          "explain_vi": "Đọc lại là tốt, nhưng chạy thử thật mới chắc chắn.",
-          "better": "I'll follow the steps on a clean machine to make sure they work.",
-          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "perfect 🙌 good documentation is a gift to your future self. trust me, past me left future me a lot of mysteries 🕵️",
-      "npcLine_vi": "hoàn hảo 🙌 tài liệu tốt là món quà cho chính bạn trong tương lai. tin mình đi, mình của quá khứ để lại cho mình của hiện tại cả đống bí ẩn 🕵️",
-      "guide_vi": "RM là mentor của bạn. Viết tài liệu rõ ràng là cách nhanh nhất để được đồng nghiệp quý mến.",
+      "npcLine": "perfect 🙌 good documentation is a gift to your future self. trust me, past me left future me a lot of mysteries 🕵️ ...also i just spilled water on my keyboard. unrelated.",
+      "npcLine_vi": "hoàn hảo 🙌 tài liệu tốt là món quà cho chính bạn trong tương lai. tin anh đi, anh của quá khứ để lại cho anh của tương lai cả đống bí ẩn 🕵️ ...à anh vừa làm đổ nước lên bàn phím. không liên quan.",
+      "guide_vi": "README tốt: từng bước, đúng phiên bản, có phần troubleshooting, và đã được chạy thử.",
       "end": true
     }
   ]

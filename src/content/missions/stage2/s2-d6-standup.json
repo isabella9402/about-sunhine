@@ -1,0 +1,144 @@
+{
+  "id": "s2-d6-standup",
+  "stage": 2,
+  "day": 6,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Daily stand-up: your first day as a Fresher",
+  "title_vi": "Daily stand-up: ngày đầu làm Fresher",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "take-offline",
+    "sync-up",
+    "blocker"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Good morning, team! ☀️ Quick stand-up before sprint planning. Fifteen minutes, I promise. Jimin already went: he's finishing the dark mode design. Now our new Fresher! Yesterday, today, and any blockers?",
+      "npcLine_vi": "Chào buổi sáng cả đội! ☀️ Stand-up nhanh trước buổi sprint planning. Mười lăm phút thôi, hứa đấy. Jimin nói rồi: cậu ấy đang hoàn thiện thiết kế dark mode. Giờ tới Fresher mới của chúng ta! Hôm qua, hôm nay, và có vướng mắc gì không?",
+      "guide_vi": "Cấu trúc stand-up: Yesterday (hôm qua làm gì, thì quá khứ) → Today (hôm nay sẽ làm gì, I'll...) → Blockers (vướng mắc). Ngắn gọn, cụ thể.",
+      "choices": [
+        {
+          "text": "Yesterday I finished my intern review. Today I'll read the backlog before planning. One blocker: I can't open the Jira board yet.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đủ 3 phần, ngắn gọn, và nêu rõ vướng mắc. Đúng chuẩn stand-up!",
+          "next": "access"
+        },
+        {
+          "text": "Today I'll read the backlog. Everything is fine.",
+          "score": 14,
+          "explain_vi": "Thiếu phần \"yesterday\", và bạn đang không vào được Jira mà lại nói \"everything is fine\". Vướng mắc phải nói ra sớm!",
+          "better": "Yesterday I finished my intern review. Today I'll read the backlog. One blocker: I can't open the Jira board yet.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Yesterday? I don't remember. It was a long time ago.",
+          "score": 5,
+          "explain_vi": "Hôm qua mới là hôm qua thôi mà! 😅 Hãy nói ngắn gọn bạn đã làm gì.",
+          "better": "Yesterday I finished my intern review. Today I'll read the backlog before planning.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "npcLine": "Thanks! Suga, can you help with the Jira access? ...Suga opens one eye and says: \"After coffee. Send me a ticket.\" What do you say to Suga?",
+      "npcLine_vi": "Cảm ơn! Suga, anh giúp vụ quyền vào Jira được không? ...Suga mở một mắt và nói: \"Sau khi uống cà phê. Gửi ticket cho tôi.\" Bạn nói gì với Suga?",
+      "guide_vi": "Khi được hứa giúp, hãy cảm ơn và nói rõ bước tiếp theo bạn sẽ làm.",
+      "choices": [
+        {
+          "text": "Thanks, Suga! I'll create a ticket right after stand-up.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cảm ơn + hành động cụ thể. Suga gật đầu (rất chậm).",
+          "next": "jungkook"
+        },
+        {
+          "text": "Can you do it now, please? It's urgent.",
+          "score": 12,
+          "explain_vi": "Lịch sự nhưng hơi ép. Không vào được Jira chưa phải là khẩn cấp, và Suga đã nói rõ quy trình.",
+          "better": "Thanks, Suga! I'll create a ticket right after stand-up.",
+          "next": "jungkook"
+        }
+      ]
+    },
+    {
+      "id": "jungkook",
+      "npcLine": "Okay, Jungkook, your turn. ...Jungkook: \"Yesterday I worked on the reset API. Then I found a bug in the token code. The token code is very old. In 2019, a developer named Kevin...\" Minute four. J-Hope looks at you. What do you suggest?",
+      "npcLine_vi": "Được rồi, Jungkook, tới lượt em. ...Jungkook: \"Hôm qua em làm API đặt lại mật khẩu. Rồi em thấy một bug trong phần code token. Code token rất cũ. Năm 2019, một developer tên Kevin...\" Phút thứ tư. J-Hope nhìn bạn. Bạn đề xuất gì?",
+      "guide_vi": "\"Take it offline\" = bàn riêng sau cuộc họp, không chiếm thời gian của cả nhóm. \"Sync up\" = gặp nhau ngắn để thống nhất.",
+      "choices": [
+        {
+          "text": "Sounds important! Maybe we can take it offline and sync up after stand-up?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Tôn trọng Jungkook mà vẫn giữ stand-up ngắn. Câu \"take it offline\" là câu thần chú của mọi tech lead!",
+          "next": "linh"
+        },
+        {
+          "text": "Jungkook, can you finish quickly, please?",
+          "score": 14,
+          "explain_vi": "Có \"please\" nhưng vẫn hơi cụt. Hãy đề xuất cách giải quyết: bàn riêng sau buổi họp.",
+          "better": "Sounds important! Maybe we can take it offline and sync up after stand-up?",
+          "next": "linh"
+        },
+        {
+          "text": "Please stop talking, Jungkook.",
+          "score": 3,
+          "explain_vi": "Quá thẳng, Jungkook buồn và cà phê của cậu ấy cũng buồn. Hãy đề xuất bàn riêng sau.",
+          "better": "Maybe we can take it offline and sync up after stand-up?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "linh",
+      "npcLine": "Jungkook: \"Fair. Sync-up at 10:15. I'll bring coffee.\" Last update: Jimin says he's blocked. He needs the new icons from Linh, and Linh is at a workshop all morning. Ideas?",
+      "npcLine_vi": "Jungkook: \"Hợp lý. Sync-up lúc 10:15. Em mang cà phê.\" Cập nhật cuối: Jimin nói cậu ấy đang bị kẹt. Cậu ấy cần bộ icon mới của Linh, mà Linh đi workshop cả buổi sáng. Có ý gì không?",
+      "guide_vi": "Đồng nghiệp bị blocker: hãy đề xuất một cách gỡ cụ thể (nhắn tin, làm việc khác trước...).",
+      "choices": [
+        {
+          "text": "Jimin, maybe you can use the old icons for now, and I'll message Linh to send the new ones at lunch?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Một cách làm tạm + một hành động gỡ vướng. Tinh thần đồng đội tuyệt vời!",
+          "next": "end"
+        },
+        {
+          "text": "Maybe Jimin can wait until Linh is back?",
+          "score": 12,
+          "explain_vi": "Chờ cả buổi sáng thì phí thời gian. Hãy đề xuất cách làm tạm.",
+          "better": "Jimin, maybe you can use the old icons for now, and I'll message Linh at lunch?",
+          "next": "end"
+        },
+        {
+          "text": "That's not my problem.",
+          "score": 3,
+          "explain_vi": "Câu cấm kỵ trong team! Blocker của đồng đội cũng là việc của cả nhóm.",
+          "better": "Jimin, maybe you can use the old icons for now, and I'll message Linh at lunch?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Twelve minutes! New record! 🎉 Okay everyone, to sprint planning. Snacks are provided. Estimates are not.",
+      "npcLine_vi": "Mười hai phút! Kỷ lục mới! 🎉 Được rồi cả đội, sang sprint planning nào. Có đồ ăn vặt. Ước lượng thì không có sẵn đâu.",
+      "guide_vi": "Stand-up tốt: ngắn, đủ yesterday/today/blockers, chuyện dài thì \"take it offline\".",
+      "end": true
+    }
+  ]
+}

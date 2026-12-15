@@ -1,0 +1,139 @@
+{
+  "id": "s3-d15-standup",
+  "stage": 3,
+  "day": 15,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Last stand-up of the sprint",
+  "title_vi": "Stand-up cuối sprint",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "shout-out",
+    "wrap-up"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Last stand-up of the sprint! And for you, a big day: your tech talk, then your review with Jin. No pressure. Okay, a little pressure. Your update?",
+      "npcLine_vi": "Stand-up cuối cùng của sprint! Và với bạn, một ngày quan trọng: tech talk, rồi đánh giá với Jin. Không áp lực đâu. Thôi được, áp lực một chút. Bạn cập nhật đi?",
+      "guide_vi": "Cập nhật như thường lệ, kể cả vào ngày quan trọng.",
+      "choices": [
+        {
+          "text": "Yesterday we released version 3.0, and I added the payment fix to the release notes. Today I'll give my tech talk and then have my review. No blockers, just nerves.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đầy đủ, rõ ràng, và thêm chút hài hước về cảm xúc.",
+          "next": "hotfix"
+        },
+        {
+          "text": "Today is my review. Wish me luck.",
+          "score": 12,
+          "explain_vi": "Dễ thương nhưng thiếu phần hôm qua và tech talk.",
+          "better": "Yesterday we released 3.0. Today I'll give my tech talk and have my review.",
+          "next": "hotfix"
+        },
+        {
+          "text": "I can't talk now. I'm practicing my tech talk in my head.",
+          "score": 3,
+          "explain_vi": "Stand-up chỉ mất một phút của bạn thôi 😄",
+          "better": "Yesterday we released 3.0. Today I'll give my tech talk. No blockers.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "hotfix",
+      "npcLine": "Ah, and the hotfix for the \"Remember me\" checkbox! Did it go out? Tomás says the checkbox remembers people again. He's very emotional about it.",
+      "npcLine_vi": "À, còn bản hotfix cho ô \"Remember me\"! Đã phát hành chưa? Tomás nói ô đó lại nhớ được người dùng rồi. Cậu ấy xúc động lắm.",
+      "guide_vi": "Báo kết quả theo dữ liệu: đã làm gì, ai kiểm tra, có lỗi mới không.",
+      "choices": [
+        {
+          "text": "Yes, it went out this morning at 9. Tomás tested it, and there are no new errors in the logs so far.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Rõ ràng, có thời gian, có người kiểm tra, có dữ liệu từ log.",
+          "next": "shout"
+        },
+        {
+          "text": "I think so? I didn't check.",
+          "score": 10,
+          "explain_vi": "Hotfix do bạn phụ trách, nên hãy chắc chắn về trạng thái của nó.",
+          "better": "Yes, it went out this morning at 9, and there are no new errors in the logs.",
+          "next": "shout"
+        }
+      ]
+    },
+    {
+      "id": "shout",
+      "npcLine": "Excellent. Before we finish, I like to do shout-outs at the end of a sprint. Is there anyone you want to thank?",
+      "npcLine_vi": "Tuyệt vời. Trước khi kết thúc, mình thích dành lời cảm ơn công khai vào cuối sprint. Bạn có muốn cảm ơn ai không?",
+      "guide_vi": "Shout-out = lời khen / cảm ơn công khai. Cảm ơn cụ thể: ai, vì việc gì.",
+      "choices": [
+        {
+          "text": "Yes, a shout-out to Jungkook for testing the payment fix on staging, and to Tomás for finding the regression before the release.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cụ thể và chân thành: nêu tên và đóng góp rõ ràng.",
+          "next": "ramble"
+        },
+        {
+          "text": "A shout-out to Hana. She learned Git really fast, and she didn't force push once this week.",
+          "score": 20,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Ghi nhận thực tập sinh rất đẹp, và có chi tiết vui.",
+          "next": "ramble"
+        },
+        {
+          "text": "No, I did everything myself.",
+          "score": 2,
+          "explain_vi": "Không ai làm phần mềm một mình cả 😅",
+          "better": "Yes, a shout-out to Tomás for finding the regression before the release.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "ramble",
+      "npcLine": "Lovely! Oh no. Jungkook is now thanking his coffee machine. And his chair. And his keyboard, one key at a time. It's minute ten.",
+      "npcLine_vi": "Dễ thương quá! Ôi không. Jungkook giờ đang cảm ơn máy pha cà phê. Rồi cái ghế. Rồi bàn phím, từng phím một. Đã đến phút thứ mười.",
+      "guide_vi": "Wrap up = kết thúc, tổng kết. Kết thúc buổi họp nhẹ nhàng và vui vẻ.",
+      "choices": [
+        {
+          "text": "Jungkook, I think your keyboard knows. Shall we wrap up, so everyone can get back to work?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Kết thúc khéo léo, hài hước, không làm ai mất mặt.",
+          "next": "end"
+        },
+        {
+          "text": "Jungkook, nobody cares about your keyboard.",
+          "score": 10,
+          "explain_vi": "Đúng ý nhưng hơi phũ. Một câu đùa nhẹ sẽ hiệu quả hơn.",
+          "better": "Shall we wrap up, so everyone can get back to work?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "That's a wrap! Great sprint, team. And you: good luck with the talk. Remember, if someone asks a hard question, \"I'll get back to you\" is a full sentence.",
+      "npcLine_vi": "Kết thúc! Một sprint tuyệt vời, cả team. Còn bạn: chúc may mắn với bài nói. Nhớ nhé, nếu ai hỏi câu khó, \"I'll get back to you\" là một câu hoàn chỉnh.",
+      "guide_vi": "Stand-up cuối sprint: cập nhật, xác nhận việc đã xong, cảm ơn đồng đội cụ thể, và kết thúc gọn gàng.",
+      "end": true
+    }
+  ]
+}

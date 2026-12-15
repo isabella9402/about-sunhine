@@ -12,7 +12,8 @@
     "end-to-end",
     "success-criteria",
     "milestone",
-    "kick-off"
+    "kick-off",
+    "deliverable"
   ],
   "xp": 40,
   "start": "start",
@@ -30,14 +31,14 @@
             "boss": 2
           },
           "explain_vi": "Hỏi đúng hai câu quan trọng nhất của người sở hữu tính năng: làm những gì, và thế nào là thành công. J-Hope đang gật đầu theo nhịp nhạc.",
-          "next": "plan"
+          "next": "criteria"
         },
         {
           "text": "Great, I'll start coding right now!",
           "score": 10,
           "explain_vi": "Nhiệt tình đấy, nhưng code ngay khi chưa rõ phạm vi thì dễ phải viết lại. Middle Developer hỏi trước, code sau.",
           "better": "Thanks! Before I start, can we agree on the scope and the success criteria?",
-          "next": "plan"
+          "next": "criteria"
         },
         {
           "text": "Can I own something smaller first? Like the office plant?",
@@ -49,10 +50,46 @@
       ]
     },
     {
-      "id": "plan",
-      "npcLine": "Great questions! Success means users can schedule a weekly report, and 95% of reports arrive on time. Mara wants a demo in two weeks. So, how will you plan it? Hope is not a milestone. I checked.",
-      "npcLine_vi": "Câu hỏi hay! Thành công nghĩa là người dùng đặt lịch được báo cáo hằng tuần, và 95% báo cáo đến đúng giờ. Mara muốn xem demo sau hai tuần. Vậy bạn lên kế hoạch thế nào? Hy vọng không phải là một cột mốc. Mình kiểm tra rồi.",
-      "guide_vi": "Milestone = cột mốc. Chia việc lớn thành vài mốc nhỏ có ngày cụ thể, và hẹn một buổi kick-off (họp khởi động) với những người liên quan: Linh (UX) và Daniel (DevOps).",
+      "id": "criteria",
+      "npcLine": "Great questions! Success means users can schedule a weekly report, and 95% of reports arrive on time. The first version covers three reports: sales, stock and team hours. Mara wants a demo in two weeks. Anything unclear?",
+      "npcLine_vi": "Câu hỏi hay! Thành công nghĩa là người dùng đặt lịch được báo cáo hằng tuần, và 95% báo cáo đến đúng giờ. Bản đầu tiên gồm ba báo cáo: doanh số, tồn kho và giờ làm của team. Mara muốn demo sau hai tuần. Còn gì chưa rõ không?",
+      "guide_vi": "Success criteria = tiêu chí thành công. Khi nhận một tính năng, hãy hỏi cho rõ những chỗ còn mơ hồ (bao nhiêu phút là \"đúng giờ\"? ai được nhận?) hoặc hỏi deliverables = những thứ cụ thể phải bàn giao.",
+      "choices": [
+        {
+          "text": "One thing: does 'on time' mean within five minutes? And who receives the reports, only managers or anyone on the team?",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Hỏi đúng chỗ mơ hồ nhất: \"đúng giờ\" là bao nhiêu phút, và ai được nhận. Hai câu này sau này sẽ cứu bạn khỏi rất nhiều tranh cãi.",
+          "next": "details"
+        },
+        {
+          "text": "Clear enough. What are the main deliverables for the demo? I want to know what 'done' looks like before I plan.",
+          "score": 22,
+          "explain_vi": "Tốt: hỏi về sản phẩm cần bàn giao (deliverables) để biết thế nào là \"xong\". Một hướng khác, cũng rất chuyên nghiệp.",
+          "next": "deliverables"
+        },
+        {
+          "text": "No, all clear!",
+          "score": 10,
+          "explain_vi": "Trả lời nhanh quá. \"Đúng giờ\" là bao nhiêu phút? Ai nhận báo cáo? Chủ một tính năng nên hỏi những điều này ngay từ đầu.",
+          "better": "One thing: does 'on time' mean within five minutes? And who receives the reports?",
+          "next": "deliverables"
+        },
+        {
+          "text": "Can we make it 90%? 95 sounds like a lot of work.",
+          "score": 3,
+          "explain_vi": "Vừa nhận việc đã xin hạ tiêu chí. J-Hope vẫn cười, nhưng là kiểu cười của người đang viết ghi chú.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "npcLine": "Sharp! Within ten minutes is fine, and only people with a manager role. Mara will probably 'quick one' you about guest users later. Write that down. Okay, so how will you plan it? Hope is not a milestone. I checked.",
+      "npcLine_vi": "Sắc sảo đấy! Trong vòng mười phút là được, và chỉ người có vai trò quản lý. Kiểu gì Mara cũng sẽ \"hỏi nhanh một câu\" về người dùng khách sau này. Ghi lại nhé. Rồi, bạn sẽ lên kế hoạch thế nào? Hy vọng không phải là một cột mốc. Mình kiểm tra rồi.",
+      "guide_vi": "Milestone = cột mốc. Kế hoạch tốt chia việc thành vài cột mốc có ngày cụ thể, và nhắc tới buổi kick-off (họp khởi động) với những người liên quan.",
       "choices": [
         {
           "text": "Three milestones: design by Wednesday, backend by next Monday, and a demo version next Friday. I'll also set up a kick-off with Linh and Daniel tomorrow.",
@@ -62,14 +99,14 @@
             "team": 1
           },
           "explain_vi": "Mốc rõ ràng, có ngày cụ thể, và chủ động kéo đúng người vào cuộc. Đây chính là ownership.",
-          "next": "end"
+          "next": "twist"
         },
         {
           "text": "I'll just work hard and show it when it's done.",
           "score": 10,
           "explain_vi": "Chăm chỉ là tốt, nhưng không ai biết tiến độ của bạn cho đến phút cuối. Hãy chia mốc và cho mọi người thấy.",
           "better": "Three milestones: design by Wednesday, backend by next Monday, and a demo next Friday.",
-          "next": "end"
+          "next": "twist"
         },
         {
           "text": "I'll wait until someone tells me what to do next.",
@@ -81,10 +118,106 @@
       ]
     },
     {
+      "id": "deliverables",
+      "npcLine": "For the demo: a settings screen, the scheduler, and one email template. No PDFs yet. Write that down, because Mara will ask. So, how will you plan it? Hope is not a milestone. I checked.",
+      "npcLine_vi": "Cho buổi demo: một màn hình cài đặt, bộ lập lịch, và một mẫu email. Chưa có PDF. Ghi lại nhé, vì Mara sẽ hỏi. Vậy bạn lên kế hoạch thế nào? Hy vọng không phải là một cột mốc. Mình kiểm tra rồi.",
+      "guide_vi": "Milestone = cột mốc. Kế hoạch tốt chia việc thành vài cột mốc có ngày cụ thể, và nhắc tới buổi kick-off (họp khởi động) với những người liên quan.",
+      "choices": [
+        {
+          "text": "Three milestones: design by Wednesday, backend by next Monday, and a demo version next Friday. I'll also set up a kick-off with Linh and Daniel tomorrow.",
+          "score": 25,
+          "rep": {
+            "boss": 2,
+            "team": 1
+          },
+          "explain_vi": "Mốc rõ ràng, có ngày cụ thể, và chủ động kéo đúng người vào cuộc. Đây chính là ownership.",
+          "next": "twist"
+        },
+        {
+          "text": "I'll just work hard and show it when it's done.",
+          "score": 10,
+          "explain_vi": "Chăm chỉ là tốt, nhưng không ai biết tiến độ của bạn cho đến phút cuối. Hãy chia mốc và cho mọi người thấy.",
+          "better": "Three milestones: design by Wednesday, backend by next Monday, and a demo next Friday.",
+          "next": "twist"
+        },
+        {
+          "text": "I'll wait until someone tells me what to do next.",
+          "score": 2,
+          "explain_vi": "Middle Developer không chờ ai giao từng việc nhỏ: đó chính là ý nghĩa của \"own\" một tính năng.",
+          "better": "Three milestones: design by Wednesday, backend by next Monday, and a demo next Friday.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Love it. Now the plot twist. 🎢 Daniel is on leave next Monday and Tuesday, and you need him to set up the email server. That's right in the middle of your backend milestone. What do you do?",
+      "npcLine_vi": "Tuyệt. Giờ đến tình tiết bất ngờ. 🎢 Daniel nghỉ phép thứ Hai và thứ Ba tuần sau, mà bạn cần anh ấy cài đặt máy chủ email. Đúng giữa cột mốc backend của bạn. Bạn làm gì?",
+      "guide_vi": "Kế hoạch nào cũng có biến. Người làm chủ tính năng tìm cách gỡ phụ thuộc (dependency) hoặc đổi thứ tự công việc, và báo sớm nếu có rủi ro.",
+      "choices": [
+        {
+          "text": "I'll talk to Daniel today and ask what he needs from me. If we set up the email server this week, my backend milestone is safe. If not, I'll tell you early.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Xử lý phụ thuộc (dependency) sớm, và hứa báo sớm nếu có rủi ro. Đúng tinh thần làm chủ.",
+          "next": "risk"
+        },
+        {
+          "text": "Then I'll swap the order: I'll build the scheduler first and use a fake email service until Daniel is back. The demo date doesn't change.",
+          "score": 22,
+          "explain_vi": "Cũng rất hay: đổi thứ tự công việc và dùng dịch vụ email giả để không bị chặn. Một cách khác để giữ ngày demo.",
+          "next": "risk"
+        },
+        {
+          "text": "I'll wait until he's back and move the demo.",
+          "score": 8,
+          "explain_vi": "Dời demo là phương án cuối cùng. Hãy thử gỡ phụ thuộc trước: nói chuyện với Daniel sớm hoặc đổi thứ tự việc.",
+          "better": "I'll talk to Daniel today. If we set up the email server this week, my milestone is safe.",
+          "next": "risk"
+        },
+        {
+          "text": "I'll ask Daniel to cancel his leave. It's for the team.",
+          "score": 2,
+          "explain_vi": "Xin người khác hủy nghỉ phép vì kế hoạch của mình? Jin bên HR vừa rùng mình từ xa.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "npcLine": "Smart. Last question, because Bank will ask me in the lift: what's the biggest risk, and how will I know if we're off track?",
+      "npcLine_vi": "Thông minh. Câu cuối, vì Bank sẽ hỏi mình trong thang máy: rủi ro lớn nhất là gì, và làm sao mình biết nếu mình đang chệch hướng?",
+      "choices": [
+        {
+          "text": "The biggest risk is the email server. I'll post a short update in Slack every Friday, green, yellow or red, so you'll know early if we're off track.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Nêu rõ rủi ro lớn nhất và cách báo cáo tiến độ đều đặn (xanh/vàng/đỏ). Sếp nào cũng thích được biết sớm.",
+          "next": "end"
+        },
+        {
+          "text": "There are no risks. I'm very careful.",
+          "score": 10,
+          "explain_vi": "Dự án nào cũng có rủi ro. Nói \"không có rủi ro\" làm người nghe lo hơn, không yên tâm hơn.",
+          "better": "The biggest risk is the email server. I'll post a short status update every Friday.",
+          "next": "end"
+        },
+        {
+          "text": "You'll know when the demo fails.",
+          "score": 2,
+          "explain_vi": "Thật thà, nhưng là kiểu thật thà khiến J-Hope phải mua thêm cà phê.",
+          "retry": true
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "That's what ownership looks like! 🌞 I'll come to the kick-off with snacks. Hope is my strategy. Snacks are my backup strategy.",
-      "npcLine_vi": "Ownership trông chính là như vậy đó! 🌞 Mình sẽ đến buổi kick-off kèm đồ ăn vặt. Hy vọng là chiến lược của mình. Đồ ăn vặt là chiến lược dự phòng.",
-      "guide_vi": "Nhận việc lớn: hỏi phạm vi và tiêu chí thành công → chia cột mốc → kéo đúng người vào buổi kick-off.",
+      "npcLine": "That's what ownership looks like! 🌞 A plan, a plan B, a weekly status, and no office plant. I'll come to the kick-off with snacks. Hope is my strategy. Snacks are my backup strategy.",
+      "npcLine_vi": "Làm chủ là như vậy đó! 🌞 Có kế hoạch, có phương án B, có báo cáo hằng tuần, và không có chậu cây văn phòng nào. Mình sẽ mang đồ ăn vặt đến buổi kick-off. Hy vọng là chiến lược của mình. Đồ ăn vặt là chiến lược dự phòng.",
       "end": true
     }
   ]

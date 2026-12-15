@@ -32,7 +32,7 @@
             "team": 2
           },
           "explain_vi": "Câu chào chuẩn, thân thiện. \"Nice to meet you\" dùng khi gặp ai đó lần đầu, còn \"excited to be here\" cho thấy bạn hào hứng.",
-          "next": "laptop"
+          "next": "about"
         },
         {
           "text": "Yes, I am intern. Give me work.",
@@ -49,14 +49,110 @@
           "score": 8,
           "explain_vi": "\"too\" (cũng vậy) chỉ dùng khi người kia đã nói \"Nice to meet you\" trước. RM chưa nói câu đó nên bỏ \"too\" đi.",
           "better": "Hello! Nice to meet you, RM.",
+          "next": "about"
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "npcLine": "So, tell me a bit about yourself. What do you want to learn here? Frontend, backend, or how to fix the printer? Because I can't help with the last one. I broke it. Twice.",
+      "npcLine_vi": "Vậy kể mình nghe một chút về bạn đi. Bạn muốn học gì ở đây? Frontend, backend, hay cách sửa máy in? Vì cái cuối thì mình chịu. Mình làm hỏng nó rồi. Hai lần.",
+      "guide_vi": "RM muốn biết bạn thích mảng nào. Trả lời bằng mẫu \"I really like... / I'm more interested in...\" kèm một lý do ngắn. Frontend = phần giao diện người dùng thấy; backend = phần chạy phía server, dữ liệu, API.",
+      "choices": [
+        {
+          "text": "I really like frontend. I want to build pages that look good on every device.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nói rõ sở thích kèm lý do cụ thể. \"I want to + động từ\" là mẫu câu nói mục tiêu rất tự nhiên.",
+          "next": "fe"
+        },
+        {
+          "text": "I'm more interested in backend. I want to learn how APIs and databases work.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cũng rất tốt! \"I'm more interested in...\" = mình hứng thú với... hơn. Có lý do cụ thể (API, database).",
+          "next": "be"
+        },
+        {
+          "text": "I want learn everything.",
+          "score": 4,
+          "explain_vi": "Thiếu \"to\": \"want to learn\". Và \"everything\" nghe hơi chung chung, hãy chọn một mảng cụ thể.",
+          "better": "I really like frontend. I want to learn how to build good pages.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "fe",
+      "npcLine": "Frontend, nice! Then you'll sit near Jimin. He checks every pixel. Last month he stopped a release because a button was one pixel too low. True story.",
+      "npcLine_vi": "Frontend à, hay đấy! Vậy bạn sẽ ngồi gần Jimin. Cậu ấy soi từng pixel. Tháng trước cậu ấy dừng cả một bản phát hành chỉ vì một cái nút bị lệch xuống một pixel. Chuyện thật đấy.",
+      "guide_vi": "Đây là small talk (chuyện phiếm) để làm quen. Phản ứng tự nhiên, vui vẻ, và cho thấy bạn tôn trọng đồng nghiệp.",
+      "choices": [
+        {
+          "text": "Wow, one pixel! I'll be careful with my CSS then.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Phản ứng vui vẻ và cho thấy bạn sẽ cẩn thận. \"then\" ở cuối câu = vậy thì.",
           "next": "laptop"
+        },
+        {
+          "text": "Haha, I think we'll get along. I like details too.",
+          "score": 22,
+          "explain_vi": "\"get along\" = hợp nhau. Một câu small talk rất thân thiện.",
+          "next": "laptop"
+        },
+        {
+          "text": "One pixel is nothing. Nobody cares.",
+          "score": 3,
+          "rep": {
+            "team": -1
+          },
+          "explain_vi": "Coi thường tiêu chuẩn của đồng nghiệp ngay ngày đầu không phải ý hay. Jimin mà nghe thấy chắc mất ngủ.",
+          "better": "Wow, one pixel! I'll be careful with my CSS then.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "be",
+      "npcLine": "Backend, cool! Then Jungkook is your guy. He runs on coffee and Git commands. If he says \"rebase\", just smile and nod.",
+      "npcLine_vi": "Backend à, được đấy! Vậy Jungkook là người bạn cần tìm. Cậu ấy chạy bằng cà phê và lệnh Git. Nếu cậu ấy nói \"rebase\", cứ mỉm cười và gật đầu.",
+      "guide_vi": "Đây là small talk để làm quen. Bạn có thể đùa lại, hoặc hỏi một từ chưa biết (rebase là một lệnh Git). 💬 \"X is your guy\" = X là người bạn nên tìm.",
+      "choices": [
+        {
+          "text": "Haha, got it. I'll ask him lots of questions.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Vui vẻ và chủ động. \"lots of\" = nhiều (văn nói).",
+          "next": "laptop"
+        },
+        {
+          "text": "What does \"rebase\" mean?",
+          "score": 20,
+          "explain_vi": "Hỏi ngay từ chưa biết là thói quen tốt. Cấu trúc đúng: \"What does X mean?\"",
+          "next": "laptop"
+        },
+        {
+          "text": "Git is too hard. Can I skip it?",
+          "score": 4,
+          "explain_vi": "Git là công cụ bắt buộc của mọi lập trình viên, không bỏ qua được. Hãy thể hiện tinh thần học hỏi.",
+          "better": "Haha, got it. I'll ask him lots of questions.",
+          "retry": true
         }
       ]
     },
     {
       "id": "laptop",
-      "npcLine": "Welcome aboard! So, first things first, let's get you set up. Got your laptop and access badge yet?",
-      "npcLine_vi": "Chào mừng gia nhập! Việc đầu tiên là chuẩn bị đồ nghề cho bạn. Bạn nhận laptop và thẻ ra vào chưa?",
+      "npcLine": "Ha, we'll get to the scary Git words later. So, welcome aboard! First things first, let's get you set up. Got your laptop and access badge yet?",
+      "npcLine_vi": "Haha, mấy từ Git đáng sợ để sau nhé. Vậy, chào mừng gia nhập! Việc đầu tiên là chuẩn bị đồ nghề cho bạn. Bạn nhận laptop và thẻ ra vào chưa?",
       "guide_vi": "RM hỏi bạn đã nhận laptop và thẻ ra vào (access badge) chưa. Thực tế là bạn chưa nhận. 💬 \"first things first\" = việc quan trọng làm trước. \"Got ... yet?\" là cách hỏi rút gọn của \"Have you got ... yet?\"",
       "choices": [
         {
@@ -94,14 +190,14 @@
             "team": 2
           },
           "explain_vi": "Tuyệt vời! Nhắc lại ngắn gọn (paraphrase) để xác nhận là kỹ năng giao tiếp rất được đánh giá cao ở công ty IT, vì nó giúp tránh hiểu nhầm.",
-          "next": "end"
+          "next": "hurry"
         },
         {
           "text": "OK.",
           "score": 10,
           "explain_vi": "Không sai, nhưng quá ngắn. Nhắc lại việc cần làm sẽ giúp cả hai chắc chắn là đã hiểu đúng.",
           "better": "Got it. HR for the laptop and badge, then IT for the VPN. Thanks!",
-          "next": "end"
+          "next": "hurry"
         },
         {
           "text": "Can you do it for me?",
@@ -116,9 +212,36 @@
       ]
     },
     {
+      "id": "hurry",
+      "npcLine": "Oh, wait. It's eleven forty, and HR closes for lunch at twelve. Jin is very punctual. Like, scary punctual. So... maybe walk a little fast?",
+      "npcLine_vi": "À, khoan. Giờ là 11 giờ 40, mà HR nghỉ trưa lúc 12 giờ. Anh Jin rất đúng giờ. Kiểu, đúng giờ đến đáng sợ. Nên... chắc bạn đi nhanh một chút nhé?",
+      "guide_vi": "Một tình huống bất ngờ nhỏ: sắp hết giờ làm việc buổi sáng của HR. Hãy phản hồi nhanh và lịch sự. 💬 \"punctual\" = đúng giờ.",
+      "choices": [
+        {
+          "text": "No problem. I'll go to HR right now. See you later!",
+          "score": 22,
+          "explain_vi": "Phản ứng nhanh, rõ ràng, có lời chào tạm biệt. \"right now\" = ngay bây giờ.",
+          "next": "end"
+        },
+        {
+          "text": "Thanks for the warning! Where is the HR area?",
+          "score": 20,
+          "explain_vi": "Cảm ơn và hỏi đường luôn, rất thực tế. \"Thanks for the warning\" = cảm ơn đã nhắc trước.",
+          "next": "end"
+        },
+        {
+          "text": "Can I get a coffee first?",
+          "score": 8,
+          "explain_vi": "Không sai, nhưng HR sắp nghỉ trưa rồi! Ưu tiên việc gấp trước, cà phê để sau.",
+          "better": "No problem. I'll go to HR right now. See you later!",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Yep, you got it! Come find me if you get stuck. Good luck, you'll be fine!",
-      "npcLine_vi": "Đúng rồi! Bị bí thì cứ tìm mình. Chúc may mắn, bạn sẽ ổn thôi!",
+      "npcLine": "HR is in the top left corner, next to the plants. Come find me if you get stuck. Good luck, you'll be fine!",
+      "npcLine_vi": "HR ở góc trên bên trái, cạnh mấy chậu cây. Bị bí thì cứ tìm mình. Chúc may mắn, bạn sẽ ổn thôi!",
       "guide_vi": "Hoàn thành! Giờ hãy tìm anh Jin ở khu HR (góc trên bên trái văn phòng).",
       "end": true
     }

@@ -1,0 +1,147 @@
+{
+  "id": "s4-d18-standup",
+  "stage": 4,
+  "day": 18,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up before the client meeting",
+  "title_vi": "Stand-up trước cuộc họp với khách hàng",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "on-the-same-page",
+    "keep-posted"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, team! 🌞 Big day: Mara's meeting at 10. She has a diagram. With arrows. You first, then Linh, V and Jimin. Yesterday, today, blockers. Go!",
+      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Ngày quan trọng: họp với Mara lúc 10 giờ. Chị ấy có một sơ đồ. Có mũi tên. Bạn nói trước, sau đó là Linh, V và Jimin. Hôm qua, hôm nay, vướng mắc. Bắt đầu!",
+      "guide_vi": "Stand-up: mỗi người nói ngắn gọn ba ý: Yesterday (hôm qua làm gì), Today (hôm nay làm gì), Blockers (đang bị chặn bởi điều gì). Nhớ: sau \"Yesterday\" dùng thì quá khứ, nói về hôm nay thì dùng \"Today I'm...\" hoặc \"Today I'll...\". On the same page = cùng hiểu, cùng thống nhất.",
+      "choices": [
+        {
+          "text": "Morning! Yesterday I fixed the pipeline and sent Daniel a proposal to make it faster. Today I'm preparing for Mara's meeting. I'd like us all on the same page before 10.",
+          "score": 25,
+          "explain_vi": "Cập nhật gọn, và chủ động muốn cả team thống nhất trước khi gặp khách. \"On the same page\" = cùng hiểu một điều.",
+          "next": "linh"
+        },
+        {
+          "text": "Yesterday the pipeline went green again, and I wrote a speed-up proposal. Today it's Mara's meeting. Blocker: I haven't seen her new ideas yet. Has anyone seen the diagram?",
+          "score": 22,
+          "explain_vi": "Nêu đúng vướng mắc trước cuộc họp và hỏi cả team. Rất thực tế.",
+          "next": "diagram"
+        },
+        {
+          "text": "Meeting at 10. That's it.",
+          "score": 8,
+          "explain_vi": "Thiếu phần hôm qua và vướng mắc. Stand-up cần đủ ba ý, dù ngắn.",
+          "better": "Yesterday I fixed the pipeline. Today I'm preparing for Mara's meeting. No blockers.",
+          "next": "linh"
+        },
+        {
+          "text": "Yesterday I fixed stuff. Today I'll say yes to everything Mara asks.",
+          "score": 2,
+          "explain_vi": "J-Hope làm rơi ly cà phê. Đây đúng là điều cả team sợ nhất.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "linh",
+      "npcLine": "Same page. Great. Linh, your update? ...Linh: 'Mara emailed me a dark mode mockup at midnight. Made in PowerPoint.' 😱 She looks at you. Thoughts?",
+      "npcLine_vi": "Cùng một trang. Tuyệt. Linh, cập nhật của bạn? ...Linh: \"Mara gửi mình bản thiết kế chế độ tối lúc nửa đêm. Làm bằng PowerPoint.\" 😱 Cô ấy nhìn bạn. Ý kiến?",
+      "choices": [
+        {
+          "text": "Thanks for the heads-up, Linh. Could you join the meeting at 10? If dark mode comes up, it's better to have the designer in the room.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn vì đã báo trước, và mời đúng người vào cuộc họp. Câu hỏi thiết kế nên để người thiết kế trả lời.",
+          "next": "v"
+        },
+        {
+          "text": "Let's ignore the mockup. Maybe she'll forget.",
+          "score": 10,
+          "explain_vi": "Mara chưa bao giờ quên. Hãy chuẩn bị, tốt nhất là mời Linh cùng họp.",
+          "better": "Thanks, Linh. Could you join the meeting at 10, in case dark mode comes up?",
+          "next": "v"
+        },
+        {
+          "text": "PowerPoint is a great design tool. Let's use it.",
+          "score": 2,
+          "explain_vi": "Linh từ từ quay đi. Có lẽ để khóc trong Figma.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "diagram",
+      "npcLine": "Jimin has! He says it has fourteen arrows, and one of them points at itself. 😅 Linh adds: 'Mara also emailed me a dark mode mockup at midnight. In PowerPoint.' She looks at you. Thoughts?",
+      "npcLine_vi": "Jimin thấy rồi! Cậu ấy nói nó có mười bốn mũi tên, và một cái chỉ vào chính nó. 😅 Linh thêm: \"Mara còn gửi mình bản thiết kế chế độ tối lúc nửa đêm. Bằng PowerPoint.\" Cô ấy nhìn bạn. Ý kiến?",
+      "choices": [
+        {
+          "text": "Thanks for the heads-up, Linh. Could you join the meeting at 10? If dark mode comes up, it's better to have the designer in the room.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn vì đã báo trước, và mời đúng người vào cuộc họp. Câu hỏi thiết kế nên để người thiết kế trả lời.",
+          "next": "v"
+        },
+        {
+          "text": "Let's ignore the mockup. Maybe she'll forget.",
+          "score": 10,
+          "explain_vi": "Mara chưa bao giờ quên. Hãy chuẩn bị, tốt nhất là mời Linh cùng họp.",
+          "better": "Thanks, Linh. Could you join the meeting at 10, in case dark mode comes up?",
+          "next": "v"
+        },
+        {
+          "text": "PowerPoint is a great design tool. Let's use it.",
+          "score": 2,
+          "explain_vi": "Linh từ từ quay đi. Có lẽ để khóc trong Figma.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "v",
+      "npcLine": "Done, Linh's coming. 🎨 Now V: 'Kevin found a bug in the reports API. Small one. But Mara's mobile team uses that field.' Should we get into it now? We have three minutes.",
+      "npcLine_vi": "Xong, Linh sẽ tham gia. 🎨 Giờ đến V: \"Kevin tìm thấy một bug trong API báo cáo. Nhỏ thôi. Nhưng team mobile của Mara dùng trường đó.\" Có nên bàn luôn bây giờ không? Mình còn ba phút.",
+      "guide_vi": "Chi tiết kỹ thuật dài không nên bàn trong stand-up. Hãy hẹn ngay sau buổi họp, và nói ai sẽ làm gì.",
+      "choices": [
+        {
+          "text": "Let's take it after stand-up, V. I'll check it before the meeting and keep the mobile team posted if it affects them.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đưa chủ đề chi tiết ra sau buổi họp, có kế hoạch rõ, và nhớ báo cho team bị ảnh hưởng. \"Keep someone posted\" = cập nhật tình hình cho ai đó.",
+          "next": "end"
+        },
+        {
+          "text": "Is it a blocker for the demo? If yes, let's talk now for one minute. If not, after stand-up.",
+          "score": 22,
+          "explain_vi": "Hỏi mức độ nghiêm trọng trước khi quyết định. Một cách điều phối buổi họp rất khéo.",
+          "next": "end"
+        },
+        {
+          "text": "Kevin finds a lot of bugs. It's probably nothing.",
+          "score": 8,
+          "explain_vi": "Bỏ qua bug liên quan đến khách hàng ngay trước cuộc họp là rủi ro. Hãy kiểm tra sau stand-up.",
+          "better": "Let's take it after stand-up. I'll check it before the meeting.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Linh joins at 10, V and our owner check the API, Jimin counts arrows. 🏹 We're all on the same page. Literally. Mara printed it. Hope is my strategy. Bullet points are Mara's.",
+      "npcLine_vi": "Linh tham gia lúc 10 giờ, V và chủ tính năng kiểm tra API, Jimin đếm mũi tên. 🏹 Cả team đều cùng một trang. Theo nghĩa đen. Mara in nó ra rồi. Hy vọng là chiến lược của mình. Gạch đầu dòng là chiến lược của Mara.",
+      "end": true
+    }
+  ]
+}
