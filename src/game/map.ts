@@ -226,6 +226,8 @@ export const NPC_LAYOUT: NpcPlacement[] = [
   { id: 'bank', x: 37, y: 4, dir: 'down' },
   { id: 'copter', x: 34, y: 3, dir: 'down' },
   { id: 'tomas', x: 28, y: 4, dir: 'up' },
+  { id: 'linh', x: 22, y: 4, dir: 'up' },
+  { id: 'daniel', x: 26, y: 8, dir: 'up' },
   { id: 'hana', x: 24, y: 14, dir: 'up' },
   { id: 'mara', x: 38, y: 22, dir: 'left' },
 ];
@@ -234,10 +236,8 @@ export const NPC_LAYOUT: NpcPlacement[] = [
 export const EXTRAS: ExtraPlacement[] = [
   { x: 10, y: 4, dir: 'up' },
   { x: 18, y: 4, dir: 'up' },
-  { x: 22, y: 4, dir: 'up' },
   { x: 10, y: 8, dir: 'up' },
   { x: 20, y: 8, dir: 'up' },
-  { x: 26, y: 8, dir: 'up' },
   { x: 28, y: 8, dir: 'up' },
   { x: 12, y: 14, dir: 'up' },
   { x: 14, y: 14, dir: 'up' },

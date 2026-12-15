@@ -34,7 +34,7 @@ def key(voice: str, text: str) -> str:
 # Dạng [chữ](/phiên âm/) là cú pháp của misaki để ép cách đọc đúng.
 NAMES = {
     'RM': 'ˌɑɹˈɛm', 'Jin': 'ʤˈɪn', 'Suga': 'ʃˈuɡə', 'J-Hope': 'ʤˈA hˈOp', 'Jimin': 'ʤˈimin',
-    'Tomás': 'tOmˈɑs', 'Reyes': 'ɹˈAəs', 'Hana': 'hˈɑnə', 'Sato': 'sˈɑtO', 'Mara': 'mˈɑɹə', 'Okafor': 'Okˈɑfɔɹ',
+    'Tomás': 'tOmˈɑs', 'Reyes': 'ɹˈAəs', 'Hana': 'hˈɑnə', 'Sato': 'sˈɑtO', 'Mara': 'mˈɑɹə', 'Okafor': 'Okˈɑfɔɹ', 'Linh': 'lˈɪŋ', 'Tran': 'ʧˈɑn',
     'V': 'vˈi', 'Jungkook': 'ʤˈʌŋkˌʊk', 'Bank': 'bˈæŋk', 'Copter': 'kˈɑptəɹ',
     'IT': 'ˌIˈti', 'HR': 'ˌAʧˈɑɹ', 'QA': 'kjˌuˈA', 'PR': 'pˌiˈɑɹ', 'PRs': 'pˌiˈɑɹz',
     'LGTM': 'ˌɛlʤˌitˌiˈɛm', 'VPN': 'vˌipˌiˈɛn', 'API': 'ˌApˌiˈI', 'OS': 'ˌOˈɛs', 'CSS': 'sˌiˌɛsˈɛs',
