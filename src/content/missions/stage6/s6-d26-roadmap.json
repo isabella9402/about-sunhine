@@ -1,0 +1,204 @@
+{
+  "id": "s6-d26-roadmap",
+  "stage": 6,
+  "day": 26,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Roadmap for Mara's app, please",
+  "title": "Send the CEO a roadmap",
+  "title_vi": "Gửi roadmap cho CEO",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [
+    "s6-d26-kickoff"
+  ],
+  "vocab": [
+    "go-live",
+    "front-load",
+    "lead-time",
+    "checkpoint"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nP'Bank asked me to collect the roadmap for Mara's app. He said 'by five'. It's 4:15. I can't lie: he's already holding his calculator.\nPlease send milestones, dates and anything that could delay us.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nP'Bank nhờ mình thu roadmap cho app của Mara. Anh ấy nói \"trước năm giờ\". Giờ là 4:15. Mình không biết nói dối: anh ấy đang cầm máy tính bỏ túi rồi.\nHãy gửi các mốc, ngày cụ thể và những gì có thể làm chậm dự án.\nThân,\nCopter",
+      "guide_vi": "Roadmap gửi CEO: vài mốc chính có ngày cụ thể, một dòng về phụ thuộc quan trọng nhất. Ngắn, đánh số, đọc trên điện thoại được. Go-live = ngày chính thức đưa vào sử dụng thật.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nHere's the roadmap:\n1. January 9: clickable prototype for Mara.\n2. February 20: offline approvals working.\n3. March 27: the pilot goes live in five branches.\nThe critical path is Mara's order API. If it's late, everything moves.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Ba mốc có ngày, đánh số, và chỉ ra đúng điểm nguy hiểm nhất. P'Bank đọc mất 15 giây.",
+          "next": "dependency"
+        },
+        {
+          "text": "Hi Copter,\nBefore I send it: does P'Bank prefer dates or a simple timeline picture? I'll have the full roadmap to you by 4:45 either way.\nBest regards",
+          "score": 22,
+          "explain_vi": "Hỏi định dạng người đọc thích, kèm cam kết thời gian. Copter thích người hỏi trước.",
+          "next": "format"
+        },
+        {
+          "text": "Hi Copter,\nWe'll finish around March, probably. Maybe April.\nBest regards",
+          "score": 8,
+          "explain_vi": "\"Probably, maybe\" trong email gửi CEO? Cần mốc và ngày cụ thể.",
+          "better": "Hi Copter,\nHere's the roadmap:\n1. January 9: clickable prototype for Mara.\n2. February 20: offline approvals working.\n3. March 27: the pilot goes live in five branches.\nThe critical path is Mara's order API. If it's late, everything moves.\nBest regards",
+          "next": "vague"
+        },
+        {
+          "text": "Hi Copter,\nRoadmap: start, middle, end. Details in the next email. Or the one after.\nBest regards",
+          "score": 2,
+          "explain_vi": "Về mặt kỹ thuật thì không sai. P'Bank không thấy buồn cười. 🧮",
+          "retry": true
+        },
+        {
+          "text": "Hi Copter,\nRoadmap coming by 4:45. PS: do you always work this late, or only when I email you? 😉\nBest regards",
+          "score": 0,
+          "explain_vi": "Ồ... bạn vừa trêu trợ lý riêng của CEO trong email công việc. Copter đọc hai lần. 😅",
+          "next": "flirt"
+        }
+      ]
+    },
+    {
+      "id": "flirt",
+      "npcLine": "Hi,\nI work until P'Bank goes home. P'Bank goes home when I go home. We share a car. And an umbrella. And... the roadmap, please. 4:45.\nCopter",
+      "npcLine_vi": "Chào bạn,\nMình làm đến khi P'Bank về. P'Bank về khi mình về. Bọn mình đi chung xe. Và chung ô. Và... roadmap đi, làm ơn. 4:45.\nCopter",
+      "guide_vi": "Copter vừa thành thật quá mức. Quay lại công việc thôi!",
+      "choices": [
+        {
+          "text": "Hi Copter,\nHere's the roadmap:\n1. January 9: clickable prototype for Mara.\n2. February 20: offline approvals working.\n3. March 27: the pilot goes live in five branches.\nThe critical path is Mara's order API. If it's late, everything moves.\nBest regards",
+          "score": 20,
+          "explain_vi": "Quay lại đúng việc, gửi roadmap rõ ràng. Copter coi như chưa có gì. Nhưng đã ghi lại.",
+          "next": "dependency"
+        },
+        {
+          "text": "Hi Copter,\nSorry! Roadmap: March, roughly.\nBest regards",
+          "score": 8,
+          "explain_vi": "Xin lỗi rồi, nhưng roadmap vẫn quá mơ hồ.",
+          "better": "Hi Copter,\nHere's the roadmap:\n1. January 9: clickable prototype for Mara.\n2. February 20: offline approvals working.\n3. March 27: the pilot goes live in five branches.\nThe critical path is Mara's order API. If it's late, everything moves.\nBest regards",
+          "next": "vague"
+        }
+      ]
+    },
+    {
+      "id": "format",
+      "npcLine": "Hi,\nHe prefers dates. He says pictures are for people who don't own calculators. He owns three.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh ấy thích ngày tháng. Anh ấy nói hình vẽ dành cho người không có máy tính bỏ túi. Anh ấy có ba cái.\nThân,\nCopter",
+      "choices": [
+        {
+          "text": "Hi Copter,\nHere's the roadmap:\n1. January 9: clickable prototype for Mara.\n2. February 20: offline approvals working.\n3. March 27: the pilot goes live in five branches.\nThe critical path is Mara's order API. If it's late, everything moves.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Đúng định dạng người đọc muốn: ngày, mốc, và điểm rủi ro.",
+          "next": "dependency"
+        },
+        {
+          "text": "Hi Copter,\nDates: prototype soon, pilot in March.\nBest regards",
+          "score": 10,
+          "explain_vi": "\"Soon\" không phải là một ngày. P'Bank sẽ hỏi lại.",
+          "better": "Hi Copter,\nHere's the roadmap:\n1. January 9: clickable prototype for Mara.\n2. February 20: offline approvals working.\n3. March 27: the pilot goes live in five branches.\nThe critical path is Mara's order API. If it's late, everything moves.\nBest regards",
+          "next": "dependency"
+        }
+      ]
+    },
+    {
+      "id": "vague",
+      "npcLine": "Hi,\nP'Bank read 'probably, maybe April' out loud. Twice. Then he wrote 'probably' on a sticky note and put it in the bin.\nCould you try again with real dates?\nCopter",
+      "npcLine_vi": "Chào bạn,\nP'Bank đọc to \"probably, maybe April\". Hai lần. Rồi anh ấy viết chữ \"probably\" lên giấy nhớ và bỏ vào thùng rác.\nBạn thử lại với ngày cụ thể được không?\nCopter",
+      "choices": [
+        {
+          "text": "Hi Copter,\nHere's the roadmap:\n1. January 9: clickable prototype for Mara.\n2. February 20: offline approvals working.\n3. March 27: the pilot goes live in five branches.\nThe critical path is Mara's order API. If it's late, everything moves.\nBest regards",
+          "score": 25,
+          "explain_vi": "Lần này có ngày thật và mốc rõ ràng. Tờ giấy nhớ được tha.",
+          "next": "dependency"
+        },
+        {
+          "text": "Hi Copter,\nPrototype in January, pilot in March, if nothing goes wrong.\nBest regards",
+          "score": 10,
+          "explain_vi": "Tốt hơn, nhưng vẫn thiếu ngày cụ thể và điều gì có thể làm chậm.",
+          "better": "Hi Copter,\nHere's the roadmap:\n1. January 9: clickable prototype for Mara.\n2. February 20: offline approvals working.\n3. March 27: the pilot goes live in five branches.\nThe critical path is Mara's order API. If it's late, everything moves.\nBest regards",
+          "next": "dependency"
+        }
+      ]
+    },
+    {
+      "id": "dependency",
+      "npcLine": "Hi,\nThank you. P'Bank has a question: 'What is this critical path? Is it dangerous?' He wants one sentence. He also asks what Mara's API team must deliver, and when.\nCopter",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn. P'Bank có câu hỏi: \"Critical path là gì? Có nguy hiểm không?\" Anh ấy muốn một câu thôi. Anh ấy cũng hỏi đội API bên Mara phải giao gì, và khi nào.\nCopter",
+      "guide_vi": "Critical path = đường găng: chuỗi việc quyết định ngày kết thúc, chậm một bước là chậm cả dự án. Lead time = thời gian chờ từ lúc yêu cầu đến lúc có.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nThe critical path is the chain of tasks that sets our end date: if one of them slips, the pilot slips. Mara's team must open their order API by January 16. Their lead time for changes is three weeks, so we're asking this week.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Định nghĩa trong một câu dễ hiểu, có ngày cụ thể, và giải thích vì sao phải hỏi ngay. Hoàn hảo cho CEO.",
+          "next": "frontload"
+        },
+        {
+          "text": "Hi Copter,\nIt's the important tasks. Mara's team needs to send the API soon.\nBest regards",
+          "score": 10,
+          "explain_vi": "Mơ hồ: \"important\" và \"soon\". CEO cần định nghĩa rõ và một ngày cụ thể.",
+          "better": "Hi Copter,\nThe critical path is the chain of tasks that sets our end date. Mara's team must open their order API by January 16.\nBest regards",
+          "next": "frontload"
+        },
+        {
+          "text": "Hi Copter,\nOnly slightly dangerous. Please don't tell P'Bank.\nBest regards",
+          "score": 2,
+          "explain_vi": "Bạn vừa nhờ Copter giấu P'Bank. Copter không biết nói dối. Email này đã được chuyển tiếp. 😬",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "frontload",
+      "npcLine": "Hi,\nP'Bank is nodding at his calculator. That is a good sign. Then he asked: 'Offline sync is the scary part, yes? Why is it in February and not first?' He has a point. He usually does. Don't tell him I said that.\nCopter",
+      "npcLine_vi": "Chào bạn,\nP'Bank đang gật gù với cái máy tính. Đó là dấu hiệu tốt. Rồi anh ấy hỏi: \"Đồng bộ offline là phần đáng sợ, đúng không? Sao lại để tháng Hai mà không làm trước?\" Anh ấy nói có lý. Anh ấy thường có lý. Đừng nói với anh ấy là mình nói vậy.\nCopter",
+      "guide_vi": "Front-load = dồn phần khó, rủi ro cao lên làm trước. Checkpoint = điểm kiểm tra giữa chừng để quyết định đi tiếp hay đổi hướng.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nP'Bank is right. Let's front-load the risk: Jungkook starts an offline sync test next week. We'll add a checkpoint on January 23: if sync isn't working by then, I'll tell P'Bank that day, with options.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Thừa nhận CEO đúng, dồn rủi ro lên trước, và đặt điểm kiểm tra có ngày. Đây là tư duy Tech Lead.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nGood question. The prototype comes first because Mara needs to see something early, but I can move a small offline test into January. Would that work for P'Bank?\nBest regards",
+          "score": 22,
+          "explain_vi": "Giải thích lý do thứ tự hiện tại và vẫn đề xuất giảm rủi ro sớm. Cân bằng tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nBecause February is when we planned it.\nBest regards",
+          "score": 8,
+          "explain_vi": "\"Vì kế hoạch là vậy\" không phải lý do. Phần rủi ro nhất nên làm sớm.",
+          "better": "Hi Copter,\nP'Bank is right. Let's front-load the risk and add a checkpoint on January 23.\nBest regards",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nBecause scary things should happen later. Ideally to someone else.\nBest regards",
+          "score": 2,
+          "explain_vi": "Triết lý sống thú vị. Triết lý quản lý dự án tệ. 😱",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nP'Bank approved the roadmap. His exact words: 'Front-loading. Good. Real dates. Good.' He said 'good' twice. In one day. I wrote it in my diary.\nHe also changed the Friday joke to 'the prototype'. He says he was joking. Half.\nCopter",
+      "npcLine_vi": "Chào bạn,\nP'Bank đã duyệt roadmap. Nguyên văn: \"Làm phần khó trước. Tốt. Ngày thật. Tốt.\" Anh ấy nói \"tốt\" hai lần. Trong một ngày. Mình đã ghi vào nhật ký.\nAnh ấy cũng đổi câu đùa thứ Sáu thành \"bản prototype\". Anh ấy nói mình đùa. Một nửa.\nCopter",
+      "end": true
+    }
+  ]
+}

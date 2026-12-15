@@ -1,0 +1,200 @@
+{
+  "id": "s6-d30-team-presentation",
+  "stage": 6,
+  "day": 30,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Present the team's quarter to the company",
+  "title_vi": "Trình bày thành quả quý của team trước cả công ty",
+  "npc": "bank",
+  "location": "meeting_room",
+  "vocab": [
+    "all-hands",
+    "headline-figure",
+    "candid",
+    "curveball"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "The meeting room is packed for the all-hands. Jin is filming on his phone. Bank sits in the front row, arms crossed. Copter has a stopwatch. J-Hope whispers: \"You open. Ninety seconds. Go!\"",
+      "npcLine_vi": "Phòng họp chật kín cho buổi họp toàn công ty. Jin đang quay bằng điện thoại. Bank ngồi hàng đầu, khoanh tay. Copter cầm đồng hồ bấm giờ. J-Hope thì thầm: \"Bạn mở đầu. Chín mươi giây. Bắt đầu!\"",
+      "guide_vi": "All-hands = buổi họp toàn công ty. Headline figure = con số nổi bật nhất. Mở đầu bằng thông điệp chính và một con số ấn tượng, đừng mở đầu bằng lời xin lỗi.",
+      "choices": [
+        {
+          "text": "Good morning, everyone! This quarter, our team kicked off a new project and shipped card payment on time. Headline figure: checkout went from four minutes to forty seconds. Here's how.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Mở đầu tự tin, có thành quả, có con số nổi bật dễ nhớ, và dẫn dắt sang phần tiếp theo.",
+          "next": "story"
+        },
+        {
+          "text": "Good morning! Quick question first: who here has ever waited four minutes to pay online? ...Keep your hands up. This quarter, we fixed that.",
+          "score": 22,
+          "explain_vi": "Mở đầu bằng câu hỏi khiến cả phòng tham gia. Bank không giơ tay, nhưng khóe miệng nhích lên.",
+          "next": "story"
+        },
+        {
+          "text": "Um, hi. Sorry, I'm not very good at presenting. So, er, we did some stuff this quarter.",
+          "score": 8,
+          "explain_vi": "Xin lỗi ngay câu đầu làm khán giả mất niềm tin. \"Some stuff\" thì không ai nhớ được.",
+          "better": "Good morning, everyone! This quarter we shipped card payment on time. Headline figure: checkout went from four minutes to forty seconds.",
+          "next": "story"
+        },
+        {
+          "text": "Before I start, could everyone close their laptops? Especially you, Mr. Bank.",
+          "score": 2,
+          "explain_vi": "Ra lệnh cho CEO trước toàn công ty, trong chín mươi giây đầu tiên. Copter dừng đồng hồ vì sốc. ⏱️",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "npcLine": "Nods around the room. Next slide: \"Challenges.\" J-Hope mouths: \"Honest, but not a disaster movie.\" How do you talk about the sprint where the burndown went flat?",
+      "npcLine_vi": "Cả phòng gật gù. Slide tiếp theo: \"Thử thách.\" J-Hope mấp máy môi: \"Thật thà, nhưng đừng thành phim thảm họa.\" Bạn kể về cái sprint mà biểu đồ burndown nằm im thế nào?",
+      "guide_vi": "Candid = thẳng thắn, chân thành. Kể về khó khăn: thừa nhận, nêu bài học cụ thể, và ghi công cho team.",
+      "choices": [
+        {
+          "text": "I'll be candid: mid-quarter, one sprint was in trouble. We cut scope early, told our stakeholders on day eight, and shipped what mattered. Next time, day five. Lesson learned.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Thẳng thắn, ngắn, có hành động và có bài học, kể cả tự nhận mình báo hơi muộn. Bank khẽ gật đầu.",
+          "next": "credit"
+        },
+        {
+          "text": "We had one tough sprint, but the team re-planned fast. The real hero is Jungkook, who fought a payment sandbox for three days and won.",
+          "score": 22,
+          "explain_vi": "Ghi công cụ thể cho một người, kể khó khăn như một câu chuyện có kết thúc đẹp. Cả phòng vỗ tay cho Jungkook.",
+          "next": "credit"
+        },
+        {
+          "text": "Everything went perfectly. No problems at all.",
+          "score": 8,
+          "explain_vi": "Bank đã ngồi trong cuộc họp báo tin xấu. Bank nhớ. Copter có biên bản.",
+          "better": "I'll be candid: one sprint was in trouble. We cut scope early, told our stakeholders, and shipped what mattered.",
+          "next": "credit"
+        }
+      ]
+    },
+    {
+      "id": "credit",
+      "npcLine": "Jungkook stands up and bows. 🙇 Then a hand goes up. Bank. The room goes silent. \"Interesting. Question: if I gave your team two more engineers tomorrow, would you ship twice as fast?\" ...A classic curveball.",
+      "npcLine_vi": "Jungkook đứng dậy cúi chào. 🙇 Rồi một cánh tay giơ lên. Bank. Cả phòng im bặt. \"Thú vị. Câu hỏi: nếu ngày mai tôi cho team bạn thêm hai kỹ sư, các bạn có làm nhanh gấp đôi không?\" ...Một câu hỏi hóc búa kinh điển.",
+      "guide_vi": "Curveball = câu hỏi bất ngờ, khó đỡ (như cú ném bóng xoáy). Đừng vội nói có hay không: trả lời trung thực, giải thích ngắn gọn, đưa con số thực tế.",
+      "choices": [
+        {
+          "text": "Honestly, no. Not tomorrow. New people need a few weeks to ramp up, and we'd spend time onboarding them. In the long run, yes, maybe fifty percent faster. I'd love to discuss it.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Dám nói \"không\" với CEO trước toàn công ty, giải thích bằng thực tế, và mở ra cuộc trao đổi tiếp. Đúng chất Tech Lead.",
+          "next": "mara"
+        },
+        {
+          "text": "Great question. Could I ask what you'd want faster: the next feature, or the whole roadmap? The answer is different for each.",
+          "score": 22,
+          "explain_vi": "Hỏi lại để làm rõ trước khi trả lời. Khéo léo, và câu trả lời sau sẽ chính xác hơn.",
+          "next": "clarify"
+        },
+        {
+          "text": "Yes! Definitely! Twice as fast. Please give us the engineers.",
+          "score": 8,
+          "explain_vi": "Hứa gấp đôi tốc độ trước toàn công ty, có Jin đang quay phim. Thêm người không bao giờ nhanh gấp đôi ngay.",
+          "better": "Honestly, no. Not tomorrow. New people need a few weeks to ramp up. In the long run, it would help a lot.",
+          "next": "yes"
+        },
+        {
+          "text": "Could we take that offline? I don't have slides for curveballs.",
+          "score": 4,
+          "explain_vi": "Né câu hỏi của CEO trước toàn công ty trông như không biết câu trả lời. Hãy trả lời trung thực.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "clarify",
+      "npcLine": "Bank, with a tiny smile: \"Good. The next feature. Wallets.\" The room waits.",
+      "npcLine_vi": "Bank mỉm cười rất khẽ: \"Tốt. Tính năng tiếp theo. Ví điện tử.\" Cả phòng chờ đợi.",
+      "choices": [
+        {
+          "text": "Then honestly, no. For wallets, new engineers would slow us down at first, because they need time to ramp up. For the whole roadmap, yes, it would help a lot.",
+          "score": 25,
+          "explain_vi": "Câu trả lời chính xác cho từng trường hợp, nhờ câu hỏi làm rõ lúc nãy.",
+          "next": "mara"
+        },
+        {
+          "text": "Then... yes? Probably? Maybe a bit?",
+          "score": 10,
+          "explain_vi": "Ba dấu hỏi liền nhau trước toàn công ty. Hãy trả lời dứt khoát, kèm lý do.",
+          "better": "Then honestly, no. For wallets, new engineers would slow us down at first. For the whole roadmap, yes.",
+          "next": "mara"
+        }
+      ]
+    },
+    {
+      "id": "yes",
+      "npcLine": "Bank: \"Twice as fast. In front of the whole company. While Jin is filming.\" Jin waves. Copter writes it down. \"Would you like to revise that?\"",
+      "npcLine_vi": "Bank: \"Nhanh gấp đôi. Trước cả công ty. Trong khi Jin đang quay phim.\" Jin vẫy tay. Copter ghi lại. \"Bạn có muốn sửa lại không?\"",
+      "choices": [
+        {
+          "text": "Yes, please. Honestly, not twice as fast. New people need weeks to ramp up. In the long run, it would help a lot, maybe fifty percent. I'd love to discuss it.",
+          "score": 25,
+          "explain_vi": "Sửa sai trước đám đông, trung thực và có con số. Can đảm hơn câu trả lời ban đầu nhiều.",
+          "next": "mara"
+        },
+        {
+          "text": "Okay, maybe one and a half times as fast.",
+          "score": 10,
+          "explain_vi": "Vẫn là đoán một con số. Hãy giải thích vì sao thêm người không nhanh hơn ngay.",
+          "better": "Honestly, not twice as fast. New people need weeks to ramp up. In the long run, it would help a lot.",
+          "next": "mara"
+        }
+      ]
+    },
+    {
+      "id": "mara",
+      "npcLine": "Bank: \"An honest answer. Rare at an all-hands.\" Then Mara, from the back: \"Can I add something? From the client side: this team told me bad news early, with options. That's why I'm still here.\" Everyone turns to you.",
+      "npcLine_vi": "Bank: \"Một câu trả lời trung thực. Hiếm thấy ở họp toàn công ty.\" Rồi Mara nói từ cuối phòng: \"Tôi bổ sung được không? Từ phía khách hàng: team này báo tin xấu cho tôi sớm, kèm phương án. Đó là lý do tôi vẫn ở đây.\" Mọi người quay sang nhìn bạn.",
+      "guide_vi": "Nhận lời khen trước đám đông: cảm ơn, rồi chia công cho cả team.",
+      "choices": [
+        {
+          "text": "Thank you, Mara, that means a lot. It's really the whole team's work. Jungkook, Jimin, V, Linh, Daniel, Hana: please stand up. You earned this.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cảm ơn khách hàng và trao ánh đèn sân khấu cho cả team, gọi tên từng người. Khoảnh khắc đẹp nhất buổi trình bày.",
+          "next": "end"
+        },
+        {
+          "text": "Thanks, Mara! We learned to share bad news early, and you made that easy by listening.",
+          "score": 22,
+          "explain_vi": "Cảm ơn và ghi nhận cả vai trò của khách hàng. Rất tinh tế.",
+          "next": "end"
+        },
+        {
+          "text": "Thanks. Yes, I'm very good at bad news.",
+          "score": 8,
+          "explain_vi": "Câu đùa hơi lệch: bạn nhận hết công về mình và nghe như đang khoe tin xấu. Hãy chia công cho team.",
+          "better": "Thank you, Mara, that means a lot. It's really the whole team's work.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Applause. Hana is crying a little. Jin has stopped filming because he's also crying a little. Copter clicks the stopwatch: \"Nine minutes forty. Twenty seconds under. A company record.\" Bank, to no one in particular: \"...Acceptable.\" From Bank, that's a standing ovation.",
+      "npcLine_vi": "Tiếng vỗ tay. Hana khóc một chút. Jin ngừng quay vì anh ấy cũng đang khóc một chút. Copter bấm đồng hồ: \"Chín phút bốn mươi giây. Sớm hai mươi giây. Kỷ lục công ty.\" Bank nói, không nhìn ai cả: \"...Chấp nhận được.\" Từ miệng Bank, đó là cả khán phòng đứng dậy vỗ tay.",
+      "end": true
+    }
+  ]
+}

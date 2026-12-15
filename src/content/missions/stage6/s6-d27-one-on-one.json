@@ -1,0 +1,238 @@
+{
+  "id": "s6-d27-one-on-one",
+  "stage": 6,
+  "day": 27,
+  "kind": "main",
+  "type": "conversation",
+  "title": "A one-on-one with Hana",
+  "title_vi": "Buổi 1-1 với Hana",
+  "npc": "hana",
+  "location": "meeting_room",
+  "vocab": [
+    "active-listening",
+    "aspiration",
+    "open-ended-question",
+    "stepping-stone"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi! Thank you for the one-on-one! I have a list. It has eleven questions, but I'll skip some. Maybe four. Okay, all eleven. Actually... where do we start? You're the boss.",
+      "npcLine_vi": "Chào anh/chị! Cảm ơn vì buổi 1-1! Em có một danh sách. Mười một câu hỏi, nhưng em sẽ bỏ bớt. Chắc bốn câu. Thôi, cả mười một. Mà... mình bắt đầu từ đâu ạ? Anh/chị là sếp mà.",
+      "guide_vi": "Buổi 1-1 là của nhân viên, không phải của sếp. Mở đầu bằng câu hỏi mở (open-ended question), loại câu không trả lời được bằng yes/no, để họ nói nhiều hơn.",
+      "choices": [
+        {
+          "text": "It's your meeting, not mine. Let's start with a big one: how are you feeling about work these days? The list can wait.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trao quyền cho Hana và mở đầu bằng một câu hỏi mở. Đúng tinh thần của buổi 1-1.",
+          "next": "feel"
+        },
+        {
+          "text": "Let's start with your list, but pick the three that matter most to you. We'll do the rest on Slack.",
+          "score": 22,
+          "explain_vi": "Tôn trọng danh sách của Hana và giúp em ấy chọn điều quan trọng nhất.",
+          "next": "list"
+        },
+        {
+          "text": "Let's start with your ticket status. Are you on track?",
+          "score": 8,
+          "explain_vi": "Biến buổi 1-1 thành buổi báo cáo tiến độ. Hana cất danh sách đi.",
+          "better": "It's your meeting, not mine. How are you feeling about work these days?",
+          "next": "status"
+        },
+        {
+          "text": "Let's start with my questions. I have twelve.",
+          "score": 2,
+          "explain_vi": "Bạn thắng Hana một câu. Nhưng đây là buổi của Hana. 😅",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "npcLine": "Oh. Um. Yes. Two tickets done, one in progress. ...She closes her notebook slowly. The list with eleven questions goes back into her bag.",
+      "npcLine_vi": "Ồ. Ừm. Vâng. Hai ticket xong, một đang làm. ...Em ấy chậm rãi gập sổ lại. Danh sách mười một câu hỏi quay về trong túi.",
+      "guide_vi": "Lỗi phổ biến: biến 1-1 thành báo cáo tiến độ. Nhận ra và quay lại bằng một câu hỏi mở.",
+      "choices": [
+        {
+          "text": "Sorry, that's a status update, and we have stand-up for that. This time is for you. How are you feeling about work these days?",
+          "score": 25,
+          "explain_vi": "Tự nhận ra lỗi và sửa ngay. Hana lấy lại danh sách ra khỏi túi.",
+          "next": "feel"
+        },
+        {
+          "text": "Great. So, any questions?",
+          "score": 10,
+          "explain_vi": "Câu hỏi đóng, quá chung. Hana sẽ nói \"không ạ\" và cuộc nói chuyện kết thúc.",
+          "better": "This time is for you. How are you feeling about work these days?",
+          "next": "feel"
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "npcLine": "Okay! Top three: one, how do I get better at backend? Two, am I doing okay? Three... is it normal to feel like everyone is smarter than me?",
+      "npcLine_vi": "Dạ! Ba câu quan trọng nhất: một, làm sao để em giỏi backend hơn? Hai, em có đang làm ổn không? Ba... cảm thấy ai cũng giỏi hơn mình có bình thường không ạ?",
+      "choices": [
+        {
+          "text": "Let's take number three first, because it matters most. Yes, it's normal. I felt it for two years. What makes you feel that way here?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận ra câu hỏi quan trọng nhất, chia sẻ trải nghiệm thật, rồi hỏi tiếp để lắng nghe.",
+          "next": "aspire"
+        },
+        {
+          "text": "One: practise. Two: yes. Three: no, you're fine.",
+          "score": 10,
+          "explain_vi": "Trả lời nhanh như máy, bỏ lỡ câu hỏi số ba, câu mà Hana thật sự cần được lắng nghe.",
+          "better": "Let's take number three first. Yes, it's normal. What makes you feel that way here?",
+          "next": "aspire"
+        }
+      ]
+    },
+    {
+      "id": "feel",
+      "npcLine": "Honestly? Good... mostly. I like the team. But sometimes in meetings I don't understand anything, so I nod. I nod a lot. Jungkook thinks I'm agreeing with him. I'm not. I'm lost.",
+      "npcLine_vi": "Thật lòng ạ? Ổn... phần lớn. Em quý team. Nhưng đôi khi trong các buổi họp em không hiểu gì cả, nên em gật đầu. Gật rất nhiều. Jungkook tưởng em đồng ý với anh ấy. Không phải đâu. Em lạc lối.",
+      "guide_vi": "Active listening = lắng nghe chủ động: nhắc lại ý người kia bằng lời của mình, hỏi thêm, đừng vội đưa ra giải pháp.",
+      "choices": [
+        {
+          "text": "So you nod to hide that you're lost, and that feels lonely. Thanks for telling me. Which meetings are the hardest?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhắc lại cả ý lẫn cảm xúc, cảm ơn, rồi hỏi tiếp. Lắng nghe chủ động chuẩn sách giáo khoa.",
+          "next": "aspire"
+        },
+        {
+          "text": "That happens to everyone. From now on, could you write down the words and ask me after the meeting? No question is too small.",
+          "score": 22,
+          "explain_vi": "Bình thường hóa cảm giác và đưa giải pháp thực tế. Hơi nhanh, nhưng rất ấm áp.",
+          "next": "aspire"
+        },
+        {
+          "text": "Just don't nod then.",
+          "score": 8,
+          "explain_vi": "Giải pháp đúng về kỹ thuật, nhưng bỏ qua cảm xúc. Hana cần được hiểu trước.",
+          "better": "So you nod to hide that you're lost. Thanks for telling me. Which meetings are the hardest?",
+          "next": "aspire"
+        },
+        {
+          "text": "Same. I nod in every meeting with P'Bank.",
+          "score": 3,
+          "explain_vi": "Thành thật đấy, nhưng câu chuyện vừa quay sang bạn. Buổi này là của Hana.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "aspire",
+      "npcLine": "The architecture ones are the worst. Everyone says 'idempotent' like it's a normal word. ...Can I tell you something? In five years, I want to be a Tech Lead. Like you. Is that a silly aspiration for an intern?",
+      "npcLine_vi": "Mấy buổi về kiến trúc là tệ nhất. Ai cũng nói \"idempotent\" như thể đó là từ bình thường. ...Em kể anh/chị một chuyện được không? Năm năm nữa, em muốn làm Tech Lead. Như anh/chị. Đó có phải ước mơ ngớ ngẩn với một thực tập sinh không ạ?",
+      "guide_vi": "Aspiration = khát vọng, hoài bão. Stepping stone = bước đệm. Ghi nhận ước mơ, rồi biến nó thành một bước đầu tiên cụ thể.",
+      "choices": [
+        {
+          "text": "Not silly at all. It's a great aspiration. Let's turn it into steps: next month, you own one small feature end to end. That's your first stepping stone.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ghi nhận, rồi biến ước mơ thành bước đầu cụ thể. Hana bắt đầu viết nhanh đến mức gãy bút chì.",
+          "next": "twist"
+        },
+        {
+          "text": "Not silly. What does a Tech Lead do, in your eyes? I'd like to know which part excites you most.",
+          "score": 22,
+          "explain_vi": "Thêm một câu hỏi mở để hiểu Hana thật sự muốn gì. Lắng nghe trước, tư vấn sau.",
+          "next": "twist"
+        },
+        {
+          "text": "Maybe. It's a long way from intern.",
+          "score": 8,
+          "explain_vi": "Không sai, nhưng dập tắt hứng khởi. Hãy chỉ ra bước đầu tiên.",
+          "better": "Not silly at all. Next month, you own one small feature end to end. That's your first stepping stone.",
+          "next": "twist"
+        },
+        {
+          "text": "Five years? It took me eight. Good luck.",
+          "score": 2,
+          "explain_vi": "Hana nghe thành \"không có cửa đâu\". Em ấy cất bút đi. 😔",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Thank you! 🥹 Oh, one more thing. It's not on the list. A startup offered me a job. More money. They said I'd be 'Head of Backend'. They have two developers. Should I take it?",
+      "npcLine_vi": "Cảm ơn anh/chị! 🥹 À, còn một chuyện nữa. Không có trong danh sách. Một startup mời em về làm. Lương cao hơn. Họ nói em sẽ là \"Head of Backend\". Họ có hai lập trình viên. Em có nên nhận không ạ?",
+      "guide_vi": "Nhân viên nhắc tới lời mời ở nơi khác: giữ bình tĩnh, không gây áp lực, không giữ người bằng mọi giá. Hỏi điều họ thật sự cần, trung thực về cơ hội ở đây.",
+      "choices": [
+        {
+          "text": "Thanks for telling me. That takes courage. What matters most to you right now: money, title or learning? Let's look at it honestly, even if the answer is the startup.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn sự tin tưởng, giúp Hana tự suy nghĩ, và trung thực kể cả khi câu trả lời không có lợi cho bạn.",
+          "next": "close"
+        },
+        {
+          "text": "I won't decide for you. But 'Head of Backend' with two developers often means no mentor. What would you learn there that you can't learn here?",
+          "score": 22,
+          "explain_vi": "Tôn trọng quyết định của Hana, đưa ra góc nhìn thực tế mà không chê bai đối thủ.",
+          "next": "close"
+        },
+        {
+          "text": "You can't leave. We need you for the pilot.",
+          "score": 8,
+          "explain_vi": "Giữ người vì dự án, không vì họ. Hana sẽ nhớ câu này khi cân nhắc.",
+          "better": "Thanks for telling me. What matters most to you right now: money, title or learning?",
+          "next": "close"
+        },
+        {
+          "text": "Take it, and get me a job there too.",
+          "score": 2,
+          "explain_vi": "Hana không biết bạn đùa hay thật. Bạn cũng không chắc. 😬",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "npcLine": "Learning. Definitely learning. 💡 Money is nice, but I don't want to be 'Head' of something I don't understand. ...Okay, I'll say no. Can we write down my growth plan before I forget?",
+      "npcLine_vi": "Học hỏi. Chắc chắn là học hỏi. 💡 Tiền thì tốt, nhưng em không muốn làm \"Head\" của thứ mình không hiểu. ...Được rồi, em sẽ từ chối. Mình viết kế hoạch phát triển cho em luôn được không, trước khi em quên?",
+      "choices": [
+        {
+          "text": "Let's do it now: one feature you own by February, pairing with Jungkook every Thursday, and a check-in with me every two weeks. I'll ask Jin about a training budget too.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Kế hoạch cụ thể, có thời hạn, có người hỗ trợ và có buổi theo dõi. Hana chụp ảnh lại ba lần.",
+          "next": "end"
+        },
+        {
+          "text": "Sure, send me something later.",
+          "score": 10,
+          "explain_vi": "Đẩy việc lại cho thực tập sinh đúng lúc em ấy cần bạn nhất. Hãy viết cùng nhau ngay.",
+          "better": "Let's do it now: one feature you own by February, and a check-in with me every two weeks.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "My first growth plan! 📒 Hana wrote it on page one of a new notebook and drew a star next to it. Then she asked question twelve: 'Was that active listening?' Yes. It was.",
+      "npcLine_vi": "Kế hoạch phát triển đầu tiên của em! 📒 Hana viết nó vào trang đầu của một cuốn sổ mới và vẽ một ngôi sao bên cạnh. Rồi em ấy hỏi câu thứ mười hai: \"Vừa rồi có phải là lắng nghe chủ động không ạ?\" Đúng vậy.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "s6-d27-standup",
+  "stage": 6,
+  "day": 27,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Stand-up on a people day",
+  "title_vi": "Stand-up trong ngày của con người",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "chime-in",
+    "pick-someones-brain",
+    "lose-track-of-time"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, legends! 🌞 Day two of the new project. Same drill: yesterday, today, blockers. Our Tech Lead has two important chats today, so let's keep it tight.",
+      "npcLine_vi": "Chào buổi sáng các huyền thoại! 🌞 Ngày thứ hai của dự án mới. Như thường lệ: hôm qua, hôm nay, vướng mắc. Tech Lead của chúng ta có hai cuộc nói chuyện quan trọng hôm nay, nên ta làm gọn nhé.",
+      "guide_vi": "Stand-up ba ý như mọi khi. \"Pick someone's brain\" = hỏi ý kiến, học hỏi kinh nghiệm của ai đó. Mời đồng đội tìm mình vào giờ cụ thể là cách mở cửa rất hay.",
+      "choices": [
+        {
+          "text": "Morning! Yesterday I ran the kickoff and sent P'Bank the roadmap. Today I have one-on-ones with Hana and Jimin. Blocker: Mara's API docs. I'll chase her team before lunch.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đủ ba phần, có kết quả hôm qua, kế hoạch hôm nay và cách xử lý blocker. Gọn gàng.",
+          "next": "jimin"
+        },
+        {
+          "text": "Yesterday was kickoff and roadmap. Today is mostly people: two one-on-ones. If anyone wants to pick my brain, I'm free after three.",
+          "score": 22,
+          "explain_vi": "Ngắn gọn và mở cửa cho team tìm mình vào giờ cụ thể. Một thói quen tốt của người dẫn dắt.",
+          "next": "jimin"
+        },
+        {
+          "text": "Meetings. Then more meetings.",
+          "score": 8,
+          "explain_vi": "Đúng sự thật, nhưng team không biết bạn làm gì và có vướng gì không.",
+          "better": "Yesterday I ran the kickoff. Today I have two one-on-ones. Blocker: Mara's API docs.",
+          "next": "jimin"
+        },
+        {
+          "text": "I'm a leader now, so I don't have blockers. I have 'challenges'.",
+          "score": 2,
+          "explain_vi": "J-Hope ghi lên bảng: \"challenges = blockers mặc vest\". Hãy nói thật vướng mắc của bạn. 👔",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "jimin",
+      "npcLine": "Jimin: 'Yesterday I fixed one pixel on the login button. Today I'm fixing... the same pixel.' Hmm. The login screen was due on Monday. Jimin looks at the floor. Want to chime in?",
+      "npcLine_vi": "Jimin: \"Hôm qua em sửa một pixel trên nút đăng nhập. Hôm nay em sửa... vẫn pixel đó.\" Hừm. Màn hình đăng nhập lẽ ra phải xong từ thứ Hai. Jimin nhìn xuống sàn. Bạn muốn góp lời không?",
+      "guide_vi": "Chime in = góp lời, xen vào cuộc trò chuyện. Không phê bình một thành viên trước cả team: ghi nhận nhẹ nhàng, hẹn nói chuyện riêng.",
+      "choices": [
+        {
+          "text": "Thanks, Jimin. Let's talk after stand-up about the login screen and what's slowing it down. No stress, just a quick chat.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Không làm Jimin xấu hổ trước mọi người, nhưng cũng không lờ đi vấn đề. Đúng mực.",
+          "next": "interrupt"
+        },
+        {
+          "text": "Jimin, that screen is late. It needs to be done today.",
+          "score": 10,
+          "explain_vi": "Đúng sự thật, nhưng nói trước cả team khiến Jimin xấu hổ. Hãy nói riêng.",
+          "better": "Thanks, Jimin. Let's talk after stand-up about the login screen. No stress, just a quick chat.",
+          "next": "interrupt"
+        },
+        {
+          "text": "One pixel? I can't even see it. Ship it.",
+          "score": 3,
+          "explain_vi": "Jimin nhìn thấy nó. Jimin sẽ mơ thấy nó. Câu này làm cậu ấy tổn thương. 😢",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "interrupt",
+      "npcLine": "Ooh, interruption! 🚨 Hana bursts in: 'Sorry! Quick question! What are \"API docs\"? Also, I fixed the coffee machine. Also, I think I broke the printer.' Three updates in one breath. A new record.",
+      "npcLine_vi": "Ồ, có người xen ngang! 🚨 Hana lao vào: \"Xin lỗi! Hỏi nhanh! 'API docs' là gì ạ? À, em sửa được máy pha cà phê rồi. À, hình như em làm hỏng máy in.\" Ba thông báo trong một hơi. Kỷ lục mới.",
+      "guide_vi": "Lose track of time = quên mất thời gian. Trả lời câu hỏi thật ngắn, hẹn giải thích kỹ sau, để stand-up không kéo dài.",
+      "choices": [
+        {
+          "text": "Morning, Hana! API docs explain how to talk to another system. Let's go through them in our one-on-one at two. And thank you for the coffee machine!",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả lời một câu, hẹn chi tiết sau, và cảm ơn. Stand-up vẫn đúng giờ.",
+          "next": "end"
+        },
+        {
+          "text": "Good question! Bring it to our one-on-one at two. RM, could you look at the printer?",
+          "score": 22,
+          "explain_vi": "Gọn và đúng người: RM nổi tiếng với máy in. Hana không thấy bị gạt đi.",
+          "next": "end"
+        },
+        {
+          "text": "Hana, we're in stand-up.",
+          "score": 8,
+          "explain_vi": "Đúng, nhưng hơi lạnh với một thực tập sinh. Trả lời ngắn và hẹn giờ thì tốt hơn.",
+          "better": "Good question! Let's go through it in our one-on-one at two.",
+          "next": "end"
+        },
+        {
+          "text": "Hana, questions are only allowed after 6 p.m.",
+          "score": 2,
+          "explain_vi": "Hana sẽ ở lại đến 6 giờ. Với mười hai câu hỏi. 😅",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Twelve minutes. 🏆 Nobody lost track of time, the coffee machine works, and the printer is RM's problem now. He loves printers. Well, he breaks them. Go lead some people!",
+      "npcLine_vi": "Mười hai phút. 🏆 Không ai quên mất thời gian, máy pha cà phê chạy rồi, còn máy in giờ là chuyện của RM. Anh ấy yêu máy in. À, anh ấy làm hỏng chúng. Đi dẫn dắt mọi người thôi!",
+      "end": true
+    }
+  ]
+}

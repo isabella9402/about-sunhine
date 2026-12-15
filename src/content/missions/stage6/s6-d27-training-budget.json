@@ -1,0 +1,118 @@
+{
+  "id": "s6-d27-training-budget",
+  "stage": 6,
+  "day": 27,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Hana's training request",
+  "title": "Justify a training budget",
+  "title_vi": "Thuyết phục duyệt ngân sách đào tạo",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [
+    "s6-d27-one-on-one"
+  ],
+  "vocab": [
+    "training-budget",
+    "upskill",
+    "justify"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hello,\nHana just asked me about the training budget for a backend course. 3.5 million đồng. She said you suggested it. Mr. Bank will ask me to justify it, so I'm asking you.\nWhy should we pay?\nWarm regards,\nJin",
+      "npcLine_vi": "Chào bạn,\nHana vừa hỏi tôi về ngân sách đào tạo cho một khóa backend. 3,5 triệu đồng. Em ấy nói bạn gợi ý. Ông Bank sẽ bắt tôi giải trình, nên tôi hỏi bạn.\nVì sao công ty nên trả tiền?\nThân mến,\nJin",
+      "guide_vi": "Justify = giải trình, chứng minh là hợp lý. Upskill = nâng cao kỹ năng. Xin ngân sách: lợi ích cho công ty, kết quả đo được, và nhân viên sẽ đóng góp lại gì.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nThe course helps Hana upskill in backend, which is exactly where we're short on people for Mara's app. In return, she'll own one small backend feature by February and give a short tech talk to the team.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "team": 1
+          },
+          "explain_vi": "Gắn khóa học với nhu cầu thật của dự án, kèm kết quả cụ thể. Jin có thể chuyển nguyên văn cho Bank.",
+          "next": "stay"
+        },
+        {
+          "text": "Hi Jin,\nThanks for checking. Could you send me the course link first? I'd like to make sure it covers APIs and databases before I justify it to Mr. Bank.\nBest regards",
+          "score": 22,
+          "explain_vi": "Kiểm tra nội dung trước khi bảo vệ. Cẩn thận, và Jin thấy bạn nghiêm túc với tiền của công ty.",
+          "next": "details"
+        },
+        {
+          "text": "Hi Jin,\nBecause she's nice and works hard.\nBest regards",
+          "score": 8,
+          "explain_vi": "Đúng, nhưng Bank không duyệt ngân sách vì \"dễ thương\". Hãy nêu lợi ích cho dự án.",
+          "better": "Hi Jin,\nThe course helps Hana upskill in backend, which is exactly where we're short on people for Mara's app. In return, she'll own one small backend feature by February and give a short tech talk to the team.\nBest regards",
+          "next": "stay"
+        },
+        {
+          "text": "Hi Jin,\nIt's a small amount. Mr. Bank spends more on cookies.\nBest regards",
+          "score": 2,
+          "explain_vi": "Hũ bánh quy là bí mật quốc gia. Và Jin chuyển tiếp mọi email cho Copter. 🍪",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "npcLine": "Hello,\nAttached. It covers APIs, databases and testing. Twelve weeks, online, evenings. The teacher's photo is very handsome. Not relevant. Slightly relevant.\nJin",
+      "npcLine_vi": "Chào bạn,\nĐính kèm đây. Khóa học gồm API, cơ sở dữ liệu và kiểm thử. Mười hai tuần, học online, buổi tối. Ảnh của giảng viên rất đẹp trai. Không liên quan. Hơi liên quan.\nJin",
+      "choices": [
+        {
+          "text": "Hi Jin,\nThanks, it's a good fit. It helps Hana upskill in backend, where we're short on people for Mara's app. She'll own a small backend feature by February and share what she learns.\nBest regards",
+          "score": 25,
+          "explain_vi": "Xác nhận phù hợp, nêu lợi ích và kết quả đo được. Ngắn gọn, thuyết phục.",
+          "next": "stay"
+        },
+        {
+          "text": "Hi Jin,\nLooks fine. Please approve.\nBest regards",
+          "score": 10,
+          "explain_vi": "Chưa giải trình gì cả. Jin vẫn chưa có gì để trả lời Bank.",
+          "better": "Hi Jin,\nThe course helps Hana upskill in backend, which is exactly where we're short on people for Mara's app. In return, she'll own one small backend feature by February and give a short tech talk to the team.\nBest regards",
+          "next": "stay"
+        }
+      ]
+    },
+    {
+      "id": "stay",
+      "npcLine": "Hello,\nConvincing. Mr. Bank will approve, with one condition, of course. He asks: 'Will she leave after we pay?' He asks this about every course. And every plant we buy.\nJin",
+      "npcLine_vi": "Chào bạn,\nThuyết phục đấy. Ông Bank sẽ duyệt, tất nhiên là kèm một điều kiện. Ông ấy hỏi: \"Học xong em ấy có nghỉ không?\" Ông ấy hỏi câu này với mọi khóa học. Và mọi chậu cây công ty mua.\nJin",
+      "guide_vi": "Trả lời nỗi lo \"học xong rồi nghỉ\": không hứa thay người khác, nêu lợi ích. Và không bao giờ kể lại chuyện riêng nhân viên đã tâm sự trong buổi 1-1.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nNobody can promise that. But people tend to stay where they grow, and this course is part of Hana's growth plan with us. The bigger risk is not investing in her.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Thành thật, có lập luận, và giữ kín chuyện riêng của Hana. Jin ghi chú: \"trưởng thành\".",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nShe won't leave. Hana told me in our one-on-one that a startup tried to hire her, but she said no.\nBest regards",
+          "score": 5,
+          "explain_vi": "Bạn vừa tiết lộ chuyện Hana tâm sự riêng cho HR. Buổi 1-1 phải là nơi an toàn. Đừng bao giờ làm vậy.",
+          "better": "Hi Jin,\nNobody can promise that. But people tend to stay where they grow, and this course is part of Hana's growth plan.\nBest regards",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nLet's make her sign a contract to stay for ten years.\nBest regards",
+          "score": 2,
+          "explain_vi": "Mười năm cho 3,5 triệu đồng? Jin cười đến mức rối tóc. 😱",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hello,\nApproved! Hana screamed a little. Then she apologised to the printer. Mr. Bank wrote 'Good investment' on the form. I framed it. Not the form. A copy.\nWarm regards,\nJin",
+      "npcLine_vi": "Chào bạn,\nĐã duyệt! Hana hét lên một chút. Rồi em ấy xin lỗi cái máy in. Ông Bank viết \"Đầu tư tốt\" lên đơn. Tôi đóng khung nó. Không phải tờ đơn. Một bản sao.\nThân mến,\nJin",
+      "end": true
+    }
+  ]
+}

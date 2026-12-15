@@ -1,0 +1,93 @@
+{
+  "id": "s6-d30-stage-fright",
+  "stage": 6,
+  "day": 30,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Encourage a nervous presenter",
+  "title_vi": "Động viên một người sợ thuyết trình",
+  "npc": "hana",
+  "location": "open_space",
+  "vocab": [
+    "stage-fright",
+    "baby-steps",
+    "public-speaking"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hi!! 😳 can I ask something? the demo went ok (I didn't faint!!). but now J-Hope says I could present a whole section at the next all-hands. I have stage fright. like, real stage fright. should I say no?",
+      "npcLine_vi": "chào anh/chị!! 😳 em hỏi một chuyện được không? buổi demo ổn (em không ngất!!). nhưng giờ anh J-Hope nói em có thể trình bày cả một phần ở buổi họp toàn công ty lần tới. em bị sợ sân khấu. sợ thật luôn ấy. em có nên từ chối không?",
+      "guide_vi": "Stage fright = chứng sợ sân khấu, hồi hộp khi nói trước đám đông. Động viên nhưng không ép: khen trước, rồi hỏi điều gì làm người đó sợ nhất.",
+      "choices": [
+        {
+          "text": "first: you did great today, and nobody fainted 🎉 stage fright is totally normal. don't say no yet. what scares you most: the crowd, the questions, or the English?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Khen cụ thể, bình thường hóa nỗi sợ, và hỏi đúng chỗ Hana lo nhất thay vì khuyên chung chung.",
+          "next": "questions"
+        },
+        {
+          "text": "you don't have to decide today. how about presenting at our team demo first, with five people, and then the all-hands?",
+          "score": 22,
+          "explain_vi": "Không ép, và đề xuất một bước đệm nhỏ hơn. Rất tâm lý.",
+          "next": "questions"
+        },
+        {
+          "text": "just say no, it's easier",
+          "score": 8,
+          "explain_vi": "Dễ hơn hôm nay, nhưng Hana sẽ mất một cơ hội phát triển. Hãy động viên trước.",
+          "better": "you did great today 🎉 stage fright is totally normal. don't say no yet. what scares you most?",
+          "next": "questions"
+        },
+        {
+          "text": "stage fright? just imagine everyone in their pyjamas. even Bank 😂",
+          "score": 2,
+          "explain_vi": "Lời khuyên cũ và không giúp gì. Giờ Hana sẽ không bao giờ nhìn thẳng vào Bank được nữa. 🙈",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "npcLine": "the questions 😰 what if Bank throws me a curveball like he did to you?? I'll just stand there. like a loading spinner",
+      "npcLine_vi": "phần hỏi đáp 😰 lỡ anh Bank hỏi em câu hóc búa như đã hỏi anh/chị thì sao?? em sẽ đứng đơ ra. như biểu tượng đang tải",
+      "guide_vi": "Baby steps = từng bước nhỏ. Public speaking = kỹ năng nói trước đám đông. Cho một công cụ cụ thể và một kế hoạch luyện tập nhỏ.",
+      "choices": [
+        {
+          "text": "then let's take baby steps. at the next dry run, I'll ask you three tough questions. and \"good question, let me get back to you\" is a great answer. even CEOs accept it",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Kế hoạch luyện tập từng bước, và một câu \"cứu cánh\" dùng được ngay. Hana có công cụ thật, không chỉ lời động viên.",
+          "next": "end"
+        },
+        {
+          "text": "let's practise questions together next week. and you can always say \"I'll get back to you on that\"",
+          "score": 22,
+          "explain_vi": "Có luyện tập và có câu cứu cánh. Rất thiết thực.",
+          "next": "end"
+        },
+        {
+          "text": "Bank won't ask you anything. probably",
+          "score": 8,
+          "explain_vi": "\"Chắc vậy\" không làm ai bớt lo. Hãy cho Hana cách xử lý nếu bị hỏi.",
+          "better": "let's take baby steps. at the next dry run, I'll ask you three tough questions.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "ok. baby steps 👣 I said yes to J-Hope!! terrified, but the exciting kind. also I made a list of possible curveballs. it's four pages 😅 public speaking, here I come 🎤",
+      "npcLine_vi": "ok. từng bước nhỏ 👣 em đã đồng ý với anh J-Hope rồi!! sợ lắm, nhưng là kiểu sợ háo hức. em còn làm danh sách các câu hỏi hóc búa có thể gặp. dài bốn trang 😅 nói trước đám đông ơi, em đến đây 🎤",
+      "end": true
+    }
+  ]
+}

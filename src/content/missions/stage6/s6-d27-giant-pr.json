@@ -1,0 +1,107 @@
+{
+  "id": "s6-d27-giant-pr",
+  "stage": 6,
+  "day": 27,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "A 3,412-line pull request",
+  "title_vi": "Một pull request dài 3.412 dòng",
+  "npc": "jungkook",
+  "location": "open_space",
+  "vocab": [
+    "bite-sized",
+    "break-down",
+    "atomic-commit"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey boss 😇 can you review my PR today? it's the offline sync test. 3,412 lines. 61 files. one commit called 'stuff' 🙈",
+      "npcLine_vi": "chào sếp 😇 hôm nay review PR giúp em được không? là phần thử nghiệm đồng bộ offline. 3.412 dòng. 61 file. một commit tên là \"stuff\" 🙈",
+      "guide_vi": "Bite-sized = nhỏ gọn, vừa miếng. Break down = chia nhỏ. PR quá lớn thì không ai review kỹ được; đề nghị chia nhỏ một cách thân thiện.",
+      "choices": [
+        {
+          "text": "haha i love the energy, but nobody can review 3,412 lines well. could you break it down into bite-sized PRs? one for the database, one for sync, one for the UI",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thân thiện, nêu lý do, và gợi ý cách chia cụ thể. Jungkook không thấy bị chê.",
+          "next": "split"
+        },
+        {
+          "text": "sure, but let's do it together: 30 minutes on a call, you walk me through it, and we decide how to split it",
+          "score": 22,
+          "explain_vi": "Cùng ngồi chia nhỏ: vừa review được, vừa dạy cách làm. Rất mentor.",
+          "next": "split"
+        },
+        {
+          "text": "LGTM 👍",
+          "score": 8,
+          "explain_vi": "Duyệt 3.412 dòng trong 9 giây. Review kiểu này còn nguy hiểm hơn không review.",
+          "better": "nobody can review 3,412 lines well. could you break it down into bite-sized PRs?",
+          "next": "lgtm"
+        },
+        {
+          "text": "i'll review it after the pilot. in April",
+          "score": 2,
+          "explain_vi": "Jungkook sẽ có thêm 6.000 dòng nữa vào tháng Tư. 😱",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "lgtm",
+      "npcLine": "wait, you approved 3,412 lines in 9 seconds? 😳 Daniel saw it. he's typing. he's been typing for a while",
+      "npcLine_vi": "khoan, sếp duyệt 3.412 dòng trong 9 giây á? 😳 Daniel thấy rồi. anh ấy đang gõ. gõ lâu lắm rồi",
+      "choices": [
+        {
+          "text": "ok, that was wrong of me 😅 i'm removing my approval. let's break it into bite-sized PRs and i'll review each one properly today",
+          "score": 25,
+          "explain_vi": "Nhận sai nhanh, sửa ngay. Daniel ngừng gõ. Tạm thời.",
+          "next": "split"
+        },
+        {
+          "text": "it's just a test, it doesn't matter",
+          "score": 10,
+          "explain_vi": "Code \"thử nghiệm\" hay sống mãi trong production. Hãy review đàng hoàng.",
+          "better": "that was wrong of me. let's break it into bite-sized PRs and i'll review each one properly",
+          "next": "split"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "npcLine": "ok fair 😅 split into 3 PRs. but the commits are still 'stuff', 'more stuff' and 'fix stuff'. is that... a problem?",
+      "npcLine_vi": "ok hợp lý 😅 đã chia thành 3 PR. nhưng các commit vẫn là \"stuff\", \"more stuff\" và \"fix stuff\". như vậy... có sao không?",
+      "guide_vi": "Atomic commit = mỗi commit chỉ chứa một thay đổi trọn vẹn, có thông điệp nói rõ làm gì và vì sao.",
+      "choices": [
+        {
+          "text": "a small one 😄 try atomic commits: one change per commit, with a message that says why. future you will thank you at 2 a.m.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Góp ý nhẹ nhàng, giải thích lợi ích bằng tình huống thật (gỡ lỗi lúc 2 giờ sáng).",
+          "next": "end"
+        },
+        {
+          "text": "it's fine, nobody reads commit messages",
+          "score": 10,
+          "explain_vi": "Bạn sẽ đọc chúng. Lúc 2 giờ sáng. Khi đang tìm lỗi. 😴",
+          "better": "try atomic commits: one change per commit, with a message that says why",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "renamed them 😤 'add sync table', 'retry failed uploads', 'show offline banner'. Daniel sent a 🙏. that's twice this month. he must be sick",
+      "npcLine_vi": "đổi tên rồi 😤 \"add sync table\", \"retry failed uploads\", \"show offline banner\". Daniel gửi một 🙏. hai lần trong tháng này rồi. chắc anh ấy ốm",
+      "end": true
+    }
+  ]
+}

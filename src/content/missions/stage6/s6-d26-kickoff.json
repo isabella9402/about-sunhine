@@ -1,0 +1,268 @@
+{
+  "id": "s6-d26-kickoff",
+  "stage": 6,
+  "day": 26,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Run the project kickoff",
+  "title_vi": "Dẫn dắt buổi kickoff dự án",
+  "npc": "mara",
+  "location": "meeting_room",
+  "vocab": [
+    "north-star",
+    "definition-of-done",
+    "risk-register",
+    "accountable"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Quick one before we start: I have twelve quick ones. 📋 J-Hope says you're leading this, so: our 40 branch managers need a mobile app to approve orders and see reports, even with bad Wi-Fi. What's the goal of this project, in one sentence?",
+      "npcLine_vi": "Hỏi nhanh trước khi bắt đầu: tôi có mười hai câu hỏi nhanh. 📋 J-Hope nói bạn dẫn dắt dự án này, vậy thì: 40 quản lý chi nhánh của chúng tôi cần một app điện thoại để duyệt đơn hàng và xem báo cáo, kể cả khi Wi-Fi yếu. Mục tiêu của dự án là gì, trong một câu?",
+      "guide_vi": "North star = \"sao Bắc Đẩu\", mục tiêu dẫn đường mà mọi quyết định đều hướng về. Mục tiêu tốt: ai, làm được gì, đo bằng gì, khi nào. Hỏi lại nỗi đau của người dùng trước cũng là một cách mở đầu rất hay.",
+      "choices": [
+        {
+          "text": "Here's our north star: by the end of March, managers at five pilot branches approve orders on their phones in under a minute, even offline.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Một câu có người dùng, hành động, con số và thời hạn. Mara chép ngay vào sổ.",
+          "next": "success"
+        },
+        {
+          "text": "Before I write the goal: what do managers struggle with most today? I'd like the goal to fix their biggest pain, not ours.",
+          "score": 22,
+          "explain_vi": "Bắt đầu từ vấn đề của người dùng, không phải từ tính năng. Mara gật đầu rất mạnh.",
+          "next": "users"
+        },
+        {
+          "text": "To build a really good app. With many features.",
+          "score": 8,
+          "explain_vi": "\"Nhiều tính năng\" không phải là mục tiêu, và không đo được. Thành công trông như thế nào?",
+          "better": "By the end of March, managers at five pilot branches approve orders on their phones in under a minute, even offline.",
+          "next": "vague"
+        },
+        {
+          "text": "Goal: finish before Bank remembers he asked for it by Friday.",
+          "score": 2,
+          "explain_vi": "Bank nhớ hết. Bank có Copter. Copter ghi lại mọi thứ. 📒",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "users",
+      "npcLine": "Ooh, good question. Honestly? Approvals. Managers wait until they're back at their laptop, so orders sit for hours. One manager approves everything at 11 p.m. in his pyjamas. He sent a photo. I didn't ask for the photo.",
+      "npcLine_vi": "Ồ, câu hỏi hay. Thật lòng à? Khâu duyệt đơn. Quản lý phải đợi về tới laptop, nên đơn hàng nằm chờ hàng tiếng. Có một anh quản lý duyệt mọi thứ lúc 11 giờ đêm, mặc đồ ngủ. Anh ấy còn gửi ảnh. Tôi đâu có xin ảnh.",
+      "choices": [
+        {
+          "text": "Then that's our north star: by the end of March, pilot managers approve orders on their phones in under a minute. No laptop, and ideally no pyjama photos.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Biến nỗi đau thật thành mục tiêu đo được, kèm một câu đùa đúng lúc. Mara cười to.",
+          "next": "success"
+        },
+        {
+          "text": "Okay, so the app is about approvals.",
+          "score": 10,
+          "explain_vi": "Đúng hướng, nhưng chưa thành mục tiêu: cần con số và thời hạn.",
+          "better": "By the end of March, pilot managers approve orders on their phones in under a minute.",
+          "next": "success"
+        }
+      ]
+    },
+    {
+      "id": "vague",
+      "npcLine": "'Many features.' J-Hope just wrote 'many features' on the whiteboard and drew a question mark the size of a durian. What does success look like, exactly?",
+      "npcLine_vi": "\"Nhiều tính năng.\" J-Hope vừa viết \"nhiều tính năng\" lên bảng và vẽ một dấu hỏi to bằng quả sầu riêng. Chính xác thì thành công trông như thế nào?",
+      "choices": [
+        {
+          "text": "Fair. Success means managers at five pilot branches approve orders on their phones in under a minute by the end of March, even offline.",
+          "score": 25,
+          "explain_vi": "Lần này đo được: ai, làm gì, nhanh đến đâu, khi nào. J-Hope xóa quả sầu riêng.",
+          "next": "success"
+        },
+        {
+          "text": "Success means the app works and people like it.",
+          "score": 10,
+          "explain_vi": "Vẫn chưa đo được. \"Thích\" là bao nhiêu? \"Chạy được\" là thế nào?",
+          "better": "Success means pilot managers approve orders on their phones in under a minute by the end of March.",
+          "next": "success"
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "npcLine": "I like it! 😍 But my CEO will ask: 'When is it done?' Your developers say 'done' means 'it works on my phone'. Mine says 'done' means 'my mother can use it'. Who's right?",
+      "npcLine_vi": "Tôi thích! 😍 Nhưng CEO của tôi sẽ hỏi: \"Khi nào thì xong?\" Lập trình viên của bạn nói \"xong\" nghĩa là \"chạy được trên điện thoại của tôi\". Sếp tôi nói \"xong\" nghĩa là \"mẹ tôi dùng được\". Ai đúng?",
+      "guide_vi": "Definition of done = định nghĩa \"hoàn thành\" mà cả hai bên cùng thống nhất. Nên cụ thể và kiểm tra được.",
+      "choices": [
+        {
+          "text": "Neither yet, so let's agree on a definition of done: tested on old Android phones, works offline, and a real manager approves an order without help.",
+          "score": 25,
+          "rep": {
+            "client": 1,
+            "team": 1
+          },
+          "explain_vi": "Ba tiêu chí cụ thể, kiểm tra được. Không ai còn cãi nhau về chữ \"xong\" nữa.",
+          "next": "risks"
+        },
+        {
+          "text": "Both, honestly. Could we write a shared definition of done today, with your team? Then nobody argues about 'done' in week nine.",
+          "score": 22,
+          "explain_vi": "Mời khách cùng định nghĩa: họ sẽ cam kết với nó. Rất khéo.",
+          "next": "risks"
+        },
+        {
+          "text": "Mine. If it works, it's done.",
+          "score": 8,
+          "explain_vi": "\"Chạy được\" trên máy ai? Với Wi-Fi nào? Hãy thống nhất tiêu chí cụ thể.",
+          "better": "Let's agree on a definition of done: tested on old Android phones, works offline, and a real manager approves an order without help.",
+          "next": "risks"
+        },
+        {
+          "text": "Your CEO's mother is now our QA team.",
+          "score": 3,
+          "explain_vi": "Bà ấy rất giỏi tìm lỗi, nhưng không có trong hợp đồng. 👵",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "npcLine": "Deal. 🤝 Now J-Hope, in his serious voice, which sounds exactly like his normal voice: 'What could kill this project?' Mara adds: 'Please don't say me.'",
+      "npcLine_vi": "Thống nhất. 🤝 Giờ J-Hope, bằng giọng nghiêm túc, nghe y hệt giọng bình thường: \"Điều gì có thể giết chết dự án này?\" Mara thêm: \"Làm ơn đừng nói là tôi.\"",
+      "guide_vi": "Risk register = sổ theo dõi rủi ro: mỗi rủi ro có mức độ, người phụ trách và cách giảm thiểu. Kể ra rủi ro thật, đừng nói \"không có rủi ro\".",
+      "choices": [
+        {
+          "text": "Three big risks: offline sync is new for us, your order system is old, and app store review can take a week. I'll keep a risk register with an owner for each.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ba rủi ro cụ thể, thật thà, và có công cụ theo dõi. Mara thấy yên tâm vì bạn dám nói thẳng.",
+          "next": "twist"
+        },
+        {
+          "text": "Let's do it together. Everyone writes their top risk on a sticky note, and I'll turn them into a risk register with owners after the meeting.",
+          "score": 22,
+          "explain_vi": "Huy động cả phòng: người làm việc hằng ngày thường thấy rủi ro rõ nhất.",
+          "next": "twist"
+        },
+        {
+          "text": "No risks. We're very experienced.",
+          "score": 8,
+          "explain_vi": "Dự án nào cũng có rủi ro. Nói \"không có\" chỉ làm khách lo hơn.",
+          "better": "Three big risks: offline sync is new for us, your order system is old, and app store review can take a week.",
+          "next": "twist"
+        },
+        {
+          "text": "The biggest risk is the coffee machine. It broke twice this month.",
+          "score": 2,
+          "explain_vi": "Đúng là nguy hiểm thật. Nhưng Mara cần rủi ro của dự án, không phải của phòng pantry. ☕",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Plot twist 🎢: Mara reads a message and goes pale. 'My CEO wants the app in Vietnamese and English. And Thai. We're opening in Bangkok.' J-Hope stops smiling for the first time this year.",
+      "npcLine_vi": "Tình tiết bất ngờ 🎢: Mara đọc một tin nhắn và tái mặt. \"CEO của tôi muốn app có tiếng Việt và tiếng Anh. Và tiếng Thái. Chúng tôi sắp mở ở Bangkok.\" J-Hope ngừng cười lần đầu tiên trong năm nay.",
+      "guide_vi": "Thay đổi lớn ngay buổi kickoff: đừng hứa ngay \"được\". Hỏi mốc thời gian thật, hoặc đề xuất chia giai đoạn (phase) để giữ được mục tiêu chính.",
+      "choices": [
+        {
+          "text": "Good to know now. We'll build the app ready for many languages from day one, but launch the pilot in Vietnamese and English. Thai comes in phase two.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Không từ chối, không ôm hết: chuẩn bị kỹ thuật từ đầu, nhưng chia giai đoạn. Pilot vẫn an toàn.",
+          "next": "roles"
+        },
+        {
+          "text": "Thanks for the heads-up. When does the Bangkok branch open? If it's after March, Thai can be phase two without hurting the pilot.",
+          "score": 22,
+          "explain_vi": "Hỏi mốc thời gian thật trước khi quyết định. Có khi vấn đề nhỏ hơn mình tưởng.",
+          "next": "when"
+        },
+        {
+          "text": "Sure, three languages, same deadline.",
+          "score": 8,
+          "explain_vi": "Thêm một ngôn ngữ mà không đổi gì khác: pilot sẽ trễ. Hãy chia giai đoạn.",
+          "better": "We'll build it ready for many languages from day one, but launch the pilot in Vietnamese and English. Thai comes in phase two.",
+          "next": "roles"
+        },
+        {
+          "text": "Can Bangkok open next year instead?",
+          "score": 2,
+          "explain_vi": "Bạn vừa đề nghị khách dời cả một chi nhánh vì app. Mara chớp mắt ba lần. 😶",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "npcLine": "Mara checks. 'June.' Then she smiles. 'So March is still just Vietnamese and English?' J-Hope starts breathing again.",
+      "npcLine_vi": "Mara kiểm tra. \"Tháng Sáu.\" Rồi cô ấy mỉm cười. \"Vậy tháng Ba vẫn chỉ tiếng Việt và tiếng Anh nhỉ?\" J-Hope bắt đầu thở lại.",
+      "choices": [
+        {
+          "text": "Exactly. We'll build it ready for many languages from day one, launch the pilot in two, and add Thai in phase two, before June.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Chốt rõ ràng, có kế hoạch cho cả hai giai đoạn. Mara đánh dấu tick vào câu hỏi số mười một.",
+          "next": "roles"
+        },
+        {
+          "text": "Yes. Thai later.",
+          "score": 10,
+          "explain_vi": "Đúng ý, nhưng hơi cụt. Nói rõ \"later\" là khi nào và bạn chuẩn bị gì từ bây giờ.",
+          "better": "Exactly. We'll launch the pilot in two languages and add Thai in phase two, before June.",
+          "next": "roles"
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "npcLine": "Last item on my twelve-item list. Item twelve. Who do I call when something goes wrong? Last project, I called five people and they all said 'not me'.",
+      "npcLine_vi": "Mục cuối trong danh sách mười hai mục của tôi. Mục mười hai. Khi có sự cố thì tôi gọi ai? Dự án trước, tôi gọi năm người và ai cũng nói \"không phải tôi\".",
+      "guide_vi": "Accountable = chịu trách nhiệm cuối cùng. Mỗi việc chỉ có một người accountable. Tech Lead thường nhận phần chịu trách nhiệm giao hàng, rồi phân công rõ ai phụ trách gì.",
+      "choices": [
+        {
+          "text": "Me. I'm accountable for delivery. Jungkook owns the backend, Jimin the app, V testing, and Daniel releases. Call me first, and I'll pull in the right person.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Nhận trách nhiệm về mình, phân vai rõ ràng, một đầu mối duy nhất. Đúng điều Mara cần nghe.",
+          "next": "end"
+        },
+        {
+          "text": "The whole team. We're all responsible.",
+          "score": 10,
+          "explain_vi": "Nghe đẹp, nhưng \"cả team\" nghĩa là lại gọi năm người. Cần một người chịu trách nhiệm.",
+          "better": "Me. I'm accountable for delivery. Call me first, and I'll pull in the right person.",
+          "next": "end"
+        },
+        {
+          "text": "Call J-Hope. Hope is his strategy.",
+          "score": 2,
+          "explain_vi": "J-Hope vừa giao dự án cho bạn sáng nay. Anh ấy lắc đầu, rất tích cực. 🙅",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Twelve out of twelve! 🎉 Goal, done, risks, roles. Mara is taking a photo of the whiteboard. J-Hope whispers: 'That's the best kickoff I've seen. Don't tell the old Tech Lead.' He is the old Tech Lead.",
+      "npcLine_vi": "Mười hai trên mười hai! 🎉 Mục tiêu, định nghĩa hoàn thành, rủi ro, vai trò. Mara đang chụp ảnh bảng trắng. J-Hope thì thầm: \"Buổi kickoff hay nhất tôi từng xem. Đừng nói với Tech Lead cũ nhé.\" Anh ấy chính là Tech Lead cũ.",
+      "end": true
+    }
+  ]
+}

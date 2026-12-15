@@ -1,0 +1,117 @@
+{
+  "id": "s6-d30-roadmap-caveat",
+  "stage": 6,
+  "day": 30,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Loved the showcase! Can I share your slides?",
+  "title": "Share the roadmap without over-promising",
+  "title_vi": "Chia sẻ lộ trình mà không hứa quá đà",
+  "npc": "mara",
+  "location": "open_space",
+  "requires": [
+    "s6-d30-team-presentation"
+  ],
+  "vocab": [
+    "caveat",
+    "commitment",
+    "set-in-stone"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nGreat presentation this morning! My VP watched Jin's video (Jin sent it to everyone). Quick one: can I share your slides with my leadership team? Especially the roadmap slide that says \"Wallets: next sprint\". They love a date.\nMara",
+      "npcLine_vi": "Chào anh/chị,\nBuổi trình bày sáng nay tuyệt lắm! VP của tôi đã xem video của Jin (Jin gửi cho tất cả mọi người). Hỏi nhanh: tôi chia sẻ slide của anh/chị cho ban lãnh đạo bên tôi được không? Nhất là slide lộ trình ghi \"Ví điện tử: sprint sau\". Họ rất thích ngày cụ thể.\nMara",
+      "guide_vi": "Caveat = lời lưu ý, điều kiện kèm theo. Commitment = cam kết. Khi lộ trình được chia sẻ ra ngoài, nói rõ đâu là cam kết, đâu chỉ là mục tiêu.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nThank you, I'm happy to share! One caveat: the roadmap is our current plan, not a commitment. Wallets are our target for next sprint, and I'll confirm on Monday after testing.\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Vui vẻ chia sẻ, nhưng đặt lời lưu ý ngay từ đầu: mục tiêu khác cam kết, và có ngày xác nhận.",
+          "next": "stone"
+        },
+        {
+          "text": "Hi Mara,\nOf course. Before you share it, could I add a small note to the roadmap slide, so nobody reads the dates as promises?\nBest regards",
+          "score": 22,
+          "explain_vi": "Chủ động sửa slide trước khi nó rời khỏi tay mình. Cẩn thận và chuyên nghiệp.",
+          "next": "stone"
+        },
+        {
+          "text": "Hi Mara,\nSure, share everything. It's all fine.\nBest regards",
+          "score": 8,
+          "explain_vi": "Slide lộ trình đi ra ngoài mà không có lời lưu ý, ngày dự kiến sẽ bị đọc thành lời hứa.",
+          "better": "Hi Mara,\nHappy to share! One caveat: the roadmap is our current plan, not a commitment.\nBest regards",
+          "next": "vp"
+        },
+        {
+          "text": "Hi Mara,\nNo. The slides are top secret. Even I haven't seen them.\nBest regards",
+          "score": 2,
+          "explain_vi": "Bạn vừa trình bày chúng trước cả công ty, và Jin đã gửi video cho mọi người. 🙃",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "vp",
+      "npcLine": "Hi,\nThanks! Already sent. My VP replied in three minutes: \"Great, so wallets are confirmed for the 15th?\" ...Are they?\nMara",
+      "npcLine_vi": "Chào anh/chị,\nCảm ơn! Gửi rồi. VP của tôi trả lời sau ba phút: \"Tuyệt, vậy ví điện tử được xác nhận vào ngày 15 phải không?\" ...Có phải không?\nMara",
+      "choices": [
+        {
+          "text": "Hi Mara,\nSorry, my mistake: I should have added a caveat. The 15th is our target, not a commitment. I'll confirm on Monday after testing. Could you pass that on?\nBest regards",
+          "score": 25,
+          "explain_vi": "Nhận lỗi nhanh, sửa thông tin ngay, và nhờ Mara chuyển lời. Càng sửa sớm càng đỡ rắc rối.",
+          "next": "stone"
+        },
+        {
+          "text": "Hi Mara,\nUm, more or less. Probably.\nBest regards",
+          "score": 10,
+          "explain_vi": "\"Đại khái\" sẽ được VP hiểu là \"có\". Hãy nói rõ đó là mục tiêu, không phải cam kết.",
+          "better": "Hi Mara,\nThe 15th is our target, not a commitment. I'll confirm on Monday after testing.\nBest regards",
+          "next": "stone"
+        }
+      ]
+    },
+    {
+      "id": "stone",
+      "npcLine": "Hi,\nMakes sense. Honestly, I prefer it. My last vendor said everything was set in stone, and then the stone moved. A lot.\nOne more thing: could you put the caveat on the slide itself? People screenshot things.\nMara",
+      "npcLine_vi": "Chào anh/chị,\nHợp lý. Nói thật, tôi thích như vậy hơn. Nhà cung cấp trước của tôi nói mọi thứ đều đã chốt cứng, rồi tảng đá đó dịch chuyển. Rất nhiều.\nThêm một việc: anh/chị ghi lời lưu ý ngay trên slide được không? Người ta hay chụp màn hình lắm.\nMara",
+      "guide_vi": "Set in stone = đã chốt cứng, không thể thay đổi. Lời lưu ý nên nằm ngay trên tài liệu, vì tài liệu thường bị chia sẻ mà không kèm email.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nGood idea. I'll add a line to the slide: \"Targets, not commitments. Confirmed dates are marked.\" You'll have the new version within the hour.\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Đồng ý, viết sẵn câu lưu ý rõ ràng, và hẹn thời gian cụ thể.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nSure, I'll add a short note to that slide today and send you the new version.\nBest regards",
+          "score": 22,
+          "explain_vi": "Đồng ý và có hành động. Thêm câu lưu ý cụ thể thì càng tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nPeople should read the email, not screenshot the slides.\nBest regards",
+          "score": 8,
+          "explain_vi": "Đúng về lý thuyết, nhưng người ta vẫn sẽ chụp màn hình. Sửa slide tốn có hai phút.",
+          "better": "Hi Mara,\nGood idea. I'll add a line to the slide: \"Targets, not commitments.\"\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nPerfect. My VP now says \"targets, not commitments\" in every meeting. He thinks he invented it. Let's let him have this one. 😄\nSee you at the party tonight? I heard there's lẩu.\nMara",
+      "npcLine_vi": "Chào anh/chị,\nHoàn hảo. Giờ VP của tôi họp nào cũng nói \"mục tiêu, không phải cam kết\". Ông ấy nghĩ mình nghĩ ra câu đó. Cứ để ông ấy nhận đi. 😄\nTối nay gặp ở bữa tiệc nhé? Nghe nói có lẩu.\nMara",
+      "end": true
+    }
+  ]
+}

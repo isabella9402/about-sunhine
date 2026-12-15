@@ -1,0 +1,140 @@
+{
+  "id": "s6-d30-celebration",
+  "stage": 6,
+  "day": 30,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Plan the team party with Copter",
+  "title_vi": "Lên kế hoạch tiệc team cùng Copter",
+  "npc": "copter",
+  "location": "ceo_office",
+  "vocab": [
+    "headcount",
+    "rsvp",
+    "chip-in"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Copter, holding three clipboards: \"Mr. Bank has approved a team party tonight. 'Approved' is a strong word. He said 'Fine.' I need a headcount by four o'clock and a venue. You're the most organised person here after me. Help?\"",
+      "npcLine_vi": "Copter ôm ba tấm bìa kẹp hồ sơ: \"Anh Bank đã duyệt một buổi tiệc team tối nay. 'Duyệt' là từ hơi mạnh. Anh ấy nói 'Được.' Em cần số người tham gia trước bốn giờ và một địa điểm. Anh/chị là người ngăn nắp nhất ở đây, sau em. Giúp em nhé?\"",
+      "guide_vi": "Headcount = số người tham gia. Lên kế hoạch tiệc: hỏi số người, ngân sách, chế độ ăn uống đặc biệt.",
+      "choices": [
+        {
+          "text": "Happy to help! Let's send a quick poll for the headcount and ask about dietary needs. What's the budget, so I can suggest a few places?",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nhận lời vui vẻ và hỏi đủ ba thứ cần biết: số người, ăn uống, ngân sách. Copter gật đầu tán thưởng.",
+          "next": "budget"
+        },
+        {
+          "text": "Sure! How about a lẩu place near the office? Everyone shares one big pot, and there's always a vegetarian broth.",
+          "score": 22,
+          "explain_vi": "Gợi ý cụ thể, hợp với cả team và để ý tới người ăn chay. Lẩu luôn là câu trả lời đúng.",
+          "next": "budget"
+        },
+        {
+          "text": "Let's just go to a bar and see who turns up.",
+          "score": 8,
+          "explain_vi": "Không có số người thì không đặt chỗ được, và không phải ai cũng muốn ra quán bar. Hãy hỏi số người trước.",
+          "better": "Let's send a quick poll for the headcount and ask about dietary needs. What's the budget?",
+          "next": "budget"
+        },
+        {
+          "text": "I'll plan it if Mr. Bank pays for karaoke until 3 a.m.",
+          "score": 2,
+          "explain_vi": "Copter đã ghi lại nguyên văn và sẽ chuyển cho Bank. Kèm giờ. 🎤",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "npcLine": "\"Budget: Mr. Bank said, and I quote, 'reasonable.' Then he looked at the ceiling for a long time.\" Copter checks a clipboard. \"Twelve RSVPs so far. Jungkook RSVP'd four times. Either he's excited, or he's sitting on his phone.\"",
+      "npcLine_vi": "\"Ngân sách: anh Bank nói, em trích nguyên văn, 'hợp lý'. Rồi anh ấy nhìn lên trần nhà rất lâu.\" Copter xem một tấm bìa kẹp. \"Đến giờ có mười hai người xác nhận. Jungkook xác nhận bốn lần. Hoặc cậu ấy rất háo hức, hoặc cậu ấy đang ngồi đè lên điện thoại.\"",
+      "guide_vi": "RSVP = xác nhận tham dự. Chip in = góp (tiền, công sức) cùng nhau.",
+      "choices": [
+        {
+          "text": "Let's book a lẩu place for fifteen, to leave a little buffer. If the budget's tight, the leads can chip in for drinks. I'll ask J-Hope.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đặt chỗ có dư một chút, có phương án khi ngân sách eo hẹp, và tự nhận việc hỏi J-Hope. Rất thực tế.",
+          "next": "plan"
+        },
+        {
+          "text": "Could we ask Mr. Bank for an actual number? 'Reasonable' means different things to different people.",
+          "score": 22,
+          "explain_vi": "Hỏi con số cụ thể thay vì đoán. Copter thở phào, vì chính em ấy cũng không dám hỏi.",
+          "next": "plan"
+        },
+        {
+          "text": "😉 And is Mr. Bank bringing a plus-one tonight, Copter?",
+          "score": 0,
+          "explain_vi": "Ồ... Bạn vừa hỏi trợ lý riêng của CEO về \"người đi cùng\" của CEO. Copter đánh rơi một tấm bìa kẹp. 😳",
+          "next": "flirt"
+        }
+      ]
+    },
+    {
+      "id": "flirt",
+      "npcLine": "Copter freezes. \"I... cannot lie. So I will say nothing at all.\" A long pause. \"...He has asked me which shirt to wear. Twice. That is all the information I am able to share.\" He goes slightly pink and writes STOP SMILING on clipboard number two.",
+      "npcLine_vi": "Copter đứng hình. \"Em... không biết nói dối. Nên em sẽ không nói gì cả.\" Im lặng thật lâu. \"...Anh ấy đã hỏi em nên mặc áo nào. Hai lần. Đó là tất cả thông tin em được phép chia sẻ.\" Copter hơi đỏ mặt và viết DỪNG CƯỜI LẠI lên tấm bìa kẹp số hai.",
+      "guide_vi": "Quay lại công việc thật khéo: một câu nhẹ nhàng, rồi tiếp tục kế hoạch.",
+      "choices": [
+        {
+          "text": "Understood. No further questions! 🤐 Let's book a lẩu place for fifteen, with a little buffer, and the leads can chip in for drinks.",
+          "score": 25,
+          "explain_vi": "Rút lui đúng lúc, giữ thể diện cho Copter, và đưa cuộc nói chuyện quay lại kế hoạch.",
+          "next": "plan"
+        },
+        {
+          "text": "The blue one. Tell him the blue one.",
+          "score": 10,
+          "explain_vi": "Lời khuyên thời trang rất có tâm, nhưng buổi tiệc vẫn chưa có chỗ. Quay lại kế hoạch nhé.",
+          "better": "Understood. No further questions! Let's book a lẩu place for fifteen, with a little buffer.",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "\"Lẩu for fifteen, 7 p.m., ten minutes away. Booked.\" Copter crosses out one clipboard. \"Final question. Mr. Bank wants to give a short speech. He has written... eleven pages. How do I tell him, honestly?\"",
+      "npcLine_vi": "\"Lẩu cho mười lăm người, 7 giờ tối, cách mười phút. Đã đặt.\" Copter gạch xong một tấm bìa kẹp. \"Câu hỏi cuối. Anh Bank muốn phát biểu ngắn. Anh ấy đã viết... mười một trang. Em nói với anh ấy thế nào cho thật lòng?\"",
+      "guide_vi": "Góp ý cho sếp một cách trung thực mà vẫn tế nhị: nói điều mọi người thích, rồi gợi ý cách thu gọn.",
+      "choices": [
+        {
+          "text": "Tell him the team would love a speech, and the best toasts are under two minutes. Maybe he could pick his favourite page? Honest and kind.",
+          "score": 25,
+          "explain_vi": "Trung thực, tế nhị, và cho Bank một lựa chọn dễ chấp nhận. Copter có thể nói câu này mà không phải nói dối.",
+          "next": "end"
+        },
+        {
+          "text": "Could he send the eleven pages as an email, and say one sentence at the party? Everyone wins.",
+          "score": 22,
+          "explain_vi": "Giải pháp khéo: Bank không mất bài viết, bữa lẩu không bị nguội.",
+          "next": "end"
+        },
+        {
+          "text": "Tell him nobody wants a speech.",
+          "score": 8,
+          "explain_vi": "Thật, nhưng phũ. Và Copter sẽ phải chuyển lời nguyên văn. Có cách nói tử tế hơn.",
+          "better": "Tell him the team would love a speech, and the best toasts are under two minutes.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Copter, relieved: \"Favourite page. He'll choose page seven. It's about cookies.\" He stacks the clipboards. \"Thank you. Also, I've added you to the list of people allowed near the jar. It's a very short list. It just got slightly longer.\" 🍲🍪",
+      "npcLine_vi": "Copter thở phào: \"Trang yêu thích. Anh ấy sẽ chọn trang bảy. Trang đó về bánh quy.\" Copter xếp gọn các tấm bìa kẹp. \"Cảm ơn anh/chị. Còn nữa, em đã thêm anh/chị vào danh sách những người được lại gần hũ bánh. Danh sách rất ngắn. Vừa dài thêm một chút.\" 🍲🍪",
+      "end": true
+    }
+  ]
+}

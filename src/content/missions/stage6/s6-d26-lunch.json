@@ -1,0 +1,130 @@
+{
+  "id": "s6-d26-lunch",
+  "stage": 6,
+  "day": 26,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Team lunch with the new boss",
+  "title_vi": "Bữa trưa cùng team với vai trò sếp mới",
+  "npc": "v",
+  "location": "open_space",
+  "requires": [
+    "s6-d26-kickoff"
+  ],
+  "vocab": [
+    "break-the-ice",
+    "my-treat",
+    "team-bonding"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Team lunch! 🍜 Jungkook and I voted for bún chả at the place by the parking lot. Hana is coming, and she's nervous. It's her first lunch with 'the boss'. That's you now. Any ideas to break the ice?",
+      "npcLine_vi": "Ăn trưa cả team! 🍜 Jungkook và tôi bầu đi ăn bún chả ở quán cạnh bãi gửi xe. Hana cũng đi, và em ấy đang hồi hộp. Bữa trưa đầu tiên với \"sếp\". Sếp là bạn đấy. Có ý gì để phá băng không?",
+      "guide_vi": "Break the ice = phá băng, làm không khí bớt ngại. Sếp mới nên tự kể chuyện vui của mình trước và tránh nói chuyện công việc.",
+      "choices": [
+        {
+          "text": "Easy: no work talk for the first ten minutes. Everyone shares the worst bug they ever shipped. I'll go first. Mine took down a payment page for an hour.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tự kể lỗi của mình trước: sếp mà cũng từng sai, mọi người thấy thoải mái ngay.",
+          "next": "order"
+        },
+        {
+          "text": "Let's ask Hana to choose the restaurant next time. Then it's her lunch too, not just 'the boss's lunch'.",
+          "score": 22,
+          "explain_vi": "Cho người mới quyền chọn: một cách tinh tế để họ thấy mình thuộc về team.",
+          "next": "order"
+        },
+        {
+          "text": "Let's do a quick status update over lunch. Very efficient.",
+          "score": 8,
+          "explain_vi": "Hiệu quả, nhưng bún chả không phải phòng họp. Hana sẽ càng căng thẳng.",
+          "better": "No work talk for the first ten minutes. Everyone shares the worst bug they ever shipped. I'll go first.",
+          "next": "order"
+        },
+        {
+          "text": "Let's skip lunch and order bánh mì to our desks. Leadership means saving time.",
+          "score": 2,
+          "explain_vi": "V nhìn bạn như nhìn một con bug mới. Và bắt đầu nghĩ tên cho nó. 🐛",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "npcLine": "Bún chả for five, with extra nem. Hana is laughing at Jungkook's story: he deleted his own database in 2022. 😄 Then the bill arrives. Everyone looks at the new Tech Lead.",
+      "npcLine_vi": "Bún chả cho năm người, thêm nem. Hana đang cười câu chuyện của Jungkook: cậu ấy từng xóa nhầm database của chính mình năm 2022. 😄 Rồi hóa đơn tới. Cả bàn nhìn Tech Lead mới.",
+      "guide_vi": "My treat = để tôi mời. Mời bữa đầu tiên với vai trò mới là cử chỉ đẹp. Đề xuất ngân sách gắn kết team (team-bonding) cũng là một cách hay.",
+      "choices": [
+        {
+          "text": "This one's my treat. First lunch as your Tech Lead. Next time, Jungkook pays, because he deleted a database.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Mời một cách tự nhiên, kèm câu đùa nhẹ. Jungkook giả vờ phản đối, nhưng cười toe.",
+          "next": "hana"
+        },
+        {
+          "text": "Shall we split it today? And next month, I'll ask Jin for a team-bonding budget, so the company buys lunch.",
+          "score": 22,
+          "explain_vi": "Thực tế và công bằng, lại có kế hoạch dài hạn. Cả bàn vỗ tay vì chữ \"budget\".",
+          "next": "hana"
+        },
+        {
+          "text": "Oh, I left my wallet at the office.",
+          "score": 8,
+          "explain_vi": "Câu kinh điển. Không ai tin. V đặt tên cho nó là \"Wallet-gate\".",
+          "better": "This one's my treat. First lunch as your Tech Lead.",
+          "next": "hana"
+        },
+        {
+          "text": "Let's send the bill to Bank. He loves numbers.",
+          "score": 2,
+          "explain_vi": "Bank thích con số. Không thích con số trên hóa đơn của người khác. 🧾",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "hana",
+      "npcLine": "Back at the office, Hana whispers: 'Can I ask you something? Is it okay if I still ask a lot of questions? Now that you're the boss?' Jungkook pretends not to listen. Badly.",
+      "npcLine_vi": "Về đến văn phòng, Hana thì thầm: \"Em hỏi một chuyện được không? Em vẫn hỏi nhiều được chứ? Giờ anh/chị là sếp rồi mà?\" Jungkook giả vờ không nghe. Giả vờ rất dở.",
+      "choices": [
+        {
+          "text": "Of course! Questions are how you grow, and that doesn't change. Let's book a one-on-one tomorrow, so you have a time just for questions.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trấn an và biến lời hứa thành hành động cụ thể: một buổi 1-1. Hana mở lịch ngay.",
+          "next": "end"
+        },
+        {
+          "text": "Sure, but maybe fewer questions now.",
+          "score": 10,
+          "explain_vi": "Câu này khiến người mới ngại hỏi, và họ sẽ âm thầm mắc lỗi. Hãy khuyến khích họ.",
+          "better": "Of course! Questions are how you grow. Let's book a one-on-one tomorrow, just for questions.",
+          "next": "end"
+        },
+        {
+          "text": "Only on Tuesdays. Between 3 and 3:05.",
+          "score": 2,
+          "explain_vi": "Hana ghi lại thật. Rồi hỏi: \"3:05 có tính không ạ?\" 😅",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Great lunch. 🥢 Hana booked the one-on-one before you reached your desk. She attached a list. It has eleven questions. Number eleven is 'What is team bonding?' V answered for you: 'Bún chả.'",
+      "npcLine_vi": "Bữa trưa tuyệt vời. 🥢 Hana đặt lịch 1-1 trước cả khi bạn về tới bàn. Em ấy đính kèm một danh sách. Mười một câu hỏi. Câu mười một là \"Team bonding là gì?\". V trả lời giùm bạn: \"Bún chả.\"",
+      "end": true
+    }
+  ]
+}

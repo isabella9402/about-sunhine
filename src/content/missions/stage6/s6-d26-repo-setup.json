@@ -1,0 +1,116 @@
+{
+  "id": "s6-d26-repo-setup",
+  "stage": 6,
+  "day": 26,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Set up the new repo with Daniel",
+  "title_vi": "Thiết lập repo mới cùng Daniel",
+  "npc": "daniel",
+  "location": "open_space",
+  "requires": [
+    "s6-d26-kickoff"
+  ],
+  "vocab": [
+    "branch-protection",
+    "naming-convention",
+    "provision"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "new project = new repo. i need three answers before i provision anything. 1) name. 2) who gets write access. 3) branch rules. and please don't say 'new-app-final-v2'. we have four of those",
+      "npcLine_vi": "dự án mới = repo mới. tôi cần ba câu trả lời trước khi cấp hạ tầng. 1) tên. 2) ai có quyền ghi. 3) luật cho nhánh. và làm ơn đừng nói \"new-app-final-v2\". chúng ta có bốn cái như thế rồi",
+      "guide_vi": "Provision = chuẩn bị, cấp phát hạ tầng (repo, server, môi trường). Naming convention = quy ước đặt tên. Quyền truy cập: chỉ cấp đủ dùng.",
+      "choices": [
+        {
+          "text": "let's follow our naming convention: mara-manager-app. write access for the five of us on the project, read for everyone else. and please protect main",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả lời đủ ba câu, theo quy ước, quyền tối thiểu. Daniel không phải hỏi lại câu nào.",
+          "next": "protect"
+        },
+        {
+          "text": "good question. what's our naming convention for client repos? i'd rather match it than invent a new one",
+          "score": 22,
+          "explain_vi": "Hỏi quy ước có sẵn thay vì tự đặt ra cái mới. Daniel rất quý điều này.",
+          "next": "convention"
+        },
+        {
+          "text": "call it new-app, give everyone access, we'll fix it later",
+          "score": 8,
+          "explain_vi": "\"Fix later\" là cách bốn repo final-v2 ra đời. Và cấp quyền cho tất cả là không an toàn.",
+          "better": "let's follow our naming convention: mara-manager-app. write access for the five of us on the project, read for everyone else",
+          "next": "convention"
+        },
+        {
+          "text": "call it 'my-precious' 💍",
+          "score": 2,
+          "explain_vi": "Daniel không xem phim đó. Daniel chỉ xem log. 😐",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "convention",
+      "npcLine": "client, then purpose. so 'mara-manager-app'. the four 'final-v2' repos were Jungkook. he says they were 'drafts'. ok, and who gets write access?",
+      "npcLine_vi": "tên khách hàng, rồi mục đích. vậy là \"mara-manager-app\". bốn cái repo \"final-v2\" là của Jungkook. cậu ấy nói đó là \"bản nháp\". ok, vậy ai có quyền ghi?",
+      "choices": [
+        {
+          "text": "write access for the five of us on the project, read access for everyone else. and could you protect main?",
+          "score": 25,
+          "explain_vi": "Quyền tối thiểu cho đúng người, và chủ động đề nghị bảo vệ nhánh chính.",
+          "next": "protect"
+        },
+        {
+          "text": "everyone, i guess. it's easier",
+          "score": 10,
+          "explain_vi": "Dễ hơn hôm nay, nguy hiểm hơn ngày mai. Chỉ người trong dự án cần quyền ghi.",
+          "better": "write access for the five of us on the project, read access for everyone else",
+          "next": "protect"
+        }
+      ]
+    },
+    {
+      "id": "protect",
+      "npcLine": "done 👍 for main: should i require a pull request with one approval and passing tests? Jungkook will complain. he likes pushing straight to main 'when it's small'",
+      "npcLine_vi": "xong 👍 với nhánh main: có bắt buộc pull request với một người duyệt và test phải qua không? Jungkook sẽ phàn nàn. cậu ấy thích đẩy thẳng lên main \"khi thay đổi nhỏ\"",
+      "guide_vi": "Branch protection = khóa nhánh chính: phải qua PR, có người duyệt, test phải xanh. Tech Lead tự nói chuyện với đồng đội, không đẩy việc khó cho DevOps.",
+      "choices": [
+        {
+          "text": "yes please: branch protection with one approval and green tests, no exceptions. i'll tell Jungkook myself. small changes break things too",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Luật rõ ràng, áp dụng cho mọi người, và tự nhận phần nói chuyện khó. Daniel thả ngay một 👏.",
+          "next": "end"
+        },
+        {
+          "text": "maybe skip it for Jungkook, he's careful",
+          "score": 10,
+          "explain_vi": "Ngoại lệ cho một người là hết luật. Và người cẩn thận cũng có ngày làm hỏng main.",
+          "better": "yes please: one approval and green tests, no exceptions. i'll tell Jungkook myself",
+          "next": "end"
+        },
+        {
+          "text": "only protect it from Bank",
+          "score": 2,
+          "explain_vi": "Bank không biết git là gì. Nhưng Copter biết. Và Copter đọc Slack. 👀",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "provisioned: repo, pipeline, staging. branch protection is on. Jungkook already tried to push to main. it said no. he sent me a 😤. best day of my week",
+      "npcLine_vi": "đã cấp xong: repo, pipeline, staging. đã bật bảo vệ nhánh. Jungkook vừa thử đẩy thẳng lên main. hệ thống nói không. cậu ấy gửi tôi một 😤. ngày đẹp nhất tuần của tôi",
+      "end": true
+    }
+  ]
+}
