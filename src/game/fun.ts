@@ -51,7 +51,6 @@ export class OfficeFun {
   start() {
     this.makeBugTexture();
     this.scene.time.addEvent({ delay: 5200, loop: true, callback: () => this.chatter() });
-    this.scene.time.delayedCall(4000, () => this.spawnBug());
   }
 
   /** gọi mỗi khung hình */
