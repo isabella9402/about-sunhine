@@ -1,0 +1,95 @@
+{
+  "id": "s4-d16-design-feedback",
+  "stage": 4,
+  "day": 16,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Give feedback on a design",
+  "title_vi": "Góp ý cho bản thiết kế",
+  "npc": "linh",
+  "location": "open_space",
+  "requires": [
+    "s4-d16-ownership"
+  ],
+  "vocab": [
+    "usability",
+    "user-flow",
+    "accessibility",
+    "consistent"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hey. The mockup for Scheduled Reports is in Figma. I need honest feedback on the user flow. If you write \"looks nice\", I'll know you didn't open it. The last person who wrote \"looks nice\" now designs printer manuals.",
+      "npcLine_vi": "Chào. Mockup cho Scheduled Reports đã có trên Figma. Mình cần góp ý thật lòng về luồng người dùng. Nếu bạn viết \"trông đẹp đấy\", mình sẽ biết là bạn chưa mở nó. Người cuối cùng viết \"trông đẹp đấy\" giờ đang thiết kế sách hướng dẫn máy in.",
+      "guide_vi": "User flow = luồng thao tác của người dùng. Góp ý thiết kế lịch sự: khen một điểm cụ thể trước, rồi nêu vấn đề dưới dạng câu hỏi hoặc gợi ý, luôn nói từ góc nhìn người dùng (usability = tính dễ dùng).",
+      "choices": [
+        {
+          "text": "I really like how simple the flow is. One question: the Schedule button is hard to find at the bottom. Could we move it to the top so users see it first?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Khen cụ thể, nêu vấn đề bằng câu hỏi, và lý do xoay quanh người dùng. Linh nhướng mày, nghĩa là cô ấy hài lòng.",
+          "next": "tradeoff"
+        },
+        {
+          "text": "Looks nice! 👍",
+          "score": 8,
+          "explain_vi": "Linh đã cảnh báo trước rồi mà! 😅 \"Looks nice\" không giúp gì cho thiết kế. Hãy nói điều gì tốt, điều gì cần sửa.",
+          "better": "I really like how simple the flow is, but the Schedule button is hard to find. Could we move it to the top?",
+          "next": "tradeoff"
+        },
+        {
+          "text": "The button is ugly and nobody will find it. Change it.",
+          "score": 3,
+          "explain_vi": "Đúng ý nhưng sai cách: chê thẳng và ra lệnh. Góp ý thiết kế cần tôn trọng công sức của người làm.",
+          "better": "The Schedule button is hard to find. Could we move it to the top so users see it first?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "tradeoff",
+      "npcLine": "Fair point. I put it there because Mara wants a \"clean\" screen. Also, I used light grey text on a grey background. Very elegant. Is that a problem? Before you answer: I already know. I want to see if you do.",
+      "npcLine_vi": "Ý hay. Mình đặt nó ở đó vì Mara muốn màn hình \"gọn gàng\". Ngoài ra, mình dùng chữ xám nhạt trên nền xám. Rất thanh lịch. Như vậy có vấn đề không? Trước khi bạn trả lời: mình biết câu trả lời rồi. Mình muốn xem bạn có biết không.",
+      "guide_vi": "Accessibility = khả năng tiếp cận (để cả người thị lực kém cũng dùng được). Consistent = nhất quán. Bàn về trade-off giữa thẩm mỹ và dễ dùng: nêu vấn đề, rồi đề xuất giải pháp giữ được cả hai.",
+      "choices": [
+        {
+          "text": "It's a bit of a problem for accessibility. Light grey on grey is hard to read. Maybe we keep the clean layout but use darker text, consistent with our other screens?",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "client": 1
+          },
+          "explain_vi": "Chỉ ra vấn đề accessibility, giữ được mong muốn \"gọn gàng\" của Mara, và nhắc đến tính nhất quán. Một trade-off rất đẹp.",
+          "next": "end"
+        },
+        {
+          "text": "It's fine. Users can zoom in.",
+          "score": 10,
+          "explain_vi": "Đẩy vấn đề sang người dùng không phải là giải pháp. Nếu người dùng phải zoom, thiết kế chưa ổn.",
+          "better": "Light grey on grey is hard to read. Could we use darker text but keep the clean layout?",
+          "next": "end"
+        },
+        {
+          "text": "Let's use Comic Sans. It's very readable.",
+          "score": 2,
+          "explain_vi": "Linh vừa rời khỏi cuộc trò chuyện. Rồi quay lại chỉ để chặn bạn. 😂 Hãy bàn về độ tương phản và tính dễ đọc.",
+          "better": "Light grey on grey is hard to read. Could we use darker text, consistent with our other screens?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good. Button on top, darker text, no Comic Sans. You passed. Most developers only ask me to \"make the logo bigger\". I'll update the mockup after lunch. Bánh mì first, pixels second.",
+      "npcLine_vi": "Tốt. Nút lên trên, chữ đậm hơn, không Comic Sans. Bạn qua rồi. Đa số developer chỉ nhờ mình \"làm logo to hơn\". Mình sẽ cập nhật mockup sau bữa trưa. Bánh mì trước, pixel sau.",
+      "guide_vi": "Góp ý thiết kế tốt = khen cụ thể + vấn đề từ góc nhìn người dùng + gợi ý giải pháp. Và không bao giờ nhắc đến Comic Sans trước mặt Linh.",
+      "end": true
+    }
+  ]
+}

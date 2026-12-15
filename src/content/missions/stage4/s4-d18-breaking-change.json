@@ -1,0 +1,94 @@
+{
+  "id": "s4-d18-breaking-change",
+  "stage": 4,
+  "day": 18,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Announce a breaking API change",
+  "title_vi": "Thông báo thay đổi API gây ảnh hưởng",
+  "npc": "v",
+  "location": "open_space",
+  "requires": [
+    "s4-d18-priorities"
+  ],
+  "vocab": [
+    "breaking-change",
+    "deprecate",
+    "backward-compatible",
+    "migrate"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "heyyy 👀 Kevin's tests are red. like, all of them 🔴 did someone rename schedule_time to scheduledAt in the reports API?? Kevin is confused. he's a bug, but still",
+      "npcLine_vi": "chàooo 👀 test của Kevin đỏ hết rồi. kiểu, tất cả luôn 🔴 có ai đổi tên schedule_time thành scheduledAt trong API báo cáo không?? Kevin bối rối lắm. nó là con bug, nhưng mà vẫn bối rối",
+      "guide_vi": "Breaking change = thay đổi làm hỏng code của người khác đang dùng API. Khi mình gây ra: nhận nhanh, giải thích ngắn, và nói cách khắc phục ngay.",
+      "choices": [
+        {
+          "text": "Yes, that was me, sorry! It's a breaking change for the mobile view. I'll add the old field back for now, so your tests pass again today.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận lỗi nhanh, giải thích lý do, và đưa cách khắc phục ngay trong hôm nay. V gửi lại một trái tim tím. 💜",
+          "next": "announce"
+        },
+        {
+          "text": "Maybe? Lots of people touch the API.",
+          "score": 8,
+          "explain_vi": "Né tránh khi chính mình đã đổi tên field khiến team mất lòng tin. Git log sẽ nói sự thật thôi. 😅",
+          "better": "Yes, that was me, sorry! I'll add the old field back for now, so your tests pass again.",
+          "next": "announce"
+        },
+        {
+          "text": "Not my problem. Just update the tests.",
+          "score": 2,
+          "explain_vi": "Thay đổi của bạn làm hỏng việc của người khác, nên đó chính là việc của bạn. Kevin đã ghi tên bạn vào sổ.",
+          "better": "Yes, that was me, sorry! I'll add the old field back for now.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "announce",
+      "npcLine": "ok phew 💜 but other teams use this API too. the mobile team, the data team, and Kevin's cousin. can you post an announcement in #dev so they can migrate and nobody gets surprised?",
+      "npcLine_vi": "ok phù 💜 nhưng các team khác cũng dùng API này. team mobile, team data, và cả anh họ của Kevin. bạn đăng thông báo trong #dev để họ chuyển đổi và không ai bị bất ngờ được không?",
+      "guide_vi": "Deprecate = đánh dấu sắp ngừng hỗ trợ. Backward compatible = tương thích ngược (code cũ vẫn chạy). Migrate = chuyển sang cái mới. Thông báo tốt: thay đổi gì, dùng gì thay thế, đến khi nào, hỏi ai.",
+      "choices": [
+        {
+          "text": "📢 Heads-up: in the reports API, schedule_time is deprecated. Please use scheduledAt instead. Both fields work until March 1, so it's backward compatible for now. Questions? Ping me.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thay đổi gì, dùng gì thay, hạn chót, và người liên hệ: một thông báo hoàn hảo. Không ai bị bất ngờ, kể cả anh họ của Kevin.",
+          "next": "end"
+        },
+        {
+          "text": "FYI, I changed a field. Good luck, everyone!",
+          "score": 8,
+          "explain_vi": "Field nào? Đổi thành gì? Đến khi nào? \"Good luck\" không phải là hướng dẫn chuyển đổi.",
+          "better": "Heads-up: schedule_time is deprecated. Please use scheduledAt instead. Both work until March 1.",
+          "next": "end"
+        },
+        {
+          "text": "I'll keep it secret. If nobody notices, it's not a breaking change.",
+          "score": 2,
+          "explain_vi": "Nó vẫn là breaking change. Chỉ là sẽ có người phát hiện vào lúc 2 giờ sáng. 🌚",
+          "better": "Heads-up: schedule_time is deprecated. Please use scheduledAt. Both work until March 1.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "perfect announcement ✨ the mobile team already said thanks. Kevin's tests are green again. he's a little disappointed tbh. he likes attention 🐛",
+      "npcLine_vi": "thông báo hoàn hảo ✨ team mobile cảm ơn rồi đó. test của Kevin xanh lại rồi. nói thật nó hơi thất vọng. nó thích được chú ý 🐛",
+      "guide_vi": "Thay đổi API: giữ tương thích ngược một thời gian, đánh dấu deprecated, và thông báo rõ ràng cho mọi team.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "s4-d17-proposal",
+  "stage": 4,
+  "day": 17,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Idea: a faster pipeline?",
+  "title": "Write a short technical proposal",
+  "title_vi": "Viết một đề xuất kỹ thuật ngắn",
+  "npc": "daniel",
+  "location": "open_space",
+  "requires": [
+    "s4-d17-pipeline"
+  ],
+  "vocab": [
+    "proposal",
+    "cache",
+    "run-in-parallel",
+    "pros-and-cons"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nOur pipeline now takes 40 minutes. People make a coffee, drink it, and make another one. Jungkook is on cup number five.\nYou know the pipeline well now. Could you send me a short proposal to make it faster?\nThanks,\nDaniel",
+      "npcLine_vi": "Chào bạn, pipeline của chúng ta giờ mất 40 phút. Mọi người pha cà phê, uống hết, rồi pha ly nữa. Jungkook đang ở ly thứ năm. Giờ bạn đã hiểu pipeline khá rõ. Bạn gửi tôi một đề xuất ngắn để làm nó nhanh hơn được không? Cảm ơn, Daniel",
+      "guide_vi": "Proposal = bản đề xuất. Đề xuất kỹ thuật ngắn: giải pháp cụ thể → lợi ích ước tính bằng con số. Cache = lưu tạm để không phải tải lại; run in parallel = chạy song song. Dùng gạch đầu dòng cho dễ đọc.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nHere's a short proposal:\n• Cache the npm packages, so we don't download them on every run.\n• Run the tests in parallel on three machines.\nTogether, this could cut the pipeline from 40 to about 15 minutes.\nBest regards",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Ngắn, có gạch đầu dòng, giải pháp cụ thể và một con số dễ nhớ (40 → 15 phút). Daniel in email này ra và dán lên tường.",
+          "next": "cons"
+        },
+        {
+          "text": "Hi Daniel,\nWe could buy faster servers.\nBest regards",
+          "score": 12,
+          "explain_vi": "Có thể đúng, nhưng tốn tiền và không có chi tiết hay con số nào. Một đề xuất cần giải pháp cụ thể và lợi ích rõ ràng.",
+          "better": "Cache the npm packages and run the tests in parallel. This could cut the pipeline from 40 to 15 minutes.",
+          "next": "cons"
+        },
+        {
+          "text": "Hi Daniel,\nLet's just remove the tests. No tests, no waiting.\nBest regards",
+          "score": 3,
+          "explain_vi": "Không test thì không phải chờ... cho đến khi production sập. V và Kevin rất buồn. 🐛",
+          "better": "Cache the npm packages and run the tests in parallel on three machines.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "cons",
+      "npcLine": "Hi,\nNice. I like it. Bank will ask one question, because he always asks exactly one question: \"What's the catch?\" So, what are the pros and cons?\nDaniel\nP.S. It wasn't DNS this time either. I'm almost disappointed.",
+      "npcLine_vi": "Chào bạn, hay đấy. Tôi thích. Anh Bank sẽ hỏi một câu, vì anh ấy luôn hỏi đúng một câu: \"Vướng ở đâu?\" Vậy ưu và nhược điểm là gì? Daniel. T.B. Lần này cũng không phải DNS. Tôi gần như thất vọng.",
+      "guide_vi": "Pros and cons = ưu và nhược điểm. Một đề xuất đáng tin luôn nói thật về nhược điểm (chi phí, rủi ro) và cách giảm rủi ro.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nPros: faster feedback and less waiting for everyone.\nCons: the extra machines cost about $50 more per month, and the cache can sometimes be out of date. We can clear it with one click.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Trung thực về chi phí và rủi ro, kèm cách xử lý. Bank sẽ không tìm được \"cái vướng\" nào khác. Đó là lời khen cao nhất của anh ấy.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Daniel,\nThere are no cons. It's perfect.\nBest regards",
+          "score": 8,
+          "explain_vi": "Không có giải pháp nào hoàn hảo. Bank sẽ đọc câu này và nhíu mày đúng một milimét.",
+          "better": "Cons: the extra machines cost about $50 more per month, and the cache can sometimes be out of date.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Daniel,\nThe catch is that I want a cookie from Bank's secret jar.\nBest regards",
+          "score": 3,
+          "explain_vi": "Hũ bánh là thông tin mật. Và đây là email công việc. 🍪",
+          "better": "Pros: faster feedback. Cons: about $50 more per month, and the cache can be out of date.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nApproved. I'll set it up this afternoon. If the pipeline gets faster, I'll buy you a cà phê sữa đá. If it gets slower, it was DNS.\nCheers,\nDaniel",
+      "npcLine_vi": "Chào bạn, duyệt. Chiều nay tôi sẽ cài đặt. Nếu pipeline nhanh hơn, tôi mời bạn một ly cà phê sữa đá. Nếu chậm hơn, thì là tại DNS. Thân, Daniel",
+      "guide_vi": "Đề xuất kỹ thuật tốt: giải pháp cụ thể + con số + ưu nhược điểm trung thực.",
+      "end": true
+    }
+  ]
+}

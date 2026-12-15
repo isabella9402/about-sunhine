@@ -1,0 +1,90 @@
+{
+  "id": "s4-d19-slow-query",
+  "stage": 4,
+  "day": 19,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Explain a slow query",
+  "title_vi": "Giải thích truy vấn chậm",
+  "npc": "jungkook",
+  "location": "open_space",
+  "vocab": [
+    "bottleneck",
+    "database-index",
+    "latency",
+    "optimize"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "The reports page takes eight seconds to load. Eight! I finished a whole coffee while it loaded. Then I made another one. You wrote the query, right? So, where's the bottleneck?",
+      "npcLine_vi": "Trang báo cáo mất tám giây để tải. Tám giây! Tôi uống hết một ly cà phê trong lúc chờ. Rồi pha thêm ly nữa. Bạn viết câu truy vấn đó đúng không? Vậy nút thắt nằm ở đâu?",
+      "guide_vi": "Bottleneck = nút thắt cổ chai (chỗ làm chậm cả hệ thống). Giải thích nguyên nhân dựa trên số liệu đo được, không đoán mò. Database index = chỉ mục giúp tìm dữ liệu nhanh.",
+      "choices": [
+        {
+          "text": "I profiled it this morning. The bottleneck is the database query. It scans the whole reports table, because there's no index on the user_id column.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đã đo, chỉ đúng chỗ, và giải thích nguyên nhân. Jungkook đặt ly cà phê xuống để lắng nghe. Hiếm lắm đấy.",
+          "next": "options"
+        },
+        {
+          "text": "Maybe it's the internet? Or the frontend?",
+          "score": 8,
+          "explain_vi": "Đoán mò và đổ cho người khác. Jimin ở bàn bên đã nghe thấy chữ \"frontend\". 👀",
+          "better": "I profiled it. The bottleneck is the database query: there's no index on the user_id column.",
+          "next": "options"
+        },
+        {
+          "text": "It's probably DNS. Daniel says it's always DNS.",
+          "score": 2,
+          "explain_vi": "Daniel nói \"never DNS\". Và bây giờ Daniel đang nhìn bạn từ bên kia phòng. Hãy đo trước khi đoán.",
+          "better": "I profiled it. The bottleneck is the database query: there's no index on the user_id column.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "npcLine": "No index. Golden backend, rusty query. 😅 So what are our options? Mara's managers open this page every Monday at 8 a.m. With their coffee. Like me, but angrier.",
+      "npcLine_vi": "Không có index. Backend vàng, câu truy vấn gỉ sét. 😅 Vậy chúng ta có những phương án nào? Các quản lý của Mara mở trang này mỗi sáng thứ Hai lúc 8 giờ. Kèm ly cà phê. Giống tôi, nhưng cáu hơn.",
+      "guide_vi": "Latency = độ trễ. Optimize = tối ưu. Đưa ra hai phương án kèm trade-off, rồi nói rõ bạn đề xuất phương án nào.",
+      "choices": [
+        {
+          "text": "We could add an index, which should cut the latency to under a second. Caching is another option, but the data might be out of date. I'd start with the index.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Hai phương án, trade-off rõ ràng, và một đề xuất cụ thể. Cách nói của người hiểu hệ thống.",
+          "next": "end"
+        },
+        {
+          "text": "Let's rewrite the whole backend in Rust.",
+          "score": 8,
+          "explain_vi": "Viết lại toàn bộ backend để sửa một câu truy vấn? Jungkook sẽ cần thêm nhiều cà phê nữa. Hãy thử cách nhỏ nhất trước.",
+          "better": "We could add an index, which should cut the latency to under a second.",
+          "next": "end"
+        },
+        {
+          "text": "Let's ask the managers to open the page on Sunday night.",
+          "score": 2,
+          "explain_vi": "Thay đổi thói quen của khách hàng để né một chỉ mục còn thiếu... Hãy tối ưu câu truy vấn.",
+          "better": "We could add an index, which should cut the latency to under a second.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Index added. Eight seconds down to 0.3. 🚀 That's faster than my coffee machine. I'm a bit jealous. Of the database. Not you. ...Okay, also you.",
+      "npcLine_vi": "Đã thêm index. Từ tám giây xuống còn 0,3. 🚀 Nhanh hơn cả máy pha cà phê của tôi. Tôi hơi ghen tị. Với cái database. Không phải với bạn. ...Thôi được, cả với bạn nữa.",
+      "guide_vi": "Vấn đề hiệu năng: đo → tìm bottleneck → đưa phương án và trade-off → đề xuất.",
+      "end": true
+    }
+  ]
+}

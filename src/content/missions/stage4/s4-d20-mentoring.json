@@ -1,0 +1,89 @@
+{
+  "id": "s4-d20-mentoring",
+  "stage": 4,
+  "day": 20,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Review the intern's code",
+  "title_vi": "Review code cho thực tập sinh",
+  "npc": "rm",
+  "location": "open_space",
+  "vocab": [
+    "constructive",
+    "give-credit",
+    "best-practice"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Big day! Hana opened her first real pull request. And... it has a 300-line function called doEverything(). I laughed so hard I broke the printer. Not at her. With her. You're reviewing it. What's your first comment?",
+      "npcLine_vi": "Ngày trọng đại! Hana đã mở pull request thật sự đầu tiên. Và... nó có một hàm dài 300 dòng tên là doEverything(). Mình cười nhiều đến mức làm hỏng máy in. Không phải cười cô ấy. Cười cùng cô ấy. Bạn sẽ review nó. Góp ý đầu tiên của bạn là gì?",
+      "guide_vi": "Constructive = mang tính xây dựng. Review code cho người mới: ghi nhận điều làm tốt (give credit) trước, rồi góp ý cụ thể kèm lý do.",
+      "choices": [
+        {
+          "text": "Great work on your first PR, Hana! The logic works and the tests pass. One suggestion: could we split doEverything() into smaller functions? It'll be easier to read and test.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Ghi nhận công sức, khen điều cụ thể, góp ý bằng câu hỏi, và giải thích lợi ích. Đúng chất review mang tính xây dựng.",
+          "next": "pushback"
+        },
+        {
+          "text": "This function is too long. Please fix it.",
+          "score": 10,
+          "explain_vi": "Đúng nhưng cộc: không ghi nhận gì, không giải thích vì sao. Với PR đầu tiên, Hana cần được động viên.",
+          "better": "Great work on your first PR! Could we split doEverything() into smaller functions? It'll be easier to read.",
+          "next": "pushback"
+        },
+        {
+          "text": "doEverything() does everything. Including making me cry.",
+          "score": 2,
+          "explain_vi": "Hài với bạn, đau với Hana. Comment trong PR tồn tại mãi mãi. Hãy góp ý mang tính xây dựng.",
+          "better": "Great work on your first PR! Could we split doEverything() into smaller functions?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "pushback",
+      "npcLine": "Nice. Very constructive. Now Hana replies: \"But one big function is faster to write!\" She has a point. Sort of. How do you answer without crushing her?",
+      "npcLine_vi": "Hay. Rất mang tính xây dựng. Giờ Hana trả lời: \"Nhưng viết một hàm to thì nhanh hơn mà!\" Cô ấy cũng có lý. Kiểu vậy. Bạn trả lời thế nào mà không làm cô ấy nản?",
+      "guide_vi": "Best practice = thông lệ tốt nhất. Đồng ý phần đúng, giải thích lợi ích lâu dài, và đề nghị giúp đỡ (ví dụ pair programming).",
+      "choices": [
+        {
+          "text": "Faster to write, yes, but harder to fix later. Small functions are a best practice for that reason. Want to pair for 20 minutes and split it together?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Ghi nhận phần đúng, giải thích lý do, và đề nghị cùng làm. Đây là mentoring thật sự.",
+          "next": "end"
+        },
+        {
+          "text": "It's just the rule. Please change it.",
+          "score": 10,
+          "explain_vi": "\"Luật là luật\" không giúp Hana hiểu vì sao. Lần sau cô ấy vẫn sẽ viết doEverythingAgain().",
+          "better": "Faster to write, yes, but harder to fix later. Small functions are a best practice.",
+          "next": "end"
+        },
+        {
+          "text": "Because I said so. I'm a Middle Developer now.",
+          "score": 2,
+          "explain_vi": "Chức danh không phải là lý do. Hana sẽ gật đầu, rồi nhắn hỏi RM sau lưng bạn. 😅",
+          "better": "Faster to write, but harder to fix later. Want to pair for 20 minutes and split it together?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "That's real mentoring. Give credit, explain why, offer help. Hana just renamed doEverything() to doSomeThings(). Progress! ...Now excuse me. The printer and I have unfinished business.",
+      "npcLine_vi": "Đó mới là mentoring thật sự. Ghi nhận, giải thích lý do, đề nghị giúp đỡ. Hana vừa đổi tên doEverything() thành doSomeThings(). Tiến bộ rồi! ...Giờ xin phép nhé. Mình và cái máy in còn chuyện chưa giải quyết xong.",
+      "guide_vi": "Review code cho người mới: ghi nhận → góp ý cụ thể kèm lý do → đề nghị giúp đỡ.",
+      "end": true
+    }
+  ]
+}

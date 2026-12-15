@@ -1,0 +1,94 @@
+{
+  "id": "s4-d19-load-test",
+  "stage": 4,
+  "day": 19,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Discuss load test results",
+  "title_vi": "Thảo luận kết quả kiểm thử tải",
+  "npc": "tomas",
+  "location": "open_space",
+  "requires": [
+    "s4-d19-slow-query"
+  ],
+  "vocab": [
+    "load-test",
+    "concurrent",
+    "peak-time",
+    "scale-up"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Good morning! I broke three things before coffee. The fourth thing was your feature. 😄 I ran a load test. Up to 1,000 concurrent users, it's fast. At 5,000, reports take 30 seconds and some requests time out. What do you make of that?",
+      "npcLine_vi": "Chào buổi sáng! Tôi làm hỏng ba thứ trước khi uống cà phê. Thứ tư là tính năng của bạn. 😄 Tôi đã chạy kiểm thử tải. Đến 1.000 người dùng đồng thời thì nhanh. Ở mức 5.000, báo cáo mất 30 giây và một số request bị quá thời gian. Bạn thấy sao?",
+      "guide_vi": "Load test = kiểm thử tải (giả lập nhiều người dùng cùng lúc). Concurrent users = người dùng đồng thời. Tóm tắt kết quả: ngưỡng nào ổn, ngưỡng nào hỏng, rồi hỏi về thực tế sử dụng.",
+      "choices": [
+        {
+          "text": "So it works well up to 1,000 concurrent users, but at 5,000 it gets slow and some requests time out. How many users do we expect on Monday mornings?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Tóm tắt chính xác cả phần tốt lẫn phần xấu, rồi hỏi đúng câu cần hỏi: thực tế có bao nhiêu người dùng?",
+          "next": "plan"
+        },
+        {
+          "text": "So it's fine. Most of the time.",
+          "score": 8,
+          "explain_vi": "Bỏ qua phần dữ liệu xấu không làm nó biến mất. Tomás nhìn bạn với nụ cười buồn.",
+          "better": "It works well up to 1,000 users, but at 5,000 it gets slow and some requests time out.",
+          "next": "plan"
+        },
+        {
+          "text": "Can you test with fewer users, so the results look better?",
+          "score": 2,
+          "explain_vi": "Sửa bài test cho đẹp số liệu là tự lừa mình. Tomás đau lòng hơn cả lúc làm hỏng máy in.",
+          "better": "It works well up to 1,000 users, but at 5,000 some requests time out.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "Great question! Monday at 8 a.m. is peak time. Last Monday we had 4,000 users. So we're very close to the limit. What's the plan? Please don't say \"pray\". I tried that on my last project.",
+      "npcLine_vi": "Câu hỏi hay! 8 giờ sáng thứ Hai là giờ cao điểm. Thứ Hai tuần trước có 4.000 người dùng. Vậy là chúng ta rất gần giới hạn rồi. Kế hoạch là gì? Làm ơn đừng nói \"cầu nguyện\". Tôi đã thử cách đó ở dự án trước.",
+      "guide_vi": "Peak time = giờ cao điểm. Scale up = tăng tài nguyên máy chủ. Kế hoạch tốt: giải pháp ngắn hạn + giải pháp dài hạn + test lại để kiểm chứng.",
+      "choices": [
+        {
+          "text": "Short term, Daniel can scale up the servers before Monday. Long term, I'll put the scheduled reports in a queue, so they don't all run at 8 a.m. Then we test again.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Ngắn hạn, dài hạn, và kiểm chứng lại. Tomás đã mở sẵn công cụ test để \"phá\" lần nữa.",
+          "next": "end"
+        },
+        {
+          "text": "Let's just add more servers forever.",
+          "score": 10,
+          "explain_vi": "Thêm máy chủ là giải pháp ngắn hạn tốt, nhưng \"mãi mãi\" thì hóa đơn cloud của Daniel sẽ khóc.",
+          "better": "Short term, we scale up the servers. Long term, we put the reports in a queue.",
+          "next": "end"
+        },
+        {
+          "text": "Let's ask users to log in at different times. In alphabetical order.",
+          "score": 2,
+          "explain_vi": "Người dùng tên \"Zara\" sẽ không vui lắm. 😂 Hãy giải quyết bằng kỹ thuật.",
+          "better": "Short term, Daniel can scale up the servers. Long term, I'll put the reports in a queue.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "I like it! I'll run the load test again on Thursday. I'll try to break it again. Professionally. With a big smile. 😄",
+      "npcLine_vi": "Tôi thích! Thứ Năm tôi sẽ chạy kiểm thử tải lại. Tôi sẽ cố phá nó lần nữa. Một cách chuyên nghiệp. Với nụ cười thật tươi. 😄",
+      "guide_vi": "Đọc kết quả load test: tóm tắt trung thực → so với thực tế (peak time) → kế hoạch ngắn hạn và dài hạn.",
+      "end": true
+    }
+  ]
+}

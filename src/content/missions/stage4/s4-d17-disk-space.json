@@ -1,0 +1,89 @@
+{
+  "id": "s4-d17-disk-space",
+  "stage": 4,
+  "day": 17,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Explain a full disk to IT",
+  "title_vi": "Giải thích với IT vì sao ổ đĩa đầy",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "vocab": [
+    "disk-space",
+    "container",
+    "free-up"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "*yawn* ...Your laptop sent me an alert at 6 a.m. It says \"disk full\". I was sleeping. Now I'm awake. And sad. What did you put on it?",
+      "npcLine_vi": "*ngáp* ...Laptop của bạn gửi cảnh báo cho tôi lúc 6 giờ sáng. Nó báo \"ổ đĩa đầy\". Lúc đó tôi đang ngủ. Giờ tôi tỉnh rồi. Và buồn. Bạn đã chứa gì trong đó vậy?",
+      "guide_vi": "Disk space = dung lượng ổ đĩa. Giải thích nguyên nhân ngắn gọn, nhận trách nhiệm, và xin lỗi vì đã đánh thức Suga (tội nặng nhất ở Sunshine Software).",
+      "choices": [
+        {
+          "text": "Sorry, Suga. I think it's the Docker containers from testing the pipeline. I created a lot of them and forgot to delete them.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Xin lỗi, nêu nguyên nhân cụ thể, nhận trách nhiệm. Suga ngáp nhẹ hơn một chút. Đó là dấu hiệu tốt.",
+          "next": "cleanup"
+        },
+        {
+          "text": "No idea. Maybe it's full of cat photos?",
+          "score": 8,
+          "explain_vi": "Có thể đúng (ai mà biết), nhưng hãy kiểm tra trước khi đoán. Suga không có thời gian. Suga có giấc ngủ.",
+          "better": "Sorry, Suga. I think it's the Docker containers from testing the pipeline.",
+          "next": "cleanup"
+        },
+        {
+          "text": "Can you just buy me a bigger laptop?",
+          "score": 2,
+          "explain_vi": "Suga ngừng ngáp để nhìn bạn. Lần đầu tiên trong năm nay. Hãy tìm nguyên nhân trước.",
+          "better": "Sorry, Suga. I think it's the Docker containers. I forgot to delete them.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "cleanup",
+      "npcLine": "Docker. Of course. Docker eats disk space like I eat sleep. How will you free up space? Explain slowly, please. I'm listening from my nap position.",
+      "npcLine_vi": "Docker. Tất nhiên rồi. Docker ngốn dung lượng như tôi ngốn giấc ngủ. Bạn sẽ giải phóng dung lượng thế nào? Giải thích chậm thôi nhé. Tôi đang nghe ở tư thế ngủ trưa.",
+      "guide_vi": "Free up space = giải phóng dung lượng. Container = môi trường đóng gói để chạy ứng dụng. Nêu cách dọn dẹp ngay và cách tránh lặp lại.",
+      "choices": [
+        {
+          "text": "I'll remove the old containers and images now. I'll also add a cleanup step to my script, so it doesn't happen again.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Dọn ngay + phòng ngừa lâu dài. Suga có thể ngủ yên đến 6 giờ sáng mai. Hoặc 11 giờ.",
+          "next": "end"
+        },
+        {
+          "text": "I'll delete some random files and see what happens.",
+          "score": 8,
+          "explain_vi": "Xóa ngẫu nhiên là cách nhanh nhất để mất thứ quan trọng. Hãy dọn đúng chỗ.",
+          "better": "I'll remove the old containers and images, and add a cleanup step to my script.",
+          "next": "end"
+        },
+        {
+          "text": "I'll delete the System32 folder. It looks big.",
+          "score": 1,
+          "explain_vi": "Suga đã tỉnh hẳn. Lần đầu tiên trong năm. Làm ơn đừng. 😱",
+          "better": "I'll remove the old containers and images, and add a cleanup step to my script.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good. Forty gigabytes free. That's more free space than my calendar. ...Now please leave quietly. Like a background process.",
+      "npcLine_vi": "Tốt. Trống bốn mươi gigabyte. Còn nhiều chỗ trống hơn lịch làm việc của tôi. ...Giờ làm ơn đi nhẹ nhàng. Như một tiến trình chạy nền.",
+      "guide_vi": "Báo sự cố với IT: xin lỗi, nguyên nhân cụ thể, cách xử lý và cách phòng ngừa.",
+      "end": true
+    }
+  ]
+}

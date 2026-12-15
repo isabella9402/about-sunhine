@@ -1,0 +1,91 @@
+{
+  "id": "s4-d18-priorities",
+  "stage": 4,
+  "day": 18,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Negotiate priorities with the client",
+  "title_vi": "Thương lượng ưu tiên với khách hàng",
+  "npc": "mara",
+  "location": "meeting_room",
+  "vocab": [
+    "negotiate",
+    "must-have",
+    "nice-to-have",
+    "compromise"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Quick one: we love Scheduled Reports. Now we'd also like SMS alerts, a mobile view and dark mode. All for the demo in two weeks. I've drawn a lovely diagram. It has arrows. Lots of arrows.",
+      "npcLine_vi": "Hỏi nhanh: chúng tôi rất thích Scheduled Reports. Giờ chúng tôi muốn thêm cảnh báo qua SMS, giao diện di động và chế độ tối. Tất cả cho buổi demo sau hai tuần. Tôi đã vẽ một sơ đồ rất đẹp. Có mũi tên. Rất nhiều mũi tên.",
+      "guide_vi": "Negotiate = thương lượng. Nói \"không\" lịch sự với khách: cảm ơn → giải thích giới hạn → mời cùng chọn must-have (bắt buộc phải có) trước.",
+      "choices": [
+        {
+          "text": "Thanks, Mara. They're great ideas, but we can't add all three in two weeks without risking the demo. Could we agree on the must-haves first?",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Cảm ơn, nói rõ giới hạn và rủi ro, rồi mời khách cùng chọn. Từ chối mà không đóng cửa. Rất chuyên nghiệp.",
+          "next": "trade"
+        },
+        {
+          "text": "No. That's impossible.",
+          "score": 8,
+          "explain_vi": "Có thể đúng, nhưng cụt lủn khiến cuộc họp đóng băng. Hãy giải thích và đưa ra lựa chọn.",
+          "better": "Those are great ideas, but we can't add all three in two weeks. Could we agree on the must-haves first?",
+          "next": "trade"
+        },
+        {
+          "text": "Of course! We'll do everything. Sleep is optional.",
+          "score": 3,
+          "explain_vi": "Hứa hết = hai tuần ăn bánh mì ở văn phòng lúc nửa đêm. Và demo vẫn có thể hỏng. 😵",
+          "better": "Thanks, Mara. We can't add all three in two weeks. Could we agree on the must-haves first?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "npcLine": "Fair enough. Honestly, the mobile view is the big one. Our managers read reports on the bus. SMS and dark mode are nice-to-haves, I suppose. Although my boss is very excited about dark mode. He calls it \"night mode\". He's very proud of that name.",
+      "npcLine_vi": "Cũng hợp lý. Thật lòng mà nói, giao diện di động là quan trọng nhất. Các quản lý bên tôi đọc báo cáo trên xe buýt. SMS và chế độ tối thì có cũng được, tôi nghĩ vậy. Dù sếp tôi rất hào hứng với chế độ tối. Ông ấy gọi nó là \"chế độ ban đêm\". Ông ấy rất tự hào về cái tên đó.",
+      "guide_vi": "Nice-to-have = có thì tốt. Compromise = thỏa hiệp. Đề xuất cụ thể: làm phần quan trọng nhất trước, đưa phần còn lại vào sprint sau, rồi hỏi lại để chốt.",
+      "choices": [
+        {
+          "text": "Then here's a compromise: we include the mobile view in the demo, and we plan dark mode and SMS for the next sprint. Does that work for you?",
+          "score": 25,
+          "rep": {
+            "client": 2,
+            "boss": 1
+          },
+          "explain_vi": "Thỏa hiệp rõ ràng, ai cũng được thứ quan trọng nhất, và kết thúc bằng câu hỏi để khách chốt.",
+          "next": "end"
+        },
+        {
+          "text": "We'll try to do everything and see what happens.",
+          "score": 10,
+          "explain_vi": "\"Try and see\" là cách nói khiến khách kỳ vọng tất cả. Hãy chốt rõ cái gì có trong demo, cái gì để sau.",
+          "better": "Here's a compromise: the mobile view for the demo, and dark mode and SMS next sprint.",
+          "next": "end"
+        },
+        {
+          "text": "Dark mode is easy. I'll just turn off the office lights.",
+          "score": 3,
+          "explain_vi": "Mara không cười. Ánh mắt kiểu Anh còn lạnh hơn máy lạnh văn phòng. 🥶",
+          "better": "Here's a compromise: the mobile view for the demo, and dark mode next sprint.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Brilliant. Mobile view for the demo, the rest next sprint. That's the most polite \"no\" I've heard this year. Please send me the notes. In bullet points. You know me.",
+      "npcLine_vi": "Tuyệt vời. Giao diện di động cho buổi demo, phần còn lại để sprint sau. Đó là lời \"không\" lịch sự nhất tôi nghe được trong năm nay. Nhớ gửi tôi biên bản nhé. Dạng gạch đầu dòng. Bạn biết tôi mà.",
+      "guide_vi": "Từ chối khéo: cảm ơn → giới hạn → must-have trước → thỏa hiệp cụ thể → hỏi lại để chốt.",
+      "end": true
+    }
+  ]
+}

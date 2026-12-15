@@ -1,0 +1,90 @@
+{
+  "id": "s4-d17-pipeline",
+  "stage": 4,
+  "day": 17,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Fix a failing pipeline",
+  "title_vi": "Sửa pipeline bị lỗi",
+  "npc": "daniel",
+  "location": "open_space",
+  "vocab": [
+    "pipeline",
+    "stack-trace",
+    "flaky-test",
+    "deploy"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hey. Your branch broke the pipeline. Before you ask: no, it's not DNS. I checked. Twice. Let me guess, the tests passed on your laptop? They always pass on your laptop. So, what does the log say?",
+      "npcLine_vi": "Chào. Branch của bạn làm hỏng pipeline rồi. Trước khi bạn hỏi: không, không phải DNS. Tôi kiểm tra rồi. Hai lần. Để tôi đoán nhé, test chạy qua trên laptop của bạn? Trên laptop lúc nào cũng qua. Vậy log nói gì?",
+      "guide_vi": "Pipeline (CI/CD) = dây chuyền tự động build, test và deploy. Khi đọc log, hãy nói rõ: test nào lỗi, lỗi gì, và nguyên nhân có thể (stack trace = dấu vết chuỗi hàm dẫn đến lỗi).",
+      "choices": [
+        {
+          "text": "The log shows one failing test: the date test in ReportScheduler. The stack trace says the time zone is wrong. The server uses UTC, but my test assumes Vietnam time.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Test nào, lỗi gì, vì sao: đủ cả. Daniel gật đầu. Người đọc log trước khi hỏi là người Daniel quý nhất.",
+          "next": "fix"
+        },
+        {
+          "text": "It says something is red. Red is bad, right?",
+          "score": 8,
+          "explain_vi": "Đúng là đỏ thì không tốt. 😅 Nhưng hãy đọc log và nói cụ thể test nào lỗi, vì sao.",
+          "better": "The log shows one failing test. The stack trace says the time zone is wrong.",
+          "next": "fix"
+        },
+        {
+          "text": "It works on my machine, so the pipeline is wrong.",
+          "score": 3,
+          "explain_vi": "Câu kinh điển \"works on my machine\". Daniel đã nghe câu này 400 lần trong năm nay. Hãy đọc log.",
+          "better": "The log shows one failing test: the date test. The stack trace says the time zone is wrong.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "npcLine": "Classic time zone bug. Also, that test sometimes fails even on good days. It's flaky. So what's your fix? And please don't say \"just re-run it until it's green\". I can hear the pipeline crying.",
+      "npcLine_vi": "Lỗi múi giờ kinh điển. Mà test đó đôi khi lỗi ngay cả vào những ngày đẹp trời. Nó chập chờn. Vậy bạn sửa thế nào? Và làm ơn đừng nói \"cứ chạy lại đến khi xanh\". Tôi nghe thấy pipeline đang khóc.",
+      "guide_vi": "Flaky test = test lúc qua lúc trượt, không ổn định. Cách sửa tốt: xử lý nguyên nhân gốc, rồi kiểm tra lại pipeline trước khi deploy (triển khai).",
+      "choices": [
+        {
+          "text": "I'll make the test use a fixed time zone and a fake clock, so it isn't flaky anymore. Then I'll push again and check the pipeline before we deploy.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Sửa tận gốc, không chạy lại cầu may, và kiểm tra trước khi deploy. Daniel suýt mỉm cười.",
+          "next": "end"
+        },
+        {
+          "text": "I'll skip that test for now and fix it later.",
+          "score": 10,
+          "explain_vi": "Tắt test là giấu vấn đề, và \"later\" thường có nghĩa là \"never\". Hãy sửa tận gốc.",
+          "better": "I'll make the test use a fixed time zone and a fake clock, so it isn't flaky anymore.",
+          "next": "end"
+        },
+        {
+          "text": "Let's deploy on Friday at 5 p.m. and see what happens.",
+          "score": 2,
+          "explain_vi": "Deploy chiều thứ Sáu! Daniel vừa lặng lẽ cập nhật CV. 😱 Hãy sửa test trước đã.",
+          "better": "I'll use a fixed time zone and a fake clock, then check the pipeline before we deploy.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Fixed time zone, fake clock. I like you already. The pipeline is green. 🟢 If anything breaks tonight, I'll check DNS first. It's never DNS. ...It's sometimes DNS.",
+      "npcLine_vi": "Múi giờ cố định, đồng hồ giả. Tôi bắt đầu quý bạn rồi đấy. Pipeline xanh rồi. 🟢 Nếu tối nay có gì hỏng, tôi sẽ kiểm tra DNS đầu tiên. Không bao giờ là DNS. ...Thỉnh thoảng là DNS.",
+      "guide_vi": "Pipeline đỏ: đọc log → tìm nguyên nhân → sửa tận gốc → kiểm tra lại trước khi deploy.",
+      "end": true
+    }
+  ]
+}

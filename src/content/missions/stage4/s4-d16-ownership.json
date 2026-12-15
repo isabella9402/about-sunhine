@@ -1,0 +1,91 @@
+{
+  "id": "s4-d16-ownership",
+  "stage": 4,
+  "day": 16,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Take ownership of a feature",
+  "title_vi": "Nhận trách nhiệm một tính năng",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "end-to-end",
+    "success-criteria",
+    "milestone",
+    "kick-off"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Congratulations, Middle Developer! 🎉 New level, new mission: you own the Scheduled Reports feature. End to end. Design, code, release, all of it. Hope is my strategy, but a plan is better. What do you want to ask before we start?",
+      "npcLine_vi": "Chúc mừng Middle Developer! 🎉 Cấp mới, nhiệm vụ mới: bạn chịu trách nhiệm tính năng Scheduled Reports (gửi báo cáo theo lịch). Từ đầu đến cuối. Thiết kế, code, phát hành, tất cả. Hy vọng là chiến lược của mình, nhưng có kế hoạch thì tốt hơn. Bạn muốn hỏi gì trước khi bắt đầu?",
+      "guide_vi": "Own a feature end to end = chịu trách nhiệm một tính năng từ đầu đến cuối. Trước khi bắt tay vào làm, hãy hỏi rõ phạm vi (scope) và success criteria (tiêu chí thành công): làm sao biết tính năng đã \"chạy tốt\"?",
+      "choices": [
+        {
+          "text": "Thanks! Before I start, can we agree on the scope and the success criteria? For example, which reports are included, and how will we know it's working?",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Hỏi đúng hai câu quan trọng nhất của người sở hữu tính năng: làm những gì, và thế nào là thành công. J-Hope đang gật đầu theo nhịp nhạc.",
+          "next": "plan"
+        },
+        {
+          "text": "Great, I'll start coding right now!",
+          "score": 10,
+          "explain_vi": "Nhiệt tình đấy, nhưng code ngay khi chưa rõ phạm vi thì dễ phải viết lại. Middle Developer hỏi trước, code sau.",
+          "better": "Thanks! Before I start, can we agree on the scope and the success criteria?",
+          "next": "plan"
+        },
+        {
+          "text": "Can I own something smaller first? Like the office plant?",
+          "score": 3,
+          "explain_vi": "Cái cây trong văn phòng thuộc về Linh, và cô ấy có rất nhiều quan điểm về cách tưới nó. 🌱 Hãy nhận việc và hỏi về phạm vi.",
+          "better": "Thanks! Can we agree on the scope and the success criteria first?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "Great questions! Success means users can schedule a weekly report, and 95% of reports arrive on time. Mara wants a demo in two weeks. So, how will you plan it? Hope is not a milestone. I checked.",
+      "npcLine_vi": "Câu hỏi hay! Thành công nghĩa là người dùng đặt lịch được báo cáo hằng tuần, và 95% báo cáo đến đúng giờ. Mara muốn xem demo sau hai tuần. Vậy bạn lên kế hoạch thế nào? Hy vọng không phải là một cột mốc. Mình kiểm tra rồi.",
+      "guide_vi": "Milestone = cột mốc. Chia việc lớn thành vài mốc nhỏ có ngày cụ thể, và hẹn một buổi kick-off (họp khởi động) với những người liên quan: Linh (UX) và Daniel (DevOps).",
+      "choices": [
+        {
+          "text": "Three milestones: design by Wednesday, backend by next Monday, and a demo version next Friday. I'll also set up a kick-off with Linh and Daniel tomorrow.",
+          "score": 25,
+          "rep": {
+            "boss": 2,
+            "team": 1
+          },
+          "explain_vi": "Mốc rõ ràng, có ngày cụ thể, và chủ động kéo đúng người vào cuộc. Đây chính là ownership.",
+          "next": "end"
+        },
+        {
+          "text": "I'll just work hard and show it when it's done.",
+          "score": 10,
+          "explain_vi": "Chăm chỉ là tốt, nhưng không ai biết tiến độ của bạn cho đến phút cuối. Hãy chia mốc và cho mọi người thấy.",
+          "better": "Three milestones: design by Wednesday, backend by next Monday, and a demo next Friday.",
+          "next": "end"
+        },
+        {
+          "text": "I'll wait until someone tells me what to do next.",
+          "score": 2,
+          "explain_vi": "Middle Developer không chờ ai giao từng việc nhỏ: đó chính là ý nghĩa của \"own\" một tính năng.",
+          "better": "Three milestones: design by Wednesday, backend by next Monday, and a demo next Friday.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "That's what ownership looks like! 🌞 I'll come to the kick-off with snacks. Hope is my strategy. Snacks are my backup strategy.",
+      "npcLine_vi": "Ownership trông chính là như vậy đó! 🌞 Mình sẽ đến buổi kick-off kèm đồ ăn vặt. Hy vọng là chiến lược của mình. Đồ ăn vặt là chiến lược dự phòng.",
+      "guide_vi": "Nhận việc lớn: hỏi phạm vi và tiêu chí thành công → chia cột mốc → kéo đúng người vào buổi kick-off.",
+      "end": true
+    }
+  ]
+}
