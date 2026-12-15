@@ -7,7 +7,8 @@ export type Decor =
   | { kind: 'poster'; x: number; text: string; bg: string; fg: string }
   | { kind: 'window'; x: number; w: number }
   | { kind: 'kanban'; x: number }
-  | { kind: 'clock'; x: number };
+  | { kind: 'clock'; x: number }
+  | { kind: 'painting'; x: number; w: number };
 
 export const WALL_DECOR: Decor[] = [
   { kind: 'sign', cx: 4 * T, text: 'HR', bg: '#6d5ca3' },
@@ -19,9 +20,10 @@ export const WALL_DECOR: Decor[] = [
   { kind: 'poster', x: 336, text: 'SHIP IT', bg: '#2b2d42', fg: '#84dcc6' },
   { kind: 'window', x: 384, w: 32 },
   { kind: 'poster', x: 432, text: 'TEAM UP', bg: '#ff6f91', fg: '#fff4e0' },
-  { kind: 'window', x: 472, w: 24 },
-  { kind: 'sign', cx: 560, text: 'CEO', bg: '#c99a2e', fg: '#3a2410' },
-  { kind: 'window', x: 584, w: 36 },
+  { kind: 'window', x: 468, w: 24 },
+  { kind: 'sign', cx: 505, text: 'CEO', bg: '#c99a2e', fg: '#3a2410' },
+  { kind: 'painting', x: 550, w: 36 },
+  { kind: 'window', x: 612, w: 24 },
 ];
 
 /** Khoảng pixel [x0, x1) mà món đồ chiếm theo chiều ngang (khớp với hàm vẽ trong art.ts) */
@@ -45,5 +47,7 @@ export function decorSpan(d: Decor): [number, number] {
       return [d.x, d.x + 52];
     case 'clock':
       return [d.x, d.x + 10];
+    case 'painting':
+      return [d.x - 2, d.x + d.w + 2];
   }
 }

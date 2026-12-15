@@ -377,12 +377,24 @@ export function drawFloorTile(c: Ctx, x: number, y: number, kind: FloorKind, tx:
           if (k) r(i, j, 8, 4, col), r(i, j + 3, 8, 1, '#6a4028');
           else r(i, j, 8, 4, shade(col, 8)), r(i + 7, j, 1, 4, '#6a4028');
         }
-      if (tx >= 33 && tx <= 38 && ty >= 6 && ty <= 9) {
-        carpet(c, x, y, gx, gy, '#3d4475', 13);
-        if (ty === 6) r(0, 0, T, 1, '#c99a2e');
-        if (ty === 9) r(0, 15, T, 1, '#c99a2e');
-        if (tx === 33) r(0, 0, 1, T, '#c99a2e');
-        if (tx === 38) r(15, 0, 1, T, '#c99a2e');
+      if (tx >= 33 && tx <= 38 && ty >= 7 && ty <= 9) {
+        // thảm Ba Tư: viền vàng, dải đỏ rượu có họa tiết, nền xanh than, huy chương giữa
+        const W = 96, H = 48;
+        for (let j = 0; j < T; j++)
+          for (let i = 0; i < T; i++) {
+            const u = gx + i - 33 * T, v = gy + j - 7 * T;
+            const d = Math.min(u, v, W - 1 - u, H - 1 - v);
+            const md = Math.abs(u - 47.5) + Math.abs(v - 23.5) * 2;
+            let col: string;
+            if (d === 0) col = '#e8d8b0';
+            else if (d <= 2) col = d === 1 ? '#e0b44a' : '#c99a2e';
+            else if (d === 3) col = '#4a1620';
+            else if (d <= 7) col = (u + v) % 4 === 0 && d === 5 ? '#e0b44a' : '#7a2633';
+            else if (d === 8) col = '#c99a2e';
+            else if (md < 26) col = md >= 23 ? '#e0b44a' : md < 9 ? '#e8d8b0' : md < 12 ? '#c99a2e' : '#7a2633';
+            else col = (u + v) % 8 === 0 || (u - v + 800) % 8 === 0 ? '#2c3c6e' : '#22305a';
+            r(i, j, 1, 1, col);
+          }
       }
       break;
     }
@@ -532,6 +544,26 @@ export function drawPoster(c: Ctx, x: number, text: string, bg: string, fg: stri
   rect(c, x + 2, 17, w - 4, 1, shade(fg, -40));
   pixelText(c, text, x + 3, 11, fg);
   rect(c, x + Math.floor(w / 2) - 1, 6, 2, 2, '#e63946');
+}
+
+/** Tranh sơn dầu khung mạ vàng (phòng CEO) */
+export function drawPainting(c: Ctx, x: number, w: number) {
+  rect(c, x - 2, 4, w + 4, 19, '#a87a1e');
+  rect(c, x - 1, 5, w + 2, 17, '#e0b44a');
+  rect(c, x - 2, 4, w + 4, 1, '#ffe08a');
+  // hoàng hôn trên núi, phong cách trừu tượng
+  const sky = ['#2a2f5e', '#4a3f7a', '#8a4f8a', '#d9706a', '#f4a261', '#ffd166'];
+  sky.forEach((col, i) => rect(c, x, 6 + i * 2, w, 2, col));
+  rect(c, x + w - 10, 13, 5, 3, '#fff0b0');
+  for (let i = 0; i < w; i++) {
+    const hgt = Math.round(4 + 3 * Math.sin(i / 4) + 2 * Math.sin(i / 1.7));
+    rect(c, x + i, 21 - hgt, 1, hgt, i % 7 < 3 ? '#3a2f5e' : '#2a2448');
+  }
+  rect(c, x, 19, w, 2, '#1e1a38');
+  // đèn rọi tranh
+  rect(c, x + Math.floor(w / 2) - 4, 2, 8, 2, '#c99a2e');
+  c.fillStyle = 'rgba(255, 230, 160, 0.12)';
+  c.fillRect(x - 2, 4, w + 4, 8);
 }
 
 export function drawClock(c: Ctx, x: number) {
@@ -1203,6 +1235,311 @@ export const PROPS: Record<string, PropArt> = {
       rect(c, 1, 4, 8, 1, '#c22f55');
       rect(c, 4, 5, 2, 4, '#5a5468');
       rect(c, 2, 9, 6, 1, '#3a3448');
+    },
+  },
+  /* ---------------------- Phòng CEO cao cấp ---------------------- */
+  ceoDeskLux: {
+    w: 48, h: 26,
+    draw: (c) => {
+      // mặt bàn gỗ óc chó bóng + viền vàng, mặt trước ốp da + nẹp vàng
+      block(c, 0, 10, 48, 8, 7, '#6e3f26', '#3a2216');
+      rect(c, 0, 10, 48, 1, '#e0b44a');
+      for (let i = 0; i < 48; i++) if (hash(i, 9, 33) < 0.14) rect(c, i, 12 + Math.floor(hash(i, 10, 33) * 5), 3, 1, '#7d4a2e');
+      rect(c, 2, 12, 12, 1, 'rgba(255,255,255,.18)');
+      rect(c, 0, 18, 48, 1, '#c99a2e');
+      rect(c, 0, 24, 48, 1, '#c99a2e');
+      for (const px of [3, 15, 31, 43]) rect(c, px, 19, 2, 5, '#4a2c1c');
+      // biển tên mạ vàng
+      rect(c, 17, 19, 14, 5, '#e0b44a');
+      rect(c, 17, 19, 14, 1, '#fff0b0');
+      pixelText(c, 'CEO', 19, 20, '#3a2410');
+      rect(c, 1, 25, 3, 1, '#c99a2e');
+      rect(c, 44, 25, 3, 1, '#c99a2e');
+      // hai màn hình (mặt sau)
+      for (const mx of [12, 24]) {
+        rect(c, mx, 1, 13, 10, '#1e1a28');
+        rect(c, mx + 1, 2, 11, 7, '#2b2638');
+        rect(c, mx + 5, 11, 3, 1, '#c5c9d6');
+      }
+      // đèn bàn vàng, bộ bút, cốc sứ, tượng nhỏ
+      rect(c, 2, 3, 6, 3, '#1f3a2e');
+      rect(c, 2, 3, 6, 1, '#2f5a46');
+      rect(c, 4, 6, 1, 6, '#e0b44a');
+      rect(c, 3, 12, 3, 1, '#e0b44a');
+      rect(c, 40, 13, 5, 2, '#2b2638');
+      rect(c, 41, 11, 1, 2, '#e0b44a');
+      rect(c, 43, 10, 1, 3, '#e0b44a');
+      mug(c, 8, 13, '#ffffff');
+      rect(c, 40, 5, 4, 1, '#e0b44a');
+      rect(c, 41, 6, 2, 4, '#ffd166');
+      rect(c, 40, 10, 4, 1, '#3a2410');
+    },
+  },
+  credenza: {
+    w: 48, h: 22,
+    draw: (c) => {
+      block(c, 0, 8, 48, 4, 10, '#6e3f26', '#4a2c1c');
+      rect(c, 0, 8, 48, 1, '#e0b44a');
+      for (let k = 0; k < 4; k++) {
+        rect(c, 1 + k * 12, 13, 10, 7, '#5a3420');
+        rect(c, 1 + k * 12, 13, 10, 1, '#7d4a2e');
+        rect(c, 5 + k * 12, 16, 2, 1, '#e0b44a');
+      }
+      rect(c, 2, 22 - 1, 2, 1, '#c99a2e');
+      rect(c, 44, 21, 2, 1, '#c99a2e');
+      // bình gốm, sách nằm, tượng vàng, khung ảnh
+      rect(c, 4, 0, 4, 2, '#2f7d46');
+      rect(c, 3, 1, 2, 2, '#55b765');
+      rect(c, 4, 3, 4, 6, '#f4f0e8');
+      rect(c, 5, 3, 1, 5, '#ffffff');
+      rect(c, 4, 6, 4, 1, '#3d4475');
+      rect(c, 14, 5, 10, 2, '#7a2633');
+      rect(c, 15, 3, 8, 2, '#22305a');
+      rect(c, 16, 1, 6, 2, '#e9e4dc');
+      rect(c, 30, 2, 3, 4, '#e0b44a');
+      rect(c, 29, 1, 5, 1, '#ffe08a');
+      rect(c, 30, 6, 3, 2, '#3a2410');
+      rect(c, 38, 1, 7, 7, '#c99a2e');
+      rect(c, 39, 2, 5, 5, '#84b6e0');
+      rect(c, 39, 5, 5, 2, '#55b765');
+    },
+  },
+  bookshelfLux: {
+    w: 16, h: 30,
+    draw: (c) => {
+      rect(c, 0, 0, 16, 3, '#4a2c1c');
+      rect(c, 0, 0, 16, 1, '#e0b44a');
+      rect(c, 0, 3, 16, 27, '#3a2216');
+      rect(c, 0, 3, 1, 27, '#5a3420');
+      rect(c, 15, 3, 1, 27, '#c99a2e');
+      const books = ['#7a2633', '#22305a', '#1f3a2e', '#e9e4dc', '#5a3420'];
+      [4, 11, 18].forEach((y, row) => {
+        rect(c, 1, y, 14, 6, '#24140c');
+        let x = 2;
+        const stop = row === 1 ? 8 : 14;
+        while (x < stop) {
+          const w = 1 + Math.floor(hash(x, row, 51) * 2);
+          const col = books[Math.floor(hash(x, row, 53) * books.length)];
+          rect(c, x, y + 1, w, 5, col);
+          rect(c, x, y + 2, w, 1, '#e0b44a');
+          x += w;
+        }
+        if (row === 1) {
+          rect(c, 10, y + 2, 3, 4, '#e0b44a');
+          rect(c, 9, y + 1, 5, 1, '#ffe08a');
+        }
+        rect(c, 1, y + 6, 14, 1, '#c99a2e');
+      });
+      rect(c, 2, 25, 12, 4, '#4a2c1c');
+      rect(c, 7, 26, 2, 1, '#e0b44a');
+    },
+  },
+  trophyCase: {
+    w: 16, h: 30,
+    draw: (c) => {
+      rect(c, 0, 0, 16, 30, '#2b2638');
+      rect(c, 0, 0, 16, 1, '#e0b44a');
+      c.fillStyle = 'rgba(255, 230, 170, 0.22)';
+      c.fillRect(2, 2, 12, 22);
+      [8, 16, 24].forEach((y) => rect(c, 2, y, 12, 1, '#c99a2e'));
+      // cúp & huy chương
+      const cup = (x: number, y: number) => {
+        rect(c, x, y, 4, 2, '#ffd166');
+        rect(c, x, y, 4, 1, '#fff0b0');
+        rect(c, x + 1, y + 2, 2, 2, '#e0b44a');
+        rect(c, x, y + 4, 4, 1, '#3a2410');
+      };
+      cup(3, 3); cup(9, 3);
+      rect(c, 6, 10, 4, 6, '#e9e4dc');
+      rect(c, 7, 11, 2, 2, '#e0b44a');
+      cup(4, 19);
+      rect(c, 10, 19, 3, 5, '#c5ced8');
+      c.fillStyle = 'rgba(255,255,255,.4)';
+      for (let k = 0; k < 4; k++) c.fillRect(11 - k, 5 + k * 3, 1, 2);
+      rect(c, 0, 25, 16, 5, '#3a3448');
+      rect(c, 7, 27, 2, 1, '#e0b44a');
+    },
+  },
+  espressoBar: {
+    w: 32, h: 24,
+    draw: (c) => {
+      block(c, 0, 9, 32, 5, 9, '#f2eee8', '#3a2216');
+      for (let i = 0; i < 32; i += 5) rect(c, i, 10 + (i % 3), 3, 1, '#d8d2ca');
+      rect(c, 0, 14, 32, 1, '#e0b44a');
+      rect(c, 4, 17, 2, 1, '#e0b44a');
+      rect(c, 20, 17, 2, 1, '#e0b44a');
+      // máy espresso chrome
+      rect(c, 3, 0, 12, 10, '#9aa0b0');
+      rect(c, 3, 0, 12, 1, '#e6ebf0');
+      rect(c, 4, 2, 10, 2, '#c5c9d6');
+      rect(c, 6, 5, 2, 3, '#2b2638');
+      rect(c, 11, 5, 2, 3, '#2b2638');
+      rect(c, 5, 8, 8, 1, '#5a5468');
+      rect(c, 13, 1, 1, 1, '#ff6f91');
+      // tách sứ & bình hoa
+      mug(c, 18, 10, '#ffffff');
+      mug(c, 23, 11, '#ffffff');
+      rect(c, 27, 3, 3, 3, '#ff8fab');
+      rect(c, 28, 6, 1, 3, '#55b765');
+      rect(c, 27, 8, 3, 2, '#e9e4dc');
+      rect(c, 1, 23, 2, 1, '#3a2214');
+      rect(c, 29, 23, 2, 1, '#3a2214');
+    },
+  },
+  globe: {
+    w: 12, h: 20,
+    draw: (c) => {
+      for (let j = -5; j <= 5; j++)
+        for (let i = -5; i <= 5; i++)
+          if (i * i + j * j <= 26) rect(c, 6 + i, 6 + j, 1, 1, hash(i, j, 61) < 0.4 ? '#78a85a' : i + j < -2 ? '#7fb6e0' : '#4f86ad');
+      rect(c, 4, 2, 2, 1, 'rgba(255,255,255,.6)');
+      rect(c, 0, 5, 1, 4, '#e0b44a');
+      rect(c, 1, 0, 1, 1, '#e0b44a');
+      rect(c, 6, 12, 1, 4, '#c99a2e');
+      rect(c, 3, 16, 7, 1, '#e0b44a');
+      rect(c, 2, 17, 9, 3, '#4a2c1c');
+      rect(c, 2, 17, 9, 1, '#6e3f26');
+    },
+  },
+  floorLamp: {
+    w: 10, h: 30,
+    draw: (c) => {
+      rect(c, 1, 0, 8, 1, '#fff6dc');
+      rect(c, 0, 1, 10, 6, '#f4e6c4');
+      rect(c, 0, 1, 2, 6, '#fff6dc');
+      rect(c, 0, 6, 10, 1, '#d9c69c');
+      rect(c, 4, 7, 2, 1, '#ffe08a');
+      rect(c, 4, 8, 1, 19, '#e0b44a');
+      rect(c, 5, 8, 1, 19, '#a87a1e');
+      rect(c, 1, 27, 8, 2, '#e0b44a');
+      rect(c, 2, 29, 6, 1, '#a87a1e');
+    },
+  },
+  sculpture: {
+    w: 12, h: 26,
+    draw: (c) => {
+      // tượng vàng trừu tượng trên bệ đá cẩm thạch
+      rect(c, 5, 0, 3, 3, '#ffd166');
+      rect(c, 3, 3, 3, 4, '#e0b44a');
+      rect(c, 6, 4, 3, 5, '#ffd166');
+      rect(c, 4, 7, 3, 3, '#c99a2e');
+      rect(c, 5, 0, 1, 2, '#fff0b0');
+      rect(c, 3, 10, 6, 1, '#3a2410');
+      rect(c, 1, 11, 10, 2, '#ffffff');
+      rect(c, 2, 13, 8, 11, '#ece8e2');
+      rect(c, 2, 13, 2, 11, '#ffffff');
+      rect(c, 9, 13, 1, 11, '#c8c2ba');
+      rect(c, 5, 16, 3, 1, '#d0cac2');
+      rect(c, 4, 19, 1, 3, '#d8d2ca');
+      rect(c, 1, 24, 10, 2, '#c8c2ba');
+    },
+  },
+  coffeeTableLux: {
+    w: 40, h: 14,
+    draw: (c) => {
+      // mặt kính viền vàng, chân vàng
+      c.fillStyle = 'rgba(200, 230, 255, 0.55)';
+      c.fillRect(1, 1, 38, 6);
+      rect(c, 0, 0, 40, 1, '#ffe08a');
+      rect(c, 0, 7, 40, 1, '#c99a2e');
+      rect(c, 0, 0, 1, 8, '#e0b44a');
+      rect(c, 39, 0, 1, 8, '#e0b44a');
+      rect(c, 2, 8, 1, 6, '#c99a2e');
+      rect(c, 37, 8, 1, 6, '#c99a2e');
+      rect(c, 3, 12, 34, 1, 'rgba(201,154,46,.6)');
+      // tạp chí, bình hoa, khay
+      rect(c, 6, 2, 8, 4, '#7a2633');
+      rect(c, 7, 3, 6, 1, '#e9e4dc');
+      rect(c, 24, 3, 3, 3, '#f4f0e8');
+      rect(c, 23, 1, 2, 2, '#ff8fab');
+      rect(c, 26, 0, 2, 2, '#ffd166');
+      rect(c, 30, 3, 6, 2, '#2b2638');
+    },
+  },
+  sofaLux: {
+    w: 48, h: 18,
+    draw: (c) => {
+      // chesterfield da cognac, nút chần
+      const L = '#8a4a2a', D = '#6a3420', H = '#a8623a';
+      rect(c, 2, 1, 44, 7, L);
+      rect(c, 3, 1, 42, 1, H);
+      for (let i = 5; i < 44; i += 4) for (let j = 3; j < 7; j += 3) rect(c, i + (j % 2), j, 1, 1, D);
+      rect(c, 0, 7, 48, 7, '#9a5532');
+      for (let k = 0; k < 3; k++) {
+        rect(c, 4 + k * 14, 8, 12, 1, H);
+        if (k) rect(c, 3 + k * 14, 8, 1, 6, D);
+      }
+      rect(c, 0, 2, 4, 13, D);
+      rect(c, 44, 2, 4, 13, D);
+      rect(c, 0, 2, 4, 1, H);
+      rect(c, 44, 2, 4, 1, H);
+      for (let j = 4; j < 14; j += 3) rect(c, 1, j, 1, 1, '#4a2216'), rect(c, 46, j, 1, 1, '#4a2216');
+      rect(c, 0, 14, 48, 2, '#4a2216');
+      rect(c, 6, 3, 7, 5, '#22305a');
+      rect(c, 6, 3, 7, 1, '#3d4475');
+      rect(c, 35, 3, 7, 5, '#c99a2e');
+      rect(c, 35, 3, 7, 1, '#ffe08a');
+      rect(c, 2, 16, 2, 2, '#e0b44a');
+      rect(c, 44, 16, 2, 2, '#e0b44a');
+    },
+  },
+  armchairLux: {
+    w: 14, h: 16,
+    draw: (c) => {
+      const L = '#8a4a2a', D = '#6a3420', H = '#a8623a';
+      rect(c, 2, 0, 10, 7, L);
+      rect(c, 3, 0, 8, 1, H);
+      rect(c, 5, 3, 1, 1, D);
+      rect(c, 8, 3, 1, 1, D);
+      rect(c, 0, 3, 3, 10, D);
+      rect(c, 11, 3, 3, 10, D);
+      rect(c, 0, 3, 3, 1, H);
+      rect(c, 11, 3, 3, 1, H);
+      rect(c, 3, 7, 8, 4, '#9a5532');
+      rect(c, 3, 7, 8, 1, H);
+      rect(c, 3, 11, 8, 2, D);
+      rect(c, 1, 13, 2, 3, '#e0b44a');
+      rect(c, 11, 13, 2, 3, '#e0b44a');
+    },
+  },
+  bigPlantLux: {
+    w: 16, h: 30,
+    draw: (c) => {
+      rect(c, 7, 12, 2, 11, '#4f7a3a');
+      leafCluster(c, 5, 6, 4, 7);
+      leafCluster(c, 11, 4, 4, 8);
+      leafCluster(c, 4, 14, 3, 9);
+      leafCluster(c, 12, 13, 3, 10);
+      leafCluster(c, 8, 9, 3, 11);
+      pot(c, 3, 21, 10, 9, '#2b2638');
+      rect(c, 3, 21, 10, 1, '#ffe08a');
+      rect(c, 4, 26, 8, 1, '#e0b44a');
+    },
+  },
+  glassLuxH: {
+    w: 16, h: 18,
+    noOutline: true,
+    draw: (c) => {
+      c.fillStyle = 'rgba(150, 190, 230, 0.36)';
+      c.fillRect(0, 2, 16, 14);
+      rect(c, 0, 0, 16, 2, '#c99a2e');
+      rect(c, 0, 0, 16, 1, '#ffe08a');
+      rect(c, 0, 16, 16, 2, '#3a2216');
+      rect(c, 0, 16, 16, 1, '#c99a2e');
+      rect(c, 7, 2, 1, 14, 'rgba(201,154,46,.7)');
+      c.fillStyle = 'rgba(255,255,255,.5)';
+      for (let k = 0; k < 4; k++) c.fillRect(2 + k, 12 - k * 2, 1, 2);
+      c.fillRect(11, 6, 1, 3);
+    },
+  },
+  glassLuxV: {
+    w: 16, h: 18,
+    noOutline: true,
+    draw: (c) => {
+      c.fillStyle = 'rgba(150, 190, 230, 0.42)';
+      c.fillRect(6, 0, 4, 18);
+      rect(c, 6, 0, 1, 18, '#ffe08a');
+      rect(c, 9, 0, 1, 18, '#a87a1e');
     },
   },
   glassH: {

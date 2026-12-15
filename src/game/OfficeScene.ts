@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import {
-  CHAR_H, CHAR_W, DIRS, PROPS, T, drawCharacterSheet, drawClock, drawFloorTile, drawKanban, drawMarker,
+  CHAR_H, CHAR_W, DIRS, PROPS, T, drawCharacterSheet, drawClock, drawPainting, drawFloorTile, drawKanban, drawMarker,
   drawNeon, drawPoster, PLAYER_PALETTE, outlineRegion, extraPalette, drawSign, drawWall, drawWindow, type Dir,
 } from './art';
 import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
@@ -126,6 +126,7 @@ export class OfficeScene extends Phaser.Scene {
         else if (d.kind === 'poster') drawPoster(c, d.x, d.text, d.bg, d.fg);
         else if (d.kind === 'window') drawWindow(c, d.x, d.w);
         else if (d.kind === 'kanban') drawKanban(c, d.x);
+        else if (d.kind === 'painting') drawPainting(c, d.x, d.w);
         else drawClock(c, d.x);
       }
       // ánh sáng & bóng: bóng dưới chân tường, gờ chuyển phòng, vệt nắng từ cửa sổ
@@ -220,6 +221,21 @@ export class OfficeScene extends Phaser.Scene {
         const led = this.add.rectangle(o.x + 4, o.y + 5 + i * 4, 1, 1, i % 2 ? 0x66ff99 : 0x29b6f6).setOrigin(0, 0).setDepth(o.y + 40);
         this.tweens.add({ targets: led, alpha: 0.15, yoyo: true, repeat: -1, duration: 180 + ((i * 137) % 400), delay: i * 90 });
       }
+    // quầng sáng ấm của đèn cây trong phòng CEO
+    for (const o of this.propOrigins('floorLamp')) {
+      const glow = this.add.ellipse(o.x + 5, o.y + 6, 22, 14, 0xffc860, 0.07).setDepth(o.y + 40).setBlendMode(Phaser.BlendModes.ADD);
+      this.tweens.add({ targets: glow, fillAlpha: 0.12, yoyo: true, repeat: -1, duration: 1800 });
+    }
+    for (const o of this.propOrigins('espressoBar')) {
+      this.time.addEvent({
+        delay: 600,
+        loop: true,
+        callback: () => {
+          const px = this.add.rectangle(o.x + 9, o.y + 8, 1, 1, 0xffffff, 0.7).setDepth(6000);
+          this.tweens.add({ targets: px, y: px.y - 7, alpha: 0, duration: 1400, onComplete: () => px.destroy() });
+        },
+      });
+    }
     for (const o of this.propOrigins('arcade')) {
       const glow = this.add.rectangle(o.x + 4, o.y + 8, 10, 7, 0x7ff5e6, 0).setOrigin(0, 0).setDepth(o.y + 40).setBlendMode(Phaser.BlendModes.ADD);
       this.tweens.add({ targets: glow, fillAlpha: 0.45, yoyo: true, repeat: -1, duration: 700 });

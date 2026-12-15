@@ -127,21 +127,29 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'waterCooler', x: 30, y: 13 },
   { art: 'bigPlant', x: 30, y: 17 },
 
-  // Phòng CEO (vách kính, cửa ở x=31, y=6)
-  ...vwall('glassV', 31, 2, 9, [6]),
-  ...hwall('glassH', 31, 39, 10),
-  { art: 'ceoDesk', x: 35, y: 5, fw: 2, counter: true },
+  // Phòng CEO (vách kính viền vàng, cửa ở x=31, y=6)
+  ...vwall('glassLuxV', 31, 2, 9, [6]),
+  ...hwall('glassLuxH', 31, 39, 10),
+  { art: 'bookshelfLux', x: 32, y: 2 },
+  { art: 'trophyCase', x: 33, y: 2 },
+  { art: 'credenza', x: 34, y: 2, fw: 3 },
+  { art: 'bookshelfLux', x: 37, y: 2 },
+  { art: 'espressoBar', x: 38, y: 2, fw: 2 },
+  { art: 'ceoDeskLux', x: 34, y: 5, fw: 3, counter: true },
   { art: 'chairBoss', x: 35, y: 4 },
   // bàn thư ký riêng của CEO (Copter) ngay cạnh bàn sếp
   { art: 'secDesk', x: 32, y: 5, fw: 2, counter: true },
   { art: 'chairMint', x: 33, y: 4 },
-  { art: 'bookshelf', x: 33, y: 2 },
-  { art: 'bookshelf', x: 37, y: 2 },
-  { art: 'bigPlant', x: 39, y: 2 },
-  { art: 'plant', x: 32, y: 2 },
-  { art: 'sofa', x: 33, y: 8, fw: 2 },
-  { art: 'armchair', x: 37, y: 8 },
-  { art: 'bigPlant', x: 39, y: 8 },
+  { art: 'globe', x: 38, y: 4 },
+  { art: 'sculpture', x: 39, y: 6 },
+  // góc tiếp khách
+  { art: 'coffeeTableLux', x: 34, y: 8, fw: 3 },
+  { art: 'armchairLux', x: 33, y: 9 },
+  { art: 'sofaLux', x: 34, y: 9, fw: 3 },
+  { art: 'armchairLux', x: 37, y: 9 },
+  { art: 'floorLamp', x: 32, y: 9 },
+  { art: 'floorLamp', x: 38, y: 9 },
+  { art: 'bigPlantLux', x: 39, y: 9 },
 
   // IT Helpdesk & phòng server (cửa ở x=31, y=14..15)
   ...vwall('wallV', 31, 11, 18, [14, 15]),
