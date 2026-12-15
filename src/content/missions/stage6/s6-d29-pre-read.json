@@ -1,0 +1,111 @@
+{
+  "id": "s6-d29-pre-read",
+  "stage": 6,
+  "day": 29,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Pre-read for your 2 p.m. with Mr. Bank",
+  "title": "Three bullet points for the CEO",
+  "title_vi": "Ba gạch đầu dòng cho CEO",
+  "npc": "copter",
+  "location": "ceo_office",
+  "vocab": [
+    "pre-read",
+    "bullet-point",
+    "at-a-glance"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nMr. Bank would like a pre-read before your meeting this afternoon. Rules: three bullet points maximum. He will count them. He counted last time. It was four. He did not enjoy it.\nCould you send it by 1 p.m.?\nCopter",
+      "npcLine_vi": "Chào anh/chị,\nAnh Bank muốn có tài liệu đọc trước buổi họp chiều nay. Quy tắc: tối đa ba gạch đầu dòng. Anh ấy sẽ đếm. Lần trước anh ấy đã đếm. Có bốn dòng. Anh ấy không vui.\nAnh/chị gửi trước 1 giờ chiều được không?\nCopter",
+      "guide_vi": "Pre-read = tài liệu đọc trước buổi họp. Bullet point = gạch đầu dòng. Mỗi dòng một ý, điều quan trọng nhất (kể cả tin xấu) lên trước.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nOf course. Here it is:\n- Card payment ships on Friday, fully tested.\n- Wallets, dark mode and the confetti move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Đúng ba dòng, tin tốt và tin xấu đều rõ, để dành chi tiết cho buổi họp. Copter đếm hai lần và hài lòng.",
+          "next": "glance"
+        },
+        {
+          "text": "Hi Copter,\nSure, I'll send it by 1 p.m. Quick question: should I include the bad news, or keep it for the meeting?\nBest regards",
+          "score": 20,
+          "explain_vi": "Hỏi lại trước khi viết là hợp lý, nhất là khi có tin xấu. Copter sẽ trả lời rất thật.",
+          "next": "honest"
+        },
+        {
+          "text": "Hi Copter,\nThree bullet points is too short. I'll send two pages instead.\nBest regards",
+          "score": 8,
+          "explain_vi": "Hai trang thì Bank sẽ không đọc. Quy tắc ba dòng có lý do của nó.",
+          "better": "Hi Copter,\nOf course. Here it is:\n- Card payment ships on Friday, fully tested.\n- Wallets, dark mode and the confetti move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
+          "next": "glance"
+        },
+        {
+          "text": "Hi Copter,\nCould you just tell him everything is fine? You're good with words.\nBest regards",
+          "score": 2,
+          "explain_vi": "Copter không biết nói dối. Copter sẽ chuyển nguyên văn email này cho Bank. 😬",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "honest",
+      "npcLine": "Hi,\nInclude it. Mr. Bank prefers bad news in writing, and early. He says surprises are for birthdays.\nAlso, since I cannot lie: he already suspects. The burndown chart is open on his second monitor.\nCopter",
+      "npcLine_vi": "Chào anh/chị,\nCứ đưa vào. Anh Bank thích nhận tin xấu bằng văn bản, và sớm. Anh ấy nói bất ngờ là để dành cho sinh nhật.\nVới lại, vì em không biết nói dối: anh ấy đã đoán ra rồi. Biểu đồ burndown đang mở trên màn hình thứ hai của anh ấy.\nCopter",
+      "choices": [
+        {
+          "text": "Hi Copter,\nOf course. Here it is:\n- Card payment ships on Friday, fully tested.\n- Wallets, dark mode and the confetti move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
+          "score": 25,
+          "explain_vi": "Đưa tin xấu vào ngay dòng thứ hai, gọn gàng. Đúng như Bank muốn.",
+          "next": "glance"
+        },
+        {
+          "text": "Hi Copter,\nOkay, I'll mention it softly at the end.\nBest regards",
+          "score": 10,
+          "explain_vi": "\"Nhẹ nhàng ở cuối\" là bọc đường. Bank thích tin xấu rõ ràng và sớm.",
+          "better": "Hi Copter,\nOf course. Here it is:\n- Card payment ships on Friday, fully tested.\n- Wallets, dark mode and the confetti move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
+          "next": "glance"
+        }
+      ]
+    },
+    {
+      "id": "glance",
+      "npcLine": "Hi,\nThank you. Three bullet points, counted twice. He read it at a glance and said \"Hm.\" In my professional opinion, it was a positive \"Hm.\"\nOne question from him: \"Is the confetti really moving?\" What should I tell him?\nCopter",
+      "npcLine_vi": "Chào anh/chị,\nCảm ơn ạ. Ba gạch đầu dòng, em đã đếm hai lần. Anh ấy liếc qua là hiểu và nói \"Hừm.\" Theo đánh giá chuyên môn của em, đó là một tiếng \"Hừm\" tích cực.\nAnh ấy có một câu hỏi: \"Pháo giấy thật sự bị hoãn à?\" Em nên trả lời thế nào?\nCopter",
+      "guide_vi": "At a glance = nhìn lướt qua là hiểu. Trả lời câu hỏi khó của sếp qua trợ lý: ngắn, thật, có lý do.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nPlease tell him yes, honestly: the confetti adds risk this sprint. It's first in line for next sprint, and I'll explain why at 2 p.m.\nBest regards",
+          "score": 25,
+          "explain_vi": "Trả lời thẳng, có lý do, và một lời hứa nhỏ giúp Bank bớt tiếc. Copter có thể chuyển lời mà không phải nói dối.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nYes, it's moving to next sprint. I'll explain the reasons in the meeting.\nBest regards",
+          "score": 20,
+          "explain_vi": "Rõ ràng và trung thực. Thêm một lý do ngắn thì Bank sẽ đỡ hỏi lại.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nMaybe tell him it's \"still being discussed\"?\nBest regards",
+          "score": 6,
+          "explain_vi": "Copter không thể nói điều không đúng. Và Bank ghét câu \"vẫn đang bàn\".",
+          "better": "Hi Copter,\nPlease tell him yes: the confetti adds risk this sprint. It's first in line for next sprint.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nDelivered. He said \"Fine,\" then ate a cookie very slowly, which is how he processes feelings. See you at 2 p.m.\nCopter\nP.S. I have put a second cookie aside. For after. You may need it.",
+      "npcLine_vi": "Chào anh/chị,\nĐã chuyển. Anh ấy nói \"Được,\" rồi ăn một chiếc bánh quy rất chậm, đó là cách anh ấy xử lý cảm xúc. Hẹn gặp lúc 2 giờ chiều.\nCopter\nT.B. Em đã để dành một chiếc bánh nữa. Cho sau buổi họp. Có thể anh/chị sẽ cần.",
+      "end": true
+    }
+  ]
+}

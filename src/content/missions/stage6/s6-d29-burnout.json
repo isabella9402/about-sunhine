@@ -1,0 +1,123 @@
+{
+  "id": "s6-d29-burnout",
+  "stage": 6,
+  "day": 29,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "A teammate running on empty",
+  "title_vi": "Đồng đội đang kiệt sức",
+  "npc": "daniel",
+  "location": "open_space",
+  "vocab": [
+    "burnout",
+    "run-on-fumes",
+    "recharge",
+    "sustainable-pace"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Daniel is staring at three monitors. One of them is switched off. \"Hey. Sorry. I've been on call all week. The pager went off at two, three and four a.m. Last night it was DNS. Of course it was DNS.\" He tries to laugh. It doesn't quite work.",
+      "npcLine_vi": "Daniel đang nhìn chằm chằm vào ba màn hình. Một cái đã tắt. \"Chào. Xin lỗi. Cả tuần nay mình trực sự cố. Máy nhắn báo động lúc hai, ba và bốn giờ sáng. Tối qua là DNS. Tất nhiên là DNS rồi.\" Anh ấy cố cười. Không thành lắm.",
+      "guide_vi": "Run on fumes = làm việc khi đã cạn sạch năng lượng (như xe chạy bằng chút hơi xăng cuối). Khi đồng đội kiệt sức: hỏi thăm thật lòng, lắng nghe trước, đừng giao thêm việc.",
+      "choices": [
+        {
+          "text": "That sounds exhausting. Honestly, you look like you're running on fumes. How are you really doing? Not the stand-up answer, the real one.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Gọi tên cảm giác của Daniel và mời anh ấy nói thật. Câu \"không phải câu trả lời ở stand-up\" mở được cửa.",
+          "next": "real"
+        },
+        {
+          "text": "Do you want to grab a coffee downstairs for ten minutes? Away from the screens. Then you can tell me what's going on.",
+          "score": 22,
+          "explain_vi": "Đưa Daniel ra khỏi màn hình trước rồi mới hỏi chuyện. Tinh tế.",
+          "next": "real"
+        },
+        {
+          "text": "Haha, DNS again! Anyway, could you also look at the staging deploy today?",
+          "score": 8,
+          "explain_vi": "Giao thêm việc cho người vừa thức ba lần trong một đêm. Daniel gật đầu, nhưng ánh mắt thì không. 😶",
+          "better": "That sounds exhausting. How are you really doing? Not the stand-up answer, the real one.",
+          "next": "real"
+        },
+        {
+          "text": "Sleep is for people without pagers.",
+          "score": 2,
+          "explain_vi": "Câu này hợp với áo thun hơn là với một Tech Lead. Đồng đội bạn đang kiệt sức thật.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "real",
+      "npcLine": "Daniel, quietly: \"Real answer? I'm tired. I've been on call three weeks in a row because nobody else understands the alerts. I didn't want to complain. Everyone's busy with the sprint.\"",
+      "npcLine_vi": "Daniel nói khẽ: \"Câu trả lời thật à? Mình mệt. Mình đã trực ba tuần liền vì không ai khác hiểu các cảnh báo. Mình không muốn than phiền. Ai cũng đang bận với sprint.\"",
+      "guide_vi": "Burnout = kiệt sức vì làm việc căng thẳng kéo dài. Sustainable pace = nhịp làm việc bền vững. Recharge = nạp lại năng lượng. Tech Lead bảo vệ team bằng hành động cụ thể, không chỉ an ủi.",
+      "choices": [
+        {
+          "text": "You're not complaining, you're telling me about a real problem. Take tomorrow off to recharge. I'll cover on-call tonight, and we'll set up a proper rotation.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Gỡ cảm giác có lỗi của Daniel, cho nghỉ ngay, tự nhận trực thay, và sửa tận gốc bằng lịch trực luân phiên.",
+          "next": "rotation"
+        },
+        {
+          "text": "Thanks for telling me. Three weeks alone isn't a sustainable pace. Let's fix the rotation this week, and please take tomorrow morning off.",
+          "score": 22,
+          "explain_vi": "Cảm ơn vì đã nói, gọi đúng tên vấn đề, có hành động cụ thể. Rất tốt.",
+          "next": "rotation"
+        },
+        {
+          "text": "Everyone is tired. Let's just push through until the release.",
+          "score": 8,
+          "explain_vi": "\"Cố thêm chút nữa\" là con đường ngắn nhất dẫn tới burnout. Và Daniel sẽ không nói thật với bạn lần nữa.",
+          "better": "Three weeks alone isn't a sustainable pace. Take tomorrow off to recharge, and let's fix the rotation.",
+          "next": "rotation"
+        }
+      ]
+    },
+    {
+      "id": "rotation",
+      "npcLine": "\"You'd do that? ...Okay. But the alerts are confusing. That's why nobody wants on-call.\" He pauses. \"Also, Jungkook has been here until eleven every night. I'm not the only one.\"",
+      "npcLine_vi": "\"Bạn làm vậy thật à? ...Được. Nhưng mấy cái cảnh báo khó hiểu lắm. Vì thế nên không ai muốn trực.\" Anh ấy ngừng một chút. \"Với lại, tối nào Jungkook cũng ở đây đến mười một giờ. Không phải chỉ mình mình đâu.\"",
+      "choices": [
+        {
+          "text": "Good point. Let's write a short runbook for the top five alerts, so anyone can take a shift. And I'll check on Jungkook today. Burnout isn't a solo sport.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Sửa nguyên nhân gốc (tài liệu cảnh báo), và lắng nghe thông tin về đồng đội khác. Câu chốt nhẹ nhàng mà đúng.",
+          "next": "end"
+        },
+        {
+          "text": "After you've rested, could you and Jungkook document the alerts together? And I'll talk to him about the late nights.",
+          "score": 22,
+          "explain_vi": "Hẹn làm tài liệu sau khi Daniel đã nghỉ ngơi, và nhận việc nói chuyện với Jungkook. Chu đáo.",
+          "next": "end"
+        },
+        {
+          "text": "Jungkook is young. He'll be fine.",
+          "score": 8,
+          "explain_vi": "Trẻ không có nghĩa là không kiệt sức. Một Tech Lead để ý tới cả team.",
+          "better": "Let's write a short runbook for the top five alerts. And I'll check on Jungkook today.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Daniel exhales. \"Okay. Tomorrow I'm sleeping until ten, and I'm not looking at a single DNS record.\" Pause. \"...Maybe one. A small one.\" He's smiling. A real smile this time. 🙂",
+      "npcLine_vi": "Daniel thở ra. \"Được rồi. Mai mình ngủ đến mười giờ, và không nhìn một bản ghi DNS nào.\" Ngừng một chút. \"...Có lẽ một cái. Một cái nhỏ thôi.\" Anh ấy đang cười. Lần này là nụ cười thật. 🙂",
+      "end": true
+    }
+  ]
+}

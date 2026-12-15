@@ -1,0 +1,123 @@
+{
+  "id": "s6-d29-test-plan",
+  "stage": 6,
+  "day": 29,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Re-prioritise the test plan after the cut",
+  "title_vi": "Sắp xếp lại kế hoạch test sau khi cắt phạm vi",
+  "npc": "v",
+  "location": "open_space",
+  "requires": [
+    "s6-d29-sprint-rescue"
+  ],
+  "vocab": [
+    "risk-based-testing",
+    "test-coverage",
+    "smoke-test"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey 👋 saw the new board. wallets gone, dark mode gone, confetti gone 😢 (Kevin the bug is sad, he lived in the confetti). so what do I test now? 3 days, 140 test cases",
+      "npcLine_vi": "chào 👋 thấy bảng mới rồi. ví điện tử mất, chế độ tối mất, pháo giấy mất 😢 (Kevin con bug buồn lắm, nó sống trong đống pháo giấy). vậy giờ mình test gì? 3 ngày, 140 test case",
+      "guide_vi": "Risk-based testing = kiểm thử dựa trên rủi ro: phần nào hỏng gây hại lớn nhất thì test trước và kỹ nhất.",
+      "choices": [
+        {
+          "text": "thanks for checking! let's do risk-based testing: payment and login first, every case. order history next. anything for the descoped features can wait",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ưu tiên theo rủi ro, rõ thứ tự, và nói luôn phần nào được bỏ qua. V có thể bắt tay vào ngay.",
+          "next": "coverage"
+        },
+        {
+          "text": "good question. could you list which of the 140 cases touch payment? we'll start there and decide the rest together",
+          "score": 22,
+          "explain_vi": "Bắt đầu từ phần rủi ro nhất và cùng V quyết định. Hợp tác tốt.",
+          "next": "coverage"
+        },
+        {
+          "text": "just test everything, quickly",
+          "score": 8,
+          "explain_vi": "140 test case trong 3 ngày, \"nhanh lên\" nghĩa là test hời hợt mọi thứ. Hãy ưu tiên.",
+          "better": "let's do risk-based testing: payment and login first, every case. order history next.",
+          "next": "coverage"
+        },
+        {
+          "text": "skip testing, we're in a hurry 🏃",
+          "score": 2,
+          "explain_vi": "V vừa thả một biểu tượng 💀. Bỏ test phần thanh toán là cách nhanh nhất để có sự cố lúc 2 giờ sáng.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "npcLine": "ok makes sense 👍 but here's the thing: test coverage on the payment retry code is like 40%. Jungkook wrote it at 1 a.m. 🌙 should I write more automated tests, or test it by hand?",
+      "npcLine_vi": "ok hợp lý 👍 nhưng có chuyện này: độ bao phủ test của phần code thanh toán lại chỉ khoảng 40%. Jungkook viết nó lúc 1 giờ sáng 🌙 mình nên viết thêm test tự động hay test tay?",
+      "guide_vi": "Test coverage = độ bao phủ kiểm thử, tỷ lệ code có test. Khi thiếu thời gian: test tay phần rủi ro cao cho bản phát hành này, ghi lại khoảng trống để viết test tự động sau.",
+      "choices": [
+        {
+          "text": "by hand for this release, since time is short. but please log the gaps, and let's add automated tests for the retry code next sprint. 40% on payments makes me nervous too",
+          "score": 25,
+          "explain_vi": "Quyết định thực tế cho ngắn hạn, và không quên nợ kỹ thuật cho dài hạn. Thành thật về nỗi lo cũng giúp V thấy được chia sẻ.",
+          "next": "smoke"
+        },
+        {
+          "text": "could you pair with Jungkook for an hour? he writes tests for the retry code, you review the edge cases. faster than either of you alone",
+          "score": 22,
+          "explain_vi": "Ghép cặp hai người đúng chuyên môn trong thời gian giới hạn. Thông minh.",
+          "next": "smoke"
+        },
+        {
+          "text": "40% is fine. it's more than zero",
+          "score": 8,
+          "explain_vi": "Hơn không là đúng, nhưng 60% code thanh toán chưa được test thì không ổn. Ít nhất hãy test tay.",
+          "better": "by hand for this release, and let's add automated tests for the retry code next sprint.",
+          "next": "smoke"
+        }
+      ]
+    },
+    {
+      "id": "smoke",
+      "npcLine": "deal. last thing: release is Friday at 4 p.m. what's the minimum check right after the deploy, before we tell Mara it's live?",
+      "npcLine_vi": "chốt. việc cuối: phát hành lúc 4 giờ chiều thứ Sáu. ngay sau khi deploy thì kiểm tra tối thiểu những gì trước khi báo Mara là đã chạy?",
+      "guide_vi": "Smoke test = kiểm thử nhanh các chức năng chính ngay sau khi triển khai, để chắc chắn không có lỗi lớn.",
+      "choices": [
+        {
+          "text": "a 10-minute smoke test: log in, pay with a test card, check the order appears in history. if any step fails, we roll back before telling Mara",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ngắn, đủ ba bước của đường găng, và có tiêu chí quay lui rõ ràng. Chuẩn.",
+          "next": "end"
+        },
+        {
+          "text": "let's agree on a short smoke test checklist today. could you draft it? I'll review it before Friday",
+          "score": 22,
+          "explain_vi": "Có checklist, chia việc và hẹn duyệt trước ngày phát hành. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "if it deploys, it works",
+          "score": 6,
+          "explain_vi": "Câu nói nổi tiếng ngay trước mọi sự cố lớn. 🔥",
+          "better": "a 10-minute smoke test: log in, pay with a test card, check the order appears in history.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "checklist pinned 📌 also I renamed the bug in the retry code. it was Kevin. now it's \"Kevin's Night Shift\" 🌙 Jungkook didn't find it funny. Jungkook found it at 1 a.m. 😂",
+      "npcLine_vi": "đã ghim checklist 📌 mình cũng đổi tên con bug trong phần code thanh toán lại. trước là Kevin. giờ là \"Kevin Ca Đêm\" 🌙 Jungkook không thấy buồn cười. Jungkook tìm ra nó lúc 1 giờ sáng 😂",
+      "end": true
+    }
+  ]
+}
