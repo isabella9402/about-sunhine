@@ -8,7 +8,7 @@ import { CREW_SCALE, CREW, LOOKS, NOT_FOR_EXTRAS, SPRITE_H, crewFrames, crewUrl,
 import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
 import { DELTA, buildGrid, canTalkFrom, talkSpots, walkable, type Grid } from './grid';
-import { baseZoomFor, clampZoom, fitZoomFor, snapZoom } from './camera';
+import { DPR, baseZoomFor, clampZoom, fitZoomFor, snapZoom } from './camera';
 import { WALL_DECOR } from './wallDecor';
 import { NPCS } from '../content';
 import { useGame } from '../store/gameStore';
@@ -461,7 +461,7 @@ export class OfficeScene extends Phaser.Scene {
     this.input.on('wheel', (_p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
       const z = this.cameras.main.zoom;
       const { width: w, height: h } = this.scale.gameSize;
-      this.setZoomLevel(z >= 2 ? snapZoom(z + (dy > 0 ? -1 : 1), w, h) : z * (dy > 0 ? 0.85 : 1.18));
+      this.setZoomLevel(z >= 2 * DPR ? snapZoom(z + (dy > 0 ? -DPR : DPR), w, h) : z * (dy > 0 ? 0.85 : 1.18));
     });
   }
 
@@ -763,7 +763,7 @@ export class OfficeScene extends Phaser.Scene {
       const r = el.getBoundingClientRect();
       if (r.height) bottom = Math.max(bottom, r.bottom - top);
     });
-    const pad = Math.round(bottom) + 4;
+    const pad = (Math.round(bottom) + 4) * DPR;
     if (Math.abs(pad - this.hudPad) > 2) {
       this.hudPad = pad;
       this.applyZoom(this.cameras.main.zoom);

@@ -1,5 +1,6 @@
 // Những thứ cho văn phòng "có hồn": bong bóng thoại hài hước và một con bug bò khắp nơi để người chơi giẫm.
 // Phần logic thuần nằm ở funLogic.ts để kiểm thử bằng property test (không cần Phaser).
+import { DPR } from './camera';
 import Phaser from 'phaser';
 import banter from '../content/banter.json';
 import { T } from './art';
@@ -237,10 +238,10 @@ function hudBottom(scene: Phaser.Scene, x0: number, x1: number): number {
   document.querySelectorAll('.player-card, .hud-buttons').forEach((el) => {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    const l = v.x + (r.left - canvas.left) / cam.zoom;
-    const rr = v.x + (r.right - canvas.left) / cam.zoom;
+    const l = v.x + (r.left - canvas.left) * DPR / cam.zoom;
+    const rr = v.x + (r.right - canvas.left) * DPR / cam.zoom;
     if (rr < x0 || l > x1) return;
-    bottom = Math.max(bottom, v.y + (r.bottom - canvas.top) / cam.zoom);
+    bottom = Math.max(bottom, v.y + (r.bottom - canvas.top) * DPR / cam.zoom);
   });
   return bottom;
 }
