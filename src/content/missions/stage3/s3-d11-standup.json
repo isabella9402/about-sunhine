@@ -10,8 +10,8 @@
   "location": "meeting_room",
   "vocab": [
     "daily-stand-up",
-    "on-my-plate",
-    "carry-over"
+    "pending",
+    "roll-over"
   ],
   "xp": 25,
   "start": "start",
@@ -113,12 +113,12 @@
     },
     {
       "id": "carry",
-      "npcLine": "Thank you! Last thing: your ticket from last sprint, the date picker. Is it still on your plate, or should we carry it over to this sprint?",
-      "npcLine_vi": "Cảm ơn! Việc cuối: ticket của bạn từ sprint trước, cái chọn ngày. Nó vẫn đang trong danh sách việc của bạn, hay mình chuyển nó sang sprint này?",
-      "guide_vi": "On my plate = việc mình đang phải làm. Carry over = chuyển sang (sprint) sau. Trả lời rõ tình trạng + thời gian cần.",
+      "npcLine": "Thank you! Last thing: your ticket from last sprint, the date picker. Is it still pending, or should we roll it over to this sprint?",
+      "npcLine_vi": "Cảm ơn! Việc cuối: ticket của bạn từ sprint trước, cái chọn ngày. Nó vẫn đang chờ xử lý, hay mình chuyển nó sang sprint này?",
+      "guide_vi": "Pending = đang chờ, chưa xong. Roll over = chuyển (việc chưa xong) sang sprint sau. Trả lời rõ tình trạng + thời gian cần.",
       "choices": [
         {
-          "text": "Let's carry it over. It's about half done, and I need one more day. I'll finish it after the review comments.",
+          "text": "Let's roll it over. It's about half done, and I need one more day. I'll finish it after the review comments.",
           "score": 25,
           "rep": {
             "team": 2,
@@ -131,21 +131,21 @@
           "text": "I forgot about it. Maybe someone else can take it?",
           "score": 12,
           "explain_vi": "Thành thật, nhưng hãy kiểm tra tình trạng trước khi đẩy việc cho người khác.",
-          "better": "Let's carry it over. It's about half done, and I need one more day.",
+          "better": "Let's roll it over. It's about half done, and I need one more day.",
           "next": "end"
         },
         {
           "text": "What date picker?",
           "score": 3,
           "explain_vi": "J-Hope sẽ lo lắng đấy 😅 Hãy nắm rõ việc của mình.",
-          "better": "It's still on my plate. Let's carry it over. I need one more day.",
+          "better": "It's still pending. Let's roll it over. I need one more day.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Carry over, one more day. Perfect. Stand-up done in twelve minutes! New record. ...The old record was forty-seven minutes. We don't talk about that day.",
+      "npcLine": "Roll over, one more day. Perfect. Stand-up done in twelve minutes! New record. ...The old record was forty-seven minutes. We don't talk about that day.",
       "npcLine_vi": "Chuyển sang, thêm một ngày. Hoàn hảo. Stand-up xong trong mười hai phút! Kỷ lục mới. ...Kỷ lục cũ là bốn mươi bảy phút. Tụi mình không nhắc đến ngày đó.",
       "guide_vi": "Stand-up tốt: cập nhật ngắn, lắng nghe đồng đội, chuyển chủ đề dài ra ngoài, và nắm rõ việc của mình.",
       "end": true

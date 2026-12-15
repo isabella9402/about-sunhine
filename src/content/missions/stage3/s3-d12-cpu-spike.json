@@ -13,7 +13,7 @@
     "s3-d12-estimate"
   ],
   "vocab": [
-    "spike",
+    "feature-flag",
     "rule-out"
   ],
   "xp": 25,
@@ -23,7 +23,7 @@
       "id": "start",
       "npcLine": "hey, quick prod question 🔥 CPU on the reports service jumped to 95% at 10:02. did anything change? i'm not saying it's you. i'm just saying you're the only one who deployed today. 🙂",
       "npcLine_vi": "chào, hỏi nhanh về production 🔥 CPU của service báo cáo vọt lên 95% lúc 10:02. có gì thay đổi không? mình không nói là do bạn. mình chỉ nói bạn là người duy nhất deploy hôm nay. 🙂",
-      "guide_vi": "Spike = tăng vọt đột ngột. Khi có sự cố production: cung cấp thông tin chính xác (giờ, thay đổi gì), không chối, không hoảng.",
+      "guide_vi": "Feature flag = công tắc bật/tắt một tính năng mà không cần deploy lại. Khi có sự cố production: cung cấp thông tin chính xác (giờ, thay đổi gì), không chối, không hoảng.",
       "choices": [
         {
           "text": "hi daniel, yes, i deployed a small change at 10:00: the new report filter. it could be related. what can i check to help?",
@@ -75,7 +75,7 @@
     },
     {
       "id": "logs",
-      "npcLine": "ok thanks. the spike started 2 minutes after your deploy. suspicious 🕵️ but jungkook's report job also starts at 10:00. how do we rule one out?",
+      "npcLine": "ok thanks. CPU usage went up 2 minutes after your deploy. suspicious 🕵️ but jungkook's report job also starts at 10:00. how do we rule one out?",
       "npcLine_vi": "ok cảm ơn. CPU tăng vọt 2 phút sau khi bạn deploy. đáng ngờ đấy 🕵️ nhưng job báo cáo của jungkook cũng chạy lúc 10:00. làm sao loại trừ một trong hai?",
       "guide_vi": "Rule out = loại trừ (một khả năng). Đề xuất một cách kiểm tra an toàn, nhanh, có kết quả rõ ràng.",
       "choices": [

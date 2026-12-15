@@ -103,7 +103,7 @@
             "boss": 1
           },
           "explain_vi": "Hoàn hảo: quyết định rõ ràng, lý do dựa trên rủi ro, và có kế hoạch xử lý.",
-          "next": "jhope"
+          "next": "support"
         },
         {
           "text": "No-go. We should never release with any bugs.",
@@ -134,13 +134,44 @@
             "team": 2
           },
           "explain_vi": "Rất chín chắn: lắng nghe dữ kiện mới và thay đổi quyết định có lý do.",
-          "next": "jhope"
+          "next": "support"
         },
         {
           "text": "Still no-go. Rules are rules.",
           "score": 4,
           "explain_vi": "Giữ quy tắc một cách máy móc khiến khách hàng tiếp tục bị trừ tiền hai lần.",
           "better": "Good point. Then go: paying twice is worse than a checkbox.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "npcLine": "Go! Wait, one more thing. The support team will get calls from users who can't stay logged in. Last time, nobody told them about a bug, and Suga answered the phone for three hours. He was not awake for any of them. What do we tell support?",
+      "npcLine_vi": "Go! Khoan, còn một việc. Team hỗ trợ sẽ nhận cuộc gọi từ người dùng không giữ được đăng nhập. Lần trước không ai báo cho họ về một bug, và Suga phải nghe điện thoại ba tiếng liền. Không phút nào cậu ấy tỉnh táo cả. Mình báo gì cho team hỗ trợ?",
+      "guide_vi": "Khi phát hành kèm lỗi đã biết: báo trước cho team hỗ trợ khách hàng: lỗi gì, cách xử lý tạm, và khi nào có bản sửa.",
+      "choices": [
+        {
+          "text": "Let's send support a short message today: what the problem is, the workaround, and that a fix is coming tomorrow.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Chu đáo: team hỗ trợ có đủ thông tin để trả lời người dùng ngay.",
+          "next": "jhope"
+        },
+        {
+          "text": "Nothing. Users will figure it out.",
+          "score": 8,
+          "explain_vi": "Người dùng sẽ gọi điện, và team hỗ trợ sẽ không biết trả lời thế nào.",
+          "better": "Let's tell support what the problem is, the workaround, and when the fix is coming.",
+          "next": "jhope"
+        },
+        {
+          "text": "Let's tell them to unplug the phone.",
+          "score": 3,
+          "explain_vi": "Suga sẽ thích ý này 😴 nhưng khách hàng thì không.",
+          "better": "Let's send support a short message with the problem and the workaround.",
           "retry": true
         }
       ]
