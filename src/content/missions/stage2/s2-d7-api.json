@@ -15,7 +15,7 @@
     "response",
     "status-code",
     "rate-limit",
-    "works-on-my-machine"
+    "rage-click"
   ],
   "xp": 35,
   "start": "start",
@@ -29,7 +29,9 @@
         {
           "text": "Thanks! What's the exact endpoint URL, and what does the response look like when it works?",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Hỏi đúng hai thông tin quan trọng nhất trước khi code. Jungkook gật gù.",
           "next": "fourohfour"
         },
@@ -58,7 +60,9 @@
         {
           "text": "Jungkook, I'm getting a 404 from /api/reset-password on staging. I'm sending an email address in the request. Can you take a look?",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Báo lỗi đủ thông tin: endpoint, môi trường, mã lỗi, request đã gửi. Ai đọc cũng giúp được ngay.",
           "next": "machine"
         },
@@ -80,7 +84,9 @@
         {
           "text": "Sorry, bad wording! 😅 I sent a request with an email to /api/reset-password on staging, and I got a 404.",
           "score": 22,
-          "rep": { "team": 1 },
+          "rep": {
+            "team": 1
+          },
           "explain_vi": "Xin lỗi nhanh, rồi đưa đúng thông tin cần thiết. Jungkook hết giận.",
           "next": "machine"
         },
@@ -102,7 +108,9 @@
         {
           "text": "I think I found it! 😄 The endpoint in your code is \"reset-pasword\", with one \"s\". The docs say \"reset-password\". Which one should we keep?",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Chỉ ra bằng chứng cụ thể, không trách, và hỏi cách xử lý. Rất khéo!",
           "next": "ratelimit"
         },
@@ -117,14 +125,16 @@
     },
     {
       "id": "ratelimit",
-      "npcLine": "Oh no. 🙈 Fixed and deployed! ...Now you get a new error: 429 Too Many Requests. Jungkook: \"Uh... did you click the button 50 times?\"",
-      "npcLine_vi": "Ôi không. 🙈 Sửa và deploy rồi! ...Giờ bạn gặp lỗi mới: 429 Too Many Requests. Jungkook: \"Ờ... bạn có bấm nút 50 lần không đấy?\"",
-      "guide_vi": "Rate limit = giới hạn số request trong một khoảng thời gian, để chống spam. Mã 429 = gửi quá nhiều request. Thành thật nhận, rồi hỏi về giới hạn để làm giao diện cho đúng.",
+      "npcLine": "Oh no. 🙈 Fixed and deployed! ...Now you get a new error: 429 Too Many Requests. Jungkook: \"Uh... did you rage click the button 50 times?\"",
+      "npcLine_vi": "Ôi không. 🙈 Sửa và deploy rồi! ...Giờ bạn gặp lỗi mới: 429 Too Many Requests. Jungkook: \"Ờ... bạn có bấm nút điên cuồng 50 lần không đấy?\"",
+      "guide_vi": "Rate limit = giới hạn số request trong một khoảng thời gian, để chống spam. Mã 429 = gửi quá nhiều request. 💬 \"rage click\" = bấm liên tục vì sốt ruột. Người dùng thật cũng làm vậy, nên hãy làm giao diện chống rage click.",
       "choices": [
         {
-          "text": "Maybe 51 times. 😅 What's the rate limit? I can disable the button for 60 seconds after each click.",
+          "text": "Maybe 51 times. 😅 What's the rate limit? Users rage click too, so I can disable the button for 60 seconds after each click.",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Thành thật, hài hước, hỏi đúng thông tin, và đề xuất giải pháp cho người dùng. Xuất sắc!",
           "next": "end"
         },

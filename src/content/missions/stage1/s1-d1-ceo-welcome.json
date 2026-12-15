@@ -12,28 +12,27 @@
   "location": "ceo_office",
   "vocab": [
     "available",
-    "calendar-invite"
+    "calendar-invite",
+    "fyi"
   ],
   "xp": 15,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nMr. Bank meets every new team member for a short welcome coffee. He has two time slots this week: Thursday at 10:00 or Friday at 15:00. Which one works for you?\nI checked his calendar twice, so both are really free.\nBest,\nCopter",
-      "npcLine_vi": "Chào bạn, anh Bank luôn uống cà phê chào mừng ngắn với mỗi thành viên mới. Tuần này anh ấy có hai khung giờ: thứ Năm lúc 10:00 hoặc thứ Sáu lúc 15:00. Bạn tiện giờ nào? Mình đã kiểm tra lịch anh ấy hai lần, nên cả hai đều trống thật. Thân, Copter",
-      "guide_vi": "Copter mời bạn chọn time slot (khung giờ) gặp CEO. Trả lời email: chào, cảm ơn, chọn một khung giờ, kết thư.",
+      "npcLine": "Hi,\nWelcome to Sunshine Software! P'Bank has a short welcome coffee with every new person. He is available on Thursday at 10:00 or Friday at 15:00. Which time works for you?\nI checked his calendar twice. I always do.\nBest,\nCopter",
+      "npcLine_vi": "Chào bạn,\nChào mừng đến Sunshine Software! P'Bank luôn uống cà phê chào mừng ngắn với mỗi người mới. Anh ấy rảnh vào thứ Năm lúc 10:00 hoặc thứ Sáu lúc 15:00. Bạn tiện giờ nào?\nMình đã kiểm tra lịch anh ấy hai lần. Lần nào mình cũng vậy.\nThân,\nCopter",
+      "guide_vi": "Copter là thư ký của CEO. \"Available\" = rảnh, có thể gặp. Trả lời email: chào, cảm ơn, chọn một giờ, kết thư. 💬 \"P'\" là cách người Thái gọi anh/chị.",
       "choices": [
         {
-          "text": "Hi Copter, thank you for the invitation! Thursday at 10:00 works best for me. Best regards",
+          "text": "Hi Copter,\nThank you for the invitation! Thursday at 10:00 works best for me.\nBest regards",
           "score": 25,
-          "rep": {
-            "boss": 1
-          },
-          "explain_vi": "Email chuẩn: chào, cảm ơn, chọn rõ khung giờ, kết thư lịch sự. \"works best for me\" = tiện nhất với tôi.",
+          "rep": { "boss": 1 },
+          "explain_vi": "Email chuẩn: chào, cảm ơn, chọn rõ giờ, kết thư lịch sự. \"works best for me\" = tiện nhất với tôi.",
           "next": "thu"
         },
         {
-          "text": "Hi Copter, thanks! Friday at 15:00 is better for me. Best regards",
+          "text": "Hi Copter,\nThanks! Friday at 15:00 is better for me.\nBest regards",
           "score": 22,
           "explain_vi": "Cũng rất tốt: ngắn, rõ, lịch sự.",
           "next": "fri"
@@ -41,9 +40,7 @@
         {
           "text": "Whatever time. I'm busy.",
           "score": 2,
-          "rep": {
-            "boss": -2
-          },
+          "rep": { "boss": -2 },
           "explain_vi": "\"Whatever\" nghe rất thờ ơ, nhất là khi trả lời lời mời của CEO!",
           "better": "Hi Copter, thank you! Thursday at 10:00 works for me. Best regards",
           "retry": true
@@ -52,49 +49,65 @@
     },
     {
       "id": "thu",
-      "npcLine": "Great, I've booked Thursday at 10:00. One small question from Mr. Bank: coffee or tea? He says it's a test. I don't think it's a test. But he is smiling strangely.",
-      "npcLine_vi": "Tuyệt, mình đã đặt thứ Năm lúc 10:00. Anh Bank có một câu hỏi nhỏ: cà phê hay trà? Anh ấy bảo đây là bài kiểm tra. Mình không nghĩ là kiểm tra đâu. Nhưng anh ấy đang cười rất lạ.",
-      "guide_vi": "Chọn đồ uống và trả lời lịch sự. Không có đáp án sai đâu (chắc vậy).",
+      "npcLine": "Booked: Thursday at 10:00. P'Bank has one question. He asked me to type it exactly: \"Coffee or tea? Choose carefully.\"\nI don't know why he said \"carefully\". I can't lie: I'm a little scared too.",
+      "npcLine_vi": "Đã đặt: thứ Năm lúc 10:00. P'Bank có một câu hỏi. Anh ấy bảo mình gõ nguyên văn: \"Cà phê hay trà? Chọn cẩn thận.\"\nMình không biết sao anh ấy nói \"cẩn thận\". Mình không nói dối được: mình cũng hơi sợ.",
+      "guide_vi": "Chọn đồ uống và trả lời lịch sự. Có thể hỏi đùa lại về chữ \"carefully\".",
       "choices": [
         {
-          "text": "Coffee, please. And I promise to pass the test!",
-          "score": 22,
-          "explain_vi": "Lịch sự và hài hước. \"promise to + động từ\".",
+          "text": "Coffee, please! Should I be worried about the \"carefully\" part?",
+          "score": 25,
+          "rep": { "boss": 1 },
+          "explain_vi": "Trả lời rõ, lịch sự, và đùa nhẹ một chút. Rất tự nhiên.",
           "next": "end"
         },
         {
           "text": "Tea, please. Thank you!",
           "score": 22,
-          "explain_vi": "Ngắn gọn, lịch sự.",
+          "explain_vi": "Ngắn gọn, lịch sự. Hoàn toàn ổn.",
           "next": "end"
+        },
+        {
+          "text": "Beer.",
+          "score": 2,
+          "explain_vi": "10 giờ sáng, với CEO, ở công ty... 😅 Chọn cà phê hoặc trà nhé.",
+          "better": "Coffee, please! Should I be worried about the \"carefully\" part?",
+          "retry": true
         }
       ]
     },
     {
       "id": "fri",
-      "npcLine": "Booked: Friday at 15:00. Just so you know, on Friday afternoons Mr. Bank eats a lot of cookies. He will offer you one. Please say yes. Coffee or tea?",
-      "npcLine_vi": "Đã đặt: thứ Sáu lúc 15:00. Để bạn biết trước, chiều thứ Sáu anh Bank ăn rất nhiều bánh quy. Anh ấy sẽ mời bạn một cái. Làm ơn nhận nhé. Cà phê hay trà?",
-      "guide_vi": "Chọn đồ uống và trả lời lịch sự.",
+      "npcLine": "Booked: Friday at 15:00. FYI, on Friday afternoons P'Bank has cookies. He will offer you one. Please say yes. He gets sad.\nAlso, he asks: \"Coffee or tea? Choose carefully.\"",
+      "npcLine_vi": "Đã đặt: thứ Sáu lúc 15:00. Báo trước để bạn biết: chiều thứ Sáu P'Bank có bánh quy. Anh ấy sẽ mời bạn một cái. Làm ơn nhận nhé. Anh ấy sẽ buồn đấy.\nAnh ấy cũng hỏi: \"Cà phê hay trà? Chọn cẩn thận.\"",
+      "guide_vi": "💬 \"FYI\" (for your information) = báo để bạn biết, rất hay gặp trong email và Slack. Chọn đồ uống, nhận lời ăn bánh.",
       "choices": [
         {
-          "text": "Coffee, please. And I'll happily say yes to the cookie!",
-          "score": 22,
-          "explain_vi": "Lịch sự và vui vẻ. \"happily\" = sẵn lòng.",
+          "text": "Coffee, please! And yes to the cookie, of course.",
+          "score": 25,
+          "rep": { "boss": 1 },
+          "explain_vi": "Trả lời đủ cả hai ý: đồ uống và bánh quy. Dễ thương.",
           "next": "end"
         },
         {
           "text": "Tea, please. Thank you!",
           "score": 22,
-          "explain_vi": "Ngắn gọn, lịch sự.",
+          "explain_vi": "Ngắn gọn, lịch sự. Hoàn toàn ổn.",
           "next": "end"
+        },
+        {
+          "text": "No cookies. I'm on a diet.",
+          "score": 8,
+          "explain_vi": "Không sai, nhưng Copter vừa nói anh Bank sẽ buồn đấy 😅 Và bạn chưa trả lời cà phê hay trà.",
+          "better": "Coffee, please! And yes to the cookie, of course.",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Noted! I've sent you a calendar invite. Please don't be late. Mr. Bank is never late. Well, sometimes he is late. But I am never late.",
-      "npcLine_vi": "Đã ghi nhận! Mình đã gửi bạn lời mời trên lịch. Đừng đến muộn nhé. Anh Bank không bao giờ muộn. À, thỉnh thoảng anh ấy muộn. Nhưng mình thì không bao giờ.",
-      "guide_vi": "Calendar invite = lời mời họp trên lịch. Nhớ bấm \"Accept\" để xác nhận.",
+      "npcLine": "Noted! I asked P'Bank about \"carefully\". He said: \"There's no wrong answer. I just like to watch people panic.\" He was joking. ...I think.\nCalendar invite sent. P'Bank is never late. Okay, sometimes. I am never late.",
+      "npcLine_vi": "Ghi nhận! Mình hỏi P'Bank về chữ \"cẩn thận\" rồi. Anh ấy nói: \"Không có đáp án sai. Anh chỉ thích nhìn người ta hoảng thôi.\" Anh ấy đùa đấy. ...Chắc vậy.\nĐã gửi lời mời lịch. P'Bank không bao giờ trễ. Thôi được, thỉnh thoảng. Mình thì không bao giờ trễ.",
+      "guide_vi": "\"Calendar invite\" = lời mời họp gửi qua lịch. Nhớ nhấn Accept để xác nhận. 💬 \"FYI\" = để bạn biết.",
       "end": true
     }
   ]
