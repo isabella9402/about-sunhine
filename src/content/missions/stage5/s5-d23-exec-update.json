@@ -1,0 +1,193 @@
+{
+  "id": "s5-d23-exec-update",
+  "stage": 5,
+  "day": 23,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Brief the CEO without jargon",
+  "title_vi": "Báo cáo CEO không dùng thuật ngữ",
+  "npc": "bank",
+  "location": "ceo_office",
+  "requires": [
+    "s5-d23-war-room"
+  ],
+  "vocab": [
+    "bottom-line",
+    "customer-facing",
+    "contingency-plan",
+    "in-plain-english"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Sit. Copter tells me the reports were broken for 40 minutes. I have a call with Mara's CEO in fifteen minutes. Give me the bottom line. In plain English. If I hear the word 'Kubernetes', you're buying lunch.",
+      "npcLine_vi": "Ngồi đi. Copter nói với tôi báo cáo bị hỏng 40 phút. Mười lăm phút nữa tôi có cuộc gọi với CEO bên Mara. Cho tôi kết luận chính. Bằng ngôn ngữ dễ hiểu. Nếu tôi nghe thấy chữ \"Kubernetes\", bạn bao bữa trưa.",
+      "guide_vi": "Bottom line = điểm mấu chốt, kết luận chính. In plain English = bằng lời lẽ đơn giản. Báo cáo CEO: chuyện gì xảy ra, bao lâu, đã sửa chưa, có mất gì không, rồi mới đến nguyên nhân.",
+      "choices": [
+        {
+          "text": "Bottom line: from 8:47 to 9:27, about 40% of report requests failed. It's fixed, and no data was lost. A backup job ran at the wrong time and blocked the database.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Kết luận trước, có thời gian, mức độ, tình trạng, và nguyên nhân bằng lời đơn giản. Bank không chớp mắt. Đó là dấu hiệu tốt.",
+          "next": "impact"
+        },
+        {
+          "text": "Before I start: what does Mara's CEO care about most? Data safety, or how long it was down? I'll lead with that.",
+          "score": 22,
+          "explain_vi": "Hỏi điều người nghe quan tâm nhất để mở đầu bằng điều đó. Rất tinh tế.",
+          "next": "care"
+        },
+        {
+          "text": "The backup cron locked the Postgres tables, so the API threw 500s.",
+          "score": 8,
+          "explain_vi": "Cron, Postgres, 500: ba thuật ngữ trong một câu. Bank không hiểu. Và đang đếm.",
+          "better": "Bottom line: from 8:47 to 9:27, about 40% of report requests failed. It's fixed, and no data was lost. A backup job ran at the wrong time and blocked the database.",
+          "next": "jargon"
+        },
+        {
+          "text": "Honestly, it wasn't my fault.",
+          "score": 2,
+          "explain_vi": "Bank không hỏi lỗi của ai. Bank hỏi chuyện gì đã xảy ra. 😐",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "jargon",
+      "npcLine": "...Cron. Postgres. 500s. Copter, write down 'lunch'. 😐 Again. Imagine you're explaining it to my mother. She is very smart and very impatient.",
+      "npcLine_vi": "...Cron. Postgres. 500. Copter, ghi lại: \"bữa trưa\". 😐 Nói lại. Hãy tưởng tượng bạn đang giải thích cho mẹ tôi. Bà rất thông minh và rất thiếu kiên nhẫn.",
+      "choices": [
+        {
+          "text": "Bottom line: from 8:47 to 9:27, about 40% of report requests failed. It's fixed, and no data was lost. A backup job ran at the wrong time and blocked the database.",
+          "score": 25,
+          "explain_vi": "Lần này không một thuật ngữ nào. Mẹ của Bank chắc chắn sẽ hài lòng.",
+          "next": "impact"
+        },
+        {
+          "text": "The database was busy, and the website was sad.",
+          "score": 10,
+          "explain_vi": "Đơn giản thật, nhưng thiếu thông tin quan trọng: bao lâu, đã sửa chưa, có mất dữ liệu không.",
+          "better": "From 8:47 to 9:27, about 40% of reports failed. It's fixed, and no data was lost.",
+          "next": "impact"
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "npcLine": "Good question. She cares about one thing: 'Did we lose anything?' She asks it about everything. Her car, her umbrella, our reports.",
+      "npcLine_vi": "Câu hỏi hay. Bà ấy chỉ quan tâm một điều: \"Chúng ta có mất gì không?\" Bà ấy hỏi câu đó về mọi thứ. Xe hơi, cái ô, báo cáo của chúng ta.",
+      "choices": [
+        {
+          "text": "Then lead with that: no data was lost. Reports failed for about 40 minutes this morning, and it's fixed. The cause was a backup job running at the wrong time.",
+          "score": 25,
+          "explain_vi": "Mở đầu bằng đúng điều người nghe quan tâm nhất. Đó là nghệ thuật báo cáo.",
+          "next": "impact"
+        },
+        {
+          "text": "Then tell her nothing was lost. That's all.",
+          "score": 10,
+          "explain_vi": "Đúng điều cần nói đầu tiên, nhưng thiếu: bao lâu, đã sửa chưa, vì sao.",
+          "better": "No data was lost. Reports failed for about 40 minutes, and it's fixed.",
+          "next": "impact"
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "npcLine": "Hm. Good. This was customer-facing, so she'll ask: 'How many of our managers saw errors?' And then her favourite: 'Why should we trust you next Monday?'",
+      "npcLine_vi": "Hm. Tốt. Sự cố này khách hàng nhìn thấy được, nên bà ấy sẽ hỏi: \"Bao nhiêu quản lý của chúng tôi gặp lỗi?\" Rồi đến câu bà ấy thích nhất: \"Tại sao chúng tôi nên tin các anh vào thứ Hai tới?\"",
+      "guide_vi": "Customer-facing = khách hàng nhìn thấy, tiếp xúc trực tiếp. Lòng tin đến từ con số cụ thể và việc đã thay đổi, không phải từ lời hứa.",
+      "choices": [
+        {
+          "text": "About 300 managers saw an error, and most retried successfully. For next Monday: the backup is back at 3 a.m., we've added an alert, and I'll send a full report on Wednesday.",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "client": 1
+          },
+          "explain_vi": "Con số cụ thể, ba hành động đã làm, và mốc báo cáo. Lòng tin được xây bằng chi tiết.",
+          "next": "contingency"
+        },
+        {
+          "text": "I'd be honest: some managers saw errors, and I'll have the exact number in an hour. Trust comes from what we change, so I'll list our three fixes.",
+          "score": 22,
+          "explain_vi": "Không bịa số, hứa thời hạn, và hiểu lòng tin đến từ hành động. Rất trung thực.",
+          "next": "contingency"
+        },
+        {
+          "text": "Tell her it won't happen again. Ever.",
+          "score": 8,
+          "explain_vi": "\"Không bao giờ\" là lời hứa không ai giữ được. Hãy nói điều đã thay đổi.",
+          "better": "The backup is back at 3 a.m., we've added an alert, and I'll send a full report on Wednesday.",
+          "next": "ever"
+        },
+        {
+          "text": "Tell her it was a cyberattack. It sounds cooler.",
+          "score": 1,
+          "explain_vi": "Bịa chuyện với khách hàng! Bank đóng hộp bánh quy lại. Mãi mãi. 😱",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "ever",
+      "npcLine": "Bank raises one eyebrow. \"'Ever' is a big word. I don't say 'ever' to CEOs. I only say it to cookies.\" What can we actually promise?",
+      "npcLine_vi": "Bank nhướng một bên mày. \"'Không bao giờ' là từ lớn. Tôi không nói 'không bao giờ' với CEO. Tôi chỉ nói với bánh quy.\" Thực sự chúng ta hứa được điều gì?",
+      "choices": [
+        {
+          "text": "We can promise what we've changed: the backup is back at 3 a.m., there's a new alert, and she'll get a full report on Wednesday.",
+          "score": 25,
+          "explain_vi": "Hứa điều đã làm được, không hứa điều không kiểm soát được.",
+          "next": "contingency"
+        },
+        {
+          "text": "We'll try our best.",
+          "score": 10,
+          "explain_vi": "Lịch sự nhưng mơ hồ. CEO cần biết cụ thể điều gì đã thay đổi.",
+          "better": "The backup is back at 3 a.m., there's a new alert, and a full report is coming on Wednesday.",
+          "next": "contingency"
+        }
+      ]
+    },
+    {
+      "id": "contingency",
+      "npcLine": "Better. Now, what if it happens again during the big demo next month? What's our contingency plan? And don't say 'hope'. That's J-Hope's strategy, not mine.",
+      "npcLine_vi": "Khá hơn. Giờ, nếu nó xảy ra lại trong buổi demo lớn tháng sau thì sao? Kế hoạch dự phòng của chúng ta là gì? Và đừng nói \"hy vọng\". Đó là chiến lược của J-Hope, không phải của tôi.",
+      "guide_vi": "Contingency plan = kế hoạch dự phòng cho tình huống xấu. Nêu: nếu X xảy ra thì làm Y, trong bao lâu, ai chịu trách nhiệm.",
+      "choices": [
+        {
+          "text": "If reports fail, we show Mara's managers yesterday's saved reports within five minutes, and I'm on call that day. It's not perfect, but they always see data.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nếu-thì rõ ràng, có thời gian, có người chịu trách nhiệm, và thừa nhận giới hạn. Kế hoạch dự phòng thực tế.",
+          "next": "end"
+        },
+        {
+          "text": "We'll be very careful.",
+          "score": 10,
+          "explain_vi": "Cẩn thận không phải là kế hoạch. Hãy nói nếu lỗi xảy ra thì làm gì.",
+          "better": "If reports fail, we show yesterday's saved reports within five minutes, and I'm on call.",
+          "next": "end"
+        },
+        {
+          "text": "We cancel the demo, just in case.",
+          "score": 3,
+          "explain_vi": "Hủy demo để tránh demo lỗi. Bank nhìn bạn rất lâu. Rồi nhìn hộp bánh quy. 🍪",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "...Clear, honest, no Kubernetes. You've earned this. *opens a drawer and offers a cookie from a jar labelled 'TAXES'* Don't tell anyone about the jar. Copter knows. Copter can't lie. So, everyone knows.",
+      "npcLine_vi": "...Rõ ràng, trung thực, không có Kubernetes. Bạn xứng đáng với cái này. *mở ngăn kéo và mời một cái bánh quy từ chiếc hộp dán nhãn \"THUẾ\"* Đừng kể với ai về cái hộp. Copter biết. Copter không biết nói dối. Nên là, ai cũng biết.",
+      "end": true
+    }
+  ]
+}

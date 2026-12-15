@@ -1,0 +1,131 @@
+{
+  "id": "s5-d23-helpdesk-flood",
+  "stage": 5,
+  "day": 23,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "The helpdesk is flooded",
+  "title_vi": "Bộ phận IT bị hỏi dồn dập",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "requires": [
+    "s5-d23-war-room"
+  ],
+  "vocab": [
+    "canned-response",
+    "pinned-message",
+    "inundated"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "*yawn* the helpdesk is inundated. 23 people asked me if 'the internet is broken'. it's not. it's your reports thing. I was asleep at 8:46. what do I tell them? 😴",
+      "npcLine_vi": "*ngáp* bộ phận IT đang bị hỏi dồn dập. 23 người hỏi tôi \"có phải internet hỏng không\". không phải. là vụ báo cáo của bạn. lúc 8 giờ 46 tôi còn đang ngủ. tôi trả lời họ sao đây? 😴",
+      "guide_vi": "Inundated = bị dồn dập, ngập trong (câu hỏi, email...). Giải pháp: một thông báo chung được ghim (pinned message) hoặc một câu trả lời soạn sẵn (canned response).",
+      "choices": [
+        {
+          "text": "sorry, Suga! tell them: 'the reports issue is fixed, no data was lost, details in #incidents'. I'll post a pinned message there, so you can just share the link",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Xin lỗi, đưa câu trả lời ngắn gọn, và tạo một nguồn thông tin chung để Suga chỉ cần chia sẻ link.",
+          "next": "pinned"
+        },
+        {
+          "text": "sorry 😅 could you send me their questions? I'll write one canned response that covers all of them, so you can just copy and paste",
+          "score": 22,
+          "explain_vi": "Hiểu đúng vấn đề và tạo câu trả lời soạn sẵn. Suga chỉ cần copy và paste.",
+          "next": "canned"
+        },
+        {
+          "text": "tell them to restart their laptops",
+          "score": 8,
+          "explain_vi": "Lời khuyên kinh điển của IT, nhưng lần này lỗi không nằm ở laptop.",
+          "better": "sorry, Suga! tell them: 'the reports issue is fixed, no data was lost, details in #incidents'. I'll post a pinned message there, so you can just share the link",
+          "next": "restart"
+        },
+        {
+          "text": "tell them it's DNS",
+          "score": 3,
+          "explain_vi": "Daniel đọc được tin này. Daniel đang viết một bản tuyên bố dài ba trang. 😐",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "restart",
+      "npcLine": "...I said that. 23 people restarted. one of them was Bank. he's not happy 😐 what do I really tell them?",
+      "npcLine_vi": "...tôi nói vậy rồi. 23 người khởi động lại máy. một trong số đó là Bank. anh ấy không vui 😐 thật ra tôi nên nói gì với họ?",
+      "choices": [
+        {
+          "text": "sorry, Suga! tell them: 'the reports issue is fixed, no data was lost, details in #incidents'. I'll post a pinned message there, so you can just share the link",
+          "score": 25,
+          "explain_vi": "Giờ mới đúng thông tin. Và một thông báo ghim để không ai phải hỏi lại.",
+          "next": "pinned"
+        },
+        {
+          "text": "tell them it's fixed",
+          "score": 10,
+          "explain_vi": "Đúng nhưng thiếu. Mọi người còn lo có mất dữ liệu không, và muốn biết xem thông tin ở đâu.",
+          "better": "tell them: 'it's fixed, no data was lost, details in #incidents'",
+          "next": "pinned"
+        }
+      ]
+    },
+    {
+      "id": "canned",
+      "npcLine": "fine. most questions are: 'is it fixed', 'did I lose data', 'is it my laptop'. go",
+      "npcLine_vi": "được. hầu hết câu hỏi là: \"đã sửa chưa\", \"tôi có mất dữ liệu không\", \"có phải do laptop của tôi không\". viết đi",
+      "guide_vi": "Canned response = câu trả lời soạn sẵn. Trả lời đúng từng câu hỏi phổ biến, ngắn gọn.",
+      "choices": [
+        {
+          "text": "here: 'yes, it's fixed. no, no data was lost. no, it's not your laptop. details are pinned in #incidents.' copy, paste, nap 😄",
+          "score": 25,
+          "explain_vi": "Trả lời đúng ba câu hỏi theo đúng thứ tự, kèm một câu đùa rất hợp với Suga.",
+          "next": "pinned"
+        },
+        {
+          "text": "'everything is fine, please stop asking'",
+          "score": 10,
+          "explain_vi": "Hơi cộc, và chưa trả lời câu hỏi về dữ liệu.",
+          "better": "'yes, it's fixed. no, no data was lost. no, it's not your laptop.'",
+          "next": "pinned"
+        }
+      ]
+    },
+    {
+      "id": "pinned",
+      "npcLine": "pinned. shared. 23 tickets closed in one minute 🎉 new record. next time there's an incident, can you post this before people find me?",
+      "npcLine_vi": "đã ghim. đã chia sẻ. 23 ticket đóng trong một phút 🎉 kỷ lục mới. lần tới có sự cố, bạn đăng cái này trước khi mọi người tìm đến tôi được không?",
+      "guide_vi": "Đưa bài học vào quy trình: thêm bước thông báo cho IT vào checklist xử lý sự cố.",
+      "choices": [
+        {
+          "text": "deal. I'll add 'post a pinned update for the helpdesk' to our incident checklist. you won't be the first to find out again",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Biến lời phàn nàn thành một bước trong quy trình. Suga sẽ ngủ yên hơn.",
+          "next": "end"
+        },
+        {
+          "text": "sure, if I remember",
+          "score": 10,
+          "explain_vi": "\"Nếu nhớ\" thường là \"quên\". Hãy đưa nó vào checklist.",
+          "better": "deal. I'll add a pinned helpdesk update to our incident checklist",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "good. now I can go back to... *yawn* ...monitoring. with my eyes closed. it's a technique 😴",
+      "npcLine_vi": "tốt. giờ tôi có thể quay lại... *ngáp* ...giám sát hệ thống. nhắm mắt. đó là một kỹ thuật 😴",
+      "end": true
+    }
+  ]
+}

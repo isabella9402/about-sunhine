@@ -1,0 +1,237 @@
+{
+  "id": "s5-d23-war-room",
+  "stage": 5,
+  "day": 23,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Run the war room as incident commander",
+  "title_vi": "Điều hành phòng chiến sự với vai trò chỉ huy sự cố",
+  "npc": "daniel",
+  "location": "meeting_room",
+  "vocab": [
+    "incident-commander",
+    "war-room",
+    "mitigate",
+    "point-person"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Okay. War room. The reports API is failing 40% of requests. Mara's managers are refreshing like it's a concert ticket sale. J-Hope says you're the incident commander. So, commander. What's first?",
+      "npcLine_vi": "Được rồi. Phòng chiến sự. API báo cáo đang lỗi 40% request. Các quản lý của Mara bấm làm mới như đang săn vé concert. J-Hope nói bạn là chỉ huy sự cố. Vậy, chỉ huy. Việc đầu tiên là gì?",
+      "guide_vi": "Incident commander = người điều phối sự cố: không tự sửa hết, mà phân vai, giữ bình tĩnh và cập nhật thông tin. War room = phòng họp khẩn để xử lý sự cố.",
+      "choices": [
+        {
+          "text": "First, roles. I'll coordinate. Daniel, you lead the investigation. Jungkook, check this morning's changes. And I'll update Mara and Bank every 30 minutes.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Phân vai rõ ràng và có lịch cập nhật cho khách hàng và CEO. Daniel gật đầu: đây đúng là việc của chỉ huy.",
+          "next": "roles"
+        },
+        {
+          "text": "Before we assign anything: when did it start, and what changed around that time? A deploy, a config change, more traffic?",
+          "score": 22,
+          "explain_vi": "Hỏi thời điểm và thay đổi gần nhất: hai câu hỏi vàng khi điều tra sự cố.",
+          "next": "clues"
+        },
+        {
+          "text": "Everybody look at everything!",
+          "score": 8,
+          "explain_vi": "Ai cũng xem mọi thứ nghĩa là không ai chịu trách nhiệm gì. Hãy phân vai.",
+          "better": "First, roles. I'll coordinate. Daniel, you lead the investigation. Jungkook, check this morning's changes. And I'll update Mara and Bank every 30 minutes.",
+          "next": "chaos"
+        },
+        {
+          "text": "Who broke it? Let's find them first.",
+          "score": 2,
+          "explain_vi": "Tìm người để đổ lỗi giữa lúc sự cố đang diễn ra? Daniel lắc đầu. Khách hàng vẫn đang chờ. 😐",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "chaos",
+      "npcLine": "Everybody looked at everything. Now four people are restarting the same server, and Jungkook just restarted mine. 😐 Want to try that again, with roles?",
+      "npcLine_vi": "Mọi người đã xem mọi thứ. Giờ bốn người đang khởi động lại cùng một máy chủ, và Jungkook vừa khởi động lại máy của tôi. 😐 Thử lại, có phân vai nhé?",
+      "choices": [
+        {
+          "text": "First, roles. I'll coordinate. Daniel, you lead the investigation. Jungkook, check this morning's changes. And I'll update Mara and Bank every 30 minutes.",
+          "score": 25,
+          "explain_vi": "Giờ mới có trật tự. Ba người, ba việc, một người điều phối.",
+          "next": "roles"
+        },
+        {
+          "text": "Daniel, you decide who does what.",
+          "score": 10,
+          "explain_vi": "Bạn là chỉ huy. Phân vai là việc của bạn.",
+          "better": "Daniel, you lead the investigation. Jungkook, check this morning's changes. I'll coordinate.",
+          "next": "roles"
+        }
+      ]
+    },
+    {
+      "id": "clues",
+      "npcLine": "Good instinct. It started at 8:47. Three things happened around then: Jungkook's deploy at 8:40, a database backup at 8:45, and the usual Monday traffic. Now, who does what?",
+      "npcLine_vi": "Bản năng tốt. Bắt đầu lúc 8 giờ 47. Có ba chuyện xảy ra quanh thời điểm đó: Jungkook deploy lúc 8 giờ 40, một bản sao lưu database lúc 8 giờ 45, và lưu lượng thứ Hai như thường lệ. Giờ, ai làm gì?",
+      "guide_vi": "Có ba nghi phạm: đừng đoán một mình, hãy chia người kiểm tra song song.",
+      "choices": [
+        {
+          "text": "Let's check them in parallel. Daniel, you take the database. Jungkook, check your deploy. I'll coordinate and update Mara and Bank every 30 minutes.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Chia việc theo từng giả thuyết và giữ vai trò điều phối. Rất bài bản.",
+          "next": "roles"
+        },
+        {
+          "text": "It's the deploy. Roll it back now.",
+          "score": 10,
+          "explain_vi": "Có thể đúng, nhưng chỉ là đoán. Còn hai khả năng khác chưa kiểm tra.",
+          "better": "Let's check them in parallel. Daniel, the database. Jungkook, your deploy.",
+          "next": "roles"
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "npcLine": "Roles set. Jungkook: 'My deploy only changed a button colour.' I believe him. The button is very green. And I found it: the backup job is locking the reports database. It runs every Monday. Usually at 3 a.m. Someone moved it to 8:45. Options?",
+      "npcLine_vi": "Đã phân vai. Jungkook: \"Bản deploy của tôi chỉ đổi màu một cái nút.\" Tôi tin cậu ấy. Cái nút xanh lắm. Và tôi tìm ra rồi: job sao lưu đang khóa database báo cáo. Nó chạy mỗi thứ Hai. Thường là lúc 3 giờ sáng. Ai đó đã dời nó sang 8 giờ 45. Phương án?",
+      "guide_vi": "Mitigate = giảm thiểu tác động. Thứ tự đúng khi có sự cố: giảm thiểu cho khách hàng trước, tìm nguyên nhân gốc sau.",
+      "choices": [
+        {
+          "text": "First, let's mitigate: can we pause the backup now and run it again tonight? Customers first, root cause later.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đúng thứ tự ưu tiên: dập lửa cho khách hàng trước, điều tra sau. Daniel đã đặt tay lên bàn phím.",
+          "next": "mitigated"
+        },
+        {
+          "text": "What's the risk if we stop the backup halfway? I don't want to fix one problem and create a worse one.",
+          "score": 22,
+          "explain_vi": "Hỏi rủi ro trước khi hành động: tránh biến một sự cố thành hai sự cố.",
+          "next": "risk"
+        },
+        {
+          "text": "Let's find out who moved it.",
+          "score": 8,
+          "explain_vi": "Chuyện đó để sau. Khách hàng vẫn đang gặp lỗi.",
+          "better": "First, let's mitigate: can we pause the backup now and run it again tonight? Customers first, root cause later.",
+          "next": "focus"
+        },
+        {
+          "text": "Delete the backup. Problem solved.",
+          "score": 2,
+          "explain_vi": "Không còn bản sao lưu thì sự cố tiếp theo sẽ là thảm họa. Daniel rút tay khỏi bàn phím. 😱",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "npcLine": "Later. Blame is for the postmortem. And our postmortems don't do blame either. Customers are still seeing errors. So?",
+      "npcLine_vi": "Để sau. Đổ lỗi là việc của buổi postmortem. Mà postmortem của chúng ta cũng không đổ lỗi. Khách hàng vẫn đang gặp lỗi. Vậy?",
+      "choices": [
+        {
+          "text": "First, let's mitigate: can we pause the backup now and run it again tonight? Customers first, root cause later.",
+          "score": 25,
+          "explain_vi": "Quay về ưu tiên số một: khách hàng.",
+          "next": "mitigated"
+        },
+        {
+          "text": "Okay, let's wait and see if it finishes soon.",
+          "score": 10,
+          "explain_vi": "Chờ xem trong khi 40% request lỗi là quá thụ động.",
+          "better": "Let's pause the backup now and run it again tonight.",
+          "next": "mitigated"
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "npcLine": "Smart question. If we stop it, we just lose today's backup. Yesterday's is safe. No data at risk.",
+      "npcLine_vi": "Câu hỏi thông minh. Nếu dừng nó, ta chỉ mất bản sao lưu hôm nay. Bản hôm qua vẫn an toàn. Không có dữ liệu nào gặp rủi ro.",
+      "choices": [
+        {
+          "text": "Then let's pause it now and run it again tonight at 3 a.m. Daniel, go ahead. I'll tell Mara we've found the cause.",
+          "score": 25,
+          "explain_vi": "Quyết định nhanh sau khi có thông tin, giao việc rõ, và nhớ cập nhật khách hàng.",
+          "next": "mitigated"
+        },
+        {
+          "text": "Okay, maybe. Let's wait a bit.",
+          "score": 10,
+          "explain_vi": "Đã biết không có rủi ro mà vẫn chờ. Hãy quyết định.",
+          "better": "Then let's pause it now and run it again tonight. Daniel, go ahead.",
+          "next": "mitigated"
+        }
+      ]
+    },
+    {
+      "id": "mitigated",
+      "npcLine": "Backup paused. Error rate dropping: 40%... 15%... 2%. 📉 Okay, plot twist. Hana just walked in, very excited: 'Should we move the whole database to a new server? Right now?' Everyone here is very tired.",
+      "npcLine_vi": "Đã tạm dừng sao lưu. Tỷ lệ lỗi đang giảm: 40%... 15%... 2%. 📉 Rồi, tình tiết bất ngờ. Hana vừa bước vào, rất hào hứng: \"Mình có nên chuyển cả database sang máy chủ mới không? Ngay bây giờ?\" Mọi người ở đây đều rất mệt.",
+      "guide_vi": "Đang có sự cố thì không làm thay đổi lớn. Ghi nhận ý tưởng, để dành cho buổi postmortem.",
+      "choices": [
+        {
+          "text": "Thanks, Hana, good thinking, but not during an incident. Let's write it down for the postmortem. Right now we keep things stable and watch the numbers.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tôn trọng ý tưởng, từ chối đúng lúc, và giải thích vì sao. Hana không buồn, còn học được một quy tắc.",
+          "next": "bank"
+        },
+        {
+          "text": "Sure, why not? Let's try it.",
+          "score": 8,
+          "explain_vi": "Thay đổi lớn ngay giữa sự cố là cách biến 2% thành 100%. 😱",
+          "better": "Good thinking, Hana, but not during an incident. Let's write it down for the postmortem.",
+          "next": "bank"
+        },
+        {
+          "text": "Hana, please leave the war room.",
+          "score": 4,
+          "explain_vi": "Đúng là không phải lúc, nhưng câu này làm Hana tổn thương. Có cách nói tử tế hơn.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "npcLine": "Errors at zero. 🟢 Last thing: Copter called. Bank wants an update in his office in ten minutes. 'No jargon.' Who goes? And what's the plan here while you're away?",
+      "npcLine_vi": "Lỗi về không. 🟢 Việc cuối: Copter gọi. Bank muốn được cập nhật trong phòng anh ấy sau mười phút. \"Không thuật ngữ.\" Ai đi? Và trong lúc bạn vắng mặt thì ở đây làm gì?",
+      "guide_vi": "Point person = người đầu mối. Khi chỉ huy rời phòng, phải giao lại cho một người cụ thể.",
+      "choices": [
+        {
+          "text": "I'll go, I'm the incident commander. Daniel, you're the point person here: watch the error rate and ping me if anything changes. Then we write the timeline together.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nhận trách nhiệm báo cáo, giao người đầu mối, và nghĩ tới bước tiếp theo (dòng thời gian). Chỉ huy thực thụ.",
+          "next": "end"
+        },
+        {
+          "text": "Can Daniel go? He knows the details.",
+          "score": 10,
+          "explain_vi": "Daniel cần ở lại theo dõi hệ thống. Báo cáo cho CEO là việc của chỉ huy.",
+          "better": "I'll go, I'm the incident commander. Daniel, you're the point person here.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Go. I'll watch the graphs. 📈 Not bad, commander. Nobody shouted, nobody blamed, and it wasn't DNS. ...I checked DNS anyway. Twice. Old habits.",
+      "npcLine_vi": "Đi đi. Tôi sẽ theo dõi biểu đồ. 📈 Không tệ đâu, chỉ huy. Không ai la hét, không ai đổ lỗi, và không phải do DNS. ...Tôi vẫn kiểm tra DNS. Hai lần. Thói quen cũ.",
+      "end": true
+    }
+  ]
+}

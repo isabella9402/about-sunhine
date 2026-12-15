@@ -126,8 +126,12 @@ def main():
         try:
             ph = phonemes(text, british)
         except Exception:  # misaki đôi khi lỗi với dấu câu lạ: đọc bản đã bỏ ký hiệu (tên file vẫn theo câu gốc)
-            ph = phonemes(re.sub(r"[^\w\s.,!?'-]", ' ', text), british)
             print('fallback:', text[:60], flush=True)
+            try:
+                ph = phonemes(re.sub(r"[^\w\s.,!?'-]", ' ', text), british)
+            except Exception:  # vẫn lỗi: đọc từng câu rồi ghép
+                parts = [p for p in re.split(r'(?<=[.!?])\s+', re.sub(r"[^A-Za-z0-9\s.,!?']", ' ', text)) if p.strip()]
+                ph = ' '.join(phonemes(p, british) for p in parts)
         samples, sr = k.create(ph, voice=st, speed=1.0, is_phonemes=True, sentence_pause=0.3)
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             sf.write(w.name, samples, sr)

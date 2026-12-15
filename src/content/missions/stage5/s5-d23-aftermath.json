@@ -1,0 +1,130 @@
+{
+  "id": "s5-d23-aftermath",
+  "stage": 5,
+  "day": 23,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Keep the postmortem blameless",
+  "title_vi": "Giữ buổi postmortem không đổ lỗi",
+  "npc": "v",
+  "location": "open_space",
+  "requires": [
+    "s5-d23-war-room"
+  ],
+  "vocab": [
+    "contributing-factor",
+    "near-miss",
+    "runbook"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "found it 🕵️ the backup was moved to 8:45 by... Suga. on Friday. the commit message says 'stop waking me up at 3am' 😂 should I post it in #general?",
+      "npcLine_vi": "tìm ra rồi 🕵️ bản sao lưu bị dời sang 8 giờ 45 bởi... Suga. hôm thứ Sáu. commit ghi \"đừng đánh thức tôi lúc 3 giờ sáng nữa\" 😂 tôi đăng lên #general nhé?",
+      "guide_vi": "Blameless postmortem: tìm nguyên nhân trong quy trình, không bêu tên cá nhân. Contributing factor = yếu tố góp phần gây ra sự cố.",
+      "choices": [
+        {
+          "text": "please don't 😅 it's not about Suga. the real question is why one schedule change could break reports with no review and no alert. let's put that in the postmortem",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Bảo vệ đồng nghiệp và chuyển câu hỏi sang quy trình. Đúng tinh thần không đổ lỗi.",
+          "next": "factors"
+        },
+        {
+          "text": "haha, poor Suga. let's talk to him privately first. he probably had a good reason. then we look at the process, not the person",
+          "score": 22,
+          "explain_vi": "Nói chuyện riêng trước, giả định thiện chí, rồi mới nhìn vào quy trình. Rất tử tế.",
+          "next": "suga"
+        },
+        {
+          "text": "yes, but add a funny gif",
+          "score": 8,
+          "explain_vi": "Ảnh vui về đồng nghiệp gây sự cố: buồn cười với mọi người, trừ Suga.",
+          "better": "please don't. it's not about Suga. let's look at why there was no review and no alert",
+          "next": "gif"
+        },
+        {
+          "text": "post it with his photo and a crown 👑",
+          "score": 2,
+          "explain_vi": "Suga sẽ tỉnh dậy. Và Suga giữ mật khẩu wifi. Đừng. 😱",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "gif",
+      "npcLine": "😬 I almost did. then I remembered our postmortems are blameless. and Suga controls the wifi password. so... what should we focus on instead?",
+      "npcLine_vi": "😬 suýt thì tôi làm thật. rồi tôi nhớ ra postmortem của chúng ta không đổ lỗi. và Suga giữ mật khẩu wifi. vậy... nên tập trung vào điều gì?",
+      "choices": [
+        {
+          "text": "the contributing factors: schedule changes don't need a review, and we had no alert for database locks. that's what we fix",
+          "score": 25,
+          "explain_vi": "Gọi tên các yếu tố trong quy trình. Sửa hệ thống, không sửa con người.",
+          "next": "factors"
+        },
+        {
+          "text": "on not doing it again",
+          "score": 10,
+          "explain_vi": "Đúng, nhưng chung chung. Hãy chỉ ra cụ thể điều gì trong quy trình cần sửa.",
+          "better": "the contributing factors: no review for schedule changes, and no alert for database locks",
+          "next": "factors"
+        }
+      ]
+    },
+    {
+      "id": "suga",
+      "npcLine": "talked to him 😴 the 3am backup kept triggering a disk alert that woke him up every Monday. so he moved it. honestly, fair 😅",
+      "npcLine_vi": "nói chuyện với anh ấy rồi 😴 bản sao lưu lúc 3 giờ sáng cứ kích hoạt cảnh báo ổ đĩa làm anh ấy thức giấc mỗi thứ Hai. nên anh ấy dời nó đi. thật lòng thì, cũng hợp lý 😅",
+      "choices": [
+        {
+          "text": "fair indeed. so we have two contributing factors: a noisy alert, and no review for schedule changes. let's fix both, not blame Suga",
+          "score": 25,
+          "explain_vi": "Hiểu lý do, gọi tên đúng hai yếu tố trong quy trình. Suga sẽ ngủ ngon hơn, hệ thống cũng vậy.",
+          "next": "factors"
+        },
+        {
+          "text": "okay, but he still broke it",
+          "score": 10,
+          "explain_vi": "Đúng về mặt kỹ thuật, nhưng quy trình đã cho phép điều đó xảy ra. Hãy sửa quy trình.",
+          "better": "so we have two contributing factors: a noisy alert, and no review for schedule changes",
+          "next": "factors"
+        }
+      ]
+    },
+    {
+      "id": "factors",
+      "npcLine": "okay, I'm writing the postmortem 📝 contributing factors listed. also: Daniel says there was a near-miss last month. same backup, less traffic, nobody noticed. anything else to add?",
+      "npcLine_vi": "rồi, tôi đang viết postmortem 📝 đã liệt kê các yếu tố góp phần. còn nữa: Daniel nói tháng trước đã có một lần suýt xảy ra sự cố. cùng bản sao lưu, ít lưu lượng hơn, không ai để ý. còn gì cần thêm không?",
+      "guide_vi": "Near-miss = sự cố suýt xảy ra. Runbook = tài liệu hướng dẫn từng bước xử lý một tình huống, để ai cũng làm được.",
+      "choices": [
+        {
+          "text": "yes: a runbook for this, so anyone can pause the backup in two minutes. and let's add the near-miss too, so we learn from it",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Biến bài học thành công cụ (runbook) và học cả từ lần suýt xảy ra. Postmortem chất lượng.",
+          "next": "end"
+        },
+        {
+          "text": "no, I think we're done",
+          "score": 10,
+          "explain_vi": "Bỏ lỡ cơ hội: lần suýt xảy ra là một dấu hiệu cảnh báo đáng ghi lại.",
+          "better": "yes: a runbook, so anyone can pause the backup in two minutes. and add the near-miss",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "added 📚 runbook ticket created. Suga reacted with 😴👍. that's his highest honour. I named the incident 'Kevin Three' anyway. some traditions are sacred 🐛",
+      "npcLine_vi": "đã thêm 📚 đã tạo ticket viết runbook. Suga thả 😴👍. đó là vinh dự cao nhất của anh ấy. tôi vẫn đặt tên sự cố là \"Kevin Ba\". có những truyền thống là bất khả xâm phạm 🐛",
+      "end": true
+    }
+  ]
+}
