@@ -1,5 +1,5 @@
 // Bố cục văn phòng (đơn vị: ô 16×16). Sau này có thể thay bằng file Tiled (.tmj) mà không đổi phần còn lại.
-import { RUG, type Dir, type FloorKind } from './art';
+import { RUG, SQUADS, type Dir, type FloorKind } from './art';
 
 export { RUG };
 
@@ -52,6 +52,10 @@ export function floorAt(x: number, y: number): FloorKind {
   if (x <= 7 && y >= 10 && y <= 17) return 'lib';
   if (x <= 9 && y >= 19) return 'pantry';
   if (x >= 24 && y >= 20) return 'meeting';
+  for (let i = 0; i < SQUADS.length; i++) {
+    const q = SQUADS[i];
+    if (x >= q.x0 && x <= q.x1 && y >= q.y0 && y <= q.y1) return `squad${i}` as FloorKind;
+  }
   if (x >= RUG.x && x < RUG.x + 3 && y >= RUG.y && y < RUG.y + 3) return 'rug';
   if (x >= 11 && x <= 22 && y >= 19 && y <= 23) return 'chill';
   if (x >= 11 && x <= 22 && y >= 24) return 'lobby';
@@ -81,8 +85,9 @@ const vwall = (art: string, x: number, y0: number, y1: number, doors: number[] =
 /* ---------- khu làm việc chung: 2 dãy × 5 cụm bàn ---------- */
 const POD_X = [10, 14, 18, 22, 26];
 const CHAIR_COLORS = ['chairCoral', 'chairMint', 'chairYellow', 'chairBlue'];
-const pods = (deskY: number, chairY: number): PropPlacement[] =>
-  POD_X.flatMap((x, i) => [
+// xếp so le kiểu gạch: dãy giữa lệch 2 ô để không thành "lớp học"
+const pods = (deskY: number, chairY: number, xs = POD_X): PropPlacement[] =>
+  xs.flatMap((x, i) => [
     { art: 'desk', x, y: deskY, fw: 3 },
     { art: CHAIR_COLORS[i % 4], x, y: chairY },
     { art: CHAIR_COLORS[(i + 1) % 4], x: x + 2, y: chairY },
@@ -116,7 +121,10 @@ export const PROPS_LAYOUT: PropPlacement[] = [
 
   // Khu làm việc chung
   ...pods(3, 4),
-  ...pods(7, 8),
+  ...pods(7, 8, [12, 16, 20, 24]),
+  { art: 'signMobile', x: 29, y: 3, fw: 2 },
+  { art: 'signWeb', x: 11, y: 8 },
+  { art: 'signData', x: 29, y: 14, fw: 2 },
   ...pods(13, 14),
   { art: 'printer', x: 29, y: 2 },
   { art: 'plant', x: 9, y: 2 },
@@ -243,9 +251,9 @@ export const NPC_LAYOUT: NpcPlacement[] = [
 export const EXTRAS: ExtraPlacement[] = [
   { x: 10, y: 4, dir: 'up' },
   { x: 18, y: 4, dir: 'up' },
-  { x: 10, y: 8, dir: 'up' },
+  { x: 14, y: 8, dir: 'up' },
   { x: 20, y: 8, dir: 'up' },
-  { x: 28, y: 8, dir: 'up' },
+  { x: 22, y: 8, dir: 'up' },
   { x: 12, y: 14, dir: 'up' },
   { x: 14, y: 14, dir: 'up' },
   { x: 20, y: 14, dir: 'up' },
@@ -256,7 +264,7 @@ export const EXTRAS: ExtraPlacement[] = [
   // đi tuần
   { x: 10, y: 11, dir: 'right', walkTo: { x: 26, y: 11 } },
   { x: 12, y: 18, dir: 'right', walkTo: { x: 22, y: 18 } },
-  { x: 25, y: 2, dir: 'down', walkTo: { x: 25, y: 17 } },
+  { x: 10, y: 5, dir: 'right', walkTo: { x: 28, y: 5 } },
   { x: 4, y: 20, dir: 'right', walkTo: { x: 4, y: 26 } },
 ];
 

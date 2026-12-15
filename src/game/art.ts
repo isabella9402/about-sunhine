@@ -350,8 +350,14 @@ export const pixelTextWidth = (text: string) => text.length * 4 - 1;
 /* ------------------------------------------------------------------ */
 /* Sàn và tường                                                         */
 /* ------------------------------------------------------------------ */
-export type FloorKind = 'wood' | 'hr' | 'it' | 'pantry' | 'meeting' | 'mat' | 'rug' | 'chill' | 'ceo' | 'lib' | 'lobby';
+export type FloorKind = 'wood' | 'hr' | 'it' | 'pantry' | 'meeting' | 'mat' | 'rug' | 'chill' | 'ceo' | 'lib' | 'lobby' | 'squad0' | 'squad1' | 'squad2';
 /** Thảm tròn ở khu thư giãn (3×3 ô), góc trên-trái */
+/** Thảm màu theo squad dưới mỗi dãy bàn (khu làm việc chung) */
+export const SQUADS = [
+  { name: 'MOBILE', x0: 10, x1: 28, y0: 3, y1: 4, col: '#ffb4a2', edge: '#e5806b' },
+  { name: 'WEB', x0: 12, x1: 26, y0: 7, y1: 8, col: '#9ee6cf', edge: '#4fb894' },
+  { name: 'DATA', x0: 10, x1: 28, y0: 13, y1: 14, col: '#c3b5f5', edge: '#8b77d9' },
+];
 export const RUG = { x: 12, y: 20 };
 
 /** Nhiễu xác định theo tọa độ (0..1), để mỗi ô sàn hơi khác nhau mà lần nào vẽ cũng giống nhau. */
@@ -429,6 +435,17 @@ export function drawFloorTile(c: Ctx, x: number, y: number, kind: FloorKind, tx:
     case 'chill': {
       const a = (Math.floor(tx / 1) + ty) % 2 === 0;
       carpet(c, x, y, gx, gy, a ? '#ddd7ff' : '#d3ccfb', 4);
+      break;
+    }
+    case 'squad0':
+    case 'squad1':
+    case 'squad2': {
+      const q = SQUADS[+kind.slice(5)];
+      carpet(c, x, y, gx, gy, q.col, 9);
+      if (ty === q.y0) r(0, 0, T, 1, q.edge), r(0, 1, T, 1, '#fffaf2');
+      if (ty === q.y1) r(0, 15, T, 1, q.edge), r(0, 14, T, 1, '#fffaf2');
+      if (tx === q.x0) r(0, 0, 1, T, q.edge), r(1, 0, 1, T, '#fffaf2');
+      if (tx === q.x1) r(15, 0, 1, T, q.edge), r(14, 0, 1, T, '#fffaf2');
       break;
     }
     case 'rug': {
@@ -839,6 +856,23 @@ const pot = (c: Ctx, x: number, y: number, w: number, h: number, col: string) =>
   rect(c, x + w - 2, y + 2, 1, h - 2, shade(col, -25));
   rect(c, x + 1, y + 1, w - 2, 1, '#5a3d2b'); // đất
 };
+
+/** Biển squad cắm cọc ở đầu dãy bàn */
+function teamSign(text: string, col: string): PropArt {
+  const tw = pixelTextWidth(text);
+  const w = Math.max(16, tw + 4);
+  return {
+    w, h: 24,
+    draw: (c) => {
+      rect(c, 0, 0, w, 11, shade(col, -35));
+      rect(c, 1, 1, w - 2, 9, col);
+      rect(c, 1, 1, w - 2, 1, shade(col, 30));
+      pixelText(c, text, Math.round((w - tw) / 2), 3, '#ffffff');
+      rect(c, Math.floor(w / 2) - 1, 11, 2, 11, '#6a6478');
+      rect(c, Math.floor(w / 2) - 3, 22, 6, 2, '#4a4458');
+    },
+  };
+}
 
 export const PROPS: Record<string, PropArt> = {
   desk: {
@@ -1702,6 +1736,9 @@ export const PROPS: Record<string, PropArt> = {
       rect(c, 9, 0, 1, 18, '#8f9cab');
     },
   },
+  signMobile: teamSign('MOBILE', '#e5806b'),
+  signWeb: teamSign('WEB', '#3fa886'),
+  signData: teamSign('DATA', '#7a66cc'),
   whiteboard: {
     w: 32, h: 30,
     draw: (c) => {
