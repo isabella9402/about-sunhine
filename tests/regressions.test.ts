@@ -123,3 +123,36 @@ describe('background coworkers (user rule: no beards or big curly hair)', async 
     for (const n of Object.values(NPCS)) expect(NOT_FOR_EXTRAS, n.id).not.toContain(n.look);
   });
 });
+
+describe("Bank flirts with Copter only when they're alone (user rule)", async () => {
+  const banter = (await import('../src/content/banter.json')).default;
+  const { aloneInCeoSuite, isPrivate } = await import('../src/game/routineLogic');
+  it('private skits are only Bank ↔ Copter, alternate speakers and fit a bubble', () => {
+    expect(banter.privateChats.length).toBeGreaterThanOrEqual(3);
+    for (const c of banter.privateChats) {
+      expect([c.a, c.b].sort()).toEqual(['bank', 'copter']);
+      c.lines.forEach((l, i) => {
+        expect(l.who).toBe(i % 2 ? 'b' : 'a');
+        expect(l.en.length).toBeLessThanOrEqual(80);
+        expect(l.vi.length).toBeGreaterThan(0);
+      });
+    }
+  });
+  it('never "alone" while the player or anyone else is inside the CEO suite', () => {
+    const tile = fc.record({ x: fc.integer({ min: 0, max: 39 }), y: fc.integer({ min: 0, max: 27 }) });
+    fc.assert(
+      fc.property(tile, fc.array(tile, { maxLength: 30 }), (player, others) => {
+        const alone = aloneInCeoSuite(player, others);
+        expect(alone).toBe(!isPrivate(player) && !others.some(isPrivate));
+      }),
+      { numRuns: 3000 },
+    );
+  });
+  it('Bank sits in the inner office, Copter guards the outer one (CEO inside, assistant outside)', () => {
+    const bank = NPC_LAYOUT.find((n) => n.id === 'bank')!;
+    const copter = NPC_LAYOUT.find((n) => n.id === 'copter')!;
+    const door = 31;
+    expect(isPrivate(bank) && isPrivate(copter)).toBe(true);
+    expect(copter.x - door).toBeLessThan(bank.x - door);
+  });
+});

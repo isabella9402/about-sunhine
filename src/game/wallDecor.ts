@@ -22,7 +22,7 @@ export const WALL_DECOR: Decor[] = [
   { kind: 'poster', x: 432, text: 'TEAM UP', bg: '#ff6f91', fg: '#fff4e0' },
   { kind: 'window', x: 468, w: 24 },
   { kind: 'sign', cx: 503, text: 'CEO', bg: '#c99a2e', fg: '#3a2410' },
-  { kind: 'painting', x: 550, w: 36 },
+  { kind: 'painting', x: 570, w: 36 },
   { kind: 'window', x: 612, w: 24 },
 ];
 

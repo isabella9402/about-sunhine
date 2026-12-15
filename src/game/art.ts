@@ -452,7 +452,20 @@ export function drawFloorTile(c: Ctx, x: number, y: number, kind: FloorKind, tx:
       break;
     }
     case 'ceo': {
-      // sàn gỗ óc chó xương cá + thảm xanh than ở giữa
+      if (tx <= 34) {
+        // phòng chờ: đá cẩm thạch trắng vân xám, ron vàng đồng
+        r(0, 0, T, T, (tx + ty) % 2 ? '#f4f1ea' : '#ece7dc');
+        for (let k = 0; k < 3; k++) {
+          const px = Math.floor(hash(tx, ty, 40 + k) * 12);
+          const py = Math.floor(hash(tx, ty, 50 + k) * 12);
+          for (let q = 0; q < 4; q++) r(px + q, py + (q >> 1), 1, 1, k ? '#d6d0c4' : '#c9c1b2');
+        }
+        r(0, 0, T, 1, '#d8b45a');
+        r(0, 0, 1, T, '#d8b45a');
+        if (hash(tx, ty, 41) < 0.5) for (let k = 0; k < 3; k++) r(4 + k, 9 - k, 1, 1, '#ffffff');
+        break;
+      }
+      // phòng Bank: sàn gỗ óc chó xương cá + thảm Ba Tư ở góc tiếp khách
       const dark = ['#8a5a3a', '#7d5033', '#946342'];
       for (let j = 0; j < T; j += 4)
         for (let i = 0; i < T; i += 8) {
@@ -461,21 +474,21 @@ export function drawFloorTile(c: Ctx, x: number, y: number, kind: FloorKind, tx:
           if (k) r(i, j, 8, 4, col), r(i, j + 3, 8, 1, '#6a4028');
           else r(i, j, 8, 4, shade(col, 8)), r(i + 7, j, 1, 4, '#6a4028');
         }
-      if (tx >= 33 && tx <= 38 && ty >= 7 && ty <= 9) {
-        // thảm Ba Tư: viền vàng, dải đỏ rượu có họa tiết, nền xanh than, huy chương giữa
-        const W = 96, H = 48;
+      const RX = 36, RY = 6, W = 48, H = 64;
+      if (tx >= RX && tx < RX + W / T && ty >= RY && ty < RY + H / T) {
+        // viền vàng, dải đỏ rượu có họa tiết, nền xanh than, huy chương giữa
         for (let j = 0; j < T; j++)
           for (let i = 0; i < T; i++) {
-            const u = gx + i - 33 * T, v = gy + j - 7 * T;
+            const u = gx + i - RX * T, v = gy + j - RY * T;
             const d = Math.min(u, v, W - 1 - u, H - 1 - v);
-            const md = Math.abs(u - 47.5) + Math.abs(v - 23.5) * 2;
+            const md = Math.abs(u - (W / 2 - 0.5)) * 1.3 + Math.abs(v - (H / 2 - 0.5));
             let col: string;
             if (d === 0) col = '#e8d8b0';
             else if (d <= 2) col = d === 1 ? '#e0b44a' : '#c99a2e';
             else if (d === 3) col = '#4a1620';
             else if (d <= 7) col = (u + v) % 4 === 0 && d === 5 ? '#e0b44a' : '#7a2633';
             else if (d === 8) col = '#c99a2e';
-            else if (md < 26) col = md >= 23 ? '#e0b44a' : md < 9 ? '#e8d8b0' : md < 12 ? '#c99a2e' : '#7a2633';
+            else if (md < 20) col = md >= 17 ? '#e0b44a' : md < 6 ? '#e8d8b0' : md < 9 ? '#c99a2e' : '#7a2633';
             else col = (u + v) % 8 === 0 || (u - v + 800) % 8 === 0 ? '#2c3c6e' : '#22305a';
             r(i, j, 1, 1, col);
           }

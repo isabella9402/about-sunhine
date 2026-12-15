@@ -127,28 +127,29 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'waterCooler', x: 30, y: 13 },
   { art: 'bigPlant', x: 30, y: 17 },
 
-  // Phòng CEO (vách kính viền vàng, cửa ở x=31, y=6)
+  // Phòng CEO (vách kính viền vàng, cửa ở x=31, y=6): phòng chờ + bàn thư ký Copter ở ngoài,
+  // vách kính thứ hai (cửa ở x=35, y=6) ngăn phòng làm việc riêng của Bank ở trong
   ...vwall('glassLuxV', 31, 2, 9, [6]),
   ...hwall('glassLuxH', 31, 39, 10),
+  ...vwall('glassLuxV', 35, 2, 9, [6]),
+  // phòng chờ (sàn đá cẩm thạch)
   { art: 'bookshelfLux', x: 32, y: 2 },
-  { art: 'trophyCase', x: 33, y: 2 },
-  { art: 'credenza', x: 34, y: 2, fw: 3 },
-  { art: 'bookshelfLux', x: 37, y: 2 },
-  { art: 'espressoBar', x: 38, y: 2, fw: 2 },
-  { art: 'ceoDeskLux', x: 34, y: 5, fw: 3, counter: true },
-  { art: 'chairBoss', x: 35, y: 4 },
-  // bàn thư ký riêng của CEO (Copter) ngay cạnh bàn sếp
-  { art: 'secDesk', x: 32, y: 5, fw: 2, counter: true },
-  { art: 'chairMint', x: 33, y: 4 },
-  { art: 'globe', x: 38, y: 4 },
-  { art: 'sculpture', x: 39, y: 6 },
-  // góc tiếp khách
-  { art: 'coffeeTableLux', x: 34, y: 8, fw: 3 },
+  { art: 'espressoBar', x: 33, y: 2, fw: 2 },
+  { art: 'secDesk', x: 33, y: 4, fw: 2, counter: true },
+  { art: 'chairBoss', x: 34, y: 3 },
+  { art: 'armchairLux', x: 32, y: 9 },
   { art: 'armchairLux', x: 33, y: 9 },
-  { art: 'sofaLux', x: 34, y: 9, fw: 3 },
-  { art: 'armchairLux', x: 37, y: 9 },
-  { art: 'floorLamp', x: 32, y: 9 },
-  { art: 'floorLamp', x: 38, y: 9 },
+  { art: 'bigPlantLux', x: 34, y: 9 },
+  { art: 'sculpture', x: 32, y: 7 },
+  // phòng Bank
+  { art: 'credenza', x: 36, y: 2, fw: 3 },
+  { art: 'globe', x: 39, y: 2 },
+  { art: 'ceoDeskLux', x: 36, y: 5, fw: 3, counter: true },
+  { art: 'chairBoss', x: 37, y: 4 },
+  { art: 'trophyCase', x: 39, y: 7 },
+  { art: 'coffeeTableLux', x: 36, y: 8, fw: 3 },
+  { art: 'sofaLux', x: 36, y: 9, fw: 3 },
+  { art: 'floorLamp', x: 39, y: 8 },
   { art: 'bigPlantLux', x: 39, y: 9 },
 
   // IT Helpdesk & phòng server (cửa ở x=31, y=14..15)
@@ -222,8 +223,8 @@ export const NPC_LAYOUT: NpcPlacement[] = [
   { id: 'jimin', x: 14, y: 4, dir: 'up' },
   { id: 'v', x: 12, y: 8, dir: 'up' },
   { id: 'jungkook', x: 16, y: 8, dir: 'up' },
-  { id: 'bank', x: 35, y: 4, dir: 'down' },
-  { id: 'copter', x: 33, y: 4, dir: 'down' },
+  { id: 'bank', x: 37, y: 4, dir: 'down' },
+  { id: 'copter', x: 34, y: 3, dir: 'down' },
   { id: 'tomas', x: 28, y: 4, dir: 'up' },
   { id: 'hana', x: 24, y: 14, dir: 'up' },
   { id: 'mara', x: 38, y: 22, dir: 'left' },

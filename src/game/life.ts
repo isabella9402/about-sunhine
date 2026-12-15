@@ -1,5 +1,6 @@
 // "Sức sống" của văn phòng: NPC chào khi bạn đi ngang, nhìn quanh, hiện biểu cảm;
 // đồng nghiệp quay sang tán gẫu với nhau; bạn có thể bắt chuyện với bất kỳ ai.
+import { aloneInCeoSuite } from './routineLogic';
 import Phaser from 'phaser';
 import banter from '../content/banter.json';
 import { T, type Dir } from './art';
@@ -232,7 +233,11 @@ export class OfficeLife {
   private npcChat() {
     if (this.o.blocked()) return;
     const npcs = new Map(this.o.npcs().map((n) => [n.id, n]));
-    const options = banter.npcChats.filter((c) => {
+    // chỉ có hai người trong phòng CEO → Bank tranh thủ thả thính Copter
+    const others = [...this.o.npcs().filter((n) => n.id !== 'bank' && n.id !== 'copter').map((n) => tileOf(n.sprite)), ...this.o.extras.map((e) => tileOf(e.sprite))];
+    const alone = aloneInCeoSuite(this.o.playerTile(), others);
+    const pool = alone && Math.random() < 0.7 ? banter.privateChats : banter.npcChats;
+    const options = pool.filter((c) => {
       const a = npcs.get(c.a);
       const b = npcs.get(c.b);
       return a && b && this.visible(a.sprite) && !this.busy.has(a.sprite) && !this.busy.has(b.sprite) && !this.facingPlayer.has(c.a) && !this.facingPlayer.has(c.b);

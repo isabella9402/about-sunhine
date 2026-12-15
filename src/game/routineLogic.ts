@@ -92,3 +92,6 @@ export function choosePlan(
 export function routeTo(from: P, goals: P[], g: Grid, avoid: Set<string> = new Set()): P[] | null {
   return findPath(from, goals, (x, y) => walkable(g, x, y) && !avoid.has(`${x},${y}`), g.w, g.h);
 }
+
+/** Bank và Copter chỉ có hai người trong dãy phòng CEO: người chơi và mọi người khác đều ở ngoài */
+export const aloneInCeoSuite = (player: P, others: readonly P[]) => !isPrivate(player) && others.every((o) => !isPrivate(o));
