@@ -123,7 +123,12 @@ def main():
 
     for i, (h, (voice, text)) in enumerate(sorted(todo.items())):
         st, british = style(voice)
-        samples, sr = k.create(phonemes(text, british), voice=st, speed=1.0, is_phonemes=True, sentence_pause=0.3)
+        try:
+            ph = phonemes(text, british)
+        except Exception:  # misaki đôi khi lỗi với dấu câu lạ: đọc bản đã bỏ ký hiệu (tên file vẫn theo câu gốc)
+            ph = phonemes(re.sub(r"[^\w\s.,!?'-]", ' ', text), british)
+            print('fallback:', text[:60], flush=True)
+        samples, sr = k.create(ph, voice=st, speed=1.0, is_phonemes=True, sentence_pause=0.3)
         with tempfile.NamedTemporaryFile(suffix='.wav') as w:
             sf.write(w.name, samples, sr)
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-b:a', a.bitrate,

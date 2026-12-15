@@ -170,3 +170,13 @@ describe('zoom snaps to whole numbers (bug: pixel art "breaks" after pinch-zoom 
     );
   });
 });
+
+describe('vocab split across files (vocab.json + content/vocab/*.json)', async () => {
+  const base = (await import('../src/content/vocab.json')).default as { id: string; term: string }[];
+  const extra = Object.values(import.meta.glob<{ default: { id: string; term: string }[] }>('../src/content/vocab/*.json', { eager: true })).flatMap((m) => m.default);
+  it('no id or term appears twice across all vocab files (parallel writers can clash)', () => {
+    const all = [...base, ...extra];
+    expect(new Set(all.map((v) => v.id)).size).toBe(all.length);
+    expect(new Set(all.map((v) => v.term.toLowerCase())).size).toBe(all.length);
+  });
+});
