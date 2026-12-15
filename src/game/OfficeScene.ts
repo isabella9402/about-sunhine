@@ -3,7 +3,8 @@ import {
   DIRS, PROPS, T, drawClock, drawPainting, drawFloorTile, drawKanban, drawMarker,
   drawNeon, drawPoster, outlineRegion, drawSign, drawWall, drawWindow, type Dir,
 } from './art';
-import { CREW_SCALE, CREW, LOOKS, NOT_FOR_EXTRAS, SPRITE_H, crewFrames, crewUrl, defaultLook, isLook, walkFrames, type Look } from './crew';
+import { CHIBI, CHIBI_WALK, chibiFrame, chibiPal, chibiSheet } from './chibi';
+import { CREW_SCALE, CREW, LOOKS, NOT_FOR_EXTRAS, SPRITE_H, crewFrames, crewUrl, walkFrames } from './crew';
 import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
 import { DELTA, buildGrid, canTalkFrom, talkSpots, walkable, type Grid } from './grid';
@@ -75,10 +76,16 @@ export class OfficeScene extends Phaser.Scene {
     for (const look of LOOKS) this.load.image(`crew-${look}`, crewUrl(look));
   }
 
-  /** Ngoại hình người chơi đã chọn (hồ sơ cũ chưa có thì lấy mặc định theo giới tính) */
-  private playerLook(): Look {
-    const p = useGame.getState().profile;
-    return isLook(p?.look) ? p.look : defaultLook(p?.gender ?? 'male');
+  /** Vẽ lại bảng sprite chibi của người chơi theo hồ sơ (da, tóc, áo, kính) */
+  private makePlayerTexture() {
+    if (this.textures.exists('player-chibi')) this.textures.remove('player-chibi');
+    const tex = this.textures.addCanvas('player-chibi', chibiSheet(chibiPal(useGame.getState().profile)))!;
+    tex.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    DIRS.forEach((d, r) => {
+      for (let i = 0; i < CHIBI.cols; i++) tex.add(chibiFrame(d, i), 0, i * CHIBI.frameW, r * CHIBI.frameH, CHIBI.frameW, CHIBI.frameH);
+      this.anims.remove(`walk-player-${d}`);
+      this.anims.create({ key: `walk-player-${d}`, frames: CHIBI_WALK.map((i) => ({ key: 'player-chibi', frame: chibiFrame(d, i) })), frameRate: 9, repeat: -1 });
+    });
   }
 
   /** Sprite nhân vật office-crew, chân đặt ở đáy ô */
@@ -96,7 +103,8 @@ export class OfficeScene extends Phaser.Scene {
     this.placeNpcs();
     this.placeExtras();
 
-    this.player = this.crewSprite(this.playerLook(), this.dir);
+    this.makePlayerTexture();
+    this.player = this.add.sprite(0, 0, 'player-chibi', chibiFrame(this.dir, 0)).setOrigin(0.5, CHIBI.footY / CHIBI.frameH);
     this.syncSprite(this.player, this.tile);
     this.makePlayerLabel();
 
@@ -316,7 +324,7 @@ export class OfficeScene extends Phaser.Scene {
   /** Đồng nghiệp làm nền: người ngồi thì thỉnh thoảng gõ phím / quay sang, người đi tuần thì đi qua lại */
   private placeExtras() {
     // không để đồng nghiệp nào trùng ngoại hình với người chơi
-    const extraLooks = EXTRA_LOOKS.filter((l) => l !== this.playerLook());
+    const extraLooks = EXTRA_LOOKS;
     EXTRAS.forEach((e, i) => {
       const look = extraLooks[i % extraLooks.length];
       this.extraLooks.push(look);
@@ -594,7 +602,7 @@ export class OfficeScene extends Phaser.Scene {
       return false;
     }
     this.moving = true;
-    this.player.anims.play(`walk-${this.playerLook()}-${dir}`, true);
+    this.player.anims.play(`walk-player-${dir}`, true);
     this.tile = next;
     this.player.setDepth(next.y * T + T);
     this.tweens.add({
@@ -638,7 +646,8 @@ export class OfficeScene extends Phaser.Scene {
 
   private refreshPlayerLook() {
     this.player.anims.stop();
-    this.player.setTexture(`crew-${this.playerLook()}`, `${this.dir}-0`);
+    this.makePlayerTexture();
+    this.player.setTexture('player-chibi', chibiFrame(this.dir, 0));
     this.makePlayerLabel();
   }
 

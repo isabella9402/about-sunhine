@@ -3,10 +3,9 @@ import { useState } from 'react';
 import { useGame } from '../store/gameStore';
 import { dayDef, hasNextDay } from '../systems/missions';
 import { levelFromXp } from '../systems/progression';
-import { STAGES, MISSIONS, NPCS } from '../content';
+import { STAGES, MISSIONS } from '../content';
 import { speak, ttsAvailable } from '../speech/tts';
-import { CREW, LOOKS, bodyOf, defaultLook, isLook } from '../game/crew';
-import Portrait from './Portrait';
+import { PlayerPortrait } from './Portrait';
 import type { PlayerProfile } from '../content/types';
 
 export function TitleScreen() {
@@ -55,9 +54,24 @@ export function TitleScreen() {
   );
 }
 
-const SKINS = ['#f3d9c0', '#f1c27d', '#e8b796', '#d9a066', '#c68642', '#8d5524'];
+const SKINS = ['#fbe6d4', '#f6dcc4', '#f0cfae', '#e8bf98', '#d9a77c', '#b98361'];
 /** Ngoại hình người chơi chọn được: mọi ngoại hình office-crew, trừ của nhân vật chính */
-const PLAYER_LOOKS = LOOKS.filter((l) => !('extra' in CREW.looks[l]) && !Object.values(NPCS).some((n) => n.look === l));
+const HAIRS = ['#1a1a1a', '#3b2314', '#6b4226', '#a0522d', '#c9a227', '#8a8fa8'];
+const SHIRTS = ['#5b6ee1', '#4ec9b0', '#ff7a6b', '#ffcf4a', '#9b6be0', '#f4f1ea', '#2f3b52'];
+const HAIR_STYLES: [PlayerProfile['hairStyle'], string][] = [['short', 'Ngắn'], ['spiky', 'Dựng'], ['bun', 'Búi'], ['long', 'Dài']];
+
+function Swatches({ label, value, options, onPick }: { label: string; value: string; options: string[]; onPick: (c: string) => void }) {
+  return (
+    <div className="cc-row">
+      <span className="cc-label">{label}</span>
+      <div className="cc-swatches" role="radiogroup" aria-label={label}>
+        {options.map((c) => (
+          <button key={c} role="radio" aria-checked={value === c} aria-label={c} className={value === c ? 'on' : ''} style={{ background: c }} onClick={() => onPick(c)} />
+        ))}
+      </div>
+    </div>
+  );
+}
 export const NAME_MAX = 14;
 /** Nickname hợp lệ: bỏ khoảng trắng thừa, tối đa NAME_MAX ký tự */
 export const cleanName = (n: string) => n.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
@@ -65,13 +79,11 @@ export const cleanName = (n: string) => n.replace(/\s+/g, ' ').trim().slice(0, N
 export function CharacterScreen() {
   const s = useGame();
   const [p, setP] = useState<PlayerProfile>(
-    s.profile ?? { name: '', gender: 'male', skin: SKINS[1], hair: '#1a1a1a', hairStyle: 'short', shirt: '#5b6ee1', glasses: false, look: defaultLook('male') },
+    s.profile ?? { name: '', gender: 'male', skin: SKINS[1], hair: '#1a1a1a', hairStyle: 'short', shirt: '#5b6ee1', glasses: false },
   );
   const set = (patch: Partial<PlayerProfile>) => setP((q) => ({ ...q, ...patch }));
   const name = cleanName(p.name);
   const hasSave = s.completed.length > 0 || s.xp > 0;
-  const look = isLook(p.look) ? p.look : defaultLook(p.gender);
-  const choices = PLAYER_LOOKS.filter((l) => bodyOf(l) === (p.gender === 'female' ? 'F' : 'M'));
   return (
     <div className="overlay">
       <div className="modal character">
@@ -79,7 +91,7 @@ export function CharacterScreen() {
         <p className="cc-sub">Tạo nhân vật: nhân viên mới của Sunshine Software là ai?</p>
         <div className="cc-body">
           <div className="cc-preview">
-            <Portrait look={look} full />
+            <PlayerPortrait profile={p} full />
             <div className="cc-badge">
               <b>{name || 'Your name'}</b>
               <span>Intern I</span>
@@ -106,19 +118,32 @@ export function CharacterScreen() {
                     role="radio"
                     aria-checked={p.gender === g}
                     className={p.gender === g ? 'on' : ''}
-                    onClick={() => set({ gender: g, look: defaultLook(g) })}
+                    onClick={() => set({ gender: g, hairStyle: g === 'female' ? 'long' : 'short' })}
                   >
                     {g === 'male' ? '♂ Nam' : '♀ Nữ'}
                   </button>
                 ))}
               </div>
             </div>
-            <div className="cc-row cc-looks-row">
-              <span className="cc-label">Ngoại hình</span>
-              <div className="cc-looks" role="radiogroup" aria-label="Ngoại hình">
-                {choices.map((l) => (
-                  <button key={l} role="radio" aria-checked={look === l} aria-label={CREW.looks[l].role} title={CREW.looks[l].role} className={look === l ? 'on' : ''} onClick={() => set({ look: l })}>
-                    <Portrait look={l} size={40} />
+            <Swatches label="Màu da" value={p.skin} options={SKINS} onPick={(skin) => set({ skin })} />
+            <div className="cc-row">
+              <span className="cc-label">Kiểu tóc</span>
+              <div className="seg" role="radiogroup" aria-label="Kiểu tóc">
+                {HAIR_STYLES.map(([v, t]) => (
+                  <button key={v} role="radio" aria-checked={p.hairStyle === v} className={p.hairStyle === v ? 'on' : ''} onClick={() => set({ hairStyle: v })}>
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <Swatches label="Màu tóc" value={p.hair} options={HAIRS} onPick={(hair) => set({ hair })} />
+            <Swatches label="Màu áo" value={p.shirt} options={SHIRTS} onPick={(shirt) => set({ shirt })} />
+            <div className="cc-row">
+              <span className="cc-label">Kính</span>
+              <div className="seg" role="radiogroup" aria-label="Kính">
+                {[false, true].map((v) => (
+                  <button key={String(v)} role="radio" aria-checked={p.glasses === v} className={p.glasses === v ? 'on' : ''} onClick={() => set({ glasses: v })}>
+                    {v ? '👓 Có' : 'Không'}
                   </button>
                 ))}
               </div>
@@ -129,7 +154,7 @@ export function CharacterScreen() {
           className="btn primary wide"
           disabled={!name}
           onClick={() => {
-            s.setProfile({ ...p, name, look });
+            s.setProfile({ ...p, name });
             s.setScreen(s.profile && hasSave ? 'title' : hasSave ? 'play' : 'tutorial');
           }}
         >

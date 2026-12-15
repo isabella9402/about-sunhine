@@ -180,3 +180,17 @@ describe('vocab split across files (vocab.json + content/vocab/*.json)', async (
     expect(new Set(all.map((v) => v.term.toLowerCase())).size).toBe(all.length);
   });
 });
+
+import { chibiPal, chibiFrame, CHIBI, CHIBI_WALK } from '../src/game/chibi';
+describe('player chibi sprite', () => {
+  it('derives a full palette from any profile (old saves without fields included)', () => {
+    const p = chibiPal(null);
+    expect(p.hairStyle).toBe('short');
+    expect(chibiPal({ name: 'A', gender: 'female', skin: '#ffffff', hair: '#000000', hairStyle: 'bun', shirt: '#123456', glasses: true }).female).toBe(true);
+  });
+  it('walk frames are distinct from the idle frame and fit the sheet', () => {
+    expect(CHIBI_WALK.every((i) => i > 0 && i < CHIBI.cols)).toBe(true);
+    expect(new Set(CHIBI_WALK.map((i) => chibiFrame('down', i))).size).toBe(CHIBI_WALK.length);
+    expect(chibiFrame('left', 0)).toBe('left-0');
+  });
+});

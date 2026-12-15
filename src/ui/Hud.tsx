@@ -4,9 +4,8 @@ import { levelFromXp } from '../systems/progression';
 import { inboxMissions } from '../systems/missions';
 import { NPCS } from '../content';
 import { bus } from '../bus';
-import Portrait from './Portrait';
+import { PlayerPortrait } from './Portrait';
 import { PixelIcon } from './Icons';
-import { defaultLook, isLook } from '../game/crew';
 
 export default function Hud() {
   const xp = useGame((s) => s.xp);
@@ -24,7 +23,6 @@ export default function Hud() {
 
   const stage = useGame((s) => s.stage);
   const profile = useGame((s) => s.profile);
-  const look = isLook(profile?.look) ? profile.look : defaultLook(profile?.gender ?? 'male');
   const lv = levelFromXp(xp, stage);
   const pct = Math.min(100, Math.round((lv.xpInLevel / lv.xpNeeded) * 100));
 
@@ -32,7 +30,7 @@ export default function Hud() {
     <>
       <div className="hud">
         <div className="player-card">
-          <Portrait look={look} size={44} />
+          <PlayerPortrait profile={profile} size={44} />
           <div className="pc-info">
             <div className="pc-rank px-font">
               {profile && <span className="pc-name">{profile.name} · </span>}
