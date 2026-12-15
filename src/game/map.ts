@@ -224,6 +224,9 @@ export const NPC_LAYOUT: NpcPlacement[] = [
   { id: 'jungkook', x: 16, y: 8, dir: 'up' },
   { id: 'bank', x: 35, y: 4, dir: 'down' },
   { id: 'copter', x: 33, y: 4, dir: 'down' },
+  { id: 'tomas', x: 28, y: 4, dir: 'up' },
+  { id: 'hana', x: 24, y: 14, dir: 'up' },
+  { id: 'mara', x: 38, y: 22, dir: 'left' },
 ];
 
 /** Đồng nghiệp làm nền cho văn phòng đông vui (không nói chuyện được) */
@@ -231,7 +234,6 @@ export const EXTRAS: ExtraPlacement[] = [
   { x: 10, y: 4, dir: 'up' },
   { x: 18, y: 4, dir: 'up' },
   { x: 22, y: 4, dir: 'up' },
-  { x: 28, y: 4, dir: 'up' },
   { x: 10, y: 8, dir: 'up' },
   { x: 20, y: 8, dir: 'up' },
   { x: 26, y: 8, dir: 'up' },
@@ -239,11 +241,10 @@ export const EXTRAS: ExtraPlacement[] = [
   { x: 12, y: 14, dir: 'up' },
   { x: 14, y: 14, dir: 'up' },
   { x: 20, y: 14, dir: 'up' },
-  { x: 24, y: 14, dir: 'up' },
   { x: 26, y: 14, dir: 'up' },
   { x: 35, y: 24, dir: 'up' },
-  { x: 26, y: 23, dir: 'up' },
   { x: 37, y: 24, dir: 'up' },
+  { x: 26, y: 23, dir: 'up' },
   // đi tuần
   { x: 10, y: 11, dir: 'right', walkTo: { x: 26, y: 11 } },
   { x: 12, y: 18, dir: 'right', walkTo: { x: 22, y: 18 } },
