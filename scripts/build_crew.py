@@ -65,13 +65,13 @@ SKIN_SRC = [
     [(203, 170, 132), (176, 127, 86), (154, 98, 67), (110, 73, 65), (72, 50, 52)],         # ngăm
     [(145, 120, 94), (125, 88, 62), (110, 67, 48), (80, 48, 45), (52, 33, 37)],            # rất ngăm
 ]
-SKIN_ASIA = {
-    'A': [(255, 238, 212), (255, 223, 188), (245, 204, 166), (182, 142, 126), (115, 89, 92)],  # trắng ấm
-    'B': [(255, 232, 199), (251, 213, 171), (237, 189, 147), (174, 131, 116), (109, 84, 88)],  # sáng ấm
-    'C': [(255, 226, 187), (241, 199, 153), (225, 173, 127), (163, 119, 101), (103, 77, 81)],  # be ấm
-    'D': [(250, 218, 176), (234, 190, 142), (214, 164, 118), (158, 114, 96), (100, 74, 78)],    # nâu mật ong
-    'E': [(244, 208, 162), (224, 176, 128), (200, 148, 102), (146, 104, 86), (94, 68, 72)],      # rám nắng
+SKIN_ASIA = {  # da sáng kiểu Đông Á (hơi hồng đào), bóng đổ cũng sáng để mặt không bị đen
+    'A': [(255, 244, 230), (255, 232, 212), (250, 214, 190), (214, 166, 150), (108, 85, 90)],  # trắng hồng
+    'B': [(255, 240, 222), (255, 226, 200), (244, 204, 176), (204, 154, 136), (108, 85, 90)],  # sáng
+    'C': [(255, 236, 212), (252, 218, 186), (238, 194, 160), (196, 146, 124), (108, 85, 90)],  # sáng ấm
 }
+SKIN_ASIA['D'] = SKIN_ASIA['B']
+SKIN_ASIA['E'] = SKIN_ASIA['C']
 # Tóc: 14 vai trò màu, khoá theo màu của bảng tóc đen gốc
 HAIR_ROLES = [(31, 23, 43), (29, 22, 39), (35, 26, 46), (35, 28, 45), (23, 20, 27), (34, 30, 39), (37, 34, 41),
               (45, 39, 51), (54, 50, 60), (58, 46, 58), (67, 58, 64), (72, 66, 79), (90, 77, 90), (104, 94, 100)]
@@ -120,7 +120,7 @@ ASIA = {
     'Rosa_a': ('B', 'black'), 'Rosa_b': ('E', 'black'), 'Rosa_c': ('A', 'chestnut'),
     'Sam_a': ('E', 'black'), 'Sam_b': ('B', 'brown'), 'Sam_c': ('D', 'vdbrown'),
     'Theo_a': ('B', 'black'), 'Theo_b': ('D', 'black'), 'Theo_c': ('C', 'brown'),
-    'Bank_x': ('B', None), 'Copter_x': ('C', None),
+    'Bank_x': ('B', None), 'Copter_x': ('A', None),
 }
 # Mắt xanh (dải màu xanh dương + xanh bạc hà, chỉ ở y 22–29 của khung) → nâu đậm / gần đen; điểm sáng trắng của mắt giữ nguyên
 EYE_MAP = {(30, 37, 96): (28, 20, 26), (40, 67, 140): (54, 36, 36), (58, 111, 184): (88, 62, 54),
@@ -134,10 +134,14 @@ def asianize(im, key):
     fh = meta['frameH']
     present = {px[x, y][:3] for y in range(im.height) for x in range(im.width) if px[x, y][3]}
     head = Counter(px[x, y][:3] for y in range(im.height) for x in range(im.width) if px[x, y][3] and y % fh <= 24)
-    skin_map = {}
+    skin_map, face_map = {}, {}
     for ramp in SKIN_SRC:
         if ramp[2] in present:
             skin_map.update(zip(ramp, SKIN_ASIA[skin_t]))
+            # bóng tóc đổ lên nửa mặt dùng màu tối nhất (cũng là viền người): chỉ trong vùng mặt thì làm sáng lại
+            soft = _mix([SKIN_ASIA[skin_t][2]], [SKIN_ASIA[skin_t][3]], 0.35)[0]
+            face_map[ramp[4]] = soft
+            face_map[ramp[3]] = soft
     hair_map = {}
     if hair_t:
         src = max(HAIR_SRC, key=lambda f: sum(head[c] for c in HAIR_SRC[f]))  # bảng tóc chiếm nhiều nhất ở đầu
@@ -150,10 +154,19 @@ def asianize(im, key):
             if not p[3]:
                 continue
             c = hair_map.get(p[:3]) if hy else None
+            c = c or (face_map.get(p[:3]) if FACE_Y[0] <= y % fh <= FACE_Y[1] and face_inner(px, x, y, p[:3]) else None)
             c = c or skin_map.get(p[:3]) or (EYE_MAP.get(p[:3]) if ey else None)
             if c:
                 px[x, y] = (*c, p[3])
     return im
+
+FACE_Y = (16, 30)
+def face_inner(px, x, y, col):
+    """Pixel bóng nằm trong mặt (không phải viền): cả trái và phải đều có pixel không trong suốt khác màu viền ngoài"""
+    w = px.__self__.width if hasattr(px, '__self__') else 10**9
+    l = px[x - 1, y] if x > 0 else (0, 0, 0, 0)
+    r = px[x + 1, y] if x + 1 < w else (0, 0, 0, 0)
+    return l[3] > 0 and r[3] > 0
 
 BASES = {}  # ảnh gốc (chưa đổi da/tóc) cho các ngoại hình phối riêng bên dưới
 for key, _ in looks:
