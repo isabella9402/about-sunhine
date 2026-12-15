@@ -6,7 +6,7 @@ import type { Grid } from './grid';
 import type { Line, OfficeFun } from './fun';
 import type { LifeExtra, OfficeLife } from './life';
 import type { P } from './pathfinding';
-import { choosePlan, exitOf, officePois, routeTo, type Plan, type Poi } from './routineLogic';
+import { choosePlan, exitOf, officePois, routeTo, strollTiles, type Plan, type Poi } from './routineLogic';
 import type { PropPlacement } from './map';
 
 export interface RoutineExtra extends LifeExtra {
@@ -41,7 +41,7 @@ interface Options {
 }
 
 const STEP_MS = 330;
-const MAX_OUT = 5;
+const MAX_OUT = 9;
 const key = (p: P) => `${p.x},${p.y}`;
 const tileOf = (s: Phaser.GameObjects.Sprite): P => ({ x: Math.floor(s.x / T), y: Math.floor((s.y - 1) / T) });
 const dirTo = (a: P, b: P): Dir => (b.x > a.x ? 'right' : b.x < a.x ? 'left' : b.y > a.y ? 'down' : 'up');
@@ -50,12 +50,14 @@ const pick = <X>(xs: readonly X[]) => xs[Math.floor(Math.random() * xs.length)];
 export class OfficeRoutine {
   private mates: Mate[];
   private pois: Poi[];
+  private strolls: P[];
 
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly o: Options,
   ) {
     this.pois = officePois(o.props, o.grid);
+    this.strolls = strollTiles(o.grid);
     this.mates = o.extras.map((e) => {
       const home = tileOf(e.sprite);
       return { e, home, exit: e.seated ? exitOf(home, e.homeDir, o.grid) : home, state: 'home', at: null, goal: null, pinned: false, visiting: null };
@@ -65,7 +67,7 @@ export class OfficeRoutine {
   start() {
     // người không có bàn thì đi luôn, người có bàn thỉnh thoảng mới đứng dậy
     this.mates.forEach((m) => !m.e.seated && this.scene.time.delayedCall(500 + Math.random() * 3000, () => this.goOut(m)));
-    this.scene.time.addEvent({ delay: 3500, loop: true, callback: () => this.tick() });
+    this.scene.time.addEvent({ delay: 2200, loop: true, callback: () => this.tick() });
   }
 
   /** Đang ra khỏi chỗ ngồi */
@@ -76,7 +78,7 @@ export class OfficeRoutine {
   private tick() {
     if (this.o.blocked()) return;
     const out = this.mates.filter((m) => m.state === 'out' && m.e.seated === false && m.exit !== m.home).length;
-    if (out >= MAX_OUT || Math.random() < 0.35) return;
+    if (out >= MAX_OUT || Math.random() < 0.15) return;
     const ready = this.mates.filter((m) => m.state === 'home' && m.exit && !m.pinned && !this.o.life.isBusy(m.e.sprite));
     if (ready.length) this.goOut(pick(ready));
   }
@@ -89,7 +91,7 @@ export class OfficeRoutine {
 
   private goOut(m: Mate) {
     const visitable = this.mates.map((x, i) => ({ x, i })).filter(({ x }) => x.state === 'home' && x.e.seated && x.exit && !x.pinned).map(({ i }) => i);
-    const plan = choosePlan(Math.random, this.mates.indexOf(m), this.pois, this.taken(), visitable);
+    const plan = choosePlan(Math.random, this.mates.indexOf(m), this.pois, this.taken(), visitable, this.strolls);
     if (!plan) return;
     const goal = this.goalOf(plan);
     if (!goal || !m.exit) return;
@@ -111,6 +113,7 @@ export class OfficeRoutine {
 
   private goalOf(plan: Plan): { tile: P; face: Dir } | null {
     if (plan.kind === 'poi') return { tile: plan.poi.tile, face: plan.poi.face };
+    if (plan.kind === 'stroll') return { tile: plan.tile, face: pick(['left', 'right', 'up', 'down'] as Dir[]) };
     const other = this.mates[plan.who];
     if (!other.exit) return null;
     return { tile: other.exit, face: dirTo(other.exit, other.home) };
@@ -168,11 +171,15 @@ export class OfficeRoutine {
     this.stop(m, face);
     const sp = { key: 'extra', sprite: m.e.sprite, lift: 0, name: m.e.name };
     let stay = 3500 + Math.random() * 3500;
-    if (plan.kind === 'poi') {
+    if (plan.kind === 'stroll') {
+      // đi dạo: dừng chút, ngó nghiêng rồi đi tiếp
+      stay = 800 + Math.random() * 1500;
+      if (Math.random() < 0.3) this.scene.time.delayedCall(300, () => !this.o.blocked() && this.o.life.emote(m.e.sprite, pick(['note', 'idea', 'dots'] as const), 0));
+    } else if (plan.kind === 'poi') {
       const lines = (banter.activities as unknown as Record<string, Line[]>)[plan.poi.kind] ?? [];
       this.scene.time.delayedCall(400, () => {
         if (this.o.blocked()) return;
-        this.o.life.emote(m.e.sprite, plan.poi.kind === 'printer' ? 'sweat' : plan.poi.kind === 'rest' ? 'zzz' : 'note', 0);
+        this.o.life.emote(m.e.sprite, plan.poi.kind === 'printer' ? 'sweat' : plan.poi.kind === 'rest' ? 'zzz' : plan.poi.kind === 'whiteboard' ? 'idea' : plan.poi.kind === 'call' ? 'dots' : 'note', 0);
         if (lines.length && Math.random() < 0.55) this.o.fun.bubble(sp, pick(lines));
       });
     } else {

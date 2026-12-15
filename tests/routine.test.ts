@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import { buildGrid, walkable } from '../src/game/grid';
 import { EXTRAS, PROPS_LAYOUT } from '../src/game/map';
-import { choosePlan, exitOf, isPrivate, officePois, routeTo } from '../src/game/routineLogic';
+import { choosePlan, exitOf, isPrivate, officePois, routeTo, strollTiles } from '../src/game/routineLogic';
+import banter from '../src/content/banter.json';
 
 const g = buildGrid();
 const pois = officePois(PROPS_LAYOUT, g);
@@ -11,6 +12,23 @@ const seated = EXTRAS.filter((e) => !e.walkTo);
 describe('office routine (coworkers walk around)', () => {
   it('there is something to do in every kind of spot', () => {
     expect(new Set(pois.map((p) => p.kind)).size).toBeGreaterThanOrEqual(6);
+  });
+
+  // Lỗi đã sửa: đồng nghiệp chỉ đi vài lối quen (máy nước ↔ máy in) nên văn phòng trông đơ
+  it('coworkers also stroll to random public tiles, reachable from the start, and every spot kind has lines', () => {
+    const strolls = strollTiles(g);
+    fc.assert(
+      fc.property(fc.array(fc.double({ min: 0, max: 0.999, noNaN: true }), { minLength: 4, maxLength: 4 }), (rs) => {
+        let i = 0;
+        const plan = choosePlan(() => rs[i++ % rs.length], 0, pois, new Set(), [], strolls);
+        if (plan?.kind === 'stroll') {
+          expect(walkable(g, plan.tile.x, plan.tile.y)).toBe(true);
+          expect(isPrivate(plan.tile)).toBe(false);
+        }
+      }),
+    );
+    expect(choosePlan(() => 0.1, 0, pois, new Set(), [], strolls)?.kind).toBe('stroll');
+    for (const k of new Set(pois.map((p) => p.kind))) expect((banter.activities as Record<string, unknown[]>)[k]?.length ?? 0, k).toBeGreaterThanOrEqual(2);
   });
 
   it('every spot is a walkable public tile', () => {

@@ -5,7 +5,9 @@ import { DELTA, walkable, type Grid } from './grid';
 import type { PropPlacement } from './map';
 import { findPath, type P } from './pathfinding';
 
-export type PoiKind = 'water' | 'printer' | 'coffee' | 'snack' | 'arcade' | 'pingpong' | 'books' | 'rest';
+export type PoiKind =
+  | 'water' | 'printer' | 'coffee' | 'snack' | 'arcade' | 'pingpong' | 'books' | 'rest'
+  | 'whiteboard' | 'foosball' | 'standing' | 'call' | 'selfie' | 'bike';
 
 export const POI_ART: Record<string, PoiKind> = {
   waterCooler: 'water',
@@ -20,6 +22,13 @@ export const POI_ART: Record<string, PoiKind> = {
   beanbagPink: 'rest',
   beanbagBlue: 'rest',
   beanbagYellow: 'rest',
+  armchair: 'rest',
+  whiteboard: 'whiteboard',
+  foosball: 'foosball',
+  standDesk: 'standing',
+  booth: 'call',
+  helloBoard: 'selfie',
+  bikeRack: 'bike',
 };
 
 export interface Poi {
@@ -64,7 +73,7 @@ export function exitOf(seat: P, face: Dir, g: Grid): P | null {
   return null;
 }
 
-export type Plan = { kind: 'poi'; poi: Poi } | { kind: 'visit'; who: number };
+export type Plan = { kind: 'poi'; poi: Poi } | { kind: 'visit'; who: number } | { kind: 'stroll'; tile: P };
 
 /**
  * Chọn việc tiếp theo cho đồng nghiệp `me`: đi tới một điểm đến chưa ai đứng,
@@ -76,7 +85,13 @@ export function choosePlan(
   pois: Poi[],
   taken: Set<string>,
   visitable: number[],
+  strollTiles: P[] = [],
 ): Plan | null {
+  // thỉnh thoảng chỉ đi dạo một vòng tới chỗ ngẫu nhiên, để không lặp mãi vài lối quen
+  if (strollTiles.length && rng() < 0.22) {
+    const t = strollTiles[Math.floor(rng() * strollTiles.length)];
+    if (!taken.has(`${t.x},${t.y}`)) return { kind: 'stroll', tile: t };
+  }
   const free = pois.filter((p) => !taken.has(`${p.tile.x},${p.tile.y}`));
   const others = visitable.filter((i) => i !== me);
   if (others.length && (rng() < 0.3 || !free.length)) return { kind: 'visit', who: others[Math.floor(rng() * others.length)] };
@@ -95,3 +110,10 @@ export function routeTo(from: P, goals: P[], g: Grid, avoid: Set<string> = new S
 
 /** Bank và Copter chỉ có hai người trong dãy phòng CEO: người chơi và mọi người khác đều ở ngoài */
 export const aloneInCeoSuite = (player: P, others: readonly P[]) => !isPrivate(player) && others.every((o) => !isPrivate(o));
+
+/** Các ô lối đi công cộng (không phải phòng CEO) để đi dạo */
+export function strollTiles(g: Grid): P[] {
+  const out: P[] = [];
+  for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) if (walkable(g, x, y) && !isPrivate({ x, y })) out.push({ x, y });
+  return out;
+}
