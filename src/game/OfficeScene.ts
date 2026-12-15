@@ -149,6 +149,7 @@ export class OfficeScene extends Phaser.Scene {
     cam.setBackgroundColor('#1b1f3a');
     cam.startFollow(this.player, true, 0.15, 0.15);
     this.scale.on('resize', this.onResize, this);
+    this.time.addEvent({ delay: 400, loop: true, callback: () => this.measureHud() });
     this.onResize();
 
     this.refreshMarkers();
@@ -731,8 +732,27 @@ export class OfficeScene extends Phaser.Scene {
     const mw = MAP_W * T;
     const mh = MAP_H * T;
     // Nếu bản đồ nhỏ hơn màn hình, mở rộng vùng giới hạn để bản đồ nằm giữa.
+    // Phía trên chừa thêm đúng chiều cao HUD: hàng trên cùng (bảng tên, dấu nhiệm vụ của Jin...) không bị HUD che.
+    const pad = this.hudPad / zoom;
     const bx = mw < vw ? -(vw - mw) / 2 : 0;
-    const by = mh < vh ? -(vh - mh) / 2 : 0;
-    cam.setBounds(bx, by, Math.max(mw, vw), Math.max(mh, vh));
+    const by = mh + pad < vh ? -(vh - mh) / 2 : -pad;
+    cam.setBounds(bx, by, Math.max(mw, vw), Math.max(mh + pad, vh));
+  }
+
+  /** Chiều cao (px màn hình) phần HUD phía trên đè lên canvas */
+  private hudPad = 0;
+  private measureHud() {
+    if (typeof document === 'undefined') return;
+    const top = this.game.canvas.getBoundingClientRect().top;
+    let bottom = 0;
+    document.querySelectorAll('.player-card, .hud-buttons').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.height) bottom = Math.max(bottom, r.bottom - top);
+    });
+    const pad = Math.round(bottom) + 4;
+    if (Math.abs(pad - this.hudPad) > 2) {
+      this.hudPad = pad;
+      this.applyZoom(this.cameras.main.zoom);
+    }
   }
 }
