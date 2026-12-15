@@ -228,8 +228,9 @@ export class OfficeScene extends Phaser.Scene {
     for (const n of NPC_LAYOUT) {
       const sprite = this.add.sprite(0, 0, `char-${n.id}`, `${n.dir}-0`).setOrigin(0.5, 1);
       this.syncSprite(sprite, n);
-      const marker = this.add.image(sprite.x, sprite.y - CHAR_H - 3, 'marker-main').setOrigin(0.5, 1).setDepth(5000).setVisible(false);
-      this.tweens.add({ targets: marker, y: marker.y - 3, yoyo: true, repeat: -1, duration: 500, ease: 'Sine.inOut' });
+      // Người ngồi sau quầy (ô ngay dưới là quầy): bảng tên lên trên đầu để không đè lên quầy
+      const behindCounter = !!this.grid.counter[n.y + 1]?.[n.x];
+      const headY = sprite.y - CHAR_H;
       const label = this.add
         .text(sprite.x, sprite.y + 1, NPCS[n.id].name, {
           fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
@@ -240,8 +241,12 @@ export class OfficeScene extends Phaser.Scene {
           padding: { x: 2, y: 0.5 },
           resolution: 12,
         })
-        .setOrigin(0.5, 0)
+        .setOrigin(0.5, behindCounter ? 1 : 0)
         .setDepth(4999);
+      if (behindCounter) label.setY(headY);
+      const markerY = behindCounter ? headY - label.height - 1 : headY - 3;
+      const marker = this.add.image(sprite.x, markerY, 'marker-main').setOrigin(0.5, 1).setDepth(5000).setVisible(false);
+      this.tweens.add({ targets: marker, y: marker.y - 3, yoyo: true, repeat: -1, duration: 500, ease: 'Sine.inOut' });
       label.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
       document.fonts?.ready.then(() => label.active && label.updateText());
       this.npcs.set(n.id, { id: n.id, x: n.x, y: n.y, homeDir: n.dir, sprite, marker, label });
