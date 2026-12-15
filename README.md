@@ -60,3 +60,9 @@ src/
 ## Đưa lên web
 
 Workflow `.github/workflows/deploy.yml` tự build và đưa lên GitHub Pages khi push vào `main`. Cần bật một lần trong **Settings → Pages → Source: GitHub Actions**.
+
+## Asset gốc
+
+File asset tải về (nhân vật, nội thất…) nằm ở repo **riêng tư** `about-sunhine-assets`,
+vì nhiều bộ có giấy phép cấm đăng lại file gốc. Repo này chỉ chứa những sprite game thực sự dùng.
+Đừng upload file asset gốc vào repo này (repo công khai).
