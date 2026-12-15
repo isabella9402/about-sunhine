@@ -452,20 +452,7 @@ export function drawFloorTile(c: Ctx, x: number, y: number, kind: FloorKind, tx:
       break;
     }
     case 'ceo': {
-      if (tx <= 34) {
-        // phòng chờ: đá cẩm thạch trắng vân xám, ron vàng đồng
-        r(0, 0, T, T, (tx + ty) % 2 ? '#f4f1ea' : '#ece7dc');
-        for (let k = 0; k < 3; k++) {
-          const px = Math.floor(hash(tx, ty, 40 + k) * 12);
-          const py = Math.floor(hash(tx, ty, 50 + k) * 12);
-          for (let q = 0; q < 4; q++) r(px + q, py + (q >> 1), 1, 1, k ? '#d6d0c4' : '#c9c1b2');
-        }
-        r(0, 0, T, 1, '#d8b45a');
-        r(0, 0, 1, T, '#d8b45a');
-        if (hash(tx, ty, 41) < 0.5) for (let k = 0; k < 3; k++) r(4 + k, 9 - k, 1, 1, '#ffffff');
-        break;
-      }
-      // phòng Bank: sàn gỗ óc chó xương cá + thảm Ba Tư ở góc tiếp khách
+      // phòng CEO (chung cho Bank & Copter): sàn gỗ óc chó xương cá + thảm Ba Tư ở góc tiếp khách
       const dark = ['#8a5a3a', '#7d5033', '#946342'];
       for (let j = 0; j < T; j += 4)
         for (let i = 0; i < T; i += 8) {

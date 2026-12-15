@@ -131,7 +131,7 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   // bàn Bank ở sâu bên trong
   ...vwall('glassLuxV', 31, 2, 9, [6]),
   ...hwall('glassLuxH', 31, 39, 10),
-  // khu gần cửa (sàn đá cẩm thạch)
+  // góc thư ký Copter (gần cửa)
   { art: 'bookshelfLux', x: 32, y: 2 },
   { art: 'espressoBar', x: 33, y: 2, fw: 2 },
   { art: 'secDesk', x: 33, y: 4, fw: 2, counter: true },
