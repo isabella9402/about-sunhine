@@ -4,6 +4,7 @@ Mỗi ngoại hình thành 1 ảnh: 4 hàng (down, left, right, up) × 9 cột (
 cắt bớt phần trống quanh nhân vật. Chạy:  python3 scripts/build_crew.py ../about-sunhine-assets
 """
 import json, sys
+from collections import Counter
 from pathlib import Path
 from PIL import Image
 
@@ -49,11 +50,115 @@ for key, d in looks:
 (OUT.parent.parent.parent / 'src/content/crew.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False) + '\n')
 print(len(looks), 'looks, frame', w, 'x', h, 'box', box)
 
-# ---------- ngoại hình phối riêng cho nhân vật chính ----------
-# lấy một ngoại hình có sẵn rồi đổi màu tóc / áo (giữ nguyên độ sáng tối của từng pixel)
 def lum(c):
     return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
 
+# ---------- đổi da / tóc cho hợp nhân vật Đông Á / Đông Nam Á ----------
+# Bộ office-crew dùng chung bố cục pixel cho 3 biến thể (a/b/c) của mỗi người, chỉ đổi bảng màu.
+# Các bảng dưới đây đo đúng từ sprite (so pixel giữa các biến thể), nên ta chỉ thay đúng màu da /
+# màu tóc, theo vai trò (sáng → tối) trong dải màu: áo, mắt, viền người không bị đụng tới.
+# Da: [điểm sáng, sáng, nền, bóng, tối] (màu viền tối nhất của da cũng là viền người: giữ nguyên)
+SKIN_SRC = [
+    [(255, 235, 206), (255, 221, 184), (243, 201, 168), (174, 144, 138), (113, 93, 100)],  # hồng nhạt
+    [(255, 229, 194), (255, 211, 167), (232, 180, 143), (166, 130, 122), (108, 85, 90)],   # sáng
+    [(255, 220, 174), (229, 176, 123), (201, 141, 98), (144, 103, 91), (94, 69, 71)],      # trung bình
+    [(203, 170, 132), (176, 127, 86), (154, 98, 67), (110, 73, 65), (72, 50, 52)],         # ngăm
+    [(145, 120, 94), (125, 88, 62), (110, 67, 48), (80, 48, 45), (52, 33, 37)],            # rất ngăm
+]
+SKIN_ASIA = {
+    'A': [(255, 238, 212), (255, 223, 188), (245, 204, 166), (182, 142, 126), (115, 89, 92)],  # trắng ấm
+    'B': [(255, 232, 199), (251, 213, 171), (237, 189, 147), (174, 131, 116), (109, 84, 88)],  # sáng ấm
+    'C': [(255, 226, 187), (241, 199, 153), (225, 173, 127), (163, 119, 101), (103, 77, 81)],  # be ấm
+    'D': [(250, 218, 176), (234, 190, 142), (214, 164, 118), (158, 114, 96), (100, 74, 78)],    # nâu mật ong
+    'E': [(244, 208, 162), (224, 176, 128), (200, 148, 102), (146, 104, 86), (94, 68, 72)],      # rám nắng
+}
+# Tóc: 14 vai trò màu, khoá theo màu của bảng tóc đen gốc
+HAIR_ROLES = [(31, 23, 43), (29, 22, 39), (35, 26, 46), (35, 28, 45), (23, 20, 27), (34, 30, 39), (37, 34, 41),
+              (45, 39, 51), (54, 50, 60), (58, 46, 58), (67, 58, 64), (72, 66, 79), (90, 77, 90), (104, 94, 100)]
+HAIR_SRC = {
+    'black': HAIR_ROLES,
+    'brown': [(34, 24, 43), (35, 23, 39), (41, 28, 48), (46, 32, 49), (36, 22, 27), (54, 33, 32), (61, 42, 50),
+              (74, 48, 38), (91, 61, 63), (84, 62, 47), (98, 83, 68), (122, 89, 78), (139, 111, 94), (161, 142, 125)],
+    'lbrown': [(40, 28, 46), (44, 30, 44), (49, 35, 55), (61, 44, 60), (57, 38, 40), (87, 56, 49), (95, 68, 75),
+               (122, 74, 48), (145, 103, 98), (139, 97, 63), (161, 133, 100), (201, 141, 112), (229, 177, 138), (255, 221, 185)],
+    'blond': [(51, 38, 55), (64, 50, 61), (55, 43, 61), (72, 58, 71), (101, 82, 76), (155, 127, 98), (119, 100, 100),
+              (216, 180, 106), (183, 156, 135), (246, 212, 133), (255, 233, 174), (255, 221, 159), (255, 227, 169), (255, 238, 195)],
+    'red': [(44, 26, 48), (53, 28, 48), (58, 35, 60), (77, 43, 69), (76, 32, 48), (114, 44, 45), (129, 67, 94),
+            (154, 74, 46), (191, 95, 103), (176, 107, 65), (203, 157, 115), (254, 153, 123), (255, 179, 137), (255, 211, 173)],
+    'grey': [(47, 39, 58), (58, 51, 67), (58, 50, 69), (77, 70, 86), (87, 85, 90), (127, 124, 131), (129, 127, 133),
+             (167, 163, 173), (188, 185, 194), (196, 187, 197), (228, 220, 225), (248, 244, 255), (254, 245, 255), (255, 248, 253)],
+    'pink': [(54, 34, 63), (71, 42, 75), (59, 40, 68), (79, 53, 83), (116, 63, 108), (170, 90, 137), (133, 88, 126),
+             (224, 122, 160), (194, 127, 168), (255, 150, 162), (255, 190, 183), (255, 170, 204), (255, 178, 189), (255, 207, 202)],
+    'teal': [(34, 32, 54), (34, 38, 60), (44, 42, 67), (51, 57, 82), (33, 54, 74), (45, 96, 109), (72, 98, 123),
+             (63, 143, 138), (103, 166, 179), (81, 163, 119), (123, 189, 129), (139, 236, 227), (161, 255, 203), (190, 255, 194)],
+}
+def _mix(a, b, t):
+    return [tuple(round(x + (y - x) * t) for x, y in zip(ca, cb)) for ca, cb in zip(a, b)]
+def _ash(ramp):  # bớt bão hoà + hơi lạnh: nâu khói nhuộm
+    out = []
+    for c in ramp:
+        g = lum(c)
+        out.append(tuple(max(0, min(255, round(g + (v - g) * 0.45 + d))) for v, d in zip(c, (-2, 0, 4))))
+    return out
+HAIR_ASIA = {
+    'black': HAIR_SRC['black'],
+    'vdbrown': _mix(HAIR_SRC['black'], HAIR_SRC['brown'], 0.5),  # nâu rất đậm
+    'brown': HAIR_SRC['brown'],                                  # nâu đậm
+    'ash': _ash(_mix(HAIR_SRC['brown'], HAIR_SRC['lbrown'], 0.6)),  # nâu khói (nhuộm)
+    'chestnut': [tuple(round(v * k) for v, k in zip(c, (0.9, 0.82, 0.8))) for c in HAIR_SRC['lbrown']],  # hạt dẻ
+}
+# ngoại hình → (tông da, màu tóc); None = giữ tóc
+ASIA = {
+    'Clara_a': ('B', 'black'), 'Clara_b': ('D', 'black'), 'Clara_c': ('A', 'vdbrown'),
+    'Hugo_a': ('C', 'vdbrown'), 'Hugo_b': ('D', 'black'), 'Hugo_c': ('B', 'brown'),
+    'Jade_a': ('B', 'black'), 'Jade_b': ('C', 'ash'), 'Jade_c': ('E', 'vdbrown'),
+    'Leo_a': ('C', 'black'), 'Leo_b': ('E', 'black'), 'Leo_c': ('A', 'ash'),
+    'Lia_a': ('B', 'chestnut'), 'Lia_b': ('D', 'black'), 'Lia_c': ('A', 'vdbrown'),
+    'Maya_a': ('B', 'brown'), 'Maya_b': ('D', 'black'), 'Maya_c': ('C', 'black'),
+    'Nina_a': ('A', 'black'), 'Nina_b': ('D', 'vdbrown'), 'Nina_c': ('B', 'black'),
+    'Otto_a': ('C', 'black'), 'Otto_b': ('D', 'black'), 'Otto_c': ('E', 'brown'),
+    'Rosa_a': ('B', 'black'), 'Rosa_b': ('E', 'black'), 'Rosa_c': ('A', 'chestnut'),
+    'Sam_a': ('E', 'black'), 'Sam_b': ('B', 'brown'), 'Sam_c': ('D', 'vdbrown'),
+    'Theo_a': ('B', 'black'), 'Theo_b': ('D', 'black'), 'Theo_c': ('C', 'brown'),
+    'Bank_x': ('B', None), 'Copter_x': ('C', None),
+}
+HAIR_Y = 52  # tóc dài nhất (Jade) xuống tới y≈49 của khung
+
+def asianize(im, key):
+    skin_t, hair_t = ASIA[key]
+    px = im.load()
+    fh = meta['frameH']
+    present = {px[x, y][:3] for y in range(im.height) for x in range(im.width) if px[x, y][3]}
+    head = Counter(px[x, y][:3] for y in range(im.height) for x in range(im.width) if px[x, y][3] and y % fh <= 24)
+    skin_map = {}
+    for ramp in SKIN_SRC:
+        if ramp[2] in present:
+            skin_map.update(zip(ramp, SKIN_ASIA[skin_t]))
+    hair_map = {}
+    if hair_t:
+        src = max(HAIR_SRC, key=lambda f: sum(head[c] for c in HAIR_SRC[f]))  # bảng tóc chiếm nhiều nhất ở đầu
+        hair_map = dict(zip(HAIR_SRC[src], HAIR_ASIA[hair_t]))
+    for y in range(im.height):
+        hy = y % fh <= HAIR_Y
+        for x in range(im.width):
+            p = px[x, y]
+            if not p[3]:
+                continue
+            c = hair_map.get(p[:3]) if hy else None
+            c = c or skin_map.get(p[:3])
+            if c:
+                px[x, y] = (*c, p[3])
+    return im
+
+BASES = {}  # ảnh gốc (chưa đổi da/tóc) cho các ngoại hình phối riêng bên dưới
+for key, _ in looks:
+    im = Image.open(OUT / f'{key}.png').convert('RGBA')
+    BASES[key] = im.copy()
+    asianize(im, key).save(OUT / f'{key}.png', optimize=True)
+print('asianized', len(looks))
+
+# ---------- ngoại hình phối riêng cho nhân vật chính ----------
+# lấy một ngoại hình có sẵn rồi đổi màu tóc / áo (giữ nguyên độ sáng tối của từng pixel)
 # bảng màu gốc của bộ office-crew (đo từ sprite): chỉ đổi đúng các màu này để không lem sang da
 HAIR_BROWN = {(36, 22, 27), (54, 33, 32), (74, 48, 38), (84, 62, 47), (98, 83, 68), (91, 61, 63), (122, 89, 78), (139, 111, 94)}
 POLO_BLUE = {(28, 33, 73), (38, 58, 106), (53, 92, 140), (32, 26, 54), (31, 28, 59)}
@@ -65,7 +170,7 @@ def colors(cs, y0=0, y1=99):
     return lambda c, y: c in cs and y0 <= y <= y1
 
 def recolor(src, rules):
-    im = Image.open(OUT / f'{src}.png').convert('RGBA')
+    im = BASES[src].copy()  # dựng từ ảnh gốc: luật đổi màu dưới đây đo trên bảng màu gốc
     px = im.load()
     im.info['new'] = []
     for test, target in rules:
@@ -142,6 +247,7 @@ for key, (src, rules, name, role) in CUSTOM.items():
         tee_and_pin(im, suit)
     else:
         shirt_and_tie(im, suit, (18, 18, 24, 255))
+    asianize(im, key)  # chỉ đổi tông da, giữ tóc đã phối
     im.save(OUT / f'{key}.png', optimize=True)
     meta['looks'][key] = {'name': name, 'role': role, 'body': 'M'}
 (OUT.parent.parent.parent / 'src/content/crew.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False) + '\n')
