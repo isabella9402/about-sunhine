@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Write acceptance criteria",
-  "title_vi": "Viết tiêu chí nghiệm thu (acceptance criteria)",
+  "title": "Acceptance criteria: 15 minutes or 24 hours?",
+  "title_vi": "Acceptance criteria: 15 phút hay 24 giờ?",
   "npc": "jimin",
   "location": "open_space",
   "requires": [
@@ -16,181 +16,152 @@
     "acceptance-criteria",
     "requirement",
     "edge-case",
-    "error-message"
+    "error-message",
+    "happy-path"
   ],
   "xp": 35,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hiii 👋 congrats on your first story!! can you help me write the acceptance criteria before i start the design? what's the first one?",
-      "npcLine_vi": "chàoo 👋 chúc mừng story đầu tiên nhé!! giúp mình viết acceptance criteria trước khi mình bắt đầu thiết kế được không? tiêu chí đầu tiên là gì?",
-      "guide_vi": "Acceptance criteria = điều kiện để story được coi là xong. Mẫu hay dùng: Given (bối cảnh) / When (hành động) / Then (kết quả), có con số cụ thể.",
+      "npcLine": "hiii 👋 i'm designing your reset screen. J-Hope says we need acceptance criteria first. what does \"done\" look like for you?",
+      "npcLine_vi": "chàooo 👋 mình đang thiết kế màn hình đặt lại mật khẩu của bạn. J-Hope bảo cần có acceptance criteria trước. Với bạn, thế nào là \"xong\"?",
+      "guide_vi": "Acceptance criteria = các điều kiện để coi là story đã xong. 💬 \"happy path\" = luồng chạy bình thường, khi mọi thứ đều đúng. Bắt đầu từ happy path trước.",
       "choices": [
         {
-          "text": "Given a registered email, when the user clicks \"Reset password\", then they get a reset link within 1 minute.",
+          "text": "let's start with the happy path: the user enters their email, gets a reset link, sets a new password, and can log in 👍",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Given/When/Then chuẩn, có con số đo được. V (QA) sẽ rất thích!",
-          "next": "link"
+          "explain_vi": "Mô tả happy path từng bước, đo được, ai đọc cũng hiểu. Chuẩn acceptance criteria!",
+          "next": "edge"
         },
         {
-          "text": "User gets an email.",
-          "score": 12,
-          "explain_vi": "Đúng ý nhưng quá chung: email gì, khi nào, trong bao lâu?",
-          "better": "Given a registered email, when the user clicks \"Reset password\", then they get a reset link within 1 minute.",
-          "next": "vague"
+          "text": "done = it works",
+          "score": 10,
+          "explain_vi": "\"It works\" thì không kiểm tra được. Acceptance criteria cần cụ thể từng bước.",
+          "better": "the happy path: the user enters their email, gets a reset link, sets a new password, and can log in",
+          "next": "edge"
         },
         {
-          "text": "The reset should work well and be nice.",
-          "score": 6,
-          "explain_vi": "\"Work well\" và \"nice\" không kiểm tra được. Tiêu chí phải đo được.",
-          "better": "Given a registered email, when the user clicks \"Reset password\", then they get a reset link within 1 minute.",
+          "text": "done = when J-Hope stops asking",
+          "score": 4,
+          "explain_vi": "J-Hope không bao giờ ngừng hỏi. 😄 Hãy mô tả các bước cụ thể.",
+          "better": "the happy path: the user enters their email, gets a reset link, sets a new password, and can log in",
           "retry": true
-        }
-      ]
-    },
-    {
-      "id": "vague",
-      "npcLine": "hmm ok but... what email? when? 🤔 V will test this, and V tests EVERYTHING. can you make it more specific?",
-      "npcLine_vi": "hmm ok nhưng... email gì? khi nào? 🤔 V sẽ test cái này, và V test MỌI THỨ. bạn viết cụ thể hơn được không?",
-      "guide_vi": "Thêm bối cảnh, hành động và thời gian cụ thể.",
-      "choices": [
-        {
-          "text": "Sure. Given a registered email, when the user clicks \"Reset password\", then they get a link within 1 minute.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Đã cụ thể và đo được. Sửa rất nhanh!",
-          "next": "link"
-        },
-        {
-          "text": "The user gets a good email quickly.",
-          "score": 8,
-          "explain_vi": "\"Good\" và \"quickly\" vẫn chưa đo được. Hãy dùng con số.",
-          "better": "Given a registered email, when the user clicks \"Reset password\", then they get a link within 1 minute.",
-          "next": "link"
-        }
-      ]
-    },
-    {
-      "id": "link",
-      "npcLine": "ok nice 👍 next one: what happens when the user opens the link?",
-      "npcLine_vi": "ok hay 👍 tiêu chí tiếp: khi người dùng mở link thì sao?",
-      "guide_vi": "Tiếp tục mô tả hành vi mong đợi, rõ ràng từng bước.",
-      "choices": [
-        {
-          "text": "Given a valid link, when the user opens it, then they see a form to enter the new password twice.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Rõ ràng, nhất quán với tiêu chí đầu tiên. Jimin bắt đầu phác thảo luôn!",
-          "next": "edge"
-        },
-        {
-          "text": "They change the password.",
-          "score": 12,
-          "explain_vi": "Đúng nhưng thiếu chi tiết: họ thấy gì, nhập mấy lần?",
-          "better": "Given a valid link, when the user opens it, then they see a form to enter the new password twice.",
-          "next": "edge"
         }
       ]
     },
     {
       "id": "edge",
-      "npcLine": "love it ✨ now edge cases. what if someone types an email that isn't registered?",
-      "npcLine_vi": "thích quá ✨ giờ tới edge case (trường hợp biên). nếu ai đó nhập một email chưa đăng ký thì sao?",
-      "guide_vi": "Edge case = trường hợp hiếm, dễ bị quên. Với bảo mật: đừng tiết lộ email nào có trong hệ thống.",
+      "npcLine": "nice ✨ now the edge case: what if someone types an email that isn't in our system? what should the error message say?",
+      "npcLine_vi": "hay ✨ giờ tới edge case: nếu ai đó nhập email không có trong hệ thống thì sao? Thông báo lỗi nên ghi gì?",
+      "guide_vi": "Edge case = trường hợp đặc biệt, ít gặp. Bảo mật: không nên cho người lạ biết email nào có tài khoản. Thông báo chung chung sẽ an toàn hơn.",
       "choices": [
         {
-          "text": "We should show the same message either way, like \"If this email exists, we've sent a link.\" That's safer.",
+          "text": "let's show the same message for every email: \"If this email has an account, we sent you a link.\" so nobody can check who uses our app",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Vừa xử lý edge case vừa nghĩ tới bảo mật. Xuất sắc!",
-          "next": "expired"
+          "explain_vi": "Thông báo trung lập, bảo vệ dữ liệu người dùng, và giải thích lý do. Rất chín chắn!",
+          "next": "rules"
         },
         {
-          "text": "Show \"This email does not exist.\"",
+          "text": "\"This email is not registered. Please sign up.\"",
           "score": 12,
-          "explain_vi": "Rõ ràng với người dùng, nhưng lại tiết lộ email nào có tài khoản.",
-          "better": "We should show the same message either way, like \"If this email exists, we've sent a link.\"",
+          "explain_vi": "Thân thiện nhưng làm lộ ai có tài khoản, ai không. Jungkook sẽ có ý kiến đấy.",
+          "better": "show the same message for every email: \"If this email has an account, we sent you a link.\"",
           "next": "security"
-        },
-        {
-          "text": "Nobody will do that.",
-          "score": 4,
-          "explain_vi": "Người dùng sẽ làm MỌI thứ bạn nghĩ là không ai làm. 😅",
-          "better": "We should show the same message either way, like \"If this email exists, we've sent a link.\"",
-          "retry": true
         }
       ]
     },
     {
       "id": "security",
-      "npcLine": "hmm Jungkook just replied in the thread: \"if we say the email doesn't exist, hackers can check which emails are real 😬\" what do you think?",
-      "npcLine_vi": "hmm Jungkook vừa trả lời trong thread: \"nếu mình báo email không tồn tại, hacker có thể dò xem email nào là thật 😬\" bạn nghĩ sao?",
-      "guide_vi": "Khi bị góp ý đúng, hãy ghi nhận và sửa ngay.",
+      "npcLine": "Jungkook just replied in the thread: \"pls no 🙏 with that message, hackers can test 10,000 emails and see which ones are real.\" 😬",
+      "npcLine_vi": "Jungkook vừa trả lời trong thread: \"đừng mà 🙏 với thông báo đó, hacker có thể thử 10.000 email và biết email nào là thật.\" 😬",
+      "guide_vi": "Được góp ý thì cảm ơn và sửa ngay. Đề xuất một thông báo trung lập.",
       "choices": [
         {
-          "text": "Good point! Let's show the same message either way: \"If this email exists, we've sent a link.\"",
+          "text": "good point, thanks Jungkook! let's use one message for all: \"If this email has an account, we sent you a link.\"",
           "score": 22,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Ghi nhận góp ý và sửa ngay. Rất chuyên nghiệp.",
-          "next": "expired"
+          "explain_vi": "Nhận góp ý nhanh và sửa ngay. Rất tốt!",
+          "next": "rules"
         },
         {
-          "text": "Hackers won't find our small app.",
-          "score": 6,
-          "explain_vi": "Hacker có bot quét mọi app, nhỏ hay lớn. Hãy sửa tiêu chí.",
-          "better": "Good point! Let's show the same message either way: \"If this email exists, we've sent a link.\"",
-          "next": "expired"
+          "text": "hackers won't use our app, it's too small",
+          "score": 8,
+          "explain_vi": "App nhỏ vẫn bị tấn công. Hacker không chọn app theo kích thước đâu.",
+          "better": "good point! let's use one message for all: \"If this email has an account, we sent you a link.\"",
+          "next": "rules"
         }
       ]
     },
     {
-      "id": "expired",
-      "npcLine": "nice 🔒 one more edge case: the link is 2 hours old, and it expires after 30 minutes. what should the error message say?",
-      "npcLine_vi": "hay 🔒 thêm một edge case: link đã 2 tiếng rồi, mà nó hết hạn sau 30 phút. thông báo lỗi nên ghi gì?",
-      "guide_vi": "Error message tốt: nói chuyện gì xảy ra + người dùng nên làm gì tiếp. Thân thiện, không đổ lỗi.",
+      "id": "rules",
+      "npcLine": "ok, error message done 🔒 next: the new password. Linh asked me: \"what makes a password valid?\" give me a rule i can test, not \"strong\" pls 😅",
+      "npcLine_vi": "ok, xong thông báo lỗi 🔒 tiếp theo: mật khẩu mới. Linh hỏi mình: \"thế nào là mật khẩu hợp lệ?\" cho mình một quy tắc kiểm tra được nhé, đừng ghi \"mạnh\" 😅",
+      "guide_vi": "Requirement tốt phải đo được (testable). \"Strong password\" thì mơ hồ; \"ít nhất 8 ký tự, có một chữ số\" thì kiểm tra được.",
       "choices": [
         {
-          "text": "Something friendly, like \"This link has expired. Please request a new one.\" And a button to send a new link.",
+          "text": "at least 8 characters with one number, and it can't be the same as the old password. if it's wrong, we show what is missing",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Nói rõ vấn đề và cách giải quyết, kèm nút bấm tiện lợi. UX đẹp!",
+          "explain_vi": "Quy tắc cụ thể, kiểm tra được, có cả cách báo lỗi. QA sẽ yêu bạn.",
+          "next": "twist"
+        },
+        {
+          "text": "a strong password, like a good one",
+          "score": 8,
+          "explain_vi": "\"Strong\" là bao nhiêu? QA không test được câu này.",
+          "better": "at least 8 characters with one number, and it can't be the same as the old password",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "ok wait 😳 problem. Linh's design says the reset link expires in 15 minutes. but Mara's requirement doc says 24 hours. which one do i put in the criteria??",
+      "npcLine_vi": "ơ khoan 😳 có vấn đề. Thiết kế của Linh ghi link đặt lại hết hạn sau 15 phút. Nhưng tài liệu requirement của Mara ghi 24 giờ. Mình ghi cái nào vào criteria đây??",
+      "guide_vi": "Bất ngờ: hai tài liệu mâu thuẫn nhau! Đừng tự đoán. Requirement do khách hàng (Mara) quyết, nên hỏi lại cô ấy, và tạm đánh dấu là chưa chốt.",
+      "choices": [
+        {
+          "text": "let's not guess. i'll ask Mara today, and we'll mark it as \"open question\" for now. can you share Linh's screen so i can show her?",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "client": 1
+          },
+          "explain_vi": "Không đoán, hỏi đúng người quyết định, ghi rõ trạng thái, chuẩn bị bằng chứng. Xuất sắc!",
           "next": "end"
         },
         {
-          "text": "Error: token invalid.",
+          "text": "just use 15 minutes, it's safer",
           "score": 12,
-          "explain_vi": "Người dùng bình thường không hiểu \"token invalid\". Hãy viết thân thiện và chỉ cách làm tiếp.",
-          "better": "Something friendly, like \"This link has expired. Please request a new one.\"",
+          "explain_vi": "Có lý về bảo mật, nhưng requirement là của khách hàng. Hãy hỏi Mara trước khi đổi.",
+          "better": "let's not guess. i'll ask Mara today, and we'll mark it as an open question for now.",
           "next": "end"
         },
         {
-          "text": "YOU ARE TOO LATE.",
+          "text": "let's do 24 hours and 15 minutes. both!",
           "score": 3,
-          "explain_vi": "Viết hoa toàn bộ như đang hét vào mặt người dùng. 😱",
-          "better": "Something friendly, like \"This link has expired. Please request a new one.\"",
+          "explain_vi": "Link vừa hết hạn vừa không hết hạn? Schrödinger's password. 😵 Hãy hỏi Mara.",
+          "better": "let's not guess. i'll ask Mara today, and we'll mark it as an open question for now.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "omg yes 😭 so clear. i'll design that message in a cute font. not Comic Sans. never Comic Sans. and V is already writing test cases from your criteria 👀",
-      "npcLine_vi": "trời ơi đúng rồi 😭 rõ ràng quá. mình sẽ thiết kế thông báo đó bằng font dễ thương. không phải Comic Sans. không bao giờ Comic Sans. và V đang viết test case từ tiêu chí của bạn rồi kìa 👀",
-      "guide_vi": "Acceptance criteria tốt: cụ thể, đo được, có cả edge case và thông báo lỗi.",
+      "npcLine": "Mara replied in 2 minutes: \"Oh, 24 hours was a typo. I meant 24 minutes. Why? My lucky number.\" ...ok. 24 minutes it is 🙃 criteria done!",
+      "npcLine_vi": "Mara trả lời sau 2 phút: \"À, 24 giờ là gõ nhầm. Ý tôi là 24 phút. Vì sao à? Số may mắn của tôi.\" ...ok. Vậy 24 phút 🙃 criteria xong!",
+      "guide_vi": "Acceptance criteria tốt: happy path + edge case + thông báo lỗi rõ ràng + hỏi lại khi requirement mâu thuẫn.",
       "end": true
     }
   ]

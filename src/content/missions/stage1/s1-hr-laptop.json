@@ -4,8 +4,8 @@
   "day": 1,
   "kind": "main",
   "type": "conversation",
-  "title": "Pick up your laptop & badge",
-  "title_vi": "Nhận laptop và thẻ ra vào",
+  "title": "Pick up your laptop (is it yours?)",
+  "title_vi": "Nhận laptop (mà có phải của bạn không?)",
   "npc": "jin",
   "location": "hr",
   "vocab": [
@@ -19,193 +19,153 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Good morning! Come on in. What can I do for you today?",
-      "npcLine_vi": "Chào buổi sáng! Mời vào. Hôm nay tôi giúp gì được cho bạn?",
-      "guide_vi": "Anh Jin là trưởng phòng HR, cách nói chuyện khá trang trọng. Hãy nói rõ bạn là ai và bạn cần gì.",
+      "npcLine": "Good morning! I'm Jin, from HR. That means Worldwide Handsome Resources. Before I give you anything, I need to verify who you are. Do you have your ID card?",
+      "npcLine_vi": "Chào buổi sáng! Tôi là Jin, phòng HR. Nghĩa là Phòng Nhân Sự Đẹp Trai Toàn Cầu. Trước khi đưa bạn bất cứ thứ gì, tôi cần xác minh bạn là ai. Bạn có mang căn cước không?",
+      "guide_vi": "\"Verify\" = xác minh, kiểm tra cho chắc. HR (Human Resources) = phòng nhân sự. Chào lại và đưa giấy tờ.",
       "choices": [
         {
-          "text": "Good morning. I'm the new intern on RM's team. I'm here to pick up my laptop and access badge.",
+          "text": "Good morning, Jin! Yes, here's my ID card.",
           "score": 25,
-          "rep": {
-            "boss": 2
-          },
-          "explain_vi": "Hoàn hảo: chào, giới thiệu mình là ai, rồi nói mục đích. \"I'm here to...\" (tôi đến đây để...) là mẫu câu rất hữu ích.",
-          "next": "id"
+          "rep": { "team": 1 },
+          "explain_vi": "Chào lại, trả lời thẳng câu hỏi. Ngắn và lịch sự.",
+          "next": "laptop"
         },
         {
-          "text": "Hi. Laptop, please.",
-          "score": 4,
-          "explain_vi": "Quá cộc lốc khi nói chuyện với trưởng phòng HR. Hãy giới thiệu bản thân trước, rồi mới nói yêu cầu.",
-          "better": "Good morning. I'm the new intern. I'm here to pick up my laptop.",
-          "retry": true
+          "text": "Do I really need it? I'm just the intern.",
+          "score": 12,
+          "explain_vi": "Thực tập sinh cũng phải xác minh danh tính, đó là quy định bảo mật. Cứ đưa thẻ là xong.",
+          "better": "Good morning, Jin! Yes, here's my ID card.",
+          "next": "laptop"
         },
         {
-          "text": "Good morning. I want take my laptop.",
-          "score": 5,
-          "explain_vi": "Sau \"want\" phải có \"to\": \"I want to...\". Với HR, \"I'd like to...\" hoặc \"I'm here to...\" nghe lịch sự hơn \"I want\".",
-          "better": "Good morning. I'd like to pick up my laptop, please.",
+          "text": "No. Just trust me.",
+          "score": 3,
+          "explain_vi": "HR không thể đưa laptop cho người chưa xác minh. Hãy đưa giấy tờ.",
+          "better": "Good morning, Jin! Yes, here's my ID card.",
           "retry": true
         }
       ]
     },
     {
-      "id": "id",
-      "npcLine": "Ah, welcome to the family! Could I see your ID card real quick? I just need to verify your identity.",
-      "npcLine_vi": "À, chào mừng đến với đại gia đình! Cho tôi xem nhanh thẻ căn cước nhé? Tôi cần xác minh danh tính của bạn.",
-      "guide_vi": "HR cần xác minh danh tính (verify your identity) trước khi giao thiết bị. Hãy đưa căn cước. 💬 \"real quick\" = nhanh thôi (văn nói).",
+      "id": "laptop",
+      "npcLine": "Thank you. Verified! Here is your access badge, and here is your laptop. Please log in now, so I can check that everything works.",
+      "npcLine_vi": "Cảm ơn. Đã xác minh! Đây là thẻ ra vào, và đây là laptop của bạn. Hãy đăng nhập luôn, để tôi kiểm tra mọi thứ chạy ổn.",
+      "guide_vi": "\"Log in\" = đăng nhập. Cảm ơn và làm theo.",
       "choices": [
         {
-          "text": "Sure, here you are.",
-          "score": 20,
-          "explain_vi": "\"Here you are\" / \"Here it is\" là câu chuẩn khi đưa đồ cho ai đó.",
-          "next": "os"
-        },
-        {
-          "text": "Yes, I can show.",
-          "score": 8,
-          "explain_vi": "\"show\" cần tân ngữ: \"I can show you.\" Nhưng tự nhiên nhất khi đưa đồ là \"Sure, here you are.\"",
-          "better": "Sure, here you are.",
-          "next": "os"
-        },
-        {
-          "text": "Why do you need it?",
-          "score": 0,
-          "rep": {
-            "boss": -2
-          },
-          "explain_vi": "Xác minh danh tính là quy trình bình thường. Hỏi vặn như vậy nghe thiếu hợp tác.",
-          "better": "Sure, here you are.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "os",
-      "npcLine": "Thank you. Hmm, in this photo you have very long hair. Bold choice! Yes, it's definitely you. Now, which laptop would you like: Windows or Mac?",
-      "npcLine_vi": "Cảm ơn. Hừm, trong ảnh này bạn để tóc rất dài. Lựa chọn táo bạo đấy! Đúng là bạn rồi. Giờ bạn muốn laptop nào: Windows hay Mac?",
-      "guide_vi": "Jin hỏi bạn thích loại laptop nào. Dùng \"I'd prefer..., please\" để nói lựa chọn một cách lịch sự. 💬 \"Bold choice\" = lựa chọn táo bạo (đùa).",
-      "choices": [
-        {
-          "text": "I'd prefer Windows, please. I'm used to it.",
-          "score": 22,
-          "explain_vi": "\"I'd prefer..., please\" rất lịch sự. \"I'm used to it\" = tôi quen dùng rồi.",
-          "next": "sign"
-        },
-        {
-          "text": "A Mac would be great, if you have one.",
-          "score": 22,
-          "explain_vi": "Lịch sự và linh hoạt: \"if you have one\" = nếu anh còn máy.",
-          "next": "mac"
-        },
-        {
-          "text": "Give me the most expensive one.",
-          "score": 2,
-          "rep": {
-            "boss": -1
-          },
-          "explain_vi": "Câu mệnh lệnh \"Give me...\" với trưởng phòng HR là rất bất lịch sự, và đòi máy đắt nhất thì... hơi quá.",
-          "better": "I'd prefer Windows, please.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "mac",
-      "npcLine": "Ah, sorry. This year all intern laptops are Windows. The Macs are with the design team. And one is with Mr. Bank, for... cat videos, I believe. Is Windows okay?",
-      "npcLine_vi": "À, xin lỗi. Năm nay laptop cho thực tập sinh đều là Windows. Mac ở bên team thiết kế hết rồi. Còn một cái ở chỗ anh Bank, để... xem video mèo, tôi nghĩ vậy. Windows được không?",
-      "guide_vi": "Không có Mac. Hãy chấp nhận vui vẻ, lịch sự.",
-      "choices": [
-        {
-          "text": "Sure, Windows is fine. Thanks for checking!",
-          "score": 22,
-          "rep": {
-            "boss": 1
-          },
-          "explain_vi": "Linh hoạt và cảm ơn. \"Thanks for checking\" = cảm ơn anh đã kiểm tra giúp.",
-          "next": "sign"
-        },
-        {
-          "text": "Okay...",
-          "score": 10,
-          "explain_vi": "Đồng ý nhưng nghe hơi buồn bực. Thêm một lời cảm ơn sẽ dễ chịu hơn nhiều.",
-          "better": "Sure, Windows is fine. Thanks for checking!",
-          "next": "sign"
-        },
-        {
-          "text": "Then I don't want a laptop.",
-          "score": 2,
-          "explain_vi": "Không có laptop thì bạn không làm việc được! Hãy linh hoạt.",
-          "better": "Sure, Windows is fine. Thanks!",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "sign",
-      "npcLine": "Here's your laptop and badge. Just sign this form to confirm you got them. Oh, and please read the security policy before you log in. I know, it's long, but it's important!",
-      "npcLine_vi": "Laptop và thẻ của bạn đây. Ký vào mẫu này để xác nhận đã nhận nhé. À, nhớ đọc chính sách bảo mật trước khi đăng nhập. Biết là dài, nhưng quan trọng lắm!",
-      "guide_vi": "Bạn cần ký xác nhận đã nhận đồ (sign the form) và đọc chính sách bảo mật (security policy) trước khi đăng nhập.",
-      "choices": [
-        {
-          "text": "Of course. I'll sign it now and read the security policy before logging in.",
+          "text": "Thank you so much! I'm logging in now.",
           "score": 25,
-          "rep": {
-            "boss": 2
-          },
-          "explain_vi": "Xác nhận đủ cả 2 yêu cầu. Lưu ý: sau giới từ \"before\" dùng V-ing: \"before logging in\".",
-          "next": "badge"
+          "explain_vi": "Cảm ơn và báo đang làm. Dùng thì hiện tại tiếp diễn (I'm logging in) cho việc đang làm ngay lúc này.",
+          "next": "login"
         },
         {
-          "text": "I will sign. Policy is not important.",
-          "score": 0,
-          "rep": {
-            "boss": -3
-          },
-          "explain_vi": "Nói chính sách bảo mật \"không quan trọng\" là điều cấm kỵ ở công ty IT. Bảo mật luôn là ưu tiên số 1.",
-          "better": "Of course. I'll sign it and read the security policy.",
-          "retry": true
-        },
-        {
-          "text": "Where should I sign?",
+          "text": "Thanks. What's my password?",
           "score": 15,
-          "explain_vi": "Câu hỏi hợp lý! Nhưng đừng quên xác nhận là bạn sẽ đọc security policy.",
-          "better": "Of course. I'll sign it now and read the security policy before logging in.",
-          "next": "badge"
+          "explain_vi": "Câu hỏi hợp lý, nhưng HR thường đã ghi mật khẩu tạm trên giấy đi kèm. Cứ thử đăng nhập trước.",
+          "better": "Thank you so much! I'm logging in now.",
+          "next": "login"
         }
       ]
     },
     {
-      "id": "badge",
-      "npcLine": "Wonderful. Your badge works from 8 a.m. to 8 p.m. If you lose it, tell me straight away. Last month someone lost his badge in the pantry fridge. It was very cold. The badge, I mean.",
-      "npcLine_vi": "Tuyệt. Thẻ của bạn dùng được từ 8 giờ sáng đến 8 giờ tối. Nếu làm mất, báo tôi ngay. Tháng trước có người làm mất thẻ trong tủ lạnh ở pantry. Nó lạnh lắm. Ý tôi là cái thẻ.",
-      "guide_vi": "Jin dặn giờ dùng thẻ và quy tắc khi mất thẻ. Bạn có thể xác nhận, hoặc hỏi thêm về trường hợp làm muộn. 💬 \"straight away\" = ngay lập tức (giọng Anh).",
+      "id": "login",
+      "npcLine": "...Hmm. Why are you making that face? What does the screen say?",
+      "npcLine_vi": "...Hửm. Sao bạn lại nhăn mặt thế? Màn hình hiện gì vậy?",
+      "guide_vi": "Bất ngờ! Màn hình hiện \"Welcome back, Bank\" và hình nền là một hũ bánh quy to. Bank là CEO. Đây là laptop của CEO! Báo cho Jin, thẳng thắn nhưng nhẹ nhàng.",
       "choices": [
         {
-          "text": "Understood. If I lose it, I'll tell you straight away.",
+          "text": "Um, the screen says \"Welcome back, Bank\". I think this is the CEO's laptop.",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Nói chính xác điều bạn thấy và kết luận nhẹ nhàng bằng \"I think\". Thật thà là cách an toàn nhất.",
+          "next": "oops"
+        },
+        {
+          "text": "Is this really my laptop? The wallpaper is a big cookie jar.",
           "score": 22,
-          "explain_vi": "Xác nhận bằng câu điều kiện loại 1: \"If I lose it, I'll...\". Rất chuẩn.",
+          "explain_vi": "Hỏi lại khéo léo bằng một chi tiết lạ. Jin sẽ tự hiểu ra.",
+          "next": "cookie"
+        },
+        {
+          "text": "Cool, I'm the CEO now!",
+          "score": 3,
+          "explain_vi": "Buồn cười đấy, nhưng dùng laptop của CEO là vi phạm bảo mật nghiêm trọng. Hãy báo cho Jin.",
+          "better": "The screen says \"Welcome back, Bank\". I think this is the CEO's laptop.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "oops",
+      "npcLine": "Bank? The CEO? Oh no. His laptop was here for repair. Please close it. Slowly. Thank you for telling me.",
+      "npcLine_vi": "Bank? CEO á? Ôi không. Laptop của anh ấy gửi đây để sửa. Làm ơn gập lại. Từ từ thôi. Cảm ơn bạn đã nói cho tôi.",
+      "guide_vi": "Jin hoảng hốt. Trấn an anh ấy: bạn chưa mở gì cả, và trả lại máy.",
+      "choices": [
+        {
+          "text": "No problem. I didn't open anything. Here you go.",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Trấn an Jin và trả máy ngay. Sau \"didn't\" dùng động từ nguyên mẫu (didn't open).",
+          "next": "swap"
+        },
+        {
+          "text": "Can I just read one of his emails first?",
+          "score": 2,
+          "explain_vi": "Tuyệt đối không! Đọc email của người khác là vi phạm chính sách bảo mật.",
+          "better": "No problem. I didn't open anything. Here you go.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "cookie",
+      "npcLine": "A cookie jar? Only one person has a cookie jar wallpaper. That's Bank's laptop. The CEO's! Please close it. Very slowly.",
+      "npcLine_vi": "Hũ bánh quy á? Chỉ có một người dùng hình nền hũ bánh quy. Đó là laptop của Bank. Của CEO! Làm ơn gập lại. Thật từ từ.",
+      "guide_vi": "Jin nhận ra đó là laptop của CEO. Trấn an anh ấy và trả lại máy.",
+      "choices": [
+        {
+          "text": "No problem. I didn't open anything. Here you go.",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Trấn an Jin và trả máy ngay. Sau \"didn't\" dùng động từ nguyên mẫu (didn't open).",
+          "next": "swap"
+        },
+        {
+          "text": "Can I just read one of his emails first?",
+          "score": 2,
+          "explain_vi": "Tuyệt đối không! Đọc email của người khác là vi phạm chính sách bảo mật.",
+          "better": "No problem. I didn't open anything. Here you go.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "npcLine": "Phew. This one has your name on it. One more thing: our security policy. Lock your screen when you leave your desk, and never share your password. Got it?",
+      "npcLine_vi": "Phù. Cái này có tên bạn. Một điều nữa: chính sách bảo mật. Khóa màn hình khi rời bàn, và không bao giờ chia sẻ mật khẩu. Hiểu chưa?",
+      "guide_vi": "\"Security policy\" = chính sách bảo mật. Xác nhận bạn đã hiểu bằng cách nhắc lại hai quy tắc. 💬 \"Got it?\" = hiểu chưa?",
+      "choices": [
+        {
+          "text": "Got it. I'll lock my screen and keep my password secret.",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Nhắc lại đúng hai quy tắc, chứng tỏ bạn đã nghe kỹ.",
           "next": "end"
         },
         {
-          "text": "What if I need to work after 8 p.m.?",
-          "score": 22,
-          "explain_vi": "Câu hỏi thực tế, đúng lúc. \"What if...?\" = nếu... thì sao?",
-          "next": "end"
-        },
-        {
-          "text": "I never lose things.",
-          "score": 8,
-          "explain_vi": "Tự tin quá! Ai cũng có thể làm mất đồ. Hãy xác nhận là bạn sẽ báo ngay nếu mất.",
-          "better": "Understood. If I lose it, I'll tell you straight away.",
-          "next": "end"
+          "text": "Okay. Can I write my password on a sticky note?",
+          "score": 3,
+          "explain_vi": "Mật khẩu dán trên màn hình là món quà cho kẻ xấu. Hãy giữ bí mật.",
+          "better": "Got it. I'll lock my screen and keep my password secret.",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Perfect. And if you ever need late access, just ask your mentor. But it's your first week, so please go home on time! Oh, and Suga is at the IT Helpdesk. If he's asleep, knock twice. Gently.",
-      "npcLine_vi": "Tuyệt. Nếu cần vào muộn thì cứ nhờ mentor xin quyền. Nhưng đây là tuần đầu, nên làm ơn về nhà đúng giờ! À, Suga ngồi ở IT Helpdesk. Nếu cậu ấy đang ngủ, gõ cửa hai lần. Nhẹ thôi.",
-      "guide_vi": "Đã có laptop! Giờ hãy đến IT Helpdesk (góc trên bên phải) gặp Suga để cài VPN.",
+      "npcLine": "Perfect. And please don't tell Bank about his laptop. ...Actually, Copter will tell him anyway. Copter can't lie. Next stop: Suga at the IT Helpdesk!",
+      "npcLine_vi": "Hoàn hảo. Và làm ơn đừng kể với Bank chuyện cái laptop nhé. ...Mà thôi, đằng nào Copter cũng kể. Copter không biết nói dối. Điểm tiếp theo: Suga ở IT Helpdesk!",
+      "guide_vi": "Bài học: thấy gì lạ thì nói ngay, thật thà. Nhớ chính sách bảo mật: khóa màn hình, không chia sẻ mật khẩu.",
       "end": true
     }
   ]

@@ -4,8 +4,8 @@
   "day": 7,
   "kind": "main",
   "type": "conversation",
-  "title": "Connect the frontend to an API",
-  "title_vi": "Kết nối frontend với API",
+  "title": "The API that works on Jungkook's machine",
+  "title_vi": "API chạy ngon... trên máy của Jungkook",
   "npc": "jungkook",
   "location": "open_space",
   "vocab": [
@@ -14,179 +14,141 @@
     "request",
     "response",
     "status-code",
-    "rate-limit"
+    "rate-limit",
+    "works-on-my-machine"
   ],
   "xp": 35,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning! The reset-password API is on staging. The endpoint is POST /api/password-reset. Your frontend sends a request with the email. What do you want to ask me before you start?",
-      "npcLine_vi": "Chào buổi sáng! API đặt lại mật khẩu đã lên staging. Endpoint là POST /api/password-reset. Frontend của bạn gửi một request kèm email. Bạn muốn hỏi gì trước khi bắt đầu?",
-      "guide_vi": "Trước khi kết nối API, hỏi: response trông thế nào, có những status code nào cần xử lý.",
+      "npcLine": "Hey! 🥤 The reset password API is on staging. You send a POST request to the endpoint with the user's email, and I send back a response. Questions?",
+      "npcLine_vi": "Chào! 🥤 API đặt lại mật khẩu đã lên staging. Bạn gửi một request POST tới endpoint kèm email của người dùng, rồi mình trả về một response. Có câu hỏi không?",
+      "guide_vi": "API = cách hai phần mềm nói chuyện với nhau. Endpoint = địa chỉ cụ thể để gọi. Request = yêu cầu gửi đi, response = kết quả trả về. Trước khi code, hãy hỏi: địa chỉ endpoint và response trông thế nào.",
       "choices": [
         {
-          "text": "What does the response look like, and which status codes should I handle?",
+          "text": "Thanks! What's the exact endpoint URL, and what does the response look like when it works?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Đúng hai câu hỏi quan trọng nhất khi làm việc với API!",
-          "next": "codes"
+          "rep": { "team": 2 },
+          "explain_vi": "Hỏi đúng hai thông tin quan trọng nhất trước khi code. Jungkook gật gù.",
+          "next": "fourohfour"
         },
         {
-          "text": "Where is the documentation?",
-          "score": 12,
-          "explain_vi": "Hỏi tài liệu là tốt, nhưng hãy hỏi luôn điều bạn cần biết.",
-          "better": "What does the response look like, and which status codes should I handle?",
-          "next": "docs"
+          "text": "No questions. I'll figure it out.",
+          "score": 10,
+          "explain_vi": "Tự lập là tốt, nhưng hỏi một câu bây giờ tiết kiệm được một giờ sau này.",
+          "better": "What's the exact endpoint URL, and what does the response look like when it works?",
+          "next": "fourohfour"
         },
         {
-          "text": "Can you just do the frontend too?",
+          "text": "What's an API?",
           "score": 4,
-          "explain_vi": "Jungkook là backend developer, frontend là việc của bạn! 😅",
-          "better": "What does the response look like, and which status codes should I handle?",
+          "explain_vi": "Bạn biết mà! 😄 Hãy hỏi về endpoint và response cụ thể.",
+          "better": "What's the exact endpoint URL, and what does the response look like?",
           "retry": true
         }
       ]
     },
     {
-      "id": "docs",
-      "npcLine": "Documentation? 😅 ...It's in my head. And on a sticky note. The sticky note fell in my coffee. Okay, just ask me directly. What do you need to know?",
-      "npcLine_vi": "Tài liệu à? 😅 ...Nó ở trong đầu tôi. Và trên một tờ giấy nhớ. Tờ giấy rơi vào cốc cà phê rồi. Thôi, cứ hỏi thẳng tôi. Bạn cần biết gì?",
+      "id": "fourohfour",
+      "npcLine": "It's /api/reset-password. It returns status code 200 and {\"sent\": true}. Easy! ...Ten minutes later, you call it. The response: 404 Not Found. 😶",
+      "npcLine_vi": "Là /api/reset-password. Nó trả về status code 200 và {\"sent\": true}. Dễ! ...Mười phút sau, bạn gọi thử. Response: 404 Not Found. 😶",
+      "guide_vi": "Status code = mã trạng thái: 200 = thành công, 404 = không tìm thấy, 500 = lỗi server. Báo lỗi tốt: nói bạn gọi gì, ở đâu, nhận được mã gì.",
       "choices": [
         {
-          "text": "Okay! Which status codes can the API return, and what does each one mean?",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Hỏi thẳng và cụ thể. Jungkook trả lời ngay.",
-          "next": "codes"
+          "text": "Jungkook, I'm getting a 404 from /api/reset-password on staging. I'm sending an email address in the request. Can you take a look?",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Báo lỗi đủ thông tin: endpoint, môi trường, mã lỗi, request đã gửi. Ai đọc cũng giúp được ngay.",
+          "next": "machine"
         },
         {
-          "text": "Everything, please.",
+          "text": "Your API is broken.",
           "score": 8,
-          "explain_vi": "\"Everything\" quá rộng, Jungkook không biết bắt đầu từ đâu.",
-          "better": "Which status codes can the API return, and what does each one mean?",
-          "next": "codes"
+          "explain_vi": "Không có thông tin gì để gỡ lỗi, và nghe như đang trách. Hãy mô tả cụ thể.",
+          "better": "I'm getting a 404 from /api/reset-password on staging with a POST request. Can you take a look?",
+          "next": "defensive"
         }
       ]
     },
     {
-      "id": "codes",
-      "npcLine": "200 means the email was sent. 400 means the email format is wrong. 429 means \"too many requests\": the user tried more than 5 times in 15 minutes. That's our rate limit. What will you show the user for a 429?",
-      "npcLine_vi": "200 nghĩa là email đã được gửi. 400 nghĩa là định dạng email sai. 429 nghĩa là \"quá nhiều request\": người dùng thử quá 5 lần trong 15 phút. Đó là giới hạn tần suất (rate limit) của mình. Với lỗi 429 bạn sẽ hiển thị gì cho người dùng?",
-      "guide_vi": "Rate limit = giới hạn số request trong một khoảng thời gian. Thông báo cho người dùng phải thân thiện và nói họ nên làm gì.",
+      "id": "defensive",
+      "npcLine": "Broken? 😤 My API is golden. It has unit tests. It has feelings. What exactly did you send?",
+      "npcLine_vi": "Hỏng á? 😤 API của mình là hàng vàng đấy. Có unit test. Có cả cảm xúc. Chính xác bạn đã gửi gì?",
+      "guide_vi": "Lỡ nói cộc thì xin lỗi nhẹ và đưa thông tin cụ thể.",
       "choices": [
         {
-          "text": "Something friendly, like \"Too many attempts. Please try again in 15 minutes.\"",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Thân thiện, rõ ràng, có hướng dẫn. Người dùng sẽ không hoảng.",
-          "next": "test"
-        },
-        {
-          "text": "\"Error 429\".",
-          "score": 8,
-          "explain_vi": "Người dùng bình thường không biết 429 là gì.",
-          "better": "Something friendly, like \"Too many attempts. Please try again in 15 minutes.\"",
-          "next": "users"
-        },
-        {
-          "text": "\"STOP CLICKING!!!\"",
-          "score": 3,
-          "explain_vi": "Hét vào mặt người dùng không phải UX tốt. 😱",
-          "better": "Something friendly, like \"Too many attempts. Please try again in 15 minutes.\"",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "users",
-      "npcLine": "Hmm. Normal users don't know what 429 means. My mom will think it's a bus number. 🚌 Can you try again?",
-      "npcLine_vi": "Hmm. Người dùng bình thường không biết 429 là gì. Mẹ tôi sẽ nghĩ đó là số xe buýt. 🚌 Thử lại nhé?",
-      "choices": [
-        {
-          "text": "You're right. Let's say \"Too many attempts. Please try again in 15 minutes.\"",
+          "text": "Sorry, bad wording! 😅 I sent a request with an email to /api/reset-password on staging, and I got a 404.",
           "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Nghe góp ý và sửa ngay. Mẹ Jungkook sẽ hiểu.",
-          "next": "test"
+          "rep": { "team": 1 },
+          "explain_vi": "Xin lỗi nhanh, rồi đưa đúng thông tin cần thiết. Jungkook hết giận.",
+          "next": "machine"
         },
         {
-          "text": "\"Error 429. Please wait.\"",
-          "score": 10,
-          "explain_vi": "Tốt hơn, nhưng vẫn còn số 429 khó hiểu và không nói chờ bao lâu.",
-          "better": "\"Too many attempts. Please try again in 15 minutes.\"",
-          "next": "test"
+          "text": "I sent... a request. A normal one.",
+          "score": 8,
+          "explain_vi": "Vẫn chưa có gì để gỡ lỗi. Endpoint nào? Môi trường nào? Mã lỗi gì?",
+          "better": "I sent a POST request to /api/reset-password on staging, and I got a 404.",
+          "next": "machine"
         }
       ]
     },
     {
-      "id": "test",
-      "npcLine": "Nice. Now, how will you test the 429 case? Please don't send 500 test emails to Mr. Bank's inbox. Again.",
-      "npcLine_vi": "Hay. Giờ bạn sẽ test trường hợp 429 thế nào? Làm ơn đừng gửi 500 email test vào hộp thư của anh Bank. Lại lần nữa.",
-      "guide_vi": "Mock = giả lập response của API để test mà không gọi server thật.",
+      "id": "machine",
+      "npcLine": "Weird. I just tried it. It works on my machine! 🤷 ...You look at his screen. His code says /api/reset-pasword. One \"s\".",
+      "npcLine_vi": "Lạ nhỉ. Mình vừa thử. Trên máy mình chạy ngon mà! 🤷 ...Bạn nhìn màn hình của cậu ấy. Code ghi /api/reset-pasword. Thiếu một chữ \"s\".",
+      "guide_vi": "Bất ngờ: lỗi không phải ở code của bạn, mà là lỗi chính tả trong endpoint! 💬 \"It works on my machine\" = \"máy tôi chạy được mà\", câu nổi tiếng nhất của developer. Hãy chỉ ra lỗi nhẹ nhàng, không làm người khác mất mặt.",
       "choices": [
         {
-          "text": "I'll mock the API response in my tests, and then try it once on staging with my own email.",
+          "text": "I think I found it! 😄 The endpoint in your code is \"reset-pasword\", with one \"s\". The docs say \"reset-password\". Which one should we keep?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Test an toàn bằng mock, rồi thử thật một lần với email của chính mình. Hộp thư CEO được cứu!",
-          "next": "twist"
+          "rep": { "team": 2 },
+          "explain_vi": "Chỉ ra bằng chứng cụ thể, không trách, và hỏi cách xử lý. Rất khéo!",
+          "next": "ratelimit"
         },
         {
-          "text": "I'll click the button many times.",
+          "text": "Ha! You can't spell! 😂",
           "score": 10,
-          "explain_vi": "Được, nhưng tốn thời gian và dễ gửi nhầm email. Hãy mock response.",
-          "better": "I'll mock the API response in my tests, and then try it once on staging.",
-          "next": "twist"
+          "explain_vi": "Đúng là lỗi chính tả, nhưng chế giễu trước cả open space thì không hay.",
+          "better": "I think the endpoint in your code is \"reset-pasword\", with one \"s\". Which one should we keep?",
+          "next": "ratelimit"
         }
       ]
     },
     {
-      "id": "twist",
-      "npcLine": "Good plan. Oh, wait. I forgot to tell you. This morning I renamed the endpoint. It's now /api/v2/password-reset. Sorry! What do you say?",
-      "npcLine_vi": "Kế hoạch tốt. À, khoan. Tôi quên nói. Sáng nay tôi đổi tên endpoint rồi. Giờ nó là /api/v2/password-reset. Xin lỗi nhé! Bạn nói gì?",
-      "guide_vi": "Khi có thay đổi bất ngờ: bình tĩnh, rồi đề xuất cách tránh lặp lại (cập nhật tài liệu).",
+      "id": "ratelimit",
+      "npcLine": "Oh no. 🙈 Fixed and deployed! ...Now you get a new error: 429 Too Many Requests. Jungkook: \"Uh... did you click the button 50 times?\"",
+      "npcLine_vi": "Ôi không. 🙈 Sửa và deploy rồi! ...Giờ bạn gặp lỗi mới: 429 Too Many Requests. Jungkook: \"Ờ... bạn có bấm nút 50 lần không đấy?\"",
+      "guide_vi": "Rate limit = giới hạn số request trong một khoảng thời gian, để chống spam. Mã 429 = gửi quá nhiều request. Thành thật nhận, rồi hỏi về giới hạn để làm giao diện cho đúng.",
       "choices": [
         {
-          "text": "No problem! Could you update the API docs too, so the next person doesn't get confused?",
+          "text": "Maybe 51 times. 😅 What's the rate limit? I can disable the button for 60 seconds after each click.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Bình tĩnh, lịch sự, và giúp cả team về lâu dài. Rất trưởng thành!",
+          "rep": { "team": 2 },
+          "explain_vi": "Thành thật, hài hước, hỏi đúng thông tin, và đề xuất giải pháp cho người dùng. Xuất sắc!",
           "next": "end"
         },
         {
-          "text": "Okay, I'll change it.",
-          "score": 12,
-          "explain_vi": "Ổn, nhưng người tiếp theo cũng sẽ gặp lại vấn đề này. Hãy nhờ cập nhật tài liệu.",
-          "better": "No problem! Could you update the API docs too, so the next person doesn't get confused?",
-          "next": "end"
+          "text": "No! Your API is broken again.",
+          "score": 6,
+          "explain_vi": "Lịch sử bấm nút của bạn nói điều ngược lại. 😄 Hãy hỏi về rate limit.",
+          "better": "Maybe I did. What's the rate limit? I can disable the button after each click.",
+          "retry": true
         },
         {
-          "text": "Why do you always change things?!",
-          "score": 4,
-          "explain_vi": "Bực bội không giúp gì. Hãy đề xuất cập nhật tài liệu.",
-          "better": "No problem! Could you update the API docs too?",
-          "retry": true
+          "text": "Yes. Can you remove the limit for me?",
+          "score": 12,
+          "explain_vi": "Thật thà, nhưng bỏ rate limit là mời hacker vào. Hãy làm giao diện phù hợp với giới hạn.",
+          "better": "What's the rate limit? I can disable the button for 60 seconds after each click.",
+          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "...You're right. I'll write real docs. Not on a sticky note. And your 429 message is way better than mine. Mine said \"Calm down, human.\" Jimin made me change it.",
-      "npcLine_vi": "...Bạn nói đúng. Tôi sẽ viết tài liệu thật. Không phải trên giấy nhớ. Và thông báo 429 của bạn hay hơn của tôi nhiều. Của tôi ghi \"Bình tĩnh nào, con người.\" Jimin bắt tôi sửa.",
-      "guide_vi": "Làm việc với API: hỏi response và status code → xử lý lỗi thân thiện → test bằng mock → cập nhật tài liệu.",
+      "npcLine": "5 requests per minute. 👍 Button disabled, 200 OK, email sent! Jungkook writes on a sticky note: \"Spell check: password = 2 s.\" He sticks it on his monitor. Next to 9 other sticky notes.",
+      "npcLine_vi": "5 request mỗi phút. 👍 Nút đã bị khóa tạm, 200 OK, email đã gửi! Jungkook viết lên giấy nhớ: \"Kiểm tra chính tả: password = 2 chữ s.\" Cậu ấy dán lên màn hình. Cạnh 9 tờ giấy nhớ khác.",
+      "guide_vi": "Gọi API: hỏi endpoint + response → báo lỗi có đủ thông tin (endpoint, môi trường, status code) → chỉ lỗi nhẹ nhàng → tôn trọng rate limit.",
       "end": true
     }
   ]

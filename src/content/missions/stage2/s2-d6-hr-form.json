@@ -5,122 +5,78 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Fill in your new contract form",
-  "title_vi": "Điền mẫu hợp đồng mới",
+  "title": "The contract form with one strange question",
+  "title_vi": "Mẫu hợp đồng có một câu hỏi lạ",
   "npc": "jin",
   "location": "hr",
   "vocab": [
-    "contract"
+    "contract",
+    "eod"
   ],
   "xp": 15,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hi hi 😊 congrats on Fresher! HR needs you to fill in your new contract form by Friday. it has 4 pages. sorry. i made the font handsome, at least. can you do it?",
-      "npcLine_vi": "chào chào 😊 chúc mừng lên Fresher! HR cần bạn điền mẫu hợp đồng mới trước thứ Sáu. có 4 trang. xin lỗi nhé. ít ra mình đã chọn font đẹp trai. bạn làm được không?",
-      "guide_vi": "Contract = hợp đồng. \"Fill in a form\" = điền vào mẫu đơn. Xác nhận + hỏi thêm điều cần chuẩn bị.",
+      "npcLine": "Hello, our new Fresher! 🌸 Your new contract is ready. Please fill in the form and send it back by EOD. Any questions?",
+      "npcLine_vi": "Xin chào Fresher mới của chúng ta! 🌸 Hợp đồng mới của bạn đã sẵn sàng. Vui lòng điền mẫu và gửi lại trước cuối ngày. Có câu hỏi gì không?",
+      "guide_vi": "💬 \"EOD\" (end of day) = cuối ngày làm việc. \"By EOD\" = trước khi hết giờ làm hôm nay. Không chắc mấy giờ thì cứ hỏi, công ty nào cũng có \"EOD\" khác nhau.",
       "choices": [
         {
-          "text": "Sure, I'll fill it in today. Do I need to bring anything, like my ID card?",
+          "text": "thanks Jin! quick question: is EOD 5 p.m. or 6 p.m. here? i want to be on time 🙂",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Xác nhận nhanh và hỏi thêm thông tin cần thiết. Jin rất hài lòng.",
-          "next": "id"
+          "rep": { "team": 1 },
+          "explain_vi": "Cảm ơn + hỏi rõ mốc thời gian. Không bao giờ bị trễ hạn vì hiểu nhầm.",
+          "next": "field"
         },
         {
-          "text": "What contract?",
-          "score": 12,
-          "explain_vi": "Hỏi lại là được, nhưng hơi cụt. Thêm chút lịch sự nhé.",
-          "better": "Sorry, which contract is it? I'll fill it in today.",
-          "next": "explain"
+          "text": "ok i'll send it tomorrow",
+          "score": 8,
+          "explain_vi": "Jin nói \"by EOD\" là hôm nay đó! Hỏi lại nếu bạn không kịp.",
+          "better": "thanks Jin! is EOD 5 p.m. or 6 p.m. here? i want to be on time",
+          "next": "field"
         },
         {
-          "text": "Can you fill it in for me?",
-          "score": 4,
-          "explain_vi": "HR không thể ký thay bạn được, dù Jin rất đẹp trai. 😎",
-          "better": "Sure, I'll fill it in today. Do I need to bring anything?",
+          "text": "what's a contract",
+          "score": 3,
+          "explain_vi": "Bạn đã ký một cái rồi đấy. 😅 Hãy hỏi về hạn nộp.",
+          "better": "thanks Jin! is EOD 5 p.m. or 6 p.m. here?",
           "retry": true
         }
       ]
     },
     {
-      "id": "explain",
-      "npcLine": "your Fresher contract! new title, new salary, new coffee mug 😎 it's in your email. can you send it back by Friday?",
-      "npcLine_vi": "hợp đồng Fresher của bạn đó! chức danh mới, lương mới, cốc cà phê mới 😎 nó ở trong email. gửi lại trước thứ Sáu được không?",
+      "id": "field",
+      "npcLine": "EOD = 5:30 p.m. 💅 Oh, one more thing: the form has a required field: \"Who is the most handsome person in HR?\" Many Freshers get stuck here.",
+      "npcLine_vi": "EOD = 5 giờ 30 chiều. 💅 À, còn một chuyện: mẫu có một ô bắt buộc: \"Ai là người đẹp trai nhất phòng HR?\" Nhiều Fresher bị kẹt ở câu này.",
+      "guide_vi": "Jin đang đùa (\"Worldwide Handsome\"). Đùa lại nhẹ nhàng là cách tạo quan hệ tốt với HR.",
       "choices": [
         {
-          "text": "Oh, got it! I'll fill it in and send it back by Thursday.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Rõ ràng và còn hứa sớm hơn hạn. Tuyệt!",
-          "next": "page3"
-        },
-        {
-          "text": "Maybe next week.",
-          "score": 8,
-          "explain_vi": "Hạn là thứ Sáu tuần này mà! Hãy xác nhận đúng hạn.",
-          "better": "Oh, got it! I'll fill it in and send it back by Thursday.",
-          "next": "page3"
-        }
-      ]
-    },
-    {
-      "id": "id",
-      "npcLine": "yes! bring your ID card to the HR desk. and please don't forget page 3 this time 👀",
-      "npcLine_vi": "có! mang thẻ căn cước tới bàn HR nhé. và lần này đừng quên trang 3 nha 👀",
-      "choices": [
-        {
-          "text": "Okay! What do I need to write on page 3?",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Hỏi lại cho chắc, rất cẩn thận.",
-          "next": "page3"
-        },
-        {
-          "text": "I'll skip page 3. It's boring.",
-          "score": 8,
-          "explain_vi": "Bỏ trang thì hồ sơ không hợp lệ. Hãy hỏi trang 3 cần gì.",
-          "better": "Okay! What do I need to write on page 3?",
-          "next": "page3"
-        }
-      ]
-    },
-    {
-      "id": "page3",
-      "npcLine": "page 3 is the emergency contact. last time you wrote \"my cat\". HR cannot call a cat 😅 who can we contact?",
-      "npcLine_vi": "trang 3 là người liên hệ khẩn cấp. lần trước bạn ghi \"con mèo của tôi\". HR không gọi điện cho mèo được 😅 bọn mình có thể liên hệ ai?",
-      "guide_vi": "Emergency contact = người liên hệ khi khẩn cấp: tên + số điện thoại.",
-      "choices": [
-        {
-          "text": "Sorry about that! I'll write my sister's name and phone number.",
+          "text": "hmm, that's a hard one 🤔 is there more than one person in HR?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Xin lỗi nhẹ nhàng và đưa thông tin cụ thể. Xong việc!",
+          "rep": { "team": 2 },
+          "explain_vi": "Đùa lại khéo léo: HR chỉ có mình Jin. Jin cười suốt 5 phút.",
           "next": "end"
         },
         {
-          "text": "My cat is very responsible.",
-          "score": 12,
-          "explain_vi": "Buồn cười đấy, nhưng mèo không nghe điện thoại. 🐱",
-          "better": "Sorry about that! I'll write my sister's name and phone number.",
+          "text": "Jin, of course. can i have my contract now?",
+          "score": 20,
+          "explain_vi": "Trả lời đúng (rất đúng) và quay lại việc chính. Ổn!",
           "next": "end"
+        },
+        {
+          "text": "this question is not professional",
+          "score": 6,
+          "explain_vi": "Đúng về lý thuyết, nhưng Jin đang đùa thôi. Cứ thoải mái một chút!",
+          "better": "hmm, that's a hard one 🤔 is there more than one person in HR?",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "perfect, thank you! 🙏 fun fact: you're the first person this month to fill in a form on time. i'm putting you on the HR wall of fame. next to my photo, of course 😎",
-      "npcLine_vi": "hoàn hảo, cảm ơn nhé! 🙏 sự thật thú vị: bạn là người đầu tiên tháng này điền form đúng hạn. mình sẽ đưa bạn lên bảng vinh danh HR. ngay cạnh ảnh của mình, tất nhiên 😎",
-      "guide_vi": "Việc giấy tờ nhỏ nhưng làm đúng hạn giúp bạn được mọi người tin tưởng.",
+      "npcLine": "Correct answer! ✅ Form accepted at 10:02 a.m. That's 7 hours before EOD. A new HR record. I'm printing a certificate. With my photo on it.",
+      "npcLine_vi": "Đáp án chính xác! ✅ Mẫu được nhận lúc 10:02 sáng. Sớm hơn EOD 7 tiếng. Kỷ lục mới của phòng HR. Mình đang in giấy khen. Có ảnh của mình trên đó.",
       "end": true
     }
   ]

@@ -6,8 +6,8 @@
   "type": "conversation",
   "channel": "email",
   "subject": "Quick one about the login page",
-  "title": "Answer the client's \"quick one\"",
-  "title_vi": "Trả lời yêu cầu \"nhanh thôi\" của khách hàng",
+  "title": "The client's \"quick one\" (it is not quick)",
+  "title_vi": "\"Việc nhỏ thôi\" của khách hàng (không hề nhỏ)",
   "npc": "mara",
   "location": "open_space",
   "requires": [
@@ -15,95 +15,155 @@
   ],
   "vocab": [
     "mid-sprint",
-    "sprint"
+    "sprint",
+    "low-hanging-fruit",
+    "per-my-last-email"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi!\nQuick one: can we add a \"Remember me\" checkbox to the login page this sprint? It's tiny. Like, 10 minutes tiny.\nQuick one number two: can it remember people for one year?\nThanks!\nMara",
-      "npcLine_vi": "Chào!\nNhanh thôi: mình thêm ô \"Ghi nhớ đăng nhập\" vào trang đăng nhập trong sprint này được không? Nhỏ xíu. Kiểu 10 phút là xong.\nNhanh thôi số hai: nó nhớ người dùng một năm được không?\nCảm ơn!\nMara",
-      "guide_vi": "Sprint vừa bắt đầu, không nên thêm việc mới giữa sprint (mid-sprint). Từ chối lịch sự: cảm ơn → giải thích → đưa phương án (backlog, ước lượng ở lần planning sau).",
+      "npcLine": "Hi! Quick one: can you make the login button bigger? It's hard to see on my phone. Should take 5 minutes, right? 😊\nMara",
+      "npcLine_vi": "Chào bạn! Việc nhỏ thôi: bạn làm nút đăng nhập to hơn được không? Trên điện thoại của tôi khó nhìn lắm. Chắc mất 5 phút thôi nhỉ? 😊\nMara",
+      "guide_vi": "Khách hàng nói \"quick one\" (việc nhỏ thôi) thì cứ cẩn thận. Trước khi hứa, hãy hỏi lại cho rõ: to hơn bao nhiêu, trên màn hình nào.",
       "choices": [
         {
-          "text": "Hi Mara,\nThanks for the idea! The sprint started today, and we try not to add new work mid-sprint. I'll add \"Remember me\" to the backlog, and we can estimate it at the next planning.\nBest regards",
+          "text": "Hi Mara,\n\nThanks for the feedback! Could you send me a screenshot from your phone? Then I can check the size with our designer.\n\nBest regards",
           "score": 25,
           "rep": {
             "client": 2
           },
-          "explain_vi": "Cảm ơn, giải thích lý do, đưa phương án rõ ràng. Từ chối mà khách vẫn vui!",
-          "next": "why"
+          "explain_vi": "Lịch sự, hỏi thêm thông tin cụ thể, không hứa vội. Đúng cách trả lời khách hàng!",
+          "next": "reveal"
         },
         {
-          "text": "Hi Mara,\nSure, we'll add it today!\nBest regards",
-          "score": 12,
-          "explain_vi": "Hứa ngay khi chưa ước lượng và sprint đã đầy. \"10 phút\" của khách hàng thường là 3 ngày của developer.",
-          "better": "Hi Mara,\nThanks for the idea! The sprint started today, so it's out of scope for now. I'll add it to the backlog.\nBest regards",
-          "next": "promise"
+          "text": "Sure! Done in 5 minutes!",
+          "score": 10,
+          "explain_vi": "Hứa ngay khi chưa hiểu yêu cầu. Câu này hay mở ra một chuỗi \"quick one\" mới.",
+          "better": "Thanks for the feedback! Could you send me a screenshot from your phone? Then I can check with our designer.",
+          "next": "reveal"
         },
         {
-          "text": "Hi Mara,\nNo. Please stop sending quick ones.",
-          "score": 4,
-          "explain_vi": "Quá cộc với khách hàng. Hãy cảm ơn và giải thích.",
-          "better": "Hi Mara,\nThanks for the idea! The sprint started today, so it's out of scope for now.\nBest regards",
+          "text": "Have you tried a bigger phone?",
+          "score": 2,
+          "explain_vi": "Câu đùa này với khách hàng... sẽ đến tai anh Bank. 😬",
+          "better": "Thanks for the feedback! Could you send me a screenshot from your phone?",
           "retry": true
         }
       ]
     },
     {
-      "id": "why",
-      "npcLine": "Hi,\nOkay, okay. But honestly, our users forget their passwords every day. That's why I want \"Remember me\" so much. Can you at least tell me when?\nMara",
-      "npcLine_vi": "Chào,\nỜ, ờ. Nhưng thật lòng, người dùng của chúng tôi ngày nào cũng quên mật khẩu. Vì vậy tôi rất muốn có \"Ghi nhớ đăng nhập\". Ít nhất bạn cho tôi biết khi nào được không?\nMara",
-      "guide_vi": "Thể hiện bạn hiểu vấn đề của khách. Nhắc tới giải pháp đang làm (password reset) và hẹn thời điểm có ước lượng, không hứa ngày làm xong.",
+      "id": "reveal",
+      "npcLine": "Here's the screenshot! Oh, and also a \"Login with Google\" button. My CEO wants to show it in a demo on Friday. Same email, so same quick one. 😇\nMara",
+      "npcLine_vi": "Ảnh chụp màn hình đây! À, thêm một nút \"Đăng nhập bằng Google\" nữa nhé. CEO của tôi muốn trình bày nó trong buổi demo thứ Sáu. Cùng một email, nên vẫn là một việc nhỏ thôi. 😇\nMara",
+      "guide_vi": "Bất ngờ: \"việc nhỏ\" thành tính năng mới, kèm hạn chót ẩn (thứ Sáu)! 💬 \"low-hanging fruit\" = quả thấp dễ hái, tức việc dễ làm mà có kết quả ngay. Nút to hơn là low-hanging fruit; đăng nhập Google là việc lớn, đang giữa sprint (mid-sprint).",
       "choices": [
         {
-          "text": "Hi Mara,\nI understand. Good news: the password reset is in this sprint, so it will help users soon. I'll ask J-Hope to put \"Remember me\" at the top of the backlog, and you'll get an estimate after the next planning.\nBest regards",
+          "text": "Thanks for the screenshot! The bigger button is low-hanging fruit, so we can do it this sprint. Google login is a new feature, and we're mid-sprint. I'll ask J-Hope about the next sprint.",
           "score": 25,
           "rep": {
-            "client": 2
+            "client": 2,
+            "team": 1
           },
-          "explain_vi": "Đồng cảm, đưa tin tốt, và hứa điều nằm trong tầm tay (ước lượng, không phải ngày xong).",
-          "next": "end"
+          "explain_vi": "Tách việc dễ và việc lớn, giải thích lý do (mid-sprint), đưa ra bước tiếp theo. Rất chuyên nghiệp!",
+          "next": "push"
         },
         {
-          "text": "Hi Mara,\nMaybe next month.\nBest regards",
-          "score": 12,
-          "explain_vi": "\"Maybe\" làm khách khó lên kế hoạch. Hãy nói khi nào họ có ước lượng.",
-          "better": "Hi Mara,\nI understand. You'll get an estimate after the next planning.\nBest regards",
-          "next": "end"
+          "text": "No problem! Both will be ready by Friday.",
+          "score": 8,
+          "explain_vi": "Hứa thay cả team một tính năng chưa ước lượng. J-Hope vừa đánh rơi cốc cà phê.",
+          "better": "The bigger button is low-hanging fruit, so we can do it this sprint. Google login is a new feature, and we're mid-sprint.",
+          "next": "promise"
+        },
+        {
+          "text": "That's not a quick one. Please read our process.",
+          "score": 5,
+          "explain_vi": "Đúng ý nhưng giọng quá cứng với khách hàng. Hãy giải thích nhẹ nhàng và đưa phương án.",
+          "better": "The bigger button is low-hanging fruit, so we can do it this sprint. Google login is a new feature, and we're mid-sprint.",
+          "retry": true
         }
       ]
     },
     {
       "id": "promise",
-      "npcLine": "Hi,\nYAY! 🎉 I already told my boss it's coming on Friday.\n...Wait. Did you check with J-Hope first?\nMara",
-      "npcLine_vi": "Chào,\nYAY! 🎉 Tôi đã báo sếp là thứ Sáu sẽ có rồi.\n...Khoan. Bạn đã hỏi J-Hope chưa?\nMara",
-      "guide_vi": "Lỡ hứa sai thì sửa càng sớm càng tốt: xin lỗi, giải thích, hẹn thời điểm trả lời chắc chắn.",
+      "npcLine": "Wonderful!! 🎉 I already told my CEO: \"Google login on Friday!\" He is very excited. He told his golf friends.\nMara",
+      "npcLine_vi": "Tuyệt vời!! 🎉 Tôi đã báo CEO của tôi rồi: \"Thứ Sáu có đăng nhập Google!\" Ông ấy rất hào hứng. Ông ấy kể cho cả hội bạn chơi golf.\nMara",
+      "guide_vi": "Hứa sai thì phải sửa sớm, càng sớm càng đỡ đau. Xin lỗi ngắn gọn, nói thật, và nêu cái bạn chắc chắn làm được.",
       "choices": [
         {
-          "text": "Hi Mara,\nSorry, I spoke too soon. I need to check with J-Hope first, because the sprint is already full. I'll get back to you today.\nBest regards",
+          "text": "I'm sorry, Mara, I spoke too fast. The bigger button is easy, but Google login is a new feature and we're mid-sprint. I need to check with J-Hope first.",
           "score": 22,
           "rep": {
-            "client": 1
+            "client": 1,
+            "team": 1
           },
-          "explain_vi": "Nhận sai sớm, rõ ràng và hẹn thời gian trả lời. Khách sẽ tin bạn hơn.",
+          "explain_vi": "Nhận sai nhanh và thật thà. Đau một chút bây giờ còn hơn đau nhiều vào thứ Sáu.",
+          "next": "options"
+        },
+        {
+          "text": "Great! We'll try our best. 🙏",
+          "score": 6,
+          "explain_vi": "Né tránh chỉ làm vấn đề lớn hơn. Đến thứ Sáu, cả hội golf sẽ biết.",
+          "better": "I'm sorry, I spoke too fast. Google login is a new feature and we're mid-sprint. I need to check with J-Hope first.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "push",
+      "npcLine": "Per my last email, it's ONE button. 🙂 How hard can one button be?\nMara",
+      "npcLine_vi": "Như email trước tôi đã nói, chỉ MỘT nút thôi. 🙂 Một cái nút thì khó đến mức nào chứ?\nMara",
+      "guide_vi": "💬 \"Per my last email\" = \"như email trước tôi đã nói\". Nghe lịch sự nhưng thật ra là đang hơi bực! Hãy bình tĩnh giải thích phần việc phía sau cái nút, bằng lời đơn giản.",
+      "choices": [
+        {
+          "text": "I understand! The button is small, but behind it we need Google accounts, security checks and testing. I don't want to give you a demo that breaks on Friday.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Đồng cảm trước, giải thích bằng lời dễ hiểu, và nói vì lợi ích của khách. Mara dịu xuống.",
+          "next": "options"
+        },
+        {
+          "text": "Per my last email, it's a new feature. 🙂",
+          "score": 10,
+          "explain_vi": "Đáp \"per my last email\" lại khách hàng = đổ thêm dầu vào lửa. 🔥 Hãy giải thích thay vì đấu khẩu.",
+          "better": "The button is small, but behind it we need Google accounts, security checks and testing.",
+          "next": "options"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "npcLine": "Hmm. OK, what CAN I show my CEO on Friday? I need something.\nMara",
+      "npcLine_vi": "Hừm. Được rồi, vậy thứ Sáu tôi CÓ THỂ cho CEO xem cái gì? Tôi cần có thứ gì đó.\nMara",
+      "guide_vi": "Khi phải nói \"không\", hãy đưa ra thứ bạn CÓ THỂ làm. Đề xuất cụ thể nhưng đừng hứa thay team.",
+      "choices": [
+        {
+          "text": "For Friday, we can show the bigger button on staging. I can also ask Linh for a mockup of the Google button, so your CEO can see the plan. Does that work?",
+          "score": 25,
+          "rep": {
+            "client": 2,
+            "boss": 1
+          },
+          "explain_vi": "Đưa phương án thực tế cho buổi demo, có thứ để \"khoe\", và hỏi lại ý khách. Tuyệt vời!",
           "next": "end"
         },
         {
-          "text": "Hi Mara,\nNo, but it's probably fine.\nBest regards",
-          "score": 8,
-          "explain_vi": "\"Probably fine\" và sếp của khách đã được hứa thứ Sáu... nguy hiểm! Hãy đính chính ngay.",
-          "better": "Hi Mara,\nSorry, I spoke too soon. I need to check with J-Hope first. I'll get back to you today.\nBest regards",
+          "text": "Maybe show him the old login page?",
+          "score": 10,
+          "explain_vi": "Thật thà... nhưng không giúp được Mara. Hãy đề xuất thứ có giá trị hơn.",
+          "better": "For Friday, we can show the bigger button on staging, and a mockup of the Google button.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nGot it, thank you! Clear answer, no surprises. I like that.\n...Quick one number three: do you like cats? Unrelated. Just asking.\nMara",
-      "npcLine_vi": "Chào,\nHiểu rồi, cảm ơn bạn! Trả lời rõ ràng, không bất ngờ. Tôi thích vậy.\n...Nhanh thôi số ba: bạn có thích mèo không? Không liên quan. Hỏi chơi thôi.\nMara",
-      "guide_vi": "Với yêu cầu ngoài phạm vi giữa sprint: cảm ơn → giải thích → đưa vào backlog → hẹn ước lượng.",
+      "npcLine": "Deal! Bigger button now, Google next sprint. 👍 Also, small detail: my CEO is your CEO's cousin. Mr. Bank says hi. He says \"good email\".\nMara",
+      "npcLine_vi": "Chốt! Nút to hơn làm ngay, Google để sprint sau. 👍 À, chi tiết nhỏ: CEO của tôi là anh họ của CEO các bạn. Anh Bank gửi lời chào. Anh ấy bảo \"email tốt đấy\".\nMara",
+      "guide_vi": "Trả lời \"quick one\": hỏi rõ → tách việc dễ/khó → giải thích bình tĩnh → đưa phương án thay thế. Và luôn viết như thể CEO đang đọc. 😉",
       "end": true
     }
   ]

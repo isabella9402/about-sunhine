@@ -4,8 +4,8 @@
   "day": 1,
   "kind": "side",
   "type": "conversation",
-  "title": "Coffee chat with the Tech Lead",
-  "title_vi": "Trò chuyện cà phê với Tech Lead",
+  "title": "Coffee chat: Error 404, coffee not found",
+  "title_vi": "Cà phê với Tech Lead: Lỗi 404, không tìm thấy cà phê",
   "npc": "jhope",
   "location": "pantry",
   "vocab": [
@@ -13,101 +13,105 @@
     "small-talk",
     "sprint",
     "sprint-planning",
-    "all-hands-on-deck"
+    "all-hands-on-deck",
+    "four-oh-four"
   ],
   "xp": 20,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "G'day! You're the new intern, yeah? I'm J-Hope, tech lead. How's day one treating you?",
-      "npcLine_vi": "Chào! Bạn là thực tập sinh mới hả? Mình là J-Hope, tech lead. Ngày đầu thế nào rồi?",
-      "guide_vi": "J-Hope là Tech Lead, từng làm việc ở Úc nên hay nói kiểu Úc (\"G'day\" là câu chào kiểu Úc, nghĩa là Good day). Đây là small talk, tức trò chuyện xã giao. Hãy trả lời tự nhiên rồi hỏi lại. 💬 \"How's day one treating you?\" = ngày đầu đối xử với bạn thế nào, tức là ngày đầu ổn không?",
+      "npcLine": "G'day! You're the new intern, right? I'm J-Hope, the tech lead. Do you like Vietnamese coffee? I'm addicted to cà phê sữa đá.",
+      "npcLine_vi": "Chào nhé! Bạn là thực tập sinh mới đúng không? Mình là J-Hope, tech lead. Bạn thích cà phê Việt Nam không? Mình nghiện cà phê sữa đá luôn.",
+      "guide_vi": "Small talk = nói chuyện phiếm cho thân, không bàn công việc. Tech lead = trưởng nhóm kỹ thuật. Trả lời câu hỏi và thêm một chi tiết nhỏ về bạn. 💬 \"G'day\" = chào (kiểu Úc). \"addicted\" = nghiện.",
       "choices": [
         {
-          "text": "So far so good, thanks! Everyone's been super helpful. How about you?",
+          "text": "Hi J-Hope! Yes, I love cà phê sữa đá. I have one every morning.",
           "score": 25,
-          "rep": {
-            "team": 3
-          },
-          "explain_vi": "\"So far so good\" nghĩa là đến giờ vẫn ổn. Hỏi lại \"How about you?\" giúp cuộc trò chuyện tiếp tục, đúng tinh thần small talk.",
-          "next": "busy"
-        },
-        {
-          "text": "Good.",
-          "score": 8,
-          "explain_vi": "Không sai nhưng làm cuộc trò chuyện \"chết\" ngay. Small talk cần thêm một câu và hỏi lại người kia.",
-          "better": "Pretty good, thanks! How about you?",
-          "next": "busy"
-        },
-        {
-          "text": "I am very nervous and I don't know anything.",
-          "score": 10,
-          "explain_vi": "Thành thật là tốt, nhưng câu này hơi tiêu cực khi mới gặp. Có thể nói: \"A bit nervous, but excited!\"",
-          "better": "A bit nervous, but excited! How about you?",
-          "next": "busy"
-        }
-      ]
-    },
-    {
-      "id": "busy",
-      "npcLine": "Flat out, mate! We're mid-sprint, so it's all hands on deck.",
-      "npcLine_vi": "Bận tối mặt luôn! Đang giữa sprint nên mọi người đều phải xắn tay vào.",
-      "guide_vi": "Thành ngữ: \"flat out\" là cực kỳ bận, \"all hands on deck\" là mọi người cùng dồn sức. \"Sprint\" là một chu kỳ làm việc 1–2 tuần trong Agile/Scrum. 💬 \"flat out\" (Úc) = bận tối mặt. \"mid-sprint\" = đang giữa sprint.",
-      "choices": [
-        {
-          "text": "Sounds busy! Let me know if there's anything I can help with.",
-          "score": 25,
-          "rep": {
-            "team": 3
-          },
-          "explain_vi": "Thể hiện tinh thần sẵn sàng hỗ trợ, điểm cộng lớn với Tech Lead! \"Let me know if...\" là mẫu câu rất phổ biến trong công việc.",
-          "next": "end"
-        },
-        {
-          "text": "Sorry, what's a sprint?",
-          "score": 18,
-          "explain_vi": "Hỏi lại khi không hiểu là thói quen tốt! Đừng ngại hỏi thuật ngữ trong ngày đầu tiên.",
+          "rep": { "team": 2 },
+          "explain_vi": "Trả lời và kể thêm một chút về mình. Small talk chuẩn: ngắn, vui, có điểm chung.",
           "next": "sprint"
         },
         {
-          "text": "Why are you on a deck? Is it a ship?",
-          "score": 4,
-          "explain_vi": "\"All hands on deck\" là thành ngữ (gốc từ hàng hải), nghĩa là mọi người cùng làm việc. Không phải ai đang ở trên tàu đâu!",
-          "better": "Sounds busy! Let me know if there's anything I can help with.",
+          "text": "No. I only drink water.",
+          "score": 14,
+          "explain_vi": "Không sao nếu bạn không uống cà phê, nhưng câu này làm cuộc trò chuyện dừng lại. Thêm một câu hỏi lại sẽ tốt hơn.",
+          "better": "Not really, I prefer tea. What's your favorite drink here?",
+          "next": "sprint"
+        },
+        {
+          "text": "Why are you so loud?",
+          "score": 2,
+          "rep": { "team": -1 },
+          "explain_vi": "Hơi bất lịch sự với tech lead, nhất là ngày đầu! J-Hope chỉ đang vui vẻ thôi.",
+          "better": "Hi J-Hope! Yes, I love cà phê sữa đá.",
           "retry": true
         }
       ]
     },
     {
       "id": "sprint",
-      "npcLine": "Good question! A sprint's a short, fixed period, usually two weeks, where the team commits to finishing a set of tasks. You'll join sprint planning next week.",
-      "npcLine_vi": "Câu hỏi hay! Sprint là một khoảng thời gian ngắn cố định, thường hai tuần, khi cả team cam kết làm xong một nhóm task. Tuần sau bạn sẽ dự buổi lập kế hoạch sprint.",
-      "guide_vi": "J-Hope giải thích sprint và mời bạn dự \"sprint planning\" (họp lên kế hoạch cho sprint) vào tuần sau.",
+      "npcLine": "Legend! So, we work in sprints here. One sprint is two weeks. On Monday we have sprint planning. We choose what to build. Any questions?",
+      "npcLine_vi": "Đỉnh! Ở đây tụi mình làm việc theo sprint. Một sprint là hai tuần. Thứ Hai có buổi sprint planning. Cả nhóm chọn sẽ làm gì. Có câu hỏi gì không?",
+      "guide_vi": "Sprint = một vòng làm việc ngắn (thường 2 tuần). Sprint planning = buổi lên kế hoạch cho sprint. Hỏi một câu thông minh: thực tập sinh cần chuẩn bị gì? 💬 \"Legend!\" = đỉnh quá!",
       "choices": [
         {
-          "text": "Got it, thanks for explaining! I'm looking forward to it.",
-          "score": 22,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Cảm ơn khi được giải thích và \"look forward to + V-ing/N\" (mong chờ) thể hiện thái độ tích cực.",
+          "text": "What do interns do in sprint planning? Should I prepare anything?",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Câu hỏi chủ động, cho thấy bạn muốn sẵn sàng.",
+          "next": "machine"
+        },
+        {
+          "text": "No questions.",
+          "score": 10,
+          "explain_vi": "Hơi cụt. Ngày đầu tiên luôn có điều để hỏi, và hỏi giúp bạn trông chủ động.",
+          "better": "What do interns do in sprint planning? Should I prepare anything?",
+          "next": "machine"
+        }
+      ]
+    },
+    {
+      "id": "machine",
+      "npcLine": "Just listen and ask questions. Easy! ...Hang on. The coffee machine says \"Error 404: Coffee not found.\" Oh no. All hands on deck!",
+      "npcLine_vi": "Chỉ cần nghe và hỏi thôi. Dễ mà! ...Khoan. Máy pha cà phê báo \"Lỗi 404: Không tìm thấy cà phê.\" Ôi không. Mọi người cùng xắn tay vào!",
+      "guide_vi": "💬 \"404\" = lỗi \"không tìm thấy\" (như trang web không tồn tại). Dân IT hay đùa \"404\" cho mọi thứ bị mất. \"All hands on deck\" = tất cả cùng xắn tay vào. Đề nghị giúp!",
+      "choices": [
+        {
+          "text": "Don't worry, I can go to the café downstairs. What would you like?",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Chủ động giúp và hỏi lịch sự \"What would you like?\". Bạn vừa ghi điểm lớn với tech lead.",
           "next": "end"
         },
         {
-          "text": "OK. I will join it next week.",
-          "score": 10,
-          "explain_vi": "Đúng nhưng hơi cứng. Thêm lời cảm ơn khi được giải thích sẽ tự nhiên và thân thiện hơn.",
-          "better": "Thanks for explaining! I'm looking forward to it.",
-          "next": "end"
+          "text": "Have you tried turning it off and on again?",
+          "score": 22,
+          "rep": { "team": 1 },
+          "explain_vi": "Câu thần chú IT, đúng lúc! Thử xem nào...",
+          "next": "reboot"
+        },
+        {
+          "text": "Not my problem. I drink water.",
+          "score": 2,
+          "explain_vi": "\"Not my problem\" nghe rất cộc. Đây là lúc giúp một tay.",
+          "better": "Don't worry, I can go to the café downstairs. What would you like?",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Good on ya! Grab a coffee. Heads up, the machine's a bit moody, so give it a gentle tap.",
-      "npcLine_vi": "Giỏi lắm! Lấy cà phê đi. Lưu ý nhé, cái máy hơi khó tính, gõ nhẹ vào nó một cái.",
-      "guide_vi": "\"Good on ya\" là tiếng lóng Úc, nghĩa là tốt lắm / giỏi lắm. \"Temperamental\" (thất thường) thường dùng để nói đùa về máy móc hay trục trặc. 💬 \"Heads up\" = lưu ý nhé. \"moody\" = thất thường, khó tính.",
+      "npcLine": "Mate, you're a legend. Two cà phê sữa đá, please. One for me, and one for... also me. Hope is my strategy. Coffee is my plan.",
+      "npcLine_vi": "Bạn ơi, bạn đỉnh thật. Hai ly cà phê sữa đá nhé. Một ly cho mình, và một ly cho... cũng là mình. Hy vọng là chiến lược. Cà phê là kế hoạch.",
+      "guide_vi": "Bài học: small talk ngắn và vui, hỏi câu thông minh, và luôn sẵn sàng giúp. 💬 \"404\" = không tìm thấy.",
+      "end": true
+    },
+    {
+      "id": "reboot",
+      "npcLine": "Off... on... \"Error 404: Coffee STILL not found.\" Okay, it's really empty. Café downstairs, then. My treat! It's an all-hands-on-deck emergency.",
+      "npcLine_vi": "Tắt... bật... \"Lỗi 404: VẪN không tìm thấy cà phê.\" Ok, hết sạch thật rồi. Vậy xuống quán dưới nhà. Mình bao! Đây là tình huống khẩn cấp cần mọi người chung tay.",
+      "guide_vi": "Tắt đi bật lại không cứu được máy hết cà phê 😄 💬 \"My treat\" = tôi bao/tôi mời.",
       "end": true
     }
   ]

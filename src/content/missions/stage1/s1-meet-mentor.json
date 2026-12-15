@@ -4,8 +4,8 @@
   "day": 1,
   "kind": "main",
   "type": "conversation",
-  "title": "Meet your mentor",
-  "title_vi": "Gặp người hướng dẫn",
+  "title": "Meet your mentor (and his printer)",
+  "title_vi": "Gặp mentor (và cái máy in của anh ấy)",
   "npc": "rm",
   "location": "open_space",
   "vocab": [
@@ -14,235 +14,227 @@
     "senior-developer",
     "welcome-aboard",
     "access-badge",
-    "get-stuck"
+    "get-stuck",
+    "turn-it-off-and-on"
   ],
   "xp": 30,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hey, you must be the new intern! I'm RM, senior dev here. I'll be your mentor, so no pressure, okay?",
-      "npcLine_vi": "Chào, chắc bạn là thực tập sinh mới! Mình là RM, senior dev ở đây. Mình sẽ là người hướng dẫn của bạn, nên đừng áp lực nhé?",
-      "guide_vi": "Đây là lần gặp đầu tiên. Hãy chào hỏi và thể hiện thái độ tích cực, lịch sự. 💬 \"senior dev\" = cách nói tắt của senior developer. \"No pressure\" = đừng áp lực.",
+      "npcLine": "Hi! You must be the new intern. I'm RM, a senior developer here. I'm also your mentor this week. Welcome aboard!",
+      "npcLine_vi": "Chào! Chắc bạn là thực tập sinh mới. Anh là RM, lập trình viên senior ở đây. Tuần này anh cũng là mentor của bạn. Chào mừng bạn gia nhập!",
+      "guide_vi": "Ngày đầu đi làm! Chào lại, nói rất vui được gặp và cảm ơn anh ấy. 💬 \"Welcome aboard\" = chào mừng lên tàu, tức là chào mừng gia nhập công ty.",
       "choices": [
         {
-          "text": "Nice to meet you, RM! I'm really excited to be here.",
-          "score": 20,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Câu chào chuẩn, thân thiện. \"Nice to meet you\" dùng khi gặp ai đó lần đầu, còn \"excited to be here\" cho thấy bạn hào hứng.",
+          "text": "Hi RM, nice to meet you! I'm happy to be here. Thanks for being my mentor.",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Chào, nói vui được gặp, cảm ơn. Ba ý ngắn, thân thiện, rất hợp cho lần gặp đầu tiên.",
           "next": "about"
         },
         {
-          "text": "Yes, I am intern. Give me work.",
-          "score": 0,
-          "rep": {
-            "team": -1
-          },
-          "explain_vi": "Thiếu mạo từ: phải là \"I am an intern\". Ngoài ra \"Give me work\" là câu mệnh lệnh, nghe như đang ra lệnh cho người hướng dẫn mình.",
-          "better": "Yes, I'm the new intern. Nice to meet you!",
+          "text": "Hi. I'm the intern.",
+          "score": 12,
+          "explain_vi": "Đúng nhưng hơi lạnh. Thêm \"nice to meet you\" sẽ ấm áp hơn nhiều.",
+          "better": "Hi RM, nice to meet you! Thanks for being my mentor.",
+          "next": "about"
+        },
+        {
+          "text": "Yo! Are you the boss?",
+          "score": 3,
+          "explain_vi": "Quá suồng sã cho ngày đầu, và RM vừa nói anh ấy là mentor, không phải sếp.",
+          "better": "Hi RM, nice to meet you! Thanks for being my mentor.",
           "retry": true
-        },
-        {
-          "text": "Hello. Nice to meet you too.",
-          "score": 8,
-          "explain_vi": "\"too\" (cũng vậy) chỉ dùng khi người kia đã nói \"Nice to meet you\" trước. RM chưa nói câu đó nên bỏ \"too\" đi.",
-          "better": "Hello! Nice to meet you, RM.",
-          "next": "about"
         }
       ]
     },
     {
       "id": "about",
-      "npcLine": "So, tell me a bit about yourself. What do you want to learn here? Frontend, backend, or how to fix the printer? Because I can't help with the last one. I broke it. Twice.",
-      "npcLine_vi": "Vậy kể mình nghe một chút về bạn đi. Bạn muốn học gì ở đây? Frontend, backend, hay cách sửa máy in? Vì cái cuối thì mình chịu. Mình làm hỏng nó rồi. Hai lần.",
-      "guide_vi": "RM muốn biết bạn thích mảng nào. Trả lời bằng mẫu \"I really like... / I'm more interested in...\" kèm một lý do ngắn. Frontend = phần giao diện người dùng thấy; backend = phần chạy phía server, dữ liệu, API.",
+      "npcLine": "So, what do you want to learn here? Frontend, backend... or how to fix the printer? Please say the printer. Nobody here can fix it.",
+      "npcLine_vi": "Vậy bạn muốn học gì ở đây? Frontend, backend... hay cách sửa máy in? Làm ơn chọn máy in đi. Ở đây chẳng ai sửa được nó.",
+      "guide_vi": "Nói bạn muốn học gì và lý do ngắn gọn. Frontend = phần người dùng nhìn thấy (giao diện). Backend = phần chạy phía sau (server, database).",
       "choices": [
         {
-          "text": "I really like frontend. I want to build pages that look good on every device.",
+          "text": "I want to learn frontend. I like making things that people can see and use.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Nói rõ sở thích kèm lý do cụ thể. \"I want to + động từ\" là mẫu câu nói mục tiêu rất tự nhiên.",
+          "rep": { "team": 1 },
+          "explain_vi": "Rõ ràng, có lý do. \"want to learn\" là cấu trúc đúng (want + to + động từ).",
           "next": "fe"
         },
         {
-          "text": "I'm more interested in backend. I want to learn how APIs and databases work.",
-          "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Cũng rất tốt! \"I'm more interested in...\" = mình hứng thú với... hơn. Có lý do cụ thể (API, database).",
+          "text": "Backend, I think. I like APIs and databases.",
+          "score": 22,
+          "rep": { "team": 1 },
+          "explain_vi": "Ngắn, rõ, có lý do. \"I think\" làm câu nghe khiêm tốn tự nhiên.",
           "next": "be"
         },
         {
-          "text": "I want learn everything.",
-          "score": 4,
-          "explain_vi": "Thiếu \"to\": \"want to learn\". Và \"everything\" nghe hơi chung chung, hãy chọn một mảng cụ thể.",
-          "better": "I really like frontend. I want to learn how to build good pages.",
+          "text": "I just want money.",
+          "score": 3,
+          "explain_vi": "Thật thà quá mức cho ngày đầu tiên! 😅 Hãy nói điều bạn muốn học.",
+          "better": "I want to learn frontend. I like making things people can see.",
           "retry": true
         }
       ]
     },
     {
       "id": "fe",
-      "npcLine": "Frontend, nice! Then you'll sit near Jimin. He checks every pixel. Last month he stopped a release because a button was one pixel too low. True story.",
-      "npcLine_vi": "Frontend à, hay đấy! Vậy bạn sẽ ngồi gần Jimin. Cậu ấy soi từng pixel. Tháng trước cậu ấy dừng cả một bản phát hành chỉ vì một cái nút bị lệch xuống một pixel. Chuyện thật đấy.",
-      "guide_vi": "Đây là small talk (chuyện phiếm) để làm quen. Phản ứng tự nhiên, vui vẻ, và cho thấy bạn tôn trọng đồng nghiệp.",
+      "npcLine": "Frontend, nice! You'll sit near Jimin. He checks every pixel. Okay, one important question: what do you do when you get stuck?",
+      "npcLine_vi": "Frontend, hay đấy! Bạn sẽ ngồi gần Jimin. Cậu ấy soi từng pixel một. Ok, một câu hỏi quan trọng: khi bị bí thì bạn làm gì?",
+      "guide_vi": "\"Get stuck\" = bị bí, bị kẹt, không làm tiếp được. Câu trả lời tốt: tự thử một lúc, rồi hỏi người khác, không ngồi im cả ngày.",
       "choices": [
         {
-          "text": "Wow, one pixel! I'll be careful with my CSS then.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Phản ứng vui vẻ và cho thấy bạn sẽ cẩn thận. \"then\" ở cuối câu = vậy thì.",
-          "next": "laptop"
+          "text": "I try for a short time, then I ask for help. I don't wait all day.",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Câu trả lời mentor nào cũng thích: tự cố gắng trước, nhưng không giấu vấn đề cả ngày.",
+          "next": "printer"
         },
         {
-          "text": "Haha, I think we'll get along. I like details too.",
+          "text": "I search on Google first. Then I ask you.",
           "score": 22,
-          "explain_vi": "\"get along\" = hợp nhau. Một câu small talk rất thân thiện.",
-          "next": "laptop"
+          "explain_vi": "Hợp lý và thật. Mentor biết bạn sẽ tự tìm hiểu trước.",
+          "next": "printer"
         },
         {
-          "text": "One pixel is nothing. Nobody cares.",
+          "text": "I never get stuck.",
           "score": 3,
-          "rep": {
-            "team": -1
-          },
-          "explain_vi": "Coi thường tiêu chuẩn của đồng nghiệp ngay ngày đầu không phải ý hay. Jimin mà nghe thấy chắc mất ngủ.",
-          "better": "Wow, one pixel! I'll be careful with my CSS then.",
+          "explain_vi": "Ai cũng bị bí, kể cả senior. Nói vậy nghe như bạn sẽ giấu vấn đề.",
+          "better": "I try for a short time, then I ask for help.",
           "retry": true
         }
       ]
     },
     {
       "id": "be",
-      "npcLine": "Backend, cool! Then Jungkook is your guy. He runs on coffee and Git commands. If he says \"rebase\", just smile and nod.",
-      "npcLine_vi": "Backend à, được đấy! Vậy Jungkook là người bạn cần tìm. Cậu ấy chạy bằng cà phê và lệnh Git. Nếu cậu ấy nói \"rebase\", cứ mỉm cười và gật đầu.",
-      "guide_vi": "Đây là small talk để làm quen. Bạn có thể đùa lại, hoặc hỏi một từ chưa biết (rebase là một lệnh Git). 💬 \"X is your guy\" = X là người bạn nên tìm.",
+      "npcLine": "Backend, cool! Then Jungkook is your guy. He runs on coffee and Git. Okay, one important question: what do you do when you get stuck?",
+      "npcLine_vi": "Backend, tuyệt! Vậy Jungkook là người của bạn. Cậu ấy chạy bằng cà phê và Git. Ok, một câu hỏi quan trọng: khi bị bí thì bạn làm gì?",
+      "guide_vi": "\"Get stuck\" = bị bí, bị kẹt. 💬 \"He's your guy\" = anh ấy là người bạn nên tìm. Trả lời: tự thử một lúc, rồi hỏi.",
       "choices": [
         {
-          "text": "Haha, got it. I'll ask him lots of questions.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Vui vẻ và chủ động. \"lots of\" = nhiều (văn nói).",
-          "next": "laptop"
-        },
-        {
-          "text": "What does \"rebase\" mean?",
-          "score": 20,
-          "explain_vi": "Hỏi ngay từ chưa biết là thói quen tốt. Cấu trúc đúng: \"What does X mean?\"",
-          "next": "laptop"
-        },
-        {
-          "text": "Git is too hard. Can I skip it?",
-          "score": 4,
-          "explain_vi": "Git là công cụ bắt buộc của mọi lập trình viên, không bỏ qua được. Hãy thể hiện tinh thần học hỏi.",
-          "better": "Haha, got it. I'll ask him lots of questions.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "laptop",
-      "npcLine": "Ha, we'll get to the scary Git words later. So, welcome aboard! First things first, let's get you set up. Got your laptop and access badge yet?",
-      "npcLine_vi": "Haha, mấy từ Git đáng sợ để sau nhé. Vậy, chào mừng gia nhập! Việc đầu tiên là chuẩn bị đồ nghề cho bạn. Bạn nhận laptop và thẻ ra vào chưa?",
-      "guide_vi": "RM hỏi bạn đã nhận laptop và thẻ ra vào (access badge) chưa. Thực tế là bạn chưa nhận. 💬 \"first things first\" = việc quan trọng làm trước. \"Got ... yet?\" là cách hỏi rút gọn của \"Have you got ... yet?\"",
-      "choices": [
-        {
-          "text": "Not yet. Where can I get them?",
-          "score": 20,
-          "explain_vi": "\"Not yet\" (chưa) là cách trả lời ngắn, tự nhiên. Sau đó hỏi tiếp để biết bước tiếp theo, rất chủ động!",
-          "next": "tasks"
-        },
-        {
-          "text": "No, I don't received them.",
-          "score": 0,
-          "explain_vi": "Sau \"don't\" động từ phải ở dạng nguyên mẫu. Với câu hỏi \"Have you... yet?\", trả lời tự nhiên nhất là thì hiện tại hoàn thành: \"I haven't received them yet.\"",
-          "better": "Not yet. I haven't received them.",
-          "retry": true
-        },
-        {
-          "text": "Laptop? What laptop?",
-          "score": 4,
-          "explain_vi": "Hỏi lại cộc lốc như vậy dễ khiến người nghe nghĩ bạn không để ý hoặc không quan tâm.",
-          "better": "Not yet. Where can I get them?",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "tasks",
-      "npcLine": "No worries. Swing by HR and see Jin for the laptop and badge. Then hit up Suga at the IT Helpdesk for VPN access.",
-      "npcLine_vi": "Không sao. Ghé phòng HR gặp Jin để lấy laptop và thẻ. Rồi qua IT Helpdesk nhờ Suga cấp quyền VPN.",
-      "guide_vi": "RM giao 2 việc: gặp anh Jin (HR) lấy laptop và thẻ, rồi nhờ Suga (IT Helpdesk) cài VPN. Hãy xác nhận lại để chắc bạn hiểu đúng. 💬 \"swing by\" = ghé qua. \"hit up (someone)\" = liên hệ, tìm gặp ai đó.",
-      "choices": [
-        {
-          "text": "Got it. HR for the laptop and badge, then Suga for the VPN. Thanks!",
+          "text": "I try for a short time, then I ask for help. I don't wait all day.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Tuyệt vời! Nhắc lại ngắn gọn (paraphrase) để xác nhận là kỹ năng giao tiếp rất được đánh giá cao ở công ty IT, vì nó giúp tránh hiểu nhầm.",
-          "next": "hurry"
+          "rep": { "team": 2 },
+          "explain_vi": "Câu trả lời mentor nào cũng thích: tự cố gắng trước, nhưng không giấu vấn đề cả ngày.",
+          "next": "printer"
         },
         {
-          "text": "OK.",
-          "score": 10,
-          "explain_vi": "Không sai, nhưng quá ngắn. Nhắc lại việc cần làm sẽ giúp cả hai chắc chắn là đã hiểu đúng.",
-          "better": "Got it. HR for the laptop and badge, then IT for the VPN. Thanks!",
-          "next": "hurry"
+          "text": "I search on Google first. Then I ask you.",
+          "score": 22,
+          "explain_vi": "Hợp lý và thật. Mentor biết bạn sẽ tự tìm hiểu trước.",
+          "next": "printer"
         },
         {
-          "text": "Can you do it for me?",
-          "score": 0,
-          "rep": {
-            "team": -2
-          },
-          "explain_vi": "Nhờ mentor làm thay việc của chính mình ngay ngày đầu sẽ để lại ấn tượng không tốt.",
-          "better": "Sure. I'll go to HR first, then the IT Helpdesk.",
+          "text": "I never get stuck.",
+          "score": 3,
+          "explain_vi": "Ai cũng bị bí, kể cả senior. Nói vậy nghe như bạn sẽ giấu vấn đề.",
+          "better": "I try for a short time, then I ask for help.",
           "retry": true
         }
       ]
     },
     {
-      "id": "hurry",
-      "npcLine": "Oh, wait. It's eleven forty, and HR closes for lunch at twelve. Jin is very punctual. Like, scary punctual. So... maybe walk a little fast?",
-      "npcLine_vi": "À, khoan. Giờ là 11 giờ 40, mà HR nghỉ trưa lúc 12 giờ. Anh Jin rất đúng giờ. Kiểu, đúng giờ đến đáng sợ. Nên... chắc bạn đi nhanh một chút nhé?",
-      "guide_vi": "Một tình huống bất ngờ nhỏ: sắp hết giờ làm việc buổi sáng của HR. Hãy phản hồi nhanh và lịch sự. 💬 \"punctual\" = đúng giờ.",
+      "id": "printer",
+      "npcLine": "Perfect answer. ...Oh no. Sorry, one second. The printer is beeping again. It says \"Error 49\". I pressed every button. I'm a senior developer and I have no idea. Any ideas?",
+      "npcLine_vi": "Câu trả lời hoàn hảo. ...Ôi không. Xin lỗi, chờ chút. Máy in lại kêu bíp bíp. Nó báo \"Error 49\". Anh bấm hết mọi nút rồi. Anh là senior mà chịu chết. Bạn có ý gì không?",
+      "guide_vi": "Bất ngờ: chính mentor đang bị bí! Gợi ý câu thần chú của dân IT, hoặc đề nghị hỏi IT Helpdesk. 💬 \"Have you tried turning it off and on again?\" = thử tắt đi bật lại chưa? Câu nổi tiếng nhất của IT support.",
       "choices": [
         {
-          "text": "No problem. I'll go to HR right now. See you later!",
-          "score": 22,
-          "explain_vi": "Phản ứng nhanh, rõ ràng, có lời chào tạm biệt. \"right now\" = ngay bây giờ.",
-          "next": "end"
+          "text": "Have you tried turning it off and on again?",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Câu kinh điển của dân IT, và thường là đúng! Ngắn, lịch sự, dạng câu hỏi nên không giống ra lệnh.",
+          "next": "fixed"
         },
         {
-          "text": "Thanks for the warning! Where is the HR area?",
-          "score": 20,
-          "explain_vi": "Cảm ơn và hỏi đường luôn, rất thực tế. \"Thanks for the warning\" = cảm ơn đã nhắc trước.",
+          "text": "Maybe we can ask the IT Helpdesk? They know printers.",
+          "score": 22,
+          "explain_vi": "Biết hỏi đúng người cũng là kỹ năng tốt. \"Maybe we can...\" là cách gợi ý nhẹ nhàng.",
+          "next": "suga"
+        },
+        {
+          "text": "Printers are not my job.",
+          "score": 2,
+          "rep": { "team": -1 },
+          "explain_vi": "Mentor đang nhờ, mà bạn từ chối cộc lốc ngay ngày đầu. Thử gợi ý một cách giúp.",
+          "better": "Have you tried turning it off and on again?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "fixed",
+      "npcLine": "Off... on... *beep*... It's printing! You fixed it in ten seconds. I tried for twenty minutes. Okay, please don't tell Jimin.",
+      "npcLine_vi": "Tắt... bật... *bíp*... Nó in rồi! Bạn sửa trong mười giây. Anh thử hai mươi phút. Ok, làm ơn đừng kể với Jimin nhé.",
+      "guide_vi": "Mentor vừa được bạn \"cứu\". Trả lời vui vẻ, khiêm tốn, và hứa giữ bí mật. 💬 \"my lips are sealed\" = tôi sẽ giữ kín.",
+      "choices": [
+        {
+          "text": "Don't worry, my lips are sealed. It's our secret!",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Hài hước, thân thiện, và giữ thể diện cho mentor. Quan hệ tốt bắt đầu từ những lúc thế này.",
+          "next": "badge"
+        },
+        {
+          "text": "You should learn this. It's easy.",
+          "score": 8,
+          "rep": { "team": -1 },
+          "explain_vi": "Đúng là dễ, nhưng nói vậy làm mentor mất mặt. Khiêm tốn một chút sẽ tốt hơn.",
+          "better": "Don't worry, my lips are sealed. It's our secret!",
+          "next": "badge"
+        }
+      ]
+    },
+    {
+      "id": "suga",
+      "npcLine": "I messaged Suga. He replied in two seconds: \"Turn it off and on again. Please don't wake me up.\" ...I did it. It works. Wow.",
+      "npcLine_vi": "Anh nhắn Suga rồi. Cậu ấy trả lời sau hai giây: \"Tắt đi bật lại. Làm ơn đừng đánh thức tôi.\" ...Anh làm rồi. Chạy rồi. Wow.",
+      "guide_vi": "Hóa ra cách sửa là tắt đi bật lại. Phản ứng vui vẻ. 💬 \"Classic\" = kinh điển, lúc nào cũng vậy.",
+      "choices": [
+        {
+          "text": "Classic! Turning it off and on again fixes everything.",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Vui vẻ, đúng tinh thần dân IT. \"Classic!\" nghe rất tự nhiên.",
+          "next": "badge"
+        },
+        {
+          "text": "Okay.",
+          "score": 10,
+          "explain_vi": "Hơi cụt. Một câu đùa nhỏ sẽ giúp bạn gần gũi với mentor hơn.",
+          "better": "Classic! Turning it off and on again fixes everything.",
+          "next": "badge"
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "npcLine": "Okay, real work now. You need a laptop and an access badge. Without the badge, the doors won't open. Not even the toilet. Jin in HR has both. Can you go now?",
+      "npcLine_vi": "Ok, giờ làm việc thật nhé. Bạn cần laptop và thẻ ra vào. Không có thẻ thì cửa không mở. Kể cả cửa nhà vệ sinh. Anh Jin bên HR giữ cả hai. Bạn đi ngay được không?",
+      "guide_vi": "\"Access badge\" = thẻ ra vào. Đồng ý đi ngay và hỏi đường đến HR.",
+      "choices": [
+        {
+          "text": "Sure, I'll go to Jin now. Where is HR?",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Đồng ý ngay và hỏi thông tin cần thiết. Chủ động và ngắn gọn.",
           "next": "end"
         },
         {
           "text": "Can I get a coffee first?",
-          "score": 8,
-          "explain_vi": "Không sai, nhưng HR sắp nghỉ trưa rồi! Ưu tiên việc gấp trước, cà phê để sau.",
-          "better": "No problem. I'll go to HR right now. See you later!",
+          "score": 10,
+          "explain_vi": "Không có thẻ thì... cũng không vào được pantry đâu! Đi lấy thẻ trước nhé.",
+          "better": "Sure, I'll go to Jin now. Where is HR?",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "HR is in the top left corner, next to the plants. Come find me if you get stuck. Good luck, you'll be fine!",
-      "npcLine_vi": "HR ở góc trên bên trái, cạnh mấy chậu cây. Bị bí thì cứ tìm mình. Chúc may mắn, bạn sẽ ổn thôi!",
-      "guide_vi": "Hoàn thành! Giờ hãy tìm anh Jin ở khu HR (góc trên bên trái văn phòng).",
+      "npcLine": "HR is top left, next to the plants. If you get stuck, come find me. Unless it's the printer. Then go to Suga.",
+      "npcLine_vi": "HR ở góc trên bên trái, cạnh mấy chậu cây. Nếu bị bí thì cứ tìm anh. Trừ khi là cái máy in. Khi đó thì tìm Suga.",
+      "guide_vi": "Bài học: chào hỏi ngắn gọn, nói thật khi bị bí, và câu thần chú IT \"turn it off and on again\".",
       "end": true
     }
   ]

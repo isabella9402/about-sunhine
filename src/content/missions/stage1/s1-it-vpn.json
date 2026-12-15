@@ -4,8 +4,8 @@
   "day": 1,
   "kind": "main",
   "type": "conversation",
-  "title": "Get VPN access",
-  "title_vi": "Xin quyền truy cập VPN",
+  "title": "VPN access: it's always DNS?",
+  "title_vi": "Cài VPN: lúc nào cũng tại DNS?",
   "npc": "suga",
   "location": "it_helpdesk",
   "vocab": [
@@ -15,191 +15,175 @@
     "install",
     "screenshot",
     "error",
-    "set-up"
+    "set-up",
+    "its-always-dns"
   ],
   "xp": 30,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Yo. IT Helpdesk, Suga here. What's up?",
-      "npcLine_vi": "Chào. IT Helpdesk, Suga đây. Có chuyện gì thế?",
-      "guide_vi": "Suga làm ở IT Helpdesk. Hãy mô tả chính xác bạn cần gì: cài VPN trên laptop để truy cập hệ thống nội bộ. 💬 \"What's up?\" = có chuyện gì / cần gì thế? (thân mật).",
+      "npcLine": "Hey. IT Helpdesk. ...Sorry, I was resting my eyes. What do you need?",
+      "npcLine_vi": "Chào. IT Helpdesk đây. ...Xin lỗi, mình đang cho mắt nghỉ ngơi. Bạn cần gì?",
+      "guide_vi": "Suga buồn ngủ nhưng giỏi. Nói rõ bạn cần gì: cài VPN trên laptop mới. VPN = mạng riêng ảo, giúp kết nối an toàn vào hệ thống công ty. \"Set up\" = cài đặt, thiết lập.",
       "choices": [
         {
-          "text": "Hi Suga, I'm a new intern. Could you help me set up VPN access on my laptop?",
+          "text": "Hi Suga! I need to set up VPN on my new laptop. Could you help me, please?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Rõ ràng và lịch sự. \"Could you help me...?\" là mẫu câu nhờ vả chuẩn trong môi trường công sở.",
+          "rep": { "team": 1 },
+          "explain_vi": "Chào, nói rõ việc cần làm, nhờ lịch sự bằng \"Could you... please?\".",
           "next": "os"
         },
         {
-          "text": "My internet is broken.",
-          "score": 0,
-          "explain_vi": "Mô tả sai vấn đề: mạng của bạn không hỏng, bạn cần cài VPN. Báo lỗi sai khiến IT mất thời gian tìm nhầm chỗ.",
-          "better": "Could you help me set up VPN access on my laptop?",
+          "text": "VPN. Now.",
+          "score": 6,
+          "explain_vi": "Cộc lốc như ra lệnh. Suga vừa tỉnh dậy, đừng làm anh ấy buồn.",
+          "better": "Hi Suga! I need to set up VPN on my new laptop. Could you help me?",
           "retry": true
         },
         {
-          "text": "Hi, I need VPN. Do it now.",
-          "score": 4,
-          "rep": {
-            "team": -2
-          },
-          "explain_vi": "\"Do it now\" là câu ra lệnh, rất bất lịch sự. Dùng \"Could you...?\" hoặc \"Would you mind...?\" khi nhờ đồng nghiệp.",
-          "better": "Hi, could you help me set up the VPN, please?",
-          "retry": true
+          "text": "Hi. Can you do VPN for me?",
+          "score": 14,
+          "explain_vi": "Hiểu được, nhưng chưa rõ. Nói cụ thể: cài VPN trên laptop mới.",
+          "better": "Hi Suga! I need to set up VPN on my new laptop. Could you help me?",
+          "next": "os"
         }
       ]
     },
     {
       "id": "os",
-      "npcLine": "Sure thing. Which OS are you on, Windows or Mac?",
-      "npcLine_vi": "Được thôi. Bạn đang dùng hệ điều hành nào, Windows hay Mac?",
-      "guide_vi": "Suga hỏi hệ điều hành (operating system) của laptop. Laptop công ty vừa phát chạy Windows 11. 💬 \"Which OS are you on?\" = bạn dùng hệ điều hành nào? (\"on\" thay cho \"using\").",
+      "npcLine": "VPN. Sure. Which operating system are you on? Windows or Mac?",
+      "npcLine_vi": "VPN. Được. Bạn dùng hệ điều hành nào? Windows hay Mac?",
+      "guide_vi": "\"Operating system\" (OS) = hệ điều hành. Laptop của bạn chạy Windows 11. 💬 \"I'm on Windows\" = tôi dùng Windows.",
       "choices": [
         {
-          "text": "I'm on Windows 11.",
-          "score": 20,
-          "explain_vi": "Ngắn gọn, chính xác. \"I'm on Windows 11\" = mình dùng Windows 11 (văn nói, \"on\" thay cho \"using\"). Nói rõ phiên bản giúp IT hỗ trợ nhanh hơn.",
+          "text": "I'm on Windows 11. It's the new laptop from Jin.",
+          "score": 25,
+          "explain_vi": "Trả lời chính xác, thêm thông tin hữu ích. \"I'm on Windows\" là cách nói tự nhiên.",
           "next": "install"
         },
         {
-          "text": "I am using the Windows.",
-          "score": 8,
-          "explain_vi": "Tên riêng của sản phẩm như Windows, macOS, Linux không dùng \"the\". Nên nói kèm phiên bản: \"I'm using Windows 11.\"",
-          "better": "I'm using Windows 11.",
+          "text": "I don't know. It has a window logo?",
+          "score": 14,
+          "explain_vi": "Thật thà và hơi buồn cười 😄 Logo cửa sổ chính là Windows! Lần sau có thể nói thẳng tên hệ điều hành.",
+          "better": "I'm on Windows 11. It's the new laptop from Jin.",
           "next": "install"
-        },
-        {
-          "text": "What is operating system?",
-          "score": 5,
-          "explain_vi": "OS (operating system) là từ vựng IT cơ bản: hệ điều hành, ví dụ Windows, macOS, Linux. Laptop của bạn chạy Windows 11.",
-          "better": "It's Windows 11.",
-          "retry": true
         }
       ]
     },
     {
       "id": "install",
-      "npcLine": "Cool. Just sent you an email with the VPN installer. Install it, then log in with your company account. If you see an error, send me a screenshot.",
-      "npcLine_vi": "Ok. Vừa gửi bạn email có bộ cài VPN. Cài xong thì đăng nhập bằng tài khoản công ty. Nếu báo lỗi, gửi mình ảnh chụp màn hình.",
-      "guide_vi": "Suga dặn: cài VPN client từ email, đăng nhập bằng tài khoản công ty. Nếu gặp lỗi thì gửi ảnh chụp màn hình (screenshot).",
+      "npcLine": "Okay. Install the VPN app from this link, then log in with your company email. Tell me when it's done. I'll wait here. With my eyes closed.",
+      "npcLine_vi": "Ok. Cài app VPN từ link này, rồi đăng nhập bằng email công ty. Xong thì báo mình. Mình đợi ở đây. Nhắm mắt đợi.",
+      "guide_vi": "Bạn cài xong, nhưng app báo lỗi \"Cannot connect\". Báo lỗi tốt nhất là gửi ảnh chụp màn hình (screenshot), đừng chỉ nói \"it doesn't work\".",
       "choices": [
         {
-          "text": "Thanks! I'll install it now and send you a screenshot if I get any errors.",
+          "text": "I installed it, but there's an error. Can I send you a screenshot?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Xác nhận đúng hướng dẫn. Cấu trúc \"I'll... if I get...\" là câu điều kiện loại 1, nói về việc có thể xảy ra trong tương lai.",
-          "next": "error"
+          "rep": { "team": 2 },
+          "explain_vi": "Báo lỗi chuẩn dân IT: nói rõ có lỗi và đề nghị gửi ảnh chụp màn hình. Người hỗ trợ rất thích điều này.",
+          "next": "shot"
         },
         {
-          "text": "OK, if error I call you.",
-          "score": 8,
-          "explain_vi": "Ý đúng nhưng sai ngữ pháp. Câu điều kiện loại 1: \"If I get an error, I'll call you.\" Và Suga muốn bạn gửi screenshot, không phải gọi điện.",
-          "better": "OK. If I get an error, I'll send you a screenshot.",
-          "next": "error"
-        },
-        {
-          "text": "Can't you install it for me?",
-          "score": 4,
-          "explain_vi": "Suga đã hướng dẫn rõ ràng. Tự làm trước, đến khi gặp lỗi mới nhờ, là cách làm việc chuyên nghiệp.",
-          "better": "Thanks! I'll install it now and let you know if I get any errors.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "error",
-      "npcLine": "...Wow, you installed it already? Fast. I was halfway through a nap. Wait, your face looks worried. What does it say on your screen?",
-      "npcLine_vi": "...Ồ, bạn cài xong rồi à? Nhanh thế. Mình mới ngủ trưa được một nửa. Khoan, mặt bạn trông lo lắng. Màn hình hiện gì thế?",
-      "guide_vi": "Màn hình báo: \"Error 809: connection failed\". Hãy đọc chính xác thông báo lỗi và gửi screenshot như Suga dặn. Mô tả lỗi chính xác giúp IT sửa nhanh hơn rất nhiều.",
-      "choices": [
-        {
-          "text": "It says \"Error 809: connection failed\". Here's a screenshot.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Đọc đúng mã lỗi và gửi kèm screenshot: đúng như Suga dặn. Dân IT rất quý người báo lỗi kiểu này.",
-          "next": "fix"
-        },
-        {
-          "text": "It says something red. I closed it.",
-          "score": 8,
-          "explain_vi": "\"Something red\" không giúp được gì, và đóng thông báo lỗi thì mất thông tin. Hãy đọc mã lỗi và chụp màn hình.",
-          "better": "It says \"Error 809: connection failed\". Here's a screenshot.",
-          "next": "fix"
-        },
-        {
-          "text": "Nothing. It's fine.",
-          "score": 3,
-          "explain_vi": "Giấu lỗi thì chẳng ai giúp được bạn. Hãy nói thật và mô tả lỗi.",
-          "better": "It says \"Error 809: connection failed\". Here's a screenshot.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "fix",
-      "npcLine": "Ah, 809. Classic. You're on the guest Wi-Fi. The VPN hates the guest Wi-Fi. Switch to \"Sunshine-Staff\" and try again.",
-      "npcLine_vi": "À, lỗi 809. Kinh điển. Bạn đang dùng Wi-Fi cho khách. VPN ghét Wi-Fi cho khách. Chuyển sang mạng \"Sunshine-Staff\" rồi thử lại đi.",
-      "guide_vi": "Suga tìm ra nguyên nhân: bạn đang dùng Wi-Fi khách. Hãy làm theo, hoặc hỏi mật khẩu Wi-Fi nhân viên nếu chưa có. 💬 \"switch to\" = chuyển sang.",
-      "choices": [
-        {
-          "text": "Okay, I'm switching to the staff Wi-Fi now... It's connected!",
-          "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Làm theo ngay và báo kết quả. Thì hiện tại tiếp diễn \"I'm switching\" = đang chuyển.",
-          "next": "end"
-        },
-        {
-          "text": "What's the password for the staff Wi-Fi?",
-          "score": 20,
-          "explain_vi": "Câu hỏi hợp lý: bạn chưa biết mật khẩu thì phải hỏi.",
-          "next": "wifi"
-        },
-        {
-          "text": "Can you restart the internet?",
-          "score": 4,
-          "explain_vi": "Không ai \"khởi động lại internet\" được đâu! 😅 Suga đã chỉ cách: chuyển sang Wi-Fi nhân viên.",
-          "better": "Okay, I'm switching to the staff Wi-Fi now.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "wifi",
-      "npcLine": "It's on the back of your badge. Yes, really. Nobody reads the back of their badge. Nobody.",
-      "npcLine_vi": "Nó ở mặt sau thẻ của bạn. Thật đấy. Chẳng ai đọc mặt sau thẻ cả. Chẳng ai.",
-      "guide_vi": "Mật khẩu in ở mặt sau thẻ ra vào. Hãy xác nhận và báo kết quả.",
-      "choices": [
-        {
-          "text": "Oh, I see it. Okay, I'm connected now. Thanks!",
-          "score": 22,
-          "explain_vi": "Xác nhận, báo kết quả, cảm ơn: ngắn và đủ.",
-          "next": "end"
-        },
-        {
-          "text": "Can you just tell me?",
+          "text": "It doesn't work.",
           "score": 10,
-          "explain_vi": "Mật khẩu đang nằm ngay trên tay bạn! Tự xem trước khi hỏi giúp tiết kiệm thời gian của cả hai.",
-          "better": "Oh, I see it. Okay, I'm connected now. Thanks!",
+          "explain_vi": "Câu khiến dân IT đau đầu nhất. Không ai biết lỗi gì. Hãy mô tả lỗi hoặc gửi ảnh chụp màn hình.",
+          "better": "I installed it, but there's an error. Can I send you a screenshot?",
+          "next": "vague"
+        }
+      ]
+    },
+    {
+      "id": "shot",
+      "npcLine": "A screenshot? You're my favorite intern now. Let's see... \"Cannot connect.\" Okay. It's always DNS.",
+      "npcLine_vi": "Ảnh chụp màn hình á? Giờ bạn là thực tập sinh mình thích nhất. Xem nào... \"Cannot connect.\" Ok. Lúc nào cũng là tại DNS.",
+      "guide_vi": "💬 \"It's always DNS\" = lúc nào cũng tại DNS. Câu đùa nổi tiếng của dân IT: hễ mạng lỗi là đổ cho DNS (hệ thống đổi tên miền thành địa chỉ IP). Hỏi Suga có cần bạn làm gì không.",
+      "choices": [
+        {
+          "text": "Haha, I've heard that. Do you need me to do anything?",
+          "score": 25,
+          "rep": { "team": 1 },
+          "explain_vi": "Hưởng ứng câu đùa và chủ động hỏi bước tiếp theo.",
+          "next": "dns"
+        },
+        {
+          "text": "What is DNS?",
+          "score": 18,
+          "better": "Haha, I've heard that. Do you need me to do anything?",
+          "explain_vi": "Hỏi khi không biết là tốt. Nhưng lúc này Suga đang kiểm tra, bạn có thể hỏi sau.",
+          "next": "dns"
+        }
+      ]
+    },
+    {
+      "id": "vague",
+      "npcLine": "\"It doesn't work.\" My favorite three words. ...What does the screen say, exactly?",
+      "npcLine_vi": "\"Nó không chạy.\" Bốn chữ mình thích nhất. ...Màn hình hiện chính xác cái gì?",
+      "guide_vi": "Suga mỉa mai nhẹ. Đọc chính xác thông báo lỗi: \"Cannot connect\". Gửi kèm ảnh chụp màn hình càng tốt.",
+      "choices": [
+        {
+          "text": "Sorry! It says \"Cannot connect\". I can send you a screenshot.",
+          "score": 25,
+          "explain_vi": "Xin lỗi, đọc đúng thông báo lỗi, và đề nghị gửi ảnh. Sửa sai rất nhanh.",
+          "next": "dns"
+        },
+        {
+          "text": "It's just broken.",
+          "score": 4,
+          "explain_vi": "Vẫn chưa nói lỗi gì. Hãy đọc chính xác dòng chữ trên màn hình.",
+          "better": "Sorry! It says \"Cannot connect\". I can send you a screenshot.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "dns",
+      "npcLine": "I checked DNS. DNS is fine. Huh. It's not DNS. That never happens. ...Can you read me the date at the bottom of your screen?",
+      "npcLine_vi": "Mình kiểm tra DNS rồi. DNS ổn. Hả. Không phải tại DNS. Chuyện này chưa bao giờ xảy ra. ...Bạn đọc giúp mình ngày tháng ở góc dưới màn hình được không?",
+      "guide_vi": "Bất ngờ: không phải DNS! Đồng hồ ở góc màn hình ghi \"January 1, 2009\". Đọc lại cho Suga.",
+      "choices": [
+        {
+          "text": "It says January 1st, 2009. Is that a problem?",
+          "score": 25,
+          "explain_vi": "Đọc chính xác thông tin và hỏi lại. Rất hợp tác.",
+          "next": "clock"
+        },
+        {
+          "text": "Why? The date is not important.",
+          "score": 4,
+          "explain_vi": "Suga hỏi là có lý do. Ngày giờ sai có thể làm hỏng kết nối bảo mật.",
+          "better": "It says January 1st, 2009. Is that a problem?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "npcLine": "Found it. Your laptop thinks it's 2009. The VPN thinks you're a time traveler. Change the date to today, then try again.",
+      "npcLine_vi": "Ra rồi. Laptop của bạn tưởng đang là năm 2009. VPN tưởng bạn là người du hành thời gian. Đổi ngày về hôm nay, rồi thử lại.",
+      "guide_vi": "Bạn đổi ngày, VPN kết nối được rồi. Báo kết quả và cảm ơn. 💬 \"time traveler\" = người du hành thời gian.",
+      "choices": [
+        {
+          "text": "I changed the date, and the VPN is connected now. Thank you so much!",
+          "score": 25,
+          "rep": { "team": 2 },
+          "explain_vi": "Báo kết quả rõ ràng (thì quá khứ cho việc vừa làm) và cảm ơn.",
+          "next": "end"
+        },
+        {
+          "text": "Can I stay in 2009? Life was easy then.",
+          "score": 12,
+          "explain_vi": "Câu đùa dễ thương 😄 nhưng Suga cần biết VPN đã chạy chưa.",
+          "better": "I changed the date, and the VPN is connected now. Thank you!",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Nice. You're in. Oh, and never share your password with anyone. Not even me. Especially not me. I forget everything.",
-      "npcLine_vi": "Ổn rồi. Bạn vào được rồi đấy. À, đừng bao giờ đưa mật khẩu cho ai. Kể cả mình. Nhất là mình. Mình quên hết mọi thứ.",
-      "guide_vi": "VPN đã sẵn sàng! Quay lại báo cáo với RM. Nếu muốn, ghé pantry (góc dưới bên trái) trò chuyện với J-Hope.",
+      "npcLine": "Nice. Lesson of the day: it's not always DNS. Sometimes it's 2009. ...Okay, I'm going back to my nap. Never share your password.",
+      "npcLine_vi": "Tốt. Bài học hôm nay: không phải lúc nào cũng tại DNS. Đôi khi là tại năm 2009. ...Ok, mình quay lại giấc ngủ trưa đây. Đừng bao giờ chia sẻ mật khẩu nhé.",
+      "guide_vi": "Bài học: báo lỗi bằng thông báo chính xác + ảnh chụp màn hình. Câu đùa IT: \"It's always DNS\".",
       "end": true
     }
   ]
