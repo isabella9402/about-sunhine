@@ -90,7 +90,7 @@ def phonemes(text: str, british: bool) -> str:
     return _g2p[british](spoken(text))[0]
 
 
-def collect():
+def collect(only=None):
     voices = json.load(open(os.path.join(C, 'voices.json'), encoding='utf-8'))
     npc_voice = voices['npc']
     items = {}
@@ -100,6 +100,8 @@ def collect():
             items[key(voice, text)] = (voice, text)
 
     for p in glob.glob(os.path.join(C, 'missions', '**', '*.json'), recursive=True) + glob.glob(os.path.join(C, 'events', '*.json')):
+        if only and not re.search(only, p):
+            continue
         m = json.load(open(p, encoding='utf-8'))
         nv = npc_voice[m['npc']]
         for n in m['nodes']:
@@ -128,11 +130,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--model-dir', required=True)
     ap.add_argument('--bitrate', default='56k')
+    ap.add_argument('--only', help='chỉ tạo clip cho mission có đường dẫn khớp regex này (không xóa clip cũ, không ghi manifest)')
     a = ap.parse_args()
     from kokoro_onnx import Kokoro
     import soundfile as sf
 
-    items = collect()
+    items = collect(a.only)
     os.makedirs(OUT, exist_ok=True)
     todo = {k: v for k, v in items.items() if not os.path.exists(os.path.join(OUT, k + '.mp3'))}
     print(f'{len(items)} clips, {len(todo)} to generate', flush=True)
@@ -178,6 +181,9 @@ def main():
                             os.path.join(OUT, h + '.mp3')], check=True)
         if i % 25 == 0:
             print(f'{i + 1}/{len(todo)}', flush=True)
+    if a.only:
+        print('done (partial)', len(items))
+        return
     # xóa file không còn dùng, ghi manifest
     for f in glob.glob(os.path.join(OUT, '*.mp3')):
         if os.path.basename(f)[:-4] not in items:
