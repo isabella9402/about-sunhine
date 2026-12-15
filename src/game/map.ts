@@ -39,6 +39,8 @@ export function floorAt(x: number, y: number): FloorKind {
   if (x >= 18 && y <= 7) return 'it';
   if (x <= 6 && y >= 10) return 'pantry';
   if (x >= 18 && y >= 11) return 'meeting';
+  if (x >= 7 && x <= 9 && y >= 11 && y <= 13) return 'rug';
+  if (x >= 7 && x <= 16 && y >= 11 && y <= 13) return 'chill';
   return 'wood';
 }
 
@@ -48,7 +50,7 @@ export const AREAS: Area[] = [
   { name: 'Open Space', name_vi: 'Khu làm việc chung', x: 6, y: 2, w: 12, h: 8 },
   { name: 'Pantry', name_vi: 'Phòng ăn uống', x: 0, y: 10, w: 7, h: 7 },
   { name: 'Meeting Room', name_vi: 'Phòng họp', x: 18, y: 11, w: 6, h: 6 },
-  { name: 'Reception', name_vi: 'Sảnh vào', x: 7, y: 10, w: 10, h: 7 },
+  { name: 'Chill Zone', name_vi: 'Khu thư giãn', x: 7, y: 10, w: 10, h: 7 },
 ];
 
 export const PROPS_LAYOUT: PropPlacement[] = [
@@ -67,15 +69,16 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'desk', x: 12, y: 3, fw: 3 },
   { art: 'desk', x: 7, y: 7, fw: 3 },
   { art: 'desk', x: 12, y: 7, fw: 3 },
-  { art: 'chair', x: 7, y: 4 },
-  { art: 'chair', x: 9, y: 4 },
-  { art: 'chair', x: 12, y: 4 },
-  { art: 'chair', x: 14, y: 4 },
-  { art: 'chair', x: 7, y: 8 },
-  { art: 'chair', x: 9, y: 8 },
-  { art: 'chair', x: 12, y: 8 },
-  { art: 'chair', x: 14, y: 8 },
-  { art: 'plant', x: 17, y: 9 },
+  { art: 'chairCoral', x: 7, y: 4 },
+  { art: 'chairMint', x: 9, y: 4 },
+  { art: 'chairYellow', x: 12, y: 4 },
+  { art: 'chairCoral', x: 14, y: 4 },
+  { art: 'chairMint', x: 7, y: 8 },
+  { art: 'chairYellow', x: 9, y: 8 },
+  { art: 'chairCoral', x: 12, y: 8 },
+  { art: 'chairMint', x: 14, y: 8 },
+  { art: 'standDesk', x: 16, y: 5, fw: 2 },
+  { art: 'bigPlant', x: 17, y: 8 },
 
   // IT Helpdesk
   { art: 'plant', x: 18, y: 2 },
@@ -93,10 +96,14 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   { art: 'sofa', x: 0, y: 16, fw: 2 },
   { art: 'plant', x: 6, y: 16 },
 
-  // Reception
-  { art: 'plant', x: 8, y: 15 },
-  { art: 'plant', x: 15, y: 15 },
-  { art: 'sofa', x: 8, y: 11, fw: 2 },
+  // Chill zone: bóng bàn, ghế lười, máy game
+  { art: 'beanbagPink', x: 7, y: 11 },
+  { art: 'beanbagBlue', x: 9, y: 11 },
+  { art: 'beanbagYellow', x: 8, y: 13 },
+  { art: 'pingpong', x: 11, y: 11, fw: 3, fh: 2 },
+  { art: 'arcade', x: 16, y: 11 },
+  { art: 'bigPlant', x: 8, y: 15 },
+  { art: 'bigPlant', x: 15, y: 15 },
 
   // Meeting room (vách kính, cửa ở (17,13))
   ...[17, 18, 19, 20, 21, 22, 23].map((x) => ({ art: 'glassH', x, y: 10 })),

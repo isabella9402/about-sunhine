@@ -62,6 +62,8 @@ const TUTORIAL = [
         <br />
         <b>Luyện nghe:</b> khi chọn câu trả lời, game sẽ đọc to câu đó.
         <br />
+        <b>Luyện nói & viết:</b> lên Intern II mở chế độ 🎤 Nói, Intern III mở chế độ ⌨️ tự viết câu trả lời.
+        <br />
         Nhân vật có dấu <span className="mk main">!</span> đang có task chính, dấu <span className="mk side">…</span> là task phụ.
       </>
     ),

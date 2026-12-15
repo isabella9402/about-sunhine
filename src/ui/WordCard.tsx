@@ -20,7 +20,10 @@ export function WordDetail({ id }: { id: string }) {
         <b className="wd-term">{v.term}</b>
         {say(v.term)}
       </div>
-      <div className="ipa">{v.ipa}</div>
+      <div className="ipa wd-ipa">
+        <span>🇺🇸 {v.ipa}</span>
+        {v.ipa_uk && v.ipa_uk !== v.ipa && <span>🇬🇧 {v.ipa_uk}</span>}
+      </div>
       <div className="wd-vi">{v.vi}</div>
       {v.collocations?.length ? (
         <div className="wd-sec">

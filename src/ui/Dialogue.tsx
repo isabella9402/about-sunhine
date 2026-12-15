@@ -2,8 +2,10 @@ import { VocabChip } from './WordCard';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { MISSIONS, NPCS } from '../content';
 import type { Choice } from '../content/types';
-import { useGame } from '../store/gameStore';
-import { gradeOf, guideLevelFor, levelFromXp } from '../systems/progression';
+import { useGame, type AnswerMode } from '../store/gameStore';
+import { gradeOf, guideLevelFor, levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL, STAGES_LABEL } from '../systems/progression';
+import { bestMatch, wordCheck } from '../systems/answerMatch';
+import { listen, sttAvailable } from '../speech/stt';
 import { channelOf, idleLine, isDayComplete } from '../systems/missions';
 import { PLAYER_VOICE, speak, stopSpeaking, ttsAvailable, voiceForNpc } from '../speech/tts';
 import Portrait from './Portrait';
@@ -111,7 +113,19 @@ function Header({ npcId }: { npcId: string }) {
   );
 }
 
-interface Feedback {
+interface Extra {
+  /** câu người chơi nói (chế độ Nói) */
+  said?: string;
+  marks?: { t: string; ok: boolean | null }[];
+  accuracy?: number;
+  /** câu người chơi tự viết (chế độ Viết) */
+  written?: string;
+  /** câu mẫu tốt nhất để tham khảo */
+  model?: string;
+  bonus?: number;
+}
+
+interface Feedback extends Extra {
   choice: Choice;
   index: number;
 }
@@ -161,17 +175,18 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   useEffect(() => () => stopSpeaking(), []);
 
   const choose = useCallback(
-    (choice: Choice, index: number) => {
+    (choice: Choice, index: number, extra: Extra = {}) => {
       if (feedback || tried.includes(index)) return;
       const firstTry = tried.length === 0;
       // trả lời lại sau khi sai: chỉ nhận một nửa điểm
       // Đáp án sai (phải chọn lại) không được điểm.
       const score = choice.retry ? 0 : firstTry ? choice.score : Math.floor(choice.score / 2);
-      recordAnswer(score, firstTry, choice.rep);
-      setEarned((e) => e + score);
+      const bonus = score > 0 ? (extra.bonus ?? 0) : 0;
+      recordAnswer(score + bonus, firstTry, choice.rep);
+      setEarned((e) => e + score + bonus);
       // Đọc to câu trả lời vừa chọn để luyện nghe
-      if (useGame.getState().settings.sound) speak(choice.text, { voice: PLAYER_VOICE, slow: useGame.getState().settings.slowSpeech });
-      setFeedback({ choice: { ...choice, score }, index });
+      if (useGame.getState().settings.sound && !extra.said) speak(choice.text, { voice: PLAYER_VOICE, slow: useGame.getState().settings.slowSpeech });
+      setFeedback({ ...extra, bonus, choice: { ...choice, score }, index });
     },
     [feedback, tried, recordAnswer],
   );
@@ -199,6 +214,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   }, [finished, completeMission, close, mission]);
 
   // phím tắt PC: 1/2/3 để chọn, Enter để tiếp tục
+  const answerMode = useAnswerMode().mode;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (feedback && (e.code === 'Enter' || e.code === 'Space')) {
@@ -207,14 +223,14 @@ function MissionDialogue({ missionId }: { missionId: string }) {
       } else if (!feedback && node.end && (e.code === 'Enter' || e.code === 'Space')) {
         e.preventDefault();
         finish();
-      } else if (!feedback && node.choices) {
+      } else if (!feedback && node.choices && answerMode === 'pick') {
         const n = Number(e.key);
         if (n >= 1 && n <= order.length) choose(node.choices[order[n - 1]], order[n - 1]);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [feedback, node, order, proceed, finish, choose]);
+  }, [feedback, node, order, proceed, finish, choose, answerMode]);
 
   const grade = feedback ? gradeOf(feedback.choice.score) : null;
 
@@ -270,8 +286,44 @@ function MissionDialogue({ missionId }: { missionId: string }) {
             {GRADE_UI[grade].icon} <b>{GRADE_UI[grade].title}</b>
             {feedback.choice.score > 0 && <span className="fb-xp">+{feedback.choice.score} XP</span>}
           </div>
-          <p className="fb-choice">“{feedback.choice.text}”</p>
+          {feedback.said !== undefined && feedback.marks ? (
+            <div className="said">
+              <div className="said-label">
+                🎤 Phát âm: <b>{Math.round((feedback.accuracy ?? 0) * 100)}%</b>
+                {feedback.bonus ? <span className="fb-xp"> +{feedback.bonus} XP nói tốt</span> : null}
+              </div>
+              <p className="fb-choice marks">
+                {feedback.marks.map((m, i) => (
+                  <span key={i} className={m.ok === false ? 'miss' : m.ok ? 'hit' : ''}>
+                    {m.t}
+                  </span>
+                ))}
+              </p>
+              <div className="said-heard">Máy nghe được: “{feedback.said}”</div>
+            </div>
+          ) : feedback.written !== undefined ? (
+            <div className="said">
+              <div className="said-label">
+                ⌨️ Bạn viết:
+                {feedback.bonus ? <span className="fb-xp"> +{feedback.bonus} XP tự viết</span> : null}
+              </div>
+              <p className="fb-choice">“{feedback.written}”</p>
+              <div className="said-heard">Gần nhất với đáp án: “{feedback.choice.text}”</div>
+            </div>
+          ) : (
+            <p className="fb-choice">“{feedback.choice.text}”</p>
+          )}
           {guide !== 'vocab-only' && <p className="vi">{feedback.choice.explain_vi}</p>}
+          {feedback.model && feedback.model !== feedback.choice.text && (
+            <p className="better">
+              📝 Câu mẫu: “{feedback.model}”{' '}
+              {ttsAvailable() && (
+                <button className="mini" onClick={() => speak(feedback.model!, { voice: PLAYER_VOICE, slow })}>
+                  🔊
+                </button>
+              )}
+            </p>
+          )}
           {feedback.choice.better && (
             <p className="better">
               ✨ Better: “{feedback.choice.better}”{' '}
@@ -299,6 +351,13 @@ function MissionDialogue({ missionId }: { missionId: string }) {
           </button>
         </div>
       ) : (
+        <AnswerArea
+          key={nodeId + ':' + tried.join(',')}
+          choices={node.choices!}
+          order={order}
+          tried={tried}
+          onChoose={choose}
+          renderPick={() => (
         <div className="choices">
           {order.map((i, pos) => {
             const c = node.choices![i];
@@ -311,7 +370,181 @@ function MissionDialogue({ missionId }: { missionId: string }) {
             );
           })}
         </div>
+          )}
+        />
       )}
+    </div>
+  );
+}
+
+/* ---------------- Chế độ trả lời: Chọn / Nói / Viết ---------------- */
+function useAnswerMode() {
+  const xp = useGame((s) => s.xp);
+  const stage = useGame((s) => s.stage);
+  const saved = useGame((s) => s.settings.answerMode) ?? 'pick';
+  const level = levelFromXp(xp, stage).level;
+  const canSpeak = level >= SPEAK_UNLOCK_LEVEL && sttAvailable();
+  const canWrite = level >= WRITE_UNLOCK_LEVEL;
+  const mode: AnswerMode = saved === 'speak' && canSpeak ? 'speak' : saved === 'write' && canWrite ? 'write' : 'pick';
+  return { mode, canSpeak, canWrite };
+}
+
+function AnswerArea({
+  choices,
+  order,
+  tried,
+  onChoose,
+  renderPick,
+}: {
+  choices: Choice[];
+  order: number[];
+  tried: number[];
+  onChoose: (c: Choice, i: number, extra?: Extra) => void;
+  renderPick: () => React.ReactNode;
+}) {
+  const setSetting = useGame((s) => s.setSetting);
+  const { mode, canSpeak, canWrite } = useAnswerMode();
+  const avail = order.filter((i) => !tried.includes(i));
+  const great = choices.reduce((b, c) => (c.score > b.score ? c : b), choices[0]);
+
+  const tabs: { id: AnswerMode; label: string; ok: boolean; lock: string }[] = [
+    { id: 'pick', label: '👆 Chọn', ok: true, lock: '' },
+    { id: 'speak', label: '🎤 Nói', ok: canSpeak, lock: sttAvailable() ? `Mở ở ${STAGES_LABEL(SPEAK_UNLOCK_LEVEL)}` : 'Trình duyệt chưa hỗ trợ' },
+    { id: 'write', label: '⌨️ Viết', ok: canWrite, lock: `Mở ở ${STAGES_LABEL(WRITE_UNLOCK_LEVEL)}` },
+  ];
+
+  return (
+    <div className="answer-area">
+      <div className="mode-tabs">
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            className={mode === t.id ? 'on' : ''}
+            disabled={!t.ok}
+            title={t.ok ? '' : t.lock}
+            onClick={() => setSetting('answerMode', t.id)}
+          >
+            {t.ok ? t.label : `🔒 ${t.label.split(' ')[1]}`}
+            {!t.ok && <small>{t.lock}</small>}
+          </button>
+        ))}
+      </div>
+      {mode === 'pick' && renderPick()}
+      {mode === 'speak' && <SpeakMode choices={choices} order={avail} great={great} onChoose={onChoose} />}
+      {mode === 'write' && <WriteMode choices={choices} avail={avail} great={great} onChoose={onChoose} />}
+    </div>
+  );
+}
+
+function SpeakMode({ choices, order, great, onChoose }: { choices: Choice[]; order: number[]; great: Choice; onChoose: (c: Choice, i: number, e?: Extra) => void }) {
+  const [state, setState] = useState<'idle' | 'listening' | 'retry'>('idle');
+  const [interim, setInterim] = useState('');
+  const [msg, setMsg] = useState('');
+  const [stopFn, setStopFn] = useState<(() => void) | null>(null);
+  useEffect(() => () => stopFn?.(), [stopFn]);
+
+  const start = () => {
+    stopSpeaking();
+    setInterim('');
+    setMsg('');
+    setState('listening');
+    const stop = listen({
+      onInterim: setInterim,
+      onFinal: (alts) => {
+        const opts = order.map((i) => choices[i].text);
+        const m = bestMatch(alts, opts);
+        if (m.index < 0 || m.sim < 0.35) {
+          setState('retry');
+          setMsg(`Máy nghe được: “${alts[0]}”. Câu này chưa khớp đáp án nào, hãy đọc một trong các câu bên dưới.`);
+          return;
+        }
+        const idx = order[m.index];
+        const c = choices[idx];
+        const wc = wordCheck(c.text, m.input);
+        const bonus = wc.accuracy >= 0.85 ? 3 : 0;
+        onChoose(c, idx, { said: m.input, marks: wc.marks, accuracy: wc.accuracy, bonus, model: c.score < great.score ? great.text : undefined });
+      },
+      onError: (code) => {
+        setState('retry');
+        setMsg(
+          code === 'not-allowed' || code === 'service-not-allowed'
+            ? 'Chưa có quyền dùng micro. Hãy cho phép micro trong trình duyệt rồi thử lại.'
+            : code === 'no-speech'
+              ? 'Không nghe thấy gì. Nhấn 🎤 và nói rõ hơn nhé.'
+              : 'Nhận diện giọng nói bị lỗi, thử lại nhé.',
+        );
+      },
+      onEnd: () => setState((s) => (s === 'listening' ? 'idle' : s)),
+    });
+    setStopFn(() => stop);
+  };
+
+  return (
+    <div className="speak-mode">
+      <p className="mode-hint">Đọc to <b>một</b> câu bạn chọn. Máy sẽ nhận câu và chấm phát âm từng từ.</p>
+      <ul className="say-list">
+        {order.map((i, pos) => (
+          <li key={i}>
+            <b>{String.fromCharCode(65 + pos)}</b> {choices[i].text}
+          </li>
+        ))}
+      </ul>
+      <button className={`mic-btn ${state === 'listening' ? 'rec' : ''}`} onClick={state === 'listening' ? () => stopFn?.() : start}>
+        {state === 'listening' ? '⏹ Đang nghe… (bấm để dừng)' : '🎤 Nhấn để nói'}
+      </button>
+      {state === 'listening' && interim && <p className="interim">“{interim}”</p>}
+      {msg && <p className="mode-msg">{msg}</p>}
+    </div>
+  );
+}
+
+function WriteMode({ choices, avail, great, onChoose }: { choices: Choice[]; avail: number[]; great: Choice; onChoose: (c: Choice, i: number, e?: Extra) => void }) {
+  const [text, setText] = useState('');
+  const [msg, setMsg] = useState('');
+  const [hint, setHint] = useState(false);
+  const submit = () => {
+    const t = text.trim();
+    if (t.split(/\s+/).length < 2) return setMsg('Viết ít nhất một câu ngắn nhé.');
+    const opts = avail.map((i) => choices[i].text);
+    const m = bestMatch(t, opts);
+    if (m.index < 0 || m.sim < 0.3) {
+      setMsg('Câu của bạn chưa khớp với tình huống. Đọc lại câu hỏi và thử viết theo ý khác nhé.');
+      setHint(true);
+      return;
+    }
+    const idx = avail[m.index];
+    const c = choices[idx];
+    // tự viết được câu tốt: thưởng thêm
+    const bonus = c.score >= 20 ? (m.sim >= 0.6 ? 5 : 3) : 0;
+    onChoose(c, idx, { written: t, bonus, model: great.text });
+  };
+  return (
+    <div className="write-mode">
+      <p className="mode-hint">Tự viết câu trả lời bằng tiếng Anh. Không có đáp án gợi ý, luyện phản xạ như chat thật!</p>
+      <textarea
+        value={text}
+        rows={3}
+        placeholder="Type your reply in English…"
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => {
+          e.stopPropagation();
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            submit();
+          }
+        }}
+      />
+      <div className="write-actions">
+        <button className="btn primary" onClick={submit}>
+          Send ➤
+        </button>
+        {hint && (
+          <button className="btn" onClick={() => setMsg(`Gợi ý ý chính: “${great.text.split(' ').slice(0, 4).join(' ')}…”`)}>
+            💡 Gợi ý
+          </button>
+        )}
+      </div>
+      {msg && <p className="mode-msg">{msg}</p>}
     </div>
   );
 }

@@ -324,5 +324,29 @@ button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; }
 .wd-sub { color: #6b6b6b; font-size: 14px; margin-top: 2px; }
 .vocab-list .vocab-top { cursor: pointer; }
 .vocab-list .caret { color: #8a7a55; margin-left: 4px; }
-.vocab-list li.open .word-detail .wd-head, .vocab-list li.open .word-detail > .ipa { display: none; }
+.vocab-list li.open .word-detail .wd-head { display: none; }
 .hint-small { font-size: 13px; margin: 0 0 6px; }
+.wd-ipa { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+/* ---------- Chế độ trả lời ---------- */
+.mode-tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+.mode-tabs button { flex: 1; font: inherit; font-size: 13px; padding: 6px 4px; background: var(--navy-2); color: #fff; border: 2px solid var(--line); cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.mode-tabs button.on { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 700; }
+.mode-tabs button:disabled { opacity: .55; cursor: not-allowed; }
+.mode-tabs small { font-size: 10px; opacity: .85; }
+.mode-hint { font-size: 13px; color: #c9cdf2; margin: 0 0 6px; }
+.say-list { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.say-list li { background: var(--navy-2); border: 2px solid var(--line); padding: 6px 10px; font-size: 14.5px; }
+.say-list b { color: var(--gold); margin-right: 6px; }
+.mic-btn { width: 100%; font: inherit; font-weight: 700; padding: 12px; background: #e85d75; color: #fff; border: 3px solid #fff; cursor: pointer; }
+.mic-btn.rec { animation: pulse 1s infinite; background: #c0392b; }
+@keyframes pulse { 50% { opacity: .65; } }
+.interim { font-style: italic; color: #c9cdf2; margin: 6px 0 0; }
+.mode-msg { background: #fff3cd; color: #5c4400; padding: 6px 10px; font-size: 13.5px; margin: 6px 0 0; }
+.write-mode textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px; border: 2px solid var(--line); background: #fffaf0; color: var(--ink); resize: vertical; }
+.write-actions { display: flex; gap: 6px; margin-top: 6px; }
+.said { margin: 6px 0; }
+.said-label { font-size: 13.5px; }
+.said-heard { font-size: 12.5px; color: #777; }
+.marks .hit { color: #1e8e3e; }
+.marks .miss { color: #d93025; text-decoration: underline wavy; }

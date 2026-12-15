@@ -8,21 +8,30 @@
   "title_vi": "Nhận laptop và thẻ ra vào",
   "npc": "jin",
   "location": "hr",
-  "requires": ["s1-meet-mentor"],
-  "vocab": ["hr", "verify", "security-policy", "log-in"],
+  "requires": [
+    "s1-meet-mentor"
+  ],
+  "vocab": [
+    "hr",
+    "verify",
+    "security-policy",
+    "log-in"
+  ],
   "xp": 30,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Good morning. How may I help you?",
-      "npcLine_vi": "Chào buổi sáng. Tôi có thể giúp gì cho bạn?",
+      "npcLine": "Good morning! Come on in. What can I do for you today?",
+      "npcLine_vi": "Chào buổi sáng! Mời vào. Hôm nay tôi giúp gì được cho bạn?",
       "guide_vi": "Anh Jin là trưởng phòng HR, cách nói chuyện khá trang trọng. Hãy nói rõ bạn là ai và bạn cần gì.",
       "choices": [
         {
           "text": "Good morning. I'm the new intern on RM's team. I'm here to pick up my laptop and access badge.",
           "score": 25,
-          "rep": { "boss": 2 },
+          "rep": {
+            "boss": 2
+          },
           "explain_vi": "Hoàn hảo: chào, giới thiệu mình là ai, rồi nói mục đích. \"I'm here to...\" (tôi đến đây để...) là mẫu câu rất hữu ích.",
           "next": "id"
         },
@@ -44,9 +53,9 @@
     },
     {
       "id": "id",
-      "npcLine": "Welcome to the company! Could you show me your ID card so I can verify your identity?",
-      "npcLine_vi": "Chào mừng bạn đến với công ty! Bạn cho tôi xem căn cước để tôi xác minh danh tính nhé?",
-      "guide_vi": "HR cần xác minh danh tính (verify your identity) trước khi giao thiết bị. Hãy đưa căn cước.",
+      "npcLine": "Ah, welcome to the family! Could I see your ID card real quick? I just need to verify your identity.",
+      "npcLine_vi": "À, chào mừng đến với đại gia đình! Cho tôi xem nhanh thẻ căn cước nhé? Tôi cần xác minh danh tính của bạn.",
+      "guide_vi": "HR cần xác minh danh tính (verify your identity) trước khi giao thiết bị. Hãy đưa căn cước. 💬 \"real quick\" = nhanh thôi (văn nói).",
       "choices": [
         {
           "text": "Sure, here you are.",
@@ -64,7 +73,9 @@
         {
           "text": "Why do you need it?",
           "score": 0,
-          "rep": { "boss": -2 },
+          "rep": {
+            "boss": -2
+          },
           "explain_vi": "Xác minh danh tính là quy trình bình thường. Hỏi vặn như vậy nghe thiếu hợp tác.",
           "better": "Sure, here you are.",
           "retry": true
@@ -73,21 +84,25 @@
     },
     {
       "id": "sign",
-      "npcLine": "Thank you. Here are your laptop and badge. Please sign this form to confirm you've received them. Also, please read the company's security policy before you log in.",
-      "npcLine_vi": "Cảm ơn bạn. Đây là laptop và thẻ của bạn. Bạn ký vào mẫu này để xác nhận đã nhận đồ nhé. Ngoài ra, hãy đọc chính sách bảo mật của công ty trước khi đăng nhập.",
+      "npcLine": "Thanks! Here's your laptop and badge. Just sign this form to confirm you got them. Oh, and please read the security policy before you log in. I know, it's long, but it's important!",
+      "npcLine_vi": "Cảm ơn! Laptop và thẻ của bạn đây. Ký vào mẫu này để xác nhận đã nhận nhé. À, nhớ đọc chính sách bảo mật trước khi đăng nhập. Biết là dài, nhưng quan trọng lắm!",
       "guide_vi": "Bạn cần ký xác nhận đã nhận đồ (sign the form) và đọc chính sách bảo mật (security policy) trước khi đăng nhập.",
       "choices": [
         {
           "text": "Of course. I'll sign it now and read the security policy before logging in.",
           "score": 25,
-          "rep": { "boss": 2 },
+          "rep": {
+            "boss": 2
+          },
           "explain_vi": "Xác nhận đủ cả 2 yêu cầu. Lưu ý: sau giới từ \"before\" dùng V-ing: \"before logging in\".",
           "next": "end"
         },
         {
           "text": "I will sign. Policy is not important.",
           "score": 0,
-          "rep": { "boss": -3 },
+          "rep": {
+            "boss": -3
+          },
           "explain_vi": "Nói chính sách bảo mật \"không quan trọng\" là điều cấm kỵ ở công ty IT. Bảo mật luôn là ưu tiên số 1.",
           "better": "Of course. I'll sign it and read the security policy.",
           "retry": true
@@ -103,8 +118,8 @@
     },
     {
       "id": "end",
-      "npcLine": "Perfect. Your badge gives you access to the office from 8 a.m. to 8 p.m. Have a great first day!",
-      "npcLine_vi": "Tốt lắm. Thẻ của bạn mở cửa văn phòng từ 8 giờ sáng đến 8 giờ tối. Chúc bạn ngày đầu tốt đẹp!",
+      "npcLine": "Perfect. Your badge works from 8 a.m. to 8 p.m. Have an awesome first day!",
+      "npcLine_vi": "Tuyệt. Thẻ của bạn dùng được từ 8 giờ sáng đến 8 giờ tối. Chúc ngày đầu tiên thật vui!",
       "guide_vi": "Đã có laptop! Giờ hãy đến IT Helpdesk (góc trên bên phải) gặp Suga để cài VPN.",
       "end": true
     }

@@ -8,27 +8,38 @@
   "title_vi": "Gặp người hướng dẫn",
   "npc": "rm",
   "location": "open_space",
-  "vocab": ["mentor", "intern", "senior-developer", "welcome-aboard", "access-badge", "get-stuck"],
+  "vocab": [
+    "mentor",
+    "intern",
+    "senior-developer",
+    "welcome-aboard",
+    "access-badge",
+    "get-stuck"
+  ],
   "xp": 30,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi there! You must be the new intern. I'm RM, a senior developer here, and I'll be your mentor.",
-      "npcLine_vi": "Chào em! Em chắc là thực tập sinh mới. Anh là RM, lập trình viên senior ở đây, và anh sẽ là người hướng dẫn của em.",
-      "guide_vi": "Đây là lần gặp đầu tiên. Hãy chào hỏi và thể hiện thái độ tích cực, lịch sự.",
+      "npcLine": "Hey, you must be the new intern! I'm RM, senior dev here. I'll be your mentor, so no pressure, okay?",
+      "npcLine_vi": "Chào, chắc bạn là thực tập sinh mới! Mình là RM, senior dev ở đây. Mình sẽ là người hướng dẫn của bạn, nên đừng áp lực nhé?",
+      "guide_vi": "Đây là lần gặp đầu tiên. Hãy chào hỏi và thể hiện thái độ tích cực, lịch sự. 💬 \"senior dev\" = cách nói tắt của senior developer. \"No pressure\" = đừng áp lực.",
       "choices": [
         {
-          "text": "Nice to meet you, RM! I'm excited to join the team.",
+          "text": "Nice to meet you, RM! I'm really excited to be here.",
           "score": 20,
-          "rep": { "team": 2 },
-          "explain_vi": "Câu chào chuẩn, thân thiện và chuyên nghiệp. \"Nice to meet you\" dùng khi gặp ai đó lần đầu, còn \"excited to join\" cho thấy bạn hào hứng.",
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Câu chào chuẩn, thân thiện. \"Nice to meet you\" dùng khi gặp ai đó lần đầu, còn \"excited to be here\" cho thấy bạn hào hứng.",
           "next": "laptop"
         },
         {
           "text": "Yes, I am intern. Give me work.",
           "score": 0,
-          "rep": { "team": -1 },
+          "rep": {
+            "team": -1
+          },
           "explain_vi": "Thiếu mạo từ: phải là \"I am an intern\". Ngoài ra \"Give me work\" là câu mệnh lệnh, nghe như đang ra lệnh cho người hướng dẫn mình.",
           "better": "Yes, I'm the new intern. Nice to meet you!",
           "retry": true
@@ -44,9 +55,9 @@
     },
     {
       "id": "laptop",
-      "npcLine": "Welcome aboard! First, let's get you set up. Have you received your laptop and access badge yet?",
-      "npcLine_vi": "Chào mừng em gia nhập! Trước tiên, mình chuẩn bị đồ cho em đã. Em đã nhận laptop và thẻ ra vào chưa?",
-      "guide_vi": "RM hỏi bạn đã nhận laptop và thẻ ra vào (access badge) chưa. Thực tế là bạn chưa nhận.",
+      "npcLine": "Welcome aboard! So, first things first, let's get you set up. Got your laptop and access badge yet?",
+      "npcLine_vi": "Chào mừng gia nhập! Việc đầu tiên là chuẩn bị đồ nghề cho bạn. Bạn nhận laptop và thẻ ra vào chưa?",
+      "guide_vi": "RM hỏi bạn đã nhận laptop và thẻ ra vào (access badge) chưa. Thực tế là bạn chưa nhận. 💬 \"first things first\" = việc quan trọng làm trước. \"Got ... yet?\" là cách hỏi rút gọn của \"Have you got ... yet?\"",
       "choices": [
         {
           "text": "Not yet. Where can I get them?",
@@ -72,14 +83,16 @@
     },
     {
       "id": "tasks",
-      "npcLine": "No problem. Please see Jin in HR for your laptop and badge. Then ask Suga at the IT Helpdesk to set up your VPN access.",
-      "npcLine_vi": "Không sao. Em đến gặp anh Jin ở phòng HR để lấy laptop và thẻ. Sau đó nhờ Suga ở IT Helpdesk cài quyền truy cập VPN.",
-      "guide_vi": "RM giao 2 việc: gặp anh Jin (HR) lấy laptop và thẻ, rồi nhờ Suga (IT Helpdesk) cài VPN. Hãy xác nhận lại để chắc bạn hiểu đúng.",
+      "npcLine": "No worries. Swing by HR and see Jin for the laptop and badge. Then hit up Suga at the IT Helpdesk for VPN access.",
+      "npcLine_vi": "Không sao. Ghé phòng HR gặp Jin để lấy laptop và thẻ. Rồi qua IT Helpdesk nhờ Suga cấp quyền VPN.",
+      "guide_vi": "RM giao 2 việc: gặp anh Jin (HR) lấy laptop và thẻ, rồi nhờ Suga (IT Helpdesk) cài VPN. Hãy xác nhận lại để chắc bạn hiểu đúng. 💬 \"swing by\" = ghé qua. \"hit up (someone)\" = liên hệ, tìm gặp ai đó.",
       "choices": [
         {
-          "text": "Got it. HR for the laptop and badge, then IT for the VPN. Thanks!",
+          "text": "Got it. HR for the laptop and badge, then Suga for the VPN. Thanks!",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Tuyệt vời! Nhắc lại ngắn gọn (paraphrase) để xác nhận là kỹ năng giao tiếp rất được đánh giá cao ở công ty IT, vì nó giúp tránh hiểu nhầm.",
           "next": "end"
         },
@@ -93,7 +106,9 @@
         {
           "text": "Can you do it for me?",
           "score": 0,
-          "rep": { "team": -2 },
+          "rep": {
+            "team": -2
+          },
           "explain_vi": "Nhờ mentor làm thay việc của chính mình ngay ngày đầu sẽ để lại ấn tượng không tốt.",
           "better": "Sure. I'll go to HR first, then the IT Helpdesk.",
           "retry": true
@@ -102,8 +117,8 @@
     },
     {
       "id": "end",
-      "npcLine": "Exactly! Come back to me if you get stuck. Good luck on your first day!",
-      "npcLine_vi": "Chính xác! Nếu bị vướng gì thì quay lại tìm anh nhé. Chúc em ngày đầu may mắn!",
+      "npcLine": "Yep, you got it! Come find me if you get stuck. Good luck, you'll be fine!",
+      "npcLine_vi": "Đúng rồi! Bị bí thì cứ tìm mình. Chúc may mắn, bạn sẽ ổn thôi!",
       "guide_vi": "Hoàn thành! Giờ hãy tìm anh Jin ở khu HR (góc trên bên trái văn phòng).",
       "end": true
     }

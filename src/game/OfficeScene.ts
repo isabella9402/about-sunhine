@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import {
   CHAR_H, CHAR_W, DIRS, PROPS, T, drawCharacterSheet, drawClock, drawFloorTile, drawKanban, drawMarker,
-  drawSign, drawWall, drawWindow, pixelText, pixelTextWidth, type Dir,
+  drawNeon, drawPoster, drawSign, drawWall, drawWindow, pixelText, pixelTextWidth, type Dir,
 } from './art';
 import { MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
@@ -122,11 +122,12 @@ export class OfficeScene extends Phaser.Scene {
       drawWall(c, MAP_W);
       drawSign(c, 3 * T, 'HR', '#6d5ca3');
       drawWindow(c, 60, 32);
-      drawSign(c, 8 * T + 12, 'SUNSHINE', '#f4a261', '#1b1f3a');
+      drawNeon(c, 8 * T + 12, 'SUNSHINE', '#ff4d9d');
       drawKanban(c, 10 * T);
       drawClock(c, 14 * T + 2);
       drawWindow(c, 15 * T, 36);
-      drawSign(c, 21 * T, 'IT HELPDESK', '#2a6fdb');
+      drawPoster(c, 278, 'SHIP IT', '#2b2d42', '#84dcc6');
+      drawSign(c, 21 * T + 6, 'IT HELPDESK', '#2a6fdb');
       // viền khu vực
       c.fillStyle = 'rgba(0,0,0,0.08)';
       c.fillRect(0, 8 * T, 6 * T, 1);

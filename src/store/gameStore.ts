@@ -4,6 +4,7 @@ import type { RepKind } from '../content/types';
 import { DAYS, MISSIONS, STAGES } from '../content';
 import { SUBLEVELS, xpToReachLevel } from '../systems/progression';
 
+export type AnswerMode = 'pick' | 'speak' | 'write';
 export type Screen = 'title' | 'tutorial' | 'email' | 'play' | 'endOfDay';
 export type GuideSetting = 'auto' | 'on' | 'off';
 
@@ -38,7 +39,7 @@ export interface GameState {
   rep: Record<RepKind, number>;
   totals: { answers: number; firstTry: number; translations: number };
   dayStats: DayStats;
-  settings: { guide: GuideSetting; slowSpeech: boolean; sound: boolean };
+  settings: { guide: GuideSetting; slowSpeech: boolean; sound: boolean; answerMode?: AnswerMode };
 
   // trạng thái tạm (không lưu)
   activeMission: string | null;

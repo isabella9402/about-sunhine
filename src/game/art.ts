@@ -152,43 +152,59 @@ export const pixelTextWidth = (text: string) => text.length * 4 - 1;
 /* ------------------------------------------------------------------ */
 /* Sàn và tường                                                         */
 /* ------------------------------------------------------------------ */
-export type FloorKind = 'wood' | 'hr' | 'it' | 'pantry' | 'meeting' | 'mat';
+export type FloorKind = 'wood' | 'hr' | 'it' | 'pantry' | 'meeting' | 'mat' | 'rug' | 'chill';
 
 export function drawFloorTile(c: Ctx, x: number, y: number, kind: FloorKind, tx: number, ty: number) {
   const r = (dx: number, dy: number, w: number, h: number, col: string) => rect(c, x + dx, y + dy, w, h, col);
   const alt = (tx + ty) % 2 === 0;
   switch (kind) {
     case 'wood': {
-      r(0, 0, T, T, alt ? '#c9a27e' : '#c39b77');
-      r(0, 7, T, 1, '#b48a66');
-      r(0, 15, T, 1, '#b48a66');
-      r((tx * 7) % 16, 0, 1, 7, '#b48a66');
-      r((tx * 7 + 9) % 16, 8, 1, 7, '#b48a66');
+      // sàn gỗ sồi sáng màu
+      r(0, 0, T, T, alt ? '#e9cfa3' : '#e3c89b');
+      r(0, 7, T, 1, '#d4b583');
+      r(0, 15, T, 1, '#d4b583');
+      r((tx * 7) % 16, 0, 1, 7, '#d4b583');
+      r((tx * 7 + 9) % 16, 8, 1, 7, '#d4b583');
       break;
     }
     case 'hr':
-      r(0, 0, T, T, '#8e7cc3');
-      if (alt) r(3, 3, 2, 2, '#9d8ccf');
-      else r(10, 9, 2, 2, '#7f6db3');
+      r(0, 0, T, T, '#c7b8f0');
+      if (alt) r(3, 3, 2, 2, '#d6caf6');
+      else r(10, 9, 2, 2, '#b6a5e6');
       break;
     case 'it':
-      r(0, 0, T, T, '#9fb3c8');
-      r(0, 0, T, 1, '#b8c9da');
-      r(0, 0, 1, T, '#b8c9da');
-      r(15, 0, 1, T, '#8296ab');
-      r(0, 15, T, 1, '#8296ab');
+      // thảm ô vuông màu xanh ngọc
+      r(0, 0, T, T, alt ? '#6fc3c0' : '#62b6b3');
+      r(0, 0, T, 1, '#86d3d0');
+      r(0, 0, 1, T, '#86d3d0');
       break;
-    case 'pantry':
-      r(0, 0, T, T, alt ? '#ecebe6' : '#d9d6cc');
+    case 'pantry': {
+      // đá terrazzo có đốm màu
+      r(0, 0, T, T, '#f4f1ea');
+      const dots: [number, number, string][] = [[3, 4, '#f28482'], [11, 2, '#84dcc6'], [7, 10, '#ffd166'], [13, 12, '#a0c4ff'], [2, 13, '#cdb4db']];
+      dots.forEach(([dx, dy, col], i) => {
+        if ((tx * 3 + ty * 5 + i) % 3 !== 0) r(dx, dy, 2, 1, col);
+      });
       break;
+    }
     case 'meeting':
-      r(0, 0, T, T, '#5b8a72');
-      if (alt) r(7, 7, 2, 2, '#6a9c82');
+      r(0, 0, T, T, '#7cc47f');
+      if (alt) r(7, 7, 2, 2, '#8fd492');
       break;
+    case 'chill':
+      r(0, 0, T, T, alt ? '#d9d4ff' : '#cfc9fb');
+      break;
+    case 'rug': {
+      // thảm cầu vồng ở khu thư giãn
+      const cols = ['#ff8fab', '#ffd166', '#84dcc6', '#a0c4ff'];
+      r(0, 0, T, T, cols[(tx + ty) % 4]);
+      r(0, 0, T, 2, 'rgba(255,255,255,.35)');
+      break;
+    }
     case 'mat':
-      r(0, 0, T, T, '#7a2e2e');
-      r(1, 1, 14, 14, '#9b3b3b');
-      r(0, 7, T, 2, '#ffd166');
+      r(0, 0, T, T, '#2b2d42');
+      r(1, 1, 14, 14, '#3d405b');
+      r(0, 7, T, 2, '#84dcc6');
       break;
   }
 }
@@ -196,11 +212,14 @@ export function drawFloorTile(c: Ctx, x: number, y: number, kind: FloorKind, tx:
 /** Tường phía trên (2 hàng ô) */
 export function drawWall(c: Ctx, widthTiles: number) {
   const w = widthTiles * T;
-  rect(c, 0, 0, w, 32, '#e8dcc8');
-  rect(c, 0, 0, w, 3, '#6b5a48');
-  rect(c, 0, 3, w, 1, '#8a7560');
-  rect(c, 0, 27, w, 3, '#a88a6a');
-  rect(c, 0, 30, w, 2, '#7a5f45');
+  // tường trắng hiện đại, sọc màu chạy ngang, chân tường xanh mint
+  rect(c, 0, 0, w, 32, '#fbfaf7');
+  rect(c, 0, 0, w, 3, '#2b2d42');
+  rect(c, 0, 3, w, 1, '#4a4e69');
+  rect(c, 0, 25, w, 1, '#ff8fab');
+  rect(c, 0, 26, w, 1, '#ffd166');
+  rect(c, 0, 27, w, 3, '#84dcc6');
+  rect(c, 0, 30, w, 2, '#5aa9a5');
 }
 
 export function drawWindow(c: Ctx, x: number, w: number) {
@@ -240,6 +259,33 @@ export function drawSign(c: Ctx, cx: number, text: string, bg: string, fg = '#ff
   pixelText(c, text, x + 3, 11, fg);
 }
 
+/** Biển đèn neon phát sáng */
+export function drawNeon(c: Ctx, cx: number, text: string, col: string) {
+  const w = pixelTextWidth(text) + 8;
+  const x = Math.round(cx - w / 2);
+  rect(c, x, 6, w, 15, '#1b1f3a');
+  c.fillStyle = col;
+  c.globalAlpha = 0.25;
+  c.fillRect(x + 1, 7, w - 2, 13);
+  c.globalAlpha = 1;
+  // chữ sáng + quầng
+  pixelText(c, text, x + 4, 11, shade(col, -60));
+  pixelText(c, text, x + 4, 10, col);
+  pixelText(c, text, x + 4, 10, '#fff');
+  c.globalAlpha = 0.6;
+  pixelText(c, text, x + 5, 10, col);
+  c.globalAlpha = 1;
+}
+
+/** Poster nhỏ */
+export function drawPoster(c: Ctx, x: number, text: string, bg: string, fg: string) {
+  const w = pixelTextWidth(text) + 6;
+  rect(c, x, 7, w, 13, shade(bg, -50));
+  rect(c, x + 1, 8, w - 2, 11, bg);
+  pixelText(c, text, x + 3, 11, fg);
+  rect(c, x + w / 2 - 1, 5, 2, 2, '#888');
+}
+
 export function drawClock(c: Ctx, x: number) {
   rect(c, x + 1, 7, 8, 10, '#333');
   rect(c, x, 8, 10, 8, '#333');
@@ -256,6 +302,34 @@ export interface PropArt {
   w: number;
   h: number;
   draw: (c: Ctx) => void;
+}
+
+function chairArt(col: string): PropArt {
+  return {
+    w: 12,
+    h: 12,
+    draw: (c) => {
+      rect(c, 1, 0, 10, 6, col);
+      rect(c, 2, 1, 8, 2, shade(col, 30));
+      rect(c, 0, 6, 12, 4, shade(col, -25));
+      rect(c, 1, 10, 2, 2, '#222');
+      rect(c, 9, 10, 2, 2, '#222');
+    },
+  };
+}
+
+function beanbag(col: string): PropArt {
+  return {
+    w: 16,
+    h: 14,
+    draw: (c) => {
+      rect(c, 2, 3, 12, 10, col);
+      rect(c, 1, 6, 14, 6, col);
+      rect(c, 4, 1, 8, 3, shade(col, 20));
+      rect(c, 3, 5, 4, 2, shade(col, 40));
+      rect(c, 2, 12, 12, 2, shade(col, -40));
+    },
+  };
 }
 
 const monitor = (c: Ctx, x: number, y: number, on = true) => {
@@ -290,14 +364,75 @@ export const PROPS: Record<string, PropArt> = {
       rect(c, 25, 18, 3, 2, '#e0e0e0');
     },
   },
-  chair: {
-    w: 12, h: 12,
+  chair: chairArt('#3d3d5c'),
+  chairCoral: chairArt('#e76f51'),
+  chairMint: chairArt('#2a9d8f'),
+  chairYellow: chairArt('#e9b949'),
+  beanbagPink: beanbag('#ff8fab'),
+  beanbagBlue: beanbag('#7aa6ff'),
+  beanbagYellow: beanbag('#ffd166'),
+  pingpong: {
+    w: 48, h: 30,
     draw: (c) => {
-      rect(c, 1, 0, 10, 6, '#3d3d5c');
-      rect(c, 2, 1, 8, 2, '#55557a');
-      rect(c, 0, 6, 12, 4, '#2e2e48');
-      rect(c, 1, 10, 2, 2, '#222');
-      rect(c, 9, 10, 2, 2, '#222');
+      rect(c, 2, 4, 44, 20, '#1d6fb8');
+      rect(c, 3, 5, 42, 18, '#2a85d6');
+      rect(c, 3, 13, 42, 1, '#fff');
+      rect(c, 23, 2, 2, 24, '#eee');
+      rect(c, 22, 2, 4, 1, '#999');
+      rect(c, 4, 24, 3, 6, '#333');
+      rect(c, 41, 24, 3, 6, '#333');
+      rect(c, 10, 8, 4, 4, '#e63946');
+      rect(c, 12, 12, 1, 3, '#7a4b2a');
+      rect(c, 34, 15, 4, 4, '#e63946');
+      rect(c, 35, 19, 1, 3, '#7a4b2a');
+      rect(c, 30, 8, 2, 2, '#fff');
+    },
+  },
+  arcade: {
+    w: 16, h: 28,
+    draw: (c) => {
+      rect(c, 1, 0, 14, 28, '#5a189a');
+      rect(c, 2, 1, 12, 4, '#ff4d6d');
+      pixelText(c, 'GO', 4, 1, '#fff');
+      rect(c, 2, 6, 12, 9, '#111');
+      rect(c, 3, 7, 10, 7, '#00f5d4');
+      rect(c, 5, 9, 2, 2, '#ffd166');
+      rect(c, 9, 11, 2, 1, '#ff4d6d');
+      rect(c, 1, 16, 14, 4, '#7b2cbf');
+      rect(c, 4, 17, 2, 2, '#ffd166');
+      rect(c, 9, 17, 2, 2, '#ff4d6d');
+      rect(c, 11, 18, 2, 1, '#00f5d4');
+      rect(c, 1, 26, 14, 2, '#3c096c');
+    },
+  },
+  standDesk: {
+    w: 32, h: 26,
+    draw: (c) => {
+      rect(c, 0, 10, 32, 5, '#f5f5f5');
+      rect(c, 0, 10, 32, 1, '#fff');
+      rect(c, 0, 15, 32, 1, '#cfcfcf');
+      rect(c, 5, 16, 2, 10, '#555');
+      rect(c, 25, 16, 2, 10, '#555');
+      rect(c, 3, 25, 6, 1, '#333');
+      rect(c, 23, 25, 6, 1, '#333');
+      monitor(c, 9, 0);
+      rect(c, 3, 11, 4, 2, '#e76f51');
+      rect(c, 26, 11, 3, 3, '#84dcc6');
+    },
+  },
+  bigPlant: {
+    w: 16, h: 30,
+    draw: (c) => {
+      rect(c, 3, 22, 10, 8, '#f4f1ea');
+      rect(c, 3, 22, 10, 1, '#fff');
+      rect(c, 4, 26, 8, 1, '#ff8fab');
+      rect(c, 7, 10, 2, 12, '#2e6b37');
+      rect(c, 1, 4, 7, 6, '#3a9d4f');
+      rect(c, 8, 0, 7, 7, '#4caf50');
+      rect(c, 0, 12, 7, 5, '#43a047');
+      rect(c, 9, 11, 7, 6, '#3a9d4f');
+      rect(c, 3, 6, 1, 3, '#1f5e2b');
+      rect(c, 11, 2, 1, 4, '#2e7d32');
     },
   },
   counterHR: {

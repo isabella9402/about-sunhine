@@ -72,7 +72,10 @@ export interface CharacterPalette {
 export interface VocabEntry {
   id: string;
   term: string;
+  /** IPA giọng Mỹ (Cambridge Dictionary) */
   ipa: string;
+  /** IPA giọng Anh */
+  ipa_uk?: string;
   vi: string;
   example: string;
   example_vi?: string;

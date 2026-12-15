@@ -74,3 +74,11 @@ export function guideLevelFor(stage: number, setting: 'auto' | 'on' | 'off'): Gu
   if (stage <= 5) return 'on-demand';
   return 'vocab-only';
 }
+
+/** Mở khóa chế độ trả lời theo level (0 = Intern I) */
+export const SPEAK_UNLOCK_LEVEL = 1; // Intern II
+export const WRITE_UNLOCK_LEVEL = 2; // Intern III
+
+/** Tên level, ví dụ 1 -> "Intern II" */
+export const STAGES_LABEL = (level: number) =>
+  `${STAGES[Math.floor(level / SUBLEVELS)].title} ${ROMAN[level % SUBLEVELS]}`;

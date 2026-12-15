@@ -9,7 +9,7 @@ import Inbox from './ui/Inbox';
 import { EndOfDay, MorningEmail, TitleScreen, Tutorial } from './ui/Screens';
 import { useGame } from './store/gameStore';
 import { availableMissionFor, channelOf, missionsOfDay } from './systems/missions';
-import { levelFromXp } from './systems/progression';
+import { levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL } from './systems/progression';
 import { bus } from './bus';
 
 export default function App() {
@@ -42,6 +42,10 @@ export default function App() {
     const lv = levelFromXp(xp, stage);
     if (lastLevel.current !== null && lv.level > lastLevel.current) {
       useGame.getState().toast(`⬆️ LEVEL UP! ${lv.label}`, 'level');
+      if (lastLevel.current < SPEAK_UNLOCK_LEVEL && lv.level >= SPEAK_UNLOCK_LEVEL)
+        useGame.getState().toast('🎤 Mở khóa: trả lời bằng giọng nói để luyện nói!', 'info');
+      if (lastLevel.current < WRITE_UNLOCK_LEVEL && lv.level >= WRITE_UNLOCK_LEVEL)
+        useGame.getState().toast('⌨️ Mở khóa: tự viết câu trả lời để luyện phản xạ!', 'info');
     }
     lastLevel.current = lv.level;
   }, [xp, stage]);
