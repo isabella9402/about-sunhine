@@ -5,99 +5,65 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Team lunch order",
-  "title_vi": "Đặt cơm trưa cho cả nhóm",
+  "title": "Team lunch order: +1 for cơm tấm",
+  "title_vi": "Đặt cơm trưa cho team: +1 cơm tấm",
   "npc": "tomas",
   "location": "open_space",
   "vocab": [
-    "vegetarian"
+    "vegetarian",
+    "plus-one"
   ],
   "xp": 15,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Good morning! I'm ordering team lunch 🍕 I already broke the first order form, so this is attempt number 2. What would you like?",
-      "npcLine_vi": "Chào buổi sáng! Mình đang đặt cơm trưa cho cả nhóm 🍕 Mình đã làm hỏng form đặt hàng lần đầu rồi, nên đây là lần thứ 2. Bạn muốn ăn gì?",
-      "guide_vi": "Gọi món lịch sự: \"Could I get...\" / \"I'd like...\", kèm yêu cầu đặc biệt nếu có.",
+      "npcLine": "good morning! ☀️ i'm ordering team lunch on Grab before 11. cơm tấm or bún chả? reply with your choice. 6 people said +1 for cơm tấm already",
+      "npcLine_vi": "chào buổi sáng! ☀️ mình đặt cơm trưa cho team trên Grab trước 11 giờ. Cơm tấm hay bún chả? Trả lời lựa chọn của bạn nhé. 6 người đã +1 cơm tấm rồi",
+      "guide_vi": "💬 \"+1\" (plus one) = \"tôi cũng vậy, tôi đồng ý\". Trên Slack có thể gõ +1 hoặc thả emoji ➕. Gọn và ai cũng hiểu.",
       "choices": [
         {
-          "text": "Thanks, Tomás! Could I get the vegetarian pizza, please? No onions if possible.",
+          "text": "+1 for cơm tấm 🙋 thanks for organizing, Tomás!",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Lịch sự, rõ ràng, có cả yêu cầu đặc biệt. Tomás ghi lại ngay.",
-          "next": "out"
+          "rep": { "team": 1 },
+          "explain_vi": "Gọn, đúng kiểu Slack, còn cảm ơn người đặt cơm. Tomás vui cả buổi sáng.",
+          "next": "veg"
         },
         {
-          "text": "Anything. I'm hungry.",
+          "text": "i'm not sure, what do you recommend? what does everyone else like? is it spicy?",
           "score": 10,
-          "explain_vi": "\"Anything\" nghe dễ, nhưng làm người đặt đồ khó chọn. Hãy nói một món cụ thể.",
-          "better": "Thanks, Tomás! Could I get the vegetarian pizza, please?",
-          "next": "choose"
-        },
-        {
-          "text": "Five pizzas. All for me.",
-          "score": 4,
-          "explain_vi": "Tomás không chắc bạn đùa hay thật. 😅",
-          "better": "Could I get the vegetarian pizza, please?",
-          "retry": true
+          "explain_vi": "Hỏi nhiều quá cho một đơn cơm trưa 11 giờ. Chọn nhanh để Tomás đặt kịp.",
+          "better": "+1 for cơm tấm 🙋 thanks for organizing!",
+          "next": "veg"
         }
       ]
     },
     {
-      "id": "choose",
-      "npcLine": "\"Anything\" is dangerous. Last time someone said \"anything\" and got fish cake with chocolate. Pizza, noodles, or salad?",
-      "npcLine_vi": "\"Gì cũng được\" là nguy hiểm đấy. Lần trước có người nói \"gì cũng được\" và nhận chả cá sốt sô-cô-la. Pizza, mì hay salad?",
+      "id": "veg",
+      "npcLine": "noted! one problem: Linh is vegetarian, and the cơm tấm place has no vegetarian dish today 😬 any ideas? i already broke the office printer this morning, i can't break lunch too",
+      "npcLine_vi": "ghi nhận! Có một vấn đề: Linh ăn chay, mà quán cơm tấm hôm nay không có món chay 😬 có ý gì không? Sáng nay mình đã làm hỏng máy in rồi, không thể làm hỏng luôn bữa trưa",
+      "guide_vi": "Vegetarian = người ăn chay. Đặt đồ ăn cho team luôn nhớ người ăn chay hoặc kiêng món. Đề xuất cụ thể, và hỏi chính người đó.",
       "choices": [
         {
-          "text": "Noodles, please! And thanks for organizing this.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Chọn rõ ràng và cảm ơn người tổ chức. Dễ thương!",
-          "next": "out"
-        },
-        {
-          "text": "Pizza, I guess.",
-          "score": 10,
-          "explain_vi": "Được, nhưng thêm \"please\" và lời cảm ơn sẽ dễ nghe hơn.",
-          "better": "Pizza, please! And thanks for organizing this.",
-          "next": "out"
-        }
-      ]
-    },
-    {
-      "id": "out",
-      "npcLine": "Oops. The restaurant says your choice is sold out. I think I broke the restaurant too. 😅 What's your second choice?",
-      "npcLine_vi": "Ối. Nhà hàng nói món bạn chọn hết rồi. Chắc mình làm hỏng luôn cả nhà hàng. 😅 Lựa chọn thứ hai của bạn là gì?",
-      "guide_vi": "Linh hoạt khi có thay đổi nhỏ, và hỏi luôn chuyện trả tiền cho rõ ràng.",
-      "choices": [
-        {
-          "text": "No problem! I'll take the chicken rice, please. How much do I owe you?",
+          "text": "how about a separate order from the cơm chay place next door? let's ask Linh first what she likes",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Linh hoạt, lịch sự, và chủ động hỏi chuyện tiền nong. Chuẩn văn phòng!",
+          "rep": { "team": 2 },
+          "explain_vi": "Giải pháp cụ thể và tôn trọng: hỏi chính Linh. Rất chu đáo.",
           "next": "end"
         },
         {
-          "text": "Then I'm not eating.",
+          "text": "Linh can eat the rice and the egg 🤷",
           "score": 8,
-          "explain_vi": "Hơi dỗi rồi đó. 😅 Hãy chọn món khác.",
-          "better": "No problem! I'll take the chicken rice, please. How much do I owe you?",
+          "explain_vi": "Trứng chiên trên cơm tấm có khi chiên chung chảo với sườn. Hãy hỏi Linh.",
+          "better": "how about a separate order from the cơm chay place next door? let's ask Linh first",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Chicken rice, done! 60,000 dong, pay me later. Lunch arrives at 12. If it doesn't, I probably broke the delivery app. 🛵",
-      "npcLine_vi": "Cơm gà, xong! 60.000 đồng, trả sau nhé. 12 giờ cơm tới. Nếu không tới, chắc mình làm hỏng luôn app giao đồ ăn. 🛵",
-      "guide_vi": "Gọi món: Could I get... / I'll take..., please. Hỏi tiền: How much do I owe you?",
+      "npcLine": "Linh says yes 🌱 orders done! 11:30: food arrives. 6 cơm tấm, 1 cơm chay... and 1 bún chả. nobody ordered bún chả. Tomás: \"ok so i also break Grab orders. good to know.\"",
+      "npcLine_vi": "Linh đồng ý 🌱 đặt xong! 11:30: đồ ăn tới. 6 cơm tấm, 1 cơm chay... và 1 bún chả. Không ai đặt bún chả. Tomás: \"ok vậy là mình cũng làm hỏng được cả đơn Grab. Biết thêm một điều.\"",
       "end": true
     }
   ]
