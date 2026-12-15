@@ -1,0 +1,178 @@
+{
+  "id": "s5-d24-rfc",
+  "stage": 5,
+  "day": 24,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "RFC: paying down the export module debt",
+  "title": "Write a short RFC",
+  "title_vi": "Viết một bản RFC ngắn",
+  "npc": "jhope",
+  "location": "open_space",
+  "requires": [
+    "s5-d24-tech-debt"
+  ],
+  "vocab": [
+    "request-for-comments",
+    "out-of-scope",
+    "open-question",
+    "sign-off"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hey mate,\nBank just walked past my desk, said \"RFC. Today.\" and walked away. Very dramatic. 🎬\nCan you send me a short RFC for the export module? Problem, proposal, and what you need from us. Keep it short, I read emails on my phone between meetings.\nCheers,\nJ-Hope",
+      "npcLine_vi": "Chào bạn,\nAnh Bank vừa đi ngang bàn mình, nói \"RFC. Hôm nay.\" rồi đi thẳng. Rất kịch tính. 🎬\nBạn gửi mình một bản RFC ngắn cho module export được không? Vấn đề, đề xuất, và bạn cần gì từ mọi người. Viết ngắn thôi, mình đọc email trên điện thoại giữa các cuộc họp.\nThân,\nJ-Hope",
+      "guide_vi": "RFC (request for comments) = tài liệu đề xuất để mọi người góp ý trước khi làm. Cấu trúc gọn: Problem (vấn đề) → Proposal (đề xuất) → Ask (cần gì, hạn nào). Sign-off = sự phê duyệt chính thức.",
+      "choices": [
+        {
+          "text": "Hi J-Hope,\nHere's a short RFC.\nProblem: the export module causes 40% of our bugs and caused this week's outage.\nProposal: spend 20% of each sprint on it for six weeks, starting with the retry bug.\nAsk: your review and sign-off by Friday.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "team": 1
+          },
+          "explain_vi": "Ba phần rõ ràng, có số liệu, có việc cần làm và hạn chót. Đọc trên điện thoại trong 20 giây là hiểu.",
+          "next": "scope"
+        },
+        {
+          "text": "Hi J-Hope,\nThe export module is terrible. I want to rewrite it from scratch. Thoughts?\nBest regards",
+          "score": 12,
+          "explain_vi": "Viết lại từ đầu là phương án rủi ro nhất, và email thiếu số liệu lẫn đề xuất cụ thể. Bank đã duyệt cách làm từng phần.",
+          "better": "Hi J-Hope,\nProblem: the export module causes 40% of our bugs. Proposal: 20% of each sprint for six weeks. Ask: your sign-off by Friday.\nBest regards",
+          "next": "scope"
+        },
+        {
+          "text": "Hi J-Hope,\nRFC: Rewrite Forever, Carefully. Details later.\nBest regards",
+          "score": 2,
+          "explain_vi": "Chơi chữ hay đấy, nhưng \"details later\" chính là lý do module này thành nợ kỹ thuật. 😅",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "npcLine": "Love it, short and sweet. 👌 Problem: Jungkook already replied-all: \"While we're at it, can we move everything to microservices?\" He added three rocket emojis. 🚀🚀🚀 How do we handle that?\nJ-Hope",
+      "npcLine_vi": "Thích lắm, ngắn và gọn. 👌 Vấn đề là: Jungkook đã trả lời tất cả: \"Nhân tiện, mình chuyển hết sang microservices luôn được không?\" Cậu ấy thêm ba biểu tượng tên lửa. 🚀🚀🚀 Mình xử lý sao đây?\nJ-Hope",
+      "guide_vi": "Out of scope = nằm ngoài phạm vi. Một RFC tốt nói rõ cái gì KHÔNG làm. Ghi nhận ý tưởng hay vào mục \"Future ideas\" để không mất, nhưng giữ RFC nhỏ.",
+      "choices": [
+        {
+          "text": "Hi J-Hope,\nGood idea for later, but microservices are out of scope for this RFC. I'll add a \"Future ideas\" section, so Jungkook's idea isn't lost. Keeping this RFC small means we can actually finish it.\nBest regards",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nói rõ ngoài phạm vi, nhưng tôn trọng ý tưởng bằng cách ghi lại. Jungkook vẫn giữ được ba quả tên lửa.",
+          "next": "questions"
+        },
+        {
+          "text": "Hi J-Hope,\nCould I talk to Jungkook first? I'd like to understand what problem he wants microservices to solve. Then we can decide if it belongs in this RFC.\nBest regards",
+          "score": 22,
+          "explain_vi": "Hỏi vấn đề thật đằng sau đề xuất trước khi gật hay lắc. Rất chín chắn.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Hi J-Hope,\nSure, let's add microservices too.\nBest regards",
+          "score": 8,
+          "explain_vi": "RFC sáu tuần vừa thành dự án sáu tháng. Đó là scope creep ngay trong chính đề xuất của bạn.",
+          "better": "Hi J-Hope,\nGood idea for later, but microservices are out of scope for this RFC.\nBest regards",
+          "next": "questions"
+        }
+      ]
+    },
+    {
+      "id": "jungkook",
+      "npcLine": "Smart move. Jungkook says the real problem is that big exports slow down the whole app. Microservices were just his first idea after his fourth coffee. ☕ So, in or out?\nJ-Hope",
+      "npcLine_vi": "Nước đi khôn ngoan. Jungkook nói vấn đề thật là các bản export lớn làm chậm cả ứng dụng. Microservices chỉ là ý tưởng đầu tiên sau ly cà phê thứ tư của cậu ấy. ☕ Vậy, trong hay ngoài phạm vi?\nJ-Hope",
+      "guide_vi": "Tách vấn đề thật (export làm chậm app) khỏi giải pháp lớn (microservices): đưa phần nhỏ, cần thiết vào phạm vi; phần lớn để sau.",
+      "choices": [
+        {
+          "text": "Hi J-Hope,\nThen slow exports are in scope: moving them to a background job is part of step two. Full microservices are out of scope for now. I'll list them under \"Future ideas\".\nBest regards",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Giải quyết đúng vấn đề thật bằng bước nhỏ, còn ý tưởng lớn được ghi lại cho sau. Ai cũng hài lòng.",
+          "next": "questions"
+        },
+        {
+          "text": "Hi J-Hope,\nIn, I guess. Everything is connected.\nBest regards",
+          "score": 10,
+          "explain_vi": "\"Mọi thứ liên quan nhau\" là lý do RFC nào cũng phình to. Hãy vạch ranh giới rõ.",
+          "better": "Hi J-Hope,\nSlow exports are in scope, but full microservices are out of scope for now.\nBest regards",
+          "next": "questions"
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "npcLine": "Ripper. Last thing: a good RFC is honest about what we don't know yet. Any open questions you want the team to comment on? That's the \"request for comments\" part, mate. It's literally in the name.\nJ-Hope",
+      "npcLine_vi": "Tuyệt vời. Việc cuối: một RFC tốt phải thành thật về những gì mình chưa biết. Bạn có câu hỏi mở nào muốn team góp ý không? Đó chính là phần \"request for comments\" đấy. Nó nằm ngay trong tên.\nJ-Hope",
+      "guide_vi": "Open question = câu hỏi còn bỏ ngỏ, chưa có câu trả lời. Liệt kê ngắn, đánh số, và đặt hạn góp ý.",
+      "choices": [
+        {
+          "text": "Hi J-Hope,\nTwo open questions:\n1. Do we keep the old export API for one release, or remove it straight away?\n2. Who reviews the database changes, Daniel or Jungkook?\nComments welcome until Thursday.\nBest regards",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Câu hỏi cụ thể, đánh số, có hạn góp ý. Team biết chính xác cần bình luận về điều gì.",
+          "next": "rollback"
+        },
+        {
+          "text": "Hi J-Hope,\nNo open questions. The plan is perfect.\nBest regards",
+          "score": 10,
+          "explain_vi": "Không kế hoạch nào hoàn hảo. Một RFC không có câu hỏi mở thường nghĩa là chưa nghĩ đủ kỹ.",
+          "better": "Hi J-Hope,\nTwo open questions: do we keep the old export API for one release, and who reviews the database changes?\nBest regards",
+          "next": "rollback"
+        },
+        {
+          "text": "Hi J-Hope,\nOpen question: who ate my bánh mì from the fridge?\nBest regards",
+          "score": 2,
+          "explain_vi": "Câu hỏi rất quan trọng, nhưng nên hỏi trong kênh #office. Ổ bánh mì xứng đáng có RFC riêng. 🥖",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "rollback",
+      "npcLine": "Comments are rolling in. 🎉 Daniel has one: \"What's the rollback plan if step one breaks exports for Mara's managers?\" He wrote it in capital letters. He's still recovering from the outage.\nJ-Hope",
+      "npcLine_vi": "Góp ý đang đổ về. 🎉 Daniel có một câu: \"Kế hoạch quay lui là gì nếu bước một làm hỏng export của các quản lý bên Mara?\" Anh ấy viết toàn chữ in hoa. Anh ấy vẫn đang hồi phục sau vụ sự cố.\nJ-Hope",
+      "guide_vi": "Trả lời góp ý về rủi ro: nói cách quay lại nhanh (feature flag, rollback) và cách kiểm tra trước.",
+      "choices": [
+        {
+          "text": "Hi J-Hope,\nEvery step goes behind a feature flag. If exports break, we turn the flag off and the old code runs again in under a minute. I'll test the switch on staging before each release.\nBest regards",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Có đường lui nhanh, có thời gian cụ thể, có bước kiểm tra trước. Daniel chuyển về chữ thường.",
+          "next": "end"
+        },
+        {
+          "text": "Hi J-Hope,\nWe can always revert the commit if something goes wrong.\nBest regards",
+          "score": 12,
+          "explain_vi": "Revert là một cách, nhưng chậm hơn và cần deploy lại. Feature flag tắt được trong vài giây.",
+          "better": "Hi J-Hope,\nEvery step goes behind a feature flag, so we can switch back to the old code in under a minute.\nBest regards",
+          "next": "end"
+        },
+        {
+          "text": "Hi J-Hope,\nIt won't break. I'm careful.\nBest regards",
+          "score": 3,
+          "explain_vi": "Câu nổi tiếng ngay trước mọi sự cố. Daniel vừa thêm ba dấu chấm than.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Mate, that's a proper RFC. Problem, plan, scope, open questions, rollback. I'm giving it my sign-off. Bank replied with one word: \"Good.\" He doesn't do two words. 🏆\nCheers,\nJ-Hope",
+      "npcLine_vi": "Bạn ơi, đó mới là RFC chuẩn. Vấn đề, kế hoạch, phạm vi, câu hỏi mở, kế hoạch quay lui. Mình phê duyệt. Anh Bank trả lời đúng một chữ: \"Good.\" Anh ấy không dùng hai chữ. 🏆\nThân,\nJ-Hope",
+      "guide_vi": "Một RFC ngắn: vấn đề → đề xuất → phạm vi (cái gì không làm) → câu hỏi mở → kế hoạch quay lui → xin phê duyệt.",
+      "end": true
+    }
+  ]
+}

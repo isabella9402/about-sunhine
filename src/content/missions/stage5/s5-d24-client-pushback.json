@@ -1,0 +1,94 @@
+{
+  "id": "s5-d24-client-pushback",
+  "stage": 5,
+  "day": 24,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Quick one: why is my feature waiting?",
+  "title": "Reassure the client about tech debt",
+  "title_vi": "Trấn an khách hàng về nợ kỹ thuật",
+  "npc": "mara",
+  "location": "meeting_room",
+  "requires": [
+    "s5-d24-tech-debt"
+  ],
+  "vocab": [
+    "reassure",
+    "slip",
+    "in-the-long-run"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nQuick one. The sprint plan says \"tech debt: 20%\". My boss read it as \"the team will spend a fifth of my money on tidying up\". He's printed it. He's circled it. Twice.\nWill Scheduled Reports v2 slip?\nCheers,\nMara",
+      "npcLine_vi": "Chào bạn,\nHỏi nhanh. Kế hoạch sprint ghi \"nợ kỹ thuật: 20%\". Sếp tôi hiểu là \"team sẽ dùng một phần năm tiền của tôi để dọn dẹp\". Anh ấy đã in ra. Khoanh tròn. Hai lần.\nScheduled Reports bản 2 có bị trễ không?\nThân,\nMara",
+      "guide_vi": "Slip = (ngày giao) bị trễ, bị lùi. Reassure = trấn an. Trả lời khách: trả lời thẳng câu hỏi trước (có trễ không?), rồi mới giải thích lợi ích cho chính khách hàng, không dùng thuật ngữ.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nThanks for asking directly. v2 won't slip: the date stays the same. The 20% fixes the module that caused this week's outage, so your reports become faster and more reliable in the long run.\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Trả lời thẳng câu hỏi (không trễ) rồi nói lợi ích cho khách hàng. Không một chữ thuật ngữ nào.",
+          "next": "concrete"
+        },
+        {
+          "text": "Hi Mara,\nDon't worry, it's a technical thing. Trust us.\nBest regards",
+          "score": 12,
+          "explain_vi": "\"Tin chúng tôi đi\" chưa trả lời câu hỏi có trễ hay không. Sếp của Mara sẽ khoanh tròn câu này nữa.",
+          "better": "Hi Mara,\nv2 won't slip: the date stays the same. The 20% makes your reports faster and more reliable in the long run.\nBest regards",
+          "next": "concrete"
+        },
+        {
+          "text": "Hi Mara,\nTell your boss that tidying up is good for the soul.\nBest regards",
+          "score": 2,
+          "explain_vi": "Marie Kondo sẽ đồng ý. Sếp của Mara thì không. 🧹",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "concrete",
+      "npcLine": "Hi,\nThat's reassuring, thank you. But my boss will ask one more thing: \"What do we get?\" He always says \"we\" as if it were in bold. Can I give him something concrete?\nMara",
+      "npcLine_vi": "Chào bạn,\nNghe vậy yên tâm hơn, cảm ơn bạn. Nhưng sếp tôi sẽ hỏi thêm một câu: \"Chúng ta được gì?\" Anh ấy luôn nói chữ \"chúng ta\" như được in đậm. Tôi có thể đưa anh ấy điều gì cụ thể không?\nMara",
+      "guide_vi": "Khách cần lợi ích cụ thể mà họ cảm nhận được: ít lỗi hơn, nhanh hơn, tính năng mới ra nhanh hơn.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nOf course. Two concrete things: exports will stop timing out on Monday mornings, and new report types will take about half the time to build. I'll share the numbers at the sprint review.\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Hai lợi ích cụ thể mà khách thấy được, và hứa đưa số liệu ở buổi sprint review.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nI could join your call with him for ten minutes and explain it with one slide: fewer bugs, faster exports, same date.\nBest regards",
+          "score": 22,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Đề nghị gặp trực tiếp người ra quyết định với một slide đơn giản. Rất chủ động.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nBetter code quality.\nBest regards",
+          "score": 10,
+          "explain_vi": "\"Chất lượng code tốt hơn\" là lợi ích của team, không phải của khách. Hãy nói điều khách cảm nhận được.",
+          "better": "Hi Mara,\nExports will stop timing out, and new report types will take about half the time to build.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nPerfect. \"Same date, fewer bugs, faster exports.\" My boss has uncircled it. Then he circled \"faster\". That's progress.\nCheers,\nMara",
+      "npcLine_vi": "Chào bạn,\nHoàn hảo. \"Cùng ngày giao, ít lỗi hơn, export nhanh hơn.\" Sếp tôi đã bỏ khoanh tròn. Rồi anh ấy khoanh chữ \"nhanh hơn\". Thế là tiến bộ rồi.\nThân,\nMara",
+      "end": true
+    }
+  ]
+}

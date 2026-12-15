@@ -1,0 +1,196 @@
+{
+  "id": "s5-d21-capacity",
+  "stage": 5,
+  "day": 21,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Capacity estimate for the report workers",
+  "title": "Estimate capacity and cost",
+  "title_vi": "Ước tính năng lực hệ thống và chi phí",
+  "npc": "daniel",
+  "location": "open_space",
+  "requires": [
+    "s5-d21-design-review"
+  ],
+  "vocab": [
+    "headroom",
+    "back-of-the-envelope",
+    "over-provision",
+    "order-of-magnitude"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nAs promised: I need the capacity estimate before Bank sees the design. Numbers, not feelings.\nKnown facts: 5,000 reports an hour at peak. One worker makes about 600 reports an hour. One worker costs about $90 a month.\nHow many workers do we need?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nNhư đã hứa: tôi cần bản ước tính năng lực trước khi Bank xem thiết kế. Con số, không phải cảm giác.\nDữ kiện: 5.000 báo cáo mỗi giờ lúc cao điểm. Một worker làm được khoảng 600 báo cáo mỗi giờ. Một worker tốn khoảng 90 đô mỗi tháng.\nChúng ta cần bao nhiêu worker?\nDaniel",
+      "guide_vi": "Back-of-the-envelope estimate = ước tính nhanh, sơ bộ. Headroom = khoảng dư phòng khi lưu lượng vượt dự kiến (thường 20–30%). Trình bày: phép tính → khoảng dư → chi phí.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nA quick back-of-the-envelope estimate: 5,000 / 600 is about 9 workers at peak. With 30% headroom, we need 12. That's about $1,080 a month.\nDoes that match your numbers?\nBest regards",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Phép tính nhanh, có headroom (khoảng dư) và ra số tiền cụ thể, rồi hỏi lại để kiểm chứng. Daniel thích con số hơn thích người.",
+          "next": "twist"
+        },
+        {
+          "text": "Hi Daniel,\nBefore I estimate: is 5,000 an hour the peak today, or after the rollout to all 40 branches? It changes the answer by ten times.\nBest regards",
+          "score": 22,
+          "explain_vi": "Hỏi lại giả định quan trọng nhất trước khi tính. Sai giả định thì phép tính đúng cũng vô ích.",
+          "next": "clarify"
+        },
+        {
+          "text": "Hi Daniel,\nMaybe 50 workers, to be safe?\nBest regards",
+          "score": 8,
+          "explain_vi": "\"Cho chắc\" mà không có phép tính là cách nhanh nhất để đốt tiền. Hãy tính từ dữ kiện.",
+          "better": "Hi Daniel,\n5,000 / 600 is about 9 workers. With 30% headroom, we need 12.\nBest regards",
+          "next": "overprov"
+        },
+        {
+          "text": "Hi Daniel,\nAs many as possible. Bank is rich.\nBest regards",
+          "score": 2,
+          "explain_vi": "Bank giàu vì Bank không mua \"càng nhiều càng tốt\". Daniel đã chuyển tiếp email này cho Copter. 😬",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "clarify",
+      "npcLine": "Hi,\nGood catch. 5,000 is after the rollout. Today it's about 500. They're Mara's numbers, so add a pinch of salt.\nSo: how many workers?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nBắt lỗi hay đấy. 5.000 là sau khi triển khai. Hiện tại khoảng 500. Đó là số liệu của Mara, nên nghe thôi đừng tin hết.\nVậy: bao nhiêu worker?\nDaniel",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nA quick back-of-the-envelope estimate: 5,000 / 600 is about 9 workers at peak. With 30% headroom, we need 12. That's about $1,080 a month.\nDoes that match your numbers?\nBest regards",
+          "score": 25,
+          "explain_vi": "Phép tính nhanh, có headroom (khoảng dư) và ra số tiền cụ thể, rồi hỏi lại để kiểm chứng. Daniel thích con số hơn thích người.",
+          "next": "twist"
+        },
+        {
+          "text": "Hi Daniel,\nAbout ten, I think.\nBest regards",
+          "score": 10,
+          "explain_vi": "Gần đúng, nhưng không có phép tính và không có khoảng dư thì Daniel không tin được.",
+          "better": "Hi Daniel,\n5,000 / 600 is about 9 workers. With 30% headroom, we need 12.\nBest regards",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "overprov",
+      "npcLine": "Hi,\n50 workers is $4,500 a month. That's not 'safe', that's over-provisioning. Bank would frame the invoice and hang it in my office.\nTry again, with the numbers?\nDaniel",
+      "npcLine_vi": "Chào bạn,\n50 worker là 4.500 đô một tháng. Đó không phải \"cho chắc\", đó là cấp phát dư thừa. Bank sẽ đóng khung hóa đơn và treo trong phòng tôi.\nThử lại, dùng con số nhé?\nDaniel",
+      "guide_vi": "Over-provision = cấp phát tài nguyên dư thừa so với nhu cầu, tức là trả tiền cho máy ngồi chơi.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nA quick back-of-the-envelope estimate: 5,000 / 600 is about 9 workers at peak. With 30% headroom, we need 12. That's about $1,080 a month.\nDoes that match your numbers?\nBest regards",
+          "score": 25,
+          "explain_vi": "Phép tính nhanh, có headroom (khoảng dư) và ra số tiền cụ thể, rồi hỏi lại để kiểm chứng. Daniel thích con số hơn thích người.",
+          "next": "twist"
+        },
+        {
+          "text": "Hi Daniel,\nOkay, 20 then?\nBest regards",
+          "score": 10,
+          "explain_vi": "Vẫn là đoán. Hãy chia lưu lượng cho năng suất một worker rồi cộng khoảng dư.",
+          "better": "Hi Daniel,\n5,000 / 600 is about 9 workers. With 30% headroom, we need 12.\nBest regards",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Hi,\nYour numbers look right. Plot twist: the peak is only Monday, 8 to 10 a.m. The rest of the week, two workers are enough. Paying for 12 all week feels expensive.\nAny ideas?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nSố của bạn có vẻ đúng. Tình tiết bất ngờ: cao điểm chỉ vào thứ Hai, từ 8 đến 10 giờ sáng. Phần còn lại của tuần, hai worker là đủ. Trả tiền cho 12 worker cả tuần thì hơi đắt.\nCó ý tưởng gì không?\nDaniel",
+      "guide_vi": "Tối ưu chi phí: autoscaling (tự tăng giảm số máy theo tải) hoặc dời việc nặng sang giờ thấp điểm. Đưa ra con số so sánh trước và sau.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nLet's use autoscaling: two workers by default, up to 12 on Monday mornings. My rough estimate is $300 to $400 a month instead of $1,080.\nShould I add this to the design doc?\nBest regards",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải pháp cụ thể, có con số so sánh, và hỏi bước tiếp theo. Daniel cười. Trong đầu.",
+          "next": "bank"
+        },
+        {
+          "text": "Hi Daniel,\nCould we create the scheduled reports at night instead? Managers get them at 7 a.m., and we need far fewer workers at peak.\nBest regards",
+          "score": 22,
+          "explain_vi": "Một hướng khác rất thông minh: dời việc nặng sang ban đêm, giờ thấp điểm.",
+          "next": "night"
+        },
+        {
+          "text": "Hi Daniel,\nLet's just keep 12. It's easier.\nBest regards",
+          "score": 8,
+          "explain_vi": "Dễ hơn, nhưng đắt gấp ba. Bank sẽ hỏi vì sao.",
+          "better": "Hi Daniel,\nLet's use autoscaling: two workers by default, up to 12 on Monday mornings.\nBest regards",
+          "next": "bank"
+        },
+        {
+          "text": "Hi Daniel,\nLet's turn the workers off on Mondays. No workers, no cost.\nBest regards",
+          "score": 2,
+          "explain_vi": "Không worker, không chi phí, và không báo cáo. Mara sẽ gọi điện. Nhiều lần.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "npcLine": "Hi,\nNice idea. Mara loved it: 'Reports with breakfast!' But some managers will still click 'Export now' on Monday at 9. So we still need some autoscaling. Agreed?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nÝ hay. Mara rất thích: \"Báo cáo kèm bữa sáng!\" Nhưng một số quản lý vẫn sẽ bấm \"Xuất ngay\" lúc 9 giờ sáng thứ Hai. Nên vẫn cần tự động tăng giảm máy một chút. Đồng ý chứ?\nDaniel",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nAgreed. Night runs for scheduled reports, and autoscaling from two to eight workers for 'Export now'. I'll update the estimate and the design doc today.\nBest regards",
+          "score": 25,
+          "explain_vi": "Kết hợp cả hai ý, có con số, và hứa cập nhật tài liệu. Đó là cách chốt một cuộc thảo luận kỹ thuật.",
+          "next": "bank"
+        },
+        {
+          "text": "Hi Daniel,\nFine.\nBest regards",
+          "score": 10,
+          "explain_vi": "Đồng ý nhưng chưa chốt con số hay việc cần làm.",
+          "better": "Hi Daniel,\nAgreed. Night runs plus autoscaling for 'Export now'. I'll update the estimate today.\nBest regards",
+          "next": "bank"
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "npcLine": "Hi,\nGood. One more thing: Bank wants one sentence about the cost for the investors. He said, and I quote, 'no Greek letters'.\nHow would you explain it?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nTốt. Còn một việc: Bank muốn một câu về chi phí để nói với nhà đầu tư. Anh ấy nói, nguyên văn, \"không chữ cái Hy Lạp\".\nBạn sẽ giải thích thế nào?\nDaniel",
+      "guide_vi": "Giải thích chi phí cho CEO: một câu, không thuật ngữ, nói số tiền và điều gì làm nó thay đổi.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nHere's one: 'The new reports cost about $350 a month, and the cost only grows when our customers use them more.'\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Một câu, có con số, không thuật ngữ, và nghe như một tin tốt cho nhà đầu tư. Hoàn hảo.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Daniel,\nIt's elastic compute with autoscaling, so the cost is variable.\nBest regards",
+          "score": 10,
+          "explain_vi": "Đúng về kỹ thuật, nhưng đó chính là \"chữ cái Hy Lạp\" mà Bank sợ.",
+          "better": "Hi Daniel,\n'The reports cost about $350 a month, and it only grows when customers use them more.'\nBest regards",
+          "next": "end"
+        },
+        {
+          "text": "Hi Daniel,\nTell him it's cheaper than his cookies.\nBest regards",
+          "score": 3,
+          "explain_vi": "Không ai được phép biết về hộp bánh quy. Daniel giả vờ chưa đọc email này.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nCopter read your sentence to Bank. Bank said 'good' and ate a cookie. That's a yes. That's the biggest yes.\nYour estimate is an order of magnitude better than my first guess. My first guess was 'a lot'.\nDaniel",
+      "npcLine_vi": "Chào bạn,\nCopter đã đọc câu của bạn cho Bank. Bank nói \"tốt\" và ăn một cái bánh quy. Nghĩa là đồng ý. Đồng ý ở mức cao nhất.\nƯớc tính của bạn tốt hơn dự đoán đầu tiên của tôi cả chục lần. Dự đoán đầu tiên của tôi là \"nhiều\".\nDaniel",
+      "guide_vi": "Order of magnitude = một bậc độ lớn, tức khoảng gấp mười lần.",
+      "end": true
+    }
+  ]
+}

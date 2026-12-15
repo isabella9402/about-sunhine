@@ -1,0 +1,142 @@
+{
+  "id": "s5-d21-coffee",
+  "stage": 5,
+  "day": 21,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Coffee with Copter",
+  "title_vi": "Cà phê với Copter",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [
+    "s5-d21-design-review"
+  ],
+  "vocab": [
+    "off-the-record",
+    "work-life-balance",
+    "unwind"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hello. P'Bank gave me a coffee voucher and said: 'Take the new Senior Developer for coffee and ask how the design review went.' I can't lie: he wants a report. Off the record, of course. Nothing is off the record with P'Bank. How did it go?",
+      "npcLine_vi": "Xin chào. P'Bank đưa mình một phiếu cà phê và nói: \"Mời Senior Developer mới đi cà phê và hỏi buổi review thiết kế thế nào.\" Mình không biết nói dối: anh ấy muốn một bản báo cáo. Nói riêng thôi, tất nhiên. Mà với P'Bank thì chẳng có gì là chuyện riêng cả. Buổi review thế nào?",
+      "guide_vi": "Off the record = nói riêng, không chính thức. Với Copter, cứ thành thật, ngắn gọn và tích cực.",
+      "choices": [
+        {
+          "text": "Thanks, Copter! It went well. Daniel uncrossed both arms. We just need a cost estimate before P'Bank sees it.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Ngắn gọn, thành thật, và nói luôn bước tiếp theo. Copter ghi lại nguyên văn cho P'Bank.",
+          "next": "balance"
+        },
+        {
+          "text": "Wait, is this an interview?",
+          "score": 8,
+          "explain_vi": "Copter không biết nói dối nên sẽ trả lời \"một chút\". Cứ trả lời thật lòng thôi.",
+          "better": "It went well, thanks! We just need a cost estimate before P'Bank sees it.",
+          "next": "balance"
+        },
+        {
+          "text": "Coffee with you? Is this a date, Copter? 😉",
+          "score": 0,
+          "explain_vi": "Ồ... Bạn vừa hỏi trợ lý riêng của CEO có phải đang \"hẹn hò\" không. Ngay cạnh phòng CEO. 😅",
+          "next": "flirt"
+        },
+        {
+          "text": "Tell him it was perfect, and I deserve a raise.",
+          "score": 3,
+          "explain_vi": "Copter không biết nói dối. Copter sẽ báo cáo nguyên văn cả câu này. Kể cả phần tăng lương. 😬",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "flirt",
+      "npcLine": "A date? Oh, no. I can't lie: someone already brings me coffee every morning. He sits in that office. He also eats my cookies. Every single... I mean, every day. ...Anyway! The design review?",
+      "npcLine_vi": "Hẹn hò ư? Ồ, không. Mình không biết nói dối: đã có người mang cà phê cho mình mỗi sáng rồi. Anh ấy ngồi trong văn phòng kia. Anh ấy còn ăn hết bánh quy của mình. Mỗi... ý mình là, mỗi ngày. ...Mà thôi! Buổi review thiết kế?",
+      "guide_vi": "Copter vừa thành thật quá mức. Quay lại chuyện công việc thôi!",
+      "choices": [
+        {
+          "text": "Sorry! It went well. We just need a cost estimate before P'Bank sees it.",
+          "score": 20,
+          "explain_vi": "Quay lại đúng trọng tâm. Copter coi như chưa có chuyện gì. Nhưng đã ghi lại. Hai lần.",
+          "next": "balance"
+        },
+        {
+          "text": "Sorry! It was okay, I guess.",
+          "score": 8,
+          "explain_vi": "Mơ hồ quá. P'Bank sẽ hỏi \"okay là sao\". Hãy nói cụ thể.",
+          "better": "It went well. We just need a cost estimate before P'Bank sees it.",
+          "next": "balance"
+        }
+      ]
+    },
+    {
+      "id": "balance",
+      "npcLine": "Good. I'll tell him 'well'. He'll ask 'how well'. Now a second question, and this one is mine: you stayed until 10 p.m. three times this week. The security guard told me. He can't lie either. How do you unwind?",
+      "npcLine_vi": "Tốt. Mình sẽ báo \"tốt\". Anh ấy sẽ hỏi \"tốt cỡ nào\". Giờ câu hỏi thứ hai, câu này là của mình: tuần này bạn ở lại đến 10 giờ tối ba lần. Bác bảo vệ kể với mình. Bác ấy cũng không biết nói dối. Bạn thư giãn bằng cách nào?",
+      "guide_vi": "Unwind = thư giãn sau giờ làm. Work-life balance = cân bằng công việc và cuộc sống. Thành thật thừa nhận và đưa ra kế hoạch cụ thể.",
+      "choices": [
+        {
+          "text": "Honestly, not well. This week I'll leave at six and play badminton on Thursday. Being a Senior doesn't mean sleeping at the office.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thành thật, có kế hoạch cụ thể. Copter gật đầu như một bác sĩ hài lòng.",
+          "next": "end"
+        },
+        {
+          "text": "Fair point. I've been rushing the design. Could you help me block some focus time in my calendar, so I can leave on time?",
+          "score": 22,
+          "explain_vi": "Nhờ đúng người giúp đúng việc: Copter là bậc thầy về lịch. Một cách chăm sóc bản thân rất thực tế.",
+          "next": "calendar"
+        },
+        {
+          "text": "I don't. Sleep is for juniors.",
+          "score": 8,
+          "explain_vi": "Câu này nghe ngầu được ba ngày. Đến ngày thứ tư thì code bắt đầu có bug.",
+          "better": "Honestly, not well. This week I'll leave at six and play badminton on Thursday.",
+          "next": "end"
+        },
+        {
+          "text": "I'll just move into the office. It has free coffee.",
+          "score": 2,
+          "explain_vi": "Copter đã kiểm tra: hợp đồng thuê văn phòng không cho phép. Mình kiểm tra hai lần rồi.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "npcLine": "I can do that. I've blocked your Fridays after 4 p.m. I called it 'Deep thinking'. P'Bank has the same block. He uses it for a nap. Will you use yours properly?",
+      "npcLine_vi": "Mình làm được. Mình đã chặn lịch chiều thứ Sáu sau 4 giờ của bạn. Mình đặt tên là \"Suy nghĩ sâu\". P'Bank cũng có khung giờ y hệt. Anh ấy dùng nó để ngủ trưa. Bạn sẽ dùng của bạn đúng cách chứ?",
+      "choices": [
+        {
+          "text": "I will. Thanks, Copter! I'll finish the important work by four and actually go home.",
+          "score": 25,
+          "explain_vi": "Cảm ơn và cam kết rõ ràng. Copter sẽ kiểm tra. Hai lần.",
+          "next": "end"
+        },
+        {
+          "text": "Maybe. If nothing breaks.",
+          "score": 10,
+          "explain_vi": "Luôn có thứ gì đó hỏng. Nếu chờ không có gì hỏng thì bạn sẽ không bao giờ về.",
+          "better": "I will. Thanks, Copter! I'll finish by four and actually go home.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good. Work-life balance is important. P'Bank says it every evening at 4:30, on his way out. ...I'll write in my report: 'Went well, and going home at six.' Both true. I checked.",
+      "npcLine_vi": "Tốt. Cân bằng công việc và cuộc sống rất quan trọng. P'Bank nói câu đó mỗi chiều lúc 4 rưỡi, trên đường ra về. ...Mình sẽ ghi vào báo cáo: \"Buổi review tốt, và sẽ về nhà lúc sáu giờ.\" Cả hai đều đúng. Mình đã kiểm tra.",
+      "end": true
+    }
+  ]
+}

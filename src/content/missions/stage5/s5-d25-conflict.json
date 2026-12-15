@@ -1,0 +1,198 @@
+{
+  "id": "s5-d25-conflict",
+  "stage": 5,
+  "day": 25,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Mediate between Jimin and V",
+  "title_vi": "Hòa giải giữa Jimin và V",
+  "npc": "jimin",
+  "location": "open_space",
+  "vocab": [
+    "mediate",
+    "common-ground",
+    "de-escalate",
+    "good-faith"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Thanks for doing this. I'll be quick. V logged the date bug as \"merged without review by Jimin\". In the public channel. With my name. And eleven emojis. 😤 I did ask for a review! Nobody answered for two days.",
+      "npcLine_vi": "Cảm ơn bạn đã đứng ra. Mình nói nhanh thôi. V ghi bug ngày tháng là \"Jimin merge mà không review\". Trong kênh chung. Có tên mình. Và mười một cái emoji. 😤 Mình có xin review mà! Hai ngày không ai trả lời.",
+      "guide_vi": "Mediate = hòa giải. Người hòa giải không chọn phe: lắng nghe từng người, công nhận cảm xúc, rồi đưa câu chuyện về sự kiện, không phải con người.",
+      "choices": [
+        {
+          "text": "Thanks, Jimin. That sounds frustrating, and I want to hear V's side too before we decide anything. V, can you tell us what happened from your side?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Công nhận cảm xúc của Jimin mà không đồng ý hay phản bác, rồi mời V nói. Đúng vai người hòa giải.",
+          "next": "v"
+        },
+        {
+          "text": "Before we talk about who, let's agree on what happened. Can we look at the timeline together? When was the PR opened, and when was it merged?",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đưa câu chuyện về dữ kiện và mốc thời gian. Một cách hạ nhiệt rất hiệu quả.",
+          "next": "facts"
+        },
+        {
+          "text": "Jimin, you shouldn't merge without a review. Rules are rules.",
+          "score": 8,
+          "rep": {
+            "team": -1
+          },
+          "explain_vi": "Bạn vừa chọn phe trước khi nghe đủ hai bên. Jimin khoanh tay lại.",
+          "better": "That sounds frustrating, and I want to hear V's side too before we decide anything.",
+          "next": "v"
+        },
+        {
+          "text": "Honestly, I'm on your side. V is always like this.",
+          "score": 2,
+          "explain_vi": "V đang đứng ngay sau lưng bạn. Với một cái mũ nồi và vẻ mặt rất buồn. 🎨",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "v",
+      "npcLine": "V crosses his arms. \"I'm not trying to blame anyone. But the bug hit Mara's managers on Monday. QA tested the old version, because nobody told me the PR changed. I found out from a client.\" Jimin: \"Well, maybe if...\" It's heating up.",
+      "npcLine_vi": "V khoanh tay. \"Mình không cố đổ lỗi cho ai. Nhưng bug đó ảnh hưởng tới các quản lý bên Mara hôm thứ Hai. QA test bản cũ, vì không ai báo mình là PR đã thay đổi. Mình biết chuyện từ khách hàng.\" Jimin: \"Thì, nếu mà...\" Không khí đang nóng lên.",
+      "guide_vi": "De-escalate = hạ nhiệt. Tạm dừng, tóm tắt lại điều hai bên nói, và chỉ ra rằng cả hai đều có ý tốt (in good faith).",
+      "choices": [
+        {
+          "text": "Let's pause for a second. You both acted in good faith. Jimin waited two days for a review, and V wasn't told about the change. Those are process problems, not people problems.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Hạ nhiệt bằng cách tóm tắt công bằng cả hai phía, và chuyển trọng tâm từ con người sang quy trình.",
+          "next": "common"
+        },
+        {
+          "text": "Both of you, calm down, please.",
+          "score": 10,
+          "explain_vi": "\"Bình tĩnh đi\" hiếm khi làm ai bình tĩnh. Hãy tóm tắt lại điều mỗi người nói.",
+          "better": "Let's pause. Jimin waited two days for a review, and V wasn't told about the change. Those are process problems.",
+          "next": "common"
+        },
+        {
+          "text": "Let's settle it with rock, paper, scissors.",
+          "score": 2,
+          "explain_vi": "Nhanh thật đấy. Nhưng người thua sẽ giận thêm một tuần nữa. ✂️",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "npcLine": "Jimin: \"Opened Tuesday, 9 a.m. I pinged the channel twice. Merged Thursday, 6 p.m., because Mara's demo was Friday.\" V, from his desk: \"And nobody told QA it changed.\"",
+      "npcLine_vi": "Jimin: \"Mở PR sáng thứ Ba, 9 giờ. Mình nhắc trong kênh hai lần. Merge chiều thứ Năm, 6 giờ, vì demo của Mara là thứ Sáu.\" V, từ bàn của mình: \"Và không ai báo QA là nó đã thay đổi.\"",
+      "guide_vi": "Common ground = điểm chung. Tóm tắt dữ kiện, rồi hỏi hai bên có đồng ý với bản tóm tắt đó không.",
+      "choices": [
+        {
+          "text": "So the PR waited two days, and QA wasn't told. That's two gaps in our process, not one person's fault. Can we agree on that much?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Tóm tắt dữ kiện, gọi tên vấn đề là lỗ hổng quy trình, rồi hỏi để tìm điểm chung.",
+          "next": "common"
+        },
+        {
+          "text": "So it's half Jimin's fault and half V's fault.",
+          "score": 10,
+          "explain_vi": "Chia đôi lỗi vẫn là đổ lỗi, chỉ là công bằng hơn. Hãy nói về quy trình.",
+          "better": "So the PR waited two days, and QA wasn't told. That's two gaps in our process, not one person's fault.",
+          "next": "common"
+        }
+      ]
+    },
+    {
+      "id": "common",
+      "npcLine": "Jimin: \"...Okay. Fair. It's a process thing.\" V: \"Same. And sorry about the ticket title. Eleven emojis was a lot.\" Then Jimin's laptop pings. J-Hope: \"Bank wants a name for Monday's incident report. Who merged it?\" They both look at you.",
+      "npcLine_vi": "Jimin: \"...Ừ. Công bằng. Là chuyện quy trình.\" V: \"Mình cũng vậy. Và xin lỗi về tiêu đề ticket. Mười một emoji là hơi nhiều.\" Rồi laptop của Jimin kêu lên. J-Hope: \"Anh Bank muốn biết tên người chịu trách nhiệm cho báo cáo sự cố hôm thứ Hai. Ai merge?\" Cả hai cùng nhìn bạn.",
+      "guide_vi": "Vừa tìm được điểm chung thì áp lực từ trên xuống. Bảo vệ tinh thần blameless: báo cáo nguyên nhân và cách khắc phục, không nêu tên để đổ lỗi.",
+      "choices": [
+        {
+          "text": "I'll tell J-Hope the cause was a review gap and a missing QA handoff, and we're fixing the process today. Our postmortems are blameless. Names don't fix bugs.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Đứng ra che chắn cho team, báo cáo nguyên nhân thật và cách sửa. Jimin và V cùng thở ra một lúc.",
+          "next": "fix"
+        },
+        {
+          "text": "Let's answer together. Jimin, V, are you both okay with \"review gap plus missing QA notice\", and the fix we agree on today?",
+          "score": 22,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Cùng nhau viết câu trả lời, để cả hai thấy được tôn trọng. Mất thêm vài phút nhưng rất bền vững.",
+          "next": "fix"
+        },
+        {
+          "text": "Jimin merged it, so we have to give his name.",
+          "score": 8,
+          "rep": {
+            "team": -2
+          },
+          "explain_vi": "Mười phút hòa giải vừa tan biến. Báo cáo sự cố cần nguyên nhân và cách sửa, không cần người để trách.",
+          "better": "I'll tell J-Hope the cause was a review gap and a missing QA handoff. Our postmortems are blameless.",
+          "next": "fix"
+        },
+        {
+          "text": "Tell him it was Kevin. Kevin did it. 🐛",
+          "score": 2,
+          "explain_vi": "Kevin là một con bug. Kevin không thể merge. V rất phật lòng thay cho Kevin.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "npcLine": "Jimin: \"Okay. So what do we change, so this doesn't happen again? I never want to wait two days for a review again.\" V: \"And I don't want surprises. Kevin's family is big enough.\"",
+      "npcLine_vi": "Jimin: \"Được. Vậy mình thay đổi gì để chuyện này không lặp lại? Mình không bao giờ muốn chờ review hai ngày nữa.\" V: \"Còn mình không muốn bất ngờ. Gia đình Kevin đông lắm rồi.\"",
+      "guide_vi": "Kết thúc buổi hòa giải bằng hành động cụ thể, thời hạn thử nghiệm, và sự đồng ý của cả hai bên.",
+      "choices": [
+        {
+          "text": "Two changes. Reviews get an answer within one working day, or you come to me. And every PR that changes behaviour gets a \"needs QA\" label. Shall we try it for two sprints?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Hai thay đổi cụ thể, mỗi cái giải quyết đúng nỗi lo của một người, có thời gian thử. Và kết bằng câu hỏi để cả hai đồng ý.",
+          "next": "end"
+        },
+        {
+          "text": "Just talk to each other more.",
+          "score": 10,
+          "explain_vi": "Lời khuyên tốt, nhưng không thay đổi gì trong quy trình. Tuần sau chuyện sẽ lặp lại.",
+          "better": "Reviews get an answer within one working day, and every PR that changes behaviour gets a \"needs QA\" label.",
+          "next": "end"
+        },
+        {
+          "text": "Let's ban merging on Thursdays.",
+          "score": 3,
+          "explain_vi": "Thứ Năm vô tội. Lỗi nằm ở quy trình review và thông báo cho QA.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Jimin: \"Deal.\" V: \"Deal. I'll rename the ticket. No names, two emojis maximum.\" Jimin: \"One.\" V: \"Two.\" ...They're arguing about emojis again. That means they're friends again. ✨",
+      "npcLine_vi": "Jimin: \"Chốt.\" V: \"Chốt. Mình sẽ đổi tên ticket. Không có tên người, tối đa hai emoji.\" Jimin: \"Một.\" V: \"Hai.\" ...Họ lại cãi nhau về emoji. Nghĩa là họ lại là bạn rồi. ✨",
+      "guide_vi": "Hòa giải: lắng nghe hai phía → tóm tắt dữ kiện → tìm điểm chung → bảo vệ tinh thần không đổ lỗi → thống nhất hành động cụ thể.",
+      "end": true
+    }
+  ]
+}

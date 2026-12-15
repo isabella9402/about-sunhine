@@ -1,0 +1,119 @@
+{
+  "id": "s5-d25-standup",
+  "stage": 5,
+  "day": 25,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up: RM's last day",
+  "title_vi": "Stand-up: ngày cuối của RM",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "handover",
+    "loose-ends",
+    "on-the-radar"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, crew! Big Friday: it's RM's last day before he moves to the new Đà Nẵng office 😢, and someone has a performance review at four. 👀 Yesterday, today, blockers. Senior first.",
+      "npcLine_vi": "Chào buổi sáng cả team! Thứ Sáu trọng đại: hôm nay là ngày cuối của RM trước khi anh ấy chuyển ra văn phòng mới ở Đà Nẵng 😢, và có người có buổi đánh giá năng lực lúc 4 giờ. 👀 Hôm qua, hôm nay, vướng mắc. Senior nói trước.",
+      "guide_vi": "Handover = bàn giao công việc. Loose ends = những việc còn dang dở. Khi một đồng nghiệp rời team, hãy chủ động hỏi những việc dang dở để không có gì bị bỏ sót.",
+      "choices": [
+        {
+          "text": "Morning! Yesterday the RFC was signed off. Today I'm doing the handover with RM at ten, so nothing gets lost. No blockers, but I'm offline from four for my review.",
+          "score": 25,
+          "explain_vi": "Đủ ba phần, có giờ cụ thể cho buổi bàn giao, và báo trước lúc mình vắng mặt. Rất chuyên nghiệp.",
+          "next": "rm"
+        },
+        {
+          "text": "Yesterday the RFC was signed off. Today it's the handover with RM. RM, could you list your loose ends now, so we can split them before you go?",
+          "score": 22,
+          "explain_vi": "Hỏi ngay những việc dang dở trong stand-up để cả team cùng chia. Hơi tốn thời gian buổi họp, nhưng rất chủ động.",
+          "next": "rm"
+        },
+        {
+          "text": "Today I'm sad because RM is leaving. That's all.",
+          "score": 8,
+          "explain_vi": "Cảm động, nhưng team không biết bạn làm gì hôm nay. Hãy cập nhật công việc, rồi buồn sau.",
+          "better": "Yesterday the RFC was signed off. Today I'm doing the handover with RM. No blockers.",
+          "next": "rm"
+        },
+        {
+          "text": "Yesterday I wrote an RFC. Today I'm writing my thank-you speech for four o'clock.",
+          "score": 2,
+          "explain_vi": "Tự tin đấy, nhưng Jin chưa quyết định gì cả. Và J-Hope vẫn chờ bản cập nhật thật. 🎤",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "rm",
+      "npcLine": "RM jumps in: \"Three loose ends. The flaky login test, Hana's mentoring plan, and the printer. Nobody take the printer. The printer takes you.\" 😂 So, who takes what?",
+      "npcLine_vi": "RM chen vào: \"Ba việc dang dở. Bài test đăng nhập chập chờn, kế hoạch hướng dẫn Hana, và cái máy in. Đừng ai nhận cái máy in. Cái máy in sẽ nhận bạn.\" 😂 Vậy, ai nhận việc gì?",
+      "guide_vi": "On the radar = nằm trong tầm theo dõi. Nhận rõ phần việc của mình, và đưa việc còn lại vào tầm theo dõi của đúng người, không để việc nào trôi.",
+      "choices": [
+        {
+          "text": "I'll take the flaky test and Hana's mentoring plan. For the printer, let's put it on Suga's radar. Gently. With a coffee.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận việc rõ ràng, chuyển việc còn lại cho đúng người, kèm một chút hài hước. Không việc nào bị bỏ sót.",
+          "next": "clash"
+        },
+        {
+          "text": "Could we decide that at ten, in the handover? Then stand-up stays short.",
+          "score": 20,
+          "explain_vi": "Hợp lý: giữ stand-up ngắn, bàn chi tiết ở buổi bàn giao. Nhưng nhận luôn một hai việc thì team yên tâm hơn.",
+          "next": "clash"
+        },
+        {
+          "text": "I'll take the printer. How hard can it be?",
+          "score": 3,
+          "explain_vi": "RM nhìn bạn với ánh mắt thương cảm. Câu \"khó gì đâu\" là câu cuối cùng của nhiều người trước máy in đó. 🖨️",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "clash",
+      "npcLine": "Sorted. V, your turn. ...V: \"Yesterday I found Kevin's cousin in production. Because someone merged without a review.\" Jimin: \"Because someone's tests didn't catch it.\" ...The room just went very quiet. Over to you?",
+      "npcLine_vi": "Xong. V, đến lượt bạn. ...V: \"Hôm qua mình tìm thấy anh họ của Kevin trên production. Vì có người merge mà không review.\" Jimin: \"Vì có người viết test không bắt được nó.\" ...Cả phòng im phăng phắc. Bạn xử lý nhé?",
+      "guide_vi": "Mâu thuẫn bùng lên giữa stand-up: không phân xử tại chỗ. Ghi nhận, rồi hẹn bàn riêng với đúng người, nhấn mạnh tinh thần không đổ lỗi.",
+      "choices": [
+        {
+          "text": "Sounds like we need to talk about this properly, but not in stand-up. Jimin, V, could we take it offline at eleven, the three of us? No blame, just facts.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Dừng tranh cãi mà không gạt đi: hẹn giờ cụ thể, đúng người, và đặt nguyên tắc \"không đổ lỗi\" ngay từ đầu.",
+          "next": "end"
+        },
+        {
+          "text": "Guys, please, not now.",
+          "score": 10,
+          "explain_vi": "Dừng được cuộc cãi nhau, nhưng không hẹn lúc nào giải quyết. Vấn đề sẽ quay lại, to hơn.",
+          "better": "Let's take it offline at eleven, the three of us. No blame, just facts.",
+          "next": "end"
+        },
+        {
+          "text": "Ooh, drama. Keep going, please. 🍿",
+          "score": 2,
+          "explain_vi": "Bắp rang không có trong ngân sách stand-up. Và đồng đội của bạn đang thật sự khó chịu.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Thirteen minutes, a handover plan and peace talks at eleven. 🕊️ RM, don't cry. ...Okay, everyone cry a little. Then go build things.",
+      "npcLine_vi": "Mười ba phút, một kế hoạch bàn giao và một buổi hòa giải lúc 11 giờ. 🕊️ RM, đừng khóc. ...Thôi được, mọi người khóc một chút. Rồi đi làm thôi.",
+      "end": true
+    }
+  ]
+}

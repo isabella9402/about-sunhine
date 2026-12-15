@@ -1,0 +1,137 @@
+{
+  "id": "s5-d22-onboarding",
+  "stage": 5,
+  "day": 22,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Help Hana become an onboarding buddy",
+  "title_vi": "Giúp Hana làm người đồng hành cho nhân viên mới",
+  "npc": "hana",
+  "location": "open_space",
+  "requires": [
+    "s5-d22-interview"
+  ],
+  "vocab": [
+    "ramp-up",
+    "onboarding-buddy",
+    "tribal-knowledge"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi! I have a question. Actually, I have eleven. 🙋 Jin says Minh might start next month, and I'm his onboarding buddy! I was an intern three months ago. Now I'm teaching someone? What does a buddy even do?",
+      "npcLine_vi": "Chào anh/chị! Em có một câu hỏi. À không, mười một câu. 🙋 Jin nói Minh có thể bắt đầu vào tháng sau, và em là người đồng hành của bạn ấy! Ba tháng trước em còn là thực tập sinh. Giờ em đi hướng dẫn người khác ư? Người đồng hành thì làm gì ạ?",
+      "guide_vi": "Onboarding buddy = người đồng hành hỗ trợ nhân viên mới trong những tuần đầu. Hỏi lại kinh nghiệm của chính người hỏi là một cách hướng dẫn rất hay.",
+      "choices": [
+        {
+          "text": "Congrats, Hana! A buddy is the friendly first contact: you show him around, answer small questions, and have lunch with him in the first week. You don't need to know everything.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải thích rõ vai trò và trấn an Hana. Hana ghi chép nhanh như máy.",
+          "next": "wiki"
+        },
+        {
+          "text": "Great question. What helped you most in your first week? Let's do that for Minh.",
+          "score": 22,
+          "explain_vi": "Để Hana tự rút ra từ kinh nghiệm của mình. Cách hướng dẫn của một mentor giỏi.",
+          "next": "helped"
+        },
+        {
+          "text": "Just send him the wiki link.",
+          "score": 8,
+          "explain_vi": "Wiki là khởi đầu, nhưng người đồng hành cần hơn một đường link.",
+          "better": "A buddy shows him around, answers small questions, and has lunch with him in the first week.",
+          "next": "wiki"
+        },
+        {
+          "text": "Tell him the coffee machine password is 'Suga123'.",
+          "score": 2,
+          "explain_vi": "Máy pha cà phê không có mật khẩu. Nhưng Suga thì có, và Suga vừa đổi nó. 😴",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "helped",
+      "npcLine": "Hmm... RM showing me where everything is. And Jungkook telling me which meeting rooms have broken air con. That's not in any document! 🥵",
+      "npcLine_vi": "Hmm... anh RM chỉ cho em mọi thứ ở đâu. Và anh Jungkook mách em phòng họp nào điều hòa bị hỏng. Cái đó không có trong tài liệu nào cả! 🥵",
+      "guide_vi": "Tribal knowledge = kiến thức truyền miệng, ai cũng biết nhưng không ai ghi lại.",
+      "choices": [
+        {
+          "text": "Exactly. That's tribal knowledge: things everyone knows but nobody wrote down. Let's write a one-page 'unwritten rules' list for Minh.",
+          "score": 25,
+          "explain_vi": "Gọi tên vấn đề và biến nó thành hành động cụ thể. Danh sách \"luật bất thành văn\" là món quà tuyệt vời cho người mới.",
+          "next": "plan"
+        },
+        {
+          "text": "Yes, the air con is terrible.",
+          "score": 10,
+          "explain_vi": "Đúng thật, nhưng bỏ lỡ bài học: những điều này nên được ghi lại cho Minh.",
+          "better": "That's tribal knowledge. Let's write a one-page 'unwritten rules' list for Minh.",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "wiki",
+      "npcLine": "Okay! Question two of eleven: the wiki says the build takes ten minutes. It really takes forty, and it only works after you run a secret script RM wrote. 😰 That's not written anywhere!",
+      "npcLine_vi": "Dạ! Câu hỏi thứ hai trong mười một: wiki ghi build mất mười phút. Thật ra là bốn mươi phút, và chỉ chạy được sau khi chạy một script bí mật anh RM viết. 😰 Cái đó không được ghi ở đâu cả!",
+      "guide_vi": "Tribal knowledge = kiến thức truyền miệng, ai cũng biết nhưng không ai ghi lại.",
+      "choices": [
+        {
+          "text": "That's tribal knowledge: things everyone knows but nobody wrote down. Let's fix the wiki page together, and Minh can update it as he goes.",
+          "score": 25,
+          "explain_vi": "Gọi đúng tên vấn đề và biến người mới thành người cải thiện tài liệu. Ai cũng có lợi.",
+          "next": "plan"
+        },
+        {
+          "text": "That's normal. He'll figure it out.",
+          "score": 10,
+          "explain_vi": "Bình thường không có nghĩa là tốt. Người mới mất cả ngày để \"tự tìm ra\".",
+          "better": "That's tribal knowledge. Let's fix the wiki page together.",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "Okay! Last question, I promise. Question eleven. How fast should he ramp up? Should he ship code in his first week? I shipped a typo to production on day three. 🙈",
+      "npcLine_vi": "Dạ! Câu cuối, em hứa. Câu thứ mười một. Bạn ấy nên làm quen nhanh đến mức nào? Có nên đưa code lên ngay tuần đầu không? Em từng đưa một lỗi chính tả lên production vào ngày thứ ba. 🙈",
+      "guide_vi": "Ramp up = làm quen dần và tăng tốc. Người mới cần thời gian: bắt đầu bằng việc nhỏ, an toàn.",
+      "choices": [
+        {
+          "text": "No pressure in week one. A small, safe ticket is perfect. Most people need a month or two to ramp up. And your typo? Everyone has one.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Kỳ vọng thực tế, việc nhỏ an toàn, và một lời an ủi đúng lúc. Hana thở phào.",
+          "next": "end"
+        },
+        {
+          "text": "He should deploy on day one. Sink or swim.",
+          "score": 10,
+          "explain_vi": "\"Bơi hay chìm\" làm người mới sợ hãi. Hãy bắt đầu bằng việc nhỏ và an toàn.",
+          "better": "No pressure in week one. A small, safe ticket is perfect.",
+          "next": "end"
+        },
+        {
+          "text": "Give him the oldest bug in the backlog. Kevin.",
+          "score": 2,
+          "explain_vi": "Kevin đã đánh bại ba Senior. Đừng giao Kevin cho người mới. 🐛",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Thank you! I made a checklist: wiki, unwritten rules, a small ticket, lunch. And a map of the rooms with broken air con. 🗺️ Okay, that was question eleven. I have a twelfth. ...Tomorrow!",
+      "npcLine_vi": "Cảm ơn anh/chị! Em đã làm danh sách: wiki, luật bất thành văn, một ticket nhỏ, ăn trưa cùng. Và một bản đồ các phòng điều hòa hỏng. 🗺️ Rồi, đó là câu thứ mười một. Em còn câu thứ mười hai. ...Để mai ạ!",
+      "end": true
+    }
+  ]
+}

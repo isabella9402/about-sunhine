@@ -1,0 +1,123 @@
+{
+  "id": "s5-d22-final-round",
+  "stage": 5,
+  "day": 22,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "P'Bank would like to meet the candidate",
+  "title": "The CEO wants a final round",
+  "title_vi": "CEO muốn phỏng vấn vòng cuối",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [
+    "s5-d22-interview"
+  ],
+  "vocab": [
+    "final-round",
+    "shortlist",
+    "debrief"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nP'Bank heard about this morning's interview. He wants a final round with Minh, 'just a chat'. I can't lie: his chats include a logic puzzle about cookies.\nIs Minh on the shortlist? And when could you join?\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nP'Bank nghe nói về buổi phỏng vấn sáng nay. Anh ấy muốn một vòng cuối với Minh, \"chỉ trò chuyện thôi\". Mình không biết nói dối: những cuộc trò chuyện của anh ấy có cả câu đố logic về bánh quy.\nMinh có trong danh sách rút gọn không? Và khi nào bạn tham gia được?\nTrân trọng,\nCopter",
+      "guide_vi": "Shortlist = danh sách rút gọn ứng viên. Debrief = buổi họp tổng kết sau phỏng vấn. Đừng hứa trước khi team quyết định.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nMinh is on the shortlist, pending our debrief at 4 p.m. today. If the debrief is positive, I can join on Thursday at 2.\nBest regards",
+          "score": 25,
+          "explain_vi": "Trả lời đủ hai câu hỏi, nói rõ điều kiện (sau buổi tổng kết), và đưa giờ cụ thể.",
+          "next": "puzzle"
+        },
+        {
+          "text": "Hi Copter,\nWe haven't decided yet. Could we wait until after our debrief at 4 p.m.? I'll confirm the shortlist by 5.\nBest regards",
+          "score": 22,
+          "explain_vi": "Không hứa vội, đưa mốc thời gian rõ ràng. Một cách trả lời cẩn thận khác.",
+          "next": "wait"
+        },
+        {
+          "text": "Hi Copter,\nSure, any time. He's great.\nBest regards",
+          "score": 8,
+          "explain_vi": "Hứa trước khi team họp tổng kết. Và \"lúc nào cũng được\" làm Copter phải hỏi lại.",
+          "better": "Hi Copter,\nMinh is on the shortlist, pending our debrief at 4 p.m. I can join on Thursday at 2.\nBest regards",
+          "next": "puzzle"
+        },
+        {
+          "text": "Hi Copter,\nCan P'Bank skip the cookie puzzle? Nobody has ever solved it.\nBest regards",
+          "score": 3,
+          "explain_vi": "Copter không thể bỏ câu đố. Copter đã thử. Năm 2020. Bạn chưa trả lời câu hỏi nào cả.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "npcLine": "Hi,\nOf course. P'Bank said: 'Debrief first, cookies second.' He has never said 'cookies second' before. I wrote it down.\nOne more question from him: should the final round be technical, or about values?\nCopter",
+      "npcLine_vi": "Chào bạn,\nTất nhiên. P'Bank nói: \"Tổng kết trước, bánh quy sau.\" Anh ấy chưa bao giờ nói \"bánh quy sau\". Mình đã ghi lại.\nAnh ấy hỏi thêm một câu: vòng cuối nên về kỹ thuật, hay về giá trị?\nCopter",
+      "choices": [
+        {
+          "text": "Hi Copter,\nValues, please. We've covered the technical part. P'Bank could ask how Minh handles pressure and mistakes. I'll send him three questions tomorrow.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Chọn rõ, giải thích lý do, và chủ động giúp CEO chuẩn bị. Copter rất thích người làm việc có hệ thống.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nTechnical, so he can ask about Kafka.\nBest regards",
+          "score": 10,
+          "explain_vi": "Phần kỹ thuật đã xong, và công việc không dùng Kafka. Vòng của CEO nên tập trung vào giá trị.",
+          "better": "Hi Copter,\nValues, please. We've covered the technical part.\nBest regards",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nLet P'Bank ask about cookies for an hour.\nBest regards",
+          "score": 2,
+          "explain_vi": "Copter đọc to email này cho P'Bank. P'Bank thấy đó là ý hay. Copter thì không. 😅",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "puzzle",
+      "npcLine": "Hi,\nThursday at 2 is booked, if the debrief is positive. One more question from P'Bank: should the final round be technical, or about values? He says he can do both. He cannot do both.\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐã đặt thứ Năm lúc 2 giờ, nếu buổi tổng kết tích cực. P'Bank hỏi thêm một câu: vòng cuối nên về kỹ thuật, hay về giá trị? Anh ấy nói làm được cả hai. Anh ấy không làm được cả hai.\nCopter",
+      "guide_vi": "Final round = vòng phỏng vấn cuối. Gợi ý cho CEO: tập trung vào giá trị và cách ứng viên xử lý áp lực.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nValues, please. We've covered the technical part. P'Bank could ask how Minh handles pressure and mistakes. I'll send him three questions tomorrow.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Chọn rõ, giải thích lý do, và chủ động giúp CEO chuẩn bị. Copter rất thích người làm việc có hệ thống.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nTechnical, so he can ask about Kafka.\nBest regards",
+          "score": 10,
+          "explain_vi": "Phần kỹ thuật đã xong, và công việc không dùng Kafka. Vòng của CEO nên tập trung vào giá trị.",
+          "better": "Hi Copter,\nValues, please. We've covered the technical part.\nBest regards",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nLet P'Bank ask about cookies for an hour.\nBest regards",
+          "score": 2,
+          "explain_vi": "Copter đọc to email này cho P'Bank. P'Bank thấy đó là ý hay. Copter thì không. 😅",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nP'Bank liked the three-question idea. He asked if he could add a fourth: 'Do you like cookies?' I told him that's not a value. He said it is in this company.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nP'Bank thích ý tưởng ba câu hỏi. Anh ấy hỏi có thể thêm câu thứ tư không: \"Bạn có thích bánh quy không?\" Mình bảo đó không phải là giá trị. Anh ấy nói ở công ty này thì có.\nTrân trọng,\nCopter",
+      "end": true
+    }
+  ]
+}

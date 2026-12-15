@@ -1,0 +1,225 @@
+{
+  "id": "s5-d22-interview",
+  "stage": 5,
+  "day": 22,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Co-interview a candidate",
+  "title_vi": "Cùng phỏng vấn ứng viên",
+  "npc": "jin",
+  "location": "hr",
+  "vocab": [
+    "behavioral-question",
+    "probe",
+    "red-flag",
+    "culture-fit"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Welcome to the other side of the table! 💼 Today you co-interview Minh for the backend role. I do the friendly part, you do the technical part. A tip from HR: hire people who are kind to the receptionist. Minh brought her a bánh mì. So, what's your first question?",
+      "npcLine_vi": "Chào mừng đến phía bên kia bàn phỏng vấn! 💼 Hôm nay bạn cùng phỏng vấn Minh cho vị trí backend. Tôi lo phần thân thiện, bạn lo phần kỹ thuật. Mẹo từ HR: hãy tuyển người tử tế với lễ tân. Minh mang cho cô ấy một ổ bánh mì. Vậy câu hỏi đầu tiên của bạn là gì?",
+      "guide_vi": "Behavioral question = câu hỏi hành vi: hỏi về một tình huống thật đã xảy ra (\"Tell me about a time...\"). Nó cho biết nhiều hơn câu hỏi kiến thức mà Google trả lời được.",
+      "choices": [
+        {
+          "text": "Let's start with a behavioral question: 'Tell me about a time a production bug was your fault. What did you do?' It shows skills and honesty.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Câu hỏi về tình huống thật, kiểm tra cả kỹ năng lẫn sự trung thực. Jin gật đầu, chỉnh lại tóc.",
+          "next": "answer1"
+        },
+        {
+          "text": "Before we start: what does the team need most right now? I want my questions to match the role, not just test trivia.",
+          "score": 22,
+          "explain_vi": "Hỏi team cần gì trước khi chọn câu hỏi. Phỏng vấn có mục tiêu luôn hiệu quả hơn.",
+          "next": "needs"
+        },
+        {
+          "text": "What's the difference between TCP and UDP?",
+          "score": 8,
+          "explain_vi": "Câu hỏi kiến thức thuần túy: ai cũng tra Google được. Nó không cho biết ứng viên làm việc thế nào.",
+          "better": "'Tell me about a time a production bug was your fault. What did you do?'",
+          "next": "trivia"
+        },
+        {
+          "text": "Tabs or spaces? A wrong answer ends the interview.",
+          "score": 2,
+          "explain_vi": "Jin cười. Ứng viên thì không. Có những cuộc chiến không nên mang vào phòng phỏng vấn. 😅",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "needs",
+      "npcLine": "Smart. J-Hope says: someone who can own the report workers and stay calm during incidents. Trivia can be googled. Calm can't. So, your first question?",
+      "npcLine_vi": "Thông minh. J-Hope nói: cần người có thể phụ trách các worker báo cáo và giữ bình tĩnh khi có sự cố. Kiến thức vụn thì tra Google được. Sự bình tĩnh thì không. Vậy câu hỏi đầu tiên của bạn?",
+      "choices": [
+        {
+          "text": "Then: 'Tell me about a time a production bug was your fault. What did you do?' That tests ownership and calm.",
+          "score": 25,
+          "explain_vi": "Câu hỏi khớp đúng điều team cần. Phỏng vấn như một Senior thực thụ.",
+          "next": "answer1"
+        },
+        {
+          "text": "Can you explain what a queue is?",
+          "score": 10,
+          "explain_vi": "Câu hỏi kiến thức, chưa kiểm tra được sự bình tĩnh hay tinh thần trách nhiệm.",
+          "better": "'Tell me about a time a production bug was your fault. What did you do?'",
+          "next": "answer1"
+        }
+      ]
+    },
+    {
+      "id": "trivia",
+      "npcLine": "Minh answers perfectly in ten seconds. Like he read it on a website this morning. Because he did. 😅 So we've learned he can google. Want to try a question about real experience?",
+      "npcLine_vi": "Minh trả lời hoàn hảo trong mười giây. Như thể vừa đọc trên mạng sáng nay. Vì đúng là vậy. 😅 Vậy là ta biết cậu ấy biết dùng Google. Thử một câu hỏi về kinh nghiệm thật nhé?",
+      "choices": [
+        {
+          "text": "Yes. 'Tell me about a time a production bug was your fault. What did you do?'",
+          "score": 25,
+          "explain_vi": "Chuyển sang câu hỏi hành vi. Giờ mới thật sự biết về ứng viên.",
+          "next": "answer1"
+        },
+        {
+          "text": "Okay. 'What's your biggest weakness?'",
+          "score": 10,
+          "explain_vi": "Câu hỏi kinh điển, ai cũng đã chuẩn bị sẵn câu trả lời hoàn hảo. Hãy hỏi về một tình huống thật.",
+          "better": "'Tell me about a time a production bug was your fault. What did you do?'",
+          "next": "answer1"
+        }
+      ]
+    },
+    {
+      "id": "answer1",
+      "npcLine": "Minh says: 'At my last job, I deleted a table on staging. Then we fixed it.' ...That's all. Very short. Jin looks at you. Do you probe deeper or move on?",
+      "npcLine_vi": "Minh nói: \"Ở công ty cũ, em xóa nhầm một bảng trên staging. Rồi bọn em sửa lại.\" ...Hết. Rất ngắn. Jin nhìn bạn. Bạn hỏi sâu thêm hay chuyển câu?",
+      "guide_vi": "Probe = hỏi sâu, thăm dò. Câu trả lời quá ngắn? Hỏi tiếp: phát hiện thế nào, báo cho ai, thay đổi gì sau đó.",
+      "choices": [
+        {
+          "text": "Let's probe a bit. 'Thanks, Minh. How did you notice it, who did you tell, and what did you change afterwards?'",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ba câu hỏi tiếp theo rất đúng: phát hiện, giao tiếp, rút kinh nghiệm. Đó là cách hỏi sâu chuyên nghiệp.",
+          "next": "deeper"
+        },
+        {
+          "text": "I'd ask him to walk us through it: 'What exactly happened, and what was your part in fixing it?'",
+          "score": 22,
+          "explain_vi": "Hỏi cụ thể vai trò của chính ứng viên. \"Bọn em sửa\" khác rất xa \"em sửa\".",
+          "next": "deeper"
+        },
+        {
+          "text": "Great, next question.",
+          "score": 8,
+          "explain_vi": "Bỏ qua cơ hội hiểu ứng viên. Câu trả lời ngắn như vậy chưa nói lên điều gì.",
+          "better": "Let's probe a bit. 'Thanks, Minh. How did you notice it, who did you tell, and what did you change afterwards?'",
+          "next": "shallow"
+        },
+        {
+          "text": "So you're the table killer? Interesting.",
+          "score": 2,
+          "explain_vi": "Minh đỏ mặt. Jin ghi chú: \"người phỏng vấn cần được đào tạo\". 😬",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "shallow",
+      "npcLine": "Jin writes 'deleted a table, fixed it' and sighs. That tells us nothing. Did he fix it himself? Did he learn anything? Shall we ask one follow-up?",
+      "npcLine_vi": "Jin ghi \"xóa bảng, đã sửa\" rồi thở dài. Thế thì chẳng biết thêm gì. Cậu ấy có tự sửa không? Có học được gì không? Mình hỏi thêm một câu nhé?",
+      "choices": [
+        {
+          "text": "Let's probe a bit. 'Thanks, Minh. How did you notice it, who did you tell, and what did you change afterwards?'",
+          "score": 25,
+          "explain_vi": "Quay lại hỏi sâu. Giờ câu chuyện mới bắt đầu có ý nghĩa.",
+          "next": "deeper"
+        },
+        {
+          "text": "Okay. 'Was it hard?'",
+          "score": 10,
+          "explain_vi": "Câu hỏi có/không, ứng viên chỉ cần nói \"vâng\". Hãy hỏi mở: thế nào, ai, gì.",
+          "better": "'How did you notice it, who did you tell, and what did you change afterwards?'",
+          "next": "deeper"
+        }
+      ]
+    },
+    {
+      "id": "deeper",
+      "npcLine": "Now Minh opens up: 'I noticed it from an alert. I told my lead within five minutes, we restored the backup, and I added a confirmation step to the script.' Nice! But then he adds: 'My old team was useless, honestly. I did everything.' Hmm. Red flag or not?",
+      "npcLine_vi": "Giờ Minh mới kể: \"Em phát hiện qua một cảnh báo. Em báo trưởng nhóm trong vòng năm phút, bọn em khôi phục bản sao lưu, và em thêm bước xác nhận vào script.\" Tốt! Nhưng rồi cậu ấy nói thêm: \"Thật ra team cũ của em vô dụng lắm. Em làm hết.\" Hmm. Dấu hiệu đáng lo hay không?",
+      "guide_vi": "Red flag = dấu hiệu đáng lo. Đừng kết luận vội: hỏi thêm một câu để có bằng chứng, hoặc nhờ đồng nghiệp hỏi về làm việc nhóm.",
+      "choices": [
+        {
+          "text": "Maybe, but let's not judge too fast. I'll ask: 'What would your old team say about working with you?' His answer will tell us more.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Không kết luận vội, tìm thêm bằng chứng bằng một câu hỏi thông minh. Phỏng vấn công bằng.",
+          "next": "teamq"
+        },
+        {
+          "text": "Possibly a red flag. Jin, could you ask him about teamwork? I'll take notes on how he talks about others.",
+          "score": 22,
+          "explain_vi": "Phối hợp với người cùng phỏng vấn và quan sát có chủ đích. Rất chuyên nghiệp.",
+          "next": "teamq"
+        },
+        {
+          "text": "It's fine. Everyone hates their old team.",
+          "score": 8,
+          "explain_vi": "Có thể đúng, nhưng bạn đang bỏ qua một tín hiệu cần kiểm tra.",
+          "better": "Let's not judge too fast. I'll ask: 'What would your old team say about working with you?'",
+          "next": "teamq"
+        },
+        {
+          "text": "Big red flag. Let's end the interview now.",
+          "score": 5,
+          "explain_vi": "Kết luận sau một câu nói là không công bằng. Hãy hỏi thêm để có bằng chứng.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "teamq",
+      "npcLine": "Minh thinks, then laughs: 'They'd say I talk too much in code reviews. And they're right. I'm learning to ask instead of tell.' Honest! Last part: candidates always get time for their own questions. Minh asks: 'What's the worst thing about working here?' Jin is looking at you. 👀",
+      "npcLine_vi": "Minh nghĩ một lúc rồi cười: \"Họ sẽ nói em nói quá nhiều trong code review. Và họ đúng. Em đang học cách hỏi thay vì ra lệnh.\" Thành thật đấy! Phần cuối: ứng viên luôn có thời gian để hỏi. Minh hỏi: \"Điều tệ nhất khi làm việc ở đây là gì?\" Jin đang nhìn bạn. 👀",
+      "guide_vi": "Culture fit = độ phù hợp văn hóa (không phải \"giống mình\"). Trả lời ứng viên trung thực, cân bằng: nói thật điểm khó, và cả điểm tốt.",
+      "choices": [
+        {
+          "text": "Honest answer: deadlines can be tight, and the client changes priorities a lot. But the team is kind, and nobody blames people for bugs.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thật thà và cân bằng. Ứng viên giỏi tin những người nói thật. Jin gật đầu tán thưởng.",
+          "next": "end"
+        },
+        {
+          "text": "Nothing! It's perfect here. We have free coffee.",
+          "score": 10,
+          "explain_vi": "Ứng viên giỏi biết không có nơi nào hoàn hảo. Nói thật sẽ đáng tin hơn.",
+          "better": "Honestly, deadlines can be tight. But the team is kind, and nobody blames people for bugs.",
+          "next": "end"
+        },
+        {
+          "text": "The worst thing? The HR manager's selfies.",
+          "score": 3,
+          "explain_vi": "Jin chậm rãi quay sang nhìn bạn. Rồi chậm rãi chỉnh lại tóc. 📸",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect. Honest answers attract honest people. 🌟 Minh left smiling and thanked the receptionist again. Please write your feedback in Slack before lunch. Facts, not feelings. And no comments on his haircut. It was very good, by the way. Not as good as mine.",
+      "npcLine_vi": "Hoàn hảo. Câu trả lời thật thà thu hút những người thật thà. 🌟 Minh ra về với nụ cười và lại cảm ơn lễ tân. Hãy viết nhận xét trên Slack trước giờ ăn trưa. Sự thật, không phải cảm giác. Và không bình luận về kiểu tóc của cậu ấy. Nhân tiện, kiểu tóc rất đẹp. Không đẹp bằng của tôi.",
+      "end": true
+    }
+  ]
+}

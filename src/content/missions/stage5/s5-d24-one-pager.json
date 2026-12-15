@@ -1,0 +1,90 @@
+{
+  "id": "s5-d24-one-pager",
+  "stage": 5,
+  "day": 24,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Copter checks your numbers",
+  "title_vi": "Copter kiểm tra số liệu của bạn",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [
+    "s5-d24-tech-debt"
+  ],
+  "vocab": [
+    "one-pager",
+    "sanity-check",
+    "round-up"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hello. Mr. Bank asked me to turn your numbers into a one-pager for the board. You said \"forty percent of bugs\". Your Jira data says 52 of 130. I checked twice. Then a third time. It's exactly 40%. I just wanted you to know that I checked.",
+      "npcLine_vi": "Xin chào. Anh Bank nhờ tôi chuyển số liệu của bạn thành một bản tóm tắt một trang cho hội đồng quản trị. Bạn nói \"bốn mươi phần trăm số bug\". Dữ liệu Jira của bạn ghi 52 trên 130. Tôi kiểm tra hai lần. Rồi lần thứ ba. Đúng 40%. Tôi chỉ muốn bạn biết là tôi đã kiểm tra.",
+      "guide_vi": "One-pager = bản tóm tắt gói gọn trong một trang. Sanity check = kiểm tra nhanh xem có gì vô lý không. Trước khi tài liệu lên tới lãnh đạo, luôn xin xem lại một lần.",
+      "choices": [
+        {
+          "text": "Thanks for checking, Copter! Could you send me the one-pager before it goes to the board? I'd like to do a quick sanity check.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Cảm ơn người đã kiểm tra, và xin xem lại trước khi tài liệu đến tay hội đồng. Cẩn thận đúng mức.",
+          "next": "round"
+        },
+        {
+          "text": "Great, send it to the board.",
+          "score": 10,
+          "explain_vi": "Tài liệu có tên bạn sắp lên hội đồng quản trị. Ít nhất nên xem qua một lần.",
+          "better": "Thanks, Copter! Could you send me the one-pager first? I'd like to do a quick sanity check.",
+          "next": "round"
+        },
+        {
+          "text": "Just write 50%. It sounds better.",
+          "score": 2,
+          "explain_vi": "Copter không biết nói dối. Copter cũng không biết viết số sai. Copter đang nhìn màn hình rất lâu. 😶",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "round",
+      "npcLine": "Sent. 📎 One more question. Mr. Bank wrote \"payback: about four months\". Your notes say 3.6 months. He told me to round up because \"it sounds safer\". I cannot write a number I don't believe. Is rounding up a lie?",
+      "npcLine_vi": "Đã gửi. 📎 Thêm một câu hỏi. Anh Bank viết \"hoàn vốn: khoảng bốn tháng\". Ghi chú của bạn ghi 3,6 tháng. Anh ấy bảo tôi làm tròn lên vì \"nghe an toàn hơn\". Tôi không thể viết một con số mà tôi không tin. Làm tròn lên có phải là nói dối không?",
+      "guide_vi": "Round up = làm tròn lên. Làm tròn theo hướng thận trọng không phải nói dối, nhưng ghi kèm số đo thật thì minh bạch hơn.",
+      "choices": [
+        {
+          "text": "Not a lie, Copter. 3.6 rounds up to four, and it's the cautious side. Maybe write \"about four months (3.6 measured)\", so the board sees both.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Giải thích vì sao làm tròn lên là hợp lý (thận trọng), và đề xuất ghi cả hai số. Copter thở phào.",
+          "next": "end"
+        },
+        {
+          "text": "Good question. Rounding up is fine for a board. Let's add a small footnote with the exact 3.6, so nobody feels misled.",
+          "score": 22,
+          "explain_vi": "Cũng rất tốt: chấp nhận làm tròn nhưng thêm chú thích số chính xác. Minh bạch mà không rườm rà.",
+          "next": "end"
+        },
+        {
+          "text": "Write whatever Mr. Bank wants.",
+          "score": 8,
+          "explain_vi": "Copter hỏi vì anh ấy thật sự lo. Câu này đẩy anh ấy vào thế khó. Hãy giải thích và đưa giải pháp.",
+          "better": "Not a lie. 3.6 rounds up to four. Maybe write \"about four months (3.6 measured)\".",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "\"About four months (3.6 measured).\" I like it. It's true twice. Mr. Bank read it and said \"Fine.\" Then he hid a cookie on my desk. He thinks I don't know. I know. 🍪",
+      "npcLine_vi": "\"Khoảng bốn tháng (đo được 3,6).\" Tôi thích. Nó đúng tới hai lần. Anh Bank đọc xong nói \"Được.\" Rồi anh ấy giấu một cái bánh quy trên bàn tôi. Anh ấy nghĩ tôi không biết. Tôi biết. 🍪",
+      "end": true
+    }
+  ]
+}

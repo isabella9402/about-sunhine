@@ -1,0 +1,162 @@
+{
+  "id": "s5-d22-feedback",
+  "stage": 5,
+  "day": 22,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Write fair hiring feedback",
+  "title_vi": "Viết nhận xét tuyển dụng công bằng",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [
+    "s5-d22-interview"
+  ],
+  "vocab": [
+    "on-the-fence",
+    "unconscious-bias",
+    "raise-the-bar",
+    "calibrate"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hi! 👋 feedback time for Minh. hire or no hire? and please give reasons with examples. 'good vibes' is not a reason. I tried it once. Legal said no 😅",
+      "npcLine_vi": "chào! 👋 đến giờ nhận xét về Minh. tuyển hay không tuyển? và làm ơn đưa lý do kèm ví dụ. \"cảm giác tốt\" không phải là lý do. tôi từng thử rồi. bộ phận pháp lý bảo không 😅",
+      "guide_vi": "Nhận xét tuyển dụng tốt: kết luận + bằng chứng cụ thể từ buổi phỏng vấn + điểm cần lưu ý. On the fence = còn lưỡng lự, chưa quyết.",
+      "choices": [
+        {
+          "text": "lean hire. strong ownership: he spotted his staging mistake from an alert, told his lead in 5 minutes and fixed the script. one concern: he was negative about his old team",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Kết luận rõ, bằng chứng cụ thể, và nêu cả điểm đáng lo. Đúng mẫu nhận xét mà Jin muốn đưa vào sổ tay tuyển dụng.",
+          "next": "concern"
+        },
+        {
+          "text": "honestly, I'm on the fence. his technical skills are solid, but the comment about his old team worries me. can we talk before I decide?",
+          "score": 22,
+          "explain_vi": "Thành thật khi chưa chắc, và nêu rõ điều làm mình phân vân. Lưỡng lự có lý do vẫn là nhận xét tốt.",
+          "next": "fence"
+        },
+        {
+          "text": "hire, he seemed really nice and he likes the same anime as me 😄",
+          "score": 8,
+          "explain_vi": "\"Giống mình\" không phải là bằng chứng. Đó là định kiến vô thức.",
+          "better": "lean hire. strong ownership: he spotted his mistake from an alert and fixed the script",
+          "next": "bias"
+        },
+        {
+          "text": "no hire, his laptop had too many stickers",
+          "score": 2,
+          "explain_vi": "Jin chụp màn hình tin nhắn này để làm ví dụ cho buổi đào tạo. Ví dụ \"không nên\". 😬",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "bias",
+      "npcLine": "haha, same anime is a great lunch topic, but careful: that's 'similar to me', not evidence. unconscious bias loves to hide there 🙈 what did he actually show in the interview?",
+      "npcLine_vi": "haha, cùng thích anime là chủ đề ăn trưa tuyệt vời, nhưng cẩn thận: đó là \"giống mình\", không phải bằng chứng. định kiến vô thức rất thích trốn ở đó 🙈 trong buổi phỏng vấn cậu ấy thực sự thể hiện được gì?",
+      "guide_vi": "Unconscious bias = định kiến vô thức, ví dụ thích người giống mình. Chống lại nó bằng bằng chứng cụ thể.",
+      "choices": [
+        {
+          "text": "lean hire. strong ownership: he spotted his staging mistake from an alert, told his lead in 5 minutes and fixed the script. one concern: he was negative about his old team",
+          "score": 25,
+          "explain_vi": "Quay về bằng chứng. Jin xóa chữ \"anime\" khỏi biên bản.",
+          "next": "concern"
+        },
+        {
+          "text": "he was polite and on time",
+          "score": 10,
+          "explain_vi": "Tốt, nhưng đó là mức tối thiểu. Hãy nêu điều cậu ấy thể hiện về kỹ năng và trách nhiệm.",
+          "better": "strong ownership: he spotted his mistake from an alert, told his lead and fixed the script",
+          "next": "concern"
+        }
+      ]
+    },
+    {
+      "id": "fence",
+      "npcLine": "on the fence is okay! tell me what would push you one way or the other 🤔",
+      "npcLine_vi": "lưỡng lự cũng không sao! nói tôi nghe điều gì sẽ khiến bạn nghiêng về bên này hay bên kia 🤔",
+      "choices": [
+        {
+          "text": "if his references say he works well with others, it's a hire. his ownership story was strong, and he admitted he talks too much in reviews. that's self-aware",
+          "score": 25,
+          "explain_vi": "Nêu rõ điều kiện để quyết định, và ghi nhận điểm mạnh có bằng chứng. Rất công bằng.",
+          "next": "concern"
+        },
+        {
+          "text": "I don't know, you decide",
+          "score": 10,
+          "explain_vi": "Đẩy quyết định cho HR. Bạn là người phỏng vấn kỹ thuật, ý kiến của bạn rất quan trọng.",
+          "better": "if his references say he works well with others, it's a hire",
+          "next": "concern"
+        }
+      ]
+    },
+    {
+      "id": "concern",
+      "npcLine": "useful 👍 now the twist: Jungkook wants 'no hire' because Minh couldn't explain Kafka partitions. but the job doesn't use Kafka 🙃 how do we calibrate?",
+      "npcLine_vi": "hữu ích 👍 giờ đến tình tiết bất ngờ: Jungkook muốn \"không tuyển\" vì Minh không giải thích được Kafka partition. nhưng công việc này đâu có dùng Kafka 🙃 làm sao để chúng ta thống nhất tiêu chuẩn?",
+      "guide_vi": "Calibrate = hiệu chỉnh, thống nhất cách chấm giữa những người phỏng vấn. Chấm theo yêu cầu công việc, không theo sở thích cá nhân.",
+      "choices": [
+        {
+          "text": "let's score everyone against the job description, not personal favourites. Kafka isn't in the role, so it shouldn't count. maybe a short calibration call with Jungkook?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đưa ra tiêu chuẩn chung (mô tả công việc) và đề nghị trao đổi trực tiếp. Công bằng với cả ứng viên và đồng nghiệp.",
+          "next": "bar"
+        },
+        {
+          "text": "Jungkook is more senior, so let's follow him",
+          "score": 10,
+          "explain_vi": "Thâm niên không thay thế được tiêu chí. Kafka không có trong yêu cầu công việc.",
+          "better": "let's score against the job description. Kafka isn't in the role, so it shouldn't count",
+          "next": "bar"
+        },
+        {
+          "text": "tell Jungkook that Kafka is a novelist, not a skill",
+          "score": 3,
+          "explain_vi": "Đúng về văn học. Jungkook không thấy buồn cười. Và vấn đề vẫn chưa được giải quyết. 📚",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "bar",
+      "npcLine": "calibration call booked ☎️ last question, from Bank via Copter: 'does this person raise the bar?' Bank asks it about every hire. nobody knows exactly what it means. including Bank 😂 your answer?",
+      "npcLine_vi": "đã đặt cuộc gọi thống nhất ☎️ câu hỏi cuối, từ Bank qua Copter: \"người này có nâng chuẩn của team lên không?\" Bank hỏi câu này với mọi ứng viên. không ai biết chính xác nó nghĩa là gì. kể cả Bank 😂 bạn trả lời sao?",
+      "guide_vi": "Raise the bar = nâng chuẩn chung. Trả lời: ở điểm nào thì có, điểm nào cần hỗ trợ, và bạn sẽ giúp thế nào.",
+      "choices": [
+        {
+          "text": "yes, in ownership and honesty he'd raise the bar. he'd need some mentoring on teamwork in code reviews, and I'm happy to do that",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Cụ thể ở điểm mạnh, thành thật ở điểm yếu, và tự nhận phần hỗ trợ. Đúng tinh thần của một Senior.",
+          "next": "end"
+        },
+        {
+          "text": "probably? he's okay",
+          "score": 10,
+          "explain_vi": "Quá mơ hồ cho một quyết định tuyển dụng. Hãy nói ở điểm nào thì có.",
+          "better": "yes, in ownership and honesty he'd raise the bar. he'd need some mentoring on teamwork",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "perfect feedback 💯 facts, one concern, and a plan. I'm putting it in the hiring guide as the example. and Copter says Bank replied with one word: 'Hire.' then he asked if Minh likes cookies 🍪",
+      "npcLine_vi": "nhận xét hoàn hảo 💯 sự thật, một điểm lưu ý, và một kế hoạch. tôi sẽ đưa nó vào sổ tay tuyển dụng làm ví dụ mẫu. và Copter kể Bank trả lời đúng một chữ: \"Tuyển.\" rồi hỏi Minh có thích bánh quy không 🍪",
+      "end": true
+    }
+  ]
+}

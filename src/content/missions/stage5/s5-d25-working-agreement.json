@@ -1,0 +1,93 @@
+{
+  "id": "s5-d25-working-agreement",
+  "stage": 5,
+  "day": 25,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Write down the new team rules",
+  "title_vi": "Ghi lại quy ước làm việc mới của team",
+  "npc": "jungkook",
+  "location": "open_space",
+  "requires": [
+    "s5-d25-conflict"
+  ],
+  "vocab": [
+    "working-agreement",
+    "enforce",
+    "opt-out"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "yo 👋 heard you did peace talks with Jimin and V. respect. can we write it down as a team working agreement? 1-day reviews + \"needs QA\" label. otherwise in 3 weeks nobody remembers ☕",
+      "npcLine_vi": "ê 👋 nghe nói bạn vừa hòa giải Jimin với V. nể đấy. mình ghi lại thành quy ước làm việc của team được không? review trong 1 ngày + nhãn \"needs QA\". không thì 3 tuần nữa chẳng ai nhớ ☕",
+      "guide_vi": "Working agreement = quy ước làm việc chung của team. Ngắn, ghi ở nơi ai cũng thấy (wiki), và xem lại định kỳ.",
+      "choices": [
+        {
+          "text": "Great idea. Let's put it in the wiki as a working agreement, five lines max, and review it at the next retro. Could you draft it? I'll add the review rule.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đồng ý, nói rõ ghi ở đâu, dài bao nhiêu, khi nào xem lại, và chia việc. Gọn gàng.",
+          "next": "bot"
+        },
+        {
+          "text": "Sure, you decide.",
+          "score": 10,
+          "explain_vi": "Giao hết cho người khác một quy ước mà chính bạn vừa đề xuất. Hãy cùng làm và nói rõ ghi ở đâu.",
+          "better": "Great idea. Let's put it in the wiki as a working agreement and review it at the next retro.",
+          "next": "bot"
+        },
+        {
+          "text": "No need. I'll just remember it for everyone.",
+          "score": 2,
+          "explain_vi": "Bạn sắp lên Tech Lead, không phải ổ cứng của cả team. 💾",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "bot",
+      "npcLine": "drafted 📝 also... can I add a bot that blocks merging if a PR has no review after 24h? enforce it automatically. or is that too much? Jimin might opt out of life 😅",
+      "npcLine_vi": "soạn xong 📝 mà này... mình thêm một con bot chặn merge nếu PR không có review sau 24 giờ nhé? ép áp dụng tự động luôn. hay vậy là quá tay? Jimin có khi xin rút khỏi cuộc đời luôn 😅",
+      "guide_vi": "Enforce = bắt buộc áp dụng. Opt out = chọn không tham gia. Quy tắc mới nên bắt đầu nhẹ (nhắc nhở), có ngoại lệ hợp lý, rồi mới siết dần.",
+      "choices": [
+        {
+          "text": "I like it, but blocking merges could slow urgent fixes. Let's start with a reminder after 24 hours, with an opt-out for hotfixes. If that fails, we enforce it later.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Khen ý tưởng, nêu rủi ro, đề xuất bắt đầu nhẹ với ngoại lệ cho hotfix, và để ngỏ việc siết sau. Cân bằng.",
+          "next": "end"
+        },
+        {
+          "text": "Let's ask the team at the retro first. A rule works better when people agree to it, not when a bot enforces it on day one.",
+          "score": 22,
+          "explain_vi": "Để team cùng quyết định quy tắc của chính họ. Chậm hơn một chút nhưng ai cũng chịu theo.",
+          "next": "end"
+        },
+        {
+          "text": "Yes, block everything. Rules are rules.",
+          "score": 8,
+          "rep": {
+            "team": -1
+          },
+          "explain_vi": "Lần hotfix đầu tiên lúc 2 giờ sáng, cả team sẽ nhớ tên bạn. Không theo cách tốt.",
+          "better": "Let's start with a reminder after 24 hours, with an opt-out for hotfixes.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "reminder bot it is 🤖 named it \"Kevin's Mum\". V approved. Jimin approved. first PR under the new rules was mine. reviewed in 14 minutes. golden 🥇",
+      "npcLine_vi": "vậy là bot nhắc nhở 🤖 mình đặt tên nó là \"Mẹ của Kevin\". V duyệt. Jimin duyệt. PR đầu tiên theo quy ước mới là của mình. được review trong 14 phút. xịn 🥇",
+      "end": true
+    }
+  ]
+}

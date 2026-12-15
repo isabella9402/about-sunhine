@@ -1,0 +1,88 @@
+{
+  "id": "s5-d25-reference",
+  "stage": 5,
+  "day": 25,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "A small favour (sorry!)",
+  "title": "The intern asks for a reference",
+  "title_vi": "Thực tập sinh xin thư giới thiệu",
+  "npc": "hana",
+  "location": "open_space",
+  "vocab": [
+    "endorse",
+    "vouch-for",
+    "reference-letter"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nSorry to bother you on RM's last day!! My internship ends next month, and I'm applying for a Junior role here. Jin says I need a reference letter from someone senior. Could you write one? I made you a list of my achievements. It's four pages. Sorry.\nHana",
+      "npcLine_vi": "Chào anh/chị,\nXin lỗi đã làm phiền vào ngày cuối của RM!! Kỳ thực tập của em kết thúc tháng sau, và em đang ứng tuyển vị trí Junior ở đây. Anh Jin nói em cần thư giới thiệu từ một người senior. Anh/chị viết giúp em một thư được không? Em đã làm sẵn danh sách thành tích. Dài bốn trang. Em xin lỗi.\nHana",
+      "guide_vi": "Reference letter = thư giới thiệu. Vouch for = bảo đảm, đứng ra xác nhận cho ai đó. Đồng ý giúp, nhưng xin thông tin ngắn gọn và hẹn thời gian cụ thể.",
+      "choices": [
+        {
+          "text": "Hi Hana,\nOf course, I'd be happy to vouch for you. Four pages is a lot, though! Could you send me your top three achievements? I'll write the letter by Wednesday.\nBest regards",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đồng ý ấm áp, đùa nhẹ về bốn trang, xin đúng thông tin cần thiết và hẹn ngày cụ thể.",
+          "next": "top3"
+        },
+        {
+          "text": "Hi Hana,\nOK, send it.\nBest regards",
+          "score": 10,
+          "explain_vi": "Đồng ý nhưng hơi lạnh, và bạn sắp phải đọc bốn trang. Hãy xin ba thành tích nổi bật nhất.",
+          "better": "Hi Hana,\nOf course, I'd be happy to vouch for you. Could you send me your top three achievements?\nBest regards",
+          "next": "top3"
+        },
+        {
+          "text": "Hi Hana,\nWrite it yourself and I'll sign it.\nBest regards",
+          "score": 2,
+          "explain_vi": "Nhanh, nhưng không trung thực. Thư giới thiệu phải là lời của chính người giới thiệu.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "top3",
+      "npcLine": "Hi,\nTop three:\n1. I fixed the date bug in the reports (after I force-pushed your branch 😅).\n2. I wrote the onboarding wiki page.\n3. I asked 400 questions.\nJin says number three is not an achievement. Is it?\nHana",
+      "npcLine_vi": "Chào anh/chị,\nBa thành tích:\n1. Em sửa bug ngày tháng trong báo cáo (sau khi em force-push lên branch của anh/chị 😅).\n2. Em viết trang wiki hướng dẫn người mới.\n3. Em đã hỏi 400 câu hỏi.\nAnh Jin nói số ba không phải thành tích. Có phải không ạ?\nHana",
+      "guide_vi": "Endorse = xác nhận, ủng hộ (kỹ năng, năng lực của ai đó). Thư giới thiệu tốt: trung thực, có ví dụ cụ thể, biến điểm yếu thành điểm tích cực một cách thật lòng.",
+      "choices": [
+        {
+          "text": "Hi Hana,\nNumber three shows you're curious and brave, so I'll mention it in a positive way. I can honestly endorse your bug fix and the wiki page. I'll also say you learn fast from mistakes.\nBest regards",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trung thực, cụ thể, và biến \"400 câu hỏi\" thành điểm mạnh thật sự. Hana sẽ đọc email này nhiều lần.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Hana,\nIt is, if we say it well: \"asks good questions and learns fast\". I'll focus on the bug fix and the wiki page, with specific examples.\nBest regards",
+          "score": 22,
+          "explain_vi": "Cách diễn đạt rất khéo, và tập trung vào ví dụ cụ thể. Đúng cách viết thư giới thiệu.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Hana,\nI'll just write that you're nice.\nBest regards",
+          "score": 8,
+          "explain_vi": "\"Dễ thương\" không giúp Hana có việc. Thư giới thiệu cần ví dụ về năng lực.",
+          "better": "Hi Hana,\nI can honestly endorse your bug fix and the wiki page, and say you learn fast from mistakes.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nThank you!!! 🥹 I read \"learns fast from mistakes\" and cried a little. In a good way. I've added a new line to my list: \"Got a reference from a Tech Lead.\" (Almost Tech Lead? Jin says by four o'clock.)\nHana",
+      "npcLine_vi": "Chào anh/chị,\nEm cảm ơn ạ!!! 🥹 Em đọc câu \"học nhanh từ sai lầm\" và khóc một chút. Theo nghĩa tốt. Em đã thêm một dòng mới vào danh sách: \"Được một Tech Lead viết thư giới thiệu.\" (Sắp là Tech Lead? Anh Jin nói trước 4 giờ.)\nHana",
+      "end": true
+    }
+  ]
+}

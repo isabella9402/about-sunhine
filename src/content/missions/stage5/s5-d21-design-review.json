@@ -1,0 +1,232 @@
+{
+  "id": "s5-d21-design-review",
+  "stage": 5,
+  "day": 21,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Lead your first design review",
+  "title_vi": "Dẫn dắt buổi review thiết kế đầu tiên",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "redundancy",
+    "failover",
+    "load-balancer",
+    "message-queue"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Welcome to your first design review as a Senior! Mara's company is rolling the reports out to all 40 branches next month. That's ten times the traffic. Daniel is here with his arms crossed, which is how he listens. Walk us through your design.",
+      "npcLine_vi": "Chào mừng đến buổi review thiết kế đầu tiên với vai trò Senior! Công ty của Mara sẽ triển khai báo cáo cho cả 40 chi nhánh vào tháng sau. Lưu lượng gấp mười lần. Daniel đang ngồi khoanh tay, đó là cách anh ấy lắng nghe. Hãy trình bày thiết kế của bạn.",
+      "guide_vi": "Trình bày thiết kế: đi theo hành trình của một request từ đầu đến cuối. Message queue = hàng đợi tin nhắn: API nhận yêu cầu, xếp việc vào hàng đợi, các worker xử lý dần. Hỏi lại mục tiêu (bao nhiêu request, nhanh đến đâu) cũng là một cách mở đầu rất Senior.",
+      "choices": [
+        {
+          "text": "Sure. Users request a report, the API puts a job on a message queue, and a pool of workers creates the PDFs. So a slow report never blocks the website.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đi theo hành trình của một request, nêu rõ lợi ích (báo cáo chậm không làm treo website). Daniel bỏ một tay ra khỏi tư thế khoanh tay.",
+          "next": "spof"
+        },
+        {
+          "text": "Before I start: what's our target? How many reports per hour at peak, and how fast must each one arrive?",
+          "score": 22,
+          "explain_vi": "Hỏi con số mục tiêu trước khi thiết kế: đúng thói quen của kỹ sư giỏi. Không có yêu cầu thì không có thiết kế đúng.",
+          "next": "numbers"
+        },
+        {
+          "text": "It's like the old one, but bigger.",
+          "score": 8,
+          "explain_vi": "\"To hơn\" không phải là thiết kế. Hãy mô tả một request đi qua hệ thống thế nào.",
+          "better": "Users request a report, the API puts a job on a message queue, and workers create the PDFs.",
+          "next": "bigger"
+        },
+        {
+          "text": "I drew it on a napkin at lunch. The napkin is in the bin now.",
+          "score": 2,
+          "explain_vi": "Một kiến trúc tuyệt vời đã ra đi cùng tô phở. J-Hope chờ bạn trình bày thật. 🍜",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "npcLine": "Good question. Mara says about 5,000 reports an hour on Monday mornings, and managers expect each one within five minutes. Daniel nods. Once. For Daniel, that's a standing ovation. So, the design?",
+      "npcLine_vi": "Câu hỏi hay. Mara nói khoảng 5.000 báo cáo mỗi giờ vào sáng thứ Hai, và các quản lý muốn nhận mỗi báo cáo trong vòng năm phút. Daniel gật đầu. Một lần. Với Daniel, đó là tràng pháo tay đứng dậy. Vậy, thiết kế thế nào?",
+      "guide_vi": "Giờ có con số rồi, hãy nối thiết kế với con số: năm phút là đủ thời gian để xử lý nền (background) qua hàng đợi.",
+      "choices": [
+        {
+          "text": "Then a queue fits well. The API adds each request to a message queue, and workers create the PDFs in the background. Five minutes gives us plenty of time.",
+          "score": 25,
+          "explain_vi": "Nối thẳng thiết kế với yêu cầu vừa hỏi được. Lập luận chặt chẽ.",
+          "next": "spof"
+        },
+        {
+          "text": "Okay. We'll make it fast.",
+          "score": 10,
+          "explain_vi": "\"Làm cho nhanh\" chưa phải là thiết kế. Hãy dùng con số vừa có để giải thích.",
+          "better": "Then a queue fits well: the API adds each request to a queue, and workers create the PDFs in the background.",
+          "next": "spof"
+        },
+        {
+          "text": "5,000? Let's tell Mara to send fewer reports.",
+          "score": 3,
+          "explain_vi": "Mara có sơ đồ chứng minh bà ấy cần cả 5.000. Có mũi tên. 😅",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "bigger",
+      "npcLine": "Bigger. Daniel just wrote 'bigger' on the whiteboard and drew a sad face next to it. Could you be more specific? How does one request travel through the system?",
+      "npcLine_vi": "To hơn. Daniel vừa viết chữ \"to hơn\" lên bảng và vẽ một khuôn mặt buồn bên cạnh. Bạn nói cụ thể hơn được không? Một request đi qua hệ thống như thế nào?",
+      "choices": [
+        {
+          "text": "Users request a report, the API puts a job on a message queue, and a pool of workers creates the PDFs. So a slow report never blocks the website.",
+          "score": 25,
+          "explain_vi": "Giờ mới là thiết kế: từng bước rõ ràng và có lý do. Daniel xóa khuôn mặt buồn.",
+          "next": "spof"
+        },
+        {
+          "text": "The request goes to the server, and then the server does it.",
+          "score": 10,
+          "explain_vi": "Vẫn quá chung chung. Nêu rõ các thành phần: API, hàng đợi, worker.",
+          "better": "The API puts each job on a message queue, and a pool of workers creates the PDFs.",
+          "next": "spof"
+        }
+      ]
+    },
+    {
+      "id": "spof",
+      "npcLine": "Daniel uncrosses one arm. 'And what happens when the only worker server dies at 9 a.m. on a Monday?' He asks this in every review. He's usually right.",
+      "npcLine_vi": "Daniel bỏ một tay ra. \"Thế chuyện gì xảy ra khi máy chủ worker duy nhất chết lúc 9 giờ sáng thứ Hai?\" Anh ấy hỏi câu này ở mọi buổi review. Và thường là anh ấy đúng.",
+      "guide_vi": "Redundancy = dự phòng (có ít nhất hai cái cho mọi thứ quan trọng). Failover = tự động chuyển sang máy dự phòng. Load balancer = bộ cân bằng tải. Không biết thì thành thật hỏi: đó cũng là cách của Senior.",
+      "choices": [
+        {
+          "text": "Good point. We'll run at least two workers behind a load balancer, in two zones. If one dies, the other takes over, and the jobs wait safely in the queue.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Dự phòng, cân bằng tải, và hàng đợi giữ an toàn cho công việc. Daniel bỏ nốt tay còn lại.",
+          "next": "twist"
+        },
+        {
+          "text": "Honestly, I hadn't thought about that. What do you usually recommend here, Daniel? I'd rather learn it now than at 9 a.m. on Monday.",
+          "score": 22,
+          "explain_vi": "Thành thật thừa nhận và hỏi chuyên gia ngay trong buổi họp. Senior không phải biết hết, mà biết hỏi đúng lúc.",
+          "next": "teach"
+        },
+        {
+          "text": "It won't die. It's a brand-new server.",
+          "score": 8,
+          "explain_vi": "Máy mới vẫn chết. Máy mới chết vào sáng thứ Hai là chuyện bình thường ở ngành này.",
+          "better": "We'll run two workers behind a load balancer. If one dies, the other takes over.",
+          "next": "teach"
+        },
+        {
+          "text": "Then we call Suga.",
+          "score": 2,
+          "explain_vi": "Suga đang ngủ. Suga luôn đang ngủ. Hệ thống cần tự cứu mình. 😴",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "teach",
+      "npcLine": "Daniel almost smiles. 'Redundancy. Two of everything that matters, and automatic failover, so nobody has to wake up.' He looks at Suga's empty chair. 'Especially not Suga.' So, how would you change the design?",
+      "npcLine_vi": "Daniel suýt mỉm cười. \"Dự phòng. Hai cái cho mọi thứ quan trọng, và tự động chuyển đổi dự phòng, để không ai phải thức dậy.\" Anh ấy nhìn cái ghế trống của Suga. \"Nhất là Suga.\" Vậy bạn sẽ sửa thiết kế thế nào?",
+      "choices": [
+        {
+          "text": "Then two workers in different zones, behind a load balancer, with automatic failover. The queue keeps the jobs safe until a worker picks them up.",
+          "score": 25,
+          "explain_vi": "Tiếp thu ngay và đưa vào thiết kế bằng đúng thuật ngữ. Học nhanh là kỹ năng của Senior.",
+          "next": "twist"
+        },
+        {
+          "text": "Okay, two servers then.",
+          "score": 10,
+          "explain_vi": "Đúng hướng nhưng thiếu cân bằng tải và cơ chế tự chuyển đổi.",
+          "better": "Two workers in different zones, behind a load balancer, with automatic failover.",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Love it. Now the plot twist 🎢: Jungkook says our PDF library leaks memory. After about 200 reports, a worker gets slower and slower. Daniel is crossing his arms again. Ideas?",
+      "npcLine_vi": "Tuyệt. Giờ đến tình tiết bất ngờ 🎢: Jungkook nói thư viện PDF của chúng ta bị rò rỉ bộ nhớ. Sau khoảng 200 báo cáo, worker chậm dần, chậm dần. Daniel lại khoanh tay rồi. Có ý tưởng gì không?",
+      "guide_vi": "Gặp vấn đề bất ngờ: đề xuất giải pháp ngắn hạn (giữ hệ thống chạy) và dài hạn (sửa tận gốc), hoặc đề nghị đo trước khi quyết định.",
+      "choices": [
+        {
+          "text": "Short term, we restart each worker after 150 jobs, so the leak never hurts. Long term, Jungkook and I look for a better library. I'll add both to the design doc.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải pháp ngắn hạn + dài hạn, có người phụ trách, và ghi vào tài liệu. J-Hope vỗ tay.",
+          "next": "cost"
+        },
+        {
+          "text": "Can we measure it first? If I reproduce the leak on staging today, we'll know if it's the library or our own code.",
+          "score": 22,
+          "explain_vi": "Đo trước khi sửa: rất kỹ sư. Có khi lỗi nằm ở code của mình chứ không phải thư viện.",
+          "next": "cost"
+        },
+        {
+          "text": "We'll buy servers with more memory.",
+          "score": 8,
+          "explain_vi": "Thêm bộ nhớ chỉ làm chậm ngày worker gục ngã, và tốn tiền hơn. Hãy xử lý chỗ rò rỉ.",
+          "better": "Short term, we restart each worker after 150 jobs. Long term, we find a better library.",
+          "next": "cost"
+        },
+        {
+          "text": "Memory leaks are a feature. They keep Daniel busy.",
+          "score": 2,
+          "explain_vi": "Daniel không cần thêm việc. Daniel cần ngủ. Hãy đưa ra giải pháp.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "npcLine": "Daniel has one last question, and it's his favourite: 'What does this cost per month?' J-Hope whispers: 'Bank will ask the same thing. With a calculator.'",
+      "npcLine_vi": "Daniel còn một câu hỏi cuối, và đó là câu anh ấy thích nhất: \"Cái này tốn bao nhiêu mỗi tháng?\" J-Hope thì thầm: \"Bank cũng sẽ hỏi đúng câu đó. Kèm máy tính bỏ túi.\"",
+      "guide_vi": "Chưa có số liệu? Đừng bịa. Nói thật là chưa có, và hứa thời hạn cụ thể để gửi.",
+      "choices": [
+        {
+          "text": "I don't have exact numbers yet. I'll do a capacity estimate today and send the monthly cost to you both by tomorrow morning.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Không bịa số, hứa hạn cụ thể. Người hỏi câu khó luôn quý câu trả lời thật thà.",
+          "next": "end"
+        },
+        {
+          "text": "Not much, I think. The cloud is cheap.",
+          "score": 10,
+          "explain_vi": "Đám mây không rẻ. Hỏi Bank mà xem. Hãy hứa gửi ước tính có số liệu.",
+          "better": "I don't have exact numbers yet. I'll send a cost estimate by tomorrow morning.",
+          "next": "end"
+        },
+        {
+          "text": "It's fine, Bank never checks the bill.",
+          "score": 2,
+          "explain_vi": "Bank kiểm tra hóa đơn. Bằng máy tính bỏ túi. Từng dòng một. 🧮",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Approved, with one action item: the cost estimate. 📋 And Daniel uncrossed both arms. In four years, I've seen that twice. Hope is my strategy, but redundancy is our plan.",
+      "npcLine_vi": "Duyệt, kèm một việc cần làm: bản ước tính chi phí. 📋 Và Daniel đã bỏ khoanh cả hai tay. Bốn năm nay, mình mới thấy cảnh đó hai lần. Hy vọng là chiến lược của mình, nhưng dự phòng là kế hoạch của chúng ta.",
+      "end": true
+    }
+  ]
+}

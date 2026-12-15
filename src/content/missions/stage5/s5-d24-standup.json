@@ -1,0 +1,151 @@
+{
+  "id": "s5-d24-standup",
+  "stage": 5,
+  "day": 24,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up: tech-debt day",
+  "title_vi": "Stand-up: ngày của nợ kỹ thuật",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "heads-down",
+    "touch-base",
+    "sidetrack"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, legends! ☀️ Same rules: yesterday, today, blockers, fifteen minutes. Our Senior Developer kicks off. And yes, there's bánh mì at the back, but only after your update.",
+      "npcLine_vi": "Chào buổi sáng các huyền thoại! ☀️ Luật như cũ: hôm qua, hôm nay, vướng mắc, mười lăm phút. Senior Developer của chúng ta mở màn. Và đúng, có bánh mì ở cuối phòng, nhưng chỉ sau khi bạn cập nhật xong.",
+      "guide_vi": "Heads-down = tập trung cao độ, không bị làm phiền. Touch base = trao đổi nhanh với ai đó. Ở cấp Senior, bản cập nhật vẫn ngắn, nhưng nên nói rõ việc của mình ảnh hưởng tới ai và cần ai giúp.",
+      "choices": [
+        {
+          "text": "Morning! Yesterday I gathered numbers on the old export module. Today I'm heads-down on the tech-debt case for Bank, then the RFC. No blockers.",
+          "score": 25,
+          "explain_vi": "Đủ ba phần, đúng thì, và nói rõ hôm nay mình cần tập trung (heads-down). Mọi người biết không nên làm phiền bạn buổi sáng.",
+          "next": "jimin"
+        },
+        {
+          "text": "Yesterday I finished the outage notes. Today it's the tech-debt case for Bank. One blocker: I need last month's error logs. Daniel, could we touch base after this?",
+          "score": 22,
+          "explain_vi": "Nêu vướng mắc cụ thể, gọi đúng người có thể gỡ, và hẹn trao đổi sau buổi họp (touch base) thay vì bàn luôn trong stand-up.",
+          "next": "daniel"
+        },
+        {
+          "text": "Busy. Very busy. Lots of meetings.",
+          "score": 8,
+          "explain_vi": "Ai cũng bận. Câu này không cho team biết bạn làm gì và có cần giúp không.",
+          "better": "Yesterday I gathered numbers on the export module. Today I'm heads-down on the tech-debt case. No blockers.",
+          "next": "jimin"
+        },
+        {
+          "text": "Yesterday I was a Senior. Today I'm still a Senior. Blockers: the coffee machine.",
+          "score": 2,
+          "explain_vi": "Máy pha cà phê đúng là vướng mắc lớn nhất văn phòng. Nhưng J-Hope vẫn chờ bản cập nhật thật. ☕",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "daniel",
+      "npcLine": "Daniel gives a thumbs up: 'Logs by ten. And before you ask: it's not DNS. I checked.' 👍 Jimin, you're up. ...Oh no. He's started on the new Figma colour tokens, and Linh is nodding. That's a twenty-minute nod. We're getting sidetracked. Help?",
+      "npcLine_vi": "Daniel giơ ngón cái: \"Log có trước 10 giờ. Và trước khi bạn hỏi: không phải DNS. Tôi kiểm tra rồi.\" 👍 Jimin, đến lượt bạn. ...Ôi không. Cậu ấy bắt đầu nói về bộ màu mới trên Figma, và Linh đang gật gù. Đó là kiểu gật gù kéo dài hai mươi phút. Mình đang bị lạc đề. Giúp với?",
+      "guide_vi": "Sidetrack = làm lạc đề. Kéo cuộc họp về lại: công nhận chủ đề, rồi đề nghị bàn riêng sau.",
+      "choices": [
+        {
+          "text": "Sorry to jump in, Jimin. The tokens sound important for you and Linh. Could you two take it after stand-up, so we finish on time?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ngắt lời lịch sự, công nhận chủ đề, chỉ đúng hai người cần bàn và nêu lý do (kết thúc đúng giờ).",
+          "next": "copter"
+        },
+        {
+          "text": "Jimin, colours later. Next!",
+          "score": 10,
+          "explain_vi": "Đúng hướng nhưng hơi cộc. Một câu xin lỗi ngắn và lời đề nghị bàn sau sẽ dễ nghe hơn nhiều.",
+          "better": "Sorry to jump in, Jimin. Could you and Linh take the tokens after stand-up?",
+          "next": "copter"
+        },
+        {
+          "text": "Ooh, which colours? I vote for purple.",
+          "score": 3,
+          "explain_vi": "Bạn vừa biến buổi stand-up 15 phút thành hội thảo màu sắc. Linh rất vui. J-Hope thì không. 🎨",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "jimin",
+      "npcLine": "Clear and short, love it. Jimin, you're up. ...Oh no. He's started on the new Figma colour tokens, and Linh is nodding. That's a twenty-minute nod. We're getting sidetracked. Help?",
+      "npcLine_vi": "Rõ ràng và ngắn gọn, tuyệt. Jimin, đến lượt bạn. ...Ôi không. Cậu ấy bắt đầu nói về bộ màu mới trên Figma, và Linh đang gật gù. Đó là kiểu gật gù kéo dài hai mươi phút. Mình đang bị lạc đề. Giúp với?",
+      "guide_vi": "Sidetrack = làm lạc đề. Kéo cuộc họp về lại: công nhận chủ đề, rồi đề nghị bàn riêng sau.",
+      "choices": [
+        {
+          "text": "Sorry to jump in, Jimin. The tokens sound important for you and Linh. Could you two take it after stand-up, so we finish on time?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ngắt lời lịch sự, công nhận chủ đề, chỉ đúng hai người cần bàn và nêu lý do (kết thúc đúng giờ).",
+          "next": "copter"
+        },
+        {
+          "text": "Jimin, colours later. Next!",
+          "score": 10,
+          "explain_vi": "Đúng hướng nhưng hơi cộc. Một câu xin lỗi ngắn và lời đề nghị bàn sau sẽ dễ nghe hơn nhiều.",
+          "better": "Sorry to jump in, Jimin. Could you and Linh take the tokens after stand-up?",
+          "next": "copter"
+        },
+        {
+          "text": "Ooh, which colours? I vote for purple.",
+          "score": 3,
+          "explain_vi": "Bạn vừa biến buổi stand-up 15 phút thành hội thảo màu sắc. Linh rất vui. J-Hope thì không. 🎨",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "copter",
+      "npcLine": "Thanks, mate. 🙏 ...Oh. Copter is knocking on the glass. 'Sorry to interrupt. Mr. Bank moved your tech-debt meeting from two to eleven. He said, and I quote: \"Bring numbers, not feelings.\"' Everyone is looking at you.",
+      "npcLine_vi": "Cảm ơn nhé. 🙏 ...Ồ. Copter đang gõ cửa kính. \"Xin lỗi đã làm gián đoạn. Anh Bank dời cuộc họp về nợ kỹ thuật của bạn từ 2 giờ lên 11 giờ. Anh ấy nói, nguyên văn: 'Mang số liệu đến, đừng mang cảm xúc.'\" Mọi người đang nhìn bạn.",
+      "guide_vi": "Kế hoạch bị đổi giữa chừng: xác nhận ngắn gọn, rồi sắp xếp lại ngay việc cần người khác hỗ trợ.",
+      "choices": [
+        {
+          "text": "Thanks, Copter, eleven works. Jungkook, could you send me the bug count for the export module by half past ten? Then I'll have real numbers for Bank.",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "team": 1
+          },
+          "explain_vi": "Bình tĩnh nhận lịch mới, rồi nhờ đúng người một việc cụ thể, có hạn rõ ràng. Đúng phong thái Senior.",
+          "next": "end"
+        },
+        {
+          "text": "Eleven? That's in two hours! I'm not ready!",
+          "score": 8,
+          "explain_vi": "Hoảng trước cả team không giúp được gì. Hãy xác nhận và lên kế hoạch lấy số liệu ngay.",
+          "better": "Thanks, Copter, eleven works. Jungkook, could you send me the bug count by half past ten?",
+          "next": "end"
+        },
+        {
+          "text": "Tell Mr. Bank my feelings are also numbers. Mostly zeros.",
+          "score": 2,
+          "explain_vi": "Copter ghi lại nguyên văn. Copter không biết nói dối, nên anh ấy sẽ chuyển nguyên văn. 😬",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Fourteen minutes! 🏆 Jimin and Linh, colours after this. Jungkook, bug count by ten-thirty. Our Senior: heads-down until eleven, and good luck with Bank. The bánh mì is now officially open.",
+      "npcLine_vi": "Mười bốn phút! 🏆 Jimin và Linh, bàn chuyện màu sau buổi này. Jungkook, số lượng bug trước 10 giờ rưỡi. Senior của chúng ta: tập trung đến 11 giờ, và chúc may mắn với anh Bank. Bánh mì chính thức được mở.",
+      "end": true
+    }
+  ]
+}

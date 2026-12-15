@@ -1,0 +1,110 @@
+{
+  "id": "s5-d25-farewell",
+  "stage": 5,
+  "day": 25,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Say goodbye to your mentor",
+  "title_vi": "Chia tay người mentor của bạn",
+  "npc": "rm",
+  "location": "open_space",
+  "vocab": [
+    "farewell",
+    "keep-in-touch",
+    "pay-it-forward"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hey! You came to my farewell. There's cake. I tried to print you a card, but the printer ate it. Fitting, right? Last day. Any questions for your old mentor before I go to Đà Nẵng?",
+      "npcLine_vi": "Này! Em đến buổi chia tay của anh rồi. Có bánh kem đấy. Anh định in cho em một tấm thiệp, nhưng máy in nuốt mất. Hợp lý nhỉ? Ngày cuối rồi. Có câu hỏi nào cho mentor cũ trước khi anh ra Đà Nẵng không?",
+      "guide_vi": "Farewell = buổi chia tay, lời tạm biệt. Chia tay người mentor: cảm ơn bằng điều cụ thể họ đã dạy, rồi hỏi một lời khuyên cuối.",
+      "choices": [
+        {
+          "text": "Of course I came! Thank you for everything, RM. You taught me to read the logs first and ask good questions. One last one: what should a new Tech Lead never forget?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn bằng những điều cụ thể RM đã dạy, rồi hỏi một câu hay. RM giả vờ không xúc động. Thất bại.",
+          "next": "advice"
+        },
+        {
+          "text": "Bye, RM. Good luck in Đà Nẵng.",
+          "score": 12,
+          "explain_vi": "Lịch sự nhưng hơi ngắn cho người đã kèm bạn từ ngày đầu. Hãy cảm ơn bằng điều cụ thể.",
+          "better": "Thank you for everything, RM. You taught me to read the logs first and ask good questions.",
+          "next": "advice"
+        },
+        {
+          "text": "Can I have your chair? It's the good one.",
+          "score": 2,
+          "explain_vi": "Ai cũng nghĩ vậy. Nhưng không ai nói ra lúc RM đang cầm bánh kem. 🪑",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "advice",
+      "npcLine": "Hm. Never forget how scared you felt on day one. Someone on your team feels like that right now. Probably Hana. Definitely Hana. She asked me eleven questions this morning. While crying into her cà phê sữa đá.",
+      "npcLine_vi": "Hừm. Đừng bao giờ quên em đã sợ thế nào vào ngày đầu tiên. Ngay lúc này, có người trong team em đang cảm thấy như vậy. Có lẽ là Hana. Chắc chắn là Hana. Sáng nay con bé hỏi anh mười một câu. Vừa hỏi vừa khóc vào ly cà phê sữa đá.",
+      "guide_vi": "Pay it forward = đáp lại lòng tốt bằng cách giúp người tiếp theo. Keep in touch = giữ liên lạc.",
+      "choices": [
+        {
+          "text": "I'll remember. You helped me when I was new, so I'll pay it forward with Hana. And let's keep in touch. I'll send you a photo every time the printer breaks.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Hứa tiếp nối điều RM đã làm, hẹn giữ liên lạc, và kết bằng câu đùa về máy in. RM bật cười.",
+          "next": "gift"
+        },
+        {
+          "text": "That's good advice. Hana's mentoring plan will be my first job as lead. Can I call you when I get stuck?",
+          "score": 22,
+          "explain_vi": "Biến lời khuyên thành hành động ngay, và xin giữ liên lạc. Rất chân thành.",
+          "next": "gift"
+        },
+        {
+          "text": "Hana will be fine. She's smart.",
+          "score": 8,
+          "explain_vi": "Thông minh không có nghĩa là không sợ. RM vừa nói điều quan trọng nhất, hãy hứa làm theo.",
+          "better": "I'll remember. You helped me when I was new, so I'll pay it forward with Hana.",
+          "next": "gift"
+        }
+      ]
+    },
+    {
+      "id": "gift",
+      "npcLine": "Good. Then I'm leaving you two things. My mug: \"It works on my machine.\" And this sticky note with every printer error code. Guard it with your life. Now say something nice, or I'm taking the mug back.",
+      "npcLine_vi": "Tốt. Vậy anh để lại cho em hai thứ. Cái cốc của anh: \"Trên máy tôi vẫn chạy mà.\" Và tờ giấy nhớ ghi mọi mã lỗi của máy in. Hãy giữ nó bằng cả tính mạng. Giờ nói gì đó dễ thương đi, không anh lấy lại cái cốc.",
+      "choices": [
+        {
+          "text": "Thank you, RM. I'll use the mug in every code review and the sticky note in every printer emergency. This isn't goodbye. See you in Đà Nẵng for mì Quảng.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ấm áp, hài hước, và hẹn gặp lại. Một lời chia tay mà RM sẽ kể lại ở văn phòng mới.",
+          "next": "end"
+        },
+        {
+          "text": "Cool, thanks.",
+          "score": 10,
+          "explain_vi": "RM đang ôm chặt cái cốc hơn một chút. Hãy nói một câu cảm ơn tử tế hơn.",
+          "better": "Thank you, RM. I'll use the mug in every code review. This isn't goodbye.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Deal. Call anytime, except during lunch. Đà Nẵng has very good mì Quảng. 🍜 ...I'm not crying. The printer is leaking toner into my eyes. Go on, Tech Lead. Jin is waiting.",
+      "npcLine_vi": "Chốt. Gọi lúc nào cũng được, trừ giờ ăn trưa. Đà Nẵng có mì Quảng ngon lắm. 🍜 ...Anh không khóc đâu. Máy in rò mực vào mắt anh thôi. Đi đi, Tech Lead. Jin đang chờ đấy.",
+      "end": true
+    }
+  ]
+}

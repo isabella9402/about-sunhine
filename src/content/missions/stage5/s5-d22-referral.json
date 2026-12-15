@@ -1,0 +1,123 @@
+{
+  "id": "s5-d22-referral",
+  "stage": 5,
+  "day": 22,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "A referral from Tomás",
+  "title_vi": "Tomás giới thiệu ứng viên",
+  "npc": "tomas",
+  "location": "open_space",
+  "vocab": [
+    "referral",
+    "conflict-of-interest",
+    "recuse"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Good morning! ☀️ quick question. my cousin wants to apply for the backend job. he's very good! he broke only two things this year. can I refer him? and can I be in his interview? 😁",
+      "npcLine_vi": "Chào buổi sáng! ☀️ hỏi nhanh. em họ mình muốn ứng tuyển vị trí backend. cậu ấy giỏi lắm! năm nay mới làm hỏng có hai thứ. mình giới thiệu cậu ấy được không? và mình ngồi phỏng vấn cậu ấy được không? 😁",
+      "guide_vi": "Referral = giới thiệu ứng viên. Conflict of interest = xung đột lợi ích: người thân không nên đánh giá người thân.",
+      "choices": [
+        {
+          "text": "of course you can refer him, Tomás! send Jin his CV. but you shouldn't interview him. that's a conflict of interest, even if he's great",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ủng hộ phần đúng, từ chối phần không công bằng, và giải thích bằng đúng thuật ngữ.",
+          "next": "recuse"
+        },
+        {
+          "text": "a referral is great! let me check the hiring policy with Jin first, so we do it properly. what's his background?",
+          "score": 22,
+          "explain_vi": "Kiểm tra quy định trước khi trả lời, và quan tâm đến ứng viên. Rất cẩn thận.",
+          "next": "policy"
+        },
+        {
+          "text": "sure, and you can grade him too",
+          "score": 8,
+          "explain_vi": "Người thân chấm điểm người thân? Đó là xung đột lợi ích.",
+          "better": "you can refer him! but you shouldn't interview him. that's a conflict of interest",
+          "next": "policy"
+        },
+        {
+          "text": "only if he brings us churros every Friday 🍩",
+          "score": 2,
+          "explain_vi": "Đổi bánh lấy suất phỏng vấn? Jin gọi đó là hối lộ. Tomás gọi đó là bữa sáng. 😅",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "npcLine": "Jin replied! referrals are welcome, and there's even a bonus 🎉 but family can't interview family: conflict of interest. okay, I'll recuse myself. but can I tell him the questions? just a few? as family? 🥺",
+      "npcLine_vi": "Jin trả lời rồi! giới thiệu thì được hoan nghênh, còn có cả tiền thưởng 🎉 nhưng người nhà không được phỏng vấn người nhà: xung đột lợi ích. được rồi, mình sẽ rút lui. nhưng mình kể cho cậu ấy câu hỏi được không? vài câu thôi? vì là người nhà? 🥺",
+      "guide_vi": "Recuse yourself = tự rút lui khỏi việc đánh giá vì có xung đột lợi ích.",
+      "choices": [
+        {
+          "text": "sorry, no questions 😅 but you can tell him about our team, our tools and how we work. that's fair, and it really helps",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Từ chối điều không công bằng, và chỉ ra cách giúp hợp lệ. Tomás vẫn vui vẻ.",
+          "next": "end"
+        },
+        {
+          "text": "maybe just one or two",
+          "score": 10,
+          "explain_vi": "Một hai câu vẫn là không công bằng với các ứng viên khác.",
+          "better": "sorry, no questions. but you can tell him about our team and how we work",
+          "next": "end"
+        },
+        {
+          "text": "sure, send him all of them, and the answers",
+          "score": 2,
+          "explain_vi": "Jin đọc được tin này. Jin không còn đẹp trai vui vẻ nữa. 😐",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "recuse",
+      "npcLine": "makes sense 😅 okay, I'll recuse myself from his interview. but can I tell him the questions? just a few? as family? 🥺",
+      "npcLine_vi": "hợp lý 😅 được rồi, mình sẽ rút khỏi buổi phỏng vấn của cậu ấy. nhưng mình kể cho cậu ấy câu hỏi được không? vài câu thôi? vì là người nhà? 🥺",
+      "guide_vi": "Recuse yourself = tự rút lui khỏi việc đánh giá vì có xung đột lợi ích.",
+      "choices": [
+        {
+          "text": "sorry, no questions 😅 but you can tell him about our team, our tools and how we work. that's fair, and it really helps",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Từ chối điều không công bằng, và chỉ ra cách giúp hợp lệ. Tomás vẫn vui vẻ.",
+          "next": "end"
+        },
+        {
+          "text": "maybe just one or two",
+          "score": 10,
+          "explain_vi": "Một hai câu vẫn là không công bằng với các ứng viên khác.",
+          "better": "sorry, no questions. but you can tell him about our team and how we work",
+          "next": "end"
+        },
+        {
+          "text": "sure, send him all of them, and the answers",
+          "score": 2,
+          "explain_vi": "Jin đọc được tin này. Jin không còn đẹp trai vui vẻ nữa. 😐",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "deal! I told him about our team. he asked if it's true we have a CEO with a secret cookie jar. I said I can't confirm. Copter said he can't deny 🍪",
+      "npcLine_vi": "chốt! mình đã kể cho cậu ấy về team. cậu ấy hỏi có thật là chúng ta có một CEO với hộp bánh quy bí mật không. mình nói không thể xác nhận. Copter nói anh ấy không thể phủ nhận 🍪",
+      "end": true
+    }
+  ]
+}

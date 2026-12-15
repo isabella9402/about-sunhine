@@ -1,0 +1,111 @@
+{
+  "id": "s5-d21-idempotent",
+  "stage": 5,
+  "day": 21,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "What if a job runs twice?",
+  "title_vi": "Nếu một job chạy hai lần thì sao?",
+  "npc": "jungkook",
+  "location": "open_space",
+  "requires": [
+    "s5-d21-design-review"
+  ],
+  "vocab": [
+    "idempotent",
+    "retry-logic",
+    "exponential-backoff"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "yo 👋 read your design. question: if a worker crashes halfway and the queue sends the job again, does the manager get the same PDF twice? Mara's managers already complain about one email 😅",
+      "npcLine_vi": "ê 👋 đọc thiết kế của bạn rồi. hỏi chút: nếu một worker sập giữa chừng và hàng đợi gửi lại job, thì quản lý có nhận cùng một file PDF hai lần không? các quản lý của Mara vốn đã than phiền vì một email rồi 😅",
+      "guide_vi": "Idempotent = lũy đẳng: chạy một lần hay nhiều lần cũng cho cùng kết quả. Cách làm phổ biến: lưu ID của job, nếu đã làm rồi thì bỏ qua.",
+      "choices": [
+        {
+          "text": "good catch! yes, it could happen. so the job has to be idempotent: we store the job ID, and if it's already done, the worker skips it",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thừa nhận lỗ hổng, gọi đúng tên khái niệm và đưa giải pháp cụ thể. Jungkook thả ngay một 🔥.",
+          "next": "retry"
+        },
+        {
+          "text": "hmm, good question. what happens today when the email service fails? if we already have retry logic there, maybe we can reuse it",
+          "score": 22,
+          "explain_vi": "Hỏi về hệ thống hiện có trước khi xây mới. Có khi đã có sẵn thứ để dùng lại.",
+          "next": "today"
+        },
+        {
+          "text": "it won't crash, don't worry",
+          "score": 8,
+          "explain_vi": "Worker nào rồi cũng sập. Thiết kế tốt chuẩn bị cho ngày đó.",
+          "better": "it could happen, so the job has to be idempotent: we store the job ID and skip duplicates",
+          "next": "retry"
+        },
+        {
+          "text": "twice is good, they'll read it twice 😄",
+          "score": 2,
+          "explain_vi": "Jungkook cười. Rồi Jungkook nhớ ra người phải trả lời Mara là mình. 😬",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "npcLine": "nice, a job ID check 👍 next one: how often should the worker retry when the email service is down? right now we retry every second. forever 😬",
+      "npcLine_vi": "hay, kiểm tra ID của job 👍 câu tiếp: khi dịch vụ email sập, worker nên thử lại bao lâu một lần? hiện giờ bọn mình thử lại mỗi giây. mãi mãi 😬",
+      "guide_vi": "Retry logic = cơ chế thử lại. Exponential backoff = mỗi lần thử lại chờ lâu gấp đôi (1, 2, 4, 8 giây...), để không dội bom dịch vụ đang sập.",
+      "choices": [
+        {
+          "text": "not every second, please 😅 let's use exponential backoff: wait 1, 2, 4, 8 seconds, give up after five tries, and then alert us",
+          "score": 25,
+          "explain_vi": "Đúng kỹ thuật, có giới hạn số lần, và có cảnh báo khi bỏ cuộc. Jungkook lưu tin nhắn này lại.",
+          "next": "end"
+        },
+        {
+          "text": "every second is fine, it's fast",
+          "score": 10,
+          "explain_vi": "Nhanh, nhưng mỗi giây một lần sẽ dội bom dịch vụ đang sập. Hãy chờ lâu dần.",
+          "better": "let's use exponential backoff: wait 1, 2, 4, 8 seconds and give up after five tries",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "npcLine": "today? we retry every second, forever 😬 last month the email service went down and we sent it 40,000 requests in ten minutes. Daniel still talks about it",
+      "npcLine_vi": "hiện giờ á? bọn mình thử lại mỗi giây, mãi mãi 😬 tháng trước dịch vụ email sập và bọn mình gửi cho nó 40.000 request trong mười phút. Daniel đến giờ vẫn còn nhắc",
+      "guide_vi": "Retry logic = cơ chế thử lại. Exponential backoff = mỗi lần thử lại chờ lâu gấp đôi, để không dội bom dịch vụ đang sập.",
+      "choices": [
+        {
+          "text": "ouch 😅 then let's fix both: make the job idempotent with a job ID, and use exponential backoff, so we wait 1, 2, 4, 8 seconds between retries",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải quyết cả hai vấn đề trong một câu. Jungkook gửi ngay cho Daniel kèm chữ \"cuối cùng!\".",
+          "next": "end"
+        },
+        {
+          "text": "then let's retry every five seconds instead",
+          "score": 10,
+          "explain_vi": "Đỡ hơn, nhưng vẫn là thử lại mãi mãi. Hãy chờ lâu dần và có giới hạn.",
+          "better": "let's make the job idempotent and use exponential backoff: 1, 2, 4, 8 seconds",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "love it. idempotent jobs + exponential backoff. adding it to the doc now 📝 Daniel reacted with a 🙏. he never uses emoji. this is historic",
+      "npcLine_vi": "tuyệt. job lũy đẳng + chờ lùi theo cấp số nhân. đang thêm vào tài liệu 📝 Daniel vừa thả 🙏. anh ấy chưa bao giờ dùng emoji. đây là sự kiện lịch sử",
+      "end": true
+    }
+  ]
+}
