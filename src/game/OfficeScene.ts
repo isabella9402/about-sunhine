@@ -13,6 +13,8 @@ import type { CharacterPalette } from '../content/types';
 import { useGame } from '../store/gameStore';
 import { npcStatus } from '../systems/missions';
 import { bus } from '../bus';
+import { OfficeFun } from './fun';
+import { guideLevelFor } from '../systems/progression';
 
 const STEP_MS = 150;
 /** đồ phẳng / gắn tường không cần bóng */
@@ -40,6 +42,8 @@ export class OfficeScene extends Phaser.Scene {
   private npcs = new Map<string, NpcObj>();
   private player!: Phaser.GameObjects.Sprite;
   private playerLabel?: Phaser.GameObjects.Text;
+  private extraSprites: Phaser.GameObjects.Sprite[] = [];
+  private fun?: OfficeFun;
   private addCharTex?: (key: string, pal: CharacterPalette) => void;
   private tile: P = { x: PLAYER_START.x, y: PLAYER_START.y };
   private dir: Dir = PLAYER_START.dir;
@@ -73,6 +77,26 @@ export class OfficeScene extends Phaser.Scene {
     this.player = this.add.sprite(0, 0, 'char-player', `${this.dir}-0`).setOrigin(0.5, 1);
     this.syncSprite(this.player, this.tile);
     this.makePlayerLabel();
+
+    this.fun = new OfficeFun(this, {
+      grid: this.grid,
+      speakers: () => [
+        ...[...this.npcs.values()].map((n) => ({
+          key: n.id,
+          sprite: n.sprite,
+          lift: (this.grid.counter[n.y + 1]?.[n.x] ? n.label.height + 1 : 0) + (n.marker.visible ? 13 : 0),
+        })),
+        ...this.extraSprites.map((sprite) => ({ key: 'extra', sprite, lift: 0 })),
+      ],
+      playerTile: () => this.tile,
+      blocked: () => this.isBlocked(),
+      showVi: () => {
+        const s = useGame.getState();
+        return guideLevelFor(s.stage, s.settings.guide) === 'always';
+      },
+      toast: (t) => useGame.getState().toast(t, 'info'),
+    });
+    this.fun.start();
 
     this.target = this.add.rectangle(0, 0, T - 2, T - 2).setStrokeStyle(1, 0xffd166).setOrigin(0, 0).setVisible(false);
     this.tweens.add({ targets: this.target, alpha: 0.3, yoyo: true, repeat: -1, duration: 400 });
@@ -252,6 +276,7 @@ export class OfficeScene extends Phaser.Scene {
     EXTRAS.forEach((e, i) => {
       const sprite = this.add.sprite(0, 0, `char-extra-${i}`, `${e.dir}-0`).setOrigin(0.5, 1);
       this.syncSprite(sprite, e);
+      this.extraSprites.push(sprite);
       if (!e.walkTo) {
         const idle = () => {
           if (!sprite.active) return;
@@ -572,6 +597,7 @@ export class OfficeScene extends Phaser.Scene {
   }
 
   update() {
+    this.fun?.update();
     this.playerLabel?.setPosition(Math.round(this.player.x), Math.round(this.player.y - CHAR_H));
     if (this.isBlocked()) {
       this.path = [];

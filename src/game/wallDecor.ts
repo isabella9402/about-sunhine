@@ -21,7 +21,7 @@ export const WALL_DECOR: Decor[] = [
   { kind: 'window', x: 384, w: 32 },
   { kind: 'poster', x: 432, text: 'TEAM UP', bg: '#ff6f91', fg: '#fff4e0' },
   { kind: 'window', x: 468, w: 24 },
-  { kind: 'sign', cx: 505, text: 'CEO', bg: '#c99a2e', fg: '#3a2410' },
+  { kind: 'sign', cx: 503, text: 'CEO', bg: '#c99a2e', fg: '#3a2410' },
   { kind: 'painting', x: 550, w: 36 },
   { kind: 'window', x: 612, w: 24 },
 ];
@@ -35,14 +35,16 @@ export function decorSpan(d: Decor): [number, number] {
       return [x, x + w];
     }
     case 'neon': {
+      // tính cả quầng sáng 2px mỗi bên
       const w = pixelTextWidth(d.text) + 8;
       const x = Math.round(d.cx - w / 2);
-      return [x, x + w];
+      return [x - 2, x + w + 2];
     }
     case 'poster':
       return [d.x, d.x + pixelTextWidth(d.text) + 6];
     case 'window':
-      return [d.x - 1, d.x + d.w + 1];
+      // tính cả bậu cửa sổ nhô ra 2px mỗi bên
+      return [d.x - 2, d.x + d.w + 2];
     case 'kanban':
       return [d.x, d.x + 52];
     case 'clock':

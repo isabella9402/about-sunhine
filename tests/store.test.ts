@@ -111,3 +111,42 @@ describe('day progression', () => {
     expect(useGame.getState().day).toBe(DAYS.length);
   });
 });
+
+describe('save file & player profile', () => {
+  const SCREENS = ['title', 'character', 'tutorial', 'email', 'play', 'endOfDay'] as const;
+  const profile = { name: 'Mai', gender: 'female' as const, skin: '#f1c27d', hair: '#1a1a1a', hairStyle: 'long' as const, shirt: '#ff6f91', glasses: false };
+
+  it('a reload never reopens a half-finished form: only title/email/play/endOfDay are ever saved', () => {
+    const partialize = useGame.persist.getOptions().partialize!;
+    for (const screen of SCREENS) {
+      const saved = partialize({ ...useGame.getState(), screen }) as { screen: string };
+      expect(['title', 'email', 'play', 'endOfDay']).toContain(saved.screen);
+      if (screen === 'character') expect(saved.screen).toBe('title');
+    }
+  });
+
+  it('the profile survives any sequence of actions, "replay day" and "reset all"', () => {
+    fc.assert(
+      fc.property(fc.array(action(1), { maxLength: 15 }), fc.boolean(), (acts, all) => {
+        fresh();
+        useGame.getState().setProfile(profile);
+        acts.forEach(run);
+        if (all) useGame.getState().resetAll();
+        else useGame.getState().resetDay();
+        expect(useGame.getState().profile).toEqual(profile);
+      }),
+      { numRuns: 60 },
+    );
+  });
+
+  it('an old save without a profile loads with profile = null (so the game asks to create one), progress intact', async () => {
+    useGame.setState({ profile: null });
+    localStorage.setItem('office-quest-save-v1', JSON.stringify({ state: { day: 3, xp: 200, screen: 'play' }, version: 0 }));
+    await useGame.persist.rehydrate();
+    const s = useGame.getState();
+    expect(s.profile).toBeNull();
+    expect(s.day).toBe(3);
+    expect(s.xp).toBe(200);
+    localStorage.clear();
+  });
+});

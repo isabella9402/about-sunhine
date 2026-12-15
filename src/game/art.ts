@@ -471,9 +471,10 @@ export function drawWindow(c: Ctx, x: number, w: number) {
   for (let i = 0; i < w; i += 5) {
     const h = 5 + Math.floor(hash(x + i, 3, 7) * 8);
     const col = hash(x + i, 4, 7) < 0.5 ? '#6f86b8' : '#5d73a6';
-    rect(c, x + i, 22 - h, 4, h, col);
+    const bw = Math.min(4, w - i); // tòa cuối không được lòi ra ngoài khung
+    rect(c, x + i, 22 - h, bw, h, col);
     rect(c, x + i, 22 - h, 1, h, shade(col, 18));
-    for (let k = 22 - h + 2; k < 21; k += 2) if (hash(x + i, k, 8) < 0.6) rect(c, x + i + 2, k, 1, 1, '#d8ecff');
+    if (bw >= 3) for (let k = 22 - h + 2; k < 21; k += 2) if (hash(x + i, k, 8) < 0.6) rect(c, x + i + 2, k, 1, 1, '#d8ecff');
   }
   // phản chiếu kính chéo
   c.fillStyle = 'rgba(255,255,255,0.35)';
@@ -1377,7 +1378,7 @@ export const PROPS: Record<string, PropArt> = {
     w: 32, h: 24,
     draw: (c) => {
       block(c, 0, 9, 32, 5, 9, '#f2eee8', '#3a2216');
-      for (let i = 0; i < 32; i += 5) rect(c, i, 10 + (i % 3), 3, 1, '#d8d2ca');
+      for (let i = 0; i < 32; i += 5) rect(c, i, 10 + (i % 3), Math.min(3, 32 - i), 1, '#d8d2ca');
       rect(c, 0, 14, 32, 1, '#e0b44a');
       rect(c, 4, 17, 2, 1, '#e0b44a');
       rect(c, 20, 17, 2, 1, '#e0b44a');
