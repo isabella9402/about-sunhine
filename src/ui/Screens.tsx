@@ -11,7 +11,14 @@ export function TitleScreen() {
   const hasSave = useGame((s) => s.completed.length > 0 || s.xp > 0);
   return (
     <div className="overlay title-screen">
+      <div className="sparkles" aria-hidden>
+        {Array.from({ length: 14 }, (_, k) => (
+          <i key={k} style={{ left: `${(k * 37) % 100}%`, top: `${(k * 53) % 100}%`, animationDelay: `${(k % 7) * 0.4}s` }} />
+        ))}
+      </div>
       <div className="title-card">
+        <div className="sun" aria-hidden />
+        <div className="studio px-font">SUNSHINE SOFTWARE PRESENTS</div>
         <div className="logo px-font">
           OFFICE
           <br />
@@ -22,6 +29,7 @@ export function TitleScreen() {
           {STAGES.map((s) => (
             <li key={s.stage}>
               <span className="px-font">{s.stage}</span> {s.title}
+              <em style={{ width: `${s.stage * 10}%` }} />
             </li>
           ))}
         </ol>
@@ -92,7 +100,7 @@ export function Tutorial() {
   return (
     <div className="overlay">
       <div className="modal tutorial">
-        <div className="tut-icon">{step.icon}</div>
+        <div className="tut-icon"><span>{step.icon}</span></div>
         <h2>{step.title}</h2>
         <p>{step.body}</p>
         <div className="dots">
@@ -126,7 +134,9 @@ export function MorningEmail() {
     <div className="overlay">
       <div className="modal email">
         <div className="email-bar">
-          <span className="px-font">📧 INBOX · DAY {day} · 09:00</span>
+          <span className="mail-ico">📧</span>
+          <span className="px-font">INBOX</span>
+          <span className="email-when">Day {day} · 09:00</span>
         </div>
         <div className="email-meta">
           <div>

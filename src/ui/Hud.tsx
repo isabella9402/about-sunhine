@@ -3,6 +3,8 @@ import { levelFromXp } from '../systems/progression';
 import { inboxMissions } from '../systems/missions';
 import { NPCS } from '../content';
 import { bus } from '../bus';
+import Portrait from './Portrait';
+import { PLAYER_PALETTE } from '../game/art';
 
 export default function Hud() {
   const xp = useGame((s) => s.xp);
@@ -25,21 +27,23 @@ export default function Hud() {
   return (
     <>
       <div className="hud">
-        <div className="chip stage-chip">
-          <div className="px-font">
-            STAGE {lv.stage} · {lv.label.toUpperCase()}
-          </div>
-          <div className="xpbar" title={`${lv.xpInLevel}/${lv.xpNeeded} XP`}>
-            <i style={{ width: `${pct}%` }} />
-          </div>
-          <div className="xp-text">
-            {lv.xpInLevel}/{lv.xpNeeded} XP{lv.needsReview ? ' · Sẵn sàng Performance Review' : ''}
+        <div className="player-card">
+          <Portrait palette={PLAYER_PALETTE} size={44} />
+          <div className="pc-info">
+            <div className="pc-rank px-font">{lv.label.toUpperCase()}</div>
+            <div className="pc-meta">
+              <span className="pc-stage">Stage {lv.stage} · </span><b>Day {day}</b> · {formatClock(clock)}
+            </div>
+            <div className="xpbar" title={`${lv.xpInLevel}/${lv.xpNeeded} XP`}>
+              <i style={{ width: `${pct}%` }} />
+              <span>
+                {lv.xpInLevel}/{lv.xpNeeded} XP
+              </span>
+            </div>
+            {lv.needsReview && <div className="pc-review">⭐ Sẵn sàng Performance Review</div>}
           </div>
         </div>
         <div className="hud-right">
-          <div className="chip px-font clock">
-            DAY {day} · {formatClock(clock)}
-          </div>
           <div className="hud-buttons">
             <button className="icon-btn" onClick={() => bus.emit('map-overview')} aria-label="Map overview" title="Xem toàn cảnh">
               🗺️

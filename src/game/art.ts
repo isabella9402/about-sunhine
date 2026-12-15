@@ -17,11 +17,20 @@ export const CHAR_W = 16;
 export const CHAR_H = 20;
 export type Dir = 'down' | 'left' | 'right' | 'up';
 export const DIRS: Dir[] = ['down', 'left', 'right', 'up'];
+export const PLAYER_PALETTE: CharacterPalette = {
+  skin: '#f1c27d', hair: '#1a1a1a', shirt: '#5b6ee1', pants: '#2d2d44', hairStyle: 'short',
+};
 
 function shade(hex: string, amt: number) {
   const n = parseInt(hex.slice(1), 16);
   const f = (v: number) => Math.max(0, Math.min(255, Math.round(v + amt)));
   return `#${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, '0')).join('')}`;
+}
+
+function mix(a: string, b: string, t: number) {
+  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  const ch = (sh: number) => Math.round(((pa >> sh) & 255) * (1 - t) + ((pb >> sh) & 255) * t);
+  return `#${[16, 8, 0].map((sh) => ch(sh).toString(16).padStart(2, '0')).join('')}`;
 }
 
 /** Vẽ một khung nhân vật tại (ox, oy). Hướng phải = lật hướng trái. */
@@ -35,96 +44,156 @@ export function drawCharacter(c: Ctx, ox: number, oy: number, p: CharacterPalett
     return;
   }
   const r = (x: number, y: number, w: number, h: number, col: string) => rect(c, ox + x, oy + y, w, h, col);
-  const shoe = '#1b1b24';
-  const shirtD = shade(p.shirt, -30);
-  const hairD = shade(p.hair, -25);
+  const shoe = '#2a2433';
+  const shirtD = shade(p.shirt, -34);
+  const shirtL = shade(p.shirt, 28);
+  const pantsD = shade(p.pants, -22);
+  const hairD = shade(p.hair, -28);
+  const hairL = shade(p.hair, 42);
+  const skinD = shade(p.skin, -26);
+  const eye = '#231d2e';
+  const blush = mix(p.skin, '#ff7a8a', 0.35);
 
-  // bóng
-  r(4, 18, 8, 2, 'rgba(0,0,0,0.22)');
+  // bóng mềm
+  r(5, 18, 6, 2, 'rgba(20,16,40,0.22)');
+  r(4, 18, 8, 1, 'rgba(20,16,40,0.16)');
 
   // chân
   if (dir === 'left') {
     const a = step === 1 ? -1 : step === 2 ? 1 : 0;
     r(6 + a, 14, 2, 4, p.pants);
-    r(8 - a, 14, 2, 4, shade(p.pants, -15));
-    r(6 + a, 17, 2, 1, shoe);
-    r(8 - a, 17, 2, 1, shoe);
+    r(8 - a, 14, 2, 4, pantsD);
+    r(5 + a, 17, 3, 1, shoe);
+    r(7 - a, 17, 3, 1, shoe);
   } else {
     const l = step === 1 ? 1 : 0;
     const rr = step === 2 ? 1 : 0;
-    r(5, 14, 2, 4 - l, p.pants);
-    r(9, 14, 2, 4 - rr, p.pants);
-    r(5, 17 - l, 2, 1, shoe);
-    r(9, 17 - rr, 2, 1, shoe);
+    r(5, 14, 3, 4 - l, p.pants);
+    r(8, 14, 3, 4 - rr, p.pants);
+    r(7, 14, 1, 3 - l, pantsD);
+    r(10, 14, 1, 3 - rr, pantsD);
+    r(5, 17 - l, 3, 1, shoe);
+    r(8, 17 - rr, 3, 1, shoe);
   }
 
-  // thân + tay
+  // thân
   r(4, 9, 8, 6, p.shirt);
+  r(4, 9, 1, 5, shirtL);
+  r(11, 9, 1, 6, shirtD);
   r(4, 14, 8, 1, shirtD);
   if (dir === 'left') {
     const s = step === 1 ? 1 : step === 2 ? -1 : 0;
-    r(7 + s, 10, 2, 4, shirtD);
+    r(6 + s, 10, 3, 4, shirtD);
+    r(6 + s, 10, 1, 3, p.shirt);
     r(7 + s, 14, 2, 1, p.skin);
   } else {
     r(3, 10, 1, 4, shirtD);
     r(12, 10, 1, 4, shirtD);
     r(3, 14, 1, 1, p.skin);
     r(12, 14, 1, 1, p.skin);
-    if (dir === 'down') r(7, 9, 2, 1, shade(p.shirt, 25)); // cổ áo
+    if (dir === 'down') {
+      r(6, 9, 4, 1, shirtL); // cổ áo
+      r(7, 9, 2, 1, p.skin);
+      r(7, 11, 1, 1, shirtD); // khuy
+    }
   }
 
   // đầu
   r(4, 2, 8, 7, p.skin);
+  r(4, 8, 8, 1, skinD); // cằm
+  if (dir === 'down') r(11, 3, 1, 5, skinD);
 
   // tóc
   const hs = p.hairStyle;
+  const spikes = (xs: number[]) => xs.forEach((x) => r(x, 0, 1, 1, p.hair));
   if (dir === 'up') {
-    if (hs !== 'bald') r(4, 1, 8, 7, p.hair);
-    else r(4, 2, 8, 2, shade(p.skin, -20));
-    if (hs === 'long') r(4, 7, 8, 3, p.hair);
+    if (hs !== 'bald') {
+      r(4, 1, 8, 7, p.hair);
+      r(5, 1, 3, 1, hairL);
+      r(4, 7, 8, 1, hairD);
+    } else {
+      r(4, 2, 8, 2, skinD);
+      r(5, 2, 2, 1, shade(p.skin, 18));
+    }
+    if (hs === 'long') r(4, 7, 8, 3, p.hair), r(4, 9, 8, 1, hairD);
     if (hs === 'bun') r(6, 0, 4, 2, hairD);
-    if (hs === 'spiky') [4, 6, 8, 10].forEach((x) => r(x, 0, 1, 1, p.hair));
+    if (hs === 'spiky') spikes([4, 6, 8, 10]);
   } else if (dir === 'down') {
     if (hs !== 'bald') {
       r(4, 1, 8, 2, p.hair);
       r(4, 3, 1, 2, p.hair);
       r(11, 3, 1, 2, p.hair);
+      r(5, 3, 3, 1, p.hair); // mái
+      r(5, 1, 3, 1, hairL);
+      r(9, 3, 2, 1, hairD);
+    } else {
+      r(5, 2, 2, 1, shade(p.skin, 18));
     }
     if (hs === 'long') {
       r(3, 2, 1, 8, p.hair);
-      r(12, 2, 1, 8, p.hair);
+      r(12, 2, 1, 8, hairD);
       r(4, 5, 1, 4, p.hair);
-      r(11, 5, 1, 4, p.hair);
+      r(11, 5, 1, 4, hairD);
     }
-    if (hs === 'bun') r(6, 0, 4, 2, hairD);
-    if (hs === 'spiky') [4, 6, 8, 10].forEach((x) => r(x, 0, 1, 1, p.hair));
+    if (hs === 'bun') r(6, 0, 4, 2, hairD), r(7, 0, 1, 1, hairL);
+    if (hs === 'spiky') spikes([4, 6, 8, 10]);
     // mặt
-    r(6, 5, 1, 2, '#222');
-    r(9, 5, 1, 2, '#222');
-    r(7, 7, 2, 1, shade(p.skin, -45));
+    r(6, 5, 1, 2, eye);
+    r(9, 5, 1, 2, eye);
+    r(6, 5, 1, 1, '#4a4060');
+    r(9, 5, 1, 1, '#4a4060');
+    r(5, 7, 1, 1, blush);
+    r(10, 7, 1, 1, blush);
+    r(7, 7, 2, 1, shade(p.skin, -55));
     if (p.glasses) {
-      r(5, 4, 3, 1, '#333');
-      r(8, 4, 3, 1, '#333');
+      r(5, 4, 3, 1, '#2d2b3a');
+      r(8, 4, 3, 1, '#2d2b3a');
+      r(5, 5, 1, 1, '#2d2b3a');
+      r(10, 5, 1, 1, '#2d2b3a');
+      r(7, 5, 2, 1, '#2d2b3a');
     }
   } else {
     // trái
     if (hs !== 'bald') {
       r(4, 1, 8, 2, p.hair);
       r(8, 3, 4, 3, p.hair);
+      r(4, 3, 2, 1, p.hair);
+      r(6, 1, 3, 1, hairL);
+      r(10, 4, 2, 2, hairD);
     }
-    if (hs === 'long') r(9, 3, 4, 7, p.hair);
+    if (hs === 'long') r(9, 3, 4, 7, p.hair), r(11, 5, 2, 5, hairD);
     if (hs === 'bun') r(10, 1, 3, 3, hairD);
     if (hs === 'spiky') [5, 7, 9].forEach((x) => r(x, 0, 1, 1, p.hair));
-    r(5, 5, 1, 2, '#222');
-    r(4, 7, 2, 1, shade(p.skin, -45));
-    if (p.glasses) r(4, 4, 4, 1, '#333');
+    r(5, 5, 1, 2, eye);
+    r(6, 7, 1, 1, blush);
+    r(4, 7, 2, 1, shade(p.skin, -55));
+    r(8, 6, 1, 1, skinD); // tai
+    if (p.glasses) r(4, 4, 4, 1, '#2d2b3a'), r(4, 5, 1, 1, '#2d2b3a');
   }
 }
 
-/** Spritesheet 3 cột (bước) × 4 hàng (hướng) */
+/** Viền tối 1px quanh các pixel đặc trong vùng (x,y,w,h), không lan sang khung bên cạnh. */
+export function outlineRegion(c: Ctx, x: number, y: number, w: number, h: number, col = [34, 26, 52, 235]) {
+  const img = c.getImageData(x, y, w, h);
+  const d = img.data;
+  const solid = (i: number, j: number) => i >= 0 && j >= 0 && i < w && j < h && d[(j * w + i) * 4 + 3] > 150;
+  const out: number[] = [];
+  for (let j = 0; j < h; j++)
+    for (let i = 0; i < w; i++) {
+      if (solid(i, j)) continue;
+      if (solid(i - 1, j) || solid(i + 1, j) || solid(i, j - 1) || solid(i, j + 1)) out.push(j * w + i);
+    }
+  for (const k of out) d.set(col, k * 4);
+  c.putImageData(img, x, y);
+}
+
+/** Spritesheet 3 cột (bước) × 4 hàng (hướng), có viền */
 export function drawCharacterSheet(c: Ctx, p: CharacterPalette) {
   DIRS.forEach((d, row) => {
-    ([0, 1, 2] as const).forEach((s) => drawCharacter(c, s * CHAR_W, row * CHAR_H, p, d, s));
+    ([0, 1, 2] as const).forEach((s) => {
+      drawCharacter(c, s * CHAR_W, row * CHAR_H, p, d, s);
+      outlineRegion(c, s * CHAR_W, row * CHAR_H, CHAR_W, CHAR_H);
+    });
   });
 }
 

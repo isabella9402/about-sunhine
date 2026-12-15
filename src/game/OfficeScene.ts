@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import {
   CHAR_H, CHAR_W, DIRS, PROPS, T, drawCharacterSheet, drawClock, drawFloorTile, drawKanban, drawMarker,
-  drawNeon, drawPoster, drawSign, drawWall, drawWindow, pixelText, pixelTextWidth, type Dir,
+  drawNeon, drawPoster, PLAYER_PALETTE, drawSign, drawWall, drawWindow, pixelText, pixelTextWidth, type Dir,
 } from './art';
 import { MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
@@ -14,10 +14,9 @@ import { useGame } from '../store/gameStore';
 import { npcStatus } from '../systems/missions';
 import { bus } from '../bus';
 
-const PLAYER_PALETTE: CharacterPalette = {
-  skin: '#f1c27d', hair: '#1a1a1a', shirt: '#5b6ee1', pants: '#2d2d44', hairStyle: 'short',
-};
 const STEP_MS = 150;
+/** đồ phẳng / gắn tường không cần bóng */
+const NO_SHADOW = new Set(['glassH', 'glassV', 'screen', 'server']);
 
 interface NpcObj {
   id: string;
@@ -151,9 +150,11 @@ export class OfficeScene extends Phaser.Scene {
       const text = n.name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace('đ', 'd').replace('Đ', 'D');
       const w = pixelTextWidth(text) + 4;
       this.canvasTex(`label-${n.id}`, w, 9, (c) => {
-        c.fillStyle = 'rgba(27,31,58,0.85)';
+        c.fillStyle = 'rgba(34,26,52,0.82)';
         c.fillRect(1, 0, w - 2, 9);
         c.fillRect(0, 1, w, 7);
+        c.fillStyle = n.palette.shirt;
+        c.fillRect(1, 8, w - 2, 1);
         pixelText(c, text, 2, 2, '#ffffff');
       });
     }
@@ -168,6 +169,10 @@ export class OfficeScene extends Phaser.Scene {
       const bottom = (p.y + fh) * T;
       const x = p.x * T + Math.round((fw * T - art.w) / 2);
       this.add.image(x, bottom, `prop-${p.art}`).setOrigin(0, 1).setDepth(bottom - 1);
+      // bóng đổ mềm dưới chân đồ vật cho có chiều sâu
+      if (!NO_SHADOW.has(p.art)) {
+        this.add.ellipse(x + art.w / 2, bottom - 1, art.w + 2, 5, 0x1e1638, 0.16).setDepth(-500);
+      }
     }
   }
 

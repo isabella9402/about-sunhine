@@ -22,7 +22,17 @@ export default function TaskPanel({ compact = false }: { compact?: boolean }) {
     const current = main.find((m) => !completed.includes(m.id));
     return (
       <button className="task-card" onClick={() => setPanel('tasks')}>
-        <small className="px-font">TODAY&apos;S TASK · {doneMain}/{main.length}</small>
+        <div className="tc-head">
+          <small className="px-font">TODAY&apos;S TASK</small>
+          <span className="tc-dots" aria-label={`${doneMain}/${main.length}`}>
+            {main.map((m) => (
+              <i key={m.id} className={completed.includes(m.id) ? 'on' : ''} />
+            ))}
+          </span>
+          <small className="tc-count">
+            {doneMain}/{main.length}
+          </small>
+        </div>
         {current ? (
           <>
             <span>{current.title}</span>

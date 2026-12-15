@@ -107,9 +107,9 @@ function Header({ npcId }: { npcId: string }) {
   return (
     <div className="who">
       <Portrait palette={npc.palette} />
-      <div className="name px-font">
-        {npc.name.toUpperCase()}
-        <small>{npc.role.toUpperCase()}</small>
+      <div className="name-box">
+        <div className="name px-font">{npc.name.toUpperCase()}</div>
+        <div className="role">{npc.role}</div>
       </div>
     </div>
   );
