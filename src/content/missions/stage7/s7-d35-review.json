@@ -1,0 +1,176 @@
+{
+  "id": "s7-d35-review",
+  "stage": 7,
+  "day": 35,
+  "kind": "review",
+  "type": "conversation",
+  "title": "Performance Review: Project Manager",
+  "title_vi": "Đánh giá năng lực: Project Manager",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [
+    "s7-d35-go-live"
+  ],
+  "vocab": [
+    "executive-presence",
+    "stretch-assignment",
+    "hold-the-line"
+  ],
+  "xp": 70,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Welcome to your Project Manager review! 🌟 I watched the launch from the HR corner with popcorn. Bank watched it from his office with cookies. Different snacks, same tears. First question: what are you proudest of this stage?",
+      "npcLine_vi": "Chào mừng đến buổi đánh giá Project Manager! 🌟 Tôi xem buổi ra mắt từ góc HR với bỏng ngô. Bank xem từ văn phòng với bánh quy. Đồ ăn khác nhau, nước mắt như nhau. Câu đầu tiên: ở giai đoạn này, bạn tự hào nhất về điều gì?",
+      "guide_vi": "Ở cấp quản lý dự án, thành tích là kết quả của cả dự án: phạm vi, tiến độ, khách hàng, con người. Kể ngắn gọn, có mạch, có kết quả đo được.",
+      "choices": [
+        {
+          "text": "Steering the project through a rough week. We agreed a clear charter, handled a big change request with a trade-off, contained a production incident, and still launched on the promised date.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Một mạch chuyện hoàn chỉnh từ đầu đến cuối dự án, kết thúc bằng kết quả quan trọng nhất: đúng hẹn. Jin ghi chú bằng bút mực vàng.",
+          "next": "client"
+        },
+        {
+          "text": "Honestly? The steering committee. I walked in with amber, a plan and one question, and Bank decided in twelve minutes. Copter timed it.",
+          "score": 22,
+          "explain_vi": "Một khoảnh khắc cụ thể, đáng nhớ, và thể hiện đúng kỹ năng của PM: giúp lãnh đạo ra quyết định.",
+          "next": "client"
+        },
+        {
+          "text": "That I survived. Barely. Mostly on coffee.",
+          "score": 8,
+          "explain_vi": "Hài hước, nhưng Jin cần nghe về thành quả, không chỉ về cà phê.",
+          "better": "Steering the project through a rough week, and still launching on the promised date.",
+          "next": "client"
+        },
+        {
+          "text": "That Bank gave me a cookie. One. I counted.",
+          "score": 2,
+          "explain_vi": "Copter cũng đã đếm. Nhưng đó không phải thành tích để đưa vào hồ sơ thăng chức. 🍪",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "client",
+      "npcLine": "Lovely. Now, Bank's notes say: \"Calm under pressure. Too nice to Mara?\" With a question mark. Bank never writes question marks. Was there a moment you had to say no to the client?",
+      "npcLine_vi": "Tuyệt. Giờ thì, ghi chú của Bank viết: \"Bình tĩnh dưới áp lực. Quá dễ dãi với Mara?\" Có dấu chấm hỏi. Bank chưa bao giờ viết dấu chấm hỏi. Có lúc nào bạn phải nói không với khách hàng chưa?",
+      "guide_vi": "Hold the line = giữ vững lập trường. Nói không với khách hàng một cách chuyên nghiệp: chỉ ra tác động, đưa lựa chọn, để họ quyết.",
+      "choices": [
+        {
+          "text": "Yes. When Mara wanted a big new feature by the same date, I showed the impact and offered a trade-off. She chose, and I held the line on the date.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Ví dụ cụ thể, cho thấy cách nói không mà vẫn giữ quan hệ. Đúng câu trả lời Bank chờ đợi.",
+          "next": "senior"
+        },
+        {
+          "text": "When the posters already had wallets on them, I didn't promise a date I couldn't keep. Being liked is nice; being trusted matters more.",
+          "score": 22,
+          "explain_vi": "Câu kết rất C1, và ví dụ thể hiện sự chính trực dưới áp lực.",
+          "next": "senior"
+        },
+        {
+          "text": "No, I always say yes to clients. Happy client, happy life.",
+          "score": 8,
+          "explain_vi": "Luôn nói có là cách nhanh nhất để trễ hạn và mất lòng tin. Đúng điều Bank lo.",
+          "better": "Yes. When Mara wanted a big new feature by the same date, I showed the impact and offered a trade-off.",
+          "next": "senior"
+        }
+      ]
+    },
+    {
+      "id": "senior",
+      "npcLine": "That's what Bank wanted to hear. So, the big news: he'd like to promote you to Senior Project Manager. Several projects at once, bigger budgets, and you'd mentor our new PMs. How do you feel about that?",
+      "npcLine_vi": "Đó là điều Bank muốn nghe. Vậy, tin lớn đây: anh ấy muốn thăng chức bạn lên Senior Project Manager. Nhiều dự án cùng lúc, ngân sách lớn hơn, và bạn sẽ hướng dẫn các PM mới. Bạn cảm thấy thế nào?",
+      "guide_vi": "Stretch assignment = nhiệm vụ thử thách, vượt khỏi vùng an toàn để phát triển. Nhận vai trò mới một cách tự tin nhưng thực tế: nói rõ mình cần gì để thành công.",
+      "choices": [
+        {
+          "text": "Honoured, and a little daunted. Running several projects is a real stretch assignment, so I'd want clear priorities between them. But I'm ready, and I'd love to mentor new PMs.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Thật lòng về cảm xúc, chủ động nêu điều kiện để thành công, và nhiệt tình với phần hướng dẫn người mới.",
+          "next": "presence"
+        },
+        {
+          "text": "Excited. Before I say yes, may I ask what success looks like after six months? Then I'll know where to focus.",
+          "score": 22,
+          "explain_vi": "Hỏi tiêu chí thành công trước khi nhận việc: đúng tư duy quản lý.",
+          "next": "success"
+        },
+        {
+          "text": "More projects? Will I ever sleep again?",
+          "score": 8,
+          "explain_vi": "Câu đùa hiểu được, nhưng Jin cần biết bạn có sẵn sàng hay không.",
+          "better": "Honoured, and a little daunted. I'd want clear priorities between projects, but I'm ready.",
+          "next": "presence"
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "npcLine": "Jin checks his notes. \"Bank's three things: projects land without surprises, the client renews the contract, and you build two PMs who don't need you.\" He squints. \"He also wrote 'fewer incidents', crossed it out, then wrote it again.\"",
+      "npcLine_vi": "Jin xem ghi chú. \"Ba điều của Bank: các dự án về đích không bất ngờ, khách hàng gia hạn hợp đồng, và bạn đào tạo được hai PM không cần đến bạn nữa.\" Anh ấy nheo mắt. \"Anh ấy còn viết 'ít sự cố hơn', gạch đi, rồi lại viết lại.\"",
+      "choices": [
+        {
+          "text": "That's clear and fair. I'm ready to step up, and I'll start a mentoring plan for the new PMs this week.",
+          "score": 25,
+          "explain_vi": "Nhận vai trò với hành động cụ thể ngay tuần này. Jin mỉm cười.",
+          "next": "presence"
+        },
+        {
+          "text": "That's a lot of things.",
+          "score": 10,
+          "explain_vi": "Thật lòng, nhưng chưa nói mình có nhận hay không.",
+          "better": "That's clear and fair. I'm ready to step up.",
+          "next": "presence"
+        }
+      ]
+    },
+    {
+      "id": "presence",
+      "npcLine": "Wonderful. One growth area from Bank: \"Executive presence. Speaks to me like a colleague, not a CEO.\" Copter has added, in pencil: \"He secretly likes this.\" Copter can't lie, so... make of that what you will.",
+      "npcLine_vi": "Tuyệt vời. Một điểm cần phát triển từ Bank: \"Phong thái lãnh đạo. Nói chuyện với tôi như với đồng nghiệp, không phải với CEO.\" Copter viết thêm bằng bút chì: \"Thật ra anh ấy thích điều này.\" Copter không biết nói dối, nên... bạn tự hiểu nhé.",
+      "guide_vi": "Executive presence = phong thái lãnh đạo: nói ngắn gọn, kết luận trước, tự tin trước cấp cao. Nhận góp ý, rồi đưa ra kế hoạch cải thiện cụ thể.",
+      "choices": [
+        {
+          "text": "I'll take it as both. I'd like to work on executive presence: shorter messages, the decision first, details after. Could I present at the next board meeting, with feedback from Bank?",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Nhận góp ý một cách duyên dáng, nêu cách cải thiện cụ thể, và xin cơ hội thực hành có phản hồi.",
+          "next": "end"
+        },
+        {
+          "text": "That's fair. Could I shadow Bank in a few client meetings? I'd learn a lot from watching how he handles them.",
+          "score": 22,
+          "explain_vi": "Học bằng cách quan sát người giỏi nhất. Bank sẽ giả vờ khó chịu và thực ra rất vui.",
+          "next": "end"
+        },
+        {
+          "text": "I'll just talk to him more formally. Dear Sir, and so on.",
+          "score": 8,
+          "explain_vi": "Trang trọng hơn không phải là phong thái lãnh đạo. Đó là ngắn gọn, rõ ràng, tự tin.",
+          "better": "I'd like to work on executive presence: shorter messages, the decision first, details after.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Congratulations! 🎉 You're our new Senior Project Manager! Bank wrote the card himself. Seven words this time: \"Calm in fire. Honest in amber. Cookie earned.\" And Copter confirms there's a new jar on your desk. It's smaller. But it's yours.",
+      "npcLine_vi": "Chúc mừng! 🎉 Bạn là Senior Project Manager mới của chúng ta! Bank tự tay viết tấm thiệp. Lần này bảy chữ: \"Bình tĩnh giữa lửa. Trung thực khi vàng. Xứng đáng bánh quy.\" Và Copter xác nhận có một chiếc hũ mới trên bàn bạn. Nhỏ hơn. Nhưng là của bạn.",
+      "guide_vi": "Chúc mừng bạn đã lên Stage 8: Senior Project Manager (C1)!",
+      "end": true
+    }
+  ]
+}

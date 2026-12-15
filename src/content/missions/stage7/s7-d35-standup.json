@@ -1,0 +1,124 @@
+{
+  "id": "s7-d35-standup",
+  "stage": 7,
+  "day": 35,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up: launch day",
+  "title_vi": "Stand-up: ngày ra mắt",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "fingers-crossed",
+    "last-minute",
+    "countdown"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, launch crew! 🚀 Today's the day: go/no-go at ten, launch at six. I slept two hours and I feel incredible. Suspiciously incredible. Yesterday, today, blockers. PM first!",
+      "npcLine_vi": "Chào buổi sáng, đội ra mắt! 🚀 Hôm nay là ngày đó: họp go/no-go lúc mười giờ, ra mắt lúc sáu giờ. Mình ngủ có hai tiếng mà thấy tuyệt vời. Tuyệt vời một cách đáng ngờ. Hôm qua, hôm nay, vướng mắc. PM trước!",
+      "guide_vi": "Stand-up ngày ra mắt: ngắn, rõ mốc giờ, và nêu vướng mắc thật sự còn lại. Đây không phải lúc kể chuyện dài.",
+      "choices": [
+        {
+          "text": "Morning! Yesterday the steering committee approved option one, and the incident report went to Mara. Today: go/no-go at ten, launch at six. One blocker: Mara's support team still needs a briefing.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đủ ba phần, có mốc giờ, và vướng mắc cụ thể có thể xử lý ngay trong buổi sáng.",
+          "next": "hana"
+        },
+        {
+          "text": "Yesterday went well: Bank approved the plan. Today is launch day. Could I grab ten minutes with each owner before the go/no-go?",
+          "score": 22,
+          "explain_vi": "Gọn, và chủ động gặp từng người phụ trách trước buổi go/no-go. Tốt.",
+          "next": "hana"
+        },
+        {
+          "text": "Yesterday: stress. Today: more stress. Blockers: my blood pressure.",
+          "score": 8,
+          "explain_vi": "Thật lòng, nhưng team cần thông tin, không cần chỉ số huyết áp. Hãy nêu mốc giờ và vướng mắc.",
+          "better": "Yesterday the steering committee approved option one. Today: go/no-go at ten, launch at six. Blocker: support still needs a briefing.",
+          "next": "hana"
+        },
+        {
+          "text": "Today I'm launching. Tomorrow I'm hiding under my desk.",
+          "score": 2,
+          "explain_vi": "Gầm bàn của bạn đã bị Suga chiếm làm chỗ ngủ trưa. Và J-Hope vẫn chờ bản cập nhật thật. 🙈",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "hana",
+      "npcLine": "Hana raises her hand, then lowers it, then raises it again. \"Um, quick question! The customer email says 'launching at 6 pm'. But Mara's customers are in three time zones. Is that 6 pm... ours?\" Silence. J-Hope stops chewing.",
+      "npcLine_vi": "Hana giơ tay, rồi hạ xuống, rồi lại giơ lên. \"Ừm, em hỏi nhanh! Email gửi khách hàng ghi 'ra mắt lúc 6 giờ chiều'. Nhưng khách của chị Mara ở ba múi giờ. Vậy 6 giờ đó là... giờ của mình ạ?\" Im lặng. J-Hope ngừng nhai.",
+      "guide_vi": "Lỗi phút chót (last-minute) do người mới phát hiện: khen cụ thể, sửa ngay, và giao cho họ một phần việc để họ tự tin hơn.",
+      "choices": [
+        {
+          "text": "Great catch, Hana. Let's say 6 pm Vietnam time and add the times for the other two zones. Could you draft it? I'll review it before noon.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Khen đúng lúc, giải pháp rõ ràng, và tin tưởng giao việc cho Hana kèm thời hạn. Hana sẽ còn hỏi nhiều câu hay nữa.",
+          "next": "bank"
+        },
+        {
+          "text": "Good question. Let's check with Mara which time zone her customers expect, and update the email this morning. Thanks for spotting it.",
+          "score": 22,
+          "explain_vi": "Cảm ơn và kiểm tra với khách hàng trước khi sửa. Cẩn thận.",
+          "next": "bank"
+        },
+        {
+          "text": "Everybody knows what 6 pm means.",
+          "score": 8,
+          "explain_vi": "Ở ba múi giờ thì \"6 giờ\" có ba nghĩa. Và Hana vừa cứu bạn khỏi ba trăm email thắc mắc.",
+          "better": "Great catch, Hana. Let's say 6 pm Vietnam time and add the other two time zones.",
+          "next": "bank"
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "npcLine": "The door opens. Bank. Everyone straightens up. \"Carry on.\" He places a large box of cookies on the table. \"For six o'clock. Not before.\" He leaves. J-Hope, whispering: \"Did that just happen? PM, what do we do with the cookies?\"",
+      "npcLine_vi": "Cửa mở. Bank. Cả phòng ngồi thẳng lưng. \"Cứ tiếp tục.\" Anh ấy đặt một hộp bánh quy to lên bàn. \"Cho lúc sáu giờ. Không phải trước đó.\" Anh ấy đi ra. J-Hope thì thầm: \"Vừa rồi là thật à? PM ơi, mình làm gì với hộp bánh đây?\"",
+      "guide_vi": "Countdown = đếm ngược. Fingers crossed = cầu mong may mắn (bắt chéo ngón tay). Chen ngang vui vẻ: trả lời nhanh, giữ tinh thần, rồi kết thúc stand-up.",
+      "choices": [
+        {
+          "text": "We respect the countdown: the cookies stay sealed until six. Copter will know if we open them early. Copter always knows.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Vui, đúng tinh thần Bank, và biến hộp bánh thành mục tiêu chung cho cả team. Kết stand-up gọn gàng.",
+          "next": "end"
+        },
+        {
+          "text": "Let's put them in the meeting room for the go/no-go, sealed. A little motivation. Fingers crossed we earn them.",
+          "score": 22,
+          "explain_vi": "Dùng hộp bánh làm động lực, vẫn tôn trọng điều kiện của Bank.",
+          "next": "end"
+        },
+        {
+          "text": "Let's eat them now. What could go wrong?",
+          "score": 8,
+          "explain_vi": "Câu \"có gì sai được chứ\" vào ngày ra mắt là lời mời gọi xui xẻo. Và Bank đã nói rõ: sáu giờ.",
+          "better": "We respect the countdown: the cookies stay sealed until six.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "J-Hope: \"Great stand-up! Time zones fixed, cookies sealed, nerves... mostly fine. Fingers crossed, everyone. And if anything breaks at the last minute, we stay calm and blame nobody.\" Daniel, quietly: \"Especially not DNS.\"",
+      "npcLine_vi": "J-Hope: \"Stand-up tuyệt vời! Múi giờ đã sửa, bánh còn niêm phong, thần kinh... phần lớn ổn. Cầu may nhé mọi người. Và nếu có gì hỏng vào phút chót, ta bình tĩnh và không đổ lỗi cho ai.\" Daniel khẽ nói: \"Nhất là không đổ cho DNS.\"",
+      "end": true
+    }
+  ]
+}

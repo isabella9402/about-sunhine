@@ -1,0 +1,129 @@
+{
+  "id": "s7-d34-standup",
+  "stage": 7,
+  "day": 34,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up: steering committee day",
+  "title_vi": "Stand-up: ngày họp ban chỉ đạo",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "all-clear",
+    "on-standby",
+    "knock-on-effect"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, crew! 🌞 Big day: the steering committee is at two, and Bank has booked the whole hour. Copter has booked a second room, \"in case of overflow\". Nobody knows what that means. Yesterday, today, blockers. PM first!",
+      "npcLine_vi": "Chào buổi sáng cả đội! 🌞 Ngày trọng đại: họp ban chỉ đạo lúc hai giờ, và Bank đã đặt nguyên một tiếng. Copter đặt thêm một phòng nữa, \"phòng khi tràn\". Không ai hiểu thế nghĩa là gì. Hôm qua, hôm nay, vướng mắc. PM trước!",
+      "guide_vi": "Stand-up của PM: nêu kết quả hôm qua, việc quan trọng hôm nay, và vướng mắc cụ thể kèm người cần hỗ trợ. Ở trình độ C1, nói gọn, có thời hạn rõ ràng.",
+      "choices": [
+        {
+          "text": "Morning! Yesterday Mara signed off the change request, and the risk register is updated. Today I'm preparing the steering committee. No blockers, but I'll need fresh numbers from Jungkook by noon.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đủ ba phần, có kết quả cụ thể, và \"vướng mắc\" được biến thành một yêu cầu rõ ràng có hạn chót. Rất PM.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Yesterday was all about the change request, and Mara signed off. Today: steering committee prep. Jungkook, could I borrow ten minutes for the numbers?",
+          "score": 22,
+          "explain_vi": "Gọn và có hành động. Hỏi xin thời gian của Jungkook một cách lịch sự ngay trong buổi họp.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Yesterday: meetings. Today: meetings. Blockers: meetings.",
+          "score": 8,
+          "explain_vi": "Buồn cười, nhưng team không biết bạn đã làm được gì và cần gì. Hãy nêu kết quả cụ thể.",
+          "better": "Yesterday Mara signed off the change request. Today I'm preparing the steering committee, and I'll need fresh numbers from Jungkook by noon.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Can I skip today? I'm saving my voice for Bank.",
+          "score": 2,
+          "explain_vi": "J-Hope không cho ai trốn stand-up, kể cả PM. Nhất là PM. 🎤",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "jungkook",
+      "npcLine": "Jungkook, mid-sip: \"Numbers by noon, sure. But heads-up: the payment refactor slipped a day, so the wallet work slips too. Do I tell Bank, or do you?\" He looks like he'd rather tell nobody.",
+      "npcLine_vi": "Jungkook đang uống dở cà phê: \"Số liệu trước trưa, được thôi. Nhưng báo trước: phần refactor thanh toán trễ một ngày, nên phần ví điện tử cũng trễ theo. Mình báo Bank hay bạn báo?\" Trông cậu ấy như muốn không ai báo cả.",
+      "guide_vi": "Knock-on effect = hiệu ứng dây chuyền: một việc trễ kéo theo việc khác trễ. PM nhận việc báo cáo lên trên, nhưng cần nắm rõ tác động trước.",
+      "choices": [
+        {
+          "text": "I will, at the steering committee, with the knock-on effect on wallets and a fix. Thanks for flagging it early. Could you send me the new estimate before noon?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận trách nhiệm báo cáo, cảm ơn vì báo sớm (để lần sau cậu ấy vẫn báo sớm), và xin dữ liệu cần thiết.",
+          "next": "alert"
+        },
+        {
+          "text": "Let's look at the knock-on effect together after stand-up. If it touches the launch date, I'll raise it with Bank today.",
+          "score": 22,
+          "explain_vi": "Hẹn phân tích sau buổi họp để stand-up không kéo dài, và có điều kiện rõ ràng khi nào báo Bank.",
+          "next": "alert"
+        },
+        {
+          "text": "Let's not mention it. One day is nothing.",
+          "score": 8,
+          "explain_vi": "Một ngày trễ không báo hôm nay sẽ thành một tuần trễ bị phát hiện tuần sau. Ban chỉ đạo sinh ra để nghe chuyện này.",
+          "better": "I'll raise it at the steering committee, with the knock-on effect on wallets. Thanks for flagging it early.",
+          "next": "alert"
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "npcLine": "Suddenly Daniel's phone buzzes. Then buzzes again. And again. \"Sorry. Alerts on Mara's checkout. Error rate's climbing.\" He squints. \"Probably nothing. Probably.\" Everyone stares at the phone like it's a bomb.",
+      "npcLine_vi": "Bỗng điện thoại của Daniel rung. Rồi rung nữa. Rồi rung tiếp. \"Xin lỗi. Cảnh báo trên trang thanh toán của Mara. Tỷ lệ lỗi đang tăng.\" Anh ấy nheo mắt. \"Chắc không sao đâu. Chắc vậy.\" Cả phòng nhìn cái điện thoại như nhìn một quả bom.",
+      "guide_vi": "Sự cố chen ngang stand-up: để người phụ trách đi xử lý ngay, giữ người dự phòng sẵn sàng (on standby), và xin cập nhật. Đừng bắt người trực sự cố ngồi họp tiếp.",
+      "choices": [
+        {
+          "text": "Go, Daniel, we'll finish without you. Ping me the moment you know the impact. Suga, could you stay on standby in case it's real?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Ưu tiên sự cố hơn cuộc họp, xin cập nhật về tác động, và chuẩn bị sẵn người dự phòng. Quyết định trong một câu.",
+          "next": "end"
+        },
+        {
+          "text": "Let's pause for two minutes. Daniel, is it customer-facing? If yes, you take it, and I'll join you right after stand-up.",
+          "score": 22,
+          "explain_vi": "Hỏi một câu để phân loại mức độ, rồi giao việc rõ ràng. Hợp lý.",
+          "next": "end"
+        },
+        {
+          "text": "Can it wait until after stand-up? We're almost done.",
+          "score": 8,
+          "explain_vi": "Lỗi thanh toán của khách hàng không chờ stand-up xong. Mỗi phút là một đơn hàng thất bại.",
+          "better": "Go, Daniel, we'll finish without you. Ping me the moment you know the impact.",
+          "next": "end"
+        },
+        {
+          "text": "Just turn your phone off. Problem solved.",
+          "score": 2,
+          "explain_vi": "Tắt điện thoại không làm lỗi biến mất, chỉ làm bạn biết tin muộn hơn. Từ Twitter. 📵",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Daniel's already gone, laptop under his arm. J-Hope: \"Right! Good luck to Daniel, coffee for Suga, and courage for the steering committee. We wait for the all-clear before anyone says the word 'quiet'.\" Suga, from under his hood: \"On standby. Horizontally.\"",
+      "npcLine_vi": "Daniel đã đi mất, laptop kẹp nách. J-Hope: \"Được rồi! Chúc Daniel may mắn, cà phê cho Suga, và can đảm cho buổi họp ban chỉ đạo. Chưa có tín hiệu an toàn thì không ai được nói chữ 'yên bình'.\" Suga, từ trong mũ áo hoodie: \"Đang trực chờ. Ở tư thế nằm ngang.\"",
+      "end": true
+    }
+  ]
+}

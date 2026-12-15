@@ -1,0 +1,120 @@
+{
+  "id": "s7-d31-scope-question",
+  "stage": 7,
+  "day": 31,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Answer the designer's scope question",
+  "title_vi": "Trả lời câu hỏi về phạm vi của nhà thiết kế",
+  "npc": "linh",
+  "location": "open_space",
+  "requires": [
+    "s7-d31-charter"
+  ],
+  "vocab": [
+    "grey-area",
+    "non-negotiable",
+    "phase-two"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey 👋 saw the charter draft, love it. quick q: the store map is a 'stretch goal' 🤔 does that mean I design it or not? I already have 3 versions. one has a tiny animated cat",
+      "npcLine_vi": "chào 👋 thấy bản nháp hiến chương rồi, thích lắm. hỏi nhanh: bản đồ cửa hàng là 'mục tiêu mở rộng' 🤔 vậy mình có thiết kế nó không? mình có sẵn 3 phiên bản rồi. một bản có con mèo hoạt hình bé xíu",
+      "guide_vi": "Grey area = vùng xám, chưa rõ thuộc phạm vi hay không. Khi còn vùng xám, hãy nói rõ khi nào sẽ quyết định.",
+      "choices": [
+        {
+          "text": "thanks Linh! for now, no: core screens first. the store map is a grey area until week six, then we decide. could you keep the cat somewhere safe? 🐱",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả lời rõ \"chưa\", nói khi nào quyết định, và giữ thiện cảm với công sức của Linh. Hợp giọng Slack.",
+          "next": "nonneg"
+        },
+        {
+          "text": "good question. how many days would the map cost you? if it's small, we can keep it as a stretch goal without risking the core screens",
+          "score": 22,
+          "explain_vi": "Hỏi chi phí trước khi quyết định. Cách nghĩ của một PM thật sự.",
+          "next": "nonneg"
+        },
+        {
+          "text": "do whatever you want",
+          "score": 8,
+          "explain_vi": "Linh hỏi vì cần một quyết định. \"Tùy bạn\" khiến cô ấy có thể thiết kế sai thứ cả tuần.",
+          "better": "thanks Linh! for now, no: core screens first. the store map is a grey area until week six, then we decide.",
+          "next": "nonneg"
+        },
+        {
+          "text": "the cat is in scope. the cat IS the scope",
+          "score": 3,
+          "explain_vi": "Con mèo rất dễ thương. Nhưng Bank sẽ không trả tiền cho nó. 🐈",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "nonneg",
+      "npcLine": "ok fair 😌 then what's non-negotiable for launch? Mara told me 'everything is important'. which in designer language means nothing is",
+      "npcLine_vi": "ok hợp lý 😌 vậy cái gì là bắt buộc phải có khi ra mắt? Mara nói với mình 'mọi thứ đều quan trọng'. mà trong ngôn ngữ designer thì nghĩa là chẳng có gì quan trọng cả",
+      "guide_vi": "Non-negotiable = không thể thương lượng, bắt buộc phải có.",
+      "choices": [
+        {
+          "text": "three non-negotiables: sign-up, earning points, and redeeming a reward. if those work beautifully, we launch. everything else is a bonus",
+          "score": 25,
+          "explain_vi": "Ba thứ bắt buộc rõ ràng, có tiêu chí ra mắt. Linh biết ngay phải tập trung vào đâu.",
+          "next": "phase"
+        },
+        {
+          "text": "let's ask Mara to rank the screens with us tomorrow. I'll bring the charter, you bring the mockups, and we leave with a top three",
+          "score": 22,
+          "explain_vi": "Cùng khách hàng xếp ưu tiên, có kế hoạch cụ thể. Rất hợp tác.",
+          "next": "phase"
+        },
+        {
+          "text": "everything is non-negotiable, like Mara said",
+          "score": 8,
+          "explain_vi": "Nếu mọi thứ đều bắt buộc, team không biết ưu tiên gì khi thiếu thời gian.",
+          "better": "three non-negotiables: sign-up, earning points, and redeeming a reward. everything else is a bonus",
+          "next": "phase"
+        }
+      ]
+    },
+    {
+      "id": "phase",
+      "npcLine": "love it. last one: where do the animated cat and the 3 map versions go? I can't just delete them, they have names 😭",
+      "npcLine_vi": "tuyệt. câu cuối: con mèo hoạt hình và 3 phiên bản bản đồ thì để đâu? mình không nỡ xóa, chúng có tên hết rồi 😭",
+      "guide_vi": "Phase two = giai đoạn hai. Ý tưởng chưa làm bây giờ nên được ghi lại cho giai đoạn sau, không xóa bỏ.",
+      "choices": [
+        {
+          "text": "let's start a phase two board and move them there, with a short note on why. nothing's deleted, just scheduled for later ✨",
+          "score": 25,
+          "explain_vi": "Không ai mất công sức, ý tưởng được lưu lại có lý do. Đúng cách quản lý \"để sau\".",
+          "next": "end"
+        },
+        {
+          "text": "keep them in a 'later' folder. if we finish the core early, the map is the first thing we pull in",
+          "score": 22,
+          "explain_vi": "Lưu lại và hứa ưu tiên nếu có thời gian. Linh thấy được tôn trọng.",
+          "next": "end"
+        },
+        {
+          "text": "delete them, we don't need them",
+          "score": 8,
+          "explain_vi": "Ý tưởng tốt cho giai đoạn sau mà xóa đi thì phí, và Linh sẽ buồn cả ngày.",
+          "better": "let's start a phase two board and move them there, with a short note on why.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "phase two board created ✨ I named the cat 'Scope'. so when someone asks 'is Scope in?', the answer is 'Scope is resting' 😴",
+      "npcLine_vi": "đã tạo bảng giai đoạn hai ✨ mình đặt tên con mèo là 'Scope'. nên khi ai hỏi 'Scope có trong đó không?', câu trả lời là 'Scope đang nghỉ ngơi' 😴",
+      "end": true
+    }
+  ]
+}

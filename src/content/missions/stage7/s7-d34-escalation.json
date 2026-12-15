@@ -1,0 +1,281 @@
+{
+  "id": "s7-d34-escalation",
+  "stage": 7,
+  "day": 34,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Contain, communicate, escalate",
+  "title_vi": "Khoanh vùng, thông báo, báo cáo lên trên",
+  "npc": "daniel",
+  "location": "it_helpdesk",
+  "vocab": [
+    "blast-radius",
+    "containment",
+    "status-page",
+    "bridge-call"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Bad news, delivered calmly, because panic doesn't scale. Mara's checkout has been failing for twenty minutes. Roughly one payment in five. Suga's tailing the logs, I've got dashboards. You're the PM. What do you need from me first?",
+      "npcLine_vi": "Tin xấu, được báo một cách bình tĩnh, vì hoảng loạn không mở rộng quy mô được. Trang thanh toán của Mara lỗi hai mươi phút rồi. Khoảng một trong năm giao dịch thất bại. Suga đang theo dõi log, tôi có dashboard. Bạn là PM. Bạn cần gì ở tôi trước tiên?",
+      "guide_vi": "Sự cố production: PM không sửa code, PM điều phối. Thứ tự vàng: hiểu phạm vi ảnh hưởng (blast radius), khoanh vùng (containment), thông báo, rồi mới tìm nguyên nhân gốc.",
+      "choices": [
+        {
+          "text": "First, the blast radius: which customers, and how many payments? And can we contain it now, rather than fix it properly later?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Hỏi đúng hai câu quan trọng nhất: ảnh hưởng tới đâu, và có cách cầm máu ngay không. Sửa triệt để để sau.",
+          "next": "scope"
+        },
+        {
+          "text": "Let's open a bridge call with you, Suga and Jungkook, so we have one channel. Meanwhile, what changed in the last hour?",
+          "score": 22,
+          "explain_vi": "Mở một kênh duy nhất cho sự cố và hỏi \"có gì vừa thay đổi\": câu hỏi chẩn đoán nhanh nhất trong DevOps.",
+          "next": "change"
+        },
+        {
+          "text": "Can you just fix it quickly? I'll tell everyone afterwards.",
+          "score": 8,
+          "explain_vi": "\"Sửa nhanh rồi báo sau\" thường thành \"sửa chậm và không ai biết\". Hãy hiểu phạm vi và khoanh vùng trước.",
+          "better": "First, the blast radius: which customers, and how many payments? And can we contain it now?",
+          "next": "scope"
+        },
+        {
+          "text": "Have you tried turning the client off and on again?",
+          "score": 2,
+          "explain_vi": "Daniel không tắt bật khách hàng được. Mara cũng không thích bị tắt. 🔌",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "npcLine": "Card payments only, mostly mobile. About 400 failed orders so far. We deployed a config change at 9:40, new fraud rules for Mara's security team. Containment option: roll back the config. Five minutes. But her security team loses the new rules.",
+      "npcLine_vi": "Chỉ thanh toán thẻ, chủ yếu trên điện thoại. Khoảng 400 đơn thất bại tính đến giờ. Lúc 9:40 bọn tôi triển khai một thay đổi cấu hình, bộ luật chống gian lận mới cho đội bảo mật của Mara. Phương án khoanh vùng: rollback cấu hình. Năm phút. Nhưng đội bảo mật của chị ấy mất bộ luật mới.",
+      "guide_vi": "Đánh đổi khi khoanh vùng: chấp nhận mất một tính năng tạm thời để dừng thiệt hại. Quyết định nhanh, giải thích lý do, và nhận việc báo cho bên bị ảnh hưởng.",
+      "choices": [
+        {
+          "text": "Roll it back. A broken checkout costs more than a few hours on the old rules. I'll tell Mara's security lead myself and agree a safer re-release.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Quyết định dứt khoát, có lập luận về chi phí, và tự nhận phần giao tiếp khó. Đúng vai trò PM.",
+          "next": "comms"
+        },
+        {
+          "text": "Can we switch off just the fraud rules with a feature flag, instead of rolling back everything? If not, roll back.",
+          "score": 22,
+          "explain_vi": "Tìm cách khoanh vùng hẹp hơn, giữ lại phần còn lại của bản phát hành, và vẫn có phương án dự phòng.",
+          "next": "flag"
+        },
+        {
+          "text": "Let's debug it in production first. Rolling back feels like admitting defeat.",
+          "score": 8,
+          "explain_vi": "Rollback không phải thua, mà là cầm máu. Debug trong khi khách hàng vẫn bị trừ tiền là thua thật.",
+          "better": "Roll it back. A broken checkout costs more than a few hours on the old rules.",
+          "next": "debug"
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "npcLine": "Good instinct. Bridge is open; Suga joined in his pyjama hoodie. What changed: a config deploy at 9:40, new fraud rules. About 400 failed card payments. We can roll back in five minutes, but Mara's security team loses the new rules for now.",
+      "npcLine_vi": "Phản xạ tốt. Bridge call đã mở; Suga tham gia trong bộ hoodie ngủ. Thứ vừa thay đổi: một lần triển khai cấu hình lúc 9:40, bộ luật chống gian lận mới. Khoảng 400 giao dịch thẻ thất bại. Bọn tôi rollback được trong năm phút, nhưng đội bảo mật của Mara tạm thời mất bộ luật mới.",
+      "guide_vi": "Bridge call = cuộc gọi chung, mở liên tục trong lúc xử lý sự cố, để mọi người cùng nắm thông tin ở một chỗ.",
+      "choices": [
+        {
+          "text": "Then roll it back. A broken checkout costs more than a few hours on the old rules. I'll tell Mara's security lead myself.",
+          "score": 25,
+          "explain_vi": "Dùng dữ kiện vừa có để quyết định ngay, và tự nhận phần báo tin.",
+          "next": "comms"
+        },
+        {
+          "text": "Let's wait ten minutes and see if it recovers by itself.",
+          "score": 10,
+          "explain_vi": "Mười phút nữa là thêm khoảng 200 giao dịch thất bại. Nguyên nhân đã rõ, hãy khoanh vùng.",
+          "better": "Then roll it back. A broken checkout costs more than a few hours on the old rules.",
+          "next": "comms"
+        }
+      ]
+    },
+    {
+      "id": "flag",
+      "npcLine": "Checking... yes, the rules sit behind a flag. Flag off means fraud checks fall back to last year's rules. Safe, boring, ran for two years without trouble. But Mara's security lead might not love it.",
+      "npcLine_vi": "Để xem... đúng, bộ luật nằm sau một feature flag. Tắt flag thì kiểm tra gian lận quay về bộ luật năm ngoái. An toàn, nhàm chán, chạy hai năm không sự cố. Nhưng trưởng nhóm bảo mật của Mara có thể không thích.",
+      "choices": [
+        {
+          "text": "The old rules ran safely for two years. Switch the flag off now, and I'll get her agreement in writing within the hour.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Lập luận bằng lịch sử vận hành, hành động ngay, và hợp thức hóa quyết định bằng văn bản sau.",
+          "next": "comms"
+        },
+        {
+          "text": "Then let's ask her first and wait for her answer.",
+          "score": 10,
+          "explain_vi": "Xin phép trước khi cầm máu nghĩa là thêm hàng trăm giao dịch lỗi trong lúc chờ email trả lời.",
+          "better": "The old rules ran safely for two years. Switch the flag off now, and I'll get her agreement in writing.",
+          "next": "comms"
+        }
+      ]
+    },
+    {
+      "id": "debug",
+      "npcLine": "Daniel doesn't even look up. \"Every minute we debug, another twenty payments fail. That's real money and real angry customers. Containment first, curiosity later?\"",
+      "npcLine_vi": "Daniel không thèm ngẩng lên. \"Mỗi phút ta debug là thêm hai mươi giao dịch thất bại. Đó là tiền thật và khách hàng giận thật. Khoanh vùng trước, tò mò sau nhé?\"",
+      "guide_vi": "Containment = khoanh vùng, ngăn thiệt hại lan rộng. Tìm nguyên nhân gốc trên staging sau khi đã an toàn.",
+      "choices": [
+        {
+          "text": "You're right. Roll back now, and we'll investigate the root cause on staging afterwards.",
+          "score": 25,
+          "explain_vi": "Nhận góp ý nhanh, ra quyết định đúng, và vẫn giữ việc tìm nguyên nhân cho sau.",
+          "next": "comms"
+        },
+        {
+          "text": "Okay, five more minutes of debugging, then we roll back.",
+          "score": 10,
+          "explain_vi": "Năm phút là thêm khoảng 100 khách hàng bực bội. Rollback ngay rồi điều tra sau.",
+          "better": "You're right. Roll back now, and we'll investigate the root cause on staging afterwards.",
+          "next": "comms"
+        }
+      ]
+    },
+    {
+      "id": "comms",
+      "npcLine": "Done. Error rate's back to normal. 📉 Now the hard part: communication. Mara's support team will notice in about ten minutes. Status page, Mara, Bank: who hears what, and when?",
+      "npcLine_vi": "Xong. Tỷ lệ lỗi về bình thường. 📉 Giờ là phần khó: thông báo. Khoảng mười phút nữa đội hỗ trợ của Mara sẽ phát hiện. Trang trạng thái, Mara, Bank: ai nghe gì, và khi nào?",
+      "guide_vi": "Status page = trang trạng thái dịch vụ công khai cho khách hàng. Nguyên tắc: khách hàng phải nghe tin từ bạn trước khi nghe từ người dùng của họ. Báo sếp ngắn gọn, báo cáo đầy đủ sau.",
+      "choices": [
+        {
+          "text": "Mara hears it from me before her team notices: impact, and that it's contained. The status page goes up now. Bank gets two lines, and a full report by five.",
+          "score": 25,
+          "rep": {
+            "client": 1,
+            "boss": 1
+          },
+          "explain_vi": "Đúng thứ tự, đúng người, đúng độ dài. Mỗi bên nhận đúng lượng thông tin họ cần.",
+          "next": "escalate"
+        },
+        {
+          "text": "Could you draft the status page while I call Mara? Bank gets a short summary right after. Nobody should hear it from social media first.",
+          "score": 22,
+          "explain_vi": "Chia việc song song và gọi điện cho khách hàng thay vì chỉ nhắn tin. Rất chủ động.",
+          "next": "escalate"
+        },
+        {
+          "text": "Let's not mention it. It's fixed, and nobody likes bad news.",
+          "score": 8,
+          "explain_vi": "Che giấu sự cố đã có 400 đơn lỗi gần như chắc chắn sẽ bị phát hiện, và khi đó thứ mất đi là lòng tin.",
+          "better": "Mara hears it from me before her team notices: impact, and that it's contained. The status page goes up now.",
+          "next": "hidden"
+        },
+        {
+          "text": "Let's blame DNS. Daniel says it's always DNS.",
+          "score": 2,
+          "explain_vi": "Daniel nói \"không bao giờ là DNS\". Và lần này đúng là không phải. Đổ lỗi sai còn tệ hơn im lặng. 🙃",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "npcLine": "Two minutes later, Mara's support lead posts in the shared channel: \"Is checkout broken?? Customers are furious.\" Daniel exhales slowly. \"So she found out from her customers. That's the worst way.\" 😬",
+      "npcLine_vi": "Hai phút sau, trưởng nhóm hỗ trợ của Mara đăng vào kênh chung: \"Trang thanh toán hỏng à?? Khách đang rất giận.\" Daniel thở ra thật chậm. \"Vậy là chị ấy biết từ khách hàng của mình. Đó là cách tệ nhất.\" 😬",
+      "guide_vi": "Sửa sai nhanh: nhận trách nhiệm, chủ động liên hệ, đưa thông tin đầy đủ. Không biện minh.",
+      "choices": [
+        {
+          "text": "That's on me. I'll call Mara now: impact, containment, next steps. And the status page goes up immediately.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "\"That's on me\" là câu mạnh nhất lúc này. Rồi hành động ngay.",
+          "next": "escalate"
+        },
+        {
+          "text": "Let's tell her it was a tiny glitch.",
+          "score": 10,
+          "explain_vi": "400 đơn lỗi không phải trục trặc nhỏ. Giảm nhẹ sự thật chỉ làm khách hàng giận thêm khi biết số thật.",
+          "better": "That's on me. I'll call Mara now: impact, containment, next steps.",
+          "next": "escalate"
+        }
+      ]
+    },
+    {
+      "id": "escalate",
+      "npcLine": "Daniel frowns at a new query. \"Twist. Of the 400 failed orders, about 60 customers were charged but got no order. Their money's in limbo. That's a finance and legal question, not a DevOps one. Do we escalate?\"",
+      "npcLine_vi": "Daniel cau mày nhìn một truy vấn mới. \"Có biến. Trong 400 đơn lỗi, khoảng 60 khách bị trừ tiền nhưng không có đơn hàng. Tiền của họ đang lơ lửng. Đây là chuyện tài chính và pháp lý, không phải DevOps. Mình có báo cáo lên trên không?\"",
+      "guide_vi": "Escalate = báo cáo lên cấp có thẩm quyền. Báo đúng lúc, kèm số liệu và một đề xuất cụ thể, để sếp chỉ cần quyết định.",
+      "choices": [
+        {
+          "text": "Yes, immediately. I'll escalate to Bank and Mara's finance lead with the numbers, and propose automatic refunds within 24 hours. Customers shouldn't pay for our bug.",
+          "score": 25,
+          "rep": {
+            "boss": 2,
+            "client": 1
+          },
+          "explain_vi": "Báo lên ngay, đúng người, có số liệu, có đề xuất. Và câu cuối thể hiện đúng giá trị nghề nghiệp.",
+          "next": "people"
+        },
+        {
+          "text": "Could you export the list of charged-but-no-order payments? I'll take it to Bank in ten minutes, with a refund proposal.",
+          "score": 22,
+          "explain_vi": "Thu thập dữ liệu trước khi báo, với thời hạn ngắn. Bank thích số liệu.",
+          "next": "people"
+        },
+        {
+          "text": "Let's wait until the end of the month and see if anyone complains.",
+          "score": 8,
+          "explain_vi": "Khách bị trừ tiền mà không có hàng sẽ phàn nàn trong vài giờ, không phải cuối tháng. Và họ sẽ phàn nàn công khai.",
+          "better": "Yes, immediately. I'll escalate to Bank with the numbers, and propose automatic refunds within 24 hours.",
+          "next": "people"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "npcLine": "Bank replied in four words: \"Do it. Tell me more.\" Refunds are queued. Then Daniel lowers his voice. \"Last thing. Jungkook approved that config change. He's asking if he's in trouble. He's on his sixth coffee.\"",
+      "npcLine_vi": "Bank trả lời đúng bốn chữ: \"Làm đi. Kể thêm sau.\" Lệnh hoàn tiền đã xếp hàng. Rồi Daniel hạ giọng. \"Việc cuối. Jungkook là người duyệt thay đổi cấu hình đó. Cậu ấy đang hỏi mình có bị phạt không. Cậu ấy đang ở ly cà phê thứ sáu.\"",
+      "guide_vi": "Sau sự cố: postmortem không đổ lỗi (blameless). Hỏi \"quy trình nào để lỗi lọt qua\", không hỏi \"ai làm sai\".",
+      "choices": [
+        {
+          "text": "Nobody's in trouble. We'll run a blameless postmortem: what let a risky config reach production untested? Please tell him that from me, and take away the sixth coffee.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Trấn an ngay, chuyển trọng tâm sang quy trình, và một câu đùa đúng lúc. Team sẽ tiếp tục báo lỗi sớm vì không sợ bị phạt.",
+          "next": "end"
+        },
+        {
+          "text": "I'll talk to him myself after the report. It's a process gap, not a person problem.",
+          "score": 22,
+          "explain_vi": "Nói chuyện trực tiếp và đúng tinh thần. Nói sớm hơn thì Jungkook đỡ lo hơn.",
+          "next": "end"
+        },
+        {
+          "text": "Well, he did approve it. Let's see what Bank says.",
+          "score": 8,
+          "explain_vi": "Để một người chờ \"xem sếp nói gì\" sau sự cố là cách nhanh nhất để lần sau không ai dám báo lỗi.",
+          "better": "Nobody's in trouble. We'll run a blameless postmortem: what let a risky config reach production untested?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "The status page turns green. 🟢 Refunds go out at six. Daniel starts the incident timeline. \"For the record: it wasn't DNS. This time.\" Behind him, Suga is asleep on the beanbag, still wearing his headset. \"Let him be. He earned it.\"",
+      "npcLine_vi": "Trang trạng thái chuyển xanh. 🟢 Lệnh hoàn tiền chạy lúc sáu giờ. Daniel bắt đầu viết dòng thời gian sự cố. \"Ghi nhận: không phải do DNS. Lần này.\" Sau lưng anh ấy, Suga đang ngủ trên ghế lười, vẫn đeo tai nghe. \"Để cậu ấy ngủ. Cậu ấy xứng đáng.\"",
+      "end": true
+    }
+  ]
+}

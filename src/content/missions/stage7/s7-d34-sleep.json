@@ -1,0 +1,93 @@
+{
+  "id": "s7-d34-sleep",
+  "stage": 7,
+  "day": 34,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Send an exhausted colleague home",
+  "title_vi": "Cho đồng nghiệp kiệt sức về nghỉ",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "vocab": [
+    "time-off-in-lieu",
+    "sleep-deprived",
+    "call-it-a-day"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey. quick q. I was on call all night (backup job, don't ask), then the checkout bridge call. I've been awake since yesterday morning. my eyes are buffering. ok if I go home?",
+      "npcLine_vi": "này. hỏi nhanh. tôi trực cả đêm (job backup, đừng hỏi), rồi đến bridge call sự cố thanh toán. tôi thức từ sáng hôm qua. mắt tôi đang tải chậm. tôi về nhà được không?",
+      "guide_vi": "Time off in lieu = nghỉ bù cho giờ làm thêm. Người kiệt sức thì làm sai nhiều hơn: cho về nghỉ là quyết định an toàn, không chỉ là tử tế.",
+      "choices": [
+        {
+          "text": "absolutely, please go home and sleep 🙏 you held the fort today. daniel's got the incident covered. and take tomorrow morning as time off in lieu, I'll sort it with jin",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Đồng ý ngay, ghi nhận công sức, trấn an rằng sự cố đã có người lo, và tự lo thủ tục nghỉ bù. Suga sẽ nhớ chuyện này.",
+          "next": "handover"
+        },
+        {
+          "text": "yes, call it a day. before you go, does daniel need anything from you? 5 minutes max, then home",
+          "score": 22,
+          "explain_vi": "Cho về, nhưng kiểm tra bàn giao trước, có giới hạn thời gian rõ ràng. Thực tế.",
+          "next": "handover"
+        },
+        {
+          "text": "can you stay till 6? just in case",
+          "score": 8,
+          "explain_vi": "Một người thức hơn 30 tiếng \"phòng khi cần\" thì chính là rủi ro. Cho về và hỏi bàn giao.",
+          "better": "absolutely, please go home and sleep 🙏 daniel's got the incident covered. take tomorrow morning as time off in lieu",
+          "next": "handover"
+        },
+        {
+          "text": "sleep is for people without production systems 😎",
+          "score": 2,
+          "explain_vi": "Văn hóa \"không ngủ\" là cách nhanh nhất để có sự cố tiếp theo. Và Suga sẽ không bao giờ trả lời tin nhắn của bạn nữa. 😴",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "npcLine": "thanks 😴 one thing: the refund script runs at 6. someone should watch it. I wrote the steps in the runbook. I think. I was very sleep-deprived when I wrote it",
+      "npcLine_vi": "cảm ơn 😴 một việc: script hoàn tiền chạy lúc 6 giờ. cần ai đó theo dõi. tôi đã ghi các bước vào runbook. tôi nghĩ vậy. lúc viết tôi thiếu ngủ trầm trọng",
+      "guide_vi": "Sleep-deprived = thiếu ngủ. Nhận phần bàn giao về mình, rồi để người kia thật sự nghỉ.",
+      "choices": [
+        {
+          "text": "I'll ask daniel to watch the 6pm run and check the runbook with him now. you're officially off duty. phone on silent, that's an order. a kind order 😄",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận việc, có người cụ thể, kiểm tra runbook, và một câu đùa ấm áp. Suga được nghỉ thật.",
+          "next": "end"
+        },
+        {
+          "text": "no problem, I'll make sure someone watches it. go rest, seriously",
+          "score": 22,
+          "explain_vi": "Nhận việc và cho nghỉ. Nêu tên người theo dõi thì Suga sẽ yên tâm hơn.",
+          "next": "end"
+        },
+        {
+          "text": "just set an alarm and check it from home",
+          "score": 8,
+          "explain_vi": "\"Về nhà nhưng vẫn làm\" không phải là nghỉ. Hãy giao cho người đang thức.",
+          "better": "I'll ask daniel to watch the 6pm run. you're officially off duty. phone on silent 😄",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "ok 🙏 going. if anyone pings me, tell them I'm in a meeting. with my pillow. for 14 hours 💤",
+      "npcLine_vi": "ok 🙏 về đây. ai ping tôi thì bảo tôi đang họp. với cái gối. trong 14 tiếng 💤",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "s7-d35-announcement",
+  "stage": 7,
+  "day": 35,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Draft: launch press release (approve by 7)",
+  "title": "Talk the CEO out of over-promising",
+  "title_vi": "Thuyết phục CEO đừng nói quá",
+  "npc": "bank",
+  "location": "ceo_office",
+  "requires": [
+    "s7-d35-go-live"
+  ],
+  "vocab": [
+    "overstate",
+    "press-release",
+    "under-promise"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Draft press release. Approve by 7.\n\"Sunshine Software launches a flawless platform. Zero bugs. Infinite scale. Customers weep with joy.\"\nCopter refused to proofread it. Says it isn't true. Copter is very annoying today.\nBank",
+      "npcLine_vi": "Bản nháp thông cáo báo chí. Duyệt trước 7 giờ.\n\"Sunshine Software ra mắt nền tảng hoàn hảo. Không lỗi. Mở rộng vô hạn. Khách hàng khóc vì hạnh phúc.\"\nCopter từ chối soát lỗi. Bảo là không đúng sự thật. Hôm nay Copter rất phiền.\nBank",
+      "guide_vi": "Press release = thông cáo báo chí. Overstate = nói quá sự thật. Góp ý cho sếp: khen trước, nêu rủi ro bằng sự thật cụ thể, và đưa luôn phương án thay thế.",
+      "choices": [
+        {
+          "text": "Hi Bank,\nCongratulations on the launch! I'd suggest we don't overstate it: we fixed a bug two hours before go-live, and Mara remembers this week's incident. How about: \"Sunshine Software launches a faster, simpler checkout, live for Mara's customers today.\"\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Chúc mừng, nêu lý do bằng sự thật mà Bank không thể cãi, và đưa ngay câu thay thế. Bank chỉ cần gật đầu.",
+          "next": "number"
+        },
+        {
+          "text": "Hi Bank,\nLove the energy! Could we keep it factual, though? \"Zero bugs\" is the first thing journalists and Mara will test. I can send a revised draft in 15 minutes.\nBest regards",
+          "score": 22,
+          "explain_vi": "Góp ý lịch sự, chỉ ra rủi ro thật, và hẹn bản sửa. Tốt, dù chưa đưa câu thay thế ngay.",
+          "next": "revised"
+        },
+        {
+          "text": "Hi Bank,\nLooks great, approved!\nBest regards",
+          "score": 8,
+          "explain_vi": "\"Không lỗi\" trong một ngày vừa sửa lỗi phút chót? Nhà báo và Mara sẽ là người đầu tiên kiểm tra.",
+          "better": "Hi Bank,\nCongratulations! I'd suggest we don't overstate it. How about: \"Sunshine Software launches a faster, simpler checkout.\"\nBest regards",
+          "next": "copter"
+        },
+        {
+          "text": "Hi Bank,\nCould we also add \"and the CEO is extremely handsome\"?\nBest regards",
+          "score": 2,
+          "explain_vi": "Danh hiệu đó đã thuộc về Jin. Có đăng ký bản quyền. 💇",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "number",
+      "npcLine": "Fine. Less weeping. But I want a number. Journalists love a number. Give me a number.\nBank",
+      "npcLine_vi": "Được. Bớt khóc. Nhưng tôi muốn một con số. Nhà báo thích con số. Đưa tôi một con số.\nBank",
+      "guide_vi": "Under-promise = hứa ít hơn khả năng thực tế, để kết quả vượt mong đợi. Dùng con số thật, đo được.",
+      "choices": [
+        {
+          "text": "Hi Bank,\nHere's a true one: \"Checkout now takes 40 seconds instead of 2 minutes.\" Tomás measured it this afternoon. Let's under-promise in the release and let customers discover the rest.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Một con số thật, có nguồn, và một nguyên tắc truyền thông mà Bank sẽ thích: hứa ít, làm nhiều.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Bank,\nWe could say \"millions of users\"? It might be true one day.\nBest regards",
+          "score": 10,
+          "explain_vi": "\"Có thể đúng vào một ngày nào đó\" vẫn là nói quá. Hãy dùng con số đã đo được.",
+          "better": "Hi Bank,\nHere's a true one: \"Checkout now takes 40 seconds instead of 2 minutes.\" Tomás measured it.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "revised",
+      "npcLine": "Fifteen minutes. Fine. Make it exciting. Not \"factual\". Factual is a word for tax forms.\nBank",
+      "npcLine_vi": "Mười lăm phút. Được. Làm cho nó hấp dẫn. Không phải \"đúng sự thật\". Đúng sự thật là từ dành cho tờ khai thuế.\nBank",
+      "choices": [
+        {
+          "text": "Hi Bank,\nHere's one that's exciting and true: \"Checkout in 40 seconds instead of 2 minutes. Live today for Mara's customers.\" Tomás measured it. Real numbers travel further than big adjectives.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Chứng minh rằng sự thật cũng có thể hấp dẫn, bằng một con số cụ thể. Câu cuối rất thuyết phục.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Bank,\nOkay: \"An amazing, incredible, fantastic launch.\"\nBest regards",
+          "score": 10,
+          "explain_vi": "Ba tính từ không làm câu hấp dẫn hơn. Một con số thật thì có.",
+          "better": "Hi Bank,\nHere's one that's exciting and true: \"Checkout in 40 seconds instead of 2 minutes.\"\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "copter",
+      "npcLine": "Copter has blocked the send button. He says he will not distribute \"Zero bugs\" under any circumstances. He has a point. Do not tell him I said that.\nWhat do I send instead?\nBank",
+      "npcLine_vi": "Copter đã chặn nút gửi. Cậu ấy nói sẽ không phát hành câu \"Không lỗi\" trong bất kỳ trường hợp nào. Cậu ấy có lý. Đừng nói với cậu ấy là tôi nói vậy.\nVậy tôi gửi gì thay thế?\nBank",
+      "guide_vi": "Sửa sai: thừa nhận đã duyệt vội, rồi đưa ngay câu thay thế dựa trên sự thật.",
+      "choices": [
+        {
+          "text": "Hi Bank,\nCopter's right, and I approved it too quickly. Try this: \"Sunshine Software launches a faster checkout: 40 seconds instead of 2 minutes, live today.\" Every word is true.\nBest regards",
+          "score": 25,
+          "explain_vi": "Nhận lỗi gọn gàng, đưa câu thay thế có số liệu thật. Copter mở khóa nút gửi.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Bank,\nMaybe just remove \"Zero bugs\" and keep the rest?\nBest regards",
+          "score": 10,
+          "explain_vi": "\"Mở rộng vô hạn\" và \"khóc vì hạnh phúc\" vẫn còn đó. Hãy viết lại bằng sự thật.",
+          "better": "Hi Bank,\nTry this: \"Sunshine Software launches a faster checkout: 40 seconds instead of 2 minutes.\"\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Approved. Sent. Copter has unblocked the send button and is smiling. It is unsettling.\nGood work today. The cookie jar is open.\nBank",
+      "npcLine_vi": "Đã duyệt. Đã gửi. Copter đã mở khóa nút gửi và đang mỉm cười. Thật đáng sợ.\nHôm nay làm tốt lắm. Hũ bánh quy đang mở.\nBank",
+      "end": true
+    }
+  ]
+}

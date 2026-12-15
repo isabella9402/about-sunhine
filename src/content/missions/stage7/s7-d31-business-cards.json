@@ -1,0 +1,119 @@
+{
+  "id": "s7-d31-business-cards",
+  "stage": 7,
+  "day": 31,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Your new business cards (please check the spelling)",
+  "title": "Check your new business cards",
+  "title_vi": "Kiểm tra danh thiếp mới",
+  "npc": "jin",
+  "location": "hr",
+  "vocab": [
+    "business-card",
+    "job-description",
+    "effective-immediately"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nCongratulations again! Your new title is effective immediately, and your business cards go to print at four.\nPlease confirm: 'Project Manager'. Not 'Manger'. Copter told me about the nameplate.\nYour new job description is attached. Section 3 says 'other duties as assigned'. Bank wrote that.\nBest regards,\nJin, HR Manager (still handsome)",
+      "npcLine_vi": "Chào bạn,\nChúc mừng lần nữa! Chức danh mới của bạn có hiệu lực ngay, và danh thiếp sẽ được in lúc bốn giờ.\nVui lòng xác nhận: 'Project Manager'. Không phải 'Manger'. Copter đã kể với tôi về tấm biển tên.\nBản mô tả công việc mới được đính kèm. Mục 3 ghi 'các nhiệm vụ khác được giao'. Anh Bank viết đấy.\nTrân trọng,\nJin, Trưởng phòng Nhân sự (vẫn đẹp trai)",
+      "guide_vi": "Effective immediately = có hiệu lực ngay lập tức. Job description = bản mô tả công việc. Đọc kỹ và hỏi lại những chỗ mơ hồ.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nThank you! 'Project Manager' is correct, with an 'a'. One question about section 3: could we list the main duties more specifically? 'Other duties' could include Bank's cookie inventory.\nBest regards",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Xác nhận rõ ràng, và lịch sự đề nghị làm rõ mô tả công việc. Câu đùa nhẹ hợp với Jin.",
+          "next": "duties"
+        },
+        {
+          "text": "Hi Jin,\nConfirmed, thank you. Could you send me the proof before it goes to print? After the nameplate, I'd like to check every letter.\nBest regards",
+          "score": 22,
+          "explain_vi": "Cẩn thận, xin bản in thử. Hợp lý sau sự cố tấm biển tên.",
+          "next": "duties"
+        },
+        {
+          "text": "Hi Jin,\nYeah fine, just print it.\nBest regards",
+          "score": 8,
+          "explain_vi": "Không kiểm tra gì cả? Một chữ sai trên năm trăm tấm danh thiếp là chuyện thật.",
+          "better": "Hi Jin,\nConfirmed, thank you. Could you send me the proof before it goes to print?\nBest regards",
+          "next": "duties"
+        },
+        {
+          "text": "Hi Jin,\nPlease change my title to 'Chief Everything Officer'.\nBest regards",
+          "score": 3,
+          "explain_vi": "Jin bật cười, nhưng anh Bank chỉ có một chức Chief, và đó là của anh ấy. 👑",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "duties",
+      "npcLine": "Hi,\nHa, fair. I asked Bank. He replied: 'Other duties = whatever Copter says.' Copter replied: 'I would never abuse that power.' Then he added you to the snack committee.\nAnything else for the cards? Phone number? Zalo?\nBest regards,\nJin",
+      "npcLine_vi": "Chào bạn,\nHa, hợp lý. Tôi đã hỏi anh Bank. Anh ấy trả lời: 'Nhiệm vụ khác = bất cứ điều gì Copter nói.' Copter trả lời: 'Em sẽ không bao giờ lạm dụng quyền đó.' Rồi anh ấy thêm bạn vào ban đồ ăn vặt.\nCòn gì cho danh thiếp không? Số điện thoại? Zalo?\nTrân trọng,\nJin",
+      "choices": [
+        {
+          "text": "Hi Jin,\nI'm honoured to join the snack committee. For the cards, please add my work phone and email only. My Zalo is for my family and the coffee lady.\nBest regards",
+          "score": 25,
+          "explain_vi": "Vui vẻ, rõ ràng, và giữ ranh giới giữa công việc và đời tư.",
+          "next": "photo"
+        },
+        {
+          "text": "Hi Jin,\nWork email and phone are perfect, thanks. Could you also add 'Project Lotus' on the back? It might help with Mara's team.\nBest regards",
+          "score": 22,
+          "explain_vi": "Nghĩ đến cách danh thiếp giúp công việc với khách hàng. Chủ động.",
+          "next": "photo"
+        },
+        {
+          "text": "Hi Jin,\nPut my personal number and my home address.\nBest regards",
+          "score": 8,
+          "explain_vi": "Danh thiếp sẽ đến tay khách hàng và nhà cung cấp. Thông tin cá nhân nên giữ riêng.",
+          "better": "Hi Jin,\nPlease add my work phone and email only, thank you.\nBest regards",
+          "next": "photo"
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "npcLine": "Hi,\nLast thing: we need a photo for the cards. Our photographer is free at 3:30, or you can send your own. Please not the one from the year-end party.\nBest regards,\nJin",
+      "npcLine_vi": "Chào bạn,\nViệc cuối: chúng ta cần một tấm ảnh cho danh thiếp. Thợ ảnh rảnh lúc 3:30, hoặc bạn tự gửi ảnh. Làm ơn đừng gửi tấm ở tiệc cuối năm.\nTrân trọng,\nJin",
+      "choices": [
+        {
+          "text": "Hi Jin,\n3:30 works, thank you. I'll bring a clean shirt and leave the party photo where it belongs: deep in the group chat.\nBest regards",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận lịch nhanh, kèm câu đùa duyên dáng. Jin cười thành tiếng.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nCould we do 4:00 instead? I have the charter follow-up until 3:45. If not, I'll send a photo by tonight.\nBest regards",
+          "score": 22,
+          "explain_vi": "Đề nghị giờ khác có lý do, và có phương án dự phòng.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nJust use the party photo. It's my best angle.\nBest regards",
+          "score": 6,
+          "explain_vi": "Tấm ảnh đó có chiếc mũ sinh nhật và một chai nước ngọt. Không hợp với khách hàng. 🥳",
+          "better": "Hi Jin,\n3:30 works, thank you. I'll bring a clean shirt.\nBest regards",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nBooked. Cards arrive Thursday. I checked every letter twice. Copter checked three times. Bank asked for one extra card with 'Manger' on it, 'for his collection'.\nBest regards,\nJin",
+      "npcLine_vi": "Chào bạn,\nĐã đặt lịch. Danh thiếp về vào thứ Năm. Tôi đã kiểm tra từng chữ hai lần. Copter kiểm tra ba lần. Anh Bank xin thêm một tấm ghi 'Manger', 'để sưu tầm'.\nTrân trọng,\nJin",
+      "end": true
+    }
+  ]
+}

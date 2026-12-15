@@ -1,0 +1,255 @@
+{
+  "id": "s7-d35-go-live",
+  "stage": 7,
+  "day": 35,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Run the go/no-go meeting",
+  "title_vi": "Điều hành buổi họp go/no-go",
+  "npc": "tomas",
+  "location": "meeting_room",
+  "vocab": [
+    "showstopper",
+    "hypercare",
+    "point-of-no-return",
+    "cutover"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Good morning! Go/no-go time. Me for QA, Daniel for infra, Jungkook for backend, and you in the big chair. Launch is at six tonight. I've only broken one thing today, which is a personal best. How do you want to run this?",
+      "npcLine_vi": "Chào buổi sáng! Đến giờ go/no-go. Tôi phụ trách QA, Daniel hạ tầng, Jungkook backend, và bạn ngồi ghế chủ trì. Sáu giờ tối nay ra mắt. Hôm nay tôi mới làm hỏng có một thứ, kỷ lục cá nhân đấy. Bạn muốn điều hành buổi này thế nào?",
+      "guide_vi": "Go/no-go: quyết định ra mắt dựa trên bằng chứng, không dựa trên cảm giác. Mỗi người phụ trách báo go hoặc no-go kèm bằng chứng. Một no-go là phải dừng lại thảo luận.",
+      "choices": [
+        {
+          "text": "Let's go through the checklist line by line: tests, infrastructure, rollback plan, support. Each owner says go or no-go, with evidence. Any no-go, we discuss before we decide.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Có cấu trúc, có bằng chứng, và quy tắc rõ ràng cho trường hợp no-go. Đúng cách điều hành.",
+          "next": "checklist"
+        },
+        {
+          "text": "First, could we agree on the criteria? What would make this a no-go? Then we check against them.",
+          "score": 22,
+          "explain_vi": "Thống nhất tiêu chí trước khi đánh giá: tránh tranh cãi cảm tính về sau.",
+          "next": "criteria"
+        },
+        {
+          "text": "Everyone's ready, right? Great, it's a go. Meeting over.",
+          "score": 8,
+          "explain_vi": "Câu hỏi gợi ý câu trả lời \"có\" khiến không ai dám nói ra rủi ro. Hãy hỏi bằng chứng.",
+          "better": "Let's go through the checklist line by line. Each owner says go or no-go, with evidence.",
+          "next": "checklist"
+        },
+        {
+          "text": "Let's flip a coin. Heads we launch, tails we launch anyway.",
+          "score": 2,
+          "explain_vi": "Tomás bật cười, nhưng Daniel đã bắt đầu soạn đơn xin nghỉ. Quyết định ra mắt cần bằng chứng. 🪙",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "criteria",
+      "npcLine": "Daniel: \"Easy. No open critical bugs, a tested rollback, and support briefed. Anything else is a known issue we document.\" Tomás nods so hard his glasses slip.",
+      "npcLine_vi": "Daniel: \"Dễ thôi. Không còn lỗi nghiêm trọng nào mở, rollback đã được test, và đội hỗ trợ đã được hướng dẫn. Mọi thứ khác là lỗi đã biết, ta ghi lại.\" Tomás gật đầu mạnh đến mức tuột kính.",
+      "choices": [
+        {
+          "text": "Agreed. Let's write those three on the board and check each one with evidence. Tomás, QA first?",
+          "score": 25,
+          "explain_vi": "Biến tiêu chí thành danh sách kiểm tra công khai, rồi bắt đầu ngay.",
+          "next": "checklist"
+        },
+        {
+          "text": "Sounds fine. Let's just go with our gut feeling, then.",
+          "score": 10,
+          "explain_vi": "Vừa có tiêu chí rõ ràng xong lại quay về cảm giác. Hãy kiểm tra từng tiêu chí.",
+          "better": "Agreed. Let's write those three on the board and check each one with evidence.",
+          "next": "checklist"
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "npcLine": "Tomás: \"QA: 312 tests green, regression done.\" Jungkook: \"Database migration rehearsed twice.\" Daniel: \"Infra scaled, monitoring ready. Rollback... tested on staging. But not together with the migration.\" Silence. Somebody's chair creaks.",
+      "npcLine_vi": "Tomás: \"QA: 312 test xanh, đã chạy kiểm thử hồi quy.\" Jungkook: \"Migration cơ sở dữ liệu đã diễn tập hai lần.\" Daniel: \"Hạ tầng đã mở rộng, giám sát sẵn sàng. Rollback... đã test trên staging. Nhưng chưa test cùng với migration.\" Im lặng. Có chiếc ghế kêu cót két.",
+      "guide_vi": "Lỗ hổng trong kế hoạch rollback là rủi ro lớn nhất của một lần ra mắt. Gọi tên nó, rồi tìm cách lấp trước giờ chuyển đổi (cutover).",
+      "choices": [
+        {
+          "text": "Then that's a gap. A rollback we haven't tested with the migration isn't a plan; it's a hope. Can we run it on staging this afternoon, before the cutover?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Gọi đúng tên rủi ro bằng một câu đáng nhớ, và đề xuất cách xử lý cụ thể trước giờ ra mắt.",
+          "next": "rollback"
+        },
+        {
+          "text": "How long would that test take? If it fits before six, we do it. If not, we talk about the date.",
+          "score": 22,
+          "explain_vi": "Hỏi dữ kiện và đặt điều kiện quyết định rõ ràng. Rất thực tế.",
+          "next": "rollback"
+        },
+        {
+          "text": "We probably won't need a rollback anyway.",
+          "score": 8,
+          "explain_vi": "Câu này luôn được nói ngay trước lúc cần rollback nhất.",
+          "better": "Then that's a gap. Can we test the rollback with the migration on staging this afternoon?",
+          "next": "hope"
+        }
+      ]
+    },
+    {
+      "id": "hope",
+      "npcLine": "Jungkook, flatly: \"We said that last time. And the time before.\" Daniel: \"Last time, the rollback took four hours. In the dark. With pizza.\" Tomás: \"Cold pizza.\"",
+      "npcLine_vi": "Jungkook, giọng đều đều: \"Lần trước ta cũng nói vậy. Cả lần trước nữa.\" Daniel: \"Lần trước rollback mất bốn tiếng. Trong bóng tối. Với pizza.\" Tomás: \"Pizza nguội.\"",
+      "choices": [
+        {
+          "text": "Point taken. Let's test the rollback with the migration on staging this afternoon, before the cutover.",
+          "score": 25,
+          "explain_vi": "Nghe team, đổi quyết định ngay. Không ai muốn pizza nguội lần nữa.",
+          "next": "rollback"
+        },
+        {
+          "text": "Okay, but only if it's quick.",
+          "score": 10,
+          "explain_vi": "Có tiến bộ, nhưng rollback cần được test đầy đủ, không phải test nhanh.",
+          "better": "Point taken. Let's test the rollback with the migration on staging this afternoon.",
+          "next": "rollback"
+        }
+      ]
+    },
+    {
+      "id": "rollback",
+      "npcLine": "Daniel: \"Ninety minutes on staging. I can start at one.\" He draws a line on the board. \"And let's be clear: after seven tonight, the data has changed too much to roll back. That's our point of no return.\"",
+      "npcLine_vi": "Daniel: \"Chín mươi phút trên staging. Tôi bắt đầu được lúc một giờ.\" Anh ấy kẻ một đường trên bảng. \"Và nói rõ luôn: sau bảy giờ tối nay, dữ liệu đã thay đổi quá nhiều để rollback. Đó là điểm không thể quay lại.\"",
+      "guide_vi": "Point of no return = điểm không thể quay đầu. Trước điểm đó thì rollback, sau đó thì sửa tiếp (fix forward). Tất cả các bên phải biết mốc này.",
+      "choices": [
+        {
+          "text": "Perfect. Before seven we roll back; after seven we fix forward. Support and Mara need to know that too. I'll tell them by three.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Tóm tắt quy tắc thành một câu ai cũng nhớ, và mở rộng thông tin tới các bên liên quan.",
+          "next": "bug"
+        },
+        {
+          "text": "Great. Who makes the rollback call on the night? Let's name one person, so nobody waits for permission.",
+          "score": 22,
+          "explain_vi": "Chỉ định người ra quyết định trước khi cần. Tránh cảnh năm người nhìn nhau lúc nửa đêm.",
+          "next": "bug"
+        },
+        {
+          "text": "Okay, whatever you think.",
+          "score": 8,
+          "explain_vi": "PM cần nắm và truyền đạt mốc quan trọng này, không chỉ gật đầu.",
+          "better": "Perfect. Before seven we roll back; after seven we fix forward. Support and Mara need to know that too.",
+          "next": "bug"
+        }
+      ]
+    },
+    {
+      "id": "bug",
+      "npcLine": "3:40 pm. Tomás bursts in. \"Small problem. Or big. Medium! On iPhones with large text, the Pay button hides behind the keyboard. You can't pay.\" He swallows. \"Is that a showstopper?\"",
+      "npcLine_vi": "3 giờ 40 chiều. Tomás xông vào. \"Có vấn đề nhỏ. Hoặc lớn. Vừa! Trên iPhone bật chữ cỡ lớn, nút Thanh toán bị bàn phím che mất. Không thanh toán được.\" Anh ấy nuốt nước bọt. \"Đó có phải lỗi chặn ra mắt không?\"",
+      "guide_vi": "Showstopper = lỗi nghiêm trọng đến mức phải dừng ra mắt. Quyết định dựa trên số người bị ảnh hưởng và có cách khắc phục tạm hay không, không dựa trên hoảng loạn.",
+      "choices": [
+        {
+          "text": "How many users does it affect? If it blocks payment for a real group of users, it's a showstopper. Can Jimin fix it in two hours, with a retest before six?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Hỏi dữ liệu, nêu tiêu chí rõ ràng, và đề xuất kế hoạch sửa có thời hạn. Bình tĩnh dưới áp lực.",
+          "next": "data"
+        },
+        {
+          "text": "Is there a workaround, like scrolling? And how many of Mara's users have large text on? Let's decide with data, not panic.",
+          "score": 22,
+          "explain_vi": "Hai câu hỏi đúng: có cách khắc phục tạm không, và ảnh hưởng bao nhiêu người.",
+          "next": "data"
+        },
+        {
+          "text": "It's only iPhones. Launch anyway.",
+          "score": 8,
+          "explain_vi": "\"Chỉ iPhone\" có thể là một phần lớn khách hàng. Hãy xem số liệu trước khi quyết.",
+          "better": "How many users does it affect? If it blocks payment for a real group of users, it's a showstopper.",
+          "next": "data"
+        },
+        {
+          "text": "Let's ask users to buy Android phones.",
+          "score": 2,
+          "explain_vi": "Mara sẽ không gửi email đó cho khách hàng của chị ấy. Không bao giờ. 📱",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "npcLine": "Tomás: \"No workaround. I tried scrolling, rotating, and asking nicely. Analytics says about 6% of Mara's users have large text on. Many are older customers. Mara's mum, for example. She told me herself.\"",
+      "npcLine_vi": "Tomás: \"Không có cách khắc phục tạm. Tôi đã thử cuộn, xoay máy, và năn nỉ. Số liệu cho thấy khoảng 6% người dùng của Mara bật chữ cỡ lớn. Nhiều người là khách hàng lớn tuổi. Mẹ của Mara chẳng hạn. Chính bà nói với tôi.\"",
+      "guide_vi": "Khi một nhóm người dùng không thể hoàn thành hành động chính, đó là showstopper, dù nhóm đó nhỏ. Quyết định, giao việc, đặt mốc kiểm tra lại.",
+      "choices": [
+        {
+          "text": "Then it's a showstopper: 6% can't pay, and they're exactly the customers we can't afford to lose. Let's get Jimin on it now, retest by 5:30, and decide then.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Quyết định rõ ràng, có lý do từ góc nhìn khách hàng, và kế hoạch có mốc giờ cụ thể.",
+          "next": "fix"
+        },
+        {
+          "text": "Six percent is small. Let's launch and fix it next week.",
+          "score": 10,
+          "explain_vi": "Sáu phần trăm không thanh toán được là sáu phần trăm khách hàng bị bỏ rơi, trong đó có mẹ của Mara.",
+          "better": "Then it's a showstopper: 6% can't pay. Let's get Jimin on it now, retest by 5:30, and decide then.",
+          "next": "fix"
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "npcLine": "Jimin fixes it in fifty minutes, muttering about safe areas. Tomás retests at 5:20: green. Daniel: \"Rollback test passed, migration included.\" J-Hope looks at the clock. \"5:55. All criteria met. Your call, boss.\"",
+      "npcLine_vi": "Jimin sửa xong trong năm mươi phút, vừa làm vừa lẩm bẩm về vùng an toàn màn hình. Tomás test lại lúc 5 giờ 20: xanh. Daniel: \"Test rollback đạt, có cả migration.\" J-Hope nhìn đồng hồ. \"5 giờ 55. Đạt mọi tiêu chí. Bạn quyết đi, sếp.\"",
+      "guide_vi": "Hypercare = giai đoạn theo dõi sát sao ngay sau khi ra mắt. Quyết định go kèm kế hoạch theo dõi và mốc rollback.",
+      "choices": [
+        {
+          "text": "It's a go. Thank you, all of you. Hypercare starts now: Daniel and Tomás watch the dashboards, and we check in at eight. Rollback stays open until seven.",
+          "score": 25,
+          "rep": {
+            "team": 2,
+            "boss": 1
+          },
+          "explain_vi": "Quyết định rõ, cảm ơn team, và có ngay kế hoạch theo dõi sau ra mắt. Chuẩn PM.",
+          "next": "end"
+        },
+        {
+          "text": "One last round: everyone, go or no-go? ...All go. Then we launch, with hypercare tonight and a check-in at eight.",
+          "score": 22,
+          "explain_vi": "Hỏi lại từng người lần cuối trước khi bấm nút. Thận trọng và tôn trọng.",
+          "next": "end"
+        },
+        {
+          "text": "Go! Now let's all go home.",
+          "score": 8,
+          "explain_vi": "Ra mắt xong mà cả team về nhà thì ai theo dõi hệ thống trong giờ đầu tiên?",
+          "better": "It's a go. Hypercare starts now: Daniel and Tomás watch the dashboards, and we check in at eight.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "6:00 pm. Button pressed. 🚀 The first order arrives at 6:01, from Mara's mum. In large text. Tomás wipes his eyes. \"I didn't break anything. I'm so proud.\" The rollback window stays open until seven. Nobody needs it. Somebody opens the cookies.",
+      "npcLine_vi": "6 giờ tối. Nút đã bấm. 🚀 Đơn hàng đầu tiên đến lúc 6 giờ 01, từ mẹ của Mara. Với chữ cỡ lớn. Tomás lau mắt. \"Tôi không làm hỏng gì cả. Tôi tự hào quá.\" Cửa sổ rollback vẫn mở đến bảy giờ. Không ai cần đến. Có người mở hộp bánh quy.",
+      "end": true
+    }
+  ]
+}

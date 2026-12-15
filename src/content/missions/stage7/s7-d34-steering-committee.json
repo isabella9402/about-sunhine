@@ -1,0 +1,223 @@
+{
+  "id": "s7-d34-steering-committee",
+  "stage": 7,
+  "day": 34,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Present an amber status to the steering committee",
+  "title_vi": "Báo cáo trạng thái vàng trước ban chỉ đạo",
+  "npc": "bank",
+  "location": "ceo_office",
+  "requires": [
+    "s7-d34-escalation"
+  ],
+  "vocab": [
+    "steering-committee",
+    "rag-status",
+    "path-to-green",
+    "course-correct"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Steering committee. Fifteen minutes. Copter has a timer. Mara is here with her second flat white. Bank folds his hands. \"Status. One colour first, then the reasons. I dislike suspense.\"",
+      "npcLine_vi": "Họp ban chỉ đạo. Mười lăm phút. Copter cầm đồng hồ bấm giờ. Mara có mặt với ly flat white thứ hai. Bank đan tay lại. \"Trạng thái. Một màu trước, rồi lý do. Tôi không thích hồi hộp.\"",
+      "guide_vi": "RAG status = trạng thái Đỏ / Vàng / Xanh (Red, Amber, Green). Với lãnh đạo: nói kết luận trước (màu), rồi lý do, rồi điều bạn cần họ quyết định. Đừng tô xanh một dự án đang vàng.",
+      "choices": [
+        {
+          "text": "Amber. Scope and quality are on track, but this morning's incident cost us two days, so go-live is at risk. I'll show you the path to green and ask for one decision.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Đúng cấu trúc lãnh đạo thích: màu, lý do, và báo trước rằng bạn cần một quyết định. Không vòng vo.",
+          "next": "amber"
+        },
+        {
+          "text": "Before the colour, a quick recap of this morning's incident, because it changes the picture. Then the overall status and options.",
+          "score": 22,
+          "explain_vi": "Bối cảnh quan trọng thật, nhưng Bank vừa yêu cầu màu trước. Vẫn là một cách mở đầu hợp lý.",
+          "next": "recap"
+        },
+        {
+          "text": "Green! Everything's fine.",
+          "score": 8,
+          "explain_vi": "Một dự án vừa có sự cố và mất hai ngày mà báo \"xanh\" là kiểu dưa hấu: xanh vỏ, đỏ ruột. Và Copter không biết nói dối.",
+          "better": "Amber. Scope and quality are on track, but this morning's incident cost us two days, so go-live is at risk.",
+          "next": "watermelon"
+        },
+        {
+          "text": "Could I choose a colour that isn't on the chart? Maybe teal?",
+          "score": 2,
+          "explain_vi": "Bank không đùa với bảng màu. Copter đã ghi chú \"teal???\" vào biên bản. 🎨",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "watermelon",
+      "npcLine": "Copter raises his hand, visibly suffering. \"Sorry. The incident report says 400 failed payments and two days lost. I cannot minute that as green.\" Bank looks at you. The cookie jar slides slowly out of reach.",
+      "npcLine_vi": "Copter giơ tay, trông rất khổ sở. \"Xin lỗi. Báo cáo sự cố ghi 400 giao dịch thất bại và mất hai ngày. Em không thể ghi biên bản là màu xanh.\" Bank nhìn bạn. Hũ bánh quy từ từ trượt ra xa tầm tay.",
+      "guide_vi": "Sửa trạng thái ngay, cảm ơn người chỉ ra, và quay về cấu trúc: màu thật, lý do, kế hoạch.",
+      "choices": [
+        {
+          "text": "Copter's right, and thank you. Honest status: amber. The incident cost two days, and go-live is at risk. Here's how we get back to green.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nhận sai nhanh, cảm ơn Copter, và báo đúng màu. Hũ bánh quy dừng trượt.",
+          "next": "amber"
+        },
+        {
+          "text": "Okay, maybe light green. Pale green.",
+          "score": 10,
+          "explain_vi": "\"Xanh nhạt\" không có trong bảng RAG. Hãy nói thẳng: vàng, và đây là kế hoạch.",
+          "better": "Copter's right. Honest status: amber. The incident cost two days, and go-live is at risk.",
+          "next": "amber"
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "npcLine": "Bank, without blinking: \"I read the incident report at 11:02. Copter printed it. Twice. Colour, please.\" Copter nods solemnly. Mara hides a smile behind her cup.",
+      "npcLine_vi": "Bank, không chớp mắt: \"Tôi đọc báo cáo sự cố lúc 11:02. Copter in ra. Hai lần. Màu, làm ơn.\" Copter gật đầu nghiêm trang. Mara giấu nụ cười sau cốc cà phê.",
+      "choices": [
+        {
+          "text": "Fair enough. Amber: scope and quality are on track, but we lost two days, so go-live is at risk. I'll propose a path to green.",
+          "score": 25,
+          "explain_vi": "Đọc tín hiệu của sếp, bỏ phần dạo đầu, đi thẳng vào màu và kế hoạch.",
+          "next": "amber"
+        },
+        {
+          "text": "Um. Greenish-amber? Amber with a hint of green?",
+          "score": 10,
+          "explain_vi": "Màu pha trộn khiến lãnh đạo không biết phải lo hay không. Chọn một màu và giải thích.",
+          "better": "Fair enough. Amber: we lost two days, so go-live is at risk. I'll propose a path to green.",
+          "next": "amber"
+        }
+      ]
+    },
+    {
+      "id": "amber",
+      "npcLine": "Mara sets her cup down. \"Amber. Right. And what does 'at risk' actually mean? My board has the launch date in their diaries. In pen.\" Bank: \"Options.\"",
+      "npcLine_vi": "Mara đặt cốc xuống. \"Vàng. Được. Vậy 'có rủi ro' cụ thể nghĩa là gì? Hội đồng quản trị bên tôi đã ghi ngày ra mắt vào sổ. Bằng bút mực.\" Bank: \"Phương án.\"",
+      "guide_vi": "Path to green = lộ trình đưa dự án về trạng thái xanh. Course-correct = điều chỉnh hướng đi sớm. Đưa ra hai phương án có đánh đổi rõ ràng, và một khuyến nghị.",
+      "choices": [
+        {
+          "text": "Two options. One: keep the date, launch without wallets, add them two weeks later. Two: move the date by a week and launch everything. I recommend option one.",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "client": 1
+          },
+          "explain_vi": "Hai phương án rõ ràng, có đánh đổi, và bạn dám đưa ra khuyến nghị. Lãnh đạo chỉ cần gật đầu.",
+          "next": "posters"
+        },
+        {
+          "text": "As things stand, roughly a 60% chance of hitting the date. I'd rather course-correct now than explain a slip later. May I show you two options?",
+          "score": 22,
+          "explain_vi": "Định lượng rủi ro và giải thích vì sao cần quyết định ngay. Rất thuyết phục.",
+          "next": "options"
+        },
+        {
+          "text": "It means we'll try really hard.",
+          "score": 8,
+          "explain_vi": "\"Cố gắng hết sức\" không phải kế hoạch. Mara cần biết ngày nào, với phạm vi nào.",
+          "better": "Two options. One: keep the date and launch without wallets. Two: move the date by a week. I recommend option one.",
+          "next": "options"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "npcLine": "Bank: \"Show.\" Copter puts up your slide. \"Option one: keep the date, launch without wallets, add them two weeks later. Option two: move the date a week, launch everything.\" Bank: \"Your recommendation.\"",
+      "npcLine_vi": "Bank: \"Trình bày.\" Copter chiếu slide của bạn. \"Phương án một: giữ ngày, ra mắt không có ví điện tử, bổ sung hai tuần sau. Phương án hai: lùi một tuần, ra mắt đầy đủ.\" Bank: \"Khuyến nghị của bạn.\"",
+      "guide_vi": "Lãnh đạo hỏi khuyến nghị thì phải có câu trả lời, kèm lý do. \"Tùy anh\" là bỏ trống vai trò của PM.",
+      "choices": [
+        {
+          "text": "Option one. The date matters more to Mara's board than wallets, and wallets are low-risk to add later. We keep the momentum and the promise.",
+          "score": 25,
+          "explain_vi": "Khuyến nghị rõ ràng, lập luận từ góc nhìn của khách hàng. Đúng chất C1: thuyết phục mà không gây áp lực.",
+          "next": "posters"
+        },
+        {
+          "text": "Either is fine. You decide.",
+          "score": 10,
+          "explain_vi": "PM được trả lương để đưa ra khuyến nghị. Hãy chọn và giải thích.",
+          "better": "Option one. The date matters more to Mara's board than wallets, and wallets are low-risk to add later.",
+          "next": "posters"
+        }
+      ]
+    },
+    {
+      "id": "posters",
+      "npcLine": "Mara nods slowly. \"Option one is sensible. But my marketing team has printed posters. With wallets on them.\" Bank, deadpan: \"How big.\" Mara: \"Bus-sized. On actual buses.\"",
+      "npcLine_vi": "Mara gật đầu chậm rãi. \"Phương án một hợp lý. Nhưng đội marketing bên tôi đã in poster. Có in hình ví điện tử.\" Bank, mặt không cảm xúc: \"To cỡ nào.\" Mara: \"Cỡ xe buýt. Dán trên xe buýt thật.\"",
+      "guide_vi": "Twist từ phía khách hàng: tìm giải pháp giúp họ giữ thể diện, nhưng không hứa điều không chắc. Rồi chốt lại bằng một yêu cầu quyết định có thời hạn.",
+      "choices": [
+        {
+          "text": "Then let's be transparent: a 'coming soon' sticker on the wallets, and a firm wallet date once testing is done. Could we have your decision today, so the team can plan?",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Giải pháp thực tế cho poster, không hứa ngày khi chưa chắc, và quay về mục tiêu cuộc họp: xin quyết định hôm nay.",
+          "next": "ask"
+        },
+        {
+          "text": "Could marketing hold the bus campaign for two weeks? Wallets land right after launch, so the posters tell the full story.",
+          "score": 22,
+          "explain_vi": "Đề xuất dời chiến dịch cho khớp với sản phẩm. Hợp lý, dù phụ thuộc vào đội marketing của Mara.",
+          "next": "ask"
+        },
+        {
+          "text": "Posters aren't really my problem.",
+          "score": 8,
+          "explain_vi": "Kỹ thuật thì đúng, nhưng vấn đề của khách hàng sẽ sớm thành vấn đề của bạn. Hãy giúp tìm cách.",
+          "better": "Then let's be transparent: a 'coming soon' sticker on the wallets, and a firm wallet date once testing is done.",
+          "next": "ask"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "npcLine": "Bank: \"Option one. Approved.\" A pause. \"Copter, minute it: decision made in eleven minutes.\" Copter: \"Twelve. It was twelve.\" Bank sighs, then turns to you. \"Last question. Why should I trust the next date?\"",
+      "npcLine_vi": "Bank: \"Phương án một. Duyệt.\" Ngừng một chút. \"Copter, ghi biên bản: quyết định trong mười một phút.\" Copter: \"Mười hai. Là mười hai phút.\" Bank thở dài, rồi quay sang bạn. \"Câu cuối. Vì sao tôi nên tin vào ngày tiếp theo?\"",
+      "guide_vi": "Xây lại niềm tin bằng cơ chế cụ thể (báo cáo định kỳ, báo rủi ro sớm), không bằng lời hứa suông.",
+      "choices": [
+        {
+          "text": "Because you'll get a weekly status in the same colours, risks first. If anything turns amber again, you'll hear it from me before you hear it from Copter.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Cơ chế rõ ràng và một lời hứa đo được. Câu cuối khiến cả Copter cũng phải gật đầu.",
+          "next": "end"
+        },
+        {
+          "text": "Because the new plan has a three-day buffer, and the riskiest work goes first. Any change, I'll flag the same day.",
+          "score": 22,
+          "explain_vi": "Lý lẽ dựa trên cấu trúc kế hoạch: có vùng đệm, làm phần rủi ro trước. Rất chuyên nghiệp.",
+          "next": "end"
+        },
+        {
+          "text": "Because I promise. Really.",
+          "score": 8,
+          "explain_vi": "Lời hứa không kèm cơ chế thì Bank đã nghe nhiều rồi. Hãy nói bạn sẽ làm gì khác.",
+          "better": "Because you'll get a weekly status, risks first. If anything turns amber, you'll hear it from me first.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Bank slides the cookie jar one centimetre towards you. Copter, quietly: \"That's a record.\" Mara picks up her cup. \"Jolly good. I'll tell my board it's amber, with a plan. They adore a plan.\" Bank stands. \"Meeting over. Three minutes early. Copter, minute that too.\"",
+      "npcLine_vi": "Bank đẩy hũ bánh quy về phía bạn đúng một centimet. Copter khẽ nói: \"Kỷ lục đấy.\" Mara cầm cốc lên. \"Tuyệt. Tôi sẽ báo hội đồng là màu vàng, có kế hoạch. Họ rất mê kế hoạch.\" Bank đứng dậy. \"Kết thúc họp. Sớm ba phút. Copter, ghi cả cái đó vào.\"",
+      "end": true
+    }
+  ]
+}
