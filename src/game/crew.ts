@@ -28,3 +28,6 @@ export const walkFrames = (d: Dir) => WALK_COLS.map((_, i) => `${d}-w${i}`);
 
 /** Ngoại hình mặc định cho người chơi theo giới tính */
 export const defaultLook = (gender: 'male' | 'female'): Look => (gender === 'female' ? 'Lia_a' : 'Theo_c');
+
+/** Ngoại hình có râu quai nón / tóc xoăn to (vẽ liền khối, không đổi màu được): không dùng cho nhân viên phụ */
+export const NOT_FOR_EXTRAS: readonly string[] = ['Hugo_a', 'Hugo_b', 'Hugo_c', 'Sam_a', 'Sam_b', 'Sam_c'];

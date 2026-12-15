@@ -115,3 +115,11 @@ describe('implicit content invariants', () => {
     for (const m of ms.filter((x) => x.kind === 'review')) expect(m.requires?.length, m.id).toBeGreaterThan(0);
   });
 });
+
+describe('background coworkers (user rule: no beards or big curly hair)', async () => {
+  const { NOT_FOR_EXTRAS, LOOKS } = await import('../src/game/crew');
+  it('the excluded looks exist and are not used by any main character either', () => {
+    for (const l of NOT_FOR_EXTRAS) expect(LOOKS).toContain(l);
+    for (const n of Object.values(NPCS)) expect(NOT_FOR_EXTRAS, n.id).not.toContain(n.look);
+  });
+});

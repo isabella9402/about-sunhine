@@ -3,7 +3,7 @@ import {
   DIRS, PROPS, T, drawClock, drawPainting, drawFloorTile, drawKanban, drawMarker,
   drawNeon, drawPoster, outlineRegion, drawSign, drawWall, drawWindow, type Dir,
 } from './art';
-import { CREW_SCALE, CREW, LOOKS, SPRITE_H, crewFrames, crewUrl, defaultLook, isLook, walkFrames, type Look } from './crew';
+import { CREW_SCALE, CREW, LOOKS, NOT_FOR_EXTRAS, SPRITE_H, crewFrames, crewUrl, defaultLook, isLook, walkFrames, type Look } from './crew';
 import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
 import { DELTA, buildGrid, canTalkFrom, talkSpots, walkable, type Grid } from './grid';
@@ -41,7 +41,7 @@ const dirBetween = (from: P, to: P): Dir => {
 };
 
 /** Đồng nghiệp làm nền dùng các ngoại hình chưa thuộc về nhân vật chính */
-const EXTRA_LOOKS = LOOKS.filter((l) => !Object.values(NPCS).some((n) => n.look === l));
+const EXTRA_LOOKS = LOOKS.filter((l) => !NOT_FOR_EXTRAS.includes(l) && !Object.values(NPCS).some((n) => n.look === l));
 
 export class OfficeScene extends Phaser.Scene {
   private grid!: Grid;
