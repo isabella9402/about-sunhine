@@ -29,14 +29,18 @@
         {
           "text": "Thanks for finding it! Can you tell me the steps to reproduce it?",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Cảm ơn QA (họ giúp bạn, không phải bắt lỗi bạn) và hỏi đúng thông tin dev cần nhất.",
           "next": "steps"
         },
         {
           "text": "That's not my bug. My PR was just a typo fix.",
           "score": 4,
-          "rep": { "team": -1 },
+          "rep": {
+            "team": -1
+          },
           "explain_vi": "Đổ lỗi trước khi xem xét là thói quen xấu. Cứ kiểm tra trước đã.",
           "better": "Thanks for finding it! Can you tell me the steps to reproduce it?",
           "retry": true
@@ -52,7 +56,9 @@
         {
           "text": "I tried it on the test iPhone, but it looks fine for me. Are you using any special settings?",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Báo kết quả thật, không phủ nhận lỗi, và hỏi tìm điểm khác biệt. Cách debug chuẩn.",
           "next": "twist"
         },
@@ -88,14 +94,16 @@
     },
     {
       "id": "twist",
-      "npcLine": "Hmm... Oh! My phone is in Vietnamese. So the button says \"Đăng nhập vào tài khoản\". That's much longer than \"Log in\". Kevin was hiding in the translation!",
+      "npcLine": "Hmm... Oh! My phone is in Vietnamese. So the button text is five Vietnamese words. That's much longer than \"Log in\". Kevin was hiding in the translation!",
       "npcLine_vi": "Hừm... À! Điện thoại mình để tiếng Việt. Nên nút ghi \"Đăng nhập vào tài khoản\". Dài hơn \"Log in\" nhiều. Kevin trốn trong bản dịch!",
       "guide_vi": "Nguyên nhân thật: chuỗi tiếng Việt dài bạn thêm hôm qua không vừa nút. Nhận đó là từ PR của bạn và đề xuất cách sửa: cho chữ xuống dòng (wrap).",
       "choices": [
         {
           "text": "Ah, that's the new translation from my PR. The text is too long. I'll let it wrap to two lines.",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Nhận trách nhiệm, hiểu nguyên nhân, đề xuất cách sửa. Rất chuyên nghiệp.",
           "next": "edge"
         },
@@ -117,7 +125,9 @@
         {
           "text": "Good point. I'll test on Android and with a large font too, then ping you.",
           "score": 25,
-          "rep": { "team": 1 },
+          "rep": {
+            "team": 1
+          },
           "explain_vi": "Nghĩ đến các edge case và hẹn báo lại. QA nào cũng yêu dev như vậy.",
           "next": "end"
         },

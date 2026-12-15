@@ -167,3 +167,21 @@ describe('voice clips', () => {
     expect([...have].filter((k) => !existsSync(`public/audio/${k}.mp3`)), 'missing files').toEqual([]);
   });
 });
+
+// Lỗi đã sửa: câu thoại tiếng Anh lẫn tiếng Việt ("Anh ơi, Grab đây, cà phê tới rồi!"), giọng đọc tiếng Anh đọc sai
+describe('English text stays English', () => {
+  const VI = /[ăâđêôơưàảãạấầẩẫậắằẳẵặèẻẽẹếềểễệìỉĩịòỏõọốồổỗộớờởỡợùủũụứừửữựỳỷỹỵ]/i;
+  const isViKey = (k: string) => k.endsWith('vi') || ['hint', 'guide', 'explain', 'feedback', 'note', 'tip'].includes(k);
+  const scan = (o: unknown, path: string, out: string[]) => {
+    if (Array.isArray(o)) o.forEach((v, i) => scan(v, `${path}/${i}`, out));
+    else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) !isViKey(k) && scan(v, `${path}/${k}`, out);
+    else if (typeof o === 'string' && VI.test(o.replace(/pâté|café/gi, ''))) out.push(`${path}: ${o.slice(0, 60)}`);
+  };
+  it('no Vietnamese diacritics in English dialogue, choices, emails or vocab examples', () => {
+    const out: string[] = [];
+    for (const d of dialogues) scan(d, d.id, out);
+    scan(DAYS, 'days', out);
+    scan(VOCAB, 'vocab', out);
+    expect(out).toEqual([]);
+  });
+});

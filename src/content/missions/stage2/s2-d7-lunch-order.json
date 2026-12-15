@@ -5,7 +5,7 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Team lunch order: +1 for cơm tấm",
+  "title": "Team lunch order: +1 for com tam",
   "title_vi": "Đặt cơm trưa cho team: +1 cơm tấm",
   "npc": "tomas",
   "location": "open_space",
@@ -18,14 +18,16 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "good morning! ☀️ i'm ordering team lunch on Grab before 11. cơm tấm or bún chả? reply with your choice. 6 people said +1 for cơm tấm already",
+      "npcLine": "good morning! ☀️ i'm ordering team lunch on Grab before 11. com tam or bun cha? reply with your choice. 6 people said +1 for com tam already",
       "npcLine_vi": "chào buổi sáng! ☀️ mình đặt cơm trưa cho team trên Grab trước 11 giờ. Cơm tấm hay bún chả? Trả lời lựa chọn của bạn nhé. 6 người đã +1 cơm tấm rồi",
       "guide_vi": "💬 \"+1\" (plus one) = \"tôi cũng vậy, tôi đồng ý\". Trên Slack có thể gõ +1 hoặc thả emoji ➕. Gọn và ai cũng hiểu.",
       "choices": [
         {
-          "text": "+1 for cơm tấm 🙋 thanks for organizing, Tomás!",
+          "text": "+1 for com tam 🙋 thanks for organizing, Tomás!",
           "score": 25,
-          "rep": { "team": 1 },
+          "rep": {
+            "team": 1
+          },
           "explain_vi": "Gọn, đúng kiểu Slack, còn cảm ơn người đặt cơm. Tomás vui cả buổi sáng.",
           "next": "veg"
         },
@@ -33,21 +35,23 @@
           "text": "i'm not sure, what do you recommend? what does everyone else like? is it spicy?",
           "score": 10,
           "explain_vi": "Hỏi nhiều quá cho một đơn cơm trưa 11 giờ. Chọn nhanh để Tomás đặt kịp.",
-          "better": "+1 for cơm tấm 🙋 thanks for organizing!",
+          "better": "+1 for com tam 🙋 thanks for organizing!",
           "next": "veg"
         }
       ]
     },
     {
       "id": "veg",
-      "npcLine": "noted! one problem: Linh is vegetarian, and the cơm tấm place has no vegetarian dish today 😬 any ideas? i already broke the office printer this morning, i can't break lunch too",
+      "npcLine": "noted! one problem: Linh is vegetarian, and the com tam place has no vegetarian dish today 😬 any ideas? i already broke the office printer this morning, i can't break lunch too",
       "npcLine_vi": "ghi nhận! Có một vấn đề: Linh ăn chay, mà quán cơm tấm hôm nay không có món chay 😬 có ý gì không? Sáng nay mình đã làm hỏng máy in rồi, không thể làm hỏng luôn bữa trưa",
       "guide_vi": "Vegetarian = người ăn chay. Đặt đồ ăn cho team luôn nhớ người ăn chay hoặc kiêng món. Đề xuất cụ thể, và hỏi chính người đó.",
       "choices": [
         {
-          "text": "how about a separate order from the cơm chay place next door? let's ask Linh first what she likes",
+          "text": "how about a separate order from the com chay place next door? let's ask Linh first what she likes",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Giải pháp cụ thể và tôn trọng: hỏi chính Linh. Rất chu đáo.",
           "next": "end"
         },
@@ -55,14 +59,14 @@
           "text": "Linh can eat the rice and the egg 🤷",
           "score": 8,
           "explain_vi": "Trứng chiên trên cơm tấm có khi chiên chung chảo với sườn. Hãy hỏi Linh.",
-          "better": "how about a separate order from the cơm chay place next door? let's ask Linh first",
+          "better": "how about a separate order from the com chay place next door? let's ask Linh first",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Linh says yes 🌱 orders done! 11:30: food arrives. 6 cơm tấm, 1 cơm chay... and 1 bún chả. nobody ordered bún chả. Tomás: \"ok so i also break Grab orders. good to know.\"",
+      "npcLine": "Linh says yes 🌱 orders done! 11:30: food arrives. 6 com tam, 1 com chay... and 1 bun cha. nobody ordered bun cha. Tomás: \"ok so i also break Grab orders. good to know.\"",
       "npcLine_vi": "Linh đồng ý 🌱 đặt xong! 11:30: đồ ăn tới. 6 cơm tấm, 1 cơm chay... và 1 bún chả. Không ai đặt bún chả. Tomás: \"ok vậy là mình cũng làm hỏng được cả đơn Grab. Biết thêm một điều.\"",
       "end": true
     }
