@@ -1,0 +1,125 @@
+{
+  "id": "s6-d28-security-audit",
+  "stage": 6,
+  "day": 28,
+  "kind": "side",
+  "type": "conversation",
+  "title": "Security audit results with Suga",
+  "title_vi": "Kết quả kiểm tra bảo mật cùng Suga",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "requires": [
+    "s6-d28-vendor-call"
+  ],
+  "vocab": [
+    "rotate-a-key",
+    "orphaned-account",
+    "penetration-test"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "*yawns* I'm awake. Don't get used to it. I ran the security audit on your new repo. Good news: only two problems. Bad news: one is an API key in the code. Committed by... your team.",
+      "npcLine_vi": "*ngáp* Tôi đang thức. Đừng quen với chuyện đó. Tôi đã kiểm tra bảo mật repo mới của bạn. Tin tốt: chỉ có hai vấn đề. Tin xấu: một là API key nằm ngay trong code. Commit bởi... team của bạn.",
+      "guide_vi": "Rotate a key = thay khóa mới và vô hiệu hóa khóa cũ. Nhận kết quả kiểm tra bảo mật: cảm ơn, xử lý ngay, ngăn tái diễn. Không đi tìm người để đổ lỗi.",
+      "choices": [
+        {
+          "text": "Thanks, Suga. That's urgent. Let's rotate the key right now, move it to the secrets manager, and add a check to the pipeline so it can't happen again.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Xử lý ngay, sửa tận gốc, ngăn tái diễn. Không đổ lỗi. Suga mở mắt thêm hai milimét.",
+          "next": "key"
+        },
+        {
+          "text": "Thanks for catching it. How bad is it? Is the repo private, and has anyone outside the team had access?",
+          "score": 22,
+          "explain_vi": "Đánh giá mức độ nghiêm trọng trước khi hành động. Bình tĩnh và có hệ thống.",
+          "next": "key"
+        },
+        {
+          "text": "Can't we just delete the line? Nobody will notice.",
+          "score": 8,
+          "explain_vi": "Xóa dòng code không xóa được lịch sử git. Khóa vẫn bị lộ.",
+          "better": "Let's rotate the key right now and move it to the secrets manager.",
+          "next": "key"
+        },
+        {
+          "text": "Which team member? I need a name. And a photo.",
+          "score": 2,
+          "explain_vi": "Suga không tham gia săn phù thủy. Suga chỉ muốn ngủ. Sửa lỗi trước, đổ lỗi... không bao giờ.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "npcLine": "*nods slowly* The repo is private, but deleting the line isn't enough. It stays in the git history forever. Like 2021. ...So I rotated it while you were talking. Problem two: orphaned accounts.",
+      "npcLine_vi": "*gật đầu chậm rãi* Repo là riêng tư, nhưng xóa dòng code thì không đủ. Nó nằm trong lịch sử git mãi mãi. Như năm 2021. ...Nên tôi đã thay khóa trong lúc bạn đang nói. Vấn đề thứ hai: tài khoản mồ côi.",
+      "guide_vi": "Orphaned account = tài khoản \"mồ côi\": của người đã nghỉ việc nhưng chưa bị xóa. Kẻ xấu rất thích loại tài khoản này.",
+      "choices": [
+        {
+          "text": "Thank you, that was fast. Who are the orphaned accounts? If they belong to people who've left, let's remove them today, and I'll fix our offboarding checklist.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn, hỏi cụ thể, xử lý ngay và sửa cả quy trình gốc. Suga rất hài lòng. Theo kiểu buồn ngủ.",
+          "next": "pentest"
+        },
+        {
+          "text": "Are they dangerous? Maybe they're still useful.",
+          "score": 10,
+          "explain_vi": "Tài khoản của người đã nghỉ thì không còn \"hữu ích\", chỉ còn nguy hiểm.",
+          "better": "If they belong to people who've left, let's remove them today.",
+          "next": "pentest"
+        },
+        {
+          "text": "Orphans? Should we adopt them?",
+          "score": 2,
+          "explain_vi": "Suga nhìn bạn rất lâu. Rồi ngáp. 🥱",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "pentest",
+      "npcLine": "Three. Two ex-interns, and one called 'test-bank-do-not-delete'. Mr. Bank made it in 2019. I'm not touching that one. ...Also, before the pilot, Mara's company wants a penetration test. Real hackers. Paid ones. Who handles that?",
+      "npcLine_vi": "Ba cái. Hai thực tập sinh cũ, và một cái tên là \"test-bank-do-not-delete\". Ông Bank tạo năm 2019. Tôi không động vào cái đó. ...À, trước khi chạy thử, công ty của Mara muốn có một bài kiểm thử xâm nhập. Hacker thật. Loại được trả tiền. Ai lo việc đó?",
+      "guide_vi": "Penetration test = kiểm thử xâm nhập: thuê chuyên gia tấn công thử hệ thống để tìm lỗ hổng. Lên lịch sớm để còn thời gian sửa.",
+      "choices": [
+        {
+          "text": "Let's ask Copter about Bank's account, he'll know. For the penetration test, I'll put it in the roadmap for early March, so we have two weeks to fix anything they find.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Đúng người cho tài khoản của CEO, và lên lịch kiểm thử có chừa thời gian sửa lỗi. Rất chu đáo.",
+          "next": "end"
+        },
+        {
+          "text": "We'll do it after the launch.",
+          "score": 10,
+          "explain_vi": "Kiểm thử sau khi ra mắt nghĩa là hacker thật có thể tìm ra lỗi trước. Hãy làm trước pilot.",
+          "better": "I'll put the penetration test in the roadmap for early March, so we have time to fix anything they find.",
+          "next": "end"
+        },
+        {
+          "text": "I'll hack it myself. How hard can it be?",
+          "score": 2,
+          "explain_vi": "Suga ghi vào audit log: \"Tech Lead muốn tự hack\". Rồi ngủ thiếp đi. 💤",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good. Early March. *already half asleep* Copter says the 'test-bank' account is where Mr. Bank keeps his cookie recipes. We're keeping it. With two-factor. zzz",
+      "npcLine_vi": "Tốt. Đầu tháng Ba. *đã ngủ được một nửa* Copter nói tài khoản \"test-bank\" là nơi ông Bank cất công thức làm bánh quy. Chúng ta giữ lại. Có xác thực hai lớp. zzz",
+      "end": true
+    }
+  ]
+}

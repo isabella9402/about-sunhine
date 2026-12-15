@@ -1,0 +1,206 @@
+{
+  "id": "s6-d28-vendor-call",
+  "stage": 6,
+  "day": 28,
+  "kind": "main",
+  "type": "conversation",
+  "title": "Ask a vendor the hard questions",
+  "title_vi": "Đặt câu hỏi khó cho nhà cung cấp",
+  "npc": "daniel",
+  "location": "meeting_room",
+  "vocab": [
+    "vendor-lock-in",
+    "total-cost-of-ownership",
+    "data-portability",
+    "fine-print"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "The vendor is on the screen. His name is Brad. He has very white teeth. 'Our CloudSync platform makes offline sync seamless! Your team could ship in weeks, not months!' That's 'seamless' number one. Your move.",
+      "npcLine_vi": "Nhà cung cấp đang trên màn hình. Tên anh ta là Brad. Răng rất trắng. \"Nền tảng CloudSync của chúng tôi giúp đồng bộ offline liền mạch! Team của bạn có thể ra sản phẩm trong vài tuần, không phải vài tháng!\" Đó là chữ \"liền mạch\" số một. Đến lượt bạn.",
+      "guide_vi": "Nghe chào hàng: cảm ơn, rồi hỏi câu hỏi cụ thể về giá lâu dài, dữ liệu và cam kết. Hoặc nói rõ nhu cầu của mình trước để họ không trình bày lan man.",
+      "choices": [
+        {
+          "text": "Thanks, Brad. Before the demo, three quick questions: what does it cost at our size, what happens to our data if we leave, and what uptime do you guarantee?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ba câu hỏi đúng trọng tâm: giá, dữ liệu, cam kết. Brad ngừng cười một giây.",
+          "next": "price"
+        },
+        {
+          "text": "Thanks, Brad. Can I tell you our use case first? Forty branches, bad Wi-Fi and an old order system. Then you can show us only what's relevant.",
+          "score": 22,
+          "explain_vi": "Dẫn dắt cuộc gọi theo nhu cầu của mình, không theo kịch bản bán hàng.",
+          "next": "fit"
+        },
+        {
+          "text": "Wow, sounds amazing! Where do we sign?",
+          "score": 8,
+          "explain_vi": "Chưa hỏi một câu nào đã đòi ký. Daniel đá chân bạn dưới gầm bàn.",
+          "better": "Thanks, Brad. Before the demo: what does it cost at our size, and what happens to our data if we leave?",
+          "next": "demo"
+        },
+        {
+          "text": "Seamless? Daniel, that's one. Shout 'bingo' at five.",
+          "score": 2,
+          "explain_vi": "Brad nghe thấy hết. Micro của bạn đang bật. 🎤",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "npcLine": "Brad loves it. 'Perfect fit! CloudSync handles bad Wi-Fi seamlessly!' That's two. Daniel writes something down. 'And the old order system?' Brad: 'We have connectors for everything!' Daniel writes something else down.",
+      "npcLine_vi": "Brad rất thích. \"Hoàn toàn phù hợp! CloudSync xử lý Wi-Fi yếu một cách liền mạch!\" Đó là hai. Daniel ghi gì đó. \"Còn hệ thống đơn hàng cũ?\" Brad: \"Chúng tôi có kết nối cho mọi thứ!\" Daniel ghi thêm gì đó nữa.",
+      "choices": [
+        {
+          "text": "Great. Then let's talk about the real questions: what does it cost for forty branches, and what happens to our data if we leave?",
+          "score": 25,
+          "explain_vi": "Không bị cuốn theo lời chào hàng, quay ngay về giá và dữ liệu.",
+          "next": "price"
+        },
+        {
+          "text": "Okay, everything. Good.",
+          "score": 10,
+          "explain_vi": "\"Mọi thứ\" là câu trả lời bán hàng. Hãy hỏi giá và dữ liệu.",
+          "better": "Then let's talk about the real questions: what does it cost, and what happens to our data if we leave?",
+          "next": "price"
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "npcLine": "Daniel kicks you under the table. Gently. Then less gently. Brad smiles. 'Great! I'll send the contract tonight!' Daniel whispers: 'We haven't asked one question.'",
+      "npcLine_vi": "Daniel đá chân bạn dưới gầm bàn. Nhẹ nhàng. Rồi bớt nhẹ nhàng. Brad cười. \"Tuyệt! Tối nay tôi gửi hợp đồng!\" Daniel thì thầm: \"Chúng ta chưa hỏi một câu nào.\"",
+      "choices": [
+        {
+          "text": "Actually, Brad, before any contract, a few questions: what does it cost at our size, and what happens to our data if we leave?",
+          "score": 25,
+          "explain_vi": "Lùi lại đúng lúc, trước khi quá muộn. Daniel thôi đá chân.",
+          "next": "price"
+        },
+        {
+          "text": "Can you add a discount to it?",
+          "score": 10,
+          "explain_vi": "Mặc cả trước khi biết giá thật và điều khoản. Hãy hỏi trước đã.",
+          "better": "Before any contract: what does it cost at our size, and what happens to our data if we leave?",
+          "next": "price"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "npcLine": "Brad: 'The first year is free! After that, it's just 4,000 dollars a month.' Daniel's eyebrows move for the first time since 2022. 'And if we want to leave?' Brad's smile gets... smaller.",
+      "npcLine_vi": "Brad: \"Năm đầu miễn phí! Sau đó chỉ 4.000 đô một tháng.\" Lông mày của Daniel nhúc nhích lần đầu tiên kể từ năm 2022. \"Thế nếu chúng tôi muốn rời đi?\" Nụ cười của Brad... nhỏ dần.",
+      "guide_vi": "Total cost of ownership (TCO) = tổng chi phí sở hữu: giá thuê + vận hành + chi phí khi muốn rời đi. Năm đầu miễn phí chưa chắc đã rẻ.",
+      "choices": [
+        {
+          "text": "So from year two, that's about 48,000 dollars a year. That's our real total cost of ownership. And if we leave, can we export our data in a standard format?",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Tự tính tổng chi phí thật, rồi hỏi tiếp câu quan trọng nhất về dữ liệu. Daniel gật đầu hai lần.",
+          "next": "lockin"
+        },
+        {
+          "text": "Free is nice. What does 'just 4,000' include? Support, extra users, more branches? I'd like the full price list in writing.",
+          "score": 22,
+          "explain_vi": "Đòi bảng giá đầy đủ bằng văn bản. Không ai bị bất ngờ về sau.",
+          "next": "lockin"
+        },
+        {
+          "text": "Free! Perfect, that fits our budget.",
+          "score": 8,
+          "explain_vi": "Năm đầu thì vừa ngân sách. Năm thứ hai thì 48.000 đô. Bank sẽ tính ra ngay.",
+          "better": "From year two, that's about 48,000 dollars a year. That's our real total cost of ownership.",
+          "next": "lockin"
+        },
+        {
+          "text": "4,000? Bank pays less for cookies. Probably.",
+          "score": 2,
+          "explain_vi": "Brad ghi lại: \"khách hàng thích bánh quy\". Giờ anh ta sẽ gửi bánh quy kèm hợp đồng. 🍪",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "lockin",
+      "npcLine": "Brad, slowly: 'Data export is... on our roadmap. Right now, your data uses our special format. And our own query language. It's very powerful!' Daniel writes one word in big letters: LOCK-IN.",
+      "npcLine_vi": "Brad, chậm rãi: \"Xuất dữ liệu thì... nằm trong lộ trình của chúng tôi. Hiện tại, dữ liệu của bạn dùng định dạng riêng của chúng tôi. Và ngôn ngữ truy vấn riêng. Rất mạnh mẽ!\" Daniel viết một từ bằng chữ to: LOCK-IN.",
+      "guide_vi": "Vendor lock-in = bị \"khóa\" vào nhà cung cấp, rất khó rời đi. Data portability = khả năng mang dữ liệu của mình đi nơi khác.",
+      "choices": [
+        {
+          "text": "That worries me. Without data portability, leaving later means rebuilding everything. Could you put a full data export, in a standard format, into the contract? For us, it's a must-have.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nói rõ mối lo, giải thích hậu quả, và đặt điều kiện cụ thể vào hợp đồng. Rất chuyên nghiệp.",
+          "next": "fine"
+        },
+        {
+          "text": "Understood. Could you share a customer who has moved away from CloudSync? I'd like to hear how that went.",
+          "score": 22,
+          "explain_vi": "Xin khách hàng tham chiếu đã rời đi: câu hỏi mà người bán sợ nhất, và hữu ích nhất.",
+          "next": "fine"
+        },
+        {
+          "text": "Okay, we'll probably never leave anyway.",
+          "score": 8,
+          "explain_vi": "Câu này người bán thích nhất. Lock-in nguy hiểm chính vì ai cũng nghĩ vậy lúc đầu.",
+          "better": "Without data portability, leaving later means rebuilding everything. Could you put a full data export into the contract?",
+          "next": "fine"
+        },
+        {
+          "text": "A special format? Like a secret language? Cool.",
+          "score": 2,
+          "explain_vi": "Rất ngầu, cho đến ngày bạn muốn rời đi. 🔒",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "fine",
+      "npcLine": "Brad: 'Let me check with legal!' He leaves the call to 'grab a coffee'. Daniel slides the contract draft over. 'Page 14. The fine print. Prices can go up 30% every year.' He looks almost happy. He loves finding these.",
+      "npcLine_vi": "Brad: \"Để tôi hỏi bộ phận pháp lý!\" Anh ta rời cuộc gọi để \"đi lấy cà phê\". Daniel đẩy bản nháp hợp đồng sang. \"Trang 14. Điều khoản in nhỏ. Giá có thể tăng 30% mỗi năm.\" Anh ấy trông gần như vui. Anh ấy rất thích tìm ra mấy thứ này.",
+      "guide_vi": "Fine print = điều khoản in nhỏ, dễ bị bỏ qua. Kết thúc cuộc gọi: không quyết ngay, nêu điều kiện, và hẹn ngày quyết định sau khi so sánh phương án.",
+      "choices": [
+        {
+          "text": "Good catch, Daniel. We won't decide today. I'll ask Brad for capped prices and data export in writing, and we'll compare it with building sync ourselves. Decision by Friday.",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn đồng đội, không quyết vội, có điều kiện, có phương án so sánh và hạn quyết định. Đúng chất Tech Lead.",
+          "next": "end"
+        },
+        {
+          "text": "Thirty percent? Let's sign before it goes up.",
+          "score": 10,
+          "explain_vi": "Ký ngay để tránh tăng giá chính là cái bẫy. Hãy so sánh phương án trước.",
+          "better": "We won't decide today. I'll ask for capped prices in writing and compare it with building sync ourselves.",
+          "next": "end"
+        },
+        {
+          "text": "Let's sign, and hope Brad forgets page 14.",
+          "score": 2,
+          "explain_vi": "Brad không bao giờ quên trang 14. Đó là trang anh ta thích nhất. 📄",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Brad is back. 'So, can I tell my boss it's a yes?' You said 'not yet'. Daniel nodded twice. That's a Daniel standing ovation. Final bingo count: 'seamless', nine times. V won and wants the bánh mì.",
+      "npcLine_vi": "Brad quay lại. \"Vậy tôi báo sếp là đồng ý nhé?\" Bạn nói \"chưa\". Daniel gật đầu hai lần. Với Daniel, đó là một tràng vỗ tay đứng. Kết quả bingo: \"liền mạch\", chín lần. V thắng và đòi ổ bánh mì.",
+      "end": true
+    }
+  ]
+}
