@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "slack",
   "title": "Organise the team lunch",
-  "title_vi": "Đặt cơm trưa cho cả team",
+  "title_vi": "Tổ chức bữa trưa cho team",
   "npc": "jimin",
   "location": "pantry",
   "requires": [
@@ -20,99 +20,98 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "lunch time 🍜 we're ordering in today, after a 2-hour meeting we deserve it. bún chả or pizza? also I need numbers by 11:30 or the restaurant gets angry",
-      "npcLine_vi": "đến giờ ăn trưa 🍜 hôm nay mình đặt đồ ăn về văn phòng, họp 2 tiếng xong thì xứng đáng lắm. bún chả hay pizza? mà mình cần chốt số người trước 11 rưỡi không thì nhà hàng giận đó",
-      "guide_vi": "Order in = đặt đồ ăn giao đến văn phòng / nhà. Trên Slack có thể viết thoải mái, nhưng vẫn nên trả lời đúng điều được hỏi.",
+      "npcLine": "lunch time 🍜 we're ordering in today. that meeting was 2 hours, we deserve it. bún chả or pizza? I need numbers by 11:30 or the restaurant gets angry",
+      "npcLine_vi": "giờ ăn trưa 🍜 hôm nay mình đặt đồ ăn về. cuộc họp kéo dài 2 tiếng, mình xứng đáng mà. bún chả hay pizza? mình cần số lượng trước 11:30 không thì quán giận đó",
+      "guide_vi": "\"Order in\" = đặt đồ ăn giao tới văn phòng. Giúp tổ chức: đề xuất một cách chọn nhanh và công bằng (poll). 💬 \"poll\" = bình chọn.",
       "choices": [
         {
-          "text": "Count me in for bún chả, please! I think Linh and V are in too. I'll ask them and send you the final numbers by 11:15.",
+          "text": "bún chả gets my vote! let's do a quick poll in #team so everyone can choose by 11:15",
           "score": 25,
-          "explain_vi": "Trả lời rõ, chủ động giúp đếm người, và có hạn cụ thể trước hạn của Jimin.",
-          "next": "jungkook"
-        },
-        {
-          "text": "I'm in! I don't mind either. Should we do a quick poll in the channel? It's faster than asking everyone.",
-          "score": 22,
-          "explain_vi": "Đề xuất bình chọn nhanh trong kênh, một cách rất hiệu quả để chốt số người.",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Có ý kiến, có cách tổ chức công bằng, có hạn chót sớm hơn 11:30. Rất PM.",
           "next": "poll"
         },
         {
-          "text": "I'll eat anything that's cheaper.",
-          "score": 8,
-          "explain_vi": "Được, nhưng Jimin cần biết bạn chọn món nào để đếm. Hãy trả lời rõ.",
-          "better": "Count me in for bún chả, please! I'll ask Linh and V too.",
-          "next": "jungkook"
+          "text": "bún chả for me! I'll ask Linh and V, can you ask the backend people?",
+          "score": 20,
+          "explain_vi": "Chia việc hỏi ý kiến, nhanh gọn.",
+          "next": "poll"
         },
         {
-          "text": "Let's order both and send the bill to Bank.",
-          "score": 3,
-          "explain_vi": "Táo bạo. Bank sẽ gửi lại hóa đơn cho bạn, kèm một cái nhìn.",
+          "text": "whatever, I don't care",
+          "score": 2,
+          "explain_vi": "Câu này nghe hơi lạnh lùng với người đang cố tổ chức bữa trưa cho cả team. 😢",
+          "better": "bún chả gets my vote! let's do a quick poll in #team so everyone can choose by 11:15",
           "retry": true
         }
       ]
     },
     {
       "id": "poll",
-      "npcLine": "poll posted 📊 bún chả wins, 6 to 1. small problem: Jungkook wants three portions. of everything. and Linh is vegetarian",
-      "npcLine_vi": "đã đăng bình chọn 📊 bún chả thắng, 6–1. vấn đề nhỏ: Jungkook muốn ba suất. của mọi thứ. còn Linh ăn chay",
+      "npcLine": "poll done 📊 bún chả wins, 7 to 1. small problems: Linh is vegetarian, and Jungkook voted three times. for himself. he wants three portions",
+      "npcLine_vi": "bình chọn xong 📊 bún chả thắng, 7-1. vấn đề nhỏ: Linh ăn chay, còn Jungkook bình chọn ba lần. cho chính mình. cậu ấy muốn ba suất",
+      "guide_vi": "Lo cho người có nhu cầu ăn uống riêng, và xử lý vui vẻ yêu cầu \"quá đà\" của đồng nghiệp.",
       "choices": [
         {
-          "text": "Let's order one tofu bún chả for Linh. For Jungkook, two portions, and he pays for the second one. Sounds fair?",
+          "text": "let's get one tofu bún for Linh 🌱 and for Jungkook, one portion plus extra chả. fair for everyone's wallet",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Giải quyết cả hai vấn đề gọn gàng và công bằng, kết bằng câu hỏi để mọi người đồng ý.",
-          "next": "end"
+          "explain_vi": "Không quên ai, công bằng, vui vẻ. Jungkook không thể phản đối.",
+          "next": "twist"
         },
         {
-          "text": "Linh can just eat the noodles.",
-          "score": 10,
-          "explain_vi": "Linh sẽ ăn bún không trong khi cả team ăn chả? Hãy gọi món chay cho cô ấy.",
-          "better": "Let's order one tofu bún chả for Linh.",
-          "next": "end"
+          "text": "tofu for Linh, and two portions max for Jungkook 😄",
+          "score": 20,
+          "explain_vi": "Thực tế, gọn.",
+          "next": "twist"
         },
         {
-          "text": "Jungkook can have Linh's meat.",
+          "text": "Linh can just eat around the meat",
           "score": 2,
-          "explain_vi": "Về toán học thì hợp lý. Về tình đồng nghiệp thì Linh không vui.",
+          "explain_vi": "Ăn chay không phải là \"né thịt\". Linh đã nghe thấy. 😬",
+          "better": "let's get one tofu bún for Linh, and one portion plus extra chả for Jungkook",
           "retry": true
         }
       ]
     },
     {
-      "id": "jungkook",
-      "npcLine": "thanks!! 🙏 Linh and V are in. small problem: Jungkook wants three portions. of everything. and Linh is vegetarian",
-      "npcLine_vi": "cảm ơn!! 🙏 Linh và V tham gia. vấn đề nhỏ: Jungkook muốn ba suất. của mọi thứ. còn Linh ăn chay",
+      "id": "twist",
+      "npcLine": "ordered on Grab ✅ ...oh no. the driver just called. the restaurant ran out of tofu 😭 Linh's face is doing the thing",
+      "npcLine_vi": "đặt qua Grab rồi ✅ ...ôi không. tài xế vừa gọi. quán hết đậu hũ 😭 mặt Linh đang làm cái biểu cảm đó",
+      "guide_vi": "Sự cố nhỏ phút chót: đưa phương án thay thế và hỏi ý người bị ảnh hưởng trước khi quyết.",
       "choices": [
         {
-          "text": "Let's order one tofu bún chả for Linh. For Jungkook, two portions, and he pays for the second one. Sounds fair?",
+          "text": "no problem! could the restaurant do bún with fried egg and extra vegetables? let me check with Linh first 🙏",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Giải quyết cả hai vấn đề gọn gàng và công bằng, kết bằng câu hỏi để mọi người đồng ý.",
+          "explain_vi": "Bình tĩnh, có phương án, và hỏi Linh trước khi quyết thay cô ấy.",
           "next": "end"
         },
         {
-          "text": "Linh can just eat the noodles.",
-          "score": 10,
-          "explain_vi": "Linh sẽ ăn bún không trong khi cả team ăn chả? Hãy gọi món chay cho cô ấy.",
-          "better": "Let's order one tofu bún chả for Linh.",
+          "text": "let's order Linh something from the vegetarian place next door. I'll pay the extra delivery fee",
+          "score": 22,
+          "explain_vi": "Hào phóng và chu đáo.",
           "next": "end"
         },
         {
-          "text": "Jungkook can have Linh's meat.",
-          "score": 2,
-          "explain_vi": "Về toán học thì hợp lý. Về tình đồng nghiệp thì Linh không vui.",
+          "text": "tell Linh to just have the noodles 🤷",
+          "score": 3,
+          "explain_vi": "Bún không có gì? Linh xứng đáng hơn thế. 😢",
+          "better": "could the restaurant do bún with fried egg and extra vegetables? let me check with Linh first",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "deal 🤝 Jungkook says 'fair but painful'. order sent! 7 bún chả, 1 tofu, 1 very happy backend dev 🍜",
-      "npcLine_vi": "chốt 🤝 Jungkook bảo \"công bằng nhưng đau ví\". đã đặt! 7 bún chả, 1 suất đậu phụ, 1 anh backend rất hạnh phúc 🍜",
+      "npcLine": "Linh said yes to egg and extra veggies 🥚🥬 food arrives at 12:05. Jungkook asked if \"one portion plus extra chả\" counts as three portions. I said no. he said \"spiritually, yes\" 🍜",
+      "npcLine_vi": "Linh đồng ý trứng và thêm rau 🥚🥬 đồ ăn tới lúc 12:05. Jungkook hỏi \"một suất thêm chả\" có tính là ba suất không. mình nói không. cậu ấy nói \"về mặt tinh thần thì có\" 🍜",
       "end": true
     }
   ]

@@ -6,8 +6,8 @@
   "type": "conversation",
   "channel": "email",
   "subject": "Quick one: three small changes",
-  "title": "Reply to a change request",
-  "title_vi": "Trả lời yêu cầu thay đổi",
+  "title": "Three \"small\" changes, and security says no",
+  "title_vi": "Ba thay đổi \"nhỏ\", và bộ phận bảo mật nói không",
   "npc": "mara",
   "location": "meeting_room",
   "requires": [
@@ -19,181 +19,185 @@
     "prioritize",
     "postpone",
     "in-phases",
-    "green-light"
+    "green-light",
+    "in-writing"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nQuick one (three, actually):\n• Can we add last year's data to the export?\n• Can we also export to Excel?\n• Can all of this still go live on Friday?\nI know, I know. Bullet points make everything look easy.\nCheers,\nMara",
-      "npcLine_vi": "Chào,\nHỏi nhanh (thật ra là ba câu):\n• Có thể thêm dữ liệu năm ngoái vào bản xuất không?\n• Có thể xuất ra cả Excel không?\n• Tất cả vẫn chạy chính thức vào thứ Sáu được chứ?\nMình biết, mình biết. Gạch đầu dòng làm mọi thứ trông dễ dàng.\nThân,\nMara",
-      "guide_vi": "Change request = yêu cầu thay đổi. Đừng nói \"không\" hay \"được hết\". Hãy cảm ơn, rồi nêu impact (ảnh hưởng) của từng thay đổi lên timeline (tiến độ) bằng con số.",
+      "npcLine": "Hi,\nThanks for the demo! Mr. Hùng said \"hmm\" twice on the way out. Huge. Quick one: three small changes:\n1) Bigger logo on every page.\n2) Excel export too.\n3) The PDF emailed automatically to the board every Monday at 8:00.\nAll by Friday? 🙏\nCheers,\nMara",
+      "npcLine_vi": "Chào bạn,\nCảm ơn buổi demo! Trên đường về ông Hùng nói \"hmm\" hai lần. Rất đáng kể. Hỏi nhanh: ba thay đổi nhỏ:\n1) Logo to hơn ở mọi trang.\n2) Thêm xuất Excel.\n3) Tự động gửi PDF qua email cho hội đồng quản trị mỗi thứ Hai lúc 8:00.\nTất cả trước thứ Sáu được không? 🙏\nThân,\nMara",
+      "guide_vi": "Change request = yêu cầu thay đổi. Prioritize = sắp xếp ưu tiên. In phases = chia giai đoạn. Đừng hứa hết, cũng đừng từ chối hết: làm phần quan trọng trước, phần còn lại có lịch cụ thể. 💬 \"scope creep\" = phạm vi dự án cứ phình ra dần.",
       "choices": [
         {
-          "text": "Hi Mara,\nThanks for the change request. Here's the impact:\n• Last year's data: about 1 extra day.\n• Excel export: about 3 extra days.\nIf we add both, the timeline moves from Friday to next Wednesday.\nBest regards",
+          "text": "Hi Mara,\nThanks, glad Mr. Hùng liked it! Let's do this in phases. Friday: the bigger logo, since it's small and safe. Next sprint: Excel export and the Monday emails, with an estimate by Wednesday. Does that work for the board?\nBest regards",
           "score": 25,
           "rep": {
             "client": 2
           },
-          "explain_vi": "Hoàn hảo: cảm ơn, liệt kê ảnh hưởng từng mục bằng con số, nói rõ ngày mới.",
-          "next": "options"
+          "explain_vi": "Chia giai đoạn rõ ràng, có lý do, có mốc thời gian, và hỏi lại khách. Không ôm hết, không từ chối.",
+          "next": "confirm"
         },
         {
-          "text": "Hi Mara,\nThat's a lot of extra work, so it will take longer.\nBest regards",
-          "score": 12,
-          "explain_vi": "Đúng hướng nhưng thiếu con số. \"Longer\" là bao lâu? Khách hàng cần dữ kiện để quyết định.",
-          "better": "Hi Mara,\nLast year's data adds about 1 day, and Excel about 3 days. With both, we'd release next Wednesday.\nBest regards",
-          "next": "numbers"
-        },
-        {
-          "text": "Hi Mara,\nSure, no problem! Everything by Friday.\nBest regards",
-          "score": 5,
-          "explain_vi": "Hứa hão! Thêm việc mà không dời ngày là cách chắc chắn để trễ hạn hoặc làm ẩu.",
-          "better": "Hi Mara,\nThanks! Here's the impact: last year's data adds 1 day, and Excel adds 3 days.\nBest regards",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "numbers",
-      "npcLine": "Hi,\nHow much longer? \"Longer\" is not a date. My board does not accept \"longer\". My board barely accepts \"Friday\".\nMara",
-      "npcLine_vi": "Chào,\nLâu hơn là bao lâu? \"Lâu hơn\" không phải là một ngày cụ thể. Hội đồng quản trị của mình không chấp nhận \"lâu hơn\". Họ còn suýt không chấp nhận \"thứ Sáu\".\nMara",
-      "guide_vi": "Khách hàng hỏi lại vì thiếu con số. Lần này hãy đưa ảnh hưởng của từng mục và ngày mới.",
-      "choices": [
-        {
-          "text": "Hi Mara,\nSorry, here are the numbers:\n• Last year's data: about 1 extra day.\n• Excel export: about 3 extra days.\nWith both, the release moves from Friday to next Wednesday.\nBest regards",
-          "score": 25,
+          "text": "Hi Mara,\nThanks for the list! To keep Friday safe, which of the three matters most for the board meeting?\nBest regards",
+          "score": 22,
           "rep": {
             "client": 1
           },
-          "explain_vi": "Giờ thì rõ ràng: con số cho từng mục và ngày phát hành mới.",
-          "next": "options"
+          "explain_vi": "Để khách tự sắp xếp ưu tiên: họ sẽ cam kết với lựa chọn của mình.",
+          "next": "which"
         },
         {
-          "text": "Hi Mara,\nI'm not sure. Maybe a week, maybe more.\nBest regards",
-          "score": 5,
-          "explain_vi": "Vẫn mơ hồ. Hãy ước lượng từng mục rồi cộng lại.",
-          "better": "Hi Mara,\nLast year's data adds about 1 day, and Excel about 3 days.\nBest regards",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "options",
-      "npcLine": "Hi,\nThanks, that's very clear. Unfortunately, Friday is fixed. Our board meeting is on Friday, and the board does not move. I've tried. What are my options?\nMara",
-      "npcLine_vi": "Chào,\nCảm ơn, rất rõ ràng. Tiếc là thứ Sáu là cố định. Cuộc họp hội đồng quản trị vào thứ Sáu, và hội đồng thì không dời lịch. Mình đã thử rồi. Mình có những lựa chọn nào?\nMara",
-      "guide_vi": "Postpone = hoãn lại. Prioritize = ưu tiên. Đưa ra 2 lựa chọn rõ ràng, đề xuất một, và hỏi khách hàng chọn.",
-      "choices": [
-        {
-          "text": "Hi Mara,\nHere are two options:\n• Option A: Release the PDF with last year's data on Friday, and postpone Excel to the next sprint.\n• Option B: Release everything next Wednesday.\nI'd suggest Option A, so we can prioritize what the board needs. Which do you prefer?\nBest regards",
-          "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Xuất sắc: hai lựa chọn rõ ràng, có đề xuất kèm lý do, và để khách hàng quyết định.",
-          "next": "phases"
-        },
-        {
-          "text": "Hi Mara,\nWe'll work late and try our best.\nBest regards",
+          "text": "Hi Mara,\nSure, all three by Friday!\nBest regards",
           "score": 8,
-          "explain_vi": "Làm thêm giờ không phải là kế hoạch, và vẫn có thể trễ. Hãy đưa ra lựa chọn.",
-          "better": "Hi Mara,\nOption A: PDF and last year's data on Friday, Excel next sprint. Option B: everything next Wednesday.\nBest regards",
-          "next": "late"
+          "explain_vi": "Bạn vừa hứa gấp ba lượng việc mà không hỏi ai. J-Hope sẽ không vui.",
+          "better": "Hi Mara,\nLet's do this in phases. Friday: the bigger logo. Next sprint: Excel and the Monday emails.\nBest regards",
+          "next": "oops"
         },
         {
-          "text": "Hi Mara,\nCould you move the board meeting?\nBest regards",
-          "score": 4,
-          "explain_vi": "Mara vừa nói hội đồng không dời lịch. Hãy làm việc với ràng buộc đó.",
-          "better": "Hi Mara,\nHere are two options: Option A this Friday without Excel, or Option B next Wednesday.\nBest regards",
+          "text": "Hi Mara,\nThat's not small. That's scope creep.\nRegards",
+          "score": 3,
+          "explain_vi": "Có thể đúng, nhưng nói thẳng như vậy với khách hàng là mất lòng. Hãy đề xuất cách chia giai đoạn.",
+          "better": "Hi Mara,\nLet's do this in phases. Friday: the bigger logo. Next sprint: the other two.\nBest regards",
           "retry": true
         }
       ]
     },
     {
-      "id": "late",
-      "npcLine": "Hi,\nPlease don't. Tired developers make bugs, and bugs make me write long emails. Nobody wants that. Just give me options, please.\nMara",
-      "npcLine_vi": "Chào,\nLàm ơn đừng. Developer mệt sẽ tạo ra bug, và bug khiến mình phải viết email dài. Không ai muốn vậy. Cứ cho mình các lựa chọn thôi.\nMara",
-      "guide_vi": "Mara muốn lựa chọn, không muốn bạn làm thêm giờ. Đưa ra 2 phương án cụ thể.",
+      "id": "which",
+      "npcLine": "Hi,\nGood question! The logo, definitely. Excel is nice-to-have. The Monday emails are Mr. Hùng's dream. He talks about them at lunch.\nMara",
+      "npcLine_vi": "Chào bạn,\nCâu hỏi hay! Logo, chắc chắn rồi. Excel thì có cũng tốt. Email thứ Hai là giấc mơ của ông Hùng. Ông ấy nói về nó cả lúc ăn trưa.\nMara",
       "choices": [
         {
-          "text": "Hi Mara,\nYou're right. Here are two options:\n• Option A: the PDF with last year's data on Friday, and Excel in the next sprint.\n• Option B: everything next Wednesday.\nI'd suggest Option A. Which do you prefer?\nBest regards",
+          "text": "Hi Mara,\nThanks! Then let's do it in phases: the logo by Friday, and Excel plus the Monday emails next sprint. I'll send an estimate by Wednesday.\nBest regards",
+          "score": 22,
+          "explain_vi": "Dùng chính ưu tiên của khách để lên kế hoạch. Rất thuyết phục.",
+          "next": "confirm"
+        },
+        {
+          "text": "Hi Mara,\nOkay, we'll try to do all of them.\nBest regards",
+          "score": 8,
+          "explain_vi": "Mara vừa cho bạn thứ tự ưu tiên. Hãy dùng nó.",
+          "better": "Hi Mara,\nThen let's do it in phases: the logo by Friday, the rest next sprint.\nBest regards",
+          "next": "confirm"
+        }
+      ]
+    },
+    {
+      "id": "oops",
+      "npcLine": "(Before Mara replies, J-Hope calls you: \"Mate. All three? By Friday? We estimated one. Please send her a correction before she tells Mr. Hùng.\")",
+      "npcLine_vi": "(Trước khi Mara trả lời, J-Hope gọi cho bạn: \"Bạn ơi. Cả ba? Trước thứ Sáu? Chúng ta mới ước lượng một cái. Gửi đính chính cho cô ấy trước khi cô ấy báo ông Hùng đi.\")",
+      "guide_vi": "Hứa quá tay thì sửa ngay, càng sớm càng tốt. Xin lỗi ngắn gọn, đưa ra kế hoạch thực tế.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nSorry, a correction: I was too quick. Friday is the bigger logo. Excel and the Monday emails need an estimate, so they come next sprint.\nBest regards",
+          "score": 22,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Đính chính nhanh, thành thật, có kế hoạch mới. Khách thích sự thật sớm hơn bất ngờ muộn.",
+          "next": "confirm"
+        },
+        {
+          "text": "Hi Mara,\nPlease ignore my last email.\nBest regards",
+          "score": 3,
+          "explain_vi": "Mara sẽ hỏi: vậy kế hoạch thật là gì? Hãy nói luôn.",
+          "better": "Hi Mara,\nSorry, a correction: Friday is the bigger logo. The other two come next sprint.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "npcLine": "Hi,\nLovely, that's clear. Logo by Friday: green light from me. Quick one: could you put the Excel estimate in writing? Our finance team needs a number before they say yes to anything.\nMara",
+      "npcLine_vi": "Chào bạn,\nTuyệt, rõ ràng rồi. Logo trước thứ Sáu: tôi bật đèn xanh. Hỏi nhanh: bạn có thể gửi ước lượng phần Excel bằng văn bản không? Bộ phận tài chính của chúng tôi cần con số trước khi đồng ý bất cứ thứ gì.\nMara",
+      "guide_vi": "Green light = bật đèn xanh, cho phép làm. 💬 \"In writing\" = bằng văn bản. Với thay đổi có chi phí, luôn ghi lại bằng văn bản để hai bên cùng hiểu.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nOf course. Excel export is about three days, so it fits next sprint. I'll add it to the change request document today and share the link.\nBest regards",
           "score": 25,
           "rep": {
             "client": 1
           },
-          "explain_vi": "Lắng nghe và sửa hướng nhanh: hai lựa chọn rõ ràng kèm đề xuất.",
-          "next": "phases"
+          "explain_vi": "Con số rõ ràng, có văn bản chính thức, có thời hạn. Bộ phận tài chính hài lòng.",
+          "next": "twist"
         },
         {
-          "text": "Hi Mara,\nOkay. We'll do our best anyway.\nBest regards",
-          "score": 4,
-          "explain_vi": "Vẫn chưa có lựa chọn nào. Mara sẽ phải hỏi lại lần nữa.",
-          "better": "Hi Mara,\nOption A: PDF on Friday, Excel next sprint. Option B: everything next Wednesday.\nBest regards",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "phases",
-      "npcLine": "Hi,\nOption A sounds good. One more question from my boss: can Excel come \"in phases\"? A simple version first, and the fancy version later? He read the word \"phases\" in a book last week. Now he uses it every day.\nMara",
-      "npcLine_vi": "Chào,\nLựa chọn A nghe ổn. Sếp mình hỏi thêm một câu: Excel có thể làm \"theo từng giai đoạn\" không? Bản đơn giản trước, bản xịn sau? Tuần trước ông ấy đọc chữ \"phases\" trong một cuốn sách. Giờ ngày nào cũng dùng.\nMara",
-      "guide_vi": "In phases = theo từng giai đoạn. Nêu rõ mỗi giai đoạn gồm gì và khi nào, và nói bạn sẽ xác nhận với ai.",
-      "choices": [
-        {
-          "text": "Hi Mara,\nYes, we can deliver it in phases:\n• Phase 1 (next Wednesday): a simple Excel export with the same data as the PDF.\n• Phase 2 (next sprint): formatting and charts.\nI'll confirm the dates with J-Hope today.\nBest regards",
-          "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Rõ ràng: mỗi giai đoạn có nội dung và thời gian, và bạn xác nhận lại với tech lead.",
-          "next": "signoff"
+          "text": "Hi Mara,\nIt's about three days. I'll confirm it in writing tomorrow.\nBest regards",
+          "score": 20,
+          "explain_vi": "Ổn. Có thể nói rõ sẽ ghi vào tài liệu nào.",
+          "next": "twist"
         },
         {
-          "text": "Hi Mara,\nMaybe. We'll see.\nBest regards",
-          "score": 10,
-          "explain_vi": "Quá mơ hồ. Khách hàng cần biết mỗi giai đoạn gồm gì và khi nào.",
-          "better": "Hi Mara,\nYes: Phase 1 next Wednesday with a simple export, Phase 2 next sprint with formatting.\nBest regards",
-          "next": "signoff"
-        }
-      ]
-    },
-    {
-      "id": "signoff",
-      "npcLine": "Hi,\nPerfect. My boss is happy. He said \"phases\" three times. Before you start, what do you need from me?\nMara",
-      "npcLine_vi": "Chào,\nHoàn hảo. Sếp mình vui rồi. Ông ấy nói \"phases\" ba lần. Trước khi các bạn bắt đầu, các bạn cần gì từ mình?\nMara",
-      "guide_vi": "Green light = sự cho phép bắt đầu (“đèn xanh”). Trước khi làm, hãy xin xác nhận kế hoạch bằng văn bản và những gì bạn cần từ khách hàng.",
-      "choices": [
-        {
-          "text": "Hi Mara,\nCould you give us the green light by email: the PDF this Friday and Excel in two phases? Then we can start today. Also, could you send us one example of last year's report?\nThanks",
-          "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Rất chuyên nghiệp: xin phê duyệt bằng văn bản và yêu cầu dữ liệu mẫu cần thiết.",
-          "next": "end"
-        },
-        {
-          "text": "Hi Mara,\nNothing, thanks. We'll start now.\nBest regards",
-          "score": 10,
-          "explain_vi": "Bắt đầu mà chưa có xác nhận bằng văn bản dễ dẫn tới tranh cãi sau này.",
-          "better": "Hi Mara,\nCould you give us the green light on the plan by email? Then we can start today.\nThanks",
-          "next": "end"
-        },
-        {
-          "text": "Hi Mara,\nPlease just stop sending changes.\nBest regards",
+          "text": "Hi Mara,\nI'll tell you on the phone. Writing is too formal.\nBest regards",
           "score": 3,
-          "explain_vi": "Thay đổi là bình thường trong dự án. Câu này nghe khó chịu với khách hàng.",
-          "better": "Hi Mara,\nCould you give us the green light on the plan?\nThanks",
+          "explain_vi": "Thỏa thuận qua điện thoại dễ bị quên hoặc hiểu khác nhau. Khách đã xin văn bản.",
+          "better": "Hi Mara,\nOf course. Excel export is about three days. I'll add it to the change request document today.\nBest regards",
           "retry": true
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Hi,\nThanks! Small problem. Our IT security team just read the thread. They say no customer data can leave our servers by email. So item 3 is... complicated. Mr. Hùng is sad. Ideas?\nMara",
+      "npcLine_vi": "Chào bạn,\nCảm ơn! Có một vấn đề nhỏ. Bộ phận bảo mật IT của chúng tôi vừa đọc chuỗi email. Họ nói không được gửi dữ liệu khách hàng ra khỏi server qua email. Vậy mục 3 thì... phức tạp rồi. Ông Hùng buồn lắm. Có ý tưởng gì không?\nMara",
+      "guide_vi": "Bất ngờ: bộ phận bảo mật của khách nói không. Đừng cãi bảo mật. Đề xuất một giải pháp thay thế vẫn đạt mục tiêu, hoặc hoãn (postpone) cho đến khi có giải pháp.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nThanks for checking with security. Instead of attaching the PDF, we could email a secure link that needs a login. No data leaves your servers. Shall I estimate that?\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Tôn trọng yêu cầu bảo mật và vẫn giữ được \"giấc mơ\" của ông Hùng. Giải pháp thay thế thông minh.",
+          "next": "postpone"
+        },
+        {
+          "text": "Hi Mara,\nUnderstood. Let's postpone item 3 until your security team agrees on a solution. Items 1 and 2 stay on the timeline.\nBest regards",
+          "score": 22,
+          "explain_vi": "Hoãn đúng cách: rõ phần nào hoãn, phần nào vẫn giữ lịch.",
+          "next": "postpone"
+        },
+        {
+          "text": "Hi Mara,\nWe can send it anyway. Security won't notice.\nBest regards",
+          "score": 2,
+          "explain_vi": "Vượt qua bảo mật của khách hàng là cách nhanh nhất để mất hợp đồng. 😱",
+          "better": "Hi Mara,\nWe could email a secure link that needs a login instead. No data leaves your servers.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "postpone",
+      "npcLine": "Hi,\nSecurity is happy with a secure link later. Mr. Hùng also asked if the PDF can play music when it opens. I said no. You're welcome. Please confirm the final timeline in one email, so I can forward it.\nMara",
+      "npcLine_vi": "Chào bạn,\nBộ phận bảo mật đồng ý với phương án link bảo mật về sau. Ông Hùng còn hỏi file PDF có thể phát nhạc khi mở không. Tôi đã nói không. Không có gì. Vui lòng xác nhận lịch cuối cùng trong một email, để tôi chuyển tiếp.\nMara",
+      "guide_vi": "Email chốt timeline: liệt kê từng giai đoạn và mốc thời gian, ngắn gọn để khách chuyển tiếp được.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nHere is the final timeline:\nFriday: bigger logo on every page.\nNext sprint: Excel export.\nAfter your security team approves: the secure link for Monday reports.\nNo music, promise.\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Rõ từng giai đoạn, dễ chuyển tiếp, kết bằng một câu đùa nhẹ. Mara sẽ in ra.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nLogo Friday, the rest later.\nBest regards",
+          "score": 10,
+          "explain_vi": "\"Phần còn lại để sau\" là bao giờ? Email chốt cần mốc rõ ràng.",
+          "better": "Hi Mara,\nFriday: bigger logo. Next sprint: Excel export. After security approves: the secure link.\nBest regards",
+          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nGreen light: Option A on Friday, Excel in two phases. The example report is attached. Thank you for giving me options instead of excuses. I've forwarded your emails to my boss as an example of good emails.\nCheers,\nMara\nP.S. I've stolen your bullet points. They're mine now.",
-      "npcLine_vi": "Chào,\nBật đèn xanh: Lựa chọn A vào thứ Sáu, Excel chia hai giai đoạn. Báo cáo mẫu đính kèm. Cảm ơn vì đã cho mình các lựa chọn thay vì lời bào chữa. Mình đã chuyển các email của bạn cho sếp làm ví dụ về email tốt.\nThân,\nMara\nT.B. Mình đã lấy cắp mấy gạch đầu dòng của bạn. Giờ chúng là của mình.",
-      "guide_vi": "Trả lời change request: cảm ơn → nêu ảnh hưởng bằng con số → đưa lựa chọn → chia giai đoạn nếu cần → xin “green light” bằng văn bản.",
+      "npcLine": "Hi,\nPerfect. Printed, signed, and on Mr. Hùng's door. He wants to know if \"no music\" is negotiable. It isn't. I've already told him. Twice.\nCheers,\nMara",
+      "npcLine_vi": "Chào bạn,\nHoàn hảo. Đã in, ký, và dán lên cửa phòng ông Hùng. Ông ấy muốn biết \"không có nhạc\" có thương lượng được không. Không được. Tôi đã nói với ông ấy rồi. Hai lần.\nThân,\nMara",
+      "guide_vi": "Trả lời yêu cầu thay đổi: chia giai đoạn, ghi lại bằng văn bản, tôn trọng ràng buộc bảo mật, và chốt timeline rõ ràng.",
       "end": true
     }
   ]

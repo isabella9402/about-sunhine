@@ -20,91 +20,98 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nMr. Bank would like a pre-read before your meeting this afternoon. Rules: three bullet points maximum. He will count them. He counted last time. It was four. He did not enjoy it.\nCould you send it by 1 p.m.?\nCopter",
-      "npcLine_vi": "Chào anh/chị,\nAnh Bank muốn có tài liệu đọc trước buổi họp chiều nay. Quy tắc: tối đa ba gạch đầu dòng. Anh ấy sẽ đếm. Lần trước anh ấy đã đếm. Có bốn dòng. Anh ấy không vui.\nAnh/chị gửi trước 1 giờ chiều được không?\nCopter",
-      "guide_vi": "Pre-read = tài liệu đọc trước buổi họp. Bullet point = gạch đầu dòng. Mỗi dòng một ý, điều quan trọng nhất (kể cả tin xấu) lên trước.",
+      "npcLine": "Hi,\nMr. Bank would like a pre-read before your 2 p.m. meeting. Rules: three bullet points maximum. He will count them. He counted last time. It was four. He did not enjoy it. He still mentions it.\nCould you send it by 1 p.m.?\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank muốn có tài liệu đọc trước cho cuộc họp lúc 2 giờ. Luật: tối đa ba gạch đầu dòng. Anh ấy sẽ đếm. Lần trước anh ấy đếm. Có bốn cái. Anh ấy không vui. Đến giờ vẫn còn nhắc.\nBạn gửi trước 1 giờ được không?\nCopter",
+      "guide_vi": "Pre-read = tài liệu đọc trước cuộc họp. At a glance = nhìn qua là hiểu. Viết cho CEO: kết luận trước, mỗi gạch đầu dòng một ý, tin xấu cũng phải có mặt.",
       "choices": [
         {
-          "text": "Hi Copter,\nOf course. Here it is:\n- Card payment ships on Friday, fully tested.\n- Wallets, dark mode and the confetti move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
+          "text": "Hi Copter,\nOf course. Here it is:\n- Offline approvals will be in Friday's demo, fully tested.\n- Push notifications, dark mode and Excel export move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Đúng ba dòng, tin tốt và tin xấu đều rõ, để dành chi tiết cho buổi họp. Copter đếm hai lần và hài lòng.",
+          "explain_vi": "Ba ý, đủ tin tốt, tin xấu và bước tiếp theo. Đọc trong mười giây.",
           "next": "glance"
         },
         {
           "text": "Hi Copter,\nSure, I'll send it by 1 p.m. Quick question: should I include the bad news, or keep it for the meeting?\nBest regards",
           "score": 20,
-          "explain_vi": "Hỏi lại trước khi viết là hợp lý, nhất là khi có tin xấu. Copter sẽ trả lời rất thật.",
+          "explain_vi": "Hỏi trước khi viết. Ổn, dù câu trả lời gần như chắc chắn là \"có\".",
           "next": "honest"
         },
         {
           "text": "Hi Copter,\nThree bullet points is too short. I'll send two pages instead.\nBest regards",
           "score": 8,
-          "explain_vi": "Hai trang thì Bank sẽ không đọc. Quy tắc ba dòng có lý do của nó.",
-          "better": "Hi Copter,\nOf course. Here it is:\n- Card payment ships on Friday, fully tested.\n- Wallets, dark mode and the confetti move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
+          "explain_vi": "Bank đã đặt luật. Hai trang sẽ bị đọc ba dòng đầu, rồi bị đếm. 📄",
+          "better": "Hi Copter,\nOf course. Here it is:\n- Offline approvals will be in Friday's demo, fully tested.\n- Push notifications, dark mode and Excel export move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
           "next": "glance"
         },
         {
           "text": "Hi Copter,\nCould you just tell him everything is fine? You're good with words.\nBest regards",
           "score": 2,
-          "explain_vi": "Copter không biết nói dối. Copter sẽ chuyển nguyên văn email này cho Bank. 😬",
+          "explain_vi": "Copter giỏi chữ thật. Nhưng Copter không nói dối được. Email này sẽ được chuyển nguyên văn cho Bank. 📨",
+          "better": "Hi Copter,\nOf course. Here it is:\n- Offline approvals will be in Friday's demo, fully tested.\n- Push notifications, dark mode and Excel export move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
           "retry": true
         }
       ]
     },
     {
       "id": "honest",
-      "npcLine": "Hi,\nInclude it. Mr. Bank prefers bad news in writing, and early. He says surprises are for birthdays.\nAlso, since I cannot lie: he already suspects. The burndown chart is open on his second monitor.\nCopter",
-      "npcLine_vi": "Chào anh/chị,\nCứ đưa vào. Anh Bank thích nhận tin xấu bằng văn bản, và sớm. Anh ấy nói bất ngờ là để dành cho sinh nhật.\nVới lại, vì em không biết nói dối: anh ấy đã đoán ra rồi. Biểu đồ burndown đang mở trên màn hình thứ hai của anh ấy.\nCopter",
+      "npcLine": "Hi,\nInclude it. Mr. Bank prefers bad news in writing, and early. He says surprises are for birthdays.\nAlso, since I cannot lie: he already suspects. The burndown chart is open on his second monitor. He zoomed in.\nCopter",
+      "npcLine_vi": "Chào bạn,\nCó nhé. Anh Bank thích tin xấu bằng văn bản, và sớm. Anh ấy nói bất ngờ là dành cho sinh nhật.\nThêm nữa, vì mình không nói dối được: anh ấy đã nghi rồi. Biểu đồ burndown đang mở trên màn hình thứ hai. Anh ấy còn phóng to.\nCopter",
       "choices": [
         {
-          "text": "Hi Copter,\nOf course. Here it is:\n- Card payment ships on Friday, fully tested.\n- Wallets, dark mode and the confetti move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
+          "text": "Hi Copter,\nOf course. Here it is:\n- Offline approvals will be in Friday's demo, fully tested.\n- Push notifications, dark mode and Excel export move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
           "score": 25,
-          "explain_vi": "Đưa tin xấu vào ngay dòng thứ hai, gọn gàng. Đúng như Bank muốn.",
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Tin xấu nằm ngay dòng thứ hai, rõ ràng. Đúng cách Bank muốn.",
           "next": "glance"
         },
         {
           "text": "Hi Copter,\nOkay, I'll mention it softly at the end.\nBest regards",
           "score": 10,
-          "explain_vi": "\"Nhẹ nhàng ở cuối\" là bọc đường. Bank thích tin xấu rõ ràng và sớm.",
-          "better": "Hi Copter,\nOf course. Here it is:\n- Card payment ships on Friday, fully tested.\n- Wallets, dark mode and the confetti move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
+          "explain_vi": "\"Nhẹ nhàng ở cuối\" là bọc đường. Bank đã phóng to biểu đồ rồi.",
+          "better": "Hi Copter,\nOf course. Here it is:\n- Offline approvals will be in Friday's demo, fully tested.\n- Push notifications, dark mode and Excel export move to next sprint.\n- Two options and my recommendation in the meeting.\nBest regards",
           "next": "glance"
         }
       ]
     },
     {
       "id": "glance",
-      "npcLine": "Hi,\nThank you. Three bullet points, counted twice. He read it at a glance and said \"Hm.\" In my professional opinion, it was a positive \"Hm.\"\nOne question from him: \"Is the confetti really moving?\" What should I tell him?\nCopter",
-      "npcLine_vi": "Chào anh/chị,\nCảm ơn ạ. Ba gạch đầu dòng, em đã đếm hai lần. Anh ấy liếc qua là hiểu và nói \"Hừm.\" Theo đánh giá chuyên môn của em, đó là một tiếng \"Hừm\" tích cực.\nAnh ấy có một câu hỏi: \"Pháo giấy thật sự bị hoãn à?\" Em nên trả lời thế nào?\nCopter",
-      "guide_vi": "At a glance = nhìn lướt qua là hiểu. Trả lời câu hỏi khó của sếp qua trợ lý: ngắn, thật, có lý do.",
+      "npcLine": "Hi,\nThank you. Three bullet points, counted twice. He read it at a glance and said 'Hm.' In my professional opinion, it was a positive 'Hm.'\nOne question from him: 'Is Excel export really moving?' He looked... uncomfortable. What should I tell him?\nCopter",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn. Ba gạch đầu dòng, đếm hai lần. Anh ấy đọc lướt và nói \"Hm.\" Theo đánh giá chuyên môn của mình, đó là một tiếng \"Hm\" tích cực.\nAnh ấy hỏi một câu: \"Xuất Excel thật sự bị dời à?\" Trông anh ấy... hơi khó xử. Mình nên trả lời thế nào?\nCopter",
+      "guide_vi": "Trả lời thẳng, có lý do ngắn gọn, và hẹn giải thích đầy đủ trong cuộc họp. Đừng nói \"đang bàn\" khi đã quyết.",
       "choices": [
         {
-          "text": "Hi Copter,\nPlease tell him yes, honestly: the confetti adds risk this sprint. It's first in line for next sprint, and I'll explain why at 2 p.m.\nBest regards",
+          "text": "Hi Copter,\nPlease tell him yes, honestly: Excel export adds risk this sprint. It's first in line for next sprint, and I'll explain why at 2 p.m.\nBest regards",
           "score": 25,
-          "explain_vi": "Trả lời thẳng, có lý do, và một lời hứa nhỏ giúp Bank bớt tiếc. Copter có thể chuyển lời mà không phải nói dối.",
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Thẳng, có lý do, có cam kết. Copter có thể chuyển lời mà không phải nói dối.",
           "next": "end"
         },
         {
           "text": "Hi Copter,\nYes, it's moving to next sprint. I'll explain the reasons in the meeting.\nBest regards",
           "score": 20,
-          "explain_vi": "Rõ ràng và trung thực. Thêm một lý do ngắn thì Bank sẽ đỡ hỏi lại.",
+          "explain_vi": "Rõ ràng, đủ dùng.",
           "next": "end"
         },
         {
-          "text": "Hi Copter,\nMaybe tell him it's \"still being discussed\"?\nBest regards",
+          "text": "Hi Copter,\nMaybe tell him it's 'still being discussed'?\nBest regards",
           "score": 6,
-          "explain_vi": "Copter không thể nói điều không đúng. Và Bank ghét câu \"vẫn đang bàn\".",
-          "better": "Hi Copter,\nPlease tell him yes: the confetti adds risk this sprint. It's first in line for next sprint.\nBest regards",
+          "explain_vi": "Nó đã được quyết rồi. Và bạn vừa nhờ Copter nói một điều không thật. Copter không làm được. 🙅",
+          "better": "Hi Copter,\nPlease tell him yes, honestly: Excel export adds risk this sprint. I'll explain why at 2 p.m.\nBest regards",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nDelivered. He said \"Fine,\" then ate a cookie very slowly, which is how he processes feelings. See you at 2 p.m.\nCopter\nP.S. I have put a second cookie aside. For after. You may need it.",
-      "npcLine_vi": "Chào anh/chị,\nĐã chuyển. Anh ấy nói \"Được,\" rồi ăn một chiếc bánh quy rất chậm, đó là cách anh ấy xử lý cảm xúc. Hẹn gặp lúc 2 giờ chiều.\nCopter\nT.B. Em đã để dành một chiếc bánh nữa. Cho sau buổi họp. Có thể anh/chị sẽ cần.",
+      "npcLine": "Hi,\nDelivered. He said 'Fine,' then ate a cookie very slowly, which is how he processes feelings. Then he said, to nobody, 'I should not promise things at dinner.' I don't know what that means. You may find out at 2 p.m.\nCopter\nP.S. I have put a second cookie aside. For after.",
+      "npcLine_vi": "Chào bạn,\nĐã chuyển. Anh ấy nói \"Được,\" rồi ăn một chiếc bánh quy thật chậm, đó là cách anh ấy xử lý cảm xúc. Rồi anh ấy nói, không với ai cả: \"Mình không nên hứa hẹn trong bữa tối.\" Mình không biết thế nghĩa là gì. Có thể bạn sẽ biết lúc 2 giờ.\nCopter\nT.B. Mình đã để dành chiếc bánh thứ hai. Cho lúc sau.",
       "end": true
     }
   ]

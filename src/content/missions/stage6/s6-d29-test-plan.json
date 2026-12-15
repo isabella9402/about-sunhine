@@ -15,108 +15,174 @@
   "vocab": [
     "risk-based-testing",
     "test-coverage",
-    "smoke-test"
+    "smoke-test",
+    "test-matrix"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hey 👋 saw the new board. wallets gone, dark mode gone, confetti gone 😢 (Kevin the bug is sad, he lived in the confetti). so what do I test now? 3 days, 140 test cases",
-      "npcLine_vi": "chào 👋 thấy bảng mới rồi. ví điện tử mất, chế độ tối mất, pháo giấy mất 😢 (Kevin con bug buồn lắm, nó sống trong đống pháo giấy). vậy giờ mình test gì? 3 ngày, 140 test case",
-      "guide_vi": "Risk-based testing = kiểm thử dựa trên rủi ro: phần nào hỏng gây hại lớn nhất thì test trước và kỹ nhất.",
+      "npcLine": "hey 👋 saw the new board. push gone, dark mode gone, Excel gone 😢 (Kevin the bug is homeless, he lived in dark mode). so what do i test now? 3 days, 140 test cases, 1 me",
+      "npcLine_vi": "chào 👋 thấy bảng mới rồi. thông báo đẩy bay, dark mode bay, Excel bay 😢 (con bug Kevin giờ vô gia cư, nó sống trong dark mode). vậy giờ mình test gì? 3 ngày, 140 test case, 1 mình",
+      "guide_vi": "Risk-based testing = test theo rủi ro: phần nào hỏng thì hậu quả lớn nhất thì test trước và kỹ nhất. Không đủ thời gian thì không \"test hết thật nhanh\".",
       "choices": [
         {
-          "text": "thanks for checking! let's do risk-based testing: payment and login first, every case. order history next. anything for the descoped features can wait",
+          "text": "thanks for checking! let's do risk-based testing: offline approvals and login first, every case. order list next. anything for the descoped features can wait",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Ưu tiên theo rủi ro, rõ thứ tự, và nói luôn phần nào được bỏ qua. V có thể bắt tay vào ngay.",
+          "explain_vi": "Ưu tiên rõ ràng theo rủi ro, nói luôn cái gì được gác lại. V có thể bắt tay ngay.",
           "next": "coverage"
         },
         {
-          "text": "good question. could you list which of the 140 cases touch payment? we'll start there and decide the rest together",
+          "text": "good question. could you list which of the 140 cases touch offline approvals? we'll start there and decide the rest together",
           "score": 22,
-          "explain_vi": "Bắt đầu từ phần rủi ro nhất và cùng V quyết định. Hợp tác tốt.",
+          "explain_vi": "Cùng V lọc ra phần quan trọng. Hợp tác tốt.",
           "next": "coverage"
         },
         {
           "text": "just test everything, quickly",
           "score": 8,
-          "explain_vi": "140 test case trong 3 ngày, \"nhanh lên\" nghĩa là test hời hợt mọi thứ. Hãy ưu tiên.",
-          "better": "let's do risk-based testing: payment and login first, every case. order history next.",
+          "explain_vi": "140 case trong 3 ngày, \"thật nhanh\" nghĩa là \"không kỹ cái nào\".",
+          "better": "let's do risk-based testing: offline approvals and login first, every case. order list next",
           "next": "coverage"
         },
         {
           "text": "skip testing, we're in a hurry 🏃",
           "score": 2,
-          "explain_vi": "V vừa thả một biểu tượng 💀. Bỏ test phần thanh toán là cách nhanh nhất để có sự cố lúc 2 giờ sáng.",
+          "explain_vi": "V lấy ra một tấm thẻ. Trên đó ghi \"Kevin II\". Nó đã chuẩn bị sẵn tên cho con bug tiếp theo. 🐛",
+          "better": "let's do risk-based testing: offline approvals and login first, every case. order list next",
           "retry": true
         }
       ]
     },
     {
       "id": "coverage",
-      "npcLine": "ok makes sense 👍 but here's the thing: test coverage on the payment retry code is like 40%. Jungkook wrote it at 1 a.m. 🌙 should I write more automated tests, or test it by hand?",
-      "npcLine_vi": "ok hợp lý 👍 nhưng có chuyện này: độ bao phủ test của phần code thanh toán lại chỉ khoảng 40%. Jungkook viết nó lúc 1 giờ sáng 🌙 mình nên viết thêm test tự động hay test tay?",
-      "guide_vi": "Test coverage = độ bao phủ kiểm thử, tỷ lệ code có test. Khi thiếu thời gian: test tay phần rủi ro cao cho bản phát hành này, ghi lại khoảng trống để viết test tự động sau.",
+      "npcLine": "ok makes sense 👍 but: test coverage on the sync retry code is like 40%. Jungkook wrote it at 1 a.m. 🌙 the comments say '// pls work'. should i write more automated tests, or test it by hand?",
+      "npcLine_vi": "ok hợp lý 👍 nhưng: độ phủ test của phần retry đồng bộ chỉ khoảng 40%. Jungkook viết lúc 1 giờ sáng 🌙 comment ghi \"// pls work\". mình nên viết thêm test tự động, hay test tay?",
+      "guide_vi": "Test coverage = độ phủ test, tỷ lệ code được test tự động chạy qua. Khi thiếu thời gian: test tay trước, ghi lại lỗ hổng, và lên kế hoạch bù test tự động.",
       "choices": [
         {
-          "text": "by hand for this release, since time is short. but please log the gaps, and let's add automated tests for the retry code next sprint. 40% on payments makes me nervous too",
+          "text": "by hand for this demo, since time is short. but please log the gaps, and let's add automated tests for the retry code next sprint. 40% on sync makes me nervous too",
           "score": 25,
-          "explain_vi": "Quyết định thực tế cho ngắn hạn, và không quên nợ kỹ thuật cho dài hạn. Thành thật về nỗi lo cũng giúp V thấy được chia sẻ.",
-          "next": "smoke"
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Quyết định thực tế cho hiện tại, có kế hoạch trả nợ kỹ thuật. Thành thật về nỗi lo.",
+          "next": "device"
         },
         {
           "text": "could you pair with Jungkook for an hour? he writes tests for the retry code, you review the edge cases. faster than either of you alone",
           "score": 22,
-          "explain_vi": "Ghép cặp hai người đúng chuyên môn trong thời gian giới hạn. Thông minh.",
-          "next": "smoke"
+          "explain_vi": "Ghép đôi đúng người. Jungkook có cơ hội sửa \"// pls work\".",
+          "next": "device"
         },
         {
           "text": "40% is fine. it's more than zero",
           "score": 8,
-          "explain_vi": "Hơn không là đúng, nhưng 60% code thanh toán chưa được test thì không ổn. Ít nhất hãy test tay.",
-          "better": "by hand for this release, and let's add automated tests for the retry code next sprint.",
+          "explain_vi": "Đúng về toán học. Sai về mọi thứ khác, nhất là với code đồng bộ dữ liệu.",
+          "better": "by hand for this demo, but please log the gaps, and let's add automated tests for the retry code next sprint",
+          "next": "device"
+        }
+      ]
+    },
+    {
+      "id": "device",
+      "npcLine": "uh oh 😱 Mara just posted: her CEO will demo on HIS own phone. iPhone 8. iOS 15. our test matrix is 100% Android. we have zero iPhones in the office. except Bank's",
+      "npcLine_vi": "toang 😱 Mara vừa đăng: CEO của chị ấy sẽ demo trên điện thoại CỦA ANH ẤY. iPhone 8. iOS 15. bảng thiết bị test của mình 100% Android. văn phòng không có cái iPhone nào. trừ cái của Bank",
+      "guide_vi": "Twist rất thật: thiết bị khách dùng không nằm trong bảng thiết bị test (test matrix). Phản ứng: thêm thiết bị ngay (mượn, thuê dịch vụ thiết bị đám mây), ưu tiên test luồng demo trên đúng máy đó.",
+      "choices": [
+        {
+          "text": "good catch. let's add it to the test matrix today: rent an iPhone 8 on a cloud device farm, and run the whole demo flow on it first. everything else comes after",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "client": 1
+          },
+          "explain_vi": "Phản ứng nhanh, giải pháp thực tế, và đặt thiết bị của khách lên ưu tiên số một.",
+          "next": "smoke"
+        },
+        {
+          "text": "hmm. could we ask Copter if we can borrow Bank's phone for an hour? a real device beats an emulator",
+          "score": 22,
+          "explain_vi": "Ý tưởng táo bạo và thực tế: máy thật tốt hơn giả lập. Phải hỏi đúng người.",
+          "next": "bank"
+        },
+        {
+          "text": "iOS should work the same. it's fine",
+          "score": 5,
+          "explain_vi": "\"Chắc là giống nhau\" là câu nói trước mọi bug chỉ có trên iOS. Kevin III đang chờ.",
+          "better": "let's add it to the test matrix today: rent an iPhone 8 on a cloud device farm, and run the whole demo flow on it first",
+          "next": "smoke"
+        },
+        {
+          "text": "ask Mara's CEO to buy an Android",
+          "score": 2,
+          "explain_vi": "V gõ câu đó, rồi xóa, rồi nhìn bạn thật lâu. 📱",
+          "better": "let's add it to the test matrix today: rent an iPhone 8 on a cloud device farm, and run the whole demo flow on it first",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "npcLine": "Copter replied: 'P'Bank's phone is an iPhone 8. iOS 15. He never updates. He says \"it works, why change\". He'll lend it for one hour. Supervised. By me.' 😂 Bank added: 'Do not open Photos.'",
+      "npcLine_vi": "Copter trả lời: \"Điện thoại của P'Bank là iPhone 8. iOS 15. Anh ấy không bao giờ cập nhật. Anh ấy nói 'đang chạy tốt, đổi làm gì'. Anh ấy cho mượn một tiếng. Có giám sát. Bởi mình.\" 😂 Bank thêm: \"Không mở ứng dụng Ảnh.\"",
+      "choices": [
+        {
+          "text": "perfect, exact match 🙏 V, run the full demo flow on it first, then the offline cases. and let's add an iPhone to the test matrix permanently. i'll ask for budget",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tận dụng cơ hội, ưu tiên đúng, và sửa luôn lỗ hổng lâu dài trong quy trình.",
+          "next": "smoke"
+        },
+        {
+          "text": "great, just test whatever you can in an hour",
+          "score": 10,
+          "explain_vi": "Một tiếng quý giá cần kế hoạch: luồng demo trước.",
+          "better": "V, run the full demo flow on it first, then the offline cases. and let's add an iPhone to the test matrix permanently",
           "next": "smoke"
         }
       ]
     },
     {
       "id": "smoke",
-      "npcLine": "deal. last thing: release is Friday at 4 p.m. what's the minimum check right after the deploy, before we tell Mara it's live?",
-      "npcLine_vi": "chốt. việc cuối: phát hành lúc 4 giờ chiều thứ Sáu. ngay sau khi deploy thì kiểm tra tối thiểu những gì trước khi báo Mara là đã chạy?",
-      "guide_vi": "Smoke test = kiểm thử nhanh các chức năng chính ngay sau khi triển khai, để chắc chắn không có lỗi lớn.",
+      "npcLine": "deal. found one bug on iOS already: the approve button hides under the notch 🙃 Jimin is fixing it, very upset. last thing: deploy to the demo server is Thursday night. what's the minimum check right after, before we tell Mara it's ready?",
+      "npcLine_vi": "chốt. đã tìm được một bug trên iOS: nút duyệt bị che dưới tai thỏ 🙃 Jimin đang sửa, rất bức xúc. việc cuối: tối thứ Năm deploy lên server demo. kiểm tra tối thiểu ngay sau đó là gì, trước khi báo Mara là xong?",
+      "guide_vi": "Smoke test = kiểm tra nhanh các luồng chính ngay sau khi deploy, xem có \"bốc khói\" không. Nếu hỏng thì rollback (quay về bản cũ) trước khi báo khách.",
       "choices": [
         {
-          "text": "a 10-minute smoke test: log in, pay with a test card, check the order appears in history. if any step fails, we roll back before telling Mara",
+          "text": "a 10-minute smoke test on the iPhone: log in, approve one order offline, reconnect, check it syncs. if any step fails, we roll back before telling Mara",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Ngắn, đủ ba bước của đường găng, và có tiêu chí quay lui rõ ràng. Chuẩn.",
+          "explain_vi": "Ngắn, đúng luồng demo, đúng thiết bị, có quy tắc rollback rõ ràng.",
           "next": "end"
         },
         {
-          "text": "let's agree on a short smoke test checklist today. could you draft it? I'll review it before Friday",
+          "text": "let's agree on a short smoke test checklist today. could you draft it? i'll review it before Thursday",
           "score": 22,
-          "explain_vi": "Có checklist, chia việc và hẹn duyệt trước ngày phát hành. Tốt.",
+          "explain_vi": "Giao cho chuyên gia soạn, mình duyệt. Hợp lý.",
           "next": "end"
         },
         {
           "text": "if it deploys, it works",
           "score": 6,
-          "explain_vi": "Câu nói nổi tiếng ngay trước mọi sự cố lớn. 🔥",
-          "better": "a 10-minute smoke test: log in, pay with a test card, check the order appears in history.",
+          "explain_vi": "Deploy thành công chỉ có nghĩa là code đã lên server. Không có nghĩa là nó chạy đúng.",
+          "better": "a 10-minute smoke test on the iPhone: log in, approve one order offline, reconnect, check it syncs",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "checklist pinned 📌 also I renamed the bug in the retry code. it was Kevin. now it's \"Kevin's Night Shift\" 🌙 Jungkook didn't find it funny. Jungkook found it at 1 a.m. 😂",
-      "npcLine_vi": "đã ghim checklist 📌 mình cũng đổi tên con bug trong phần code thanh toán lại. trước là Kevin. giờ là \"Kevin Ca Đêm\" 🌙 Jungkook không thấy buồn cười. Jungkook tìm ra nó lúc 1 giờ sáng 😂",
+      "npcLine": "checklist pinned 📌 iPhone added to the test matrix. also i renamed the bug in the retry code. it was Kevin. now it's 'Kevin's Night Shift' 🌙 Jungkook didn't find it funny. Jungkook found it. at 1 a.m. 😂",
+      "npcLine_vi": "checklist đã ghim 📌 iPhone đã vào bảng thiết bị test. mình còn đổi tên con bug trong phần retry. trước tên là Kevin. giờ là \"Kevin Ca Đêm\" 🌙 Jungkook không thấy buồn cười. Jungkook là người tìm ra nó. lúc 1 giờ sáng 😂",
       "end": true
     }
   ]

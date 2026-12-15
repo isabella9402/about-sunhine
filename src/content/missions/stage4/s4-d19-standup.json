@@ -18,131 +18,129 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, team! 🌞 The reports page takes eight seconds. Mara's managers are not happy, and neither is Jungkook's coffee. You first, then Tomás, Jungkook and Daniel. Yesterday, today, blockers. Go!",
-      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Trang báo cáo mất tám giây. Các quản lý của Mara không vui, ly cà phê của Jungkook cũng vậy. Bạn nói trước, sau đó là Tomás, Jungkook và Daniel. Hôm qua, hôm nay, vướng mắc. Bắt đầu!",
-      "guide_vi": "Stand-up: mỗi người nói ngắn gọn ba ý: Yesterday (hôm qua làm gì), Today (hôm nay làm gì), Blockers (đang bị chặn bởi điều gì). Nhớ: sau \"Yesterday\" dùng thì quá khứ, nói về hôm nay thì dùng \"Today I'm...\" hoặc \"Today I'll...\".",
+      "npcLine": "Morning, team! 🌞 The reports page takes eight seconds. Mara's managers say it's \"slower than a Monday morning\". It's Thursday. You first, then Tomás, Jungkook and Daniel. Yesterday, today, blockers. Go!",
+      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Trang báo cáo mất tám giây để tải. Các quản lý bên Mara nói nó \"chậm hơn cả sáng thứ Hai\". Hôm nay là thứ Năm. Bạn trước, rồi Tomás, Jungkook và Daniel. Hôm qua, hôm nay, vướng mắc. Bắt đầu!",
+      "guide_vi": "Nêu rõ hôm nay bạn xử lý vấn đề nóng nhất, và cần dữ liệu từ ai. 💬 \"pair with\" = làm cặp cùng ai.",
       "choices": [
         {
-          "text": "Morning! Yesterday I agreed priorities with Mara and announced the API change. Today I'm finding out why the reports page is slow, with Jungkook. No blockers.",
+          "text": "Yesterday I agreed the demo scope with Mara. Today I'm pairing with Jungkook on the slow reports page. No blockers, but I'd like Tomás's load test numbers.",
           "score": 25,
-          "explain_vi": "Đủ ba phần, đúng thì, và nói rõ hôm nay làm cùng ai. Gọn và chuyên nghiệp.",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đủ ba phần, nhận vấn đề nóng, và nói rõ cần dữ liệu từ ai.",
           "next": "tomas"
         },
         {
-          "text": "Yesterday I sent Mara the meeting notes. Today I'm on the slow reports page. Question for Tomás: is the load test today? I'd like the results before I change anything.",
+          "text": "Yesterday: the Mara meeting and the API fix. Today: the slow reports page. No blockers.",
           "score": 22,
-          "explain_vi": "Hỏi đồng đội ngay trong stand-up về việc liên quan trực tiếp. Rất phối hợp.",
-          "next": "tomas_q"
-        },
-        {
-          "text": "Yesterday, meetings. Today, probably more meetings.",
-          "score": 8,
-          "explain_vi": "Vui, nhưng không ai biết bạn đang làm gì với trang báo cáo chậm.",
-          "better": "Yesterday I agreed priorities with Mara. Today I'm looking at the slow reports page.",
+          "explain_vi": "Ngắn gọn, đúng trọng tâm.",
           "next": "tomas"
         },
         {
-          "text": "Today I'll just blame the database.",
-          "score": 2,
-          "explain_vi": "Database không có mặt để tự bảo vệ. J-Hope chờ câu trả lời thật.",
+          "text": "The page is slow? It's probably the internet.",
+          "score": 3,
+          "explain_vi": "Đoán mò trước cả team, không có số liệu. 😅",
+          "better": "Today I'm pairing with Jungkook on the slow reports page. No blockers.",
           "retry": true
         }
       ]
     },
     {
       "id": "tomas",
-      "npcLine": "Tomás: 'Load test at 2 p.m. I'll try to break it. Professionally.' 😄 Oh no. Now Jungkook and Daniel are arguing about caching versus a bigger server. Three minutes and counting...",
-      "npcLine_vi": "Tomás: \"Kiểm thử tải lúc 2 giờ chiều. Tôi sẽ cố phá nó. Một cách chuyên nghiệp.\" 😄 Ôi không. Giờ Jungkook và Daniel đang cãi nhau về cache hay máy chủ to hơn. Ba phút rồi và vẫn đang đếm...",
-      "guide_vi": "Parking lot = \"bãi đỗ\" cho những chủ đề cần bàn nhưng không phải lúc này. Rất hay dùng trong họp.",
+      "npcLine": "Tomás: \"Load test at 2 p.m. I'll try to break it. Professionally.\" 😄 Oh no. Now Jungkook and Daniel are arguing: caching versus a bigger server. Three minutes and counting...",
+      "npcLine_vi": "Tomás: \"Load test lúc 2 giờ chiều. Mình sẽ cố phá nó. Một cách chuyên nghiệp.\" 😄 Ôi không. Giờ Jungkook và Daniel đang cãi nhau: cache hay máy chủ lớn hơn. Ba phút và vẫn đang tiếp tục...",
+      "guide_vi": "\"Parking lot\" = danh sách chủ đề để bàn sau buổi họp. Dùng nó để dừng tranh luận mà không ai thấy bị gạt đi. Quyết định sau khi có số liệu.",
       "choices": [
         {
-          "text": "Good debate, but let's put it in the parking lot. After stand-up, the three of us can decide in ten minutes, with the profiling data.",
+          "text": "Both ideas sound useful! Can we put this in the parking lot and decide after stand-up, with the load test numbers?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "\"Parking lot\" = danh sách chủ đề để bàn sau. Dừng tranh luận mà không chọn phe, và hẹn quyết định dựa trên số liệu.",
-          "next": "daniel"
+          "explain_vi": "Ghi nhận cả hai bên, dời tranh luận đúng chỗ, và quyết bằng dữ liệu.",
+          "next": "copter"
         },
         {
-          "text": "Guys, stop. Seriously.",
-          "score": 10,
-          "explain_vi": "Dừng được, nhưng nghe như mắng. Hãy đề nghị bàn tiếp sau buổi họp.",
-          "better": "Good debate, but let's put it in the parking lot and decide after stand-up.",
-          "next": "daniel"
+          "text": "Let's decide after we measure. Jungkook, Daniel, can we talk at 2:30?",
+          "score": 22,
+          "explain_vi": "Quyết định dựa trên số liệu, có giờ hẹn cụ thể.",
+          "next": "copter"
         },
         {
-          "text": "Let's vote now. Cache or bigger server? Hands up!",
+          "text": "Bigger server, obviously. Next!",
           "score": 3,
-          "explain_vi": "Bỏ phiếu giữa stand-up, không có số liệu. J-Hope nhìn đồng hồ đầy tuyệt vọng.",
+          "explain_vi": "Chọn phe khi chưa đo gì, và Jungkook vừa buồn. 😢",
+          "better": "Both ideas sound useful! Can we put this in the parking lot and decide with the load test numbers?",
           "retry": true
         }
       ]
     },
     {
-      "id": "tomas_q",
-      "npcLine": "Tomás says yes, 2 p.m. 'I'll send the graphs.' 😄 Oh no. Now Jungkook and Daniel are arguing about caching versus a bigger server. Three minutes and counting...",
-      "npcLine_vi": "Tomás bảo có, 2 giờ chiều. \"Tôi sẽ gửi biểu đồ.\" 😄 Ôi không. Giờ Jungkook và Daniel đang cãi nhau về cache hay máy chủ to hơn. Ba phút rồi và vẫn đang đếm...",
-      "guide_vi": "Parking lot = \"bãi đỗ\" cho những chủ đề cần bàn nhưng không phải lúc này. Rất hay dùng trong họp.",
+      "id": "copter",
+      "npcLine": "*Knock, knock.* Copter at the door: \"Sorry. I can't lie, so I'll say it exactly. P'Bank asks: 'Why is the page slow, and who is fixing it?' He wants one name.\" Everyone looks at you.",
+      "npcLine_vi": "*Cốc, cốc.* Copter đứng ở cửa: \"Xin lỗi. Tôi không nói dối được, nên tôi nói nguyên văn. Anh Bank hỏi: 'Tại sao trang chậm, và ai đang sửa?' Anh ấy muốn một cái tên.\" Mọi người nhìn bạn.",
+      "guide_vi": "Bị gián đoạn bởi câu hỏi của CEO: người phụ trách nhận tên mình, nói kế hoạch ngắn, và hẹn giờ cập nhật. Không đổ lỗi.",
       "choices": [
         {
-          "text": "Good debate, but let's put it in the parking lot. After stand-up, the three of us can decide in ten minutes, with the profiling data.",
+          "text": "That's me, with Jungkook. Copter, could you tell him we're measuring today, and I'll send him a two-line update by 5?",
           "score": 25,
           "rep": {
+            "boss": 1,
             "team": 1
           },
-          "explain_vi": "\"Parking lot\" = danh sách chủ đề để bàn sau. Dừng tranh luận mà không chọn phe, và hẹn quyết định dựa trên số liệu.",
+          "explain_vi": "Nhận trách nhiệm, ghi công đồng đội, và hứa cập nhật đúng kiểu Bank thích (hai dòng).",
           "next": "daniel"
         },
         {
-          "text": "Guys, stop. Seriously.",
-          "score": 10,
-          "explain_vi": "Dừng được, nhưng nghe như mắng. Hãy đề nghị bàn tiếp sau buổi họp.",
-          "better": "Good debate, but let's put it in the parking lot and decide after stand-up.",
+          "text": "I own the feature, so it's me. I'll send P'Bank a short update after the load test.",
+          "score": 22,
+          "explain_vi": "Nhận rõ ràng, có hẹn cập nhật.",
           "next": "daniel"
         },
         {
-          "text": "Let's vote now. Cache or bigger server? Hands up!",
-          "score": 3,
-          "explain_vi": "Bỏ phiếu giữa stand-up, không có số liệu. J-Hope nhìn đồng hồ đầy tuyệt vọng.",
+          "text": "Tell him it's Jungkook's query.",
+          "score": 2,
+          "explain_vi": "Đổ lỗi cho đồng đội trước mặt cả team và thư ký CEO. 😱",
+          "better": "That's me, with Jungkook. I'll send him a two-line update by 5.",
           "retry": true
         }
       ]
     },
     {
       "id": "daniel",
-      "npcLine": "Parking lot! Very professional. 🅿️ Daniel's update: 'I need someone to watch the dashboards during Tomás's load test. I'm in a cloud meeting at 2.' Do you have the bandwidth?",
-      "npcLine_vi": "Parking lot! Rất chuyên nghiệp. 🅿️ Cập nhật của Daniel: \"Tôi cần một người theo dõi dashboard trong lúc Tomás chạy kiểm thử tải. 2 giờ tôi có cuộc họp về cloud.\" Bạn có đủ thời gian không?",
-      "guide_vi": "Bandwidth (nghĩa bóng) = thời gian và sức lực còn trống để nhận thêm việc. \"Do you have the bandwidth?\" = Bạn có rảnh để làm thêm không?",
+      "npcLine": "Respect. 🙌 Copter writes it down. Twice. Daniel: \"I need someone to watch the dashboards during Tomás's load test. I'm stuck in a cloud billing meeting at 2.\" Do you have the bandwidth?",
+      "npcLine_vi": "Nể đấy. 🙌 Copter ghi lại. Hai lần. Daniel: \"Tôi cần một người theo dõi dashboard trong lúc Tomás chạy load test. Lúc 2 giờ tôi kẹt họp về hóa đơn cloud.\" Bạn có đủ thời gian không?",
+      "guide_vi": "\"Bandwidth\" (nghĩa bóng) = thời gian và sức lực còn trống để nhận thêm việc. Nhận việc kèm câu hỏi để làm tốt.",
       "choices": [
         {
-          "text": "I can do it if I finish the query fix by 1:30. If not, could someone else watch the first hour? I'll take over after that.",
+          "text": "Yes, I can watch the dashboards from 2 to 3. Could you send me the links and tell me which numbers to worry about?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Nhận việc có điều kiện rõ ràng và có phương án dự phòng. Không hứa suông, không từ chối thẳng.",
+          "explain_vi": "Nhận việc rõ khung giờ và hỏi đúng thứ cần biết để làm tốt.",
           "next": "end"
         },
         {
-          "text": "Honestly, not today. I'm on the slow query all day. Could Jungkook watch it? He'll want to see the numbers anyway.",
+          "text": "I'm pairing with Jungkook until 2, but I can watch them from 2 to 3.",
           "score": 22,
-          "explain_vi": "Từ chối thật lòng, có lý do, và gợi ý người phù hợp. Biết nói \"không\" đúng cách là kỹ năng quan trọng.",
+          "explain_vi": "Rõ ràng về thời gian của mình.",
           "next": "end"
         },
         {
-          "text": "Sure, I can do everything.",
-          "score": 8,
-          "explain_vi": "Nhận hết mọi việc thì sẽ không làm tốt việc nào. Hãy xem lại thời gian của mình.",
-          "better": "I can do it if I finish the query fix by 1:30. If not, could someone else watch?",
-          "next": "end"
+          "text": "Can't Kevin watch them?",
+          "score": 2,
+          "explain_vi": "Kevin là một con bug. Nó không có mắt. Nó chỉ có... nhiều chân. 🐛",
+          "better": "Yes, I can watch the dashboards from 2 to 3. Could you send me the links?",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Parking lot after this, dashboards sorted, coffee for Jungkook. Eleven minutes! 🏆 Hope is my strategy. Parking lots are my new favourite place.",
-      "npcLine_vi": "Parking lot sau buổi họp, dashboard có người lo, cà phê cho Jungkook. Mười một phút! 🏆 Hy vọng là chiến lược của mình. Bãi đỗ là nơi yêu thích mới của mình.",
+      "npcLine": "Parking lot after this, dashboards covered, and Bank gets his name. Eleven minutes! 🏆 Hope is my strategy. Parking lots are my new favourite place. Jungkook, put the coffee down. That's your fourth.",
+      "npcLine_vi": "Bàn chủ đề tồn sau buổi này, dashboard có người theo dõi, và Bank có cái tên anh ấy cần. Mười một phút! 🏆 Hy vọng là chiến lược của anh. \"Bãi đỗ\" chủ đề là nơi yêu thích mới của anh. Jungkook, đặt ly cà phê xuống. Ly thứ tư rồi đấy.",
       "end": true
     }
   ]

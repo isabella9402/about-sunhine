@@ -23,119 +23,128 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hello,\nQuick one: my managers say the reports were 'completely broken' this morning. One of them took a screenshot of the error and sent it to our CEO. With a crying emoji.\nWhat happened, and is it fixed?\nKind regards,\nMara",
-      "npcLine_vi": "Chào bạn,\nHỏi nhanh: các quản lý bên tôi nói sáng nay báo cáo \"hỏng hoàn toàn\". Một người chụp màn hình lỗi và gửi cho CEO của chúng tôi. Kèm emoji khóc.\nChuyện gì đã xảy ra, và đã sửa chưa?\nTrân trọng,\nMara",
-      "guide_vi": "Email cho khách sau sự cố: xin lỗi, nói ngắn gọn chuyện gì xảy ra (không thuật ngữ), đã sửa chưa, có mất dữ liệu không, và khi nào có báo cáo đầy đủ.",
+      "npcLine": "Hello,\nQuick one (of twelve): my managers say the reports were 'completely broken' this morning. One of them took a screenshot of the error and sent it to our CEO. With a crying emoji. Three, actually.\nWhat happened, and is it fixed?\nKind regards,\nMara",
+      "npcLine_vi": "Xin chào,\nHỏi nhanh (trong số mười hai câu): các quản lý của tôi nói sáng nay báo cáo \"hỏng hoàn toàn\". Một người chụp màn hình lỗi gửi cho CEO của chúng tôi. Kèm emoji khóc. Thật ra là ba cái.\nChuyện gì đã xảy ra, và đã sửa chưa?\nTrân trọng,\nMara",
+      "guide_vi": "Email sau sự cố: xin lỗi ngắn gọn, nói rõ chuyện gì xảy ra (không thuật ngữ), ảnh hưởng, đã sửa chưa, và sẽ làm gì để phòng ngừa. Transparency = minh bạch.",
       "choices": [
         {
-          "text": "Hi Mara,\nSorry about this morning. From 8:47 to 9:27, some reports failed because a backup ran at the wrong time. It's fixed, and no data was lost. A full report follows on Wednesday.\nBest regards",
+          "text": "Hi Mara,\nI'm sorry for the trouble this morning. From 8:47 to 9:27, a maintenance job ran at the wrong time, and about a third of export requests failed. No data was lost, every failed report has been resent, and the job is back at 3 a.m. with a new alarm.\nBest regards",
           "score": 25,
           "rep": {
             "client": 2
           },
-          "explain_vi": "Xin lỗi, thời gian cụ thể, nguyên nhân dễ hiểu, trấn an về dữ liệu, và hẹn báo cáo. Một email sau sự cố mẫu mực.",
-          "next": "credit"
+          "explain_vi": "Xin lỗi, mốc thời gian, nguyên nhân dễ hiểu, ảnh hưởng, đã khắc phục, và phòng ngừa. Minh bạch hoàn toàn.",
+          "next": "legal"
         },
         {
-          "text": "Hi Mara,\nSorry for the trouble. It's fixed now. Could you send me the screenshot? I'd like to check which managers were affected and contact them directly.\nBest regards",
-          "score": 22,
-          "explain_vi": "Xin lỗi, xác nhận đã sửa, và chủ động hỗ trợ từng người bị ảnh hưởng. Chăm sóc khách hàng rất tốt.",
+          "text": "Hi Mara,\nI'm sorry about that. Could you forward me the screenshot? I'd like to check exactly which error your manager saw.\nBest regards",
+          "score": 20,
+          "explain_vi": "Hỏi thêm dữ kiện là hợp lý, nhưng Mara cũng cần một lời giải thích sớm.",
           "next": "screenshot"
         },
         {
-          "text": "Hi Mara,\nIt was a minor technical issue. Nothing to worry about.\nBest regards",
+          "text": "Hi Mara,\nIt was just a minor issue. Everything is fine now.\nBest regards",
           "score": 8,
-          "explain_vi": "\"Lỗi nhỏ\" trong khi CEO của khách nhận ảnh chụp kèm emoji khóc? Hãy minh bạch hơn.",
-          "better": "Hi Mara,\nSorry about this morning. From 8:47 to 9:27, some reports failed because a backup ran at the wrong time. It's fixed, and no data was lost. A full report follows on Wednesday.\nBest regards",
+          "explain_vi": "Gọi là \"nhỏ\" khi CEO khách hàng nhận ảnh chụp kèm ba emoji khóc? Thiếu minh bạch và thiếu đồng cảm.",
+          "better": "Hi Mara,\nI'm sorry for the trouble. A maintenance job ran at the wrong time and some exports failed. No data was lost, and it's fixed.\nBest regards",
           "next": "minor"
-        },
-        {
-          "text": "Hi Mara,\nWorks on my machine.\nBest regards",
-          "score": 1,
-          "explain_vi": "Mara đã chuyển tiếp email này cho Bank. Bank không thấy buồn cười. 😱",
-          "retry": true
         }
       ]
     },
     {
       "id": "minor",
-      "npcLine": "Hello,\n'Minor' is an interesting word. Our CEO used a different word. It was not 'minor'.\nCould you be a little more transparent, please? What actually happened?\nMara",
-      "npcLine_vi": "Chào bạn,\n\"Nhỏ\" là một từ thú vị. CEO của chúng tôi dùng một từ khác. Không phải là \"nhỏ\".\nBạn có thể minh bạch hơn một chút được không? Thực sự đã xảy ra chuyện gì?\nMara",
-      "guide_vi": "Transparency = sự minh bạch. Khách hàng tin người nói thật, kể cả khi tin xấu.",
+      "npcLine": "Hello,\n'Minor' is an interesting word. Our CEO used a different word. It was not 'minor'. I won't write it here.\nCould you be a little more transparent, please? What actually happened?\nMara",
+      "npcLine_vi": "Xin chào,\n\"Nhỏ\" là một từ thú vị. CEO của chúng tôi dùng một từ khác. Không phải \"nhỏ\". Tôi sẽ không viết nó ra đây.\nAnh/chị có thể minh bạch hơn một chút không? Thực sự đã xảy ra chuyện gì?\nMara",
       "choices": [
         {
-          "text": "Hi Mara,\nSorry about this morning. From 8:47 to 9:27, some reports failed because a backup ran at the wrong time. It's fixed, and no data was lost. A full report follows on Wednesday.\nBest regards",
+          "text": "Hi Mara,\nYou're right, I'm sorry. From 8:47 to 9:27, a maintenance job ran at the wrong time and about a third of exports failed. No data was lost, every report has been resent, and we've added an alarm.\nBest regards",
           "score": 25,
-          "explain_vi": "Lần này minh bạch, cụ thể và có xin lỗi. Mara dịu lại.",
-          "next": "credit"
+          "explain_vi": "Nhận lỗi và đưa ra đầy đủ thông tin. Muộn một bước nhưng vẫn đúng.",
+          "next": "legal"
         },
         {
-          "text": "Hi Mara,\nSome reports didn't work for a while. It's fine now.\nBest regards",
+          "text": "Hi Mara,\nThe database was busy for a while.\nBest regards",
           "score": 10,
-          "explain_vi": "Vẫn mơ hồ: bao lâu, vì sao, có mất dữ liệu không?",
-          "better": "Hi Mara,\nFrom 8:47 to 9:27, some reports failed. It's fixed, and no data was lost.\nBest regards",
-          "next": "credit"
+          "explain_vi": "Vẫn quá mơ hồ. Bao lâu? Ảnh hưởng gì? Đã sửa chưa?",
+          "better": "Hi Mara,\nFrom 8:47 to 9:27, a maintenance job ran at the wrong time and some exports failed. No data was lost, and it's fixed.\nBest regards",
+          "next": "legal"
         }
       ]
     },
     {
       "id": "screenshot",
-      "npcLine": "Hello,\nAttached. It says 'Error 500'. My manager thinks 500 is the number of reports we lost. I told him it isn't. Is it?\nMara",
-      "npcLine_vi": "Chào bạn,\nĐính kèm đây. Nó ghi \"Error 500\". Quản lý của tôi nghĩ 500 là số báo cáo bị mất. Tôi nói với anh ấy là không phải. Đúng không?\nMara",
+      "npcLine": "Hello,\nAttached. It says 'Error 500'. My manager thinks 500 is the number of reports we lost. He's been telling people. Is it?\nMara",
+      "npcLine_vi": "Xin chào,\nĐính kèm đây. Nó ghi \"Error 500\". Quản lý của tôi nghĩ 500 là số báo cáo bị mất. Anh ấy đã đi kể với mọi người. Có đúng không?\nMara",
+      "guide_vi": "💬 \"Error 500\" = mã lỗi máy chủ, không phải con số báo cáo. Giải thích thuật ngữ bằng lời thường khi viết cho khách hàng.",
       "choices": [
         {
-          "text": "Hi Mara,\nNo, nothing was lost. '500' is just an error code. Reports failed from 8:47 to 9:27 because a backup ran at the wrong time. It's fixed now.\nBest regards",
+          "text": "Hi Mara,\nGood news: no. '500' is just a code meaning 'server error'. No reports were lost. A maintenance job ran at the wrong time from 8:47 to 9:27, every failed report has been resent, and we've added an alarm.\nBest regards",
           "score": 25,
-          "explain_vi": "Gỡ hiểu lầm ngay, giải thích mã lỗi bằng lời đơn giản, và nói rõ chuyện gì đã xảy ra.",
+          "explain_vi": "Giải thích mã lỗi bằng lời thường, xóa tan hiểu lầm, rồi đưa ra đầy đủ thông tin.",
+          "next": "legal"
+        },
+        {
+          "text": "Hi Mara,\nNo, 500 is an HTTP status code.\nBest regards",
+          "score": 10,
+          "explain_vi": "Đúng nhưng vẫn là thuật ngữ, và chưa nói chuyện gì đã xảy ra.",
+          "better": "Hi Mara,\nNo, '500' just means 'server error'. No reports were lost, and every failed report has been resent.\nBest regards",
+          "next": "legal"
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "npcLine": "Hello,\nThank you. But now our legal team is asking something. One manager says he received a report for another branch this morning. If that's true, it's a data issue, not just an outage.\nCan you confirm?\nMara",
+      "npcLine_vi": "Xin chào,\nCảm ơn anh/chị. Nhưng giờ bộ phận pháp chế của chúng tôi hỏi một chuyện. Một quản lý nói sáng nay anh ấy nhận được báo cáo của một chi nhánh khác. Nếu đúng vậy thì đây là vấn đề dữ liệu, không chỉ là sự cố.\nAnh/chị xác nhận được không?\nMara",
+      "guide_vi": "Câu hỏi về lộ dữ liệu: cực kỳ nghiêm túc. Không đoán, không trấn an suông. Cảm ơn, nói rõ đang kiểm tra gì, và hẹn giờ trả lời cụ thể.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nThank you for telling us. We're taking this seriously. Could you send me the manager's name? Daniel and I are checking the email logs now, and I'll reply with facts by 2 p.m. today.\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Nghiêm túc, xin đúng thông tin cần, nói rõ đang làm gì và hẹn giờ cụ thể. Không đoán bừa.",
           "next": "credit"
         },
         {
-          "text": "Hi Mara,\nNo. 500 means internal server error.\nBest regards",
-          "score": 10,
-          "explain_vi": "Đúng, nhưng là thuật ngữ. Khách cần biết: có mất gì không, và chuyện gì đã xảy ra.",
-          "better": "Hi Mara,\nNo, nothing was lost. '500' is just an error code. It's fixed now.\nBest regards",
+          "text": "Hi Mara,\nThat's impossible. Our system doesn't do that.\nBest regards",
+          "score": 6,
+          "explain_vi": "Khẳng định \"không thể\" khi chưa kiểm tra. Nếu hóa ra là có thật, bạn mất hết niềm tin.",
+          "better": "Hi Mara,\nThank you for telling us. We're checking the email logs now, and I'll reply with facts by 2 p.m. today.\nBest regards",
           "next": "credit"
         }
       ]
     },
     {
       "id": "credit",
-      "npcLine": "Hello,\nThank you for the transparency. Our CEO is calmer. Slightly.\nShe's asking about a service credit, as a goodwill gesture. Is that something you can promise?\nMara",
-      "npcLine_vi": "Chào bạn,\nCảm ơn sự minh bạch của bạn. CEO của chúng tôi bình tĩnh hơn rồi. Một chút.\nBà ấy hỏi về khoản bồi hoàn dịch vụ, như một cử chỉ thiện chí. Bạn có thể hứa điều đó không?\nMara",
-      "guide_vi": "Service credit = khoản giảm phí bồi hoàn khi dịch vụ gặp sự cố. Goodwill gesture = cử chỉ thiện chí. Không hứa điều ngoài thẩm quyền: nói sẽ chuyển lên người quyết định và hẹn thời gian trả lời.",
+      "npcLine": "Hello,\nThank you for checking so fast. Mystery solved: he manages two branches. He forgot. He has apologised to legal. With a crying emoji.\nLast thing: our CEO asks for a service credit, as a goodwill gesture. Can you promise that?\nMara",
+      "npcLine_vi": "Xin chào,\nCảm ơn anh/chị đã kiểm tra nhanh như vậy. Bí ẩn đã được giải: anh ấy quản lý hai chi nhánh. Anh ấy quên mất. Anh ấy đã xin lỗi bộ phận pháp chế. Kèm emoji khóc.\nViệc cuối: CEO của chúng tôi đề nghị một khoản service credit, như một cử chỉ thiện chí. Anh/chị hứa được không?\nMara",
+      "guide_vi": "Service credit = khoản giảm trừ phí dịch vụ khi nhà cung cấp không đạt cam kết. Goodwill = thiện chí. Đừng hứa điều vượt quyền hạn: nói rõ ai quyết định và khi nào có câu trả lời.",
       "choices": [
         {
-          "text": "Hi Mara,\nI understand. I can't promise a credit myself, but I'll raise it with Bank today and get back to you by tomorrow noon.\nBest regards",
+          "text": "Hi Mara,\nI'm glad it was a false alarm. I understand the request, but I can't approve credits myself. I've already asked Bank, and you'll have an answer by tomorrow noon.\nBest regards",
           "score": 25,
           "rep": {
             "client": 1,
             "boss": 1
           },
-          "explain_vi": "Thông cảm, nói rõ giới hạn thẩm quyền, và hẹn thời gian cụ thể. Không hứa bừa, không từ chối thẳng.",
+          "explain_vi": "Đồng cảm, minh bạch về quyền hạn, đã chuyển cho đúng người và có hạn trả lời. Không hứa suông.",
           "next": "end"
         },
         {
-          "text": "Hi Mara,\nSure, take a free month!\nBest regards",
-          "score": 10,
-          "rep": {
-            "boss": -1
-          },
-          "explain_vi": "Hào phóng, nhưng bạn không có quyền quyết định chuyện tiền bạc. Bank sẽ hỏi.",
-          "better": "Hi Mara,\nI can't promise a credit myself, but I'll raise it with Bank today.\nBest regards",
+          "text": "Hi Mara,\nOf course! Three months free.\nBest regards",
+          "score": 6,
+          "explain_vi": "Hứa thay CEO một khoản tiền lớn. Bank sẽ \"cảm ơn\" bạn rất lâu.",
+          "better": "Hi Mara,\nI can't approve credits myself, but I've asked Bank, and you'll have an answer by tomorrow noon.\nBest regards",
           "next": "end"
-        },
-        {
-          "text": "Hi Mara,\nNo. It was only 40 minutes.\nBest regards",
-          "score": 3,
-          "explain_vi": "Cụt lủn và coi nhẹ sự cố. Mara sẽ in email này ra cho CEO của mình. 😬",
-          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hello,\nPerfect, thank you. Bank has already replied: 'One month of credit, and a box of cookies.' I didn't know Bank sent cookies. Nobody did.\nKind regards,\nMara",
-      "npcLine_vi": "Chào bạn,\nHoàn hảo, cảm ơn bạn. Bank đã trả lời rồi: \"Bồi hoàn một tháng, và một hộp bánh quy.\" Tôi không biết Bank gửi bánh quy. Chẳng ai biết cả.\nTrân trọng,\nMara",
+      "npcLine": "Hello,\nBank has already replied: 'One month of credit, and a box of cookies.' I didn't know Bank sent cookies. Nobody did. My CEO ate three and replaced the crying emojis with a thumbs up.\nKind regards,\nMara",
+      "npcLine_vi": "Xin chào,\nBank đã trả lời rồi: \"Một tháng giảm phí, và một hộp bánh quy.\" Tôi không biết Bank gửi bánh quy. Không ai biết cả. CEO của tôi đã ăn ba cái và thay emoji khóc bằng một ngón tay cái.\nTrân trọng,\nMara",
       "end": true
     }
   ]

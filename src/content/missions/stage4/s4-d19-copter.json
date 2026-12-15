@@ -5,7 +5,7 @@
   "kind": "side",
   "type": "conversation",
   "title": "Book time in the CEO's calendar",
-  "title_vi": "Đặt lịch trong lịch làm việc của CEO",
+  "title_vi": "Xin lịch gặp CEO",
   "npc": "copter",
   "location": "ceo_office",
   "requires": [
@@ -22,36 +22,37 @@
     {
       "id": "start",
       "npcLine": "Hello. You want 30 minutes with P'Bank to show the load test. I can't lie, so here is his calendar: 9:00 meeting, 9:30 meeting, 10:00 a meeting about having too many meetings. At 11 he's double-booked. What do you need?",
-      "npcLine_vi": "Xin chào. Bạn muốn gặp P'Bank 30 phút để trình bày kết quả kiểm thử tải. Mình không biết nói dối, nên đây là lịch của anh ấy: 9 giờ họp, 9 rưỡi họp, 10 giờ họp về việc có quá nhiều cuộc họp. 11 giờ anh ấy bị trùng hai lịch. Bạn cần gì?",
-      "guide_vi": "Double-booked = bị xếp hai lịch cùng lúc. Khi lịch của sếp kín: xin ít thời gian hơn và hứa gửi tài liệu trước để cuộc họp ngắn gọn.",
+      "npcLine_vi": "Xin chào. Bạn muốn 30 phút với anh Bank để trình bày kết quả load test. Tôi không nói dối được, nên đây là lịch của anh ấy: 9:00 họp, 9:30 họp, 10:00 một cuộc họp về việc có quá nhiều cuộc họp. Lúc 11 giờ anh ấy bị trùng hai lịch. Bạn cần gì?",
+      "guide_vi": "\"Double-booked\" = bị xếp hai cuộc hẹn cùng giờ. Lịch CEO kín: xin ít thời gian hơn và đề nghị gửi tóm tắt trước.",
       "choices": [
         {
-          "text": "He's very busy, so let's keep it short. Could I get 15 minutes this week? I'll send a summary before the meeting.",
+          "text": "He's very busy, so let's keep it short. Could I get 15 minutes this week? I'll send a one-page summary before the meeting.",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Tôn trọng thời gian của CEO, xin ít hơn, và chuẩn bị trước. Copter ghi lại với vẻ mãn nguyện.",
+          "explain_vi": "Hiểu lịch của sếp, xin ít thời gian hơn, và chuẩn bị tóm tắt trước. Copter rất hài lòng.",
           "next": "slot"
         },
         {
           "text": "Can I just walk in? I'll be quick.",
           "score": 8,
-          "explain_vi": "Copter giữ cửa phòng CEO nghiêm hơn cả bảo vệ ngân hàng. Hãy xin một khung giờ cụ thể.",
-          "better": "Could I get 15 minutes this week? I'll send a summary before the meeting.",
+          "explain_vi": "Copter giữ lịch của CEO. \"Cứ đi vào\" không có trong lịch.",
+          "better": "He's very busy, so let's keep it short. Could I get 15 minutes this week? I'll send a one-page summary before the meeting.",
           "next": "slot"
         },
         {
           "text": "Cancel the meeting about too many meetings. Then he's free.",
           "score": 3,
-          "explain_vi": "Cuộc họp đó là ý tưởng của chính Bank. Copter đã ghi lại đề xuất của bạn. Nguyên văn. 📝",
-          "better": "Could I get 15 minutes this week? I'll send a summary first.",
+          "explain_vi": "Ý tưởng hay, nhưng không phải việc của bạn quyết. 😄",
+          "better": "He's very busy, so let's keep it short. Could I get 15 minutes this week? I'll send a one-page summary before the meeting.",
           "retry": true
         },
         {
           "text": "Is your calendar free too, Copter? Maybe for a coffee date? 😉",
           "score": 0,
-          "explain_vi": "Ồ... Bạn vừa mời trợ lý riêng của CEO đi \"hẹn hò cà phê\". Ngay trước cửa phòng CEO. 😅",
+          "explain_vi": "Rủ Copter đi hẹn hò cà phê ngay tại bàn làm việc. Táo bạo. 😳",
+          "better": "He's very busy, so let's keep it short. Could I get 15 minutes this week? I'll send a one-page summary before the meeting.",
           "next": "flirt"
         }
       ]
@@ -59,23 +60,20 @@
     {
       "id": "flirt",
       "npcLine": "Thank you. I can't lie, so: my lunch is booked. Every day. With P'Bank. Since 2019. He calls it a \"working lunch\". We have never talked about work. ...Shall we go back to your meeting?",
-      "npcLine_vi": "Cảm ơn bạn. Mình không biết nói dối, nên: bữa trưa của mình đã có lịch. Mỗi ngày. Với P'Bank. Từ năm 2019. Anh ấy gọi đó là \"bữa trưa làm việc\". Bọn mình chưa bao giờ nói về công việc. ...Mình quay lại chuyện cuộc họp của bạn nhé?",
-      "guide_vi": "Copter vừa trả lời trung thực một cách... rất trung thực. Quay lại công việc thôi!",
+      "npcLine_vi": "Cảm ơn bạn. Tôi không nói dối được, nên: bữa trưa của tôi đã có hẹn. Mỗi ngày. Với anh Bank. Từ năm 2019. Anh ấy gọi đó là \"ăn trưa làm việc\". Chúng tôi chưa bao giờ nói chuyện công việc. ...Mình quay lại cuộc họp của bạn nhé?",
+      "guide_vi": "Quay lại công việc một cách lịch sự.",
       "choices": [
         {
           "text": "Sorry! Could I get 15 minutes with P'Bank this week? I'll send a summary first.",
-          "score": 20,
-          "rep": {
-            "boss": 1
-          },
-          "explain_vi": "Quay lại đúng trọng tâm. Copter coi như chuyện vừa rồi chưa xảy ra. Nhưng đã ghi lại. Hai lần.",
+          "score": 22,
+          "explain_vi": "Xin lỗi nhẹ và quay lại đúng việc. Copter đã ghi chú. Hai lần.",
           "next": "slot"
         },
         {
           "text": "Sorry! Any time is fine.",
           "score": 8,
-          "explain_vi": "\"Lúc nào cũng được\" với lịch kín như của Bank nghĩa là... không bao giờ. Hãy xin khung giờ cụ thể.",
-          "better": "Could I get 15 minutes this week? I'll send a summary first.",
+          "explain_vi": "Lịch CEO kín; hãy đề xuất thời lượng cụ thể.",
+          "better": "Sorry! Could I get 15 minutes with P'Bank this week?",
           "next": "slot"
         }
       ]
@@ -83,39 +81,37 @@
     {
       "id": "slot",
       "npcLine": "This week he has back-to-back meetings. Except lunch. Lunch is untouchable. The only free slot is Thursday at 7:45 a.m. Or I can reschedule his 9:30, but it's with the bank. The real bank. Not P'Bank.",
-      "npcLine_vi": "Tuần này anh ấy họp liên tục không nghỉ. Trừ bữa trưa. Bữa trưa là bất khả xâm phạm. Khung trống duy nhất là thứ Năm lúc 7 giờ 45 sáng. Hoặc mình có thể dời cuộc họp 9 rưỡi, nhưng đó là họp với ngân hàng. Ngân hàng thật. Không phải P'Bank.",
-      "guide_vi": "Back-to-back = liên tiếp không nghỉ. Reschedule = dời lịch. Đừng bắt người khác dời việc quan trọng vì mình: nhận khung giờ trống và cho thấy bạn sẽ dùng nó hiệu quả.",
+      "npcLine_vi": "Tuần này anh ấy họp liên tục. Trừ bữa trưa. Bữa trưa là bất khả xâm phạm. Khung trống duy nhất là 7:45 sáng thứ Năm. Hoặc tôi có thể dời cuộc họp 9:30, nhưng đó là với ngân hàng. Ngân hàng thật. Không phải anh Bank.",
+      "guide_vi": "\"Back-to-back\" = liền nhau, không nghỉ. \"Reschedule\" = dời lịch. Đừng bắt CEO dời họp với ngân hàng vì mình; nhận khung giờ còn trống.",
       "choices": [
         {
-          "text": "Thursday at 7:45 works for me. I'll keep it to ten minutes and bring the chart. Should I bring coffee too?",
+          "text": "Thursday at 7:45 works for me. I'll keep it to ten minutes and bring the load test chart. Should I bring coffee too?",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Linh hoạt, ngắn gọn, và hỏi thêm một câu rất tinh ý. Copter biết P'Bank cần cà phê lúc 7 giờ 45 hơn bất kỳ biểu đồ nào.",
+          "explain_vi": "Linh hoạt, gọn, có chuẩn bị, và câu hỏi cà phê rất tinh ý.",
           "next": "end"
         },
         {
-          "text": "7:45 is too early. Can he move lunch?",
-          "score": 8,
-          "explain_vi": "Copter vừa nói \"Lunch is untouchable\". Bạn vừa chạm vào thứ không thể chạm. 😶",
-          "better": "Thursday at 7:45 works for me. I'll keep it to ten minutes.",
+          "text": "Let's not move the bank meeting. 7:45 is fine, ten minutes max.",
+          "score": 22,
+          "explain_vi": "Biết cái gì quan trọng hơn. Tốt.",
           "next": "end"
         },
         {
           "text": "Let's do 11:00. He can be in two meetings at once.",
           "score": 2,
-          "explain_vi": "Anh ấy đã bị double-booked lúc 11 giờ rồi. Ba cuộc họp cùng lúc là quá sức kể cả với CEO.",
-          "better": "Thursday at 7:45 works for me. I'll keep it to ten minutes and bring the chart.",
+          "explain_vi": "Lúc 11 giờ anh ấy đã bị trùng hai lịch rồi. Bạn muốn thành cuộc thứ ba? 😅",
+          "better": "Thursday at 7:45 works for me. I'll keep it to ten minutes.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Booked. Thursday, 7:45, ten minutes. I've added \"bring coffee\" to the invite. P'Bank will say he doesn't need it. He will drink all of it. I've measured.",
-      "npcLine_vi": "Đã đặt. Thứ Năm, 7 giờ 45, mười phút. Mình đã thêm \"mang cà phê\" vào lời mời. P'Bank sẽ nói là anh ấy không cần. Anh ấy sẽ uống hết. Mình đã đo rồi.",
-      "guide_vi": "Xin lịch với người bận rộn: xin ít thời gian, chuẩn bị trước, linh hoạt với khung giờ còn trống.",
+      "npcLine": "Booked. Thursday, 7:45, ten minutes. I've added \"bring coffee\" to the invite. P'Bank will say he doesn't need it. He will drink all of it. I've measured. Twice.",
+      "npcLine_vi": "Đã đặt. Thứ Năm, 7:45, mười phút. Tôi đã thêm \"mang cà phê\" vào lời mời. Anh Bank sẽ nói là không cần. Rồi anh ấy sẽ uống hết. Tôi đã đo. Hai lần.",
       "end": true
     }
   ]

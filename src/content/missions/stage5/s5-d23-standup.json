@@ -5,7 +5,7 @@
   "kind": "main",
   "type": "conversation",
   "title": "A quiet stand-up, until it isn't",
-  "title_vi": "Buổi stand-up yên bình. Cho đến khi hết yên bình.",
+  "title_vi": "Một buổi stand-up yên bình, cho đến khi hết yên bình",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -18,130 +18,122 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, team! 🌞 Quiet day today, I can feel it. Nothing is on fire. Yesterday, today, blockers. You first!",
-      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Hôm nay sẽ là một ngày yên bình, mình cảm nhận được. Không có gì đang cháy cả. Hôm qua, hôm nay, vướng mắc. Bạn trước nhé!",
-      "guide_vi": "Stand-up: Yesterday / Today / Blockers. Nếu thấy rủi ro sắp tới, cứ nêu ra: đó là việc của Senior.",
+      "npcLine": "Morning, team! 🌞 Monday. Reminder: our Senior is incident commander this week. Daniel says it'll be a quiet week. Daniel says that every week. Your update?",
+      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Thứ Hai. Nhắc lại: Senior của chúng ta làm chỉ huy sự cố tuần này. Daniel nói sẽ là một tuần yên bình. Tuần nào Daniel cũng nói vậy. Cập nhật của bạn?",
+      "guide_vi": "Khi đang trực sự cố (incident commander), nhắc team cách liên lạc với bạn nếu có chuyện. Stand-up vẫn là ba ý: hôm qua, hôm nay, vướng mắc.",
       "choices": [
         {
-          "text": "Morning! Yesterday I finished the interview feedback and the queue code. Today I'm testing the new workers on staging. No blockers.",
+          "text": "Morning! On Friday I merged the worker retry fix. Today I'm reviewing Jimin's chart PR and updating the runbook. And since I'm incident commander, ping me first if anything looks odd.",
           "score": 25,
-          "explain_vi": "Ngắn gọn, đúng thì, đủ ba phần. Mẫu mực.",
-          "next": "team"
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cập nhật gọn, và nhắc vai trò trực sự cố kèm cách liên lạc. Team biết tìm ai khi có chuyện.",
+          "next": "jimin"
         },
         {
-          "text": "Yesterday was all hiring. Today I'm finally back to code: the report workers. One risk: the reports database is almost full, so things might get slow.",
-          "score": 22,
-          "explain_vi": "Nêu rủi ro trước khi nó thành sự cố. Rất Senior. (Và có thể bạn vừa đoán trước tương lai.)",
-          "next": "risk"
+          "text": "Friday: retry fix merged. Today: code reviews. No blockers. Fingers crossed for a quiet week.",
+          "score": 20,
+          "explain_vi": "Ngắn gọn, đủ ý. Có thể nhắc thêm rằng bạn đang trực sự cố.",
+          "next": "jimin"
         },
         {
-          "text": "Same as always.",
+          "text": "Nothing happened, nothing will happen.",
+          "score": 6,
+          "explain_vi": "Nói câu này vào sáng thứ Hai khi đang trực sự cố? Vũ trụ vừa nghe thấy. 😬",
+          "better": "On Friday I merged the retry fix. Today I'm reviewing Jimin's PR. Ping me first if anything looks odd.",
+          "next": "jimin"
+        }
+      ]
+    },
+    {
+      "id": "jimin",
+      "npcLine": "Thanks! Jimin next: 'I spent Friday on one pixel. The chart legend is one pixel too low on iPad.' Linh, from the back: 'Nobody can see it.' Jimin: 'I can see it.' Anything for Jimin?",
+      "npcLine_vi": "Cảm ơn! Tiếp theo là Jimin: \"Thứ Sáu mình dành cả ngày cho một pixel. Chú thích của biểu đồ bị thấp hơn một pixel trên iPad.\" Linh nói vọng từ phía sau: \"Không ai nhìn thấy đâu.\" Jimin: \"Mình nhìn thấy.\" Bạn có gì cho Jimin không?",
+      "guide_vi": "Giúp đồng nghiệp ưu tiên: ghi nhận sự cẩn thận của họ, nhưng hướng họ vào việc có tác động lớn hơn, và đưa ra mốc thời gian cụ thể.",
+      "choices": [
+        {
+          "text": "Respect for the pixel, Jimin. But the Safari crash matters more for Mara. Could we fix the crash first, and I'll review the pixel this afternoon? Both will ship.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tôn trọng sự cầu toàn của Jimin, nhưng sắp xếp lại ưu tiên rõ ràng và hứa cả hai đều được giải quyết.",
+          "next": "alert"
+        },
+        {
+          "text": "Linh's right. Nobody will notice.",
           "score": 8,
-          "explain_vi": "Không ai biết \"như mọi khi\" là gì. Hãy nói cụ thể.",
-          "better": "Yesterday I finished the interview feedback. Today I'm testing the workers on staging. No blockers.",
-          "next": "team"
-        },
-        {
-          "text": "Yesterday I hired someone. Today I'm resting.",
-          "score": 2,
-          "explain_vi": "Một buổi phỏng vấn không phải là cả một ngày nghỉ. J-Hope chờ câu trả lời thật. 😄",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "risk",
-      "npcLine": "Good catch. Daniel says he'll clean it up today. 'Probably.' Next, Jimin: 'Fixing three pixels on the date picker. Again.' And V: 'New bug. I named it Kevin Two.' Any reaction?",
-      "npcLine_vi": "Phát hiện hay. Daniel nói sẽ dọn dẹp hôm nay. \"Chắc vậy.\" Tiếp theo, Jimin: \"Đang sửa ba pixel trên bộ chọn ngày. Lại nữa.\" Và V: \"Bug mới. Tôi đặt tên là Kevin Hai.\" Bạn phản hồi gì không?",
-      "choices": [
-        {
-          "text": "V, send me Kevin Two after this. If it's in the date picker, Jimin and I can look at both bugs at once.",
-          "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Kết nối hai việc liên quan và đề nghị giúp cụ thể. Một phản hồi stand-up gọn gàng.",
+          "explain_vi": "Jimin sẽ nhớ câu này cả năm. Hãy ưu tiên mà không gạt bỏ.",
+          "better": "Respect for the pixel, Jimin. Could we fix the Safari crash first, and I'll review the pixel this afternoon?",
           "next": "alert"
         },
         {
-          "text": "Nice name.",
-          "score": 10,
-          "explain_vi": "V rất vui. Nhưng con bug thì vẫn còn đó. Hãy đề nghị giúp.",
-          "better": "V, send me Kevin Two after this. Jimin and I can look at both bugs.",
-          "next": "alert"
-        },
-        {
-          "text": "Kevin Two? Sequels are always worse.",
+          "text": "One pixel? Let's open a ticket and discuss it as a team. Everyone, thoughts?",
           "score": 3,
-          "explain_vi": "V ghi lại câu này. V sẽ đặt tên con bug tiếp theo theo tên bạn. 🐛",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "team",
-      "npcLine": "Short and sweet. 👌 Next, Jimin: 'Fixing three pixels on the date picker. Again.' And V: 'New bug. I named it Kevin Two.' Any reaction?",
-      "npcLine_vi": "Ngắn gọn, dễ nghe. 👌 Tiếp theo, Jimin: \"Đang sửa ba pixel trên bộ chọn ngày. Lại nữa.\" Và V: \"Bug mới. Tôi đặt tên là Kevin Hai.\" Bạn phản hồi gì không?",
-      "choices": [
-        {
-          "text": "V, send me Kevin Two after this. If it's in the date picker, Jimin and I can look at both bugs at once.",
-          "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Kết nối hai việc liên quan và đề nghị giúp cụ thể. Một phản hồi stand-up gọn gàng.",
-          "next": "alert"
-        },
-        {
-          "text": "Nice name.",
-          "score": 10,
-          "explain_vi": "V rất vui. Nhưng con bug thì vẫn còn đó. Hãy đề nghị giúp.",
-          "better": "V, send me Kevin Two after this. Jimin and I can look at both bugs.",
-          "next": "alert"
-        },
-        {
-          "text": "Kevin Two? Sequels are always worse.",
-          "score": 3,
-          "explain_vi": "V ghi lại câu này. V sẽ đặt tên con bug tiếp theo theo tên bạn. 🐛",
+          "explain_vi": "Cả team mười người bàn về một pixel. Đúng là bikeshedding. J-Hope nhìn đồng hồ. 🙃",
           "retry": true
         }
       ]
     },
     {
       "id": "alert",
-      "npcLine": "...Wait. Daniel's phone is buzzing. And Jungkook's. Daniel reads it out: 'Reports API degraded. Error rate 40 percent.' Everyone looks at the door, then at you. Stand-up isn't finished. What now?",
-      "npcLine_vi": "...Khoan. Điện thoại của Daniel đang rung. Cả của Jungkook nữa. Daniel đọc to: \"API báo cáo bị suy giảm. Tỷ lệ lỗi 40 phần trăm.\" Mọi người nhìn ra cửa, rồi nhìn bạn. Stand-up chưa xong. Giờ sao?",
-      "guide_vi": "Degraded = suy giảm (vẫn chạy nhưng chạy kém). Error rate = tỷ lệ lỗi. Khi có sự cố: dừng họp, gọi đúng người, và yêu cầu mọi người không deploy thêm.",
+      "npcLine": "Interruption! 🚨 Daniel bursts in with his laptop open: 'The reports API error rate just jumped to 40%. It's degraded, not down. Mara's managers are refreshing like it's a concert ticket sale.' Everyone turns to you. Commander?",
+      "npcLine_vi": "Có người chen ngang! 🚨 Daniel lao vào, laptop đang mở: \"Tỷ lệ lỗi của API báo cáo vừa vọt lên 40%. Hệ thống đang suy giảm, chưa sập hẳn. Các quản lý của Mara đang bấm làm mới như đang săn vé concert.\" Cả phòng quay sang bạn. Chỉ huy?",
+      "guide_vi": "Degraded = suy giảm (chạy chậm hoặc lỗi một phần), khác với down (sập hẳn). Error rate = tỷ lệ lỗi. Là chỉ huy sự cố: kết thúc họp, mở phòng xử lý sự cố, gọi đúng người.",
       "choices": [
         {
-          "text": "Let's stop stand-up here. Daniel, Jungkook and I go to the meeting room now. Everyone else, carry on, and please don't deploy anything until we know more.",
+          "text": "Okay, I'm declaring an incident. Stand-up is over. Daniel and Jungkook, war room in two minutes. J-Hope, could you hold Mara until I send the first update in fifteen minutes?",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Quyết đoán, gọi đúng người, và chặn rủi ro (không deploy). Phản ứng của một incident commander.",
-          "next": "end"
+          "explain_vi": "Tuyên bố sự cố, kết thúc họp, gọi đúng người và lo cả phía khách hàng. Đúng việc của chỉ huy.",
+          "next": "crowd"
         },
         {
-          "text": "Let's finish stand-up first. It's only five more minutes.",
-          "score": 10,
-          "explain_vi": "Năm phút với 40% request bị lỗi là rất lâu. Sự cố được ưu tiên hơn buổi họp.",
-          "better": "Let's stop stand-up here. Daniel, Jungkook and I go to the meeting room now.",
-          "next": "end"
+          "text": "Forty percent? Let's finish stand-up first, then look at it.",
+          "score": 6,
+          "explain_vi": "Khách hàng đang gặp lỗi ngay lúc này. Stand-up có thể chờ, sự cố thì không.",
+          "better": "I'm declaring an incident. Stand-up is over. Daniel and Jungkook, war room in two minutes.",
+          "next": "crowd"
         },
         {
-          "text": "It's probably DNS. Let's continue.",
+          "text": "Have we tried turning it off and on again?",
           "score": 3,
-          "explain_vi": "Daniel nhìn bạn. Lần này không phải DNS. Và bạn chưa kiểm tra. 😐",
+          "explain_vi": "Daniel nhìn bạn rất lâu. Rất, rất lâu. 😐",
           "retry": true
         }
       ]
     },
     {
+      "id": "crowd",
+      "npcLine": "Chairs scrape. Suddenly the whole team is following you to the war room: Jimin, Linh, Tomás, Hana with her notebook. Jungkook: 'More hands, faster fix, right?' The war room has six chairs.",
+      "npcLine_vi": "Ghế kéo loạt xoạt. Bỗng nhiên cả team theo bạn vào phòng xử lý sự cố: Jimin, Linh, Tomás, Hana với cuốn sổ. Jungkook: \"Đông người thì sửa nhanh hơn, đúng không?\" Phòng chỉ có sáu cái ghế.",
+      "guide_vi": "Firefighting = \"chữa cháy\": cả team bỏ hết việc để lao vào sự cố. Quá nhiều người làm rối thêm. Giữ nhóm nhỏ, những người còn lại tiếp tục công việc và sẵn sàng khi được gọi.",
+      "choices": [
+        {
+          "text": "Thanks, everyone, but too many people slow us down. Daniel and Jungkook with me. Tomás, stand by to test the fix. Everyone else, carry on, and I'll post updates in #incident.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn tinh thần của team nhưng giữ nhóm nhỏ, giao vai rõ, và có kênh cập nhật. Không ai phải \"chữa cháy\" vô ích.",
+          "next": "end"
+        },
+        {
+          "text": "Great, everyone in! The more the better.",
+          "score": 8,
+          "explain_vi": "Mười người trong phòng sáu ghế, ai cũng khởi động lại một thứ gì đó. Hỗn loạn.",
+          "better": "Thanks, but too many people slow us down. Daniel and Jungkook with me. Everyone else, carry on.",
+          "next": "end"
+        }
+      ]
+    },
+    {
       "id": "end",
-      "npcLine": "Stand-up over in nine minutes! A new record, but not the way I wanted. 😅 No deploys, everyone. Our Senior is in charge of this one. Hope is my strategy. Today, so is firefighting.",
-      "npcLine_vi": "Stand-up kết thúc sau chín phút! Kỷ lục mới, nhưng không theo cách mình muốn. 😅 Không ai deploy nhé. Senior của chúng ta chỉ huy vụ này. Hy vọng là chiến lược của mình. Hôm nay, chữa cháy cũng vậy.",
-      "guide_vi": "Firefighting = \"chữa cháy\", xử lý sự cố khẩn cấp.",
+      "npcLine": "The door closes. Hana slides a note under it: 'Good luck! Can I take notes for the postmortem?' J-Hope reads it, nods, and goes to call Mara. Hope is his strategy. Today, a runbook is yours. Go!",
+      "npcLine_vi": "Cửa đóng lại. Hana luồn một mẩu giấy dưới khe cửa: \"Chúc may mắn! Em ghi chép cho buổi postmortem được không ạ?\" J-Hope đọc, gật đầu, rồi đi gọi cho Mara. Hy vọng là chiến lược của anh ấy. Hôm nay, runbook là chiến lược của bạn. Lên!",
       "end": true
     }
   ]

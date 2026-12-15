@@ -4,8 +4,8 @@
   "day": 18,
   "kind": "side",
   "type": "conversation",
-  "title": "Answer a \"simple\" question from the CEO",
-  "title_vi": "Trả lời câu hỏi \"đơn giản\" của CEO",
+  "title": "A \"simple\" question from the CEO",
+  "title_vi": "Một câu hỏi \"đơn giản\" từ CEO",
   "npc": "bank",
   "location": "ceo_office",
   "requires": [
@@ -22,91 +22,119 @@
     {
       "id": "start",
       "npcLine": "Sit. ...Simple question. Mara's company wants \"just one small button\" to export every report from the last ten years. How long will it take? Yes or no.",
-      "npcLine_vi": "Ngồi đi. ...Câu hỏi đơn giản. Công ty của Mara muốn \"chỉ một cái nút nhỏ\" để xuất mọi báo cáo trong mười năm qua. Mất bao lâu? Trả lời có hoặc không.",
-      "guide_vi": "CEO hỏi câu \"đơn giản\" mà không hề đơn giản (và \"bao lâu\" thì không trả lời có/không được 😅). Đừng hứa vội: đưa ước lượng sơ bộ (ballpark) kèm lý do và khi nào có con số chắc chắn.",
+      "npcLine_vi": "Ngồi. ...Câu hỏi đơn giản. Công ty của Mara muốn \"chỉ một nút nhỏ thôi\" để xuất mọi báo cáo trong mười năm qua. Mất bao lâu? Có hay không.",
+      "guide_vi": "\"Ballpark (figure)\" = con số ước lượng sơ bộ. Với CEO: trả lời thẳng, thật, có con số và có hạn xác nhận. Câu \"Yes or no\" cho câu hỏi \"bao lâu\" là Bank đang thử bạn.",
       "choices": [
         {
           "text": "It's not really a yes-or-no question, sorry. The button is easy, but ten years of data is big. My ballpark is two to three weeks, and I can confirm by Friday.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Thẳng thắn, có ước lượng sơ bộ, có lý do, có hạn xác nhận. Bank không chớp mắt. Đó là sự tôn trọng.",
+          "explain_vi": "Thẳng thắn, có ước lượng sơ bộ, và hứa xác nhận. Đúng kiểu CEO thích.",
           "next": "why"
         },
         {
           "text": "Probably one day. It's just a button.",
           "score": 10,
-          "explain_vi": "Cái nút thì dễ. Mười năm dữ liệu phía sau cái nút thì không. Đừng hứa trước khi hiểu độ phức tạp.",
-          "better": "The button is easy, but ten years of data is big. My ballpark is two to three weeks.",
+          "explain_vi": "\"Chỉ là một cái nút\" nhưng phía sau là mười năm dữ liệu. Ước lượng quá lạc quan.",
+          "better": "It's not really a yes-or-no question, sorry. The button is easy, but ten years of data is big. My ballpark is two to three weeks, and I can confirm by Friday.",
           "next": "why"
         },
         {
           "text": "Yes.",
           "score": 2,
-          "explain_vi": "Bank hỏi \"bao lâu\" và bạn trả lời \"Yes\". Bank chớp mắt một lần. Đó là phản ứng mạnh nhất của anh ấy trong tháng này.",
-          "better": "My ballpark is two to three weeks, because ten years of data is big.",
+          "explain_vi": "Bank hỏi \"bao lâu\". \"Yes\" không phải là một khoảng thời gian. 😐",
+          "better": "It's not really a yes-or-no question, sorry. The button is easy, but ten years of data is big. My ballpark is two to three weeks, and I can confirm by Friday.",
           "retry": true
         },
         {
           "text": "Only if you smile, Bank. You look cute when you're serious. 😉",
           "score": 0,
-          "explain_vi": "Bạn vừa flirt với CEO. Trong phòng CEO. Copter đang đứng ngay ngoài cửa. 😳",
+          "explain_vi": "Tán tỉnh CEO giữa giờ làm. Táo bạo. Rất táo bạo. 😳",
+          "better": "It's not really a yes-or-no question, sorry. The button is easy, but ten years of data is big. My ballpark is two to three weeks, and I can confirm by Friday.",
           "next": "flirt"
         }
       ]
     },
     {
       "id": "flirt",
-      "npcLine": "...Smile. At work. Interesting idea. Only one person gets that smile, and he sits outside my door with a calendar. ...Now. How long for the button?",
-      "npcLine_vi": "...Cười. Ở chỗ làm. Ý tưởng thú vị. Chỉ có một người được thấy nụ cười đó, và cậu ấy ngồi ngay ngoài cửa phòng anh với cuốn lịch. ...Giờ thì. Cái nút mất bao lâu?",
-      "guide_vi": "Bank vừa đóng cửa chủ đề một cách rất \"CEO\". Quay lại công việc và đưa ra ước lượng sơ bộ thôi.",
+      "npcLine": "...Cute. At work. Bold. That word is reserved. For one person. He sits outside my door with a calendar, and he's listening right now. ...Now. How long for the button?",
+      "npcLine_vi": "...Dễ thương. Ở chỗ làm. Táo bạo. Từ đó đã có người giữ chỗ. Một người. Cậu ấy ngồi ngoài cửa phòng tôi với cuốn lịch, và đang nghe đấy. ...Giờ thì. Cái nút mất bao lâu?",
+      "guide_vi": "Quay lại công việc, xin lỗi nhẹ và trả lời bằng con số ước lượng.",
       "choices": [
         {
           "text": "Sorry! My ballpark is two to three weeks, because ten years of data is big. I can confirm by Friday.",
-          "score": 20,
-          "rep": {
-            "boss": 1
-          },
-          "explain_vi": "Quay lại đúng trọng tâm với một ước lượng rõ ràng. Bank coi như chuyện vừa rồi chưa xảy ra. Tai anh ấy hơi đỏ.",
-          "next": "why"
+          "score": 22,
+          "explain_vi": "Quay lại công việc nhanh, có con số. Bank giả vờ không có chuyện gì xảy ra.",
+          "next": "audit"
         },
         {
           "text": "Sorry! One day, probably.",
           "score": 8,
-          "explain_vi": "Đã lạc đề rồi còn hứa vội. Mười năm dữ liệu không xuất trong một ngày được đâu.",
-          "better": "My ballpark is two to three weeks, because ten years of data is big.",
-          "next": "why"
+          "explain_vi": "Đã tán tỉnh còn ước lượng sai. 😅",
+          "better": "Sorry! My ballpark is two to three weeks, because ten years of data is big.",
+          "next": "audit"
         }
       ]
     },
     {
       "id": "why",
       "npcLine": "...Two to three weeks. For one button. Explain the complexity. Big picture only. I have a meeting in four minutes. Copter will tell me when it's three.",
-      "npcLine_vi": "...Hai đến ba tuần. Cho một cái nút. Giải thích độ phức tạp đi. Chỉ bức tranh tổng thể thôi. Anh có cuộc họp sau bốn phút nữa. Copter sẽ báo khi còn ba phút.",
-      "guide_vi": "Big picture = bức tranh tổng thể. Complexity = độ phức tạp. Giải thích cho lãnh đạo: không đi vào chi tiết kỹ thuật, nói ảnh hưởng và giải pháp.",
+      "npcLine_vi": "...Hai đến ba tuần. Cho một cái nút. Giải thích độ phức tạp đi. Chỉ bức tranh tổng thể. Bốn phút nữa tôi có cuộc họp. Copter sẽ báo khi còn ba phút.",
+      "guide_vi": "\"The big picture\" = bức tranh tổng thể. Với sếp không chuyên kỹ thuật: nói nguyên nhân và hậu quả, không liệt kê thuật ngữ.",
       "choices": [
         {
           "text": "Big picture: ten years of data means millions of rows. If we export it all at once, the system slows down for everyone. So we need to export it in the background.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Không thuật ngữ, có ảnh hưởng thực tế, có hướng giải quyết. Vừa đúng ba phút. Copter gật đầu từ ngoài cửa.",
-          "next": "end"
+          "explain_vi": "Đơn giản, có nguyên nhân và hậu quả, không thuật ngữ. Vừa đúng bốn phút của Bank.",
+          "next": "audit"
         },
         {
           "text": "Because of database indexes, query plans, memory limits and streaming buffers.",
           "score": 10,
-          "explain_vi": "Đúng về kỹ thuật, nhưng Bank cần bức tranh tổng thể, không cần cả cuốn sách giáo khoa.",
-          "better": "Ten years of data means millions of rows. If we export it all at once, the system slows down for everyone.",
-          "next": "end"
+          "explain_vi": "Đúng hết, nhưng Bank chỉ nghe thấy tiếng ồn. Hãy nói bức tranh tổng thể.",
+          "better": "Big picture: ten years of data means millions of rows. If we export it all at once, the system slows down for everyone.",
+          "next": "audit"
         },
         {
           "text": "Because developers are slow. Sorry.",
           "score": 2,
-          "explain_vi": "Bank không thích nghe team của mình bị chê. Kể cả khi người chê là chính team. Hãy giải thích độ phức tạp.",
-          "better": "Ten years of data means millions of rows, so we need to export it in the background.",
+          "explain_vi": "Bạn vừa tự hạ thấp cả team trước mặt CEO. 😬",
+          "better": "Big picture: ten years of data means millions of rows. If we export it all at once, the system slows down for everyone.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "npcLine": "*Copter, through the door: \"Three minutes.\"* ...Mara's boss just emailed me. It's for an audit. The auditors only check the last two years. Does that change your ballpark?",
+      "npcLine_vi": "*Copter, nói vọng qua cửa: \"Ba phút.\"* ...Sếp của Mara vừa email cho tôi. Là để phục vụ kiểm toán. Kiểm toán viên chỉ xem hai năm gần nhất. Điều đó có thay đổi ước lượng của bạn không?",
+      "guide_vi": "Thông tin mới làm thay đổi ước lượng: cập nhật con số ngay, đừng giữ con số cũ cho có vẻ chắc chắn.",
+      "choices": [
+        {
+          "text": "A lot. Two years is much smaller. My ballpark drops to about one week, and we could start with a simple CSV export.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Cập nhật nhanh theo thông tin mới, có con số và một bước khởi đầu nhỏ.",
+          "next": "end"
+        },
+        {
+          "text": "Yes, probably down to one week. I'll confirm the number tomorrow.",
+          "score": 20,
+          "explain_vi": "Linh hoạt và cẩn thận.",
+          "next": "end"
+        },
+        {
+          "text": "No, it's still three weeks. I already said three weeks.",
+          "score": 3,
+          "explain_vi": "Dữ liệu giảm năm lần mà ước lượng không đổi? Bank sẽ nghi ngờ mọi con số sau này của bạn.",
+          "better": "A lot. Two years is much smaller. My ballpark drops to about one week.",
           "retry": true
         }
       ]
@@ -114,8 +142,7 @@
     {
       "id": "end",
       "npcLine": "Clear. Honest. Under four minutes. ...Take a cookie from the jar. No. I don't have a jar. ...Second drawer. Copter moved it. Again.",
-      "npcLine_vi": "Rõ ràng. Trung thực. Dưới bốn phút. ...Lấy một cái bánh trong hũ đi. Không. Anh không có hũ bánh nào cả. ...Ngăn kéo thứ hai. Copter lại dời nó đi rồi.",
-      "guide_vi": "Trả lời câu hỏi \"đơn giản\" của lãnh đạo: ước lượng sơ bộ + lý do + bức tranh tổng thể, gọn trong vài câu.",
+      "npcLine_vi": "Rõ ràng. Trung thực. Dưới bốn phút. ...Lấy một cái bánh quy trong hũ đi. Không. Tôi không có hũ nào. ...Ngăn kéo thứ hai. Copter lại dời nó đi. Lần nữa.",
       "end": true
     }
   ]

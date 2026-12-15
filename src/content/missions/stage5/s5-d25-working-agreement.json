@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "slack",
   "title": "Write down the new team rules",
-  "title_vi": "Ghi lại quy ước làm việc mới của team",
+  "title_vi": "Viết ra các quy tắc mới của team",
   "npc": "jungkook",
   "location": "open_space",
   "requires": [
@@ -15,78 +15,117 @@
   "vocab": [
     "working-agreement",
     "enforce",
-    "opt-out"
+    "opt-out",
+    "ship-it"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "yo 👋 heard you did peace talks with Jimin and V. respect. can we write it down as a team working agreement? 1-day reviews + \"needs QA\" label. otherwise in 3 weeks nobody remembers ☕",
-      "npcLine_vi": "ê 👋 nghe nói bạn vừa hòa giải Jimin với V. nể đấy. mình ghi lại thành quy ước làm việc của team được không? review trong 1 ngày + nhãn \"needs QA\". không thì 3 tuần nữa chẳng ai nhớ ☕",
-      "guide_vi": "Working agreement = quy ước làm việc chung của team. Ngắn, ghi ở nơi ai cũng thấy (wiki), và xem lại định kỳ.",
+      "npcLine": "yo 👋 heard you did peace talks with Jimin and V. respect 🕊️ can we write it down as a team working agreement? if it only lives in Slack, in 3 weeks nobody remembers. including me. I don't remember last Tuesday ☕",
+      "npcLine_vi": "chào 👋 nghe nói bạn vừa hòa giải Jimin và V. nể thật 🕊️ mình viết lại thành một bản thỏa thuận làm việc của team nhé? nếu chỉ nằm trên Slack thì 3 tuần nữa không ai nhớ. kể cả mình. mình còn không nhớ thứ Ba tuần trước ☕",
+      "guide_vi": "Working agreement = thỏa thuận làm việc chung của team: ngắn, cụ thể, ai cũng đồng ý, để ở nơi dễ thấy, và có ngày xem lại.",
       "choices": [
         {
-          "text": "Great idea. Let's put it in the wiki as a working agreement, five lines max, and review it at the next retro. Could you draft it? I'll add the review rule.",
+          "text": "yes please 🙌 draft: 1) reviews get an answer within one working day 2) PRs that change behaviour get a 'needs QA' label. it goes in the readme, and we review it in two weeks",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đồng ý, nói rõ ghi ở đâu, dài bao nhiêu, khi nào xem lại, và chia việc. Gọn gàng.",
+          "explain_vi": "Hai quy tắc cụ thể, để ở nơi ai cũng thấy, và có ngày xem lại. Thỏa thuận đúng nghĩa.",
           "next": "bot"
         },
         {
-          "text": "Sure, you decide.",
-          "score": 10,
-          "explain_vi": "Giao hết cho người khác một quy ước mà chính bạn vừa đề xuất. Hãy cùng làm và nói rõ ghi ở đâu.",
-          "better": "Great idea. Let's put it in the wiki as a working agreement and review it at the next retro.",
+          "text": "good idea. could you draft it and I'll review? you know the repo setup better than me",
+          "score": 20,
+          "explain_vi": "Giao việc đúng người là kỹ năng của Senior. Nhưng bạn vừa hòa giải, nên bạn nắm nội dung rõ nhất.",
           "next": "bot"
         },
         {
-          "text": "No need. I'll just remember it for everyone.",
-          "score": 2,
-          "explain_vi": "Bạn sắp lên Tech Lead, không phải ổ cứng của cả team. 💾",
+          "text": "nah, everyone will just remember",
+          "score": 4,
+          "explain_vi": "Jungkook vừa nói cậu ấy không nhớ thứ Ba tuần trước. 🙃",
           "retry": true
         }
       ]
     },
     {
       "id": "bot",
-      "npcLine": "drafted 📝 also... can I add a bot that blocks merging if a PR has no review after 24h? enforce it automatically. or is that too much? Jimin might opt out of life 😅",
-      "npcLine_vi": "soạn xong 📝 mà này... mình thêm một con bot chặn merge nếu PR không có review sau 24 giờ nhé? ép áp dụng tự động luôn. hay vậy là quá tay? Jimin có khi xin rút khỏi cuộc đời luôn 😅",
-      "guide_vi": "Enforce = bắt buộc áp dụng. Opt out = chọn không tham gia. Quy tắc mới nên bắt đầu nhẹ (nhắc nhở), có ngoại lệ hợp lý, rồi mới siết dần.",
+      "npcLine": "drafted 📝 also... can I add a bot to enforce it? like, it blocks merging if a PR has no approval. and it shouts at people after 24h. in caps. or is that too much? 😅",
+      "npcLine_vi": "đã soạn 📝 với lại... mình thêm một con bot để bắt buộc thực hiện được không? kiểu như nó chặn merge nếu PR chưa có ai duyệt. và nó hét vào mặt mọi người sau 24 giờ. bằng chữ in hoa. hay thế là quá đà? 😅",
+      "guide_vi": "Enforce = bắt buộc thực hiện. Tự động hóa giúp giữ quy tắc, nhưng nên bắt đầu nhẹ nhàng (nhắc nhở) trước khi dùng biện pháp mạnh. Branch protection = quy tắc chặn merge khi chưa đủ điều kiện.",
       "choices": [
         {
-          "text": "I like it, but blocking merges could slow urgent fixes. Let's start with a reminder after 24 hours, with an opt-out for hotfixes. If that fails, we enforce it later.",
+          "text": "half yes 😄 branch protection with one required approval, sure. but a friendly reminder bot after 24h instead of shouting. let's see if nudges work before we get strict",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Khen ý tưởng, nêu rủi ro, đề xuất bắt đầu nhẹ với ngoại lệ cho hotfix, và để ngỏ việc siết sau. Cân bằng.",
-          "next": "end"
+          "explain_vi": "Tự động hóa phần quan trọng, nhẹ nhàng ở phần nhắc nhở. Cân bằng giữa kỷ luật và văn hóa team.",
+          "next": "hotfix"
         },
         {
-          "text": "Let's ask the team at the retro first. A rule works better when people agree to it, not when a bot enforces it on day one.",
-          "score": 22,
-          "explain_vi": "Để team cùng quyết định quy tắc của chính họ. Chậm hơn một chút nhưng ai cũng chịu theo.",
-          "next": "end"
-        },
-        {
-          "text": "Yes, block everything. Rules are rules.",
+          "text": "yes, block everything and shout. rules are rules",
           "score": 8,
+          "explain_vi": "Bot hét chữ in hoa sẽ khiến team ghét quy tắc mới ngay tuần đầu.",
+          "better": "branch protection with one required approval, sure. but a friendly reminder bot after 24h instead of shouting",
+          "next": "hotfix"
+        }
+      ]
+    },
+    {
+      "id": "hotfix",
+      "npcLine": "ok setting it up. wait 😬 Daniel just commented: 'what about a 2am hotfix during an incident? nobody is awake to approve. not even Suga. ESPECIALLY not Suga.' he has a point",
+      "npcLine_vi": "ok đang cài. khoan 😬 Daniel vừa bình luận: \"thế còn hotfix lúc 2 giờ sáng giữa sự cố thì sao? không ai thức để duyệt. kể cả Suga. ĐẶC BIỆT là Suga.\" anh ấy nói có lý",
+      "guide_vi": "Quy tắc tốt luôn tính đến trường hợp ngoại lệ (edge case). Với hotfix khẩn cấp: cho phép merge nhanh, nhưng phải review lại sau đó trong thời hạn rõ ràng. 💬 \"Hotfix\" = bản sửa lỗi khẩn cấp.",
+      "choices": [
+        {
+          "text": "good catch, Daniel. exception: during an incident, the incident commander can approve a hotfix alone. then it gets a normal review within one working day. fast at 2am, safe by lunch",
+          "score": 25,
           "rep": {
-            "team": -1
+            "team": 1
           },
-          "explain_vi": "Lần hotfix đầu tiên lúc 2 giờ sáng, cả team sẽ nhớ tên bạn. Không theo cách tốt.",
-          "better": "Let's start with a reminder after 24 hours, with an opt-out for hotfixes.",
+          "explain_vi": "Có ngoại lệ rõ ràng, có người chịu trách nhiệm, và vẫn review lại sau. Daniel thả 👍, không viết hoa.",
+          "next": "optout"
+        },
+        {
+          "text": "then hotfixes skip the rules completely",
+          "score": 8,
+          "explain_vi": "Bỏ qua hoàn toàn thì \"hotfix\" sẽ thành cửa sau cho mọi PR. Cần review lại sau đó.",
+          "better": "during an incident, the incident commander can approve a hotfix alone, then it gets a normal review within a day",
+          "next": "optout"
+        }
+      ]
+    },
+    {
+      "id": "optout",
+      "npcLine": "added ✅ and now Jimin: 'can I opt out of the QA label for tiny CSS PRs? one pixel doesn't need QA' 🙃 V replied with one emoji. it was a skull",
+      "npcLine_vi": "đã thêm ✅ và giờ đến Jimin: \"mình được miễn nhãn QA cho các PR CSS nhỏ xíu không? một pixel thì đâu cần QA\" 🙃 V trả lời bằng đúng một emoji. là cái đầu lâu",
+      "guide_vi": "Opt out = xin không tham gia, xin miễn. Khi ai đó xin ngoại lệ: lắng nghe lý do hợp lý, nhưng giữ quy tắc chung. Có thể tạo một quy trình nhẹ hơn thay vì miễn hẳn.",
+      "choices": [
+        {
+          "text": "no opt-outs, or the agreement falls apart in a week. but fair point: let's add a 'trivial' label. one approval, no QA. V decides what counts as trivial 😄",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giữ nguyên tắc chung nhưng đáp ứng nhu cầu hợp lý của Jimin, và để V có tiếng nói. Cả hai đều hài lòng.",
+          "next": "end"
+        },
+        {
+          "text": "sure, Jimin can opt out",
+          "score": 8,
+          "explain_vi": "Ngoại lệ cho một người hôm nay thành ngoại lệ cho cả team tuần sau. Và V vừa gửi emoji đầu lâu.",
+          "better": "no opt-outs, but let's add a 'trivial' label: one approval, no QA",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "reminder bot it is 🤖 named it \"Kevin's Mum\". V approved. Jimin approved. first PR under the new rules was mine. reviewed in 14 minutes. golden 🥇",
-      "npcLine_vi": "vậy là bot nhắc nhở 🤖 mình đặt tên nó là \"Mẹ của Kevin\". V duyệt. Jimin duyệt. PR đầu tiên theo quy ước mới là của mình. được review trong 14 phút. xịn 🥇",
+      "npcLine": "merged 🎉 reminder bot is live. V named it 'Kevin's Mum'. first PR under the new rules was mine: reviewed in 14 minutes. Jimin wrote 'LGTM, ship it' 🚀 then 'nit: the README title is one pixel off'. it's a text file. golden 🥇",
+      "npcLine_vi": "đã merge 🎉 bot nhắc nhở đã chạy. V đặt tên cho nó là \"Mẹ của Kevin\". PR đầu tiên theo quy tắc mới là của mình: được review trong 14 phút. Jimin viết \"LGTM, ship it\" 🚀 rồi \"nit: tiêu đề README lệch một pixel\". đó là file chữ. tuyệt vời 🥇",
       "end": true
     }
   ]

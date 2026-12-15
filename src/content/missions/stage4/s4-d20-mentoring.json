@@ -4,8 +4,8 @@
   "day": 20,
   "kind": "main",
   "type": "conversation",
-  "title": "Review the intern's code",
-  "title_vi": "Review code cho thực tập sinh",
+  "title": "Review the intern's first PR",
+  "title_vi": "Review PR đầu tiên của thực tập sinh",
   "npc": "rm",
   "location": "open_space",
   "vocab": [
@@ -20,162 +20,173 @@
     {
       "id": "start",
       "npcLine": "Big day! Hana opened her first real pull request. And... it has a 300-line function called doEverything(). I laughed so hard I broke the printer. Not at her. With her. You're reviewing it. What's your first comment?",
-      "npcLine_vi": "Ngày trọng đại! Hana đã mở pull request thật sự đầu tiên. Và... nó có một hàm dài 300 dòng tên là doEverything(). Mình cười nhiều đến mức làm hỏng máy in. Không phải cười cô ấy. Cười cùng cô ấy. Bạn sẽ review nó. Góp ý đầu tiên của bạn là gì?",
-      "guide_vi": "Constructive = mang tính xây dựng. Review code cho người mới: ghi nhận điều làm tốt (give credit) trước, rồi góp ý cụ thể kèm lý do.",
+      "npcLine_vi": "Ngày trọng đại! Hana vừa mở pull request thật đầu tiên. Và... nó có một hàm 300 dòng tên là doEverything(). Anh cười nhiều đến mức làm hỏng máy in. Không phải cười cô ấy. Cười cùng cô ấy. Em sẽ review. Bình luận đầu tiên của em là gì?",
+      "guide_vi": "Review code cho người mới: khen điều làm tốt trước (give credit), rồi góp ý mang tính xây dựng (constructive), kèm lý do. 💬 \"rubber-stamp\" = duyệt cho có, không đọc.",
       "choices": [
         {
-          "text": "Great work on your first PR, Hana! The logic works and the tests pass. One suggestion: could we split doEverything() into smaller functions? It'll be easier to read and test.",
+          "text": "I'd start with what works: \"Nice job, the export works! 🎉 One idea: could we split doEverything() into smaller functions? It'll be easier to test.\"",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Ghi nhận công sức, khen điều cụ thể, góp ý bằng câu hỏi, và giải thích lợi ích. Đúng chất review mang tính xây dựng.",
+          "explain_vi": "Ghi nhận trước, góp ý sau, có lý do (dễ test). Người mới sẽ không sợ review.",
           "next": "pushback"
         },
         {
-          "text": "This function is too long. Please fix it.",
+          "text": "\"This function is too long. Please fix it.\"",
           "score": 10,
-          "explain_vi": "Đúng nhưng cộc: không ghi nhận gì, không giải thích vì sao. Với PR đầu tiên, Hana cần được động viên.",
-          "better": "Great work on your first PR! Could we split doEverything() into smaller functions? It'll be easier to read.",
+          "explain_vi": "Đúng nhưng lạnh lùng. Với PR đầu tiên, cách nói quan trọng không kém nội dung.",
+          "better": "I'd start with what works: \"Nice job, the export works! 🎉 One idea: could we split doEverything() into smaller functions? It'll be easier to test.\"",
           "next": "harsh"
         },
         {
-          "text": "doEverything() does everything. Including making me cry.",
+          "text": "\"LGTM 👍\"",
           "score": 2,
-          "explain_vi": "Hài với bạn, đau với Hana. Comment trong PR tồn tại mãi mãi. Hãy góp ý mang tính xây dựng.",
-          "better": "Great work on your first PR! Could we split doEverything() into smaller functions?",
+          "explain_vi": "Duyệt cho có một hàm 300 dòng. Đây chính là rubber-stamp. 😬",
+          "better": "I'd start with what works: \"Nice job, the export works! 🎉 One idea: could we split doEverything() into smaller functions? It'll be easier to test.\"",
           "retry": true
         }
       ]
     },
     {
       "id": "harsh",
-      "npcLine": "Hmm. Correct, but imagine you're Hana. First PR, very nervous, and the first comment is 'too long, fix it'. How could you say the same thing, but kinder?",
-      "npcLine_vi": "Hừm. Đúng, nhưng thử tưởng tượng bạn là Hana. PR đầu tiên, rất hồi hộp, và bình luận đầu tiên là \"dài quá, sửa đi\". Bạn có thể nói cùng ý đó nhưng nhẹ nhàng hơn thế nào?",
-      "guide_vi": "Code review cho người mới: ghi nhận điểm tốt trước, góp ý cụ thể, và luôn giải thích lý do.",
+      "npcLine": "Hmm. Correct, but imagine you're Hana. First PR, very nervous, and the first comment is \"too long, fix it\". How could you say the same thing, but kinder?",
+      "npcLine_vi": "Hmm. Đúng, nhưng thử đặt mình vào vị trí Hana. PR đầu tiên, rất hồi hộp, và bình luận đầu tiên là \"dài quá, sửa đi\". Em có thể nói cùng ý đó nhưng nhẹ nhàng hơn không?",
+      "guide_vi": "Viết lại: khen trước, gợi ý cụ thể (chia thành hàm nào), đề nghị giúp.",
       "choices": [
         {
-          "text": "Good point. I'll start with what works, then suggest splitting the function, and explain why: smaller functions are easier to test.",
+          "text": "\"Great start, it works! One suggestion: could we split this into smaller functions, like loadData() and sendEmail()? Happy to pair on it.\"",
           "score": 25,
-          "explain_vi": "Khen điều làm tốt, góp ý cụ thể, giải thích lý do. Công thức review mang tính xây dựng.",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cùng nội dung, nhưng Hana sẽ muốn sửa thay vì muốn trốn.",
           "next": "pushback"
         },
         {
-          "text": "Maybe add a smiley face? 🙂",
-          "score": 10,
-          "explain_vi": "Biểu tượng cảm xúc không thay được lời giải thích. Hãy ghi nhận điều tốt và nói lý do.",
-          "better": "I'll start with what works, then suggest splitting the function and explain why.",
-          "next": "pushback"
+          "text": "\"Too long. Please fix it. Thanks.\"",
+          "score": 3,
+          "explain_vi": "Thêm \"thanks\" không làm câu ấm hơn. 😅",
+          "better": "\"Great start, it works! Could we split this into smaller functions? Happy to pair on it.\"",
+          "retry": true
         }
       ]
     },
     {
       "id": "pushback",
       "npcLine": "Nice. Very constructive. Now Hana replies: \"But one big function is faster to write!\" She has a point. Sort of. How do you answer without crushing her?",
-      "npcLine_vi": "Hay. Rất mang tính xây dựng. Giờ Hana trả lời: \"Nhưng viết một hàm to thì nhanh hơn mà!\" Cô ấy cũng có lý. Kiểu vậy. Bạn trả lời thế nào mà không làm cô ấy nản?",
-      "guide_vi": "Best practice = thông lệ tốt nhất. Đồng ý phần đúng, giải thích lợi ích lâu dài, và đề nghị giúp đỡ (ví dụ pair programming).",
+      "npcLine_vi": "Hay. Rất xây dựng. Giờ Hana trả lời: \"Nhưng một hàm lớn viết nhanh hơn mà!\" Cô ấy cũng có lý. Một phần. Em trả lời thế nào mà không làm cô ấy nản?",
+      "guide_vi": "Công nhận phần đúng, rồi giải thích lý do của best practice bằng ví dụ thực tế.",
       "choices": [
         {
-          "text": "Faster to write, yes, but harder to fix later. Small functions are a best practice for that reason. Want to pair for 20 minutes and split it together?",
+          "text": "\"True, it's faster to write! But we read code ten times more than we write it. Small functions are easier to test, and easier to fix at 2 a.m.\"",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Ghi nhận phần đúng, giải thích lý do, và đề nghị cùng làm. Đây là mentoring thật sự.",
+          "explain_vi": "Công nhận, giải thích lý do bằng hình ảnh thực tế. Thuyết phục mà không áp đặt.",
           "next": "secret"
         },
         {
-          "text": "Let's try both ways. You write one small function, and I'll show you how long it takes to test each version. The numbers can decide.",
+          "text": "\"Fair! Let's split one part together and see if it feels easier to test.\"",
           "score": 22,
-          "explain_vi": "Để Hana tự thấy bằng số liệu thay vì áp đặt. Một cách mentoring khác, rất tôn trọng.",
+          "explain_vi": "Cho Hana tự trải nghiệm. Rất mentor.",
           "next": "secret"
         },
         {
-          "text": "It's just the rule. Please change it.",
-          "score": 10,
-          "explain_vi": "\"Luật là luật\" không giúp Hana hiểu vì sao. Lần sau cô ấy vẫn sẽ viết doEverythingAgain().",
-          "better": "Faster to write, yes, but harder to fix later. Small functions are a best practice.",
-          "next": "secret"
-        },
-        {
-          "text": "Because I said so. I'm a Middle Developer now.",
+          "text": "\"Because I said so.\"",
           "score": 2,
-          "explain_vi": "Chức danh không phải là lý do. Hana sẽ gật đầu, rồi nhắn hỏi RM sau lưng bạn. 😅",
-          "better": "Faster to write, but harder to fix later. Want to pair for 20 minutes and split it together?",
+          "explain_vi": "Hana sẽ làm theo, nhưng không học được gì. 😐",
+          "better": "\"True, it's faster to write! But small functions are easier to test and fix.\"",
           "retry": true
         }
       ]
     },
     {
       "id": "secret",
-      "npcLine": "Nice. She agreed. But wait, I found something else in the PR. Line 212: an API key, written right in the code. Hana's already nervous about the function. How do you handle this one?",
-      "npcLine_vi": "Hay. Cô ấy đồng ý rồi. Nhưng khoan, mình thấy thêm một thứ trong PR. Dòng 212: một API key viết thẳng vào code. Hana đang lo về cái hàm rồi. Bạn xử lý chuyện này thế nào?",
-      "guide_vi": "Lỗi bảo mật (lộ API key) phải sửa ngay, nhưng vẫn có thể góp ý riêng và tử tế. Credentials lộ ra thì phải thay (rotate) ngay.",
+      "npcLine": "She agreed! 🎉 But wait. I just spotted line 212: an API key for the email service, right in the code. And it's already pushed. Hana's still nervous about the function. How do you handle this one?",
+      "npcLine_vi": "Cô ấy đồng ý rồi! 🎉 Nhưng khoan. Anh vừa thấy dòng 212: một API key của dịch vụ email, viết thẳng trong code. Và nó đã được push lên rồi. Hana vẫn đang lo về cái hàm. Em xử lý chuyện này thế nào?",
+      "guide_vi": "Pha bất ngờ: lỗi bảo mật thật. Key đã push = coi như bị lộ, phải đổi key (rotate) ngay, rồi chuyển sang biến môi trường. Xóa dòng code KHÔNG xóa được lịch sử Git. Nói riêng với Hana, nhẹ nhàng.",
       "choices": [
         {
-          "text": "This one can't wait. I'll message her privately, ask her to remove the key, and tell Daniel to rotate it. Then I'll show her how we use environment variables.",
+          "text": "Privately and calmly. I'll message Hana: \"No stress, it happens to everyone. We need to rotate that key now and move it to an environment variable. Can we do it together?\"",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Vấn đề bảo mật phải xử lý ngay, nhưng nhắn riêng để Hana không bị bẽ mặt. Có cả bước thay khóa và dạy cách làm đúng.",
+          "explain_vi": "Xử lý đúng kỹ thuật (đổi key, dùng biến môi trường) và đúng cách con người (riêng tư, không trách).",
           "next": "approve"
         },
         {
-          "text": "I'll leave a calm comment on that line, marked as blocking, with a link to our security guide. Then I'll check she's okay in person.",
+          "text": "First, ask Daniel to rotate the key, because it's already pushed. Then I'll show Hana how to use environment variables, without making it a big deal.",
           "score": 22,
-          "explain_vi": "Bình luận rõ ràng, có tài liệu, và hỏi han trực tiếp. Cũng tốt, dù khóa cần được thay ngay.",
+          "explain_vi": "Đúng thứ tự ưu tiên: chặn rủi ro trước, dạy sau.",
           "next": "approve"
         },
         {
-          "text": "Leave it for now. One problem per PR is enough.",
+          "text": "She can just delete the line in her next commit.",
           "score": 8,
-          "explain_vi": "Khóa API lộ trong code là vấn đề bảo mật, không thể để sau. Hãy xử lý ngay nhưng nhẹ nhàng.",
-          "better": "This one can't wait. I'll message her privately and ask Daniel to rotate the key.",
+          "explain_vi": "Dòng code mất, nhưng key vẫn nằm trong lịch sử Git. Ai có quyền đọc repo vẫn tìm được.",
+          "better": "We need to rotate that key now and move it to an environment variable.",
+          "next": "history"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "npcLine": "Deleting the line doesn't delete it from Git history. Anyone who can read the repo can still find it. Bots scan for keys in minutes. What else do we need?",
+      "npcLine_vi": "Xóa dòng code không xóa nó khỏi lịch sử Git. Ai đọc được repo vẫn tìm ra. Bot quét tìm key chỉ trong vài phút. Mình cần làm gì nữa?",
+      "guide_vi": "Key đã lộ thì phải đổi key mới (rotate) trước tiên.",
+      "choices": [
+        {
+          "text": "Right, the key is still in the history. We rotate it first, then move it to an environment variable. I'll explain it to Hana gently.",
+          "score": 25,
+          "explain_vi": "Hiểu ra vấn đề và sửa đúng thứ tự.",
           "next": "approve"
         },
         {
-          "text": "Post it in #general so everyone learns.",
+          "text": "Then we just hope nobody looks.",
           "score": 2,
-          "explain_vi": "Bài học cho cả công ty, và nỗi ám ảnh cho Hana. Không nên.",
+          "explain_vi": "Hy vọng không phải là chiến lược bảo mật. Kể cả J-Hope cũng đồng ý. 😅",
+          "better": "We rotate the key first, then move it to an environment variable.",
           "retry": true
         }
       ]
     },
     {
       "id": "approve",
-      "npcLine": "Good. Last one. Jungkook just commented 'LGTM' on Hana's PR. He reviewed 300 lines in 40 seconds. Hana is very happy. Should we merge?",
-      "npcLine_vi": "Tốt. Câu cuối. Jungkook vừa bình luận \"LGTM\" trên PR của Hana. Cậu ấy review 300 dòng trong 40 giây. Hana vui lắm. Mình có merge không?",
-      "guide_vi": "Rubber stamp = duyệt cho có, không thật sự đọc. LGTM sau 40 giây cho 300 dòng code là một ví dụ.",
+      "npcLine": "Good. Last one. Jungkook just commented \"LGTM\" on Hana's PR. He reviewed 300 lines in 40 seconds. Hana is very happy. Should we merge?",
+      "npcLine_vi": "Tốt. Câu cuối. Jungkook vừa bình luận \"LGTM\" trên PR của Hana. Cậu ấy review 300 dòng trong 40 giây. Hana rất vui. Mình merge được chưa?",
+      "guide_vi": "Đừng để niềm vui của người mới thắng quy trình. Cảm ơn người review, nhưng yêu cầu review lại kỹ sau khi sửa.",
       "choices": [
         {
-          "text": "Not yet. That LGTM feels nice, but it's a rubber stamp. Let's merge after the key is gone and the function is split, and ask Jungkook to check the tests.",
+          "text": "Not yet. I'll thank Jungkook, but ask him to review again after the split. A 40-second LGTM on 300 lines is a rubber stamp.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Hiểu rằng duyệt cho có (rubber stamp) không phải review. Đặt điều kiện merge rõ ràng.",
+          "explain_vi": "Lịch sự với đồng nghiệp nhưng giữ vững chất lượng. Gọi đúng tên vấn đề.",
           "next": "end"
         },
         {
-          "text": "Yes! Two approvals are enough.",
-          "score": 10,
-          "explain_vi": "Số lượt duyệt không quan trọng bằng chất lượng. Khóa API vẫn còn trong code!",
-          "better": "Not yet. That LGTM is a rubber stamp. We merge after the key is gone and the function is split.",
+          "text": "Let's wait for the split and the key fix, then both of us review it properly.",
+          "score": 22,
+          "explain_vi": "Đúng quy trình, an toàn.",
           "next": "end"
         },
         {
-          "text": "Let's merge and see what happens.",
-          "score": 2,
-          "explain_vi": "Cái máy in của RM cũng từng được \"merge và xem chuyện gì xảy ra\".",
+          "text": "Two approvals? Ship it! 🚀",
+          "score": 3,
+          "explain_vi": "Một approval là 40 giây đọc lướt, và key vẫn nằm trong code. 😱",
+          "better": "Not yet. Let's wait for the split and the key fix, then review it properly.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "That's real mentoring. Give credit, explain why, offer help, and no rubber stamps. Hana just renamed doEverything() to doSomeThings(). Progress! ...Now excuse me. The printer and I have unfinished business.",
-      "npcLine_vi": "Đó mới là mentoring thật sự. Ghi nhận, giải thích lý do, đề nghị giúp đỡ, và không duyệt cho có. Hana vừa đổi tên doEverything() thành doSomeThings(). Tiến bộ rồi! ...Giờ xin phép nhé. Mình và cái máy in còn chuyện chưa giải quyết.",
+      "npcLine": "That's real mentoring. Give credit, explain why, keep secrets out of the code, and no rubber stamps. Hana just renamed doEverything() to doSomeThings(). Progress! ...Now excuse me. The printer and I have unfinished business.",
+      "npcLine_vi": "Đó mới là hướng dẫn thật sự. Ghi nhận công sức, giải thích lý do, không để bí mật trong code, và không duyệt cho có. Hana vừa đổi tên doEverything() thành doSomeThings(). Tiến bộ đấy! ...Giờ thì xin phép. Anh và cái máy in còn chuyện chưa giải quyết.",
       "end": true
     }
   ]

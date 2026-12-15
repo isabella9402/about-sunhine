@@ -5,13 +5,14 @@
   "kind": "side",
   "type": "conversation",
   "title": "Say no to a Friday deploy",
-  "title_vi": "Từ chối deploy chiều thứ Sáu",
+  "title_vi": "Nói không với deploy chiều thứ Sáu",
   "npc": "daniel",
   "location": "open_space",
   "vocab": [
     "on-call",
     "monitoring",
-    "uptime"
+    "uptime",
+    "deploy-on-friday"
   ],
   "xp": 20,
   "start": "start",
@@ -19,70 +20,67 @@
     {
       "id": "start",
       "npcLine": "It's Friday, 4:55 p.m. Someone just asked me to deploy \"a tiny change\" to production. You're on call this weekend, so it's your call. Deploy now, or wait until Monday?",
-      "npcLine_vi": "Bây giờ là 4 giờ 55 chiều thứ Sáu. Có người vừa nhờ tôi deploy \"một thay đổi tí xíu\" lên production. Cuối tuần này bạn trực sự cố, nên bạn quyết định. Deploy ngay, hay đợi đến thứ Hai?",
-      "guide_vi": "On call = trực sự cố ngoài giờ. Quyết định dựa trên rủi ro: thay đổi nhỏ vẫn có thể gây lỗi, và chiều thứ Sáu thì không còn ai để giúp. Hỏi thêm: việc này có gấp với người dùng không?",
+      "npcLine_vi": "Thứ Sáu, 4:55 chiều. Có người vừa nhờ tôi deploy \"một thay đổi nhỏ xíu\" lên production. Cuối tuần này bạn trực, nên bạn quyết. Deploy bây giờ, hay chờ đến thứ Hai?",
+      "guide_vi": "\"On call\" = trực sự cố ngoài giờ. 💬 \"deploy on a Friday\" = deploy chiều thứ Sáu, nỗi sợ kinh điển của dân IT vì nếu lỗi thì cả cuối tuần không ai ở văn phòng. Hỏi mức độ khẩn cấp trước.",
       "choices": [
         {
-          "text": "Let's wait until Monday morning. Tiny changes can still break things, and if it fails tonight, nobody's here to help. Is it urgent for users?",
+          "text": "Is it urgent? If it can wait, let's deploy on Monday morning, when everyone is here to watch it.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Quyết định dựa trên rủi ro, giải thích ngắn gọn, và hỏi lại mức độ gấp. Daniel thở phào nhẹ nhõm.",
-          "next": "weekend"
+          "explain_vi": "Hỏi mức độ khẩn cấp và chọn thời điểm an toàn. Đúng tư duy người trực.",
+          "next": "why"
         },
         {
-          "text": "Sure, it's tiny. What could go wrong?",
-          "score": 8,
-          "explain_vi": "Câu nói nổi tiếng ngay trước mọi sự cố cuối tuần. 😱 Hãy cân nhắc rủi ro.",
-          "better": "Let's wait until Monday. Tiny changes can still break things. Is it urgent for users?",
-          "next": "weekend"
+          "text": "Let's wait until Monday. Deploying at 5 p.m. on a Friday is how weekends disappear.",
+          "score": 22,
+          "explain_vi": "Quyết định đúng, kèm câu đùa mà Daniel rất đồng cảm.",
+          "next": "why"
         },
         {
-          "text": "Deploy it, then I'll turn off my phone for the weekend.",
+          "text": "Deploy it! What could go wrong?",
           "score": 2,
-          "explain_vi": "Bạn đang trực sự cố đấy! Tắt điện thoại là cách nhanh nhất để thứ Hai có buổi postmortem dài nhất lịch sử.",
-          "better": "Let's wait until Monday morning. Is it urgent for users?",
+          "explain_vi": "Câu nói nổi tiếng nhất trước mọi sự cố cuối tuần. Daniel vừa run lên. 🥶",
+          "better": "Is it urgent? If it can wait, let's deploy on Monday morning, when everyone is here.",
           "retry": true
         }
       ]
     },
     {
-      "id": "weekend",
-      "npcLine": "Good question. It's not urgent. It's a new button color. Linh says it's \"emotionally urgent\". Anyway, you're on call. How will you know if something breaks over the weekend?",
-      "npcLine_vi": "Câu hỏi hay. Không gấp. Chỉ là màu nút mới. Linh bảo nó \"gấp về mặt cảm xúc\". Dù sao thì bạn đang trực. Làm sao bạn biết nếu có gì hỏng vào cuối tuần?",
-      "guide_vi": "Monitoring = giám sát hệ thống. Uptime = thời gian hệ thống hoạt động bình thường. Nói rõ: cảnh báo về đâu, và sẽ làm gì đầu tiên khi có sự cố.",
+      "id": "why",
+      "npcLine": "Good question. It's not urgent. It's a new button colour. Linh says it's \"emotionally urgent\". Anyway, you're on call. How will you know if something breaks over the weekend?",
+      "npcLine_vi": "Câu hỏi hay. Nó không khẩn cấp. Là màu mới cho một cái nút. Linh nói nó \"khẩn cấp về mặt cảm xúc\". Dù sao thì bạn đang trực. Làm sao bạn biết nếu có gì hỏng vào cuối tuần?",
+      "guide_vi": "\"Monitoring\" = giám sát hệ thống. \"Uptime\" = thời gian hệ thống hoạt động bình thường. Người trực cần: cảnh báo về điện thoại, dashboard, và các bước rollback sẵn sàng.",
       "choices": [
         {
-          "text": "I'll make sure the monitoring alerts go to my phone, and I'll keep the rollback steps ready. If uptime drops, I'll roll back first and investigate after.",
+          "text": "I'll check that monitoring alerts go to my phone and that the uptime dashboard works. And I'll keep the rollback steps ready, just in case.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Cảnh báo đúng chỗ, kế hoạch rollback sẵn sàng, ưu tiên khôi phục trước. Tư duy của người trực chuyên nghiệp.",
+          "explain_vi": "Đủ ba thứ người trực cần: cảnh báo, dashboard, rollback.",
           "next": "end"
         },
         {
-          "text": "Users will tell us on Facebook.",
-          "score": 8,
-          "explain_vi": "Đúng là họ sẽ nói... rất to, và rất công khai. Hãy để hệ thống giám sát báo cho bạn trước người dùng.",
-          "better": "I'll make sure the monitoring alerts go to my phone, and I'll keep the rollback steps ready.",
+          "text": "Alerts on my phone, and I'll check the dashboard on Saturday morning.",
+          "score": 20,
+          "explain_vi": "Thực tế, có trách nhiệm.",
           "next": "end"
         },
         {
-          "text": "I'll just hope nothing breaks.",
+          "text": "If something breaks, users will tell us on Monday.",
           "score": 2,
-          "explain_vi": "\"Hope is my strategy\" là câu của J-Hope, và anh ấy cũng có kế hoạch dự phòng. Hãy dùng monitoring.",
-          "better": "I'll make sure the monitoring alerts go to my phone, and keep the rollback steps ready.",
+          "explain_vi": "Đến thứ Hai thì người dùng đã... rời đi. Đó là lý do có người trực. 😅",
+          "better": "I'll check that monitoring alerts go to my phone and that the uptime dashboard works.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Monday deploy, alerts on, rollback ready. You'd make a great DevOps engineer. ...Have a quiet weekend. If anything breaks, check DNS first. It's not DNS. ...But check.",
-      "npcLine_vi": "Deploy thứ Hai, bật cảnh báo, sẵn sàng rollback. Bạn sẽ là một kỹ sư DevOps giỏi đấy. ...Chúc cuối tuần yên bình. Nếu có gì hỏng, kiểm tra DNS trước. Không phải DNS đâu. ...Nhưng cứ kiểm tra.",
-      "guide_vi": "Quy tắc vàng của dân IT: không deploy chiều thứ Sáu nếu không thật sự cần. Và luôn có monitoring khi trực.",
+      "npcLine": "Monday deploy, alerts on, rollback ready. You'd make a great DevOps engineer. Linh sent a 😢 about her button, so I sent her the uptime graph. 100%. She said, \"nice colour\". ...Have a quiet weekend. If anything breaks, check DNS first. It's not DNS. ...But check.",
+      "npcLine_vi": "Deploy thứ Hai, bật cảnh báo, sẵn sàng rollback. Bạn sẽ là một kỹ sư DevOps giỏi đấy. Linh gửi một 😢 vì cái nút, nên tôi gửi cô ấy biểu đồ uptime. 100%. Cô ấy nói \"màu đẹp đấy\". ...Chúc cuối tuần yên bình. Nếu có gì hỏng, kiểm tra DNS trước. Không phải DNS đâu. ...Nhưng cứ kiểm tra.",
       "end": true
     }
   ]

@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Rebuild the risk register",
-  "title_vi": "Xây dựng lại sổ đăng ký rủi ro",
+  "title": "Rebuild the RAID log",
+  "title_vi": "Dựng lại RAID log",
   "npc": "daniel",
   "location": "open_space",
   "requires": [
@@ -16,164 +16,190 @@
     "likelihood",
     "risk-owner",
     "risk-appetite",
-    "early-warning-sign"
+    "early-warning-sign",
+    "raid-log"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "morning 👋 opened the risk register for Lotus. it has 2 risks. one is 'Mara'. the other is 'also Mara'. I think we need a proper review before the steering committee 😅",
-      "npcLine_vi": "chào buổi sáng 👋 mình vừa mở sổ đăng ký rủi ro của Lotus. có 2 rủi ro. một là 'Mara'. cái còn lại là 'cũng Mara'. mình nghĩ cần rà soát đàng hoàng trước buổi họp ban chỉ đạo 😅",
-      "guide_vi": "Likelihood = khả năng xảy ra. Mỗi rủi ro trong sổ cần: mô tả, khả năng xảy ra, mức tác động, người phụ trách và cách giảm thiểu.",
+      "npcLine": "morning 👋 opened the RAID log for Lotus. risks: 2. one is 'Mara'. the other is 'also Mara'. assumptions: empty. dependencies: empty. issues: 'staging (see: payments team)'. steering committee is tomorrow 😅",
+      "npcLine_vi": "chào buổi sáng 👋 mở RAID log của Lotus ra rồi. rủi ro: 2. một cái là 'Mara'. cái kia là 'cũng Mara'. giả định: trống. phụ thuộc: trống. vấn đề: 'staging (xem: team payments)'. mai họp ban chỉ đạo rồi 😅",
+      "guide_vi": "RAID log = bảng theo dõi Risks (rủi ro), Assumptions (giả định), Issues (vấn đề đang xảy ra), Dependencies (phụ thuộc). Mỗi rủi ro cần likelihood (khả năng xảy ra), impact (tác động) và risk owner (người phụ trách). Người, đặc biệt là khách hàng, không phải là \"rủi ro\".",
       "choices": [
         {
-          "text": "agreed 😄 let's rebuild it properly: each risk with likelihood, impact and an owner. top three I see: the 2009 till system, staging capacity, and referral fraud. what am I missing?",
+          "text": "agreed 😄 let's rebuild it properly: each risk with likelihood, impact and an owner. top three I see: the 2009 POS, the pen test slot, and referral fraud. what am I missing?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đưa ra cấu trúc chuẩn và ba rủi ro thật, rồi hỏi chuyên gia bổ sung. Hợp tác và chuyên nghiệp.",
+          "explain_vi": "Có khung chuẩn, tự đưa ra ba rủi ro thật, và hỏi chuyên gia hạ tầng phần còn thiếu.",
           "next": "missing"
         },
         {
           "text": "ha, fair. could we do 20 minutes now? you list the infra risks, I'll add scope and people risks, then we score them together",
           "score": 22,
-          "explain_vi": "Chia việc theo chuyên môn và hẹn thời gian cụ thể. Hiệu quả.",
+          "explain_vi": "Chia việc rõ ràng, làm cùng nhau, có giới hạn thời gian.",
           "next": "missing"
         },
         {
           "text": "Mara isn't a risk, she's the client",
           "score": 8,
-          "explain_vi": "Đúng là không nên ghi tên người vào sổ rủi ro, nhưng sổ vẫn cần những rủi ro thật.",
+          "explain_vi": "Đúng, nhưng đó mới là sửa một dòng. Log vẫn gần như trống và mai đã họp ban chỉ đạo.",
           "better": "let's rebuild it properly: each risk with likelihood, impact and an owner. what am I missing?",
           "next": "missing"
         },
         {
           "text": "2 risks is great. fewer risks = less work 👍",
           "score": 2,
-          "explain_vi": "Rủi ro không biến mất khi không ai ghi chúng lại. Chúng chỉ đến bất ngờ hơn. 🙈",
+          "explain_vi": "Rủi ro không biến mất khi bạn không ghi nó ra. Nó chỉ xuất hiện bất ngờ hơn. 🙈",
+          "better": "let's rebuild it properly: each risk with likelihood, impact and an owner",
           "retry": true
         }
       ]
     },
     {
       "id": "missing",
-      "npcLine": "you're missing my favourite: the SSL certificate for the loyalty API expires in launch week. nobody owns it. it's an orphan 🐣",
-      "npcLine_vi": "bạn thiếu cái mình thích nhất: chứng chỉ SSL của API loyalty hết hạn đúng tuần ra mắt. không ai phụ trách nó. nó là trẻ mồ côi 🐣",
-      "guide_vi": "Risk owner = người phụ trách rủi ro, theo dõi và xử lý nó. Rủi ro không có người phụ trách thường bị quên.",
+      "npcLine": "you're missing my favourite: the SSL certificate for the loyalty API expires in launch week. nobody owns it. it's an orphan 🐣 also an assumption nobody wrote down: 'the POS vendor's API is up on weekends'",
+      "npcLine_vi": "bạn thiếu cái mình thích nhất: chứng chỉ SSL của API loyalty hết hạn đúng tuần ra mắt. không ai phụ trách. nó mồ côi 🐣 còn một giả định chưa ai ghi: 'API của bên POS chạy cả cuối tuần'",
+      "guide_vi": "Risk owner = người chịu trách nhiệm theo dõi và xử lý một rủi ro cụ thể. Rủi ro không có chủ = rủi ro sẽ xảy ra. 💬 \"orphan\" = (việc/rủi ro) mồ côi, không ai nhận.",
       "choices": [
         {
-          "text": "good catch, that's high impact and easy to fix. could you be the risk owner? if you renew it this week, we can close it before it bites us",
+          "text": "good catches, both. could you be the risk owner for the certificate? renew it this week and we close it. and let's ask the POS vendor about weekends today",
           "score": 25,
-          "explain_vi": "Đánh giá nhanh, giao đúng người, có hạn, và mục tiêu là đóng rủi ro sớm.",
+          "explain_vi": "Gán chủ cho rủi ro, có hạn chót, và kiểm chứng giả định ngay thay vì để nằm đó.",
           "next": "score"
         },
         {
           "text": "classic. who has access to renew it? whoever that is should own it, with a due date before launch week",
           "score": 22,
-          "explain_vi": "Người có quyền xử lý nên là người phụ trách. Nguyên tắc đúng.",
+          "explain_vi": "Logic đúng: người có quyền làm thì nhận trách nhiệm, kèm hạn chót.",
           "next": "score"
         },
         {
           "text": "certificates renew themselves, right?",
           "score": 8,
-          "explain_vi": "Đôi khi. Và đôi khi không, đúng vào sáng thứ Bảy ra mắt. Hãy giao cho một người cụ thể.",
-          "better": "good catch. could you be the risk owner, and renew it this week?",
+          "explain_vi": "Chứng chỉ tự gia hạn... cho tới khi không. Đây là nguyên nhân của rất nhiều sự cố thật.",
+          "better": "could you be the risk owner for the certificate? renew it this week and we close it",
           "next": "score"
         }
       ]
     },
     {
       "id": "score",
-      "npcLine": "ok, owner = me 🫡 now the till system. likelihood? impact? Jungkook says 'medium'. Jungkook says medium about everything, including spicy food 🌶️",
-      "npcLine_vi": "ok, người phụ trách = mình 🫡 giờ đến hệ thống máy tính tiền. khả năng xảy ra? tác động? Jungkook nói 'trung bình'. Jungkook nói trung bình về mọi thứ, kể cả đồ ăn cay 🌶️",
+      "npcLine": "ok, owner = me 🫡 now the POS. likelihood? impact? Jungkook says 'medium'. Jungkook says medium about everything, including spicy food 🌶️ and his own code",
+      "npcLine_vi": "ok, người phụ trách = mình 🫡 giờ tới POS. khả năng? tác động? Jungkook nói 'trung bình'. Jungkook nói trung bình về mọi thứ, kể cả đồ ăn cay 🌶️ và code của chính anh ấy",
+      "guide_vi": "Đánh giá rủi ro bằng bằng chứng, không bằng cảm giác. Early warning sign = dấu hiệu cảnh báo sớm: chỉ số cho thấy rủi ro sắp xảy ra.",
       "choices": [
         {
-          "text": "I'd say high likelihood and high impact: it's old, undocumented and on the critical path. mitigation: start the integration in week one, and keep the reserve for it",
+          "text": "I'd say high likelihood and high impact: it's old, undocumented and on the critical path. early warning sign: POS errors above 2% in testing. mitigation: integrate in week one",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Chấm điểm có lý do, nêu cách giảm thiểu cụ thể và gắn với khoản dự phòng đã xin. Mạch lạc.",
-          "next": "appetite"
+          "explain_vi": "Đánh giá có lý do, có dấu hiệu cảnh báo đo được, và có biện pháp giảm thiểu. Mẫu mực.",
+          "next": "twist"
         },
         {
-          "text": "let's score it with evidence: how often has the till API failed in Mara's logs this month? that tells us more than a feeling",
+          "text": "let's score it with evidence: how often has the POS API failed in Mara's logs this month? that tells us more than a feeling",
           "score": 22,
-          "explain_vi": "Chấm điểm dựa trên dữ liệu thay vì cảm giác. Rất đáng tin.",
-          "next": "appetite"
+          "explain_vi": "Đòi dữ liệu thay vì cảm tính. Rất đúng.",
+          "next": "twist"
         },
         {
           "text": "medium sounds fine",
           "score": 8,
-          "explain_vi": "Hệ thống mười mấy năm tuổi, không tài liệu, nằm trên đường găng. \"Trung bình\" là quá lạc quan.",
-          "better": "I'd say high likelihood and high impact: it's old, undocumented and on the critical path.",
+          "explain_vi": "Hệ thống từ 2009, tài liệu scan xoay ngang, nằm trên đường găng... mà \"trung bình\"?",
+          "better": "I'd say high likelihood and high impact: it's old, undocumented and on the critical path",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "uh oh 😬 POS vendor just replied about weekends: 'planned maintenance on 23–24 January, all store systems offline 6 hours'. that's our launch weekend. the assumption was wrong. it's a dependency now. a scary one",
+      "npcLine_vi": "ôi không 😬 bên POS vừa trả lời về cuối tuần: 'bảo trì theo kế hoạch ngày 23–24 tháng Một, toàn bộ hệ thống cửa hàng ngừng 6 tiếng'. đó là cuối tuần ra mắt của mình. giả định đã sai. giờ nó là phụ thuộc. một phụ thuộc đáng sợ",
+      "guide_vi": "Twist thật: giả định sai biến thành phụ thuộc nguy hiểm, ngay trước cuộc họp ban chỉ đạo. Ghi vào log, tìm phương án (dời giờ bảo trì hoặc dời giờ ra mắt), và báo lên trên sớm.",
+      "choices": [
+        {
+          "text": "good thing we asked today, not on launch day. let's log it as a dependency, ask the vendor for the exact hours, and I'll put it on tomorrow's steering agenda with two options",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Bình tĩnh, ghi nhận đúng loại (dependency), lấy thêm thông tin, và đưa lên đúng diễn đàn ra quyết định.",
+          "next": "appetite"
+        },
+        {
+          "text": "could we ask them to move maintenance by one weekend? if they can't, we launch on Monday instead. either way it goes to Bank tomorrow",
+          "score": 22,
+          "explain_vi": "Đề xuất hai hướng cụ thể và nêu rõ ai cần biết.",
+          "next": "vendor"
+        },
+        {
+          "text": "let's not mention it tomorrow, it might get fixed",
+          "score": 8,
+          "explain_vi": "Giấu rủi ro khỏi ban chỉ đạo là cách nhanh nhất để mất lòng tin. Ngày mai Bank sẽ hỏi.",
+          "better": "let's log it as a dependency and put it on tomorrow's steering agenda with two options",
+          "next": "appetite"
+        }
+      ]
+    },
+    {
+      "id": "vendor",
+      "npcLine": "already asked 😎 they said 'maybe'. in vendor language that means 'only if a manager calls'. Mara's IT team has a contact there",
+      "npcLine_vi": "hỏi rồi 😎 họ nói 'có thể'. trong ngôn ngữ nhà cung cấp, nghĩa là 'chỉ khi có quản lý gọi'. team IT của Mara có người quen ở đó",
+      "choices": [
+        {
+          "text": "then let's ask Mara to make that call this week. I'll log it as a dependency with her as owner, and plan a Monday launch as our backup",
+          "score": 25,
+          "explain_vi": "Chọn đúng người có quan hệ, gán chủ, và có phương án dự phòng.",
+          "next": "appetite"
+        },
+        {
+          "text": "ok, let's wait and see",
+          "score": 10,
+          "explain_vi": "\"Chờ xem\" với một phụ thuộc rơi đúng ngày ra mắt là quá mạo hiểm.",
+          "better": "let's ask Mara to make that call this week, and plan a Monday launch as our backup",
           "next": "appetite"
         }
       ]
     },
     {
       "id": "appetite",
-      "npcLine": "makes sense. question from Bank, via Copter: 'how much risk are we taking on?' I think he means the referral feature. he said it while holding the cookie jar very tightly 🍪",
-      "npcLine_vi": "hợp lý. câu hỏi từ Bank, qua Copter: 'chúng ta đang chấp nhận bao nhiêu rủi ro?' mình nghĩ anh ấy hỏi về tính năng giới thiệu. anh ấy nói câu đó trong khi ôm hũ bánh quy rất chặt 🍪",
-      "guide_vi": "Risk appetite = khẩu vị rủi ro, mức rủi ro tổ chức sẵn sàng chấp nhận.",
+      "npcLine": "makes sense. question from Bank, via Copter: 'how much risk are we taking on?' he means the referral feature too. he said it while holding the cookie jar very tightly 🍪 Copter says the lid made a noise",
+      "npcLine_vi": "hợp lý. câu hỏi từ Bank, qua Copter: 'chúng ta đang chấp nhận bao nhiêu rủi ro?' ý anh ấy là cả tính năng giới thiệu nữa. anh ấy nói câu đó trong khi ôm chặt hũ bánh quy 🍪 Copter nói cái nắp kêu lên một tiếng",
+      "guide_vi": "Risk appetite = khẩu vị rủi ro, mức rủi ro tổ chức sẵn sàng chấp nhận. Trả lời sếp ngắn gọn: mức chấp nhận, điều kiện, người phụ trách.",
       "choices": [
         {
-          "text": "tell him our risk appetite for launch is low, so referral only ships with fraud checks. I'll add it to the register, with Jungkook as owner",
+          "text": "tell him our risk appetite for launch is low: referral only switches on with fraud checks and legal approval. the POS weekend goes to tomorrow's steering committee with options",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Trả lời đúng câu hỏi của CEO bằng một nguyên tắc rõ ràng và hành động cụ thể.",
-          "next": "warning"
+          "explain_vi": "Hai câu trả lời đủ ý: mức chấp nhận rủi ro, điều kiện cụ thể, và việc gì sẽ được đưa lên họp.",
+          "next": "end"
         },
         {
-          "text": "could I answer him directly? I'd rather explain it in two lines than lose it in translation. Copter translates very literally",
+          "text": "could I answer him directly? two lines from me beats a translation. Copter translates very literally",
           "score": 22,
-          "explain_vi": "Thông tin quan trọng cho CEO nên đi thẳng, không qua trung gian. Hợp lý.",
-          "next": "warning"
+          "explain_vi": "Trao đổi trực tiếp với sếp về rủi ro thay vì qua trung gian. Hợp lý.",
+          "next": "end"
         },
         {
           "text": "tell him no risk at all",
           "score": 8,
-          "explain_vi": "Không dự án nào không có rủi ro. Hứa vậy với CEO thì lần sau anh ấy sẽ không tin bạn.",
-          "better": "tell him our risk appetite for launch is low, so referral only ships with fraud checks",
-          "next": "warning"
-        }
-      ]
-    },
-    {
-      "id": "warning",
-      "npcLine": "last thing: how do we know a risk is coming true before it explodes? last project we found out from Mara's tweet 🙃",
-      "npcLine_vi": "việc cuối: làm sao biết một rủi ro sắp thành sự thật trước khi nó nổ tung? dự án trước bọn mình biết qua tweet của Mara 🙃",
-      "guide_vi": "Early warning sign = dấu hiệu cảnh báo sớm, cho biết rủi ro sắp xảy ra.",
-      "choices": [
-        {
-          "text": "let's add an early warning sign for each risk, like 'till API errors above 2%' or 'staging booked by another team'. if one triggers, the owner pings me the same day",
-          "score": 25,
-          "explain_vi": "Dấu hiệu cảnh báo đo được cho từng rủi ro, kèm quy tắc báo ngay. Không cần đợi Mara tweet nữa.",
-          "next": "end"
-        },
-        {
-          "text": "could we review the register every Monday for ten minutes? owners update their risks, and anything red goes to Bank",
-          "score": 22,
-          "explain_vi": "Thói quen rà soát định kỳ ngắn gọn và quy tắc báo cáo lên trên rõ ràng.",
-          "next": "end"
-        },
-        {
-          "text": "we'll notice when it happens",
-          "score": 8,
-          "explain_vi": "Đó chính xác là điều đã xảy ra ở dự án trước. Qua tweet.",
-          "better": "let's add an early warning sign for each risk. if one triggers, the owner pings me the same day",
+          "explain_vi": "Không có dự án nào \"không rủi ro\". Bank biết điều đó, và giờ Bank nghi ngờ bạn.",
+          "better": "tell him our risk appetite for launch is low: referral only switches on with fraud checks and legal approval",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "register updated: 9 risks, 9 owners, 0 Maras 📋 I kept one joke row: 'risk: DNS'. likelihood: always. owner: nobody can own DNS. DNS owns us",
-      "npcLine_vi": "đã cập nhật sổ: 9 rủi ro, 9 người phụ trách, 0 Mara 📋 mình giữ lại một dòng đùa: 'rủi ro: DNS'. khả năng xảy ra: luôn luôn. người phụ trách: không ai sở hữu được DNS. DNS sở hữu chúng ta",
+      "npcLine": "log updated: 9 risks, 3 dependencies, 9 owners, 0 Maras 📋 I kept one joke row: 'risk: DNS'. likelihood: always. owner: nobody can own DNS. DNS owns us",
+      "npcLine_vi": "đã cập nhật log: 9 rủi ro, 3 phụ thuộc, 9 người phụ trách, 0 Mara 📋 mình giữ lại một dòng đùa: 'rủi ro: DNS'. khả năng: luôn luôn. người phụ trách: không ai sở hữu được DNS. DNS sở hữu chúng ta",
       "end": true
     }
   ]

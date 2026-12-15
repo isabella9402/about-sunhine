@@ -23,64 +23,57 @@
     {
       "id": "start",
       "npcLine": "hiii 👀 quick q. while reading your RFC I found a test called test_export_old_DO_NOT_DELETE. skipped since 2019. it tests a function that doesn't exist anymore. Kevin wants to know if it's a ghost 👻",
-      "npcLine_vi": "chàooo 👀 hỏi nhanh. lúc đọc RFC của bạn mình thấy một bài test tên test_export_old_DO_NOT_DELETE. bị bỏ qua từ năm 2019. nó test một hàm không còn tồn tại nữa. Kevin muốn biết nó có phải là ma không 👻",
-      "guide_vi": "Legacy code = code cũ được thừa hưởng lại. Dead code = code chết, không còn được chạy. Trước khi xóa thứ ghi \"DO NOT DELETE\", hãy tìm hiểu lý do (git blame) trước.",
+      "npcLine_vi": "chàooo 👀 hỏi nhanh. trong lúc đọc RFC của bạn mình tìm thấy một bài test tên là test_export_old_DO_NOT_DELETE. bị bỏ qua từ năm 2019. nó test một hàm không còn tồn tại nữa. Kevin muốn biết đó có phải là ma không 👻",
+      "guide_vi": "Dead code = code không bao giờ chạy. Legacy code = code cũ, thường không ai dám đụng vào. Trước khi xóa thứ ghi \"DO NOT DELETE\": kiểm tra lịch sử (git blame / git log) để hiểu vì sao nó ở đó.",
       "choices": [
         {
-          "text": "Ha, Kevin may be right. If the function is gone, it's probably dead code. Before we delete it, let's check git blame and see why someone wrote \"do not delete\".",
+          "text": "ha, 'do not delete' is how legacy code survives forever 😄 before we delete it, can you run git blame? let's see who wrote it and why",
           "score": 25,
-          "explain_vi": "Nhận định hợp lý nhưng vẫn kiểm tra nguồn gốc trước khi xóa. Cẩn thận với legacy code là đức tính của Senior.",
+          "explain_vi": "Hài hước nhưng cẩn thận: kiểm tra lịch sử trước khi xóa. Đúng thói quen của Senior.",
           "next": "blame"
         },
         {
-          "text": "Delete it. Nobody will notice.",
-          "score": 10,
-          "explain_vi": "Có lẽ đúng, nhưng \"DO NOT DELETE\" đôi khi có lý do. Kiểm tra một phút thì an toàn hơn.",
-          "better": "It's probably dead code. Before we delete it, let's check git blame.",
+          "text": "if the function is gone, it's dead code. delete it in a small separate PR, not inside the big refactor",
+          "score": 20,
+          "explain_vi": "Hợp lý, và tách PR riêng là rất đúng. Kiểm tra lịch sử trước thì càng chắc.",
           "next": "blame"
         },
         {
-          "text": "Don't touch it. It might be holding the whole building up.",
+          "text": "it says DO NOT DELETE. we must obey 🫡",
           "score": 3,
-          "explain_vi": "Kiểu mê tín phổ biến nhất ngành phần mềm. Nhưng một bài test bị bỏ qua thì không đỡ được gì cả. 🏚️",
+          "explain_vi": "Thêm năm năm nữa, và bài test đó sẽ được thăng chức lên Senior. 👻",
           "retry": true
         }
       ]
     },
     {
       "id": "blame",
-      "npcLine": "git blame says... RM. 2019. commit message: \"temporary, will fix tomorrow\" 😂 RM is laughing so hard he's crying. so... delete?",
-      "npcLine_vi": "git blame nói là... RM. Năm 2019. commit message: \"tạm thời, mai sửa\" 😂 RM đang cười chảy cả nước mắt. vậy... xóa nhé?",
-      "guide_vi": "Clean up = dọn dẹp. Việc dọn dẹp nên tách thành PR nhỏ riêng, không trộn vào thay đổi lớn, để dễ review và dễ quay lại.",
+      "npcLine": "git blame says... RM. 2019. commit message: 'temporary, will fix tomorrow' 😂 I showed him. he's laughing so hard he's crying. or it's the printer toner. so... delete?",
+      "npcLine_vi": "git blame nói là... RM. năm 2019. commit message: \"tạm thời, mai sửa\" 😂 mình cho anh ấy xem rồi. anh ấy cười đến chảy nước mắt. hoặc do mực máy in. vậy... xóa nhé?",
+      "guide_vi": "Clean-up = dọn dẹp. Xóa code cũ: tách thành PR nhỏ riêng, nhờ người viết (nếu còn ở công ty) review để chắc chắn không bỏ sót điều gì.",
       "choices": [
         {
-          "text": "Yes, let's delete it in a small, separate PR, not inside the RFC work. That keeps the clean-up easy to review. And let's frame RM's commit message. 😄",
+          "text": "yes, in its own small PR, so it's easy to review and easy to revert. and let's ask RM to review it. it's his last week, he deserves closure 😄",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Quyết định rõ, tách PR dọn dẹp riêng cho dễ review, và kết bằng một câu đùa nhẹ nhàng. V cười to.",
+          "explain_vi": "PR nhỏ, dễ review và dễ hoàn tác, nhờ đúng người review. Kèm một chút tình cảm cho tuần cuối của RM.",
           "next": "end"
         },
         {
-          "text": "Let's ask RM for thirty seconds first. If he says it's safe, delete it in a separate clean-up PR.",
-          "score": 22,
-          "explain_vi": "Hỏi người viết ra nó, rồi xóa trong PR riêng. Cẩn thận thêm một chút cũng không tốn bao nhiêu.",
-          "next": "end"
-        },
-        {
-          "text": "Let's keep it a bit longer, just in case.",
-          "score": 8,
-          "explain_vi": "\"Giữ thêm chút nữa\" chính là cách nó sống sót suốt năm năm. Hãy dọn đi.",
-          "better": "Yes, let's delete it in a small, separate clean-up PR.",
+          "text": "yes, just add it to the big refactor PR",
+          "score": 10,
+          "explain_vi": "Nhét thay đổi không liên quan vào PR lớn khiến việc review khó hơn. Tách riêng sẽ tốt hơn.",
+          "better": "yes, in its own small PR, so it's easy to review and easy to revert",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "deleted ✨ separate PR, 1 file, -84 lines. best PR of the year. RM printed his commit message and stuck it on his monitor: \"temporary, will fix tomorrow\". tomorrow took five years 🐛💜",
-      "npcLine_vi": "xóa rồi ✨ PR riêng, 1 file, -84 dòng. PR hay nhất năm. RM in commit message của mình ra và dán lên màn hình: \"tạm thời, mai sửa\". \"mai\" kéo dài năm năm 🐛💜",
+      "npcLine": "PR merged ✨ one file, -84 lines. RM's review: 'LGTM. tomorrow finally came.' he printed his old commit message and stuck it on his monitor. the printer only jammed twice. Kevin is sad. he lost a friend 🐛💜",
+      "npcLine_vi": "PR đã merge ✨ một file, -84 dòng. RM review: \"LGTM. cuối cùng thì ngày mai cũng đến.\" anh ấy in commit message cũ ra và dán lên màn hình. máy in chỉ kẹt giấy có hai lần. Kevin buồn lắm. Kevin mất một người bạn 🐛💜",
       "end": true
     }
   ]

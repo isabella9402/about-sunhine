@@ -6,111 +6,109 @@
   "type": "conversation",
   "channel": "talk",
   "title": "Mediate between design and deadline",
-  "title_vi": "Hòa giải giữa thiết kế và hạn chót",
+  "title_vi": "Hoà giải giữa thiết kế và hạn chót",
   "npc": "jimin",
   "location": "open_space",
   "vocab": [
     "disagree-and-commit",
     "underlying-interest",
-    "middle-ground"
+    "middle-ground",
+    "air-cover"
   ],
   "xp": 20,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Jimin and Linh are standing at a whiteboard, arms crossed, in matching poses. Jimin: \"Linh wants to redesign checkout. Four days before launch. I've rebuilt it twice.\" Linh: \"Users drop off at step three. Eighteen percent! I have data.\" They both turn to you.",
-      "npcLine_vi": "Jimin và Linh đứng trước bảng trắng, khoanh tay, cùng một tư thế. Jimin: \"Linh muốn thiết kế lại trang thanh toán. Bốn ngày trước khi ra mắt. Mình đã làm lại nó hai lần rồi.\" Linh: \"Người dùng bỏ đi ở bước ba. Mười tám phần trăm! Mình có số liệu.\" Cả hai cùng quay sang bạn.",
-      "guide_vi": "Hòa giải: đừng chọn phe ngay. Tìm lợi ích thật sự đằng sau quan điểm của mỗi người (underlying interest), rồi tìm giải pháp ở giữa.",
+      "npcLine": "Jimin and Linh are at a whiteboard, arms crossed, in matching poses. Jimin: \"Linh wants to redesign the sign-up flow. Three weeks before launch. I've rebuilt it twice.\" Linh: \"Users drop off at the OTP step. Thirty-one percent! I have data. I have a chart. The chart is red.\" They both turn to you.",
+      "npcLine_vi": "Jimin và Linh đứng trước bảng trắng, khoanh tay, cùng một tư thế. Jimin: \"Linh muốn thiết kế lại luồng đăng ký. Ba tuần trước khi ra mắt. Mình đã làm lại hai lần rồi.\" Linh: \"Người dùng bỏ đi ở bước OTP. Ba mươi mốt phần trăm! Mình có dữ liệu. Mình có biểu đồ. Biểu đồ màu đỏ.\" Cả hai quay sang nhìn bạn.",
+      "guide_vi": "Underlying interest = lợi ích, mối lo thật sự đằng sau lập trường của mỗi người. Hoà giải: tìm mối lo chung, rồi tìm middle ground (điểm trung gian). 💬 \"OTP\" = mã xác thực một lần gửi qua SMS.",
       "choices": [
         {
-          "text": "You both want this launch to succeed; you're just worried about different risks. Linh, what's the smallest change that fixes step three? Jimin, what could you build in a day?",
+          "text": "You both want this launch to succeed; you're worried about different risks. Linh, what's the smallest change that fixes the OTP step? Jimin, what could you build in a day?",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Gọi tên mục tiêu chung trước, rồi biến cuộc tranh luận thành câu hỏi thiết kế cụ thể. Hòa giải rất khéo.",
+          "explain_vi": "Gọi tên mục tiêu chung, rồi hỏi mỗi người một câu cụ thể. Không ai thắng, không ai thua.",
           "next": "small"
         },
         {
           "text": "Let's take five minutes. What's the real worry for each of you? Not the solution: the worry.",
           "score": 22,
-          "explain_vi": "Tách quan điểm khỏi lợi ích thật. Kỹ thuật hòa giải kinh điển.",
+          "explain_vi": "Tách lập trường khỏi mối lo thật. Kỹ thuật hoà giải kinh điển.",
           "next": "worry"
         },
         {
           "text": "Jimin's right, the deadline wins. Sorry, Linh.",
           "score": 8,
-          "explain_vi": "Chọn phe ngay khiến Linh thấy số liệu của mình bị bỏ qua. Và 18% người dùng bỏ đi là vấn đề thật.",
-          "better": "You both want this launch to succeed. Linh, what's the smallest change that fixes step three?",
+          "explain_vi": "Chọn phe ngay lập tức. Linh có dữ liệu thật, và giờ cô ấy thấy không được lắng nghe.",
+          "better": "You both want this launch to succeed. Linh, what's the smallest change that fixes the OTP step?",
           "next": "small"
         },
         {
           "text": "Rock, paper, scissors. Best of three.",
           "score": 2,
-          "explain_vi": "Linh đã chuẩn bị số liệu, Jimin đã làm lại hai lần. Oẳn tù tì không công bằng với ai cả. ✊",
+          "explain_vi": "Hai người cầu toàn sẽ cãi nhau xem thế nào là \"oẳn tù tì đúng luật\". Mất thêm một tiếng. ✂️",
+          "better": "What's the smallest change that fixes the OTP step?",
           "retry": true
         }
       ]
     },
     {
       "id": "worry",
-      "npcLine": "Linh: \"My real worry? We launch, people abandon their carts, and everyone says UX failed.\" Jimin: \"Mine: I rebuild it, we miss the date, and everyone says frontend failed.\" ...They look at each other. Awkward silence.",
-      "npcLine_vi": "Linh: \"Nỗi lo thật của mình? Ra mắt xong, người dùng bỏ giỏ hàng, và mọi người nói UX thất bại.\" Jimin: \"Của mình: mình làm lại, trễ hạn, và mọi người nói frontend thất bại.\" ...Họ nhìn nhau. Im lặng ngượng ngùng.",
-      "guide_vi": "Underlying interest = lợi ích thật sự bên dưới lập trường. Khi hai người lo cùng một điều, hãy chỉ ra điều đó.",
+      "npcLine": "Linh: \"My real worry? We launch, a third of people give up at sign-up, and everyone says UX failed.\" Jimin: \"Mine: I rebuild it, we miss Tết, and everyone says frontend failed.\" ...They look at each other. Awkward silence. The aircon hums.",
+      "npcLine_vi": "Linh: \"Mối lo thật của mình à? Ra mắt xong, một phần ba người dùng bỏ cuộc ở bước đăng ký, và ai cũng nói UX thất bại.\" Jimin: \"Của mình: làm lại xong, trễ Tết, và ai cũng nói frontend thất bại.\" ...Hai người nhìn nhau. Im lặng ngượng ngùng. Máy lạnh kêu ù ù.",
       "choices": [
         {
-          "text": "So you're both worried about the same thing: being blamed for a bad launch. Then let's find the smallest fix for step three that Jimin can build in a day.",
+          "text": "So you share one worry: being blamed for a bad launch. Let's find the smallest fix Jimin can build in a day, and I'll give you both air cover with Mara.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Chỉ ra điểm chung khiến căng thẳng tan biến, rồi chuyển ngay sang giải pháp.",
+          "explain_vi": "Chỉ ra mối lo chung, đưa về giải pháp nhỏ, và PM đứng ra che chắn trước khách. Cả hai buông tay.",
           "next": "small"
         },
         {
           "text": "Okay, so we'll do both. Somehow.",
           "score": 10,
-          "explain_vi": "\"Bằng cách nào đó\" không phải kế hoạch. Hãy tìm thay đổi nhỏ nhất làm được trong thời gian còn lại.",
-          "better": "So you're both worried about being blamed for a bad launch. Let's find the smallest fix Jimin can build in a day.",
+          "explain_vi": "\"Bằng cách nào đó\" là cách hứa với cả hai và làm cả hai thất vọng.",
+          "better": "You're both worried about being blamed. Let's find the smallest fix Jimin can build in a day.",
           "next": "small"
         }
       ]
     },
     {
       "id": "small",
-      "npcLine": "Linh thinks. \"Smallest change? Drop the 'create account' step. Guest checkout. One screen fewer.\" Jimin blinks. \"...That's actually a day. Maybe less.\" Then, suspicious: \"And the full redesign?\"",
-      "npcLine_vi": "Linh suy nghĩ. \"Thay đổi nhỏ nhất? Bỏ bước 'tạo tài khoản'. Thanh toán không cần đăng nhập. Bớt một màn hình.\" Jimin chớp mắt. \"...Cái đó thật ra chỉ mất một ngày. Có khi ít hơn.\" Rồi nghi ngờ: \"Còn bản thiết kế lại toàn bộ?\"",
-      "guide_vi": "Middle ground = điểm trung gian. Disagree and commit = vẫn có thể không đồng ý, nhưng cam kết làm theo quyết định chung.",
+      "npcLine": "Linh thinks. \"Smallest change? Auto-read the OTP from the SMS, and let people skip the birthday field. Two tweaks.\" Jimin blinks. \"...That's actually a day. Maybe less.\" Then, suspicious: \"And the full redesign?\"",
+      "npcLine_vi": "Linh suy nghĩ. \"Thay đổi nhỏ nhất à? Tự động đọc mã OTP từ tin nhắn, và cho người dùng bỏ qua ô ngày sinh. Hai chỉnh sửa.\" Jimin chớp mắt. \"...Cái đó thật ra chỉ một ngày. Có khi ít hơn.\" Rồi, nghi ngờ: \"Còn thiết kế lại toàn bộ?\"",
+      "guide_vi": "Disagree and commit = không đồng ý hoàn toàn nhưng vẫn cam kết thực hiện quyết định chung. Air cover = sự che chắn, bảo vệ từ cấp trên.",
       "choices": [
         {
-          "text": "Guest checkout before launch, the full redesign next sprint with proper user testing. That's our middle ground. Can you both disagree and commit to that?",
+          "text": "The two tweaks before launch, the full redesign next sprint with proper user testing. That's our middle ground. Can you both disagree and commit to that?",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Chia rõ: bây giờ làm gì, sau làm gì. Và mời cả hai cam kết, kể cả khi chưa hoàn toàn đồng ý.",
+          "explain_vi": "Điểm trung gian rõ ràng, có thời gian cho cả hai, và xin cam kết của cả hai người.",
           "next": "end"
         },
         {
-          "text": "Let's ship guest checkout now and test the full redesign with five users after launch. Linh, would you own that test plan?",
+          "text": "Let's ship the two tweaks now and test the full redesign with five users after launch. Linh, would you own that test plan?",
           "score": 22,
-          "explain_vi": "Giải pháp cụ thể và giao quyền làm chủ cho Linh. Rất công bằng.",
+          "explain_vi": "Có kế hoạch kiểm chứng bằng người dùng thật, và giao trách nhiệm rõ ràng.",
           "next": "end"
         },
         {
           "text": "Great, let's do the full redesign too. Just faster.",
           "score": 8,
-          "explain_vi": "\"Nhanh hơn\" là cách chắc chắn nhất để Jimin làm lại lần thứ ba vào lúc nửa đêm.",
-          "better": "Guest checkout before launch, the full redesign next sprint. Can you both disagree and commit to that?",
+          "explain_vi": "Vừa tìm được giải pháp một ngày, lại quay về điểm xuất phát. Cả hai khoanh tay lại.",
+          "better": "The two tweaks before launch, the full redesign next sprint. Can you both disagree and commit to that?",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Linh: \"Deal. But I still think the button should be bigger.\" Jimin: \"It's 48 pixels. It's perfect.\" Linh: \"Next sprint.\" Jimin: \"Next sprint.\" They shake hands, slightly too firmly. 🤝 You've earned a cà phê sữa đá.",
-      "npcLine_vi": "Linh: \"Chốt. Nhưng mình vẫn nghĩ cái nút nên to hơn.\" Jimin: \"Nó 48 pixel. Hoàn hảo rồi.\" Linh: \"Sprint sau.\" Jimin: \"Sprint sau.\" Hai người bắt tay, hơi quá chặt. 🤝 Bạn xứng đáng một ly cà phê sữa đá.",
+      "npcLine": "Linh: \"Deal. But the button should still be bigger.\" Jimin: \"It's 48 pixels. It's perfect.\" Linh: \"Next sprint.\" Jimin: \"Next sprint.\" They shake hands, slightly too firmly. 🤝 Then, together: \"The aircon is too cold.\" Finally, something everyone agrees on.",
+      "npcLine_vi": "Linh: \"Chốt. Nhưng cái nút vẫn nên to hơn.\" Jimin: \"Nó 48 pixel. Hoàn hảo.\" Linh: \"Sprint sau.\" Jimin: \"Sprint sau.\" Hai người bắt tay, hơi chặt quá mức. 🤝 Rồi, đồng thanh: \"Máy lạnh lạnh quá.\" Cuối cùng cũng có một điều cả văn phòng đồng ý.",
       "end": true
     }
   ]

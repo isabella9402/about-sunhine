@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "talk",
   "title": "Stand-up: the flat burndown",
-  "title_vi": "Stand-up: biểu đồ burndown nằm im",
+  "title_vi": "Stand-up: biểu đồ burndown nằm ngang",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -19,146 +19,148 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, team! ☀️ Day seven of ten in the sprint, and our burndown chart looks like the Mekong Delta: very, very flat. 😅 Tech Lead, you first. Yesterday, today, blockers.",
-      "npcLine_vi": "Chào buổi sáng cả team! ☀️ Ngày thứ bảy trên mười của sprint, và biểu đồ burndown của chúng ta trông như đồng bằng sông Cửu Long: phẳng lì. 😅 Tech Lead nói trước nhé. Hôm qua, hôm nay, vướng mắc.",
-      "guide_vi": "Burndown chart = biểu đồ khối lượng việc còn lại theo từng ngày; đường nằm ngang nghĩa là việc không giảm. Behind schedule = chậm tiến độ. Tech Lead nên nói thẳng tình hình, không tô vẽ.",
+      "npcLine": "Morning, team! ☀️ Day seven of ten, and our burndown chart looks like the Mekong Delta: very, very flat. 😅 Friday is the prototype demo for Mara. Tech Lead, you first. Yesterday, today, blockers.",
+      "npcLine_vi": "Chào buổi sáng cả team! ☀️ Ngày thứ bảy trên mười, và biểu đồ burndown của chúng ta trông như đồng bằng sông Cửu Long: phẳng lì. 😅 Thứ Sáu là buổi demo prototype cho Mara. Tech Lead, bạn trước. Hôm qua, hôm nay, vướng mắc.",
+      "guide_vi": "Burndown chart = biểu đồ lượng việc còn lại theo ngày; nằm ngang nghĩa là việc không giảm. Behind schedule = chậm tiến độ. Nói thẳng là đang chậm, đừng vòng vo.",
       "choices": [
         {
-          "text": "Morning! Yesterday I reviewed the payment PRs. Today I'm re-planning the sprint, because honestly, we're behind schedule. Blocker: the payment sandbox keeps failing. I'll chase their support.",
+          "text": "Morning! Yesterday I reviewed the sync PRs. Today I'm re-planning the sprint, because honestly, we're behind schedule. Blocker: Mara's sandbox keeps failing. I'll chase her IT team.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đủ ba phần, thẳng thắn nhận team đang chậm tiến độ, và có hành động cụ thể cho vướng mắc. Đúng giọng của một Tech Lead.",
+          "explain_vi": "Thẳng thắn về việc chậm tiến độ, có hành động cụ thể. Team tin người dám nói thật.",
           "next": "jungkook"
         },
         {
-          "text": "Yesterday I reviewed the payment PRs. Today: re-planning, since we're behind schedule. Quick question for everyone: what's the one task you're really stuck on?",
+          "text": "Yesterday I reviewed the sync PRs. Today: re-planning, since we're behind schedule. Quick question for everyone: what's the one task you're really stuck on?",
           "score": 22,
-          "explain_vi": "Nhận tình hình thật và hỏi ngay team đang kẹt ở đâu. Chủ động, chỉ hơi kéo dài stand-up một chút.",
+          "explain_vi": "Thừa nhận vấn đề và mời team chỉ ra điểm nghẽn. Tốt.",
           "next": "jungkook"
         },
         {
           "text": "Yesterday was busy. Today will be busy. The chart is just being dramatic.",
           "score": 8,
-          "explain_vi": "Vui đấy, nhưng biểu đồ không \"làm quá\": team đang chậm thật. Không nói rõ mình làm gì thì không ai giúp được.",
-          "better": "Yesterday I reviewed the payment PRs. Today I'm re-planning the sprint, because we're behind schedule.",
+          "explain_vi": "Biểu đồ không biết diễn kịch. Nó chỉ biết đếm. 📉",
+          "better": "Yesterday I reviewed the sync PRs. Today I'm re-planning the sprint, because honestly, we're behind schedule.",
           "next": "jungkook"
         },
         {
           "text": "Let's just draw the burndown line by hand. Nobody checks the data anyway.",
           "score": 2,
-          "explain_vi": "Bank xem dữ liệu. Copter xem dữ liệu hai lần. Và sửa số liệu là mất lòng tin vĩnh viễn. 📉",
+          "explain_vi": "Bank kiểm tra. Bank có ba cái máy tính. Và Copter có ảnh chụp màn hình. 📸",
+          "better": "Yesterday I reviewed the sync PRs. Today I'm re-planning the sprint, because honestly, we're behind schedule.",
           "retry": true
         }
       ]
     },
     {
       "id": "jungkook",
-      "npcLine": "Jungkook, yawning: \"Yesterday I fought the payment sandbox. It won. Today, round two. Blocker: it returns a 500 error on every third call.\" ...He's on his fourth cà phê sữa đá. It's 9:05. Your reaction?",
-      "npcLine_vi": "Jungkook vừa ngáp vừa nói: \"Hôm qua mình đánh nhau với sandbox thanh toán. Nó thắng. Hôm nay, hiệp hai. Vướng mắc: cứ ba lần gọi thì có một lần trả về lỗi 500.\" ...Cậu ấy đang uống ly cà phê sữa đá thứ tư. Mới 9 giờ 5 phút. Bạn phản ứng thế nào?",
-      "guide_vi": "Phản hồi đồng đội trong stand-up: đề nghị giúp gỡ vướng, hẹn bàn chi tiết sau buổi họp. Để ý cả sức khỏe của đồng đội.",
+      "npcLine": "Jungkook, yawning: 'Yesterday I fought Mara's sandbox. It won. Today, round two. Blocker: it returns a 500 on every third call. I added retries. Now it returns a 500 three times.' He's on his fourth cà phê sữa đá. It's 9:05.",
+      "npcLine_vi": "Jungkook, vừa ngáp: \"Hôm qua em đánh nhau với sandbox của Mara. Nó thắng. Hôm nay hiệp hai. Vướng mắc: cứ ba lần gọi thì một lần trả lỗi 500. Em thêm retry rồi. Giờ nó trả lỗi 500 ba lần.\" Cậu ấy đang uống ly cà phê sữa đá thứ tư. Mới 9 giờ 05.",
+      "guide_vi": "💬 \"500\" = lỗi máy chủ (500 Internal Server Error), lỗi phía server chứ không phải phía mình. Escalate = báo lên cấp/bên có thẩm quyền xử lý. Đừng để thành viên một mình \"đánh nhau\" với hệ thống của khách.",
       "choices": [
         {
-          "text": "Thanks, Jungkook. Let's pair on it right after stand-up, and I'll escalate to the provider this morning. Also, maybe switch to water for a bit? ☕",
+          "text": "Thanks, Jungkook. Let's pair on it right after stand-up, and I'll escalate to Mara's IT this morning. Also, maybe switch to water for a bit? ☕",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Giúp ngay bằng việc cụ thể, chia việc với nhà cung cấp, và quan tâm nhẹ nhàng tới ly cà phê thứ tư. Jungkook cười.",
+          "explain_vi": "Hỗ trợ trực tiếp, đẩy vấn đề lên đúng bên, và quan tâm cả sức khỏe. Ba trong một.",
           "next": "mara"
         },
         {
-          "text": "Could you send me the error logs after stand-up? I'll escalate to their support today, so you're not fighting it alone.",
+          "text": "Could you send me the error logs after stand-up? I'll escalate to their IT today, so you're not fighting it alone.",
           "score": 22,
-          "explain_vi": "Xin đúng thông tin cần thiết và nhận phần leo thang vấn đề. Jungkook không còn phải chiến đấu một mình.",
+          "explain_vi": "Lấy bằng chứng và gánh phần liên hệ với khách. Ổn.",
           "next": "mara"
         },
         {
           "text": "Just try harder. It's only a sandbox.",
           "score": 8,
-          "explain_vi": "\"Cố hơn nữa\" không sửa được lỗi 500 của bên thứ ba. Hãy đề nghị giúp một cách cụ thể.",
-          "better": "Let's pair on it right after stand-up, and I'll escalate to the provider this morning.",
+          "explain_vi": "Lỗi 500 nằm ở server của khách. Cố gắng hơn không sửa được server của người khác.",
+          "better": "Let's pair on it after stand-up, and I'll escalate to Mara's IT this morning.",
           "next": "mara"
         },
         {
           "text": "Four coffees is rookie numbers. I'm on six.",
           "score": 3,
-          "explain_vi": "Thi uống cà phê không phải văn hóa team. Và đồng đội của bạn đang mệt thật. ☕☕☕☕",
+          "explain_vi": "Jungkook nhìn bạn đầy ngưỡng mộ. Đó chính là vấn đề. ☕☕☕",
+          "better": "Let's pair on it after stand-up, and I'll escalate to Mara's IT this morning.",
           "retry": true
         }
       ]
     },
     {
       "id": "mara",
-      "npcLine": "Suddenly the door opens. Mara: \"Sorry, sorry! Quick one! Can we demo the payment flow to my VP on Friday? It's tiny. Two minutes!\" ...Everyone turns to look at you.",
-      "npcLine_vi": "Bỗng cửa mở. Mara: \"Xin lỗi, xin lỗi! Hỏi nhanh thôi! Thứ Sáu mình demo luồng thanh toán cho VP của tôi được không? Nhỏ xíu à. Hai phút thôi!\" ...Mọi người quay sang nhìn bạn.",
-      "guide_vi": "Hold that thought = khoan đã, giữ ý đó lại (để bàn sau). Đang chậm tiến độ thì đừng hứa ngay giữa stand-up. Ghi nhận, rồi hẹn giờ cụ thể để trả lời.",
+      "npcLine": "The door opens. Mara, coat still on: 'Sorry, sorry! Quick one! Can Friday's demo also show the reports screen? My CEO saw a screenshot. It's tiny. Two minutes!' Everyone turns to look at you. V quietly mouths: 'scope creep'.",
+      "npcLine_vi": "Cửa mở. Mara, áo khoác chưa kịp cởi: \"Xin lỗi, xin lỗi! Hỏi nhanh! Buổi demo thứ Sáu cho xem thêm màn hình báo cáo được không? CEO tôi thấy ảnh chụp rồi. Nhỏ xíu à. Hai phút thôi!\" Cả phòng quay sang nhìn bạn. V lặng lẽ nhép miệng: \"scope creep\".",
+      "guide_vi": "Scope creep = phạm vi phình dần vì những yêu cầu \"nhỏ xíu\". Hold that thought = khoan nói tiếp, giữ ý đó lại đã. Không hứa ngay khi chưa xem kế hoạch, nhưng hẹn giờ trả lời cụ thể.",
       "choices": [
         {
-          "text": "Hi Mara! Could you hold that thought for twenty minutes? We're re-planning this morning, and I'd like to give you a real answer, not a guess. Can we talk at 9:30?",
+          "text": "Morning, Mara! Could you hold that thought for twenty minutes? We're re-planning this morning, and I'd like to give you a real answer, not a guess. Can we talk at 9:30?",
           "score": 25,
           "rep": {
             "client": 1
           },
-          "explain_vi": "Lịch sự, không từ chối, không hứa bừa, và hẹn giờ cụ thể. Mara gật đầu và lui ra. Stand-up vẫn ngắn.",
+          "explain_vi": "Lịch sự, không hứa bừa, có giờ hẹn cụ thể. Mara thấy được tôn trọng.",
           "next": "wrap"
         },
         {
           "text": "Good morning, Mara! Possibly, but I need to check our plan first. I'll message you right after stand-up.",
           "score": 20,
-          "explain_vi": "Không hứa bừa và hẹn trả lời. Ổn, chỉ thiếu một giờ hẹn cụ thể.",
+          "explain_vi": "Ổn, có hẹn trả lời. Giờ cụ thể sẽ tốt hơn.",
           "next": "wrap"
         },
         {
           "text": "Sure, Friday is fine!",
           "score": 8,
-          "explain_vi": "Bạn vừa hứa một buổi demo trong khi team đang chậm tiến độ. J-Hope nhắm mắt lại. 😬",
-          "better": "Could you hold that thought for twenty minutes? I'd like to give you a real answer, not a guess.",
+          "explain_vi": "Thêm việc vào một sprint đang chậm. V vừa ghi \"scope creep\" lên bảng. Bằng bút đỏ.",
+          "better": "Could you hold that thought for twenty minutes? We're re-planning this morning, and I'd like to give you a real answer.",
           "next": "wrap"
         },
         {
           "text": "Mara, this is a private meeting. Please knock next time.",
           "score": 3,
-          "explain_vi": "Đúng là nên gõ cửa, nhưng nói vậy với khách hàng thì quá lạnh. Có cách hẹn lại tử tế hơn.",
+          "explain_vi": "Đúng là nên gõ cửa, nhưng nói với khách như vậy thì lạnh quá. 🥶",
+          "better": "Could you hold that thought for twenty minutes? We're re-planning this morning, and I'd like to give you a real answer.",
           "retry": true
         }
       ]
     },
     {
       "id": "wrap",
-      "npcLine": "Mara leaves. J-Hope: \"Okay, last thing. V says if we cut anything, he needs to know today to update his test plan. How do we wrap up?\"",
-      "npcLine_vi": "Mara rời đi. J-Hope: \"Được rồi, việc cuối. V nói nếu mình cắt bớt gì thì cậu ấy cần biết ngay hôm nay để cập nhật kế hoạch test. Mình chốt thế nào đây?\"",
-      "guide_vi": "Kết thúc stand-up khi team chậm tiến độ: hẹn một buổi lên lại kế hoạch ngay, đúng người, có giờ cụ thể.",
+      "npcLine": "Mara leaves, coat still on. J-Hope: 'Okay, last thing. V says if we cut anything, he needs to know today to update the test plan. How do we wrap up?'",
+      "npcLine_vi": "Mara đi ra, vẫn chưa cởi áo khoác. J-Hope: \"Được rồi, việc cuối. V nói nếu cắt gì thì cần biết trong hôm nay để cập nhật kế hoạch test. Mình chốt thế nào?\"",
       "choices": [
         {
-          "text": "Let's do a re-planning session at 9:15: J-Hope, Jungkook and me. V, you'll get the new scope by lunch. Then I'll give Mara her answer.",
+          "text": "Re-planning at 9:15: J-Hope, Jungkook and me. V, you'll get the new scope by lunch. Then I'll give Mara her answer, with reasons.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Hẹn giờ, đúng người, hứa với V một mốc rõ ràng, và nhớ cả lời hẹn với Mara. Mọi thứ đều có chủ.",
+          "explain_vi": "Ai, khi nào, làm gì, và ai nhận kết quả. Một câu chốt hoàn chỉnh.",
           "next": "end"
         },
         {
           "text": "Let's re-plan this morning and share the new scope in the team channel before lunch.",
           "score": 20,
-          "explain_vi": "Rõ ràng, có mốc thời gian. Thêm giờ và người tham gia cụ thể thì càng tốt.",
+          "explain_vi": "Ổn. Nói rõ ai tham gia sẽ tốt hơn.",
           "next": "end"
         },
         {
           "text": "Let's see how it goes and decide on Friday.",
           "score": 8,
-          "explain_vi": "Đến thứ Sáu thì không còn gì để quyết. V cần biết hôm nay.",
-          "better": "Let's do a re-planning session at 9:15. V, you'll get the new scope by lunch.",
+          "explain_vi": "Thứ Sáu là ngày demo. Quyết định lúc đó là quá muộn.",
+          "better": "Re-planning at 9:15: J-Hope, Jungkook and me. V, you'll get the new scope by lunch.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Eleven minutes, one re-plan at 9:15 and a client on hold. ⏱️ J-Hope: \"Hope is my strategy... but today, I'm also bringing a whiteboard marker.\"",
-      "npcLine_vi": "Mười một phút, một buổi lên lại kế hoạch lúc 9:15 và một khách hàng đang chờ. ⏱️ J-Hope: \"Hy vọng là chiến lược của mình... nhưng hôm nay mình mang thêm bút viết bảng.\"",
+      "npcLine": "Eleven minutes, a re-plan at 9:15, and a client on hold, still in her coat. ⏱️ J-Hope: 'Hope is my strategy... but today I'm also bringing a whiteboard marker. Two, actually. One is red.'",
+      "npcLine_vi": "Mười một phút, một buổi lên lại kế hoạch lúc 9:15, và một khách hàng đang chờ, vẫn mặc áo khoác. ⏱️ J-Hope: \"Hy vọng là chiến lược của tôi... nhưng hôm nay tôi mang thêm bút viết bảng. Hai cây, thật ra. Một cây màu đỏ.\"",
       "end": true
     }
   ]

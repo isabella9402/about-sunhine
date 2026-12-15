@@ -4,7 +4,6 @@
   "day": 24,
   "kind": "main",
   "type": "conversation",
-  "channel": "talk",
   "title": "Make the business case for tech debt",
   "title_vi": "Thuyết phục CEO đầu tư trả nợ kỹ thuật",
   "npc": "bank",
@@ -20,89 +19,81 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Sit. ...Copter says you want two sprints to \"clean the code\". I don't pay people to clean. I pay a cleaning company for that. They're very good. Make the business case. Ninety seconds.",
-      "npcLine_vi": "Ngồi đi. ...Copter nói bạn muốn hai sprint để \"dọn code\". Anh không trả lương cho người đi dọn dẹp. Anh trả tiền cho công ty vệ sinh làm việc đó. Họ làm rất tốt. Trình bày lý do kinh doanh đi. Chín mươi giây.",
-      "guide_vi": "Technical debt = nợ kỹ thuật (những lối tắt trong code mà sau này phải \"trả lãi\"). Business case = lý do kinh doanh để đầu tư. Với CEO: đừng nói \"code xấu\", hãy nói chi phí, rủi ro và con số.",
+      "npcLine": "Sit. I have a flight at two. ...Copter says you want two sprints to 'clean the code'. I don't pay people to clean. I pay a cleaning company for that. They're very good. They don't ask for sprints. Make the business case. Ninety seconds.",
+      "npcLine_vi": "Ngồi đi. Hai giờ tôi có chuyến bay. ...Copter nói bạn muốn hai sprint để \"dọn code\". Tôi không trả lương cho người ta đi dọn dẹp. Tôi thuê công ty vệ sinh cho việc đó. Họ làm rất tốt. Họ không đòi sprint. Trình bày lý do kinh doanh đi. Chín mươi giây.",
+      "guide_vi": "Technical debt = nợ kỹ thuật: những lối tắt trong code trước đây, giờ phải \"trả lãi\" bằng thời gian sửa lỗi. Business case = lý do kinh doanh: nói bằng tiền, thời gian và rủi ro, không bằng cảm xúc của developer.",
       "choices": [
         {
-          "text": "It's technical debt, not cleaning. The old export module causes forty percent of our bugs, and it caused this week's outage. Two sprints now save us much more later.",
+          "text": "It's technical debt, not cleaning. The old export module causes forty percent of our bugs, and it caused Monday's outage. Two sprints now cost much less than outages later.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Gọi đúng tên vấn đề, đưa con số và một sự cố mà CEO còn nhớ. Bank đặt bút xuống. Đó là dấu hiệu anh ấy đang nghe.",
+          "explain_vi": "Gọi đúng tên, có con số, nối với sự cố hôm thứ Hai mà Bank còn nhớ rõ. Bank đặt bút chì xuống.",
           "next": "numbers"
         },
         {
           "text": "Think of it as a loan. Every shortcut we took years ago was borrowed time. Now we pay interest: every change in that module takes twice as long.",
           "score": 22,
-          "explain_vi": "So sánh với khoản vay rất dễ hiểu với người làm kinh doanh. Nhưng CEO sẽ hỏi ngay: lãi bao nhiêu, bằng số?",
+          "explain_vi": "So sánh với khoản vay: Bank hiểu ngay, vì Bank vốn nghĩ đó là khoản vay. Khéo léo.",
           "next": "analogy"
         },
         {
-          "text": "The code is really ugly. Developers hate working on it.",
+          "text": "The code is really ugly. Developers hate working on it. It's spaghetti code.",
           "score": 10,
-          "explain_vi": "Đúng, nhưng \"developer ghét\" không phải lý do để CEO chi tiền. Hãy nói về bug, sự cố và thời gian.",
-          "better": "It's technical debt. The old export module causes forty percent of our bugs, and it caused this week's outage.",
+          "explain_vi": "Đúng là code rối, nhưng \"developer ghét nó\" không phải lý do để Bank chi tiền. Hãy nói bằng số.",
+          "better": "The old export module causes forty percent of our bugs, and it caused Monday's outage.",
           "next": "numbers"
         },
         {
           "text": "Because nobody understands it. Not even the person who wrote it. Who was... me.",
           "score": 2,
-          "explain_vi": "Thành thật đến mức đáng sợ. Bank chớp mắt một lần. Hãy đưa ra lý do kinh doanh, không phải lời thú tội.",
+          "explain_vi": "Thành thật đáng khen, nhưng đó không phải lý do kinh doanh. Và giờ Bank biết ai viết nó. 😅",
           "retry": true
         },
         {
           "text": "Ninety seconds? For you, I'd need at least ninety minutes. 😉",
           "score": 0,
-          "explain_vi": "Bạn vừa flirt với CEO, trong phòng CEO, khi Copter đang ngồi ngay ngoài cửa với cuốn lịch. 😳",
+          "explain_vi": "Một câu đùa táo bạo với CEO. Bank nhìn bạn rất lâu... rồi trả lời rất thật. 😳",
           "next": "flirt"
         }
       ]
     },
     {
       "id": "flirt",
-      "npcLine": "...Ninety minutes is a lunch slot. My lunch slots are taken. Permanently. By someone outside with a calendar and a very loud stapler. ...Eighty seconds left.",
-      "npcLine_vi": "...Chín mươi phút là một buổi ăn trưa. Các buổi trưa của anh đã có người đặt. Vĩnh viễn. Bởi một người ngồi ngoài kia với cuốn lịch và cái dập ghim rất ồn. ...Còn tám mươi giây.",
-      "guide_vi": "Bank khép chủ đề lại kiểu rất \"CEO\". Quay lại công việc ngay, bằng con số.",
+      "npcLine": "...Ninety minutes is a lunch slot. My lunch slots are taken. Permanently. By someone outside with a calendar and a very loud stapler. He also takes my cookies. I allow it. ...Eighty seconds left.",
+      "npcLine_vi": "...Chín mươi phút là một buổi ăn trưa. Các buổi ăn trưa của tôi đã có người đặt. Vĩnh viễn. Bởi một người ngồi bên ngoài với cuốn lịch và một cái dập ghim rất ồn. Người đó cũng lấy bánh quy của tôi. Tôi cho phép. ...Còn tám mươi giây.",
       "choices": [
         {
-          "text": "Sorry! It's technical debt: the old export module causes forty percent of our bugs, and it caused this week's outage.",
+          "text": "Sorry! It's technical debt: the old export module causes forty percent of our bugs, and it caused Monday's outage.",
           "score": 20,
-          "rep": {
-            "boss": 1
-          },
-          "explain_vi": "Quay lại đúng trọng tâm với con số. Bank coi như chuyện vừa rồi chưa từng xảy ra. Tai anh ấy hơi đỏ.",
+          "explain_vi": "Quay lại công việc nhanh và đưa ra con số. Bank cũng muốn quên câu vừa rồi. Hoặc không.",
           "next": "numbers"
         },
         {
           "text": "Sorry! The code is just old and messy.",
           "score": 8,
-          "explain_vi": "Đã lạc đề, giờ lại thiếu số liệu. Bank cần lý do kinh doanh.",
-          "better": "It's technical debt: the old export module causes forty percent of our bugs.",
+          "explain_vi": "Vẫn chưa có lý do kinh doanh. Hãy dùng con số.",
+          "better": "Sorry! The old export module causes forty percent of our bugs, and it caused Monday's outage.",
           "next": "numbers"
         }
       ]
     },
     {
       "id": "analogy",
-      "npcLine": "A loan. ...I understand loans. I don't like them. How much interest are we paying? In numbers. Copter is writing this down.",
-      "npcLine_vi": "Một khoản vay. ...Anh hiểu về vay nợ. Anh không thích chúng. Mình đang trả bao nhiêu tiền lãi? Bằng con số. Copter đang ghi lại đấy.",
-      "guide_vi": "\"Tiền lãi\" của nợ kỹ thuật: thời gian làm chậm đi, số bug, số giờ xử lý sự cố. Hãy nói bằng con số có nguồn.",
+      "npcLine": "A loan. ...I understand loans. I don't like them. I paid off my car in cash. How much interest are we paying? In numbers. Copter is writing this down. Copter, are you writing this down? ...He's writing it down.",
+      "npcLine_vi": "Một khoản vay. ...Tôi hiểu khoản vay. Tôi không thích chúng. Tôi trả xe bằng tiền mặt. Chúng ta đang trả bao nhiêu lãi? Bằng con số. Copter đang ghi lại đấy. Copter, cậu có đang ghi không? ...Cậu ấy đang ghi.",
       "choices": [
         {
           "text": "About one developer-day a week. Changes in that module take twice as long, and 52 of our last 130 bugs came from it. That's the interest.",
           "score": 25,
-          "rep": {
-            "boss": 2
-          },
-          "explain_vi": "Biến phép so sánh thành con số cụ thể: thời gian và số bug. Copter gạch chân hai lần.",
+          "explain_vi": "Biến \"tiền lãi\" thành con số cụ thể: thời gian và số bug. Bank thích nhất là chữ \"interest\".",
           "next": "roi"
         },
         {
           "text": "A lot. Honestly, a lot of interest.",
           "score": 10,
-          "explain_vi": "\"Rất nhiều\" không phải con số. Bank vừa hỏi \"bằng con số\".",
+          "explain_vi": "\"Nhiều\" không phải là con số. Bank vừa yêu cầu con số.",
           "better": "About one developer-day a week, and 52 of our last 130 bugs came from that module.",
           "next": "roi"
         }
@@ -110,116 +101,106 @@
     },
     {
       "id": "numbers",
-      "npcLine": "Forty percent. Hm. Where does that number come from? Last time someone gave me a number, it came from \"a feeling\". The feeling was wrong.",
-      "npcLine_vi": "Bốn mươi phần trăm. Hừm. Con số đó ở đâu ra? Lần trước có người đưa anh một con số, nó đến từ \"cảm giác\". Cảm giác đó sai.",
-      "guide_vi": "Con số trước CEO luôn phải có nguồn: lấy từ đâu, ai kiểm tra lại.",
+      "npcLine": "Forty percent. Hm. Where does that number come from? Last time someone gave me a number, it came from 'a feeling'. The feeling was wrong. The feeling cost me a server.",
+      "npcLine_vi": "Bốn mươi phần trăm. Hừm. Con số đó ở đâu ra? Lần trước có người đưa tôi một con số, nó đến từ \"cảm giác\". Cảm giác đó sai. Cảm giác đó tốn của tôi một cái máy chủ.",
+      "guide_vi": "Khi bị hỏi nguồn số liệu: nêu rõ nguồn, phương pháp, và ai đã kiểm tra lại. Đừng ngại nói \"khoảng\" nếu số liệu chưa chính xác tuyệt đối.",
       "choices": [
         {
-          "text": "From Jira. I tagged every bug from the last six months: 52 of 130 were in the export module. V double-checked the tags.",
+          "text": "From Jira. I tagged every bug from the last six months: 52 of 130 were in the export module. V double-checked the tags this morning.",
           "score": 25,
-          "rep": {
-            "boss": 2
-          },
-          "explain_vi": "Nguồn rõ ràng, có phạm vi thời gian, có người kiểm tra chéo. Không còn chỗ cho \"cảm giác\".",
+          "explain_vi": "Nguồn rõ ràng, phương pháp rõ ràng, có người kiểm tra chéo. Bank gật đầu. Một lần.",
           "next": "roi"
         },
         {
           "text": "It's roughly what the team thinks.",
           "score": 10,
-          "explain_vi": "\"Team nghĩ vậy\" vẫn là cảm giác, chỉ là của nhiều người. Hãy dẫn nguồn dữ liệu.",
+          "explain_vi": "Đó chính là \"cảm giác\". Hãy dẫn nguồn dữ liệu.",
           "better": "From Jira. I tagged every bug from the last six months: 52 of 130 were in the export module.",
           "next": "roi"
         },
         {
           "text": "From a feeling. But a strong one.",
           "score": 2,
-          "explain_vi": "Bank vừa kể câu chuyện về cảm giác sai. Bạn vừa trở thành phần hai của câu chuyện đó.",
+          "explain_vi": "Bank vừa kể về cái máy chủ. Bạn vừa làm lại y hệt. 😐",
           "retry": true
         }
       ]
     },
     {
       "id": "roi",
-      "npcLine": "...Fine. Now the real question. Two sprints is a lot of money. What's the return on investment? And don't say \"happier developers\". I can buy happiness. It's called a cookie.",
-      "npcLine_vi": "...Được. Giờ đến câu hỏi thật. Hai sprint là rất nhiều tiền. Lợi tức đầu tư là gì? Và đừng nói \"developer vui hơn\". Niềm vui thì anh mua được. Nó tên là bánh quy.",
-      "guide_vi": "Return on investment (ROI) = lợi tức đầu tư: bỏ ra bao nhiêu, thu về gì, bao lâu thì hòa vốn.",
+      "npcLine": "...Fine. Now the real question. Two sprints is a lot of salary. What's the return on investment? And don't say 'happier developers'. I can buy happiness. It's called a cookie. I buy them in bulk.",
+      "npcLine_vi": "...Được. Giờ đến câu hỏi thật sự. Hai sprint là rất nhiều tiền lương. Lợi tức đầu tư là gì? Và đừng nói \"developer vui hơn\". Hạnh phúc thì tôi mua được. Nó tên là bánh quy. Tôi mua sỉ.",
+      "guide_vi": "Return on investment (ROI) = lợi tức đầu tư: bỏ ra bao nhiêu, thu về bao nhiêu, sau bao lâu thì hoàn vốn.",
       "choices": [
         {
-          "text": "After the work, new report features should take half the time, and we expect around twenty fewer bugs per quarter. We'd earn the two sprints back in about four months.",
+          "text": "After the work, new report features should take half the time, and we expect about twenty fewer bugs per quarter. We'd earn the two sprints back in about four months.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Có lợi ích đo được và thời gian hòa vốn. Đó chính là ngôn ngữ của CEO.",
+          "explain_vi": "Lợi ích đo được và thời gian hoàn vốn cụ thể. Đúng ngôn ngữ của CEO.",
           "next": "twist"
         },
         {
           "text": "The code will be much cleaner and more modern.",
           "score": 10,
-          "explain_vi": "\"Sạch hơn, hiện đại hơn\" không trả lời câu hỏi \"thu về gì\". Hãy nói thời gian, số bug, thời gian hòa vốn.",
-          "better": "New report features should take half the time, and we'd earn the two sprints back in about four months.",
+          "explain_vi": "\"Sạch hơn\" không phải là lợi tức. Bank cần tiền và thời gian.",
+          "better": "New features should take half the time, with twenty fewer bugs per quarter. We'd earn it back in about four months.",
           "next": "twist"
         },
         {
           "text": "Happier developers. ...Sorry. Can I have a cookie?",
           "score": 2,
-          "explain_vi": "Bạn nói đúng câu bị cấm. Rồi xin bánh. Bank nhìn bạn lâu ba giây. Kỷ lục. 🍪",
+          "explain_vi": "Bank vừa nói đừng nói câu đó. Và chưa, bạn chưa được ăn bánh. 🍪",
           "retry": true
         }
       ]
     },
     {
       "id": "twist",
-      "npcLine": "...Four months. Reasonable. Problem: Mara wants Scheduled Reports v2 next month. I can't stop all features for two sprints. The client pays the salaries. Including mine. Which is mostly cookies.",
-      "npcLine_vi": "...Bốn tháng. Hợp lý. Vấn đề là: Mara muốn Scheduled Reports bản 2 vào tháng sau. Anh không thể dừng mọi tính năng trong hai sprint. Khách hàng trả lương. Kể cả lương của anh. Mà phần lớn là bánh quy.",
-      "guide_vi": "Quick win = thắng lợi nhanh, kết quả thấy được sớm. Khi không thể dừng mọi thứ: đề xuất làm từng phần song song, bắt đầu bằng một quick win để chứng minh hiệu quả.",
+      "npcLine": "...Four months. Reasonable. Problem: Copter just slid me a note. Mara wants Scheduled Reports v2 next month. I can't stop all features for two sprints. The client pays the salaries. Including mine. Which is mostly cookies.",
+      "npcLine_vi": "...Bốn tháng. Hợp lý. Vấn đề: Copter vừa đưa tôi một mẩu giấy. Mara muốn Scheduled Reports v2 vào tháng sau. Tôi không thể dừng mọi tính năng trong hai sprint. Khách hàng trả lương. Kể cả lương của tôi. Mà chủ yếu là bánh quy.",
+      "guide_vi": "Quick win = thắng lợi nhanh, việc nhỏ cho kết quả thấy ngay. Khi không được \"tất cả hoặc không gì\", hãy đề xuất làm dần: một phần mỗi sprint, bắt đầu bằng quick win. 💬 \"Low-hanging fruit\" = quả thấp dễ hái, việc dễ làm trước.",
       "choices": [
         {
-          "text": "Let's not stop. We spend twenty percent of each sprint on the debt, starting with a quick win: the export retry bug. Mara keeps her features, and you see results in two weeks.",
+          "text": "Then let's not stop. We spend twenty percent of each sprint on the debt, starting with a quick win: the export retry bug. Mara keeps her features, and you see results in two weeks.",
           "score": 25,
           "rep": {
-            "boss": 2,
-            "client": 1
+            "boss": 2
           },
-          "explain_vi": "Không chọn một trong hai mà làm cả hai: chia 20% mỗi sprint, bắt đầu bằng một quick win thấy được trong hai tuần.",
+          "explain_vi": "Thỏa hiệp thông minh: không dừng tính năng, trả nợ dần, và có kết quả sớm để chứng minh. Bank cầm bút chì lên. Để ký.",
           "next": "end"
         },
         {
           "text": "Could we ask Mara? If v2 moves two weeks later, the debt work makes v2 faster and safer. She might prefer that.",
           "score": 20,
-          "explain_vi": "Hỏi ý khách hàng là hợp lý, nhưng đề nghị khách chờ thường khó. Có phương án nào không cần dời lịch không?",
+          "explain_vi": "Hỏi khách hàng là hợp lý, nhưng cần có phương án dự phòng nếu khách nói không.",
           "next": "mara"
         },
         {
           "text": "Then we'll work weekends and do both.",
           "score": 8,
-          "rep": {
-            "team": -1
-          },
-          "explain_vi": "Làm cuối tuần để trả nợ kỹ thuật là tạo thêm một loại nợ khác: team kiệt sức.",
-          "better": "Let's spend twenty percent of each sprint on the debt, starting with a quick win.",
+          "explain_vi": "Làm cuối tuần để trả nợ kỹ thuật là tạo thêm một loại nợ khác: kiệt sức.",
+          "better": "We spend twenty percent of each sprint on the debt, starting with a quick win. Mara keeps her features.",
           "next": "end"
         }
       ]
     },
     {
       "id": "mara",
-      "npcLine": "Ask the client to wait. Bold. ...She'll say no. Politely, with bullet points. Is there a plan B?",
-      "npcLine_vi": "Bảo khách hàng chờ. Táo bạo đấy. ...Cô ấy sẽ nói không. Một cách lịch sự, kèm gạch đầu dòng. Có phương án B không?",
+      "npcLine": "Ask the client to wait. Bold. ...She'll say no. Politely, with bullet points. Twelve of them. Is there a plan B?",
+      "npcLine_vi": "Bảo khách hàng chờ. Táo bạo đấy. ...Cô ấy sẽ nói không. Một cách lịch sự, với các gạch đầu dòng. Mười hai cái. Có phương án B không?",
       "choices": [
         {
           "text": "Plan B: we keep v2 on schedule and spend twenty percent of each sprint on the debt, starting with a quick win, the export retry bug.",
           "score": 25,
-          "rep": {
-            "boss": 2
-          },
-          "explain_vi": "Phương án B giữ lịch cho khách và vẫn trả nợ dần, bắt đầu bằng một quick win.",
+          "explain_vi": "Có ngay phương án B rõ ràng. Bank thích người luôn có phương án B.",
           "next": "end"
         },
         {
           "text": "Plan B is to hope she says yes.",
           "score": 8,
-          "explain_vi": "Hy vọng là chiến lược của J-Hope, không phải của bạn. Hãy đưa phương án cụ thể.",
+          "explain_vi": "Hy vọng là chiến lược của J-Hope, không phải của Bank.",
           "better": "Plan B: we keep v2 on schedule and spend twenty percent of each sprint on the debt.",
           "next": "end"
         }
@@ -227,9 +208,8 @@
     },
     {
       "id": "end",
-      "npcLine": "Twenty percent. A quick win in two weeks. Numbers, not feelings. ...Approved. Write it up as an RFC for J-Hope. And take a cookie. The jar is... Copter, where is the jar? ...Copter, from outside: \"Third drawer. You moved it yourself. At 7:42.\"",
-      "npcLine_vi": "Hai mươi phần trăm. Một quick win trong hai tuần. Số liệu, không phải cảm xúc. ...Duyệt. Viết thành RFC gửi J-Hope. Và lấy một cái bánh. Hũ bánh ở... Copter, hũ bánh đâu? ...Copter nói vọng vào: \"Ngăn kéo thứ ba. Anh tự dời nó. Lúc 7 giờ 42.\"",
-      "guide_vi": "Thuyết phục lãnh đạo đầu tư vào nợ kỹ thuật: gọi đúng tên → con số có nguồn → lợi tức đầu tư → phương án không làm dừng công việc.",
+      "npcLine": "Twenty percent. A quick win in two weeks. Numbers, not feelings. ...Approved. Write it up as an RFC for J-Hope. And take a cookie. The jar is... Copter, where is the jar? ...Copter, from outside: 'Third drawer. You moved it yourself. At 7:42.'",
+      "npcLine_vi": "Hai mươi phần trăm. Một thắng lợi nhanh trong hai tuần. Số liệu, không phải cảm giác. ...Duyệt. Viết thành một bản RFC gửi J-Hope. Và lấy một cái bánh. Cái hũ ở... Copter, cái hũ đâu rồi? ...Copter nói vọng vào: \"Ngăn kéo thứ ba. Chính anh tự dời nó. Lúc 7 giờ 42.\"",
       "end": true
     }
   ]

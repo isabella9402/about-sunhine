@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Write release notes for users",
-  "title_vi": "Viết release notes cho người dùng",
+  "title": "Release notes that users can actually read",
+  "title_vi": "Release notes mà người dùng đọc hiểu được",
   "npc": "v",
   "location": "open_space",
   "requires": [
@@ -17,157 +17,167 @@
     "end-user",
     "known-issue",
     "changelog",
-    "jargon"
+    "jargon",
+    "bug-fixes-and-improvements"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hiii 👀 release is GO 🚀 can you write the release notes for version 3.0? they're for end users, so start with the big new feature. btw Kevin (the bug) says hi. Kevin is a known issue now. he's famous 🐛✨",
-      "npcLine_vi": "chào 👀 release được GO rồi 🚀 bạn viết release notes cho phiên bản 3.0 được không? dành cho người dùng cuối, nên bắt đầu bằng tính năng mới lớn nhất nhé. à Kevin (con bug) gửi lời chào. giờ Kevin là known issue rồi. nổi tiếng luôn 🐛✨",
-      "guide_vi": "Release notes cho end user (người dùng cuối): ngôn ngữ đơn giản, nói lợi ích, không dùng thuật ngữ kỹ thuật.",
+      "npcLine": "release notes time 📝 for END users, not devs. last time someone wrote \"refactored PDFService to use streams\" and a user emailed to ask if we sell fish 🐟",
+      "npcLine_vi": "đến giờ viết release notes 📝 cho NGƯỜI DÙNG CUỐI, không phải dev. lần trước có người viết \"refactor PDFService để dùng streams\" và một người dùng email hỏi bên mình có bán cá không 🐟",
+      "guide_vi": "End user = người dùng cuối. Jargon = thuật ngữ chuyên môn mà người ngoài không hiểu. Release notes cho người dùng: nói họ làm được gì mới, bằng ngôn ngữ đời thường.",
       "choices": [
         {
-          "text": "🚀 Version 3.0 is here! New: you can now export your reports to PDF, including charts. Fixed: the checkout button no longer creates duplicate orders.",
+          "text": "On it! Draft: \"Version 3.0: you can now export any report to PDF, with Vietnamese names. The company logo now appears on every page.\"",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Hoàn hảo: bắt đầu bằng tính năng lớn, nói bằng ngôn ngữ người dùng, có phần sửa lỗi.",
-          "next": "known"
+          "explain_vi": "Nói điều người dùng làm được, không có thuật ngữ. Kế toán nào đọc cũng hiểu.",
+          "next": "number"
         },
         {
-          "text": "v3.0: added PdfExportService, refactored ReportController, fixed race condition in CheckoutHandler.",
-          "score": 10,
-          "explain_vi": "Đây là changelog cho developer, không phải release notes cho người dùng. Người dùng không biết PdfExportService là gì.",
-          "better": "Version 3.0 is here! New: you can now export your reports to PDF.",
-          "next": "jargon"
+          "text": "Sure! Who reads them most, accountants or admins? I'll avoid jargon either way.",
+          "score": 22,
+          "explain_vi": "Hỏi người đọc là ai trước khi viết: cách viết của người chuyên nghiệp.",
+          "next": "who"
         },
         {
-          "text": "New stuff. Some bugs fixed. Enjoy!",
-          "score": 5,
-          "explain_vi": "Quá mơ hồ, người dùng không biết có gì mới.",
-          "better": "Version 3.0 is here! New: you can now export your reports to PDF, including charts.",
+          "text": "Bug fixes and improvements.",
+          "score": 8,
+          "explain_vi": "Câu release notes nổi tiếng nhất thế giới. Và vô dụng nhất. Người dùng không biết có gì mới.",
+          "better": "Version 3.0: you can now export any report to PDF, with Vietnamese names.",
+          "next": "bfi"
+        },
+        {
+          "text": "Refactored PDFService, fixed off-by-one in paginator, bumped dependencies.",
+          "score": 2,
+          "explain_vi": "Toàn thuật ngữ. Người dùng sẽ lại email hỏi bên mình bán cá hay bán gì. 🐟",
+          "better": "Version 3.0: you can now export any report to PDF, with Vietnamese names.",
           "retry": true
         }
       ]
     },
     {
-      "id": "jargon",
-      "npcLine": "hmm 🤔 who is PdfExportService? is he a new employee? does he need a laptop? end users don't know these words. that's jargon. can you say it like a human? 🙏",
-      "npcLine_vi": "hmm 🤔 PdfExportService là ai? nhân viên mới à? có cần cấp laptop không? người dùng cuối không biết mấy từ này đâu. đó là thuật ngữ chuyên môn. bạn nói như người bình thường được không? 🙏",
-      "guide_vi": "Jargon = thuật ngữ chuyên môn mà người ngoài ngành không hiểu. Viết lại theo lợi ích của người dùng.",
+      "id": "bfi",
+      "npcLine": "\"bug fixes and improvements\" 😑 the most famous release note in the world. also the most useless. what actually changed for users?",
+      "npcLine_vi": "\"sửa lỗi và cải tiến\" 😑 câu release notes nổi tiếng nhất thế giới. cũng vô dụng nhất. thực tế người dùng có gì thay đổi?",
+      "guide_vi": "💬 \"Bug fixes and improvements\" = câu release notes sáo rỗng mà app nào cũng dùng. Hãy viết cụ thể.",
       "choices": [
         {
-          "text": "you're right, sorry! 🚀 Version 3.0 is here! New: you can now export your reports to PDF, including charts. Fixed: the checkout button no longer creates duplicate orders.",
+          "text": "Fair 😅 \"Version 3.0: you can now export any report to PDF, with Vietnamese names. Your logo appears on every page.\"",
+          "score": 22,
+          "explain_vi": "Lần này cụ thể, dễ hiểu.",
+          "next": "number"
+        },
+        {
+          "text": "Many improvements.",
+          "score": 3,
+          "explain_vi": "Vẫn mơ hồ y như cũ. Cái gì được cải tiến?",
+          "better": "Version 3.0: you can now export any report to PDF, with Vietnamese names.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "npcLine": "accountants, mostly. they love numbers and hate surprises. like me with Kevin 🐛",
+      "npcLine_vi": "chủ yếu là kế toán. họ thích con số và ghét bất ngờ. giống mình với Kevin 🐛",
+      "choices": [
+        {
+          "text": "Then: \"Version 3.0: you can now export any report to PDF in three seconds, with Vietnamese names and your logo on every page.\"",
+          "score": 22,
+          "explain_vi": "Có con số (ba giây) cho kế toán, không thuật ngữ.",
+          "next": "number"
+        },
+        {
+          "text": "\"The PDF module is now production-ready.\"",
+          "score": 8,
+          "explain_vi": "\"Module\" và \"production-ready\" là thuật ngữ của dev, không phải của kế toán.",
+          "better": "Version 3.0: you can now export any report to PDF, with Vietnamese names.",
+          "next": "number"
+        }
+      ]
+    },
+    {
+      "id": "number",
+      "npcLine": "nice, no jargon ✅ quick check: is it \"v3.0\" or \"3.0.0\"? the app says 3.0.0, the website says v3, and my brain says Kevin",
+      "npcLine_vi": "hay, không thuật ngữ ✅ kiểm tra nhanh: là \"v3.0\" hay \"3.0.0\"? app ghi 3.0.0, website ghi v3, còn não mình thì ghi Kevin",
+      "guide_vi": "Version = phiên bản. Dùng một cách viết thống nhất cho người dùng. Số chi tiết (3.0.0) để trong changelog cho dev.",
+      "choices": [
+        {
+          "text": "Let's use \"Version 3.0\" everywhere for users. The full number, 3.0.0, can stay in the developer changelog.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Viết lại rất tốt: không còn thuật ngữ, chỉ còn điều người dùng quan tâm.",
+          "explain_vi": "Thống nhất cho người dùng, chi tiết cho dev. Giải quyết gọn gàng.",
           "next": "known"
         },
         {
-          "text": "users should learn our class names. it's good for them.",
-          "score": 2,
-          "explain_vi": "Người dùng không cần (và không muốn) biết code của bạn. 😅",
-          "better": "Version 3.0 is here! New: you can now export your reports to PDF.",
-          "retry": true
+          "text": "Whatever looks nicer.",
+          "score": 8,
+          "explain_vi": "Không thống nhất sẽ khiến người dùng bối rối: \"v3 với 3.0.0 có khác nhau không?\"",
+          "better": "Let's use \"Version 3.0\" everywhere for users, and 3.0.0 in the developer changelog.",
+          "next": "known"
         }
       ]
     },
     {
       "id": "known",
-      "npcLine": "perfect 💜 now the known issues section. how do we explain Kevin to users without scaring them?",
-      "npcLine_vi": "hoàn hảo 💜 giờ đến phần known issues (lỗi đã biết). làm sao giải thích Kevin cho người dùng mà không làm họ sợ?",
-      "guide_vi": "Known issue: mô tả triệu chứng người dùng thấy, cách xử lý tạm, trấn an về dữ liệu, và khi nào có bản sửa.",
+      "npcLine": "done ✅ one more thing: we have a known issue. very big reports (100+ pages) take about a minute to export. do we mention it?",
+      "npcLine_vi": "xong ✅ còn một chuyện: chúng ta có một lỗi đã biết. báo cáo rất lớn (hơn 100 trang) mất khoảng một phút để xuất. có nên nhắc tới không?",
+      "guide_vi": "Known issue = lỗi đã biết, chưa sửa. Nói trước giúp người dùng tin tưởng và giảm câu hỏi gửi đến bộ phận hỗ trợ.",
       "choices": [
         {
-          "text": "Known issue: the \"Remember me\" checkbox doesn't work right now, so you may need to enter your password again. Your data is safe, and a fix is coming tomorrow.",
+          "text": "Yes, let's be honest: \"Known issue: very large reports may take up to a minute to export. We're working on it.\"",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Rõ ràng, trung thực, trấn an người dùng, và có thời hạn sửa.",
-          "next": "title"
+          "explain_vi": "Thành thật, ngắn gọn, không làm người dùng hoảng. Đội hỗ trợ sẽ cảm ơn bạn.",
+          "next": "twist"
         },
         {
-          "text": "Known issue: authentication session persistence regression in LoginForm.",
-          "score": 10,
-          "explain_vi": "Lại là thuật ngữ kỹ thuật. Người dùng chỉ cần biết họ thấy gì và phải làm gì.",
-          "better": "Known issue: the \"Remember me\" checkbox doesn't work right now. Your data is safe.",
-          "next": "title"
-        },
-        {
-          "text": "Known issue: Kevin. Good luck.",
-          "score": 4,
-          "explain_vi": "Người dùng không biết Kevin là ai 😄 Hãy mô tả vấn đề.",
-          "better": "Known issue: the \"Remember me\" checkbox doesn't work right now.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "title",
-      "npcLine": "love it 💜 one more thing: marketing wants a short subject for the email to users. max 8 words. no pressure. (lots of pressure) 😬",
-      "npcLine_vi": "tuyệt 💜 thêm một việc: bên marketing muốn một tiêu đề ngắn cho email gửi người dùng. tối đa 8 từ. không áp lực đâu. (áp lực lắm) 😬",
-      "guide_vi": "Tiêu đề tốt: ngắn, bắt đầu bằng lợi ích cho người dùng.",
-      "choices": [
-        {
-          "text": "how about: \"New in 3.0: export your reports to PDF\". it's short, and it starts with the benefit for users.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Ngắn, rõ, nói lợi ích. Kèm lý do ngắn gọn để V hiểu lựa chọn của bạn.",
-          "next": "changelog"
-        },
-        {
-          "text": "\"Version 3.0 Release Announcement\"",
-          "score": 12,
-          "explain_vi": "Đúng nhưng nhàm chán: người dùng không biết họ được lợi gì.",
-          "better": "\"New in 3.0: export your reports to PDF\"",
-          "next": "changelog"
-        },
-        {
-          "text": "\"PLEASE READ THIS EMAIL, IT'S IMPORTANT\"",
+          "text": "Better not. Nobody will notice.",
           "score": 3,
-          "explain_vi": "Viết hoa toàn bộ giống như hét lên, và còn dài quá 8 từ.",
-          "better": "\"New in 3.0: export your reports to PDF\"",
+          "explain_vi": "Người có báo cáo 100 trang sẽ để ý, và sẽ gọi hỗ trợ. Nói trước tốt hơn.",
+          "better": "Yes: \"Known issue: very large reports may take up to a minute to export.\"",
           "retry": true
         }
       ]
     },
     {
-      "id": "changelog",
-      "npcLine": "marketing says 👍 last question, from jungkook: should the changelog have the same text as the release notes? 🤷",
-      "npcLine_vi": "marketing đồng ý 👍 câu cuối, từ jungkook: changelog có nên viết giống hệt release notes không? 🤷",
-      "guide_vi": "Changelog = danh sách thay đổi kỹ thuật cho developer. Release notes = cho người dùng. Hai đối tượng khác nhau.",
+      "id": "twist",
+      "npcLine": "love it. BUT 😱 product just said the in-app \"What's new\" box fits only 120 characters. the full text goes in the changelog on the website. can you shrink it?",
+      "npcLine_vi": "thích lắm. NHƯNG 😱 bên product vừa nói ô \"Có gì mới\" trong app chỉ chứa được 120 ký tự. bản đầy đủ sẽ để trong changelog trên website. bạn rút gọn được không?",
+      "guide_vi": "Bất ngờ: giới hạn độ dài. Chọn điều quan trọng nhất, và dẫn người dùng đến bản đầy đủ (changelog = nhật ký thay đổi).",
       "choices": [
         {
-          "text": "no, they're for different people. the release notes are for users, so they're simple and short. the changelog is for developers, so it can list every technical change.",
+          "text": "\"New in 3.0: export your reports to PDF! Full changelog on our website.\"",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Giải thích rõ sự khác nhau dựa trên người đọc. Chuẩn!",
+          "explain_vi": "Khoảng 70 ký tự, giữ điều quan trọng nhất và dẫn đến bản đầy đủ.",
           "next": "end"
         },
         {
-          "text": "yes, just copy and paste it.",
-          "score": 10,
-          "explain_vi": "Developer cần chi tiết kỹ thuật mà release notes không có.",
-          "better": "no, the release notes are for users, and the changelog is for developers.",
+          "text": "Can't we make the box bigger?",
+          "score": 8,
+          "explain_vi": "Có thể, nhưng không phải hôm nay. Hãy làm việc với giới hạn đang có.",
+          "better": "\"New in 3.0: export your reports to PDF! Full changelog on our website.\"",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "beautiful 😭 clear, honest, no jargon, no scary words. i'll put the technical list in the changelog for the devs and your notes on the website. Kevin wants your autograph btw 🐛✍️",
-      "npcLine_vi": "đẹp quá 😭 rõ ràng, trung thực, không thuật ngữ, không từ đáng sợ. mình sẽ để danh sách kỹ thuật vào changelog cho dev và release notes của bạn lên website. à Kevin muốn xin chữ ký của bạn 🐛✍️",
-      "guide_vi": "Viết cho đúng người đọc: người dùng cần lợi ích và hướng dẫn, developer cần chi tiết kỹ thuật.",
+      "npcLine": "posted 🚀 first user reply, 30 seconds later: \"finally!! can it export to Excel?\" ...welcome to product life. Kevin 🐛 says congrats",
+      "npcLine_vi": "đăng rồi 🚀 phản hồi đầu tiên của người dùng, 30 giây sau: \"cuối cùng cũng có!! xuất ra Excel được không?\" ...chào mừng đến với đời làm sản phẩm. Kevin 🐛 gửi lời chúc mừng",
+      "guide_vi": "Release notes tốt: viết cho người dùng cuối, không thuật ngữ, thống nhất số phiên bản, thành thật về lỗi đã biết, và ngắn khi cần ngắn.",
       "end": true
     }
   ]

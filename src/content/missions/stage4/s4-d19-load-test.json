@@ -4,8 +4,8 @@
   "day": 19,
   "kind": "main",
   "type": "conversation",
-  "title": "Discuss load test results",
-  "title_vi": "Thảo luận kết quả kiểm thử tải",
+  "title": "Read the load test results",
+  "title_vi": "Đọc kết quả kiểm thử tải",
   "npc": "tomas",
   "location": "open_space",
   "requires": [
@@ -16,180 +16,182 @@
     "concurrent",
     "peak-time",
     "scale-up",
-    "throughput"
+    "throughput",
+    "connection-pool"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Good morning! I broke three things before coffee. The fourth thing was your feature. 😄 I ran a load test. Up to 1,000 concurrent users, it's fast. At 5,000, reports take 30 seconds and some requests time out. What do you make of that?",
-      "npcLine_vi": "Chào buổi sáng! Tôi làm hỏng ba thứ trước khi uống cà phê. Thứ tư là tính năng của bạn. 😄 Tôi đã chạy kiểm thử tải. Đến 1.000 người dùng đồng thời thì nhanh. Ở mức 5.000, báo cáo mất 30 giây và một số request bị quá thời gian. Bạn thấy sao?",
-      "guide_vi": "Load test = kiểm thử tải (giả lập nhiều người dùng cùng lúc). Concurrent users = người dùng đồng thời. Tóm tắt kết quả: ngưỡng nào ổn, ngưỡng nào hỏng, rồi hỏi về thực tế sử dụng.",
+      "npcLine": "Good morning! I broke three things before coffee. The fourth thing was your feature. 😄 Load test results: up to 1,000 concurrent users, it's fast. At 5,000, reports take 30 seconds, and one request in ten times out.",
+      "npcLine_vi": "Chào buổi sáng! Mình làm hỏng ba thứ trước khi kịp uống cà phê. Thứ tư là tính năng của bạn. 😄 Kết quả load test: tới 1.000 người dùng đồng thời thì nhanh. Ở mức 5.000, báo cáo mất 30 giây, và cứ mười request thì một cái bị timeout.",
+      "guide_vi": "\"Load test\" = kiểm thử tải, giả lập nhiều người dùng cùng lúc. \"Concurrent\" = đồng thời. Trước khi sửa, hỏi: con số này có xảy ra thật không, và chỗ nào hỏng trước.",
       "choices": [
         {
-          "text": "So it works well up to 1,000 concurrent users, but at 5,000 it gets slow and some requests time out. How many users do we expect on Monday mornings?",
+          "text": "Thanks, Tomás! How many users do we really expect at peak time? That tells us if 5,000 is a real problem.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Tóm tắt chính xác cả phần tốt lẫn phần xấu, rồi hỏi đúng câu cần hỏi: thực tế có bao nhiêu người dùng?",
+          "explain_vi": "Hỏi đúng câu để biết vấn đề có thật không: tải thực tế lúc cao điểm.",
           "next": "peak"
         },
         {
-          "text": "So it's fine. Most of the time.",
-          "score": 8,
-          "explain_vi": "Bỏ qua phần dữ liệu xấu không làm nó biến mất. Tomás nhìn bạn với nụ cười buồn.",
-          "better": "It works well up to 1,000 users, but at 5,000 it gets slow and some requests time out.",
-          "next": "notfine"
+          "text": "Interesting. Where does it slow down? Can I see the graphs for CPU, memory and the database?",
+          "score": 22,
+          "explain_vi": "Muốn xem dữ liệu chi tiết để tìm chỗ nghẽn. Tốt.",
+          "next": "graphs"
         },
         {
-          "text": "Can you test with fewer users, so the results look better?",
-          "score": 2,
-          "explain_vi": "Sửa bài test cho đẹp số liệu là tự lừa mình. Tomás đau lòng hơn cả lúc làm hỏng máy in.",
-          "better": "It works well up to 1,000 users, but at 5,000 some requests time out.",
-          "retry": true
+          "text": "It works most of the time, so it's fine.",
+          "score": 8,
+          "explain_vi": "\"Hầu hết thời gian\" không phải một tính năng. 10% request lỗi là rất nhiều người dùng.",
+          "better": "Thanks, Tomás! How many users do we really expect at peak time? That tells us if 5,000 is a real problem.",
+          "next": "notfine"
         }
       ]
     },
     {
       "id": "notfine",
       "npcLine": "Most of the time is not a feature. 😄 Look again: at 5,000 users, one request in ten fails. What happens to those users?",
-      "npcLine_vi": "\"Phần lớn thời gian\" không phải là một tính năng. 😄 Nhìn lại đi: ở mức 5.000 người dùng, cứ mười request thì hỏng một. Những người dùng đó sẽ gặp gì?",
+      "npcLine_vi": "\"Hầu hết thời gian\" không phải là tính năng. 😄 Nhìn lại đi: ở mức 5.000 người dùng, cứ mười request thì một cái lỗi. Những người dùng đó sẽ ra sao?",
+      "guide_vi": "Nghĩ về người dùng thật bị ảnh hưởng, rồi hỏi về tải thực tế.",
       "choices": [
         {
-          "text": "They see an error, or the report never loads. So it's not fine. How many users do we expect at peak time?",
+          "text": "They see an error and get no report. That's 500 angry managers. Okay, how many users do we expect at peak time?",
           "score": 25,
-          "explain_vi": "Nhìn từ phía người dùng, tự sửa lại nhận định, rồi hỏi đúng câu quan trọng: giờ cao điểm có bao nhiêu người?",
+          "explain_vi": "Hiểu ra hậu quả bằng con số cụ thể và quay lại câu hỏi quan trọng.",
           "next": "peak"
         },
         {
-          "text": "They try again later, I guess.",
-          "score": 10,
-          "explain_vi": "Người dùng gặp lỗi thường không thử lại, họ gọi cho Mara. Hãy hỏi xem giờ cao điểm có bao nhiêu người dùng.",
-          "better": "They see an error. So it's not fine. How many users do we expect at peak time?",
-          "next": "peak"
-        }
-      ]
-    },
-    {
-      "id": "peak",
-      "npcLine": "Great question! Monday at 8 a.m. is peak time. Last Monday we had 4,000 users. And Mara's company is opening a new office next month. So we're very close to the limit. What's the plan? Please don't say 'pray'. I tried that on my last project.",
-      "npcLine_vi": "Câu hỏi hay! 8 giờ sáng thứ Hai là giờ cao điểm. Thứ Hai tuần trước có 4.000 người dùng. Mà tháng sau công ty Mara còn mở thêm văn phòng mới. Vậy là chúng ta rất gần giới hạn rồi. Kế hoạch là gì? Làm ơn đừng nói \"cầu nguyện\". Tôi đã thử ở dự án trước rồi.",
-      "guide_vi": "Peak time = giờ cao điểm. Scale up = tăng tài nguyên máy chủ. Kế hoạch tốt: giải pháp ngắn hạn + giải pháp dài hạn + test lại để kiểm chứng.",
-      "choices": [
-        {
-          "text": "Short term, Daniel can scale up the servers before Monday. Long term, I'll put the scheduled reports in a queue, so they don't all run at 8 a.m. Then we test again.",
-          "score": 25,
-          "rep": {
-            "team": 2,
-            "boss": 1
-          },
-          "explain_vi": "Ngắn hạn, dài hạn, và kiểm chứng lại. Tomás đã mở sẵn công cụ test để \"phá\" lần nữa.",
-          "next": "queue"
-        },
-        {
-          "text": "First I want to find out what breaks at 5,000. Is it the database, the CPU or memory? Then we fix that one thing, not everything.",
-          "score": 22,
-          "explain_vi": "Tìm đúng thứ bị quá tải trước khi sửa. Một hướng khác, rất bài bản.",
-          "next": "graphs"
-        },
-        {
-          "text": "Let's just add more servers forever.",
-          "score": 10,
-          "explain_vi": "Thêm máy chủ là giải pháp ngắn hạn tốt, nhưng \"mãi mãi\" thì hóa đơn cloud của Daniel sẽ khóc.",
-          "better": "Short term, we scale up the servers. Long term, we put the reports in a queue.",
-          "next": "queue"
-        },
-        {
-          "text": "Let's ask users to log in at different times. In alphabetical order.",
-          "score": 2,
-          "explain_vi": "Người dùng tên \"Zara\" sẽ không vui lắm. 😂 Hãy giải quyết bằng kỹ thuật.",
-          "better": "Short term, Daniel can scale up the servers. Long term, I'll put the reports in a queue.",
+          "text": "They can refresh the page.",
+          "score": 3,
+          "explain_vi": "Bảo 500 quản lý tự tải lại trang lúc 8 giờ sáng thứ Hai? 😬",
+          "better": "They see an error and get no report. That's 500 angry managers. How many users do we expect at peak time?",
           "retry": true
         }
       ]
     },
     {
-      "id": "graphs",
-      "npcLine": "Ooh, detective mode. 🕵️ The graphs say the CPU is fine, but the database connections hit the limit at 4,500. Throughput stops growing there. So, what's the plan now?",
-      "npcLine_vi": "Ồ, chế độ thám tử. 🕵️ Biểu đồ cho thấy CPU vẫn ổn, nhưng số kết nối database chạm giới hạn ở mức 4.500. Thông lượng ngừng tăng từ đó. Vậy giờ kế hoạch là gì?",
-      "guide_vi": "Throughput = thông lượng, số request xử lý được mỗi giây. Khi thông lượng ngừng tăng dù người dùng tăng, đó là nút thắt.",
+      "id": "peak",
+      "npcLine": "Monday at 8 a.m. is peak time. Last Monday: 4,000 users. And Mara's company opens a new office next month. Plus 1,500 people. So, what's the plan? Please don't say \"pray\". I tried that on my last project.",
+      "npcLine_vi": "8 giờ sáng thứ Hai là giờ cao điểm. Thứ Hai vừa rồi: 4.000 người dùng. Và tháng sau công ty Mara mở văn phòng mới. Thêm 1.500 người. Vậy kế hoạch là gì? Làm ơn đừng nói \"cầu nguyện\". Mình thử ở dự án trước rồi.",
+      "guide_vi": "\"Peak time\" = giờ cao điểm. \"Scale up\" = nâng cấp tài nguyên. Trước khi mua thêm máy, tìm xem phần nào hỏng trước.",
       "choices": [
         {
-          "text": "Then the database connections are the bottleneck. Short term, we raise the connection limit before Monday. Long term, I'll move the report jobs to a queue.",
+          "text": "Then we're already close to the limit. Before we scale up, let's find out what breaks first. Can I see the graphs?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Gọi đúng tên nút thắt, có giải pháp ngắn hạn và dài hạn. Tomás vỗ tay, rồi làm rơi cốc.",
+          "explain_vi": "Nhận ra mức độ nghiêm trọng nhưng không vội tiêu tiền: tìm nguyên nhân trước.",
+          "next": "graphs"
+        },
+        {
+          "text": "Let's just scale up and buy bigger servers.",
+          "score": 12,
+          "explain_vi": "Có thể giúp, có thể không, và chắc chắn tốn tiền. Xem dữ liệu trước đã.",
+          "better": "Before we scale up, let's find out what breaks first. Can I see the graphs?",
+          "next": "graphs"
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "npcLine": "Ooh, detective mode. 🕵️ CPU is only at 40%. Memory is fine. But database connections hit the limit at 4,500 users, and throughput stops growing right there. So a bigger server won't help. What's the plan now?",
+      "npcLine_vi": "Ồ, chế độ thám tử. 🕵️ CPU chỉ ở mức 40%. Bộ nhớ ổn. Nhưng số kết nối database chạm giới hạn ở mức 4.500 người dùng, và throughput ngừng tăng đúng ở đó. Vậy máy chủ lớn hơn cũng không giúp được. Giờ kế hoạch là gì?",
+      "guide_vi": "\"Throughput\" = lượng công việc xử lý được mỗi giây. \"Connection pool\" = nhóm kết nối database dùng chung; đầy thì request phải chờ. Giải pháp: tăng nhẹ ngắn hạn, và đưa việc nặng vào hàng đợi (queue) chạy nền.",
+      "choices": [
+        {
+          "text": "The connection pool is the bottleneck. Short term, increase the pool size a little. Long term, generate reports in a background queue, so we don't need one connection per user.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đọc đúng biểu đồ, gọi đúng tên nút thắt, có giải pháp ngắn hạn và dài hạn.",
           "next": "queue"
         },
         {
-          "text": "Let's buy a bigger database.",
-          "score": 10,
-          "explain_vi": "Có thể giúp, nhưng đắt và chưa chắc giải quyết giới hạn kết nối. Hãy sửa đúng chỗ nghẽn trước.",
-          "better": "The database connections are the bottleneck, so we raise the limit now and add a queue later.",
+          "text": "So the connection pool is full. Could we put report generation in a queue and process it with a few workers?",
+          "score": 22,
+          "explain_vi": "Suy luận đúng, giải pháp hợp lý.",
           "next": "queue"
+        },
+        {
+          "text": "Let's buy a bigger server anyway.",
+          "score": 3,
+          "explain_vi": "Tomás vừa nói CPU chỉ 40%. Máy to hơn vẫn kẹt cùng một chỗ. 😅",
+          "better": "The connection pool is the bottleneck. Let's generate reports in a background queue.",
+          "retry": true
         }
       ]
     },
     {
       "id": "queue",
-      "npcLine": "A queue! I like it. But wait: if the reports are in a queue, some managers get their report at 8:20 instead of 8:00. Will they be angry? Mara will be angry for them.",
-      "npcLine_vi": "Hàng đợi! Tôi thích. Nhưng khoan: nếu báo cáo nằm trong hàng đợi, vài quản lý sẽ nhận báo cáo lúc 8:20 thay vì 8:00. Họ có giận không? Mara sẽ giận thay họ.",
+      "npcLine": "A queue! I like it. But wait. I just reread the success criteria: \"95% of reports arrive within ten minutes.\" With a queue, some managers get their 8:00 report at 8:20. Mara will be angry for them. 😬",
+      "npcLine_vi": "Hàng đợi! Mình thích. Nhưng khoan. Mình vừa đọc lại tiêu chí thành công: \"95% báo cáo đến trong vòng mười phút.\" Có hàng đợi thì vài quản lý sẽ nhận báo cáo 8 giờ vào lúc 8:20. Mara sẽ giận thay cho họ. 😬",
+      "guide_vi": "Giải pháp kỹ thuật phải vẫn đạt tiêu chí của khách. Ý tưởng: bắt đầu tạo báo cáo sớm hơn, chỉ gửi đúng giờ.",
       "choices": [
         {
-          "text": "Then we start the queue earlier, at 7:30, so every report is ready before 8:00. The managers won't see any difference.",
+          "text": "We can start generating at 7:30, so the reports are ready and sent at 8:00. The queue just spreads the work. The emails still go out on time.",
           "score": 25,
-          "explain_vi": "Giải quyết hệ quả của chính giải pháp mình đưa ra: chạy hàng đợi sớm hơn. Người dùng không thấy khác biệt.",
-          "next": "retest"
-        },
-        {
-          "text": "Let's ask Mara what 'on time' means for her managers. If 8:15 is okay, the queue is simple. If not, we start it earlier.",
-          "score": 22,
           "rep": {
+            "team": 1,
             "client": 1
           },
-          "explain_vi": "Hỏi lại khách hàng định nghĩa \"đúng giờ\" trước khi quyết định. Cũng là cách làm rất chuyên nghiệp.",
+          "explain_vi": "Giữ được tiêu chí thành công, và giải thích rõ vì sao vẫn kịp giờ.",
           "next": "retest"
         },
         {
-          "text": "They can wait. It's only twenty minutes.",
-          "score": 8,
-          "explain_vi": "Với người mở báo cáo lúc 8 giờ cho cuộc họp lúc 8:05, hai mươi phút là rất lâu.",
-          "better": "Then we start the queue at 7:30, so every report is ready before 8:00.",
+          "text": "Let's generate the reports overnight and only send them at 8. Then the queue has hours, not minutes.",
+          "score": 22,
+          "explain_vi": "Giải pháp sáng tạo, an toàn.",
           "next": "retest"
+        },
+        {
+          "text": "Ten minutes, twenty minutes. Same thing.",
+          "score": 3,
+          "explain_vi": "Không giống nhau. Hợp đồng ghi mười. 😬",
+          "better": "We can start generating at 7:30, so the reports are ready and sent at 8:00.",
+          "retry": true
         }
       ]
     },
     {
       "id": "retest",
-      "npcLine": "Perfect. I'll run the load test again on Thursday with 6,000 users. What do you want me to measure, besides 'does it explode'?",
-      "npcLine_vi": "Hoàn hảo. Thứ Năm tôi sẽ chạy lại kiểm thử tải với 6.000 người dùng. Bạn muốn tôi đo những gì, ngoài chuyện \"nó có nổ tung không\"?",
+      "npcLine": "Ooh, clever. I'll run the load test again next Thursday with 6,000 users. What do you want me to measure, besides \"does it explode\"?",
+      "npcLine_vi": "Ồ, thông minh đấy. Thứ Năm tới mình sẽ chạy lại load test với 6.000 người dùng. Bạn muốn mình đo những gì, ngoài chuyện \"nó có nổ tung không\"?",
+      "guide_vi": "Đặt chỉ số đo cụ thể cho lần kiểm thử sau: throughput, độ trễ nhóm chậm nhất, tỷ lệ lỗi, và mốc thời gian quan trọng với khách.",
       "choices": [
         {
-          "text": "Please measure the response time at 5,000 and 6,000 users, the error rate and the throughput. If the error rate is under one percent, I'm happy.",
+          "text": "Throughput, latency for the slowest 5%, error rate, and database connections. And when the last report is sent: it must be before 8:10.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Nêu rõ chỉ số cần đo và ngưỡng chấp nhận. Kiểm thử tải có mục tiêu rõ thì kết quả mới có ý nghĩa.",
+          "explain_vi": "Chỉ số đầy đủ và gắn trực tiếp với tiêu chí của khách (8:10).",
           "next": "end"
         },
         {
-          "text": "Just tell me if it's faster.",
-          "score": 10,
-          "explain_vi": "\"Nhanh hơn\" là bao nhiêu? Hãy nêu chỉ số cụ thể: thời gian phản hồi, tỷ lệ lỗi, thông lượng.",
-          "better": "Please measure the response time, the error rate and the throughput.",
+          "text": "The error rate, and how long the slowest reports take.",
+          "score": 20,
+          "explain_vi": "Hai chỉ số quan trọng nhất.",
           "next": "end"
+        },
+        {
+          "text": "Just tell me if it's fast or not.",
+          "score": 4,
+          "explain_vi": "\"Nhanh hay không\" không phải là chỉ số. 😄",
+          "better": "Throughput, latency for the slowest 5%, error rate, and when the last report is sent.",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "I like it! Thursday, 6,000 users, clear numbers. I'll try to break it again. Professionally. With a big smile. 😄",
-      "npcLine_vi": "Tôi thích! Thứ Năm, 6.000 người dùng, số liệu rõ ràng. Tôi sẽ cố phá nó lần nữa. Một cách chuyên nghiệp. Với nụ cười thật tươi. 😄",
+      "npcLine": "I love it. 6,000 users, clear numbers, a deadline for the last email. I'll try to break it again. Professionally. With a big smile. 😄 ...I already broke the coffee machine. Unrelated.",
+      "npcLine_vi": "Mình thích lắm. 6.000 người dùng, con số rõ ràng, hạn chót cho email cuối cùng. Mình sẽ cố phá nó lần nữa. Một cách chuyên nghiệp. Với nụ cười thật tươi. 😄 ...Mình vừa làm hỏng máy pha cà phê rồi. Không liên quan.",
       "end": true
     }
   ]

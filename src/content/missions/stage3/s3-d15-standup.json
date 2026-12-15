@@ -4,135 +4,143 @@
   "day": 15,
   "kind": "main",
   "type": "conversation",
-  "title": "Last stand-up of the sprint",
-  "title_vi": "Stand-up cuối sprint",
+  "title": "Last stand-up of the sprint (the CEO sits in)",
+  "title_vi": "Stand-up cuối sprint (CEO ngồi dự)",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
     "appreciation",
-    "on-that-note"
+    "on-that-note",
+    "kudos"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Last stand-up of the sprint! And for you, a big day: your tech talk, then your review with Jin. No pressure. Okay, a little pressure. Your update?",
-      "npcLine_vi": "Stand-up cuối cùng của sprint! Và với bạn, một ngày quan trọng: tech talk, rồi đánh giá với Jin. Không áp lực đâu. Thôi được, áp lực một chút. Bạn cập nhật đi?",
-      "guide_vi": "Cập nhật như thường lệ, kể cả vào ngày quan trọng.",
+      "npcLine": "Last stand-up of the sprint! v3.0 is out, the hotfix is out, and Mara's twelve-page report has a total. Quick updates, then shout-outs. You first.",
+      "npcLine_vi": "Stand-up cuối cùng của sprint! v3.0 đã phát hành, hotfix cũng xong, và báo cáo mười hai trang của Mara đã có dòng tổng. Cập nhật nhanh, rồi đến phần khen ngợi. Bạn trước nhé.",
+      "guide_vi": "Cập nhật cuối sprint: việc đã xong, việc hôm nay, blocker. Ngắn gọn như mọi ngày.",
       "choices": [
         {
-          "text": "Yesterday we released version 3.0, and I added the payment fix to the release notes. Today I'll give my tech talk and then have my review. No blockers, just nerves.",
+          "text": "Yesterday I helped release v3.0 and the hotfix. Today I'll give my tech talk at ten. No blockers, just nerves.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Đầy đủ, rõ ràng, và thêm chút hài hước về cảm xúc.",
-          "next": "hotfix"
+          "explain_vi": "Đủ ý, đúng thì, và thêm chút hài hước thật lòng. Cả phòng cười.",
+          "next": "interrupt"
         },
         {
-          "text": "Today is my review. Wish me luck.",
-          "score": 12,
-          "explain_vi": "Dễ thương nhưng thiếu phần hôm qua và tech talk.",
-          "better": "Yesterday we released 3.0. Today I'll give my tech talk and have my review.",
-          "next": "hotfix"
+          "text": "The release went out, and the hotfix too. Today is my tech talk. No blockers.",
+          "score": 22,
+          "explain_vi": "Gọn, rõ.",
+          "next": "interrupt"
         },
         {
-          "text": "I can't talk now. I'm practicing my tech talk in my head.",
+          "text": "I'm so tired. Can I skip today?",
           "score": 3,
-          "explain_vi": "Stand-up chỉ mất một phút của bạn thôi 😄",
-          "better": "Yesterday we released 3.0. Today I'll give my tech talk. No blockers.",
+          "explain_vi": "Ai cũng mệt sau tuần release. Nhưng stand-up vẫn cần cập nhật của bạn.",
+          "better": "Yesterday I helped release v3.0. Today I'll give my tech talk. No blockers.",
           "retry": true
         }
       ]
     },
     {
-      "id": "hotfix",
-      "npcLine": "Ah, and the hotfix for the \"Remember me\" checkbox! Did it go out? Tomás says the checkbox remembers people again. He's very emotional about it.",
-      "npcLine_vi": "À, còn bản hotfix cho ô \"Remember me\"! Đã phát hành chưa? Tomás nói ô đó lại nhớ được người dùng rồi. Cậu ấy xúc động lắm.",
-      "guide_vi": "Báo kết quả theo dữ liệu: đã làm gì, ai kiểm tra, có lỗi mới không.",
+      "id": "interrupt",
+      "npcLine": "The door opens. Bank walks in with a coffee, sits in the corner chair, and says: \"Don't mind me. Continue.\" In the history of this company, nobody has ever continued.",
+      "npcLine_vi": "Cửa mở. Bank bước vào với ly cà phê, ngồi vào chiếc ghế trong góc, và nói: \"Cứ mặc kệ anh. Tiếp tục đi.\" Trong lịch sử công ty này, chưa ai từng tiếp tục được.",
+      "guide_vi": "Bất ngờ: CEO ngồi dự. Đừng hoảng. Chào tự nhiên, có thể cập nhật nhanh cho CEO, rồi tiếp tục buổi họp như bình thường.",
       "choices": [
         {
-          "text": "Yes, it went out this morning at 9. Tomás tested it, and there are no new errors in the logs so far.",
+          "text": "Good morning, Bank! Quick update for you: v3.0 is live, and Mara's board report works. Now, back to our stand-up.",
           "score": 25,
           "rep": {
-            "team": 1,
+            "boss": 2
+          },
+          "explain_vi": "Tự tin, cho CEO đúng thông tin ông ấy muốn, rồi đưa buổi họp trở lại. Lông mày trái của Bank nhích lên.",
+          "next": "kudos"
+        },
+        {
+          "text": "Morning, Bank! We're about to do appreciation. Would you like to stay for it?",
+          "score": 22,
+          "rep": {
             "boss": 1
           },
-          "explain_vi": "Rõ ràng, có thời gian, có người kiểm tra, có dữ liệu từ log.",
-          "next": "shout"
+          "explain_vi": "Lịch sự mời CEO tham gia. Ấm áp.",
+          "next": "kudos"
         },
         {
-          "text": "I think so? I didn't check.",
-          "score": 10,
-          "explain_vi": "Hotfix do bạn phụ trách, nên hãy chắc chắn về trạng thái của nó.",
-          "better": "Yes, it went out this morning at 9, and there are no new errors in the logs.",
-          "next": "shout"
-        }
-      ]
-    },
-    {
-      "id": "shout",
-      "npcLine": "Excellent. Before we finish, I like to share some appreciation at the end of a sprint. Is there anyone you want to thank?",
-      "npcLine_vi": "Tuyệt vời. Trước khi kết thúc, mình thích dành lời cảm ơn công khai vào cuối sprint. Bạn có muốn cảm ơn ai không?",
-      "guide_vi": "Appreciation = sự ghi nhận, lòng biết ơn. Cảm ơn cụ thể: ai, vì việc gì.",
-      "choices": [
-        {
-          "text": "Yes, big thanks to Jungkook for testing the payment fix on staging, and to Tomás for finding the regression before the release.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Cụ thể và chân thành: nêu tên và đóng góp rõ ràng.",
-          "next": "ramble"
-        },
-        {
-          "text": "Thanks to Hana. She learned Git really fast, and she didn't force push once this week.",
-          "score": 20,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Ghi nhận thực tập sinh rất đẹp, và có chi tiết vui.",
-          "next": "ramble"
-        },
-        {
-          "text": "No, I did everything myself.",
-          "score": 2,
-          "explain_vi": "Không ai làm phần mềm một mình cả 😅",
-          "better": "Yes, thanks to Tomás for finding the regression before the release.",
+          "text": "Uh... is someone getting fired?",
+          "score": 3,
+          "explain_vi": "Bank chỉ muốn uống cà phê và nghe. Giờ cả phòng sợ. ☕",
+          "better": "Good morning, Bank! Quick update: v3.0 is live. Now, back to our stand-up.",
           "retry": true
         }
       ]
     },
     {
-      "id": "ramble",
-      "npcLine": "Lovely! Oh no. Jungkook is now thanking his coffee machine. And his chair. And his keyboard, one key at a time. It's minute ten.",
-      "npcLine_vi": "Dễ thương quá! Ôi không. Jungkook giờ đang cảm ơn máy pha cà phê. Rồi cái ghế. Rồi bàn phím, từng phím một. Đã đến phút thứ mười.",
-      "guide_vi": "On that note = nhân tiện đó / đến đây thôi (dùng để chuyển ý hoặc kết thúc). Kết thúc buổi họp nhẹ nhàng và vui vẻ.",
+      "id": "kudos",
+      "npcLine": "Bank: \"I'll stay. I like appreciation. I'm rarely the target.\" J-Hope: \"Right! Shout-outs. Who wants to start?\" Everyone looks at the floor. Then at you.",
+      "npcLine_vi": "Bank: \"Anh ở lại. Anh thích phần khen ngợi. Hiếm khi anh được khen.\" J-Hope: \"Được rồi! Phần khen. Ai muốn bắt đầu?\" Mọi người nhìn xuống sàn. Rồi nhìn bạn.",
+      "guide_vi": "💬 \"Kudos to...\" = khen ngợi, ghi nhận ai đó. Lời khen tốt thì cụ thể: ai, làm gì, và nó giúp được gì.",
       "choices": [
         {
-          "text": "Jungkook, I think your keyboard knows. On that note, shall we finish here, so everyone can get back to work?",
+          "text": "Kudos to Tomás: he found the missing-total bug an hour before release. And to Jungkook, for the config idea under pressure.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Kết thúc khéo léo, hài hước, không làm ai mất mặt.",
+          "explain_vi": "Hai lời khen cụ thể, nói rõ họ làm gì và lúc nào. Tomás đỏ mặt. Jungkook giơ ly cà phê thứ hai lên.",
+          "next": "note"
+        },
+        {
+          "text": "Big thanks to V for the release notes. Our first user reply was a feature request, not a complaint!",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Lời khen cụ thể kèm kết quả thật. V và Kevin đều vui.",
+          "next": "note"
+        },
+        {
+          "text": "Everyone was good. Thanks, all.",
+          "score": 10,
+          "explain_vi": "Thật lòng, nhưng chung chung. Một lời khen cụ thể có giá trị gấp mười.",
+          "better": "Kudos to Tomás: he found the missing-total bug an hour before release.",
+          "next": "note"
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "npcLine": "J-Hope: \"Love it.\" Bank raises his coffee: \"The cookie jar has been refilled. It's in a new place. Copter knows. Don't ask Copter.\" J-Hope looks at you to close the meeting.",
+      "npcLine_vi": "J-Hope: \"Tuyệt.\" Bank nâng ly cà phê: \"Hũ bánh quy đã được đổ đầy. Nó ở chỗ mới. Copter biết. Đừng hỏi Copter.\" J-Hope nhìn bạn để kết thúc buổi họp.",
+      "guide_vi": "On that note = nhân tiện đó, nói đến đó thì. Dùng để chuyển sang câu kết thúc một cách tự nhiên.",
+      "choices": [
+        {
+          "text": "On that note, thanks, everyone. See you at my tech talk at ten. Please ask easy questions.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Dùng \"on that note\" đúng chỗ, kết thúc gọn, và một câu đùa nhỏ. Bank suýt cười.",
           "next": "end"
         },
         {
-          "text": "Jungkook, nobody cares about your keyboard.",
-          "score": 10,
-          "explain_vi": "Đúng ý nhưng hơi phũ. Một câu đùa nhẹ sẽ hiệu quả hơn.",
-          "better": "On that note, shall we finish here, so everyone can get back to work?",
+          "text": "Okay, bye.",
+          "score": 8,
+          "explain_vi": "Hơi cụt khi có cả CEO trong phòng. Một câu kết nhẹ nhàng sẽ tốt hơn.",
+          "better": "On that note, thanks, everyone. See you at my tech talk at ten.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "That's a wrap! Great sprint, team. And you: good luck with the talk. Remember, if someone asks a hard question, \"I'll get back to you\" is a full sentence.",
-      "npcLine_vi": "Kết thúc! Một sprint tuyệt vời, cả team. Còn bạn: chúc may mắn với bài nói. Nhớ nhé, nếu ai hỏi câu khó, \"I'll get back to you\" là một câu hoàn chỉnh.",
-      "guide_vi": "Stand-up cuối sprint: cập nhật, xác nhận việc đã xong, cảm ơn đồng đội cụ thể, và kết thúc gọn gàng.",
+      "npcLine": "J-Hope: \"Best stand-up of the sprint.\" Bank leaves. At the door he says, without turning around: \"Good sprint.\" Copter, outside, writes it down. Twice.",
+      "npcLine_vi": "J-Hope: \"Buổi stand-up hay nhất sprint.\" Bank đi ra. Đến cửa, ông ấy nói mà không quay lại: \"Sprint tốt.\" Copter đứng bên ngoài ghi lại. Hai lần.",
+      "guide_vi": "Cuối sprint: cập nhật gọn, bình tĩnh khi sếp lớn ngồi dự, khen ngợi cụ thể, và kết thúc buổi họp tự nhiên.",
       "end": true
     }
   ]

@@ -4,8 +4,8 @@
   "day": 12,
   "kind": "main",
   "type": "conversation",
-  "title": "Estimate with risks and trade-offs",
-  "title_vi": "Ước lượng kèm rủi ro và sự đánh đổi",
+  "title": "Estimate PDF export, then meet the hidden deadline",
+  "title_vi": "Ước lượng tính năng xuất PDF, rồi gặp deadline giấu kín",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -13,172 +13,207 @@
     "risk",
     "buffer",
     "assumption",
-    "worst-case"
+    "worst-case",
+    "research-spike"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "New feature from the client: \"Export reports to PDF.\" They want a date. How long will it take? And please don't say \"two days\" just because it sounds nice. Hope is my strategy, but not for estimates.",
-      "npcLine_vi": "Tính năng mới từ khách hàng: \"Xuất báo cáo ra PDF.\" Họ muốn có ngày cụ thể. Mất bao lâu? Và làm ơn đừng nói \"hai ngày\" chỉ vì nghe hay. Hy vọng là chiến lược của mình, nhưng không phải cho việc ước lượng.",
-      "guide_vi": "Ước lượng tốt = khoảng thời gian + assumption (giả định) + rủi ro. Hỏi thêm thông tin trước khi đưa con số cũng là cách chuyên nghiệp.",
+      "npcLine": "Right, PDF export. Remember my email: \"two days\" is not an estimate, it's a wish. So, mate. What's your estimate?",
+      "npcLine_vi": "Rồi, xuất PDF. Nhớ email của tôi chứ: \"hai ngày\" không phải là ước lượng, mà là một điều ước. Vậy bạn ước lượng bao lâu?",
+      "guide_vi": "Ước lượng tốt = một khoảng (range) + giả định (assumption) + rủi ro (risk). Hoặc hỏi thêm thông tin trước khi đưa ra con số.",
       "choices": [
         {
-          "text": "It depends on the report design. Assuming we can use an existing PDF library, I'd say three to four days. If they need custom charts, it could take two weeks.",
+          "text": "Three to five days. That assumes we use an existing library and only export tables. Charts would add risk.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "team": 1
           },
-          "explain_vi": "Xuất sắc: có giả định, có khoảng thời gian, có kịch bản xấu hơn.",
-          "next": "assume"
+          "explain_vi": "Một khoảng thời gian, giả định rõ ràng, và đã thấy rủi ro. J-Hope gật đầu thật mạnh.",
+          "next": "assumptions"
         },
         {
-          "text": "Before I give a number, can I ask two questions? What does the report look like, and do they need charts?",
-          "score": 20,
-          "rep": {
-            "boss": 1
-          },
-          "explain_vi": "Rất chuyên nghiệp: hỏi rõ yêu cầu trước khi ước lượng. J-Hope sẽ trả lời rồi vẫn cần con số.",
+          "text": "Before I estimate, can I ask two questions? Do they need charts in the PDF? And Vietnamese names?",
+          "score": 22,
+          "explain_vi": "Hỏi phạm vi trước khi đưa con số: cách làm của người có kinh nghiệm.",
           "next": "questions"
         },
         {
-          "text": "About a week, I think.",
-          "score": 12,
-          "explain_vi": "Có con số nhưng không có lý do hay giả định. Nếu yêu cầu thay đổi, con số này vô nghĩa.",
-          "better": "Assuming we can use an existing PDF library, I'd say three to four days.",
-          "next": "assume"
+          "text": "Two days. Easy.",
+          "score": 8,
+          "explain_vi": "Đó chính là \"điều ước\" mà J-Hope vừa nhắc. Không có giả định, không có rủi ro.",
+          "better": "Three to five days, assuming we use an existing library and only export tables.",
+          "next": "wish"
         },
         {
-          "text": "Two hours. How hard can PDFs be?",
-          "score": 4,
-          "explain_vi": "Ước lượng lạc quan quá mức là nguồn gốc của rất nhiều deadline bị trễ. 😅",
-          "better": "It depends on the design. Assuming we use a PDF library, three to four days.",
+          "text": "How long do you want it to take?",
+          "score": 3,
+          "explain_vi": "Ước lượng không phải là đoán ý sếp. J-Hope cần con số thật của bạn.",
+          "better": "Three to five days, assuming we use an existing library and only export tables.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "wish",
+      "npcLine": "Two days. Last time someone said \"two days\", it took two weeks and forty cà phê sữa đá. What could go wrong with PDFs?",
+      "npcLine_vi": "Hai ngày. Lần trước có người nói \"hai ngày\", nó tốn hai tuần và bốn mươi ly cà phê sữa đá. Với PDF thì có thể sai ở đâu?",
+      "choices": [
+        {
+          "text": "Fair point. Fonts, page breaks and big reports could go wrong. So, three to five days, if we only export tables.",
+          "score": 22,
+          "explain_vi": "Nhận ra rủi ro và điều chỉnh ước lượng. Biết sửa sai cũng là kỹ năng.",
+          "next": "assumptions"
+        },
+        {
+          "text": "Nothing. PDFs are simple.",
+          "score": 3,
+          "explain_vi": "Câu nói nổi tiếng trước mọi dự án trễ hạn. 😅",
+          "better": "Fonts, page breaks and big reports could go wrong. So, three to five days.",
           "retry": true
         }
       ]
     },
     {
       "id": "questions",
-      "npcLine": "Questions before numbers! Respect. One: it's the monthly sales report, about ten pages. Two: yes, charts. Clients always want charts. So, your number?",
-      "npcLine_vi": "Hỏi trước, số sau! Nể đấy. Một: đó là báo cáo doanh số hàng tháng, khoảng mười trang. Hai: có, có biểu đồ. Khách hàng lúc nào cũng muốn biểu đồ. Vậy, con số của bạn?",
+      "npcLine": "Great questions. Charts: yes, eventually. Vietnamese: definitely. Their CEO is Mr. Nguyễn Văn Hùng. If his name prints as \"Nguy?n\", we're finished.",
+      "npcLine_vi": "Câu hỏi hay. Biểu đồ: có, về sau. Tiếng Việt: chắc chắn rồi. CEO của họ là ông Nguyễn Văn Hùng. Nếu tên ông ấy in ra thành \"Nguy?n\", chúng ta xong đời.",
+      "guide_vi": "Có thêm thông tin thì ước lượng lại, nêu rõ rủi ro lớn nhất.",
       "choices": [
         {
-          "text": "Thanks. Assuming we can use an existing PDF library, three to four days for the pages. Custom charts could add about a week.",
+          "text": "Then five to seven days. The biggest risks are Vietnamese fonts and charts. Tables alone would be three to five.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "team": 1
           },
-          "explain_vi": "Con số rõ ràng, dựa trên thông tin vừa hỏi được, có giả định.",
-          "next": "assume"
+          "explain_vi": "Ước lượng có khoảng, tách phần rủi ro ra riêng. J-Hope có đủ thông tin để quyết định.",
+          "next": "assumptions"
         },
         {
-          "text": "Okay, maybe a week or two.",
+          "text": "Okay, so maybe a week?",
           "score": 10,
-          "explain_vi": "Khoảng quá rộng và không giải thích. Bạn đã có thông tin, hãy dùng nó.",
-          "better": "Assuming we use an existing library, three to four days, plus about a week for charts.",
-          "next": "assume"
+          "explain_vi": "Gần đúng, nhưng thiếu rủi ro và giả định.",
+          "better": "Then five to seven days. The biggest risks are Vietnamese fonts and charts.",
+          "next": "assumptions"
         }
       ]
     },
     {
-      "id": "assume",
-      "npcLine": "Good. Now, what exactly are you assuming? Write your assumptions down, because when an assumption breaks, the estimate breaks too. And then I cry. Quietly. In the meeting room.",
-      "npcLine_vi": "Tốt. Giờ thì chính xác bạn đang giả định những gì? Hãy ghi các giả định ra, vì khi một giả định sai, ước lượng cũng sai theo. Và rồi mình khóc. Lặng lẽ. Trong phòng họp.",
-      "guide_vi": "Assumption = giả định. Liệt kê 2–3 giả định quan trọng và nói điều gì xảy ra nếu chúng sai.",
+      "id": "assumptions",
+      "npcLine": "Nice. And the worst case? Is there any buffer in that number, or is it a perfect-world number?",
+      "npcLine_vi": "Hay đấy. Còn trường hợp xấu nhất? Con số đó đã có thời gian dự phòng chưa, hay là con số trong thế giới hoàn hảo?",
+      "guide_vi": "Worst case = trường hợp xấu nhất. Buffer = thời gian dự phòng. Nói rõ trường hợp xấu nhất xảy ra khi nào.",
       "choices": [
         {
-          "text": "I'm assuming the library supports charts, the design won't change, and Jungkook's API gives us the data. If one of those is wrong, the estimate changes.",
+          "text": "Worst case is seven days, if the library can't handle Vietnamese fonts. I added one day of buffer for testing.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "team": 1
           },
-          "explain_vi": "Hoàn hảo: ba giả định rõ ràng + nói trước hậu quả nếu sai.",
-          "next": "tradeoff"
+          "explain_vi": "Trường hợp xấu nhất có lý do cụ thể, và buffer được giải thích. Bản ước lượng đáng tin.",
+          "next": "twist"
         },
         {
-          "text": "No assumptions. I'm sure about it.",
+          "text": "No buffer. I'll just work faster if needed.",
           "score": 8,
-          "explain_vi": "Ước lượng nào cũng có giả định. Không nói ra không có nghĩa là không có.",
-          "better": "I'm assuming the library supports charts and the design won't change.",
-          "next": "tradeoff"
+          "explain_vi": "\"Làm nhanh hơn\" không phải là kế hoạch. Luôn để dự phòng cho test và bất ngờ.",
+          "better": "Worst case is seven days, if the library can't handle Vietnamese fonts. I added one day of buffer.",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "J-Hope reads a Slack message and stops smiling. \"Oh no. Mara: 'Quick one: we need the PDF for our board meeting. This Friday.' It's Tuesday.\"",
+      "npcLine_vi": "J-Hope đọc một tin nhắn Slack và ngừng cười. \"Ôi không. Mara: 'Hỏi nhanh: chúng tôi cần PDF cho cuộc họp hội đồng quản trị. Thứ Sáu này.' Hôm nay là thứ Ba.\"",
+      "guide_vi": "Bất ngờ: deadline thật lộ ra muộn. Đừng hứa làm hết, cũng đừng từ chối ngay. Đưa ra trade-off (đánh đổi): làm phần quan trọng nhất trước, hoặc hỏi khách thật sự cần gì.",
+      "choices": [
+        {
+          "text": "Then let's make a trade-off: tables only by Friday, with Vietnamese fonts tested. Charts come next sprint.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "client": 1
+          },
+          "explain_vi": "Giữ được deadline bằng cách giảm phạm vi, không giảm chất lượng. Đánh đổi rõ ràng.",
+          "next": "spike"
         },
         {
-          "text": "I assume everything will be fine. Hope is a strategy, right?",
-          "score": 4,
-          "explain_vi": "Dùng lại câu của J-Hope thì vui 😄 nhưng không giúp ước lượng.",
-          "better": "I'm assuming the library supports charts and the design won't change.",
+          "text": "Could we ask Mara what the board actually needs? If it's only the monthly table, Friday is realistic.",
+          "score": 22,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Hỏi nhu cầu thật trước khi quyết định. Có khi vấn đề nhỏ hơn mình tưởng.",
+          "next": "mara"
+        },
+        {
+          "text": "We'll just work late and do everything by Friday.",
+          "score": 8,
+          "explain_vi": "Làm đêm để ôm hết thường dẫn đến bug và mệt mỏi. Hãy đánh đổi phạm vi.",
+          "better": "Let's make a trade-off: tables only by Friday, with Vietnamese fonts tested. Charts come next sprint.",
+          "next": "spike"
+        },
+        {
+          "text": "Tell her no. Friday is impossible.",
+          "score": 3,
+          "explain_vi": "Từ chối thẳng khi chưa xem có phương án nào. Khách hàng không thích chữ \"impossible\".",
+          "better": "Let's make a trade-off: tables only by Friday. Charts come next sprint.",
           "retry": true
         }
       ]
     },
     {
-      "id": "tradeoff",
-      "npcLine": "Love it! Bad news: the client sent the design. Custom charts. Lots of them. And they want everything by Friday. Friday! What are our options?",
-      "npcLine_vi": "Tuyệt! Tin xấu: khách hàng đã gửi thiết kế. Biểu đồ tuỳ chỉnh. Rất nhiều. Và họ muốn mọi thứ trước thứ Sáu. Thứ Sáu! Mình có những lựa chọn nào?",
-      "guide_vi": "Trade-off = đánh đổi. Buffer = thời gian dự phòng. Đưa ra các phương án, chỉ rõ rủi ro chính.",
+      "id": "mara",
+      "npcLine": "J-Hope types. Ten seconds later: \"Just the monthly table. Charts can wait. Also, quick one: I have eleven more quick ones.\" He sighs happily. \"Tables by Friday, then.\"",
+      "npcLine_vi": "J-Hope gõ phím. Mười giây sau: \"Chỉ cần bảng tháng thôi. Biểu đồ để sau. À, hỏi nhanh: tôi còn mười một câu hỏi nhanh nữa.\" Anh ấy thở dài hạnh phúc. \"Vậy thì bảng trước thứ Sáu.\"",
       "choices": [
         {
-          "text": "There's a trade-off: basic PDFs by Friday and charts next sprint, or everything in two weeks. The main risk is the chart library, so I'd add a two-day buffer.",
-          "score": 25,
-          "rep": {
-            "boss": 2
-          },
-          "explain_vi": "Hai phương án rõ ràng, rủi ro chính, và buffer. Đúng kiểu developer có kinh nghiệm!",
-          "next": "worst"
+          "text": "Great. Tables by Friday, with Vietnamese fonts tested, and charts next sprint.",
+          "score": 22,
+          "explain_vi": "Chốt lại phạm vi rõ ràng.",
+          "next": "spike"
         },
         {
-          "text": "We can try to finish everything by Friday.",
-          "score": 10,
-          "explain_vi": "\"Try\" là hứa hẹn không có cơ sở. Khi có thay đổi lớn, hãy đưa ra lựa chọn.",
-          "better": "We could deliver basic PDFs by Friday and charts next sprint, or everything in two weeks.",
-          "next": "worst"
-        },
-        {
-          "text": "Let's send them screenshots of the reports and call it a PDF.",
-          "score": 3,
-          "explain_vi": "Khách hàng sẽ không vui đâu 😅 Hãy đưa ra phương án thật.",
-          "better": "Basic PDFs by Friday and charts next sprint, or everything in two weeks.",
-          "retry": true
+          "text": "See? Easy.",
+          "score": 8,
+          "explain_vi": "Đừng chủ quan. Vẫn còn rủi ro font tiếng Việt.",
+          "better": "Great. Tables by Friday, with Vietnamese fonts tested, and charts next sprint.",
+          "next": "spike"
         }
       ]
     },
     {
-      "id": "worst",
-      "npcLine": "Options, risks, AND a buffer! Last thing. The client always asks one more question: \"What's the worst case?\" What do I tell them?",
-      "npcLine_vi": "Có lựa chọn, có rủi ro, VÀ có buffer! Một điều cuối. Khách hàng luôn hỏi thêm một câu: \"Trường hợp xấu nhất là gì?\" Mình trả lời họ thế nào?",
-      "guide_vi": "Worst case = trường hợp xấu nhất. Nói cụ thể điều gì có thể xảy ra, ảnh hưởng bao nhiêu, và khi nào bạn biết chắc.",
+      "id": "spike",
+      "npcLine": "Love it. One unknown left: will the library really print \"Nguyễn\" correctly? How do we find out before we promise Mara?",
+      "npcLine_vi": "Tuyệt. Còn một ẩn số: thư viện có thật sự in đúng chữ \"Nguyễn\" không? Làm sao biết trước khi hứa với Mara?",
+      "guide_vi": "💬 \"Research spike\" = một việc tìm hiểu ngắn, có giới hạn thời gian, để giảm rủi ro trước khi cam kết.",
       "choices": [
         {
-          "text": "Worst case: the chart library can't do their design, and we build the charts ourselves. That adds about one week. I'll know by Wednesday after a quick test.",
+          "text": "I'll do a two-hour research spike this morning: test the library with Vietnamese names and one big report. Then I'll confirm by noon.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "team": 2
           },
-          "explain_vi": "Cụ thể: nguyên nhân, ảnh hưởng, và thời điểm có câu trả lời chắc chắn.",
+          "explain_vi": "Giảm rủi ro lớn nhất bằng một thử nghiệm nhỏ, có giới hạn thời gian và mốc báo lại.",
           "next": "end"
         },
         {
-          "text": "Worst case, we're late.",
-          "score": 12,
-          "explain_vi": "Đúng nhưng mơ hồ: trễ bao lâu, vì sao? Khách hàng cần con số.",
-          "better": "Worst case, we build the charts ourselves, which adds about a week.",
+          "text": "Let's just hope it works.",
+          "score": 8,
+          "explain_vi": "J-Hope thích hy vọng, nhưng với khách hàng thì cần kiểm chứng.",
+          "better": "I'll do a two-hour research spike this morning and confirm by noon.",
           "next": "end"
-        },
-        {
-          "text": "There is no worst case if we believe in ourselves.",
-          "score": 3,
-          "explain_vi": "Rất truyền cảm hứng, nhưng không phải là kế hoạch. 😄",
-          "better": "Worst case: we build the charts ourselves. That adds about a week.",
-          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Assumptions, options, a buffer and a worst case. You sound like a real developer. I'll send both options to the client. ...And if anyone asks, the buffer was my idea. Hope is my strategy. Stealing good ideas is my backup strategy.",
-      "npcLine_vi": "Có giả định, lựa chọn, buffer và trường hợp xấu nhất. Bạn nói chuyện như một developer thật sự rồi. Mình sẽ gửi cả hai phương án cho khách hàng. ...Và nếu ai hỏi, buffer là ý tưởng của mình nhé. Hy vọng là chiến lược của mình. Mượn ý tưởng hay là chiến lược dự phòng.",
-      "guide_vi": "Ước lượng tốt không phải là một con số, mà là một câu chuyện: giả định, rủi ro, lựa chọn, và kịch bản xấu nhất.",
+      "npcLine": "That's an estimate with risks, a buffer and a plan. I'm framing it. It'll go next to my other framed estimate: \"Two days\", from 2023. Still not finished.",
+      "npcLine_vi": "Đó là một bản ước lượng có rủi ro, có dự phòng và có kế hoạch. Tôi sẽ đóng khung nó. Treo cạnh bản ước lượng đóng khung khác của tôi: \"Hai ngày\", từ năm 2023. Vẫn chưa xong.",
+      "guide_vi": "Ước lượng tốt: một khoảng, giả định, rủi ro, buffer. Khi deadline đổi: đánh đổi phạm vi, không hứa suông.",
       "end": true
     }
   ]

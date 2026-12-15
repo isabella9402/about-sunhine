@@ -23,71 +23,77 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nQuick one. The sprint plan says \"tech debt: 20%\". My boss read it as \"the team will spend a fifth of my money on tidying up\". He's printed it. He's circled it. Twice.\nWill Scheduled Reports v2 slip?\nCheers,\nMara",
-      "npcLine_vi": "Chào bạn,\nHỏi nhanh. Kế hoạch sprint ghi \"nợ kỹ thuật: 20%\". Sếp tôi hiểu là \"team sẽ dùng một phần năm tiền của tôi để dọn dẹp\". Anh ấy đã in ra. Khoanh tròn. Hai lần.\nScheduled Reports bản 2 có bị trễ không?\nThân,\nMara",
-      "guide_vi": "Slip = (ngày giao) bị trễ, bị lùi. Reassure = trấn an. Trả lời khách: trả lời thẳng câu hỏi trước (có trễ không?), rồi mới giải thích lợi ích cho chính khách hàng, không dùng thuật ngữ.",
+      "npcLine": "Hi,\nQuick one. The sprint plan says 'tech debt: 20%'. My boss read it as 'the team will spend a fifth of my money tidying up'. He's printed it. He's circled it. Twice. In red.\nWill Scheduled Reports v2 slip?\nCheers,\nMara",
+      "npcLine_vi": "Chào bạn,\nHỏi nhanh. Kế hoạch sprint ghi \"nợ kỹ thuật: 20%\". Sếp tôi đọc thành \"team sẽ dùng một phần năm tiền của tôi để dọn dẹp\". Ông ấy đã in ra. Đã khoanh tròn. Hai lần. Bằng mực đỏ.\nScheduled Reports v2 có bị trễ không?\nThân,\nMara",
+      "guide_vi": "Reassure = trấn an. Slip = (mốc thời gian) bị trễ. Trấn an khách hàng: trả lời thẳng câu hỏi trước (có trễ không?), rồi giải thích lợi ích cho chính họ.",
       "choices": [
         {
-          "text": "Hi Mara,\nThanks for asking directly. v2 won't slip: the date stays the same. The 20% fixes the module that caused this week's outage, so your reports become faster and more reliable in the long run.\nBest regards",
+          "text": "Hi Mara,\nShort answer: no, v2 keeps its date. The 20% goes into the export module that caused Monday's outage, so v2 will be built on safer ground. Happy to join a call with your boss.\nBest regards",
           "score": 25,
           "rep": {
             "client": 2
           },
-          "explain_vi": "Trả lời thẳng câu hỏi (không trễ) rồi nói lợi ích cho khách hàng. Không một chữ thuật ngữ nào.",
+          "explain_vi": "Trả lời thẳng trước, rồi nối lợi ích với sự cố khách vừa trải qua, và đề nghị gặp sếp họ. Trấn an đúng cách.",
           "next": "concrete"
         },
         {
-          "text": "Hi Mara,\nDon't worry, it's a technical thing. Trust us.\nBest regards",
-          "score": 12,
-          "explain_vi": "\"Tin chúng tôi đi\" chưa trả lời câu hỏi có trễ hay không. Sếp của Mara sẽ khoanh tròn câu này nữa.",
-          "better": "Hi Mara,\nv2 won't slip: the date stays the same. The 20% makes your reports faster and more reliable in the long run.\nBest regards",
+          "text": "Hi Mara,\nTech debt is normal in software. Every team has it.\nBest regards",
+          "score": 8,
+          "explain_vi": "Không trả lời câu hỏi \"có trễ không?\", và \"ai cũng có\" không làm khách yên tâm.",
+          "better": "Hi Mara,\nShort answer: no, v2 keeps its date. The 20% goes into the module that caused Monday's outage.\nBest regards",
           "next": "concrete"
-        },
-        {
-          "text": "Hi Mara,\nTell your boss that tidying up is good for the soul.\nBest regards",
-          "score": 2,
-          "explain_vi": "Marie Kondo sẽ đồng ý. Sếp của Mara thì không. 🧹",
-          "retry": true
         }
       ]
     },
     {
       "id": "concrete",
-      "npcLine": "Hi,\nThat's reassuring, thank you. But my boss will ask one more thing: \"What do we get?\" He always says \"we\" as if it were in bold. Can I give him something concrete?\nMara",
-      "npcLine_vi": "Chào bạn,\nNghe vậy yên tâm hơn, cảm ơn bạn. Nhưng sếp tôi sẽ hỏi thêm một câu: \"Chúng ta được gì?\" Anh ấy luôn nói chữ \"chúng ta\" như được in đậm. Tôi có thể đưa anh ấy điều gì cụ thể không?\nMara",
-      "guide_vi": "Khách cần lợi ích cụ thể mà họ cảm nhận được: ít lỗi hơn, nhanh hơn, tính năng mới ra nhanh hơn.",
+      "npcLine": "Hi,\nThat's reassuring, thank you. But my boss will ask one more thing: 'What do WE get?' He always says 'we' as if it were in bold. Can I give him something concrete?\nMara",
+      "npcLine_vi": "Chào bạn,\nNghe yên tâm hơn rồi, cảm ơn bạn. Nhưng sếp tôi sẽ hỏi thêm một câu: \"CHÚNG TA được gì?\" Ông ấy luôn nói \"chúng ta\" như thể nó được in đậm. Tôi có thể đưa ông ấy điều gì cụ thể không?\nMara",
+      "guide_vi": "In the long run = về lâu dài. Lợi ích cụ thể với khách: nhanh hơn bao nhiêu, ít lỗi hơn bao nhiêu, từ khi nào.",
       "choices": [
         {
-          "text": "Hi Mara,\nOf course. Two concrete things: exports will stop timing out on Monday mornings, and new report types will take about half the time to build. I'll share the numbers at the sprint review.\nBest regards",
+          "text": "Hi Mara,\nThree things: exports about twice as fast by next month, fewer Monday-morning surprises, and in the long run, new features like v2 arrive sooner because the code is easier to change.\nBest regards",
           "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Hai lợi ích cụ thể mà khách thấy được, và hứa đưa số liệu ở buổi sprint review.",
-          "next": "end"
-        },
-        {
-          "text": "Hi Mara,\nI could join your call with him for ten minutes and explain it with one slide: fewer bugs, faster exports, same date.\nBest regards",
-          "score": 22,
           "rep": {
             "client": 1
           },
-          "explain_vi": "Đề nghị gặp trực tiếp người ra quyết định với một slide đơn giản. Rất chủ động.",
-          "next": "end"
+          "explain_vi": "Ba lợi ích cụ thể, có mốc thời gian, nói bằng ngôn ngữ của khách hàng.",
+          "next": "word"
         },
         {
           "text": "Hi Mara,\nBetter code quality.\nBest regards",
           "score": 10,
-          "explain_vi": "\"Chất lượng code tốt hơn\" là lợi ích của team, không phải của khách. Hãy nói điều khách cảm nhận được.",
-          "better": "Hi Mara,\nExports will stop timing out, and new report types will take about half the time to build.\nBest regards",
+          "explain_vi": "\"Chất lượng code\" là lợi ích của team bạn, không phải của sếp Mara.",
+          "better": "Hi Mara,\nExports about twice as fast by next month, and fewer Monday-morning surprises.\nBest regards",
+          "next": "word"
+        }
+      ]
+    },
+    {
+      "id": "word",
+      "npcLine": "Hi,\nPerfect. One last, slightly silly request: could the plan say something other than 'debt'? My boss is a former banker. The word makes his eye twitch.\nMara",
+      "npcLine_vi": "Chào bạn,\nHoàn hảo. Một yêu cầu cuối, hơi ngớ ngẩn: kế hoạch có thể ghi từ gì khác thay cho \"nợ\" được không? Sếp tôi từng làm ngân hàng. Nghe chữ đó là mắt ông ấy giật giật.\nMara",
+      "guide_vi": "Đổi cách gọi cho dễ hiểu thì được, miễn là không che giấu nội dung. Giữ cả tên kỹ thuật trong ngoặc để minh bạch.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nOf course. We'll call it 'Reliability work (tech debt)'. Same work, kinder to his eye.\nBest regards",
+          "score": 25,
+          "explain_vi": "Linh hoạt nhưng vẫn minh bạch, kèm một câu đùa nhẹ. Khách hàng nào cũng thích.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nSorry, 'tech debt' is the correct term.\nBest regards",
+          "score": 10,
+          "explain_vi": "Đúng thuật ngữ, nhưng cứng nhắc với một yêu cầu nhỏ, vô hại.",
+          "better": "Hi Mara,\nOf course. We'll call it 'Reliability work (tech debt)'.\nBest regards",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nPerfect. \"Same date, fewer bugs, faster exports.\" My boss has uncircled it. Then he circled \"faster\". That's progress.\nCheers,\nMara",
-      "npcLine_vi": "Chào bạn,\nHoàn hảo. \"Cùng ngày giao, ít lỗi hơn, export nhanh hơn.\" Sếp tôi đã bỏ khoanh tròn. Rồi anh ấy khoanh chữ \"nhanh hơn\". Thế là tiến bộ rồi.\nThân,\nMara",
+      "npcLine": "Hi,\n'Reliability work'. My boss has uncircled it. Then he circled 'twice as fast'. Then he asked if we can do 30%. I said I'd ask. Please say no, I'd like v2 this year.\nCheers,\nMara",
+      "npcLine_vi": "Chào bạn,\n\"Công việc tăng độ ổn định\". Sếp tôi đã bỏ khoanh tròn. Rồi ông ấy khoanh tròn chữ \"nhanh gấp đôi\". Rồi ông ấy hỏi có thể làm 30% được không. Tôi nói tôi sẽ hỏi. Làm ơn nói không, tôi muốn có v2 trong năm nay.\nThân,\nMara",
       "end": true
     }
   ]

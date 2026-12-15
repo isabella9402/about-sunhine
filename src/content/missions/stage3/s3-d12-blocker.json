@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "Raise a blocker clearly",
-  "title_vi": "Báo blocker một cách rõ ràng",
+  "title": "Blocked: the API is \"done\" but not on staging",
+  "title_vi": "Bị chặn: API \"xong rồi\" nhưng chưa có trên staging",
   "npc": "jungkook",
   "location": "open_space",
   "requires": [
@@ -16,158 +16,175 @@
     "unblock",
     "escalate",
     "heads-up",
-    "mock-data"
+    "mock-data",
+    "blocked-on"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "yo 👋 saw you're on the PDF export. need anything from backend? i'm going into focus mode in 5 min. 3 hours. headphones on. snacks ready 🍪",
-      "npcLine_vi": "chào 👋 thấy bạn đang làm phần xuất PDF. cần gì từ backend không? 5 phút nữa mình vào chế độ tập trung. 3 tiếng. đeo tai nghe. đồ ăn vặt sẵn sàng 🍪",
-      "guide_vi": "Heads-up = báo trước. Báo blocker rõ ràng: bạn bị chặn ở đâu, cần gì cụ thể, và ảnh hưởng ra sao. Đừng nói chung chung.",
+      "npcLine": "yo 👋 what's up? kinda heads-down rn. coffee #3 ☕",
+      "npcLine_vi": "chào 👋 có gì không? đang tập trung cao độ (rn = right now, bây giờ). cà phê số 3 ☕",
+      "guide_vi": "Báo blocker trên Slack: nói ngay bạn bị chặn bởi cái gì (blocked on...) và hỏi một câu cụ thể. 💬 \"heads-down\" = đang tập trung, không muốn bị làm phiền lâu. 💬 \"ETA\" = khi nào xong.",
       "choices": [
         {
-          "text": "Hi Jungkook, quick heads-up: I'm blocked on the PDF export. I need the /reports endpoint to return the chart data. Could you add it today? Without it, I can't start the charts.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Hoàn hảo: rõ blocker, rõ yêu cầu, rõ ảnh hưởng, lịch sự.",
-          "next": "details"
-        },
-        {
-          "text": "hey, the API doesn't work for me",
-          "score": 10,
-          "explain_vi": "Quá mơ hồ: API nào, lỗi gì, bạn cần gì? Jungkook sẽ phải hỏi lại.",
-          "better": "Quick heads-up: I need the /reports endpoint to return the chart data. Could you add it today?",
-          "next": "vague"
-        },
-        {
-          "text": "nope, all good! 👍",
-          "score": 4,
-          "explain_vi": "Bạn đang bị chặn mà! Không báo bây giờ thì 3 tiếng nữa mới hỏi được.",
-          "better": "Quick heads-up: I'm blocked. I need chart data from the /reports endpoint.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "vague",
-      "npcLine": "doesn't work how? 🤔 error? empty? on fire? 🔥 i need details. i'm a backend dev, not a fortune teller 🔮",
-      "npcLine_vi": "không chạy là sao? 🤔 lỗi? trống trơn? cháy? 🔥 mình cần chi tiết. mình là dev backend, không phải thầy bói 🔮",
-      "guide_vi": "Bổ sung chi tiết: gọi endpoint nào, nhận được gì, cần gì.",
-      "choices": [
-        {
-          "text": "sorry, more details: GET /reports returns the totals, but no chart data. i need monthly numbers for the charts. could you add them today?",
+          "text": "Hi! Quick one: I'm blocked on the /reports endpoint for the PDF export. Do you have an ETA?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Giờ thì rõ ràng: endpoint, kết quả hiện tại, điều bạn cần.",
-          "next": "details"
+          "explain_vi": "Một câu là đủ: bị chặn bởi cái gì, cho việc gì, và câu hỏi cụ thể. Tôn trọng thời gian của người đang tập trung.",
+          "next": "done"
         },
         {
-          "text": "it just doesn't work, you know?",
+          "text": "Sorry to bother you! When you have five minutes, could we talk about the /reports API? It's blocking my PDF work.",
+          "score": 22,
+          "explain_vi": "Lịch sự, tôn trọng thời gian của Jungkook, và nói rõ việc gì đang bị chặn.",
+          "next": "done"
+        },
+        {
+          "text": "hey u there?",
           "score": 3,
-          "explain_vi": "Jungkook vẫn không biết bạn cần gì. Hãy nói cụ thể.",
-          "better": "GET /reports returns no chart data. I need monthly numbers. Could you add them?",
+          "explain_vi": "\"Có đó không?\" mà không nói việc gì: người kia phải chờ thêm một tin nữa mới biết. Hãy nói thẳng vấn đề.",
+          "better": "Hi! Quick one: I'm blocked on the /reports endpoint for the PDF export. Do you have an ETA?",
           "retry": true
         }
       ]
     },
     {
-      "id": "details",
-      "npcLine": "ahh got it. monthly numbers. what format do you want? array or object? your choice. choose wisely 🧙",
-      "npcLine_vi": "à hiểu rồi. số liệu theo tháng. bạn muốn định dạng nào? mảng hay object? tuỳ bạn. chọn khôn ngoan nhé 🧙",
-      "guide_vi": "Trả lời cụ thể và giải thích ngắn tại sao, để backend làm đúng ngay lần đầu.",
+      "id": "done",
+      "npcLine": "wait, it's done! merged yesterday 😎 just call GET /api/reports on staging",
+      "npcLine_vi": "khoan, xong rồi mà! gộp từ hôm qua 😎 cứ gọi GET /api/reports trên staging",
+      "guide_vi": "Nghe có vẻ xong... nhưng hãy thử thật rồi báo kết quả cụ thể. 💬 \"404\" = không tìm thấy.",
       "choices": [
         {
-          "text": "an array, please: one item per month with \"month\" and \"total\". that's easiest for the chart library.",
+          "text": "I just tried it on staging and got a 404. Is it deployed there, or only merged to main?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thử ngay, báo kết quả chính xác, và đặt câu hỏi đúng: \"merged\" và \"deployed\" là hai chuyện khác nhau.",
+          "next": "deploy"
+        },
+        {
+          "text": "Great, thanks!",
+          "score": 10,
+          "explain_vi": "Đừng tin \"xong rồi\" khi chưa tự thử. Mười phút sau bạn vẫn bị chặn.",
+          "better": "I just tried it on staging and got a 404. Is it deployed there, or only merged?",
+          "next": "later"
+        }
+      ]
+    },
+    {
+      "id": "later",
+      "npcLine": "(Ten minutes later.) jungkook: did it work? 🙂",
+      "npcLine_vi": "(Mười phút sau.) jungkook: chạy được chưa? 🙂",
+      "choices": [
+        {
+          "text": "Not yet, I get a 404 on staging. Could it be merged but not deployed?",
+          "score": 22,
+          "explain_vi": "Báo lỗi cụ thể và đoán đúng nguyên nhân.",
+          "next": "deploy"
+        },
+        {
+          "text": "no",
+          "score": 3,
+          "explain_vi": "Một chữ \"no\" không giúp Jungkook tìm ra lỗi. Lỗi gì? Ở đâu?",
+          "better": "Not yet, I get a 404 on staging. Could it be merged but not deployed?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "deploy",
+      "npcLine": "ohhh 🤦 merged, not deployed. the staging deploy is broken since this morning. Daniel's on it. no ETA. sorry!!",
+      "npcLine_vi": "ồồ 🤦 gộp rồi, nhưng chưa deploy. việc deploy lên staging bị hỏng từ sáng. Daniel đang xử lý. chưa biết bao giờ xong. xin lỗi nha!!",
+      "guide_vi": "Bất ngờ: code đã xong nhưng môi trường bị hỏng. Đừng ngồi chờ. Tự gỡ (unblock) bằng mock data (dữ liệu giả cùng định dạng), và báo trước (heads-up) cho tech lead nếu deadline bị ảnh hưởng.",
+      "choices": [
+        {
+          "text": "No worries! To unblock myself, I'll use mock data with the same JSON shape. Could you send me a sample response?",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Rõ ràng, cụ thể, có lý do. Jungkook làm được ngay.",
-          "next": "priority"
+          "explain_vi": "Không đổ lỗi, tự tìm cách làm tiếp, và nhờ một việc nhỏ cụ thể. Đây là kỹ năng quan trọng nhất của junior.",
+          "next": "mock"
         },
         {
-          "text": "anything is fine",
-          "score": 12,
-          "explain_vi": "Dễ tính nhưng không giúp được. Bạn là người dùng dữ liệu, bạn biết định dạng nào tiện nhất.",
-          "better": "an array, please: one item per month with \"month\" and \"total\".",
-          "next": "priority"
+          "text": "Got it. Should we give J-Hope a heads-up? It might affect Friday.",
+          "score": 22,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Báo sớm cho tech lead khi deadline có rủi ro: escalate đúng lúc, không phải mách lẻo.",
+          "next": "escalate"
+        },
+        {
+          "text": "Okay, I'll wait until it's fixed.",
+          "score": 8,
+          "explain_vi": "Ngồi chờ khi deadline là thứ Sáu? Hãy tự gỡ bằng mock data.",
+          "better": "No worries! I'll use mock data with the same JSON shape. Could you send me a sample response?",
+          "next": "mock"
         }
       ]
     },
     {
-      "id": "priority",
-      "npcLine": "ok easy. BUT problem: i'm also fixing a payment bug for Mara's team. can't do both today 😅 which one is more important?",
-      "npcLine_vi": "ok dễ thôi. NHƯNG có vấn đề: mình cũng đang sửa bug thanh toán cho team của Mara. hôm nay không làm được cả hai 😅 cái nào quan trọng hơn?",
-      "guide_vi": "Escalate = chuyển vấn đề lên người có quyền quyết định. Khi hai việc tranh nhau, đừng tự quyết thay người khác.",
+      "id": "escalate",
+      "npcLine": "good call. post it in #pdf-export and tag me + J-Hope, i'll add the details. also want a sample JSON so you can work with mock data?",
+      "npcLine_vi": "ý hay. đăng vào #pdf-export và tag mình với J-Hope, mình sẽ thêm chi tiết. muốn mình gửi JSON mẫu để bạn làm với dữ liệu giả không?",
       "choices": [
         {
-          "text": "Payments sound more urgent, but let's not guess. I'll escalate it to J-Hope. Meanwhile, I'll work on the PDF layout, so I'm not completely blocked.",
-          "score": 25,
-          "rep": {
-            "team": 2,
-            "boss": 1
-          },
-          "explain_vi": "Tuyệt vời: không ích kỷ, escalate đúng người, và vẫn có việc để làm trong lúc chờ.",
+          "text": "Yes please! I'll build the PDF with mock data until staging is back.",
+          "score": 22,
+          "explain_vi": "Nhận ngay giải pháp và làm tiếp.",
           "next": "mock"
         },
         {
-          "text": "Mine, obviously.",
+          "text": "No, I'll just wait.",
           "score": 8,
-          "explain_vi": "Ưu tiên không phải do bạn tự quyết. Bug thanh toán có thể ảnh hưởng tiền của khách.",
-          "better": "Payments sound more urgent. Let's ask J-Hope to decide.",
+          "explain_vi": "Jungkook vừa đưa bạn cách tự gỡ. Hãy nhận lấy!",
+          "better": "Yes please! I'll build the PDF with mock data until staging is back.",
           "next": "mock"
-        },
-        {
-          "text": "Just do both. Sleep is optional.",
-          "score": 3,
-          "explain_vi": "Bắt đồng nghiệp làm thêm giờ không phải là giải pháp. 😅",
-          "better": "Let's ask J-Hope which one comes first.",
-          "retry": true
         }
       ]
     },
     {
       "id": "mock",
-      "npcLine": "J-Hope says payments first 💳 your endpoint tomorrow at 10. so... what will you do until then? please don't say \"wait\" 🙏",
-      "npcLine_vi": "J-Hope nói thanh toán trước 💳 endpoint của bạn 10 giờ sáng mai. vậy... bạn sẽ làm gì trong lúc chờ? làm ơn đừng nói \"chờ\" 🙏",
-      "guide_vi": "Mock data = dữ liệu giả, cùng định dạng với dữ liệu thật, để làm tiếp khi API chưa sẵn sàng.",
+      "npcLine": "sent 📎 reports-sample.json. oh and heads-up: i'm OOO tomorrow. my cousin's wedding in Cần Thơ 🎉",
+      "npcLine_vi": "gửi rồi 📎 reports-sample.json. à, báo trước: mai mình nghỉ (OOO = out of office). đám cưới em họ ở Cần Thơ 🎉",
+      "guide_vi": "Bất ngờ thứ hai: người duy nhất hiểu API sẽ nghỉ ngày mai. Chúc mừng, rồi hỏi ngay ai sẽ thay. 💬 \"OOO\" = out of office, vắng mặt.",
       "choices": [
         {
-          "text": "i'll use mock data with the same format, so i can build the charts today. when your endpoint is ready, i'll just switch the URL.",
+          "text": "Thanks, and congrats to your cousin! Who should I ask about the API tomorrow? I'll mention it at stand-up too.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Rất chủ động: không ngồi chờ, và chuyển sang dữ liệu thật dễ dàng.",
+          "explain_vi": "Lịch sự, và giải quyết rủi ro ngày mai ngay hôm nay. Rất chuyên nghiệp.",
           "next": "end"
         },
         {
-          "text": "i'll work on other tickets until tomorrow.",
-          "score": 12,
-          "explain_vi": "Không sai, nhưng bạn có thể làm tiếp chính tính năng này bằng dữ liệu giả.",
-          "better": "i'll use mock data with the same format, so i can build the charts today.",
+          "text": "Thanks! Congrats! 🎉",
+          "score": 10,
+          "explain_vi": "Dễ thương, nhưng mai bạn hỏi ai về API? Hãy hỏi ngay bây giờ.",
+          "better": "Thanks, and congrats to your cousin! Who should I ask about the API tomorrow?",
           "next": "end"
         },
         {
-          "text": "i'll wait. and watch you work. 👀",
-          "score": 3,
-          "explain_vi": "Jungkook sẽ không tập trung nổi đâu 😅 Hãy tìm cách làm tiếp.",
-          "better": "i'll use mock data, so i can build the charts today.",
+          "text": "Can you take your laptop to the wedding?",
+          "score": 2,
+          "explain_vi": "Mang laptop đi ăn cưới? Cô dâu sẽ không vui. Mẹ Jungkook còn không vui hơn. 😅",
+          "better": "Congrats! Who should I ask about the API tomorrow?",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "perfect. mock data today, real endpoint tomorrow at 10 ☀️ you'll be fully unblocked by lunch. thanks for the clear messages. most people just send me \"hi\" and then disappear for 40 minutes 👻",
-      "npcLine_vi": "hoàn hảo. hôm nay dùng dữ liệu giả, mai 10 giờ có endpoint thật ☀️ trước trưa là bạn hết bị chặn. cảm ơn vì nhắn rõ ràng. đa số mọi người chỉ nhắn \"hi\" rồi biến mất 40 phút 👻",
-      "guide_vi": "Đừng chỉ nhắn \"hi\" rồi chờ. Viết luôn vấn đề, điều bạn cần, và mức độ ảnh hưởng trong một tin nhắn.",
+      "npcLine": "ask RM, he knows the API. and pls don't ping me at the wedding. unless prod is on fire. actually even then, ping Daniel 😂☕",
+      "npcLine_vi": "hỏi RM nhé, anh ấy biết API. và đừng nhắn mình trong đám cưới. trừ khi production đang cháy. mà kể cả vậy, nhắn Daniel 😂☕",
+      "guide_vi": "Báo blocker tốt: nói rõ bị chặn bởi gì, thử và báo kết quả cụ thể, tự gỡ bằng mock data, báo trước rủi ro, và hỏi người thay thế.",
       "end": true
     }
   ]

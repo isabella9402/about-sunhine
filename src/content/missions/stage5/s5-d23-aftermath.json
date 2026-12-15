@@ -22,108 +22,82 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "found it 🕵️ the backup was moved to 8:45 by... Suga. on Friday. the commit message says 'stop waking me up at 3am' 😂 should I post it in #general?",
-      "npcLine_vi": "tìm ra rồi 🕵️ bản sao lưu bị dời sang 8 giờ 45 bởi... Suga. hôm thứ Sáu. commit ghi \"đừng đánh thức tôi lúc 3 giờ sáng nữa\" 😂 tôi đăng lên #general nhé?",
-      "guide_vi": "Blameless postmortem: tìm nguyên nhân trong quy trình, không bêu tên cá nhân. Contributing factor = yếu tố góp phần gây ra sự cố.",
+      "npcLine": "found it 🕵️ the backup was moved to 8:45 by... Suga. on Friday. the commit message says 'stop waking me up at 3am' 😂 I made a meme. should I post it in #general?",
+      "npcLine_vi": "tìm ra rồi 🕵️ người dời backup sang 8:45 là... Suga. vào thứ Sáu. commit message ghi \"đừng đánh thức tôi lúc 3 giờ sáng nữa\" 😂 mình làm cả meme rồi. đăng lên #general nhé?",
+      "guide_vi": "Postmortem blameless = phân tích sự cố không đổ lỗi cho cá nhân, tập trung vào hệ thống và quy trình. Người làm sai thường có lý do, và lý do đó mới là thứ cần sửa.",
       "choices": [
         {
-          "text": "please don't 😅 it's not about Suga. the real question is why one schedule change could break reports with no review and no alert. let's put that in the postmortem",
+          "text": "please don't 😅 our postmortems are blameless. the question isn't 'who', it's 'why was that easy to do?' could you ask Suga privately why he moved it?",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Bảo vệ đồng nghiệp và chuyển câu hỏi sang quy trình. Đúng tinh thần không đổ lỗi.",
-          "next": "factors"
-        },
-        {
-          "text": "haha, poor Suga. let's talk to him privately first. he probably had a good reason. then we look at the process, not the person",
-          "score": 22,
-          "explain_vi": "Nói chuyện riêng trước, giả định thiện chí, rồi mới nhìn vào quy trình. Rất tử tế.",
+          "explain_vi": "Giữ đúng tinh thần blameless và chuyển câu hỏi từ \"ai\" sang \"tại sao\". V xóa meme. Hơi tiếc.",
           "next": "suga"
         },
         {
-          "text": "yes, but add a funny gif",
-          "score": 8,
-          "explain_vi": "Ảnh vui về đồng nghiệp gây sự cố: buồn cười với mọi người, trừ Suga.",
-          "better": "please don't. it's not about Suga. let's look at why there was no review and no alert",
-          "next": "gif"
+          "text": "haha it's funny but maybe not in #general. what made the backup so easy to move?",
+          "score": 20,
+          "explain_vi": "Nhẹ nhàng và đặt đúng câu hỏi về hệ thống.",
+          "next": "suga"
         },
         {
-          "text": "post it with his photo and a crown 👑",
-          "score": 2,
-          "explain_vi": "Suga sẽ tỉnh dậy. Và Suga giữ mật khẩu wifi. Đừng. 😱",
+          "text": "post it! everyone needs a laugh today 😂",
+          "score": 3,
+          "explain_vi": "Một meme đổ lỗi công khai, và Suga giữ mật khẩu Wi-Fi của cả công ty. Hai lý do để không đăng. 📵",
           "retry": true
         }
       ]
     },
     {
-      "id": "gif",
-      "npcLine": "😬 I almost did. then I remembered our postmortems are blameless. and Suga controls the wifi password. so... what should we focus on instead?",
-      "npcLine_vi": "😬 suýt thì tôi làm thật. rồi tôi nhớ ra postmortem của chúng ta không đổ lỗi. và Suga giữ mật khẩu wifi. vậy... nên tập trung vào điều gì?",
-      "choices": [
-        {
-          "text": "the contributing factors: schedule changes don't need a review, and we had no alert for database locks. that's what we fix",
-          "score": 25,
-          "explain_vi": "Gọi tên các yếu tố trong quy trình. Sửa hệ thống, không sửa con người.",
-          "next": "factors"
-        },
-        {
-          "text": "on not doing it again",
-          "score": 10,
-          "explain_vi": "Đúng, nhưng chung chung. Hãy chỉ ra cụ thể điều gì trong quy trình cần sửa.",
-          "better": "the contributing factors: no review for schedule changes, and no alert for database locks",
-          "next": "factors"
-        }
-      ]
-    },
-    {
       "id": "suga",
-      "npcLine": "talked to him 😴 the 3am backup kept triggering a disk alert that woke him up every Monday. so he moved it. honestly, fair 😅",
-      "npcLine_vi": "nói chuyện với anh ấy rồi 😴 bản sao lưu lúc 3 giờ sáng cứ kích hoạt cảnh báo ổ đĩa làm anh ấy thức giấc mỗi thứ Hai. nên anh ấy dời nó đi. thật lòng thì, cũng hợp lý 😅",
+      "npcLine": "talked to him 😴 every Monday the 3am backup triggered a disk alert that woke him up. so he moved it. schedule changes don't need a review, so nobody noticed. honestly? fair 😅",
+      "npcLine_vi": "đã nói chuyện với anh ấy 😴 mỗi thứ Hai, bản backup lúc 3 giờ sáng làm bật cảnh báo ổ đĩa và đánh thức anh ấy. nên anh ấy dời nó đi. thay đổi lịch chạy không cần review, nên không ai để ý. thật lòng mà nói? cũng hợp lý 😅",
+      "guide_vi": "Contributing factor = yếu tố góp phần gây ra sự cố. Một sự cố thường có nhiều yếu tố, không chỉ một \"thủ phạm\".",
       "choices": [
         {
-          "text": "fair indeed. so we have two contributing factors: a noisy alert, and no review for schedule changes. let's fix both, not blame Suga",
+          "text": "so three contributing factors: a noisy alert that wakes people up, schedule changes without review, and no warning when heavy jobs run during business hours. none of them is 'Suga'",
           "score": 25,
-          "explain_vi": "Hiểu lý do, gọi tên đúng hai yếu tố trong quy trình. Suga sẽ ngủ ngon hơn, hệ thống cũng vậy.",
+          "explain_vi": "Liệt kê yếu tố hệ thống rõ ràng, và câu cuối khẳng định tinh thần blameless. V thả 💯.",
           "next": "factors"
         },
         {
-          "text": "okay, but he still broke it",
-          "score": 10,
-          "explain_vi": "Đúng về mặt kỹ thuật, nhưng quy trình đã cho phép điều đó xảy ra. Hãy sửa quy trình.",
-          "better": "so we have two contributing factors: a noisy alert, and no review for schedule changes",
+          "text": "ok so the root cause is Suga being sleepy",
+          "score": 6,
+          "explain_vi": "Lại quay về đổ lỗi cá nhân. Cảnh báo ồn ào và quy trình thiếu review mới là nguyên nhân.",
+          "better": "contributing factors: a noisy alert, schedule changes without review, and no warning for heavy jobs during business hours",
           "next": "factors"
         }
       ]
     },
     {
       "id": "factors",
-      "npcLine": "okay, I'm writing the postmortem 📝 contributing factors listed. also: Daniel says there was a near-miss last month. same backup, less traffic, nobody noticed. anything else to add?",
-      "npcLine_vi": "rồi, tôi đang viết postmortem 📝 đã liệt kê các yếu tố góp phần. còn nữa: Daniel nói tháng trước đã có một lần suýt xảy ra sự cố. cùng bản sao lưu, ít lưu lượng hơn, không ai để ý. còn gì cần thêm không?",
-      "guide_vi": "Near-miss = sự cố suýt xảy ra. Runbook = tài liệu hướng dẫn từng bước xử lý một tình huống, để ai cũng làm được.",
+      "npcLine": "writing the postmortem 📝 also Daniel says there was a near-miss last month: same backup ran late, less traffic, nobody noticed. Kevin's little cousin. anything else for the action items?",
+      "npcLine_vi": "đang viết postmortem 📝 Daniel còn nói tháng trước có một lần suýt xảy ra sự cố: cùng bản backup chạy trễ, ít người dùng hơn, không ai để ý. em họ của Kevin. còn gì cần thêm vào danh sách việc cần làm không?",
+      "guide_vi": "Near-miss = suýt xảy ra sự cố. Ghi lại near-miss vì nó là lời cảnh báo miễn phí. Runbook = tài liệu hướng dẫn từng bước khi xử lý sự cố.",
       "choices": [
         {
-          "text": "yes: a runbook for this, so anyone can pause the backup in two minutes. and let's add the near-miss too, so we learn from it",
+          "text": "yes: add the near-miss, because it was a free warning we missed. and a runbook step: 'pause the backup if reports slow down'. next time it's a two-minute fix",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Biến bài học thành công cụ (runbook) và học cả từ lần suýt xảy ra. Postmortem chất lượng.",
+          "explain_vi": "Ghi lại near-miss và biến bài học thành một bước runbook cụ thể. Lần sau ai trực cũng xử lý được.",
           "next": "end"
         },
         {
-          "text": "no, I think we're done",
-          "score": 10,
-          "explain_vi": "Bỏ lỡ cơ hội: lần suýt xảy ra là một dấu hiệu cảnh báo đáng ghi lại.",
-          "better": "yes: a runbook, so anyone can pause the backup in two minutes. and add the near-miss",
+          "text": "nah, the near-miss doesn't matter, nothing broke",
+          "score": 8,
+          "explain_vi": "Near-miss chính là sự cố hôm nay, chỉ là may mắn hơn. Đừng bỏ qua lời cảnh báo miễn phí.",
+          "better": "add the near-miss, it was a free warning. and a runbook step: 'pause the backup if reports slow down'",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "added 📚 runbook ticket created. Suga reacted with 😴👍. that's his highest honour. I named the incident 'Kevin Three' anyway. some traditions are sacred 🐛",
-      "npcLine_vi": "đã thêm 📚 đã tạo ticket viết runbook. Suga thả 😴👍. đó là vinh dự cao nhất của anh ấy. tôi vẫn đặt tên sự cố là \"Kevin Ba\". có những truyền thống là bất khả xâm phạm 🐛",
+      "npcLine": "added 📚 Suga's alert is fixed, so he now sleeps through Monday nights. he called it 'the best postmortem ever'. he didn't attend. he was asleep. I named the incident 'Kevin Three' anyway. some traditions are sacred 🐛",
+      "npcLine_vi": "đã thêm 📚 cảnh báo của Suga đã được sửa, nên giờ anh ấy ngủ ngon cả đêm thứ Hai. anh ấy gọi đây là \"buổi postmortem hay nhất từ trước tới nay\". anh ấy không tham dự. anh ấy đang ngủ. dù sao mình vẫn đặt tên sự cố là \"Kevin Ba\". có những truyền thống là bất khả xâm phạm 🐛",
       "end": true
     }
   ]

@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "A production question: the CPU spike",
-  "title_vi": "Câu hỏi production: CPU tăng vọt",
+  "title": "The 11:02 CPU spike",
+  "title_vi": "CPU tăng vọt lúc 11:02",
   "npc": "daniel",
   "location": "open_space",
   "requires": [
@@ -21,126 +21,158 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hey. Quick production question. Database CPU usage just jumped to 90%. It started at 11:02. Did you run something at 11:02? Asking for a friend. The friend is me.",
-      "npcLine_vi": "Chào. Hỏi nhanh về production. CPU của database vừa vọt lên 90%. Bắt đầu lúc 11 giờ 02. Bạn có chạy gì lúc 11 giờ 02 không? Hỏi giùm bạn tôi thôi. Bạn tôi là tôi.",
-      "guide_vi": "Baseline = mức bình thường, dùng làm mốc để so sánh. Khi DevOps hỏi về sự cố, hãy trả lời nhanh và chính xác, kể cả khi đó là lỗi của mình.",
+      "npcLine": "Hey. Quick production question. Database CPU just jumped to 90%. It started at 11:02. Did you run something at 11:02? Asking for a friend. The friend is me.",
+      "npcLine_vi": "Chào. Hỏi nhanh về production. CPU của database vừa nhảy lên 90%. Bắt đầu lúc 11:02. Bạn có chạy gì lúc 11:02 không? Hỏi giùm một người bạn. Người bạn đó là tôi.",
+      "guide_vi": "Bình tĩnh, kiểm tra trước khi trả lời, và cùng tìm nguyên nhân. 💬 \"asking for a friend\" = câu đùa khi hỏi chuyện của chính mình.",
       "choices": [
         {
-          "text": "Yes, probably. At 11:00 I started creating the new index on the reports table. That could explain the high CPU usage. Is it affecting users?",
+          "text": "not me, I think. our index is planned for tonight, off-peak. can you check which query is running? I'll watch the dashboard too",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Nhận ngay, giải thích nguyên nhân có thể, và hỏi điều quan trọng nhất: người dùng có bị ảnh hưởng không.",
-          "next": "users"
+          "explain_vi": "Trả lời có căn cứ (kế hoạch tối nay) và cùng điều tra ngay.",
+          "next": "who"
         },
         {
-          "text": "Let me check my terminal. ...Yes, the index migration started at 11:01. I'm sorry, I thought it would be quick on two million rows.",
+          "text": "let me check my terminal history first 👀 ...nothing on prod from me. what does the slow query log say?",
           "score": 22,
-          "explain_vi": "Kiểm tra trước khi trả lời, rồi nhận lỗi thật lòng. Rất đáng tin.",
-          "next": "sorry"
+          "explain_vi": "Kiểm tra bản thân trước khi trả lời. Rất đáng tin.",
+          "next": "who"
         },
         {
-          "text": "Maybe? I ran a few things.",
-          "score": 8,
-          "explain_vi": "Mơ hồ trong lúc có sự cố. Hãy kiểm tra và nói chính xác bạn đã chạy gì.",
-          "better": "Yes, probably. At 11:00 I started creating the new index. Is it affecting users?",
-          "next": "users"
-        },
-        {
-          "text": "Not me. I've been in meetings all morning.",
+          "text": "not me 🤷 good luck",
           "score": 2,
-          "explain_vi": "Nhưng terminal của bạn thì không đi họp. Daniel đã thấy lịch sử lệnh.",
+          "explain_vi": "Kể cả khi không phải bạn, đây vẫn là tính năng của bạn. Hãy cùng tìm nguyên nhân.",
+          "better": "not me, I think. our index is planned for tonight. can you check which query is running?",
           "retry": true
         }
       ]
     },
     {
-      "id": "users",
-      "npcLine": "Some users, yes. The reports page is slower, not broken. The index is 60% done. Your call: stop it, or let it finish?",
-      "npcLine_vi": "Có, một số người dùng. Trang báo cáo chậm hơn, chưa hỏng. Index đã xong 60%. Bạn quyết: dừng lại, hay để nó chạy xong?",
+      "id": "who",
+      "npcLine": "found it. CREATE INDEX on reports. session user: jungkook. 🙃 he says \"staging was so fast, I got excited\". it's 60% done. reports page is slower, not broken. your feature, your call: stop it, or let it finish?",
+      "npcLine_vi": "tìm ra rồi. CREATE INDEX trên bảng reports. người chạy: jungkook. 🙃 cậu ấy nói \"trên staging nhanh quá, em hào hứng quá\". đã xong 60%. trang báo cáo chậm hơn, nhưng không hỏng. tính năng của bạn, bạn quyết: dừng lại, hay để nó chạy xong?",
+      "guide_vi": "Pha bất ngờ: đồng nghiệp đã chạy trước. Ra quyết định dựa trên ảnh hưởng: đã xong 60%, trang vẫn chạy. Đặt ngưỡng an toàn để dừng nếu tệ hơn.",
       "choices": [
         {
-          "text": "Let's let it finish. It's 60% done, and stopping now wastes that work. I'll watch the dashboards and post an update in #incidents every ten minutes.",
+          "text": "let's let it finish. it's 60% done and the page still works. I'll tell Mara's team and watch the dashboard until it's done",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Quyết định rõ ràng, có lý do, và cập nhật đều đặn cho mọi người. Trong sự cố, giao tiếp quan trọng ngang với sửa lỗi.",
-          "next": "rule"
+          "explain_vi": "Quyết định có lý do, có kế hoạch theo dõi, và nghĩ tới khách hàng.",
+          "next": "done"
         },
         {
-          "text": "Let's stop it. Slower pages at lunchtime aren't worth it. I'll restart it tonight in off-peak hours, after 10 p.m.",
+          "text": "let it finish, but if CPU goes over 95%, we cancel it",
           "score": 22,
-          "explain_vi": "Cũng là quyết định tốt: ưu tiên người dùng, làm lại vào giờ thấp điểm.",
-          "next": "rule"
+          "explain_vi": "Quyết định có ngưỡng an toàn rõ ràng. Rất chuyên nghiệp.",
+          "next": "done"
         },
         {
-          "text": "No idea. What do you think?",
+          "text": "stop it right now!",
           "score": 8,
-          "explain_vi": "Đây là thay đổi của bạn, Daniel muốn bạn quyết định. Hãy chọn một phương án và nói lý do.",
-          "better": "Let's let it finish. It's 60% done. I'll post updates every ten minutes.",
-          "next": "rule"
+          "explain_vi": "Dừng giữa chừng thì phí 60% công sức và có thể phải dọn dẹp chỉ mục dở dang. Trang vẫn đang chạy được.",
+          "better": "let's let it finish. it's 60% done and the page still works. I'll watch the dashboard",
+          "next": "stopped"
         }
       ]
     },
     {
-      "id": "sorry",
-      "npcLine": "No need to be sorry. Just be fast. 🙂 The reports page is slower, not broken. The index is 60% done. Your call: stop it, or let it finish?",
-      "npcLine_vi": "Không cần xin lỗi. Chỉ cần nhanh. 🙂 Trang báo cáo chậm hơn, chưa hỏng. Index đã xong 60%. Bạn quyết: dừng lại, hay để nó chạy xong?",
+      "id": "done",
+      "npcLine": "done ✅ CPU is back to its normal baseline of 30% 📉 Jungkook sent me a coffee emoji as an apology. it's his fifth today. oh, and Mara is asking in the client channel: \"was the reports page slow just now? 😅\"",
+      "npcLine_vi": "xong ✅ CPU về mức nền bình thường 30% 📉 Jungkook gửi tôi một emoji cà phê để xin lỗi. ly thứ năm trong ngày của cậu ấy. à, và Mara đang hỏi trong kênh khách hàng: \"trang báo cáo vừa nãy bị chậm à? 😅\"",
+      "guide_vi": "\"Baseline\" = mức nền bình thường, dùng để so sánh. Khách hỏi giữa sự cố: trả lời ngắn, thật, nói rõ ảnh hưởng và khi nào ổn. Không đổ lỗi cho đồng nghiệp trước mặt khách.",
       "choices": [
         {
-          "text": "Let's let it finish. It's 60% done, and stopping now wastes that work. I'll watch the dashboards and post an update in #incidents every ten minutes.",
+          "text": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. Nothing was lost, and it's back to normal now.",
           "score": 25,
           "rep": {
-            "team": 1
+            "client": 1
           },
-          "explain_vi": "Quyết định rõ ràng, có lý do, và cập nhật đều đặn cho mọi người. Trong sự cố, giao tiếp quan trọng ngang với sửa lỗi.",
+          "explain_vi": "Thành thật, nói rõ ảnh hưởng và thời gian, trấn an về dữ liệu. Không đổ lỗi.",
           "next": "rule"
         },
         {
-          "text": "Let's stop it. Slower pages at lunchtime aren't worth it. I'll restart it tonight in off-peak hours, after 10 p.m.",
-          "score": 22,
-          "explain_vi": "Cũng là quyết định tốt: ưu tiên người dùng, làm lại vào giờ thấp điểm.",
+          "text": "hi Mara, a short slowdown from some maintenance. all good now 🙏",
+          "score": 20,
+          "explain_vi": "Ngắn gọn và lịch sự.",
           "next": "rule"
         },
         {
-          "text": "No idea. What do you think?",
-          "score": 8,
-          "explain_vi": "Đây là thay đổi của bạn, Daniel muốn bạn quyết định. Hãy chọn một phương án và nói lý do.",
-          "better": "Let's let it finish. It's 60% done. I'll post updates every ten minutes.",
+          "text": "hi Mara, Jungkook broke it 🙃",
+          "score": 2,
+          "explain_vi": "Đổ lỗi cho đồng nghiệp trong kênh khách hàng. Jungkook sẽ đọc được. 😢",
+          "better": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. It's back to normal now.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "stopped",
+      "npcLine": "cancelled. CPU back to its 30% baseline 📉 but now there's half an index to clean up, and we still have to run it again tonight 🙃 also Mara is asking: \"was the reports page slow just now? 😅\"",
+      "npcLine_vi": "đã hủy. CPU về mức nền 30% 📉 nhưng giờ có một chỉ mục dở dang phải dọn, và tối nay vẫn phải chạy lại 🙃 Mara cũng đang hỏi: \"trang báo cáo vừa nãy bị chậm à? 😅\"",
+      "guide_vi": "\"Baseline\" = mức nền bình thường. Khách hỏi giữa sự cố: trả lời ngắn, thật, nói rõ ảnh hưởng và khi nào ổn. Không đổ lỗi cho đồng nghiệp trước mặt khách.",
+      "choices": [
+        {
+          "text": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. Nothing was lost, and it's back to normal now.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Thành thật, nói rõ ảnh hưởng và thời gian, trấn an về dữ liệu. Không đổ lỗi.",
           "next": "rule"
+        },
+        {
+          "text": "hi Mara, a short slowdown from some maintenance. all good now 🙏",
+          "score": 20,
+          "explain_vi": "Ngắn gọn và lịch sự.",
+          "next": "rule"
+        },
+        {
+          "text": "hi Mara, Jungkook broke it 🙃",
+          "score": 2,
+          "explain_vi": "Đổ lỗi cho đồng nghiệp trong kênh khách hàng. Jungkook sẽ đọc được. 😢",
+          "better": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. It's back to normal now.",
+          "retry": true
         }
       ]
     },
     {
       "id": "rule",
-      "npcLine": "Okay, sorted. CPU is back to its normal baseline of 30%. 📉 One rule for next time: big database changes happen off-peak. Can you add that to the team checklist?",
-      "npcLine_vi": "Rồi, ổn rồi. CPU về lại mức bình thường 30%. 📉 Một quy tắc cho lần sau: thay đổi lớn trên database làm vào giờ thấp điểm. Bạn thêm điều đó vào checklist của team được không?",
-      "guide_vi": "Off-peak = giờ thấp điểm, ít người dùng.",
+      "npcLine": "nice reply. Mara sent a 👍. one rule for next time, so this doesn't happen again? short pls, it's going on the team checklist",
+      "npcLine_vi": "trả lời hay. Mara gửi một 👍. một quy tắc cho lần sau để chuyện này không lặp lại? ngắn thôi, nó sẽ vào checklist của team",
+      "guide_vi": "\"Off-peak\" = giờ thấp điểm. Một quy tắc tốt: cụ thể (khi nào), có báo trước, có người theo dõi. Quy tắc nhắm vào quy trình, không nhắm vào người.",
       "choices": [
         {
-          "text": "Sure, I'll add it today: big indexes or migrations only after 10 p.m., with a heads-up in #dev first. Sorry again for the noise.",
+          "text": "big database changes run off-peak, after 8 p.m., with a heads-up in #dev and someone watching the dashboard",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Biến bài học thành quy tắc cụ thể cho cả team. Đó là cách một sự cố nhỏ giúp cả team tốt hơn.",
+          "explain_vi": "Cụ thể, đo được, nhắm vào quy trình chứ không đổ lỗi cho ai.",
           "next": "end"
         },
         {
-          "text": "Sure, if I remember.",
-          "score": 10,
-          "explain_vi": "\"Nếu tôi nhớ\" nghĩa là sẽ không ai nhớ. Hãy hứa làm ngay hôm nay.",
-          "better": "Sure, I'll add it today: big database changes only after 10 p.m.",
+          "text": "big database changes only off-peak, and always tell the team first",
+          "score": 20,
+          "explain_vi": "Đúng ý, ngắn gọn.",
           "next": "end"
+        },
+        {
+          "text": "Jungkook is not allowed to touch prod",
+          "score": 3,
+          "explain_vi": "Quy tắc nhắm vào người, không sửa được quy trình. Lần sau sẽ là người khác. 😅",
+          "better": "big database changes run off-peak, with a heads-up in #dev and someone watching the dashboard",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Good. Rule added, CPU calm, users happy. 🟢 I checked DNS anyway. Just in case. It's a habit now.",
-      "npcLine_vi": "Tốt. Đã thêm quy tắc, CPU bình tĩnh, người dùng vui vẻ. 🟢 Dù sao tôi cũng kiểm tra DNS rồi. Cho chắc. Giờ thành thói quen rồi.",
+      "npcLine": "added ✅ rule 14 on the checklist. CPU calm, Mara happy, Jungkook on decaf until Monday. his idea, not mine. I checked DNS anyway. just in case. it's a habit now",
+      "npcLine_vi": "đã thêm ✅ quy tắc số 14 trong checklist. CPU bình yên, Mara vui, Jungkook uống cà phê không caffeine đến thứ Hai. ý của cậu ấy, không phải của tôi. tôi vẫn kiểm tra DNS. để chắc thôi. giờ thành thói quen rồi",
       "end": true
     }
   ]

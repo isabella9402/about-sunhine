@@ -23,202 +23,248 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Bank sits very still. Mara is on the sofa with her laptop. Copter is \"just refilling the water\" for the third time. Bank: \"Copter says you have news. Copter's face says it's bad news. Go.\"",
-      "npcLine_vi": "Bank ngồi im như tượng. Mara ngồi trên sofa với laptop. Copter \"chỉ đang rót thêm nước\" lần thứ ba. Bank: \"Copter nói bạn có tin. Mặt Copter nói đó là tin xấu. Nói đi.\"",
-      "guide_vi": "Break the news = báo tin (thường là tin xấu). Level with someone = nói thật lòng, thẳng thắn với ai đó. Nói điều quan trọng nhất trước, rồi đưa ra phương án ngay.",
+      "npcLine": "Bank sits very still. Mara is on the sofa with her laptop. Copter is 'just refilling the water' for the third time. The glass was full. Bank: 'Copter says you have news. Copter's face says it's bad news. Go.'",
+      "npcLine_vi": "Bank ngồi im phăng phắc. Mara ngồi trên sofa với laptop. Copter đang \"rót thêm nước\" lần thứ ba. Ly vẫn đầy. Bank: \"Copter nói bạn có tin. Mặt Copter nói đó là tin xấu. Nói đi.\"",
+      "guide_vi": "Break the news = báo tin (thường là tin xấu). Level with someone = nói thật lòng, thẳng thắn. Công thức: tin chính trước, rồi phương án. Đừng vòng vo.",
       "choices": [
         {
-          "text": "I'll level with you: we can't deliver everything by Friday. Card payment will ship. Wallets, dark mode and the confetti move to next sprint. I have two options for you.",
+          "text": "I'll level with you: we can't deliver everything by Friday. Offline approvals will be in the demo. Push notifications, dark mode and Excel export move to next sprint. I have two options.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1,
+            "client": 1
           },
-          "explain_vi": "Tin xấu ở câu đầu, rõ cái gì vẫn kịp, cái gì hoãn, và có sẵn phương án. Bank thích kiểu nói này.",
+          "explain_vi": "Thẳng, rõ, có phương án. Bank thích người không lãng phí thời gian của anh ấy.",
           "next": "options"
         },
         {
           "text": "Before the details, could I check what matters most to you both for Friday? Then I'll show you exactly where we are.",
           "score": 22,
-          "explain_vi": "Hỏi ưu tiên của từng người trước để trình bày đúng trọng tâm. Khôn khéo, chỉ cần đừng vòng vo quá lâu.",
+          "explain_vi": "Hỏi ưu tiên trước để đóng khung tin xấu đúng chỗ. Khéo.",
           "next": "priorities"
         },
         {
-          "text": "So... the sprint has been really interesting. Lots of learning. Some challenges. Many lessons.",
+          "text": "So... the sprint has been really interesting. Lots of learning. Some challenges.",
           "score": 8,
-          "explain_vi": "Vòng vo trước mặt CEO làm tin xấu nghe còn tệ hơn. Hãy nói thẳng.",
-          "better": "I'll level with you: we can't deliver everything by Friday. Card payment will ship. I have two options for you.",
+          "explain_vi": "Vòng vo khiến tin xấu nghe còn tệ hơn. Bank đã bắt đầu gõ ngón tay.",
+          "better": "I'll level with you: we can't deliver everything by Friday. Offline approvals will be in the demo. Push notifications, dark mode and Excel export move to next sprint. I have two options.",
           "next": "stalling"
         },
         {
           "text": "Good news! Everything is fine. Mostly. Probably.",
           "score": 2,
-          "explain_vi": "Tô hồng tin xấu trước mặt Copter, người không biết nói dối và sẽ sửa lại từng chữ. 🙈",
+          "explain_vi": "Copter làm rơi ly nước. Copter không biết nói dối, và cũng không chịu nổi người khác nói dối. 💧",
+          "better": "I'll level with you: we can't deliver everything by Friday. Offline approvals will be in the demo. Push notifications, dark mode and Excel export move to next sprint. I have two options.",
           "retry": true
         }
       ]
     },
     {
       "id": "stalling",
-      "npcLine": "Bank: \"You've said 'learning' twice. In my experience, 'learning' means 'late'.\" Mara stops typing. Copter quietly puts the water down. \"Don't sugarcoat it. What's the actual news?\"",
-      "npcLine_vi": "Bank: \"Bạn đã nói 'học hỏi' hai lần. Theo kinh nghiệm của tôi, 'học hỏi' nghĩa là 'trễ'.\" Mara ngừng gõ phím. Copter lặng lẽ đặt bình nước xuống. \"Đừng bọc đường. Tin thật là gì?\"",
-      "guide_vi": "Sugarcoat = bọc đường, nói giảm nói tránh cho tin xấu nghe dễ chịu hơn. Với lãnh đạo, nói thẳng luôn tốt hơn.",
+      "npcLine": "Bank: \"You've said 'learning' twice. In my experience, 'learning' means 'late'.\" Mara stops typing. Copter quietly puts the water down. 'Don't sugarcoat it. What's the actual news?'",
+      "npcLine_vi": "Bank: \"Bạn nói 'học hỏi' hai lần rồi. Theo kinh nghiệm của tôi, 'học hỏi' nghĩa là 'trễ'.\" Mara ngừng gõ. Copter lặng lẽ đặt ly nước xuống. \"Đừng bọc đường. Tin thật là gì?\"",
+      "guide_vi": "Sugarcoat = bọc đường, nói giảm nói tránh cho tin xấu nghe dễ chịu hơn.",
       "choices": [
         {
-          "text": "You're right. We can't deliver everything by Friday. Card payment ships. Wallets, dark mode and the confetti move to next sprint. I have two options.",
+          "text": "You're right. We can't deliver everything by Friday. Offline approvals will be in the demo. Push notifications, dark mode and Excel export move to next sprint. I have two options.",
           "score": 25,
-          "explain_vi": "Nhận góp ý và nói thẳng ngay. Muộn một nhịp, nhưng vẫn rõ ràng và có phương án.",
+          "explain_vi": "Ngừng vòng vo, nói thẳng. Không khí dịu lại ngay.",
           "next": "options"
         },
         {
           "text": "It's a bit late. Not very late. Medium late.",
           "score": 10,
-          "explain_vi": "\"Trễ vừa vừa\" vẫn là bọc đường. Bank cần biết cái gì kịp, cái gì không.",
-          "better": "We can't deliver everything by Friday. Card payment ships, the rest moves to next sprint. I have two options.",
+          "explain_vi": "\"Trễ vừa vừa\" vẫn chưa nói được cái gì trễ và có phương án gì.",
+          "better": "I'll level with you: we can't deliver everything by Friday. Offline approvals will be in the demo. Push notifications, dark mode and Excel export move to next sprint. I have two options.",
           "next": "options"
         }
       ]
     },
     {
       "id": "priorities",
-      "npcLine": "Mara: \"For Friday, my VP needs to pay with a card in the demo. That's it.\" Bank: \"I need it not to break. And the confetti.\" Copter, from the corner: \"He has mentioned the confetti eleven times this week.\"",
-      "npcLine_vi": "Mara: \"Thứ Sáu, VP của tôi cần thanh toán được bằng thẻ trong buổi demo. Thế thôi.\" Bank: \"Tôi cần nó không bị lỗi. Và pháo giấy.\" Copter nói vọng từ góc phòng: \"Tuần này anh ấy đã nhắc pháo giấy mười một lần.\"",
+      "npcLine": "Mara: 'For Friday, my CEO needs to approve one order on a phone, in airplane mode. That's it.' Bank: 'I need it not to break. And Excel.' Copter, from the corner: 'He has mentioned Excel eleven times this week.'",
+      "npcLine_vi": "Mara: \"Thứ Sáu, CEO tôi cần duyệt một đơn trên điện thoại, ở chế độ máy bay. Vậy thôi.\" Bank: \"Tôi cần nó không hỏng. Và Excel.\" Copter, từ góc phòng: \"Tuần này anh ấy nhắc đến Excel mười một lần rồi.\"",
       "choices": [
         {
-          "text": "Then the good news first: card payment will be ready and tested for Friday. The bad news: wallets and the confetti move to next sprint. I have two options.",
+          "text": "Then the good news first: offline approval will be ready and tested for Friday. The bad news: Excel export and dark mode move to next sprint. I have two options.",
           "score": 25,
-          "explain_vi": "Dùng đúng ưu tiên vừa nghe để sắp xếp tin tốt, tin xấu. Không ai bất ngờ, kể cả về pháo giấy.",
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Đóng khung tin xấu sau đúng điều họ cần nhất. Tin xấu nhẹ đi một nửa.",
           "next": "options"
         },
         {
-          "text": "Great, card payment works. The confetti... we'll see.",
+          "text": "Great, offline approval works. Excel... we'll see.",
           "score": 10,
-          "explain_vi": "\"Để xem\" về món Bank nhắc mười một lần là cách chắc chắn để bị hỏi lần thứ mười hai. Nói thẳng là nó hoãn.",
-          "better": "Card payment will be ready for Friday. The bad news: wallets and the confetti move to next sprint.",
+          "explain_vi": "\"We'll see\" là né tránh. Bank sẽ hỏi lại lần thứ mười hai.",
+          "better": "Offline approval will be ready for Friday. Excel export and dark mode move to next sprint. I have two options.",
           "next": "options"
         }
       ]
     },
     {
       "id": "options",
-      "npcLine": "Bank folds his hands. \"Options. I like options. Go on.\"",
-      "npcLine_vi": "Bank đan hai tay vào nhau. \"Phương án. Tôi thích phương án. Nói tiếp đi.\"",
-      "guide_vi": "Manage expectations = quản lý kỳ vọng: nói rõ cái gì chắc chắn, cái gì chưa, để không ai bất ngờ. Đưa phương án kèm đánh đổi, và luôn nói đề xuất của bạn.",
+      "npcLine": "Bank folds his hands. 'Options. I like options. Go on.' Mara opens a new note. Copter stops pretending to pour water.",
+      "npcLine_vi": "Bank đan hai tay. \"Phương án. Tôi thích phương án. Nói tiếp.\" Mara mở một ghi chú mới. Copter ngừng giả vờ rót nước.",
+      "guide_vi": "Đưa phương án: mỗi phương án có cái được và cái mất, kèm khuyến nghị của bạn và lý do. Người quyết định cần khuyến nghị, không chỉ danh sách.",
       "choices": [
         {
-          "text": "Option A: Friday demo with card payment, wallets in two weeks. Option B: wait one more week and ship everything together. I recommend A: Mara's VP sees real progress, and we don't rush.",
+          "text": "Option A: Friday demo with offline approvals, the rest in two weeks. Option B: move the demo one week and show everything. I recommend A: real progress, no rushing.",
           "score": 25,
           "rep": {
             "boss": 1,
             "client": 1
           },
-          "explain_vi": "Hai phương án rõ ràng, có đánh đổi, và có đề xuất kèm lý do vì lợi ích của cả khách hàng lẫn team.",
+          "explain_vi": "Hai phương án rõ, có khuyến nghị và lý do. Người nghe quyết được ngay.",
           "next": "twist"
         },
         {
-          "text": "We could demo on Friday with card only, or move the whole release. Which do you prefer?",
+          "text": "We could demo on Friday with fewer features, or move the demo. Which do you prefer?",
           "score": 18,
-          "explain_vi": "Có phương án, nhưng thiếu đề xuất. Tech Lead nên nói mình chọn gì và vì sao.",
-          "better": "Option A: Friday demo with card payment, wallets in two weeks. Option B: wait a week. I recommend A.",
+          "explain_vi": "Có phương án nhưng thiếu khuyến nghị. Bank trả lương để nghe ý kiến của bạn.",
+          "better": "Option A: Friday demo with offline approvals. Option B: move the demo one week. I recommend A.",
           "next": "twist"
         },
         {
           "text": "Option A: we work every night. Option B: we also work every weekend.",
           "score": 6,
-          "explain_vi": "Đó không phải phương án, đó là đơn xin nghỉ việc của cả team. 😅",
-          "better": "Option A: Friday demo with card payment, wallets in two weeks. Option B: wait a week. I recommend A.",
+          "explain_vi": "Đó là hai phiên bản của cùng một phương án tệ. Jin sẽ không đồng ý cái nào.",
+          "better": "Option A: Friday demo with offline approvals. Option B: move the demo one week. I recommend A.",
           "next": "twist"
         }
       ]
     },
     {
       "id": "twist",
-      "npcLine": "Mara: \"Option A works for me. But can you just promise wallets by next Friday? I'd like to give my VP a date.\" Bank raises one eyebrow and waits to see what you'll do.",
-      "npcLine_vi": "Mara: \"Phương án A được đấy. Nhưng bạn hứa luôn ví điện tử vào thứ Sáu tuần sau được không? Tôi muốn báo VP một ngày cụ thể.\" Bank nhướng một bên mày và chờ xem bạn xử lý thế nào.",
-      "guide_vi": "Đừng hứa một ngày bạn chưa kiểm soát được. Đưa ra ngày mục tiêu có điều kiện, hoặc hẹn ngày xác nhận.",
+      "npcLine": "Bank clears his throat. 'Small detail. I had dinner with Mara's CEO last night. I may have said: \"Excel export? Of course. Friday.\"' Mara looks up. Copter looks at the ceiling. Bank looks at you. 'So. Now what?'",
+      "npcLine_vi": "Bank hắng giọng. \"Một chi tiết nhỏ. Tối qua tôi ăn tối với CEO bên Mara. Có thể tôi đã nói: 'Xuất Excel à? Tất nhiên rồi. Thứ Sáu.'\" Mara ngẩng lên. Copter nhìn lên trần nhà. Bank nhìn bạn. \"Vậy. Giờ sao?\"",
+      "guide_vi": "Twist rất thật: sếp đã hứa với khách mà không hỏi team. Đừng trách sếp trước mặt khách, cũng đừng nhận bừa. Đưa phương án nhỏ giữ được thể diện mà không phá sprint. Manage expectations = điều chỉnh kỳ vọng.",
       "choices": [
         {
-          "text": "I'd rather not promise a date I can't protect yet. The sandbox upgrade is on Thursday. I'll confirm the wallet date on Monday, once we've tested. Is that okay?",
+          "text": "Then let's manage expectations together. On Friday, we show a sample export file from our test data, and say the live version comes next sprint. That keeps your word without risking the demo.",
           "score": 25,
           "rep": {
+            "boss": 1,
             "client": 1
           },
-          "explain_vi": "Từ chối hứa một cách lịch sự, giải thích lý do, và đưa ra mốc xác nhận cụ thể. Bank khẽ gật đầu.",
-          "next": "bank"
-        },
-        {
-          "text": "I can say 'target: next Friday', but not 'promise'. If anything changes, you'll hear it from me first, not from the demo.",
-          "score": 22,
-          "explain_vi": "Phân biệt rõ mục tiêu và lời hứa, và cam kết báo trước. Mara yên tâm.",
-          "next": "bank"
-        },
-        {
-          "text": "Sure, next Friday. Promise. 🤞",
-          "score": 8,
-          "explain_vi": "Vừa hứa một ngày phụ thuộc vào sandbox của người khác. Bank nhìn bạn rất lâu.",
-          "better": "I'd rather not promise a date I can't protect yet. I'll confirm the wallet date on Monday, once we've tested.",
+          "explain_vi": "Tìm phương án giữ lời cho sếp mà không phá kế hoạch, và mời sếp cùng chịu trách nhiệm điều chỉnh kỳ vọng. Rất khéo.",
           "next": "promise"
         },
         {
-          "text": "You'll get it when you get it.",
-          "score": 2,
-          "explain_vi": "Câu này có thể làm mất một khách hàng. Ngay trước mặt CEO. 😱",
+          "text": "Mara, would your CEO be okay with Excel next sprint if he hears it from P'Bank directly, with the new date? Honest is better than rushed.",
+          "score": 22,
+          "explain_vi": "Đề nghị sếp tự điều chỉnh lời hứa, minh bạch với khách. Thẳng thắn và dũng cảm.",
+          "next": "promise"
+        },
+        {
+          "text": "Okay, then we'll add Excel export by Friday.",
+          "score": 8,
+          "explain_vi": "Bạn vừa nhét 7 điểm vào một sprint đã quá tải để cứu một câu nói lúc ăn tối.",
+          "better": "Let's manage expectations together: on Friday we show a sample export file, and the live version comes next sprint.",
+          "next": "promise"
+        },
+        {
+          "text": "That was your promise, not mine.",
+          "score": 3,
+          "explain_vi": "Đúng về sự thật, sai về mọi mặt khác. Mara vừa ghi chú điều gì đó. 😬",
+          "better": "Let's manage expectations together: on Friday we show a sample export file, and the live version comes next sprint.",
           "retry": true
         }
       ]
     },
     {
       "id": "promise",
-      "npcLine": "Bank, quietly: \"You just promised a date that depends on a sandbox you don't control.\" Copter writes something down. Copter writes everything down. \"Would you like to rephrase?\"",
-      "npcLine_vi": "Bank nói khẽ: \"Bạn vừa hứa một ngày phụ thuộc vào cái sandbox mà bạn không kiểm soát.\" Copter ghi gì đó. Copter ghi lại mọi thứ. \"Bạn có muốn nói lại không?\"",
+      "npcLine": "Mara laughs. 'My CEO forgets dinner promises by breakfast. Option A and a sample file work for me.' Then: 'But can you just promise the full features by next Friday? I'd like to give him a date.' Bank raises one eyebrow and waits.",
+      "npcLine_vi": "Mara bật cười. \"CEO tôi quên lời hứa bữa tối trước cả bữa sáng. Phương án A và file mẫu là ổn với tôi.\" Rồi: \"Nhưng bạn hứa luôn đủ tính năng vào thứ Sáu tuần sau được không? Tôi muốn có một ngày để báo anh ấy.\" Bank nhướng một bên mày và chờ.",
+      "guide_vi": "Phân biệt \"target\" (mục tiêu) và \"promise\" (cam kết). Đừng hứa ngày phụ thuộc vào thứ bạn không kiểm soát (sandbox của khách).",
+      "choices": [
+        {
+          "text": "I'd rather not promise a date I can't protect yet. The sandbox upgrade is on Thursday. I'll confirm the date on Monday, once we've tested. Is that okay?",
+          "score": 25,
+          "rep": {
+            "client": 1,
+            "boss": 1
+          },
+          "explain_vi": "Từ chối hứa bừa một cách lịch sự, có lý do và có ngày xác nhận.",
+          "next": "bank"
+        },
+        {
+          "text": "I can say 'target: next Friday', but not 'promise'. If anything changes, you'll hear it from me first, not from the demo.",
+          "score": 22,
+          "explain_vi": "Phân biệt mục tiêu và cam kết. Trung thực.",
+          "next": "bank"
+        },
+        {
+          "text": "Sure, next Friday. Promise. 🤞",
+          "score": 8,
+          "explain_vi": "Bạn vừa hứa một ngày phụ thuộc vào sandbox của người khác. Lần thứ hai trong căn phòng này hôm nay.",
+          "better": "I'd rather not promise a date I can't protect yet. I'll confirm on Monday, once we've tested.",
+          "next": "promised"
+        },
+        {
+          "text": "You'll get it when you get it.",
+          "score": 2,
+          "explain_vi": "Mara đóng laptop. Copter đóng mắt. Bank đóng... hũ bánh quy. 🍪",
+          "better": "I'd rather not promise a date I can't protect yet. I'll confirm on Monday, once we've tested.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "promised",
+      "npcLine": "Bank, quietly: 'That's two dinner promises today. One was mine.' Copter writes something down. Copter writes everything down. 'Would you like to rephrase?'",
+      "npcLine_vi": "Bank, khẽ: \"Hôm nay có hai lời hứa kiểu bữa tối rồi. Một cái là của tôi.\" Copter ghi gì đó. Copter ghi lại mọi thứ. \"Bạn có muốn nói lại không?\"",
       "choices": [
         {
           "text": "Yes, thank you. Let me rephrase: our target is next Friday. I'll confirm on Monday, after we test on the new sandbox.",
           "score": 25,
-          "explain_vi": "Sửa lại ngay, biến lời hứa thành mục tiêu có ngày xác nhận. Dám sửa sai trước CEO là điểm cộng.",
+          "explain_vi": "Biết nhận và sửa ngay. Bank gật đầu.",
           "next": "bank"
         },
         {
           "text": "It's fine, we'll make it work somehow.",
           "score": 10,
-          "explain_vi": "\"Bằng cách nào đó\" không phải kế hoạch. Hãy đổi lời hứa thành ngày mục tiêu.",
-          "better": "Let me rephrase: our target is next Friday. I'll confirm on Monday, after we test.",
+          "explain_vi": "\"Somehow\" không phải kế hoạch.",
+          "better": "Let me rephrase: our target is next Friday. I'll confirm on Monday, after we test on the new sandbox.",
           "next": "bank"
         }
       ]
     },
     {
       "id": "bank",
-      "npcLine": "Bank nods slowly. \"Fine. Option A. One condition: next time, tell me on day five, not day eight.\" ...Then he slides the cookie jar one centimetre towards you. Copter gasps. This has never happened in a meeting.",
-      "npcLine_vi": "Bank chậm rãi gật đầu. \"Được. Phương án A. Một điều kiện: lần sau, báo tôi vào ngày thứ năm, đừng đợi đến ngày thứ tám.\" ...Rồi anh ấy đẩy hũ bánh quy về phía bạn một xăng-ti-mét. Copter há hốc miệng. Chuyện này chưa từng xảy ra trong một cuộc họp.",
-      "guide_vi": "Nhận góp ý của sếp: đồng ý, và nêu một thay đổi cụ thể.",
+      "npcLine": "Bank nods slowly. 'Fine. Option A. One condition: next time, tell me on day five, not day seven.' Then he slides the cookie jar one centimetre towards you. Copter gasps. This has never happened in a meeting.",
+      "npcLine_vi": "Bank gật đầu chậm rãi. \"Được. Phương án A. Một điều kiện: lần sau, báo tôi vào ngày thứ năm, đừng đợi ngày thứ bảy.\" Rồi anh ấy đẩy hũ bánh quy về phía bạn đúng một xăng-ti-mét. Copter há hốc. Chuyện này chưa từng xảy ra trong một cuộc họp.",
+      "guide_vi": "Nhận góp ý của sếp: cảm ơn, đồng ý, và đưa ra một thói quen cụ thể để không lặp lại.",
       "choices": [
         {
           "text": "Deal. Thank you for the cookie, and for the feedback. From now on, you'll get a short risk update every Wednesday, even when it's boring.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Nhận góp ý, cảm ơn, và biến nó thành một thói quen cụ thể. Bank gần như mỉm cười.",
+          "explain_vi": "Nhận góp ý bằng hành động cụ thể. Bank không cười. Nhưng gần như.",
           "next": "end"
         },
         {
           "text": "That's fair. I should have raised it earlier. Next time I'll flag it as soon as the burndown goes flat.",
           "score": 22,
-          "explain_vi": "Nhận trách nhiệm thẳng thắn và có dấu hiệu cụ thể để báo sớm.",
+          "explain_vi": "Nhận trách nhiệm, có tín hiệu cụ thể để báo sớm. Tốt.",
           "next": "end"
         },
         {
           "text": "Thanks! I'll take the whole jar for the team.",
           "score": 3,
-          "explain_vi": "Một chiếc bánh là vinh dự. Cả hũ là mất chức. Copter đã đứng chắn trước hũ bánh. 🍪",
+          "explain_vi": "Hũ bánh quy lùi lại hai xăng-ti-mét. Chuyện này cũng chưa từng xảy ra. 🍪",
+          "better": "Deal. Thank you for the cookie, and for the feedback. You'll get a short risk update every Wednesday.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Mara: \"Honestly? That was the calmest bad news I've ever received.\" Bank: \"Agreed. Copter, note it.\" Copter: \"Noted. Also noted: you smiled, sir.\" Bank: \"I did not.\" Copter: \"I can't lie, sir.\" 🍪",
-      "npcLine_vi": "Mara: \"Nói thật nhé? Đây là lần nhận tin xấu bình tĩnh nhất của tôi.\" Bank: \"Đồng ý. Copter, ghi lại.\" Copter: \"Đã ghi. Cũng ghi luôn: anh vừa cười, thưa anh.\" Bank: \"Tôi không cười.\" Copter: \"Em không biết nói dối, thưa anh.\" 🍪",
+      "npcLine": "Mara: 'Honestly? That was the calmest bad news I've ever received.' Bank: 'Agreed. Copter, note it.' Copter: 'Noted. Also noted: you smiled, sir.' Bank: 'I did not.' Copter: 'I can't lie, sir.' 🍪",
+      "npcLine_vi": "Mara: \"Thật lòng nhé? Đó là tin xấu nhẹ nhàng nhất tôi từng nhận.\" Bank: \"Đồng ý. Copter, ghi lại.\" Copter: \"Đã ghi. Cũng đã ghi: anh vừa cười, thưa anh.\" Bank: \"Tôi không cười.\" Copter: \"Em không nói dối được, thưa anh.\" 🍪",
       "end": true
     }
   ]

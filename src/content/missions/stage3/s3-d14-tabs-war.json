@@ -5,124 +5,83 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Stop a PR comment war",
-  "title_vi": "Dừng cuộc chiến bình luận trên PR",
+  "title": "Tabs vs spaces: 47 comments on release day",
+  "title_vi": "Tab hay dấu cách: 47 bình luận đúng ngày release",
   "npc": "jimin",
   "location": "open_space",
   "vocab": [
     "style-guide",
-    "settle"
+    "settle",
+    "bikeshedding"
   ],
   "xp": 15,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "help 🆘 jungkook and i have 47 comments on one PR. the topic: tabs or spaces. he says tabs. i say spaces. RM says \"i'm not involved\". you're our last hope ✨",
-      "npcLine_vi": "cứu 🆘 mình với jungkook có 47 bình luận trên một PR. chủ đề: tab hay dấu cách. cậu ấy nói tab. mình nói dấu cách. RM nói \"tôi không liên quan\". bạn là hy vọng cuối cùng ✨",
-      "guide_vi": "Style guide = quy ước viết code chung của team. Khi tranh cãi về sở thích: dựa vào quy ước chung thay vì chọn phe.",
+      "npcLine": "help 😭 my PR has 47 comments. 46 are Jungkook and me arguing tabs vs spaces. the other one is Kevin 🐛 (V added him). it's release day",
+      "npcLine_vi": "cứu 😭 PR của mình có 47 bình luận. 46 cái là mình với Jungkook cãi nhau tab hay dấu cách. cái còn lại là Kevin 🐛 (V thêm vào). hôm nay là ngày release",
+      "guide_vi": "💬 \"Bikeshedding\" = cãi nhau rất lâu về chuyện nhỏ (như màu của nhà để xe đạp) trong khi chuyện lớn bị bỏ quên. Settle an argument = giải quyết tranh cãi. Cách tốt: dựa vào style guide (quy chuẩn viết code), không dựa vào ý kiến.",
       "choices": [
         {
-          "text": "oh no, 47 comments! 😅 do we have a team style guide? if it says something about tabs or spaces, we can just follow that.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Khôn khéo: không chọn phe, dựa vào quy ước chung của team.",
-          "next": "guide"
-        },
-        {
-          "text": "spaces, obviously! you're right, jimin.",
-          "score": 12,
-          "explain_vi": "Chọn phe giúp Jimin vui, nhưng Jungkook sẽ không vui. Và cuộc chiến chưa kết thúc.",
-          "better": "do we have a team style guide? let's follow that.",
-          "next": "side"
-        },
-        {
-          "text": "tabs vs spaces? let's make it 48 comments.",
-          "score": 3,
-          "explain_vi": "Đổ thêm dầu vào lửa 🔥😅",
-          "better": "do we have a team style guide? we can just follow that.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "side",
-      "npcLine": "YES 🎉 ...wait. jungkook saw your message. now he's typing. he's been typing for two minutes 😰 maybe choosing a side wasn't the best idea?",
-      "npcLine_vi": "ĐÚNG RỒI 🎉 ...khoan. jungkook thấy tin nhắn của bạn rồi. giờ cậu ấy đang gõ. gõ hai phút rồi 😰 có lẽ chọn phe không phải ý hay nhất?",
-      "choices": [
-        {
-          "text": "you're right, sorry. let's not choose sides. let's check the team style guide and follow that.",
+          "text": "Let's settle it with the style guide, not opinions. What does our style guide say about indentation?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Sửa sai nhanh và quay về giải pháp công bằng.",
+          "explain_vi": "Chuyển cuộc tranh cãi từ ý kiến cá nhân sang quy chuẩn chung. Không ai thua.",
           "next": "guide"
         },
         {
-          "text": "it's fine. he'll get over it.",
-          "score": 4,
-          "explain_vi": "Cuộc chiến sẽ lên 100 bình luận mất 😅",
-          "better": "let's not choose sides. let's check the team style guide.",
+          "text": "Classic bikeshedding 😅 Could we let the formatter decide? The release is at 4.",
+          "score": 22,
+          "explain_vi": "Gọi đúng tên vấn đề một cách vui vẻ, và nhắc ưu tiên của hôm nay.",
+          "next": "guide"
+        },
+        {
+          "text": "Tabs. Obviously. Fight me.",
+          "score": 2,
+          "explain_vi": "Giờ PR có 48 bình luận. Và Jungkook đang gõ. ⌨️",
+          "better": "Let's settle it with the style guide. What does it say about indentation?",
           "retry": true
         }
       ]
     },
     {
       "id": "guide",
-      "npcLine": "we DO have a style guide! it's from 2019. it says... \"use tabs or spaces\". thanks, 2019 😑",
-      "npcLine_vi": "tụi mình CÓ style guide! từ năm 2019. nó ghi... \"dùng tab hoặc dấu cách\". cảm ơn nhé, 2019 😑",
-      "guide_vi": "Settle (an argument) = giải quyết dứt điểm (một cuộc tranh cãi). Khi quy ước không rõ: để cả team quyết định và cập nhật quy ước.",
+      "npcLine": "checked... the style guide says \"2 spaces\". written by... Jungkook. in 2022. 😶 he's typing...",
+      "npcLine_vi": "kiểm tra rồi... style guide ghi \"2 dấu cách\". người viết... Jungkook. năm 2022. 😶 anh ấy đang gõ...",
+      "guide_vi": "Có quy chuẩn rồi thì chốt, và tự động hóa (formatter trong CI) để không ai phải cãi lại lần nữa.",
       "choices": [
         {
-          "text": "then let's decide as a team. i'll create a short poll in the dev channel, and we'll add the result to the style guide. then nobody has to argue again.",
+          "text": "Then it's settled: 2 spaces. Let's add the formatter to CI so nobody argues again. Can you two approve now?",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Giải pháp công bằng và lâu dài: cả team quyết và ghi lại.",
-          "next": "tool"
-        },
-        {
-          "text": "let's ask Bank to decide.",
-          "score": 10,
-          "explain_vi": "CEO có nhiều việc quan trọng hơn tab và dấu cách 😅 Team tự quyết được.",
-          "better": "let's decide as a team with a short poll, and add the result to the style guide.",
-          "next": "tool"
-        }
-      ]
-    },
-    {
-      "id": "tool",
-      "npcLine": "poll is running 🗳️ jungkook asks: \"but who will fix all the old files?\" 😬",
-      "npcLine_vi": "bình chọn đang chạy 🗳️ jungkook hỏi: \"nhưng ai sẽ sửa hết các file cũ?\" 😬",
-      "guide_vi": "Đề xuất tự động hoá thay vì sửa tay.",
-      "choices": [
-        {
-          "text": "nobody has to do it by hand. we can add a formatter that runs on every commit, so the code is always consistent. i can set it up this afternoon.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Tự động hoá, giải quyết tận gốc, và nhận việc. Xuất sắc!",
+          "explain_vi": "Chốt bằng quy chuẩn, tự động hóa để không cãi lại, và đưa PR về đích. Ba việc trong một tin nhắn.",
           "next": "end"
         },
         {
-          "text": "the person who loses the poll.",
-          "score": 10,
-          "explain_vi": "Vui nhưng tạo thêm mâu thuẫn. Công cụ tự động sẽ làm tốt hơn.",
-          "better": "we can add a formatter that runs on every commit.",
+          "text": "Ha! Then Jungkook already agreed, in 2022. Let's merge.",
+          "score": 20,
+          "explain_vi": "Vui và đúng. Có thể đề xuất thêm formatter để không cãi lại.",
           "next": "end"
+        },
+        {
+          "text": "Just ignore him and merge.",
+          "score": 3,
+          "explain_vi": "Gộp code khi người review chưa duyệt chỉ làm cuộc chiến to hơn.",
+          "better": "Then it's settled: 2 spaces. Let's add the formatter to CI so nobody argues again.",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "poll result: spaces 8, tabs 7, \"please stop\" 4 😂 formatter is on. argument settled. jungkook says \"fine\". in jungkook language, that means \"great idea\" 🫡",
-      "npcLine_vi": "kết quả bình chọn: dấu cách 8, tab 7, \"làm ơn dừng lại\" 4 😂 formatter đã bật. cuộc tranh cãi đã được giải quyết. jungkook nói \"được\". trong ngôn ngữ của jungkook, nghĩa là \"ý hay đấy\" 🫡",
-      "guide_vi": "Giải quyết tranh cãi kỹ thuật: không chọn phe, dựa vào style guide, để team quyết, và tự động hoá.",
+      "npcLine": "approved 🤝 Jungkook replied \"fine.\" one minute later he opened a new PR: \"Update style guide: use tabs\". 12 comments already. Kevin 🐛 voted for spaces 🍿",
+      "npcLine_vi": "duyệt rồi 🤝 Jungkook trả lời \"được thôi.\" một phút sau anh ấy mở PR mới: \"Cập nhật style guide: dùng tab\". đã có 12 bình luận. Kevin 🐛 bỏ phiếu cho dấu cách 🍿",
+      "guide_vi": "Tranh cãi về phong cách code: dựa vào style guide, để công cụ tự định dạng, và giữ tập trung vào việc quan trọng.",
       "end": true
     }
   ]

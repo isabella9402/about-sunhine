@@ -22,80 +22,64 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Copter is holding a binder labelled \"LESSONS (DRAFT 0)\". \"Mr. Bank wants a lessons-learned write-up by tomorrow. He said 'short'. Last time he said 'short', it meant one page, eleven-point font, no adjectives. Where do we start?\"",
-      "npcLine_vi": "Copter đang cầm một tập hồ sơ ghi \"BÀI HỌC (BẢN NHÁP 0)\". \"Anh Bank muốn một bản tổng kết bài học kinh nghiệm trước ngày mai. Anh ấy nói 'ngắn'. Lần trước anh ấy nói 'ngắn', nghĩa là một trang, cỡ chữ mười một, không tính từ. Mình bắt đầu từ đâu?\"",
-      "guide_vi": "Write-up = bản tổng kết bằng văn bản. Bài học kinh nghiệm tốt có cấu trúc: điều làm tốt, điều chưa tốt, điều sẽ thay đổi, và mỗi điều có người phụ trách.",
+      "npcLine": "Copter is holding a binder labelled \"LESSONS (DRAFT 0)\". \"P'Bank wants a lessons-learned write-up by tomorrow. He said 'short'. Last time he said 'short', it meant one page, eleven-point font, no adjectives. I have already removed four adjectives from the title.\"",
+      "npcLine_vi": "Copter cầm một tập hồ sơ ghi \"BÀI HỌC (BẢN NHÁP 0)\". \"Anh Bank muốn một bản tổng kết bài học kinh nghiệm trước ngày mai. Anh ấy nói 'ngắn'. Lần trước anh ấy nói 'ngắn', nghĩa là một trang, cỡ chữ mười một, không tính từ. Em đã bỏ bốn tính từ khỏi tiêu đề rồi.\"",
+      "guide_vi": "Write-up = bản tổng kết bằng văn bản. Bài học kinh nghiệm tốt: điều gì tốt, điều gì chưa, lần sau làm khác gì, mỗi điều có người phụ trách.",
       "choices": [
         {
           "text": "Three sections: what went well, what didn't, and what we'll change next time, each with an owner. Lessons without owners are just stories.",
           "score": 25,
-          "rep": {
-            "boss": 1
-          },
-          "explain_vi": "Cấu trúc gọn đúng ý Bank, và câu cuối nói lên điểm mấu chốt: bài học phải dẫn đến hành động.",
+          "explain_vi": "Khung rõ ràng và một câu chốt đáng nhớ. Copter đã ghi câu cuối vào bìa hồ sơ.",
           "next": "draft"
         },
         {
           "text": "Could we collect input from the team first? Daniel, Tomás and Linh each saw a different part of the launch.",
           "score": 22,
-          "explain_vi": "Thu thập nhiều góc nhìn trước khi viết. Tài liệu sẽ đầy đủ và công bằng hơn.",
+          "explain_vi": "Thu thập nhiều góc nhìn trước khi viết. Bài học sẽ đầy đủ hơn.",
           "next": "draft"
         },
         {
           "text": "Let's just write 'everything went great'. Bank likes good news.",
           "score": 8,
-          "explain_vi": "Bạn vừa đề nghị người không biết nói dối viết một điều không đúng. Copter đánh rơi cây bút.",
+          "explain_vi": "Copter không thể gõ câu đó. Ngón tay cậu ấy từ chối. Và Bank nhớ từng con số.",
           "better": "Three sections: what went well, what didn't, and what we'll change next time, each with an owner.",
-          "next": "honest"
-        }
-      ]
-    },
-    {
-      "id": "honest",
-      "npcLine": "Copter stares at the keyboard. \"I can't type that. My fingers refuse. Also: 400 failed payments and a bus-sized poster. Mr. Bank remembers numbers. And buses.\"",
-      "npcLine_vi": "Copter nhìn chằm chằm bàn phím. \"Mình không gõ được câu đó. Ngón tay mình từ chối. Với lại: 400 giao dịch lỗi và một tấm poster cỡ xe buýt. Anh Bank nhớ các con số. Và cả xe buýt.\"",
-      "choices": [
-        {
-          "text": "Fair. Then three honest sections: what went well, what didn't, and what we'll change, each with an owner.",
-          "score": 25,
-          "explain_vi": "Quay lại ngay với cách làm trung thực và có cấu trúc. Ngón tay Copter hoạt động trở lại.",
           "next": "draft"
         },
         {
-          "text": "Okay, 'almost everything went great'.",
-          "score": 10,
-          "explain_vi": "Vẫn đang tô hồng. Bài học kinh nghiệm chỉ có giá trị khi nói thật.",
-          "better": "Fair. Then three honest sections: what went well, what didn't, and what we'll change.",
-          "next": "draft"
+          "text": "Let's copy last year's lessons and change the date.",
+          "score": 2,
+          "explain_vi": "Copter đã đọc bản năm ngoái. Nó cũng là bản copy của năm trước nữa. 📎",
+          "better": "Three sections: what went well, what didn't, and what we'll change, each with an owner.",
+          "retry": true
         }
       ]
     },
     {
       "id": "draft",
-      "npcLine": "Copter reads his notes. \"Lesson one: 'Test the rollback with the migration.' Lesson two: 'Ask about marketing posters earlier.' Lesson three is from Mr. Bank: 'More cookies at go/no-go meetings.' He insists it's a real lesson.\"",
-      "npcLine_vi": "Copter đọc ghi chú. \"Bài học một: 'Test rollback cùng với migration.' Bài học hai: 'Hỏi về poster marketing sớm hơn.' Bài học ba là của anh Bank: 'Nhiều bánh quy hơn ở các buổi go/no-go.' Anh ấy khẳng định đó là bài học thật.\"",
-      "guide_vi": "Institutional memory = trí nhớ tổ chức: kiến thức được lưu lại để team sau dùng, không mất đi khi người cũ rời đi. Bài học phải nằm ở nơi dễ tìm, như wiki.",
+      "npcLine": "Copter reads his notes. \"Lesson one: 'Ask about hard deadlines at the charter, not in week one.' Lesson two: 'Never have a bus factor of one.' Lesson three: 'Check App Store review times.' Lesson four is from P'Bank: 'More cookies at go/no-go meetings.' He insists it's a real lesson.\"",
+      "npcLine_vi": "Copter đọc ghi chú. \"Bài học một: 'Hỏi về hạn chót cứng ngay ở buổi charter, đừng đợi tuần đầu.' Bài học hai: 'Không bao giờ để bus factor bằng một.' Bài học ba: 'Kiểm tra thời gian duyệt của App Store.' Bài học bốn là của anh Bank: 'Thêm bánh quy ở các buổi go/no-go.' Anh ấy khẳng định đó là bài học thật.\"",
+      "guide_vi": "Institutional memory = trí nhớ tổ chức: kiến thức được lưu lại để người sau dùng, không mất đi khi người cũ rời đi. Hard-won = có được nhờ trải qua khó khăn.",
       "choices": [
         {
-          "text": "Keep all three, Bank's included: morale matters. And let's put it on the wiki, not in an inbox, so the next team finds it. That's how we build institutional memory.",
+          "text": "Keep all four, Bank's included: morale matters. And let's put it on the wiki, not in an inbox, so the next team finds it. That's how we build institutional memory.",
           "score": 25,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Tôn trọng ý của Bank (và nó đúng), rồi nghĩ đến người đọc tương lai. Bài học hard-won không nên bị chôn trong hộp thư.",
+          "explain_vi": "Giữ cả bài học \"nhẹ\" vì tinh thần team, và đặt tài liệu ở nơi người sau tìm được.",
           "next": "personal"
         },
         {
-          "text": "These are good. Let's make each one actionable: who does what differently. 'Ask about posters' becomes 'confirm marketing plans at the charter meeting'.",
+          "text": "These are good. Let's make each one actionable: 'Check review times' becomes 'submit iOS builds a week before launch'.",
           "score": 22,
-          "explain_vi": "Biến bài học thành hành động cụ thể. Ví dụ viết lại rất hay.",
+          "explain_vi": "Biến bài học thành hành động cụ thể. Rất thực tế.",
           "next": "personal"
         },
         {
           "text": "Let's delete the cookie one. It's not serious.",
           "score": 8,
-          "explain_vi": "Bank sẽ đọc. Bank sẽ để ý. Và tinh thần team là chuyện nghiêm túc hơn bạn nghĩ.",
-          "better": "Keep all three, Bank's included: morale matters. And let's put it on the wiki, so the next team finds it.",
+          "explain_vi": "Đó là bài học của CEO. Và Copter đã in nó bằng chữ đậm.",
+          "better": "Keep all four, Bank's included, and let's put it on the wiki so the next team finds it.",
           "next": "personal"
         }
       ]
@@ -103,35 +87,32 @@
     {
       "id": "personal",
       "npcLine": "Copter closes the binder. Through the glass, Bank pretends to read a report. He's holding it upside down. \"Last question. Off the record. What's your personal lesson from this stage?\"",
-      "npcLine_vi": "Copter gập tập hồ sơ. Qua vách kính, Bank giả vờ đọc một bản báo cáo. Anh ấy đang cầm ngược. \"Câu cuối. Không ghi vào biên bản. Bài học cá nhân của bạn ở giai đoạn này là gì?\"",
-      "guide_vi": "Hard-won = có được nhờ trải qua khó khăn. Chia sẻ bài học cá nhân ngắn gọn, thật lòng.",
+      "npcLine_vi": "Copter đóng tập hồ sơ. Qua vách kính, Bank giả vờ đọc báo cáo. Anh ấy đang cầm ngược. \"Câu hỏi cuối. Không ghi biên bản. Bài học cá nhân của bạn ở giai đoạn này là gì?\"",
       "choices": [
         {
-          "text": "That bad news gets lighter the earlier you share it. It's a hard-won lesson. And that Bank reads every report, even the footnotes.",
+          "text": "That bad news gets lighter the earlier you share it. It's a hard-won lesson. And that Bank reads every report, even upside down.",
           "score": 25,
-          "rep": {
-            "boss": 1
-          },
-          "explain_vi": "Một bài học thật, nói gọn, và một câu đùa đúng lúc về Bank. Copter mỉm cười.",
+          "explain_vi": "Một bài học thật, gói trong một câu đùa nhẹ về Bank. Copter cười, rồi ghi lại.",
           "next": "end"
         },
         {
-          "text": "That a plan is only as good as the trust behind it. People forgave the incident because we were honest about it.",
+          "text": "That a plan is only as good as the trust behind it. Mara forgave the incident because we were honest about it.",
           "score": 22,
-          "explain_vi": "Sâu sắc và đúng với những gì đã xảy ra trong tuần.",
+          "explain_vi": "Sâu sắc và có ví dụ cụ thể.",
           "next": "end"
         },
         {
           "text": "That I need a holiday. A long one.",
           "score": 8,
-          "explain_vi": "Có thể đúng, nhưng Copter hỏi về bài học, không hỏi về kế hoạch nghỉ phép.",
+          "explain_vi": "Thật lòng, nhưng không phải bài học. Copter vẫn ghi lại, vì cậu ấy ghi mọi thứ.",
           "better": "That bad news gets lighter the earlier you share it.",
           "next": "end"
         },
         {
-          "text": "😉 Off the record? Is Mr. Bank's personal lesson about you, Copter?",
+          "text": "😉 Off the record? Is Bank's personal lesson about you, Copter?",
           "score": 0,
-          "explain_vi": "Ồ... bạn vừa hỏi trợ lý riêng của CEO một câu \"không ghi biên bản\" hơi quá riêng. Copter đánh rơi tập hồ sơ. 😳",
+          "explain_vi": "Câu hỏi riêng tư ở nơi làm việc. Copter không nói dối được, nên sẽ trả lời... rất chính xác.",
+          "better": "That bad news gets lighter the earlier you share it.",
           "next": "flirt"
         }
       ]
@@ -139,28 +120,27 @@
     {
       "id": "flirt",
       "npcLine": "Copter goes very still. \"I cannot lie, so I will answer very precisely. His lesson was 'bring two umbrellas'. He brought one. We shared it. All the way to the car.\" A pause. He writes BACK TO WORK on the binder, in capitals.",
-      "npcLine_vi": "Copter đứng im phăng phắc. \"Mình không biết nói dối, nên mình sẽ trả lời thật chính xác. Bài học của anh ấy là 'mang hai cái ô'. Anh ấy chỉ mang một. Bọn mình đi chung. Suốt đường ra xe.\" Ngừng một chút. Copter viết QUAY LẠI LÀM VIỆC lên tập hồ sơ, bằng chữ in hoa.",
-      "guide_vi": "Quay về công việc thật khéo: một câu nhẹ nhàng, rồi chốt lại tài liệu.",
+      "npcLine_vi": "Copter đứng im phăng phắc. \"Em không thể nói dối, nên em sẽ trả lời thật chính xác. Bài học của anh ấy là 'mang hai cây dù'. Anh ấy mang một cây. Bọn em dùng chung. Suốt đường ra xe.\" Ngừng một chút. Cậu ấy viết LÀM VIỆC TIẾP lên tập hồ sơ, bằng chữ in hoa.",
       "choices": [
         {
-          "text": "Noted, and not minuted. 😄 So: three lessons, each with an owner, on the wiki by tomorrow?",
+          "text": "Noted, and not minuted. 😄 So: four lessons, each with an owner, on the wiki by tomorrow?",
           "score": 25,
-          "explain_vi": "Tôn trọng sự riêng tư bằng một câu đùa tinh tế, rồi quay lại công việc ngay.",
+          "explain_vi": "Tôn trọng chuyện riêng, quay lại công việc nhẹ nhàng. Copter thở phào.",
           "next": "end"
         },
         {
           "text": "Two umbrellas. Very wise. Anyway...",
           "score": 10,
-          "explain_vi": "Hơi lúng túng, nhưng ít nhất bạn đã cố quay về công việc.",
-          "better": "Noted, and not minuted. 😄 So: three lessons, each with an owner, on the wiki by tomorrow?",
+          "explain_vi": "Hơi lúng túng. Hãy chốt lại công việc rõ ràng.",
+          "better": "Noted, and not minuted. So: four lessons, each with an owner, on the wiki by tomorrow?",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Copter adds a final line: \"Lessons owned, filed, findable.\" He shows you the page: exactly one page, eleven-point font, zero adjectives. \"Mr. Bank will approve it.\" From the inner office: \"Approved.\" He hasn't seen it yet.",
-      "npcLine_vi": "Copter thêm dòng cuối: \"Bài học có người phụ trách, đã lưu, dễ tìm.\" Copter cho bạn xem: đúng một trang, cỡ chữ mười một, không một tính từ. \"Anh Bank sẽ duyệt.\" Từ phòng trong vọng ra: \"Duyệt.\" Anh ấy còn chưa xem.",
+      "npcLine": "Copter adds a final line: \"Lessons owned, filed, findable.\" He shows you the page: exactly one page, eleven-point font, zero adjectives. \"P'Bank will approve it.\" From the inner office: \"Approved.\" He hasn't seen it yet.",
+      "npcLine_vi": "Copter thêm dòng cuối: \"Bài học có chủ, đã lưu, tìm được.\" Cậu ấy cho bạn xem: đúng một trang, cỡ chữ mười một, không tính từ nào. \"Anh Bank sẽ duyệt.\" Từ phòng trong vọng ra: \"Duyệt.\" Anh ấy còn chưa xem.",
       "end": true
     }
   ]

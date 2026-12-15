@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "talk",
   "title": "Stand-up: showcase day",
-  "title_vi": "Stand-up: ngày trình diễn thành quả",
+  "title_vi": "Stand-up: ngày showcase",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -19,116 +19,119 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, superstars! 🌟 Last day of the quarter. At eleven, the whole company comes to the quarterly showcase, and our team presents first. No pressure. Some pressure. Yesterday, today, blockers. Tech Lead first!",
-      "npcLine_vi": "Chào buổi sáng các ngôi sao! 🌟 Ngày cuối của quý. Mười một giờ, cả công ty đến buổi trình diễn thành quả hằng quý, và team mình trình bày đầu tiên. Không áp lực. Một chút áp lực. Hôm qua, hôm nay, vướng mắc. Tech Lead trước!",
-      "guide_vi": "Showcase = buổi trình diễn thành quả. Dry run = buổi chạy thử. Trước sự kiện quan trọng, báo cập nhật kèm kế hoạch chạy thử và vướng mắc cụ thể.",
+      "npcLine": "Morning, superstars! 🌟 Last day of the quarter. This afternoon the whole company comes to the quarterly showcase, and our team presents first. No pressure. Some pressure. J-Hope-level pressure. Yesterday, today, blockers. Tech Lead first!",
+      "npcLine_vi": "Chào buổi sáng các ngôi sao! 🌟 Ngày cuối quý. Chiều nay cả công ty dự buổi showcase hằng quý, và team mình trình bày đầu tiên. Không áp lực. Có chút áp lực. Áp lực cỡ J-Hope. Hôm qua, hôm nay, vướng mắc. Tech Lead trước!",
+      "guide_vi": "Showcase = buổi trình diễn thành quả. Dry run = chạy thử, tổng duyệt. 💬 \"Wing it\" = làm tới đâu tính tới đó, không chuẩn bị (không nên với buổi quan trọng).",
       "choices": [
         {
-          "text": "Morning! Yesterday we shipped card payment, and the smoke test passed. Today it's the showcase at eleven, with a dry run at ten. One blocker: the demo account needs fresh data.",
+          "text": "Morning! Yesterday Mara's CEO approved an order offline in the demo, and nothing broke. Today it's the showcase, with a dry run at one. One blocker: the demo account needs fresh data.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đủ ba phần, có thành quả, có giờ chạy thử, và vướng mắc nhỏ nhưng thật. Gọn gàng.",
+          "explain_vi": "Đủ ba phần, có kết quả thật, có kế hoạch tổng duyệt và vướng mắc cụ thể.",
           "next": "hana"
         },
         {
-          "text": "Yesterday card payment went live, no incidents. Today: showcase prep. Could we do a quick dry run at ten, all together, so nobody has to wing it?",
+          "text": "Yesterday's demo went well, no incidents. Today: showcase prep. Could we do a quick dry run at one, all together, so nobody has to wing it?",
           "score": 22,
-          "explain_vi": "Tin vui ngắn gọn và đề xuất cả team chạy thử. Chu đáo với những người sắp lên trình bày.",
+          "explain_vi": "Đề xuất tổng duyệt để không ai phải ứng biến. Tốt.",
           "next": "hana"
         },
         {
           "text": "Yesterday was good. Today I'll just wing it. It's only slides.",
           "score": 8,
-          "explain_vi": "\"Ứng biến\" trước cả công ty và CEO? Một buổi chạy thử chỉ tốn ba mươi phút.",
-          "better": "Yesterday we shipped card payment. Today it's the showcase at eleven, with a dry run at ten.",
+          "explain_vi": "\"Chỉ là slide\" trước mặt cả công ty và Bank. J-Hope vừa nuốt nước bọt.",
+          "better": "Yesterday's demo went well. Today it's the showcase, with a dry run at one. Blocker: the demo account needs fresh data.",
           "next": "hana"
         },
         {
           "text": "Today I'm presenting. Tomorrow I'll be famous. Please book my autographs with Copter.",
           "score": 2,
-          "explain_vi": "Copter không nhận lịch ký tặng. Và J-Hope vẫn chờ bản cập nhật thật. ✍️",
+          "explain_vi": "Copter đã nhận lịch. Hiện có 0 lượt đặt. 📒",
+          "better": "Yesterday's demo went well. Today it's the showcase, with a dry run at one. Blocker: the demo account needs fresh data.",
           "retry": true
         }
       ]
     },
     {
       "id": "hana",
-      "npcLine": "Hana raises her hand. \"Um. I'm doing the live demo part. What if the Wi-Fi dies? What if I forget English? What if Bank looks at me?\" ...Bank looks at everyone like that. It's just his face.",
-      "npcLine_vi": "Hana giơ tay. \"Ừm. Em phụ trách phần demo trực tiếp. Lỡ Wi-Fi chết thì sao? Lỡ em quên tiếng Anh thì sao? Lỡ anh Bank nhìn em thì sao?\" ...Bank nhìn ai cũng như vậy. Mặt anh ấy vốn thế.",
-      "guide_vi": "Trấn an đồng đội trước buổi trình bày: thừa nhận cảm giác, rồi đưa ra phương án dự phòng cụ thể.",
+      "npcLine": "Hana raises her hand. 'Um. I'm doing the live demo part. What if the Wi-Fi dies? What if I forget English? What if Bank looks at me?' ...Bank looks at everyone like that. It's just his face. Copter says it's 'resting CEO face'.",
+      "npcLine_vi": "Hana giơ tay. \"Ừm. Em làm phần demo trực tiếp. Lỡ Wi-Fi chết thì sao? Lỡ em quên tiếng Anh thì sao? Lỡ Bank nhìn em thì sao?\" ...Bank nhìn ai cũng như vậy. Đó chỉ là gương mặt của anh ấy. Copter gọi nó là \"gương mặt CEO lúc nghỉ\".",
+      "guide_vi": "Trấn an người lo lắng: công nhận cảm xúc, rồi đưa phương án dự phòng cụ thể (video ghi sẵn, tập trước). Kế hoạch B làm người ta bớt sợ.",
       "choices": [
         {
-          "text": "Totally normal, Hana. We'll record a backup video, so the Wi-Fi can't hurt you, and you'll practise twice at the dry run. Bank's face is just... resting CEO face.",
+          "text": "Totally normal, Hana. We'll record a backup video, so the Wi-Fi can't hurt you, and you'll practise twice at the dry run. And Bank's face is just his face.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Thừa nhận nỗi lo, có phương án dự phòng, có luyện tập, và một câu đùa đúng lúc. Hana bật cười.",
+          "explain_vi": "Công nhận, có kế hoạch B, có luyện tập, và một câu đùa nhẹ. Hana thở ra được.",
           "next": "projector"
         },
         {
-          "text": "What would help you most: practising with us at ten, or a backup video in case the demo breaks? We can do both.",
+          "text": "What would help you most: practising with us at one, or a backup video in case the demo breaks? We can do both.",
           "score": 22,
-          "explain_vi": "Hỏi Hana cần gì thay vì đoán. Rất tôn trọng.",
+          "explain_vi": "Hỏi Hana cần gì. Trao quyền chủ động.",
           "next": "projector"
         },
         {
           "text": "Don't worry. Just don't make any mistakes.",
           "score": 8,
-          "explain_vi": "\"Đừng mắc lỗi\" làm người đang lo càng lo hơn. Hãy cho Hana một phương án dự phòng.",
-          "better": "Totally normal, Hana. Let's record a backup video of the demo, and you'll practise twice at the dry run.",
+          "explain_vi": "\"Đừng mắc lỗi\" là cách chắc chắn nhất để mắc lỗi. Đưa phương án dự phòng.",
+          "better": "Totally normal, Hana. We'll record a backup video, and you'll practise twice at the dry run.",
           "next": "projector"
         },
         {
           "text": "If Bank looks at you, look at Copter instead. He blinks less.",
           "score": 3,
-          "explain_vi": "Buồn cười, nhưng không giúp gì cho Hana. Và Copter có chớp mắt, chỉ là rất có kế hoạch. 👀",
+          "explain_vi": "Copter chớp mắt rất nhiều khi lo lắng. Hôm nay anh ấy sẽ rất lo lắng. 👀",
+          "better": "Totally normal, Hana. We'll record a backup video, and you'll practise twice at the dry run.",
           "retry": true
         }
       ]
     },
     {
       "id": "projector",
-      "npcLine": "Suddenly Suga appears at the door, in a hoodie. \"The meeting room projector died. I found a replacement. It's from 2014. It only speaks VGA.\" He stares at your USB-C laptop. Nobody breathes.",
-      "npcLine_vi": "Bỗng Suga xuất hiện ở cửa, mặc áo hoodie. \"Máy chiếu phòng họp chết rồi. Tôi tìm được cái thay thế. Đời 2014. Nó chỉ biết nói VGA.\" Anh ấy nhìn chằm chằm vào laptop cổng USB-C của bạn. Không ai dám thở.",
-      "guide_vi": "Sự cố bất ngờ giữa stand-up: cảm ơn người báo, hỏi phương án, có phương án dự phòng, và hẹn xử lý sau buổi họp.",
+      "npcLine": "Suga appears at the door, in a hoodie, holding a cable like a dead snake. 'The big room's projector died. I found a replacement. It's from 2014. It only speaks VGA.' He stares at your USB-C laptop. Nobody breathes.",
+      "npcLine_vi": "Suga xuất hiện ở cửa, mặc hoodie, cầm một sợi cáp như cầm con rắn chết. \"Máy chiếu phòng lớn chết rồi. Tôi tìm được cái thay thế. Đời 2014. Nó chỉ hiểu cổng VGA.\" Anh ấy nhìn chằm chằm vào laptop USB-C của bạn. Không ai dám thở.",
+      "guide_vi": "Sự cố thiết bị phút chót: cảm ơn người báo, đưa phương án A và B, hẹn giờ kiểm tra lại. Đừng nói \"việc của IT\".",
       "choices": [
         {
-          "text": "Thanks for the warning, Suga! Could we borrow an adapter from the IT cupboard? If not, we'll present on the big TV in the open space. I'll check with you at 9:30.",
+          "text": "Thanks for the warning, Suga! Could we borrow an adapter from the IT cupboard? If not, we'll use the big TV in the open space. Let's test it at the dry run.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Cảm ơn, hỏi giải pháp, có phương án B, và hẹn giờ. Stand-up không bị kéo dài.",
+          "explain_vi": "Cảm ơn, phương án A và B, và kiểm tra sớm. Không hoảng loạn.",
           "next": "end"
         },
         {
           "text": "Is there a USB-C to VGA adapter anywhere? Suga, you're a hero. Can we check together right after stand-up?",
           "score": 22,
-          "explain_vi": "Hỏi đúng thứ cần và hẹn xử lý sau buổi họp. Suga thích được gọi là anh hùng, dù không bao giờ thừa nhận.",
+          "explain_vi": "Hỏi đúng thứ cần, khen đúng người, hẹn ngay. Tốt.",
           "next": "end"
         },
         {
           "text": "That's an IT problem, not my problem.",
           "score": 6,
-          "explain_vi": "Đến 11 giờ, khi máy chiếu không chạy, đó sẽ là vấn đề của bạn trước cả công ty. 😬",
-          "better": "Thanks for the warning, Suga! Could we borrow an adapter? If not, we'll use the big TV in the open space.",
+          "explain_vi": "Buổi trình bày là của bạn. Máy chiếu là vấn đề của bạn lúc 2 giờ chiều.",
+          "better": "Thanks, Suga! Could we borrow an adapter from the IT cupboard? If not, we'll use the big TV in the open space.",
           "next": "end"
         },
         {
           "text": "No problem, I'll just describe the slides very loudly.",
           "score": 2,
-          "explain_vi": "Kịch nói không phải định dạng trình bày được duyệt. Hãy tìm giải pháp thật. 📢",
+          "explain_vi": "Cả phòng tưởng tượng cảnh đó. J-Hope bắt đầu toát mồ hôi. 📢",
+          "better": "Thanks, Suga! Could we borrow an adapter from the IT cupboard? If not, we'll use the big TV in the open space.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Suga, already walking away: \"Adapter's in drawer three. Behind the cables. Behind the other cables.\" 🔌 J-Hope: \"Nine minutes, a backup video and a vintage projector. Today is going to be great. Probably!\"",
-      "npcLine_vi": "Suga vừa đi vừa nói: \"Bộ chuyển ở ngăn kéo số ba. Sau đống dây. Sau đống dây khác nữa.\" 🔌 J-Hope: \"Chín phút, một video dự phòng và một chiếc máy chiếu cổ điển. Hôm nay sẽ tuyệt lắm. Chắc vậy!\"",
+      "npcLine": "Suga, already walking away: 'Adapter's in drawer three. Behind the cables. Behind the other cables.' 🔌 J-Hope: 'Nine minutes, a backup video and a vintage projector. Today is going to be great. Probably! Hope is my strategy. Drawer three is my backup.'",
+      "npcLine_vi": "Suga, đã quay lưng đi: \"Cổng chuyển ở ngăn kéo số ba. Sau đám cáp. Sau đám cáp khác nữa.\" 🔌 J-Hope: \"Chín phút, một video dự phòng và một máy chiếu cổ điển. Hôm nay sẽ tuyệt vời. Chắc vậy! Hy vọng là chiến lược của tôi. Ngăn kéo số ba là phương án dự phòng.\"",
       "end": true
     }
   ]

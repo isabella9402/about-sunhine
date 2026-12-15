@@ -4,86 +4,85 @@
   "day": 14,
   "kind": "side",
   "type": "conversation",
-  "title": "Help the intern after a broken build",
-  "title_vi": "Giúp thực tập sinh khi làm hỏng bản build",
+  "title": "The intern broke staging on release day",
+  "title_vi": "Thực tập sinh làm hỏng staging đúng ngày release",
   "npc": "hana",
   "location": "open_space",
   "vocab": [
     "blameless",
     "staging",
     "revert",
-    "build"
+    "build",
+    "config"
   ],
   "xp": 20,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Um. Hi. I think I broke the staging build. Everything is red. Tomás said \"wow\" and took a photo. I'm so sorry. Should I quit? I've already written my resignation letter. Twice.",
-      "npcLine_vi": "Ừm. Chào anh/chị. Hình như em làm hỏng bản build trên staging rồi. Mọi thứ đỏ hết. Anh Tomás nói \"wow\" rồi chụp ảnh lại. Em xin lỗi nhiều lắm. Em có nên nghỉ việc không? Em viết đơn xin nghỉ rồi. Hai lần.",
-      "guide_vi": "Blameless = không đổ lỗi. Khi ai đó mắc lỗi: trấn an trước, tập trung vào vấn đề chứ không vào con người, rồi cùng nhau sửa và rút kinh nghiệm.",
+      "npcLine": "I think I broke staging. The build is red. Daniel is making his serious face. On release day. Am I fired? I already wrote my resignation letter. Twice.",
+      "npcLine_vi": "Hình như em làm hỏng staging rồi. Build đang đỏ. Daniel đang làm mặt nghiêm túc. Đúng ngày release. Em bị đuổi việc không? Em đã viết sẵn đơn nghỉ việc rồi. Hai lần.",
+      "guide_vi": "Blameless = không đổ lỗi: tìm hiểu chuyện gì xảy ra, không tìm ai có lỗi. Staging = môi trường thử nghiệm giống production. Revert = hoàn tác một commit. Trước tiên: trấn an, rồi gỡ cho team, rồi mới tìm nguyên nhân.",
       "choices": [
         {
-          "text": "Hey, don't worry. It happens to everyone. We have a blameless culture here: we fix the problem, not the person. Let's look at what changed together.",
+          "text": "You're not fired. We do blameless here: we look at what happened, not who. First, let's revert your commit so the build is green again.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Trấn an, giải thích văn hóa không đổ lỗi, và đề nghị cùng xử lý. Hana thở phào. Lá đơn xin nghỉ run rẩy.",
-          "next": "fix"
+          "explain_vi": "Trấn an, giải thích văn hóa không đổ lỗi, và ưu tiên đúng: gỡ cho cả team trước.",
+          "next": "what"
         },
         {
-          "text": "It's fine, I'll fix it myself. You can go home.",
-          "score": 10,
-          "explain_vi": "Tốt bụng, nhưng Hana sẽ không học được gì. Mentor tốt sửa cùng, không sửa thay.",
-          "better": "Don't worry, it happens to everyone. Let's fix it together.",
-          "next": "fix"
+          "text": "Breathe. It happens to everyone, even RM. What did you change?",
+          "score": 22,
+          "explain_vi": "Trấn an rất tốt. Nhớ hoàn tác sớm vì cả team đang cần staging.",
+          "next": "what"
         },
         {
-          "text": "Who did this? ...Oh. You. Wow.",
-          "score": 3,
-          "explain_vi": "Đổ lỗi làm người mới sợ hãi và lần sau sẽ giấu lỗi. Hana đang cầm đơn xin nghỉ đấy!",
-          "better": "Don't worry. We fix the problem, not the person.",
+          "text": "Who told you to touch staging?!",
+          "score": 2,
+          "explain_vi": "Hana đã sợ sẵn rồi. La mắng chỉ khiến lần sau cô ấy giấu lỗi.",
+          "better": "You're not fired. We do blameless here. Let's revert your commit first.",
           "retry": true
         }
       ]
     },
     {
-      "id": "fix",
-      "npcLine": "Thank you... OK. The build failed right after my commit. The error says \"missing environment variable\". What should I do first?",
-      "npcLine_vi": "Cảm ơn anh/chị... Được rồi. Bản build lỗi ngay sau commit của em. Lỗi báo \"thiếu biến môi trường\". Em nên làm gì trước ạ?",
-      "guide_vi": "Khi staging hỏng, ưu tiên số một là làm nó chạy lại cho cả team: revert (hoàn tác) commit lỗi trước, rồi mới sửa cẩn thận trên branch riêng.",
+      "id": "what",
+      "npcLine": "I changed the database address in the config file to my laptop. For testing. Then I pushed. To the staging branch. Not my branch. The names look the same at 2 p.m.",
+      "npcLine_vi": "Em đổi địa chỉ database trong file config sang laptop của em. Để test. Rồi em đẩy lên. Lên nhánh staging. Không phải nhánh của em. Lúc 2 giờ chiều mấy cái tên trông giống nhau lắm.",
+      "guide_vi": "💬 \"Config\" = file cấu hình. Nguyên nhân thật: cài đặt cá nhân lọt vào môi trường chung. Sửa cả lỗi lẫn quy trình, để lần sau không ai bị nữa.",
       "choices": [
         {
-          "text": "First, revert your commit, so staging works again for everyone. Then add the missing variable on your branch, test it, and open a new pull request.",
+          "text": "Easy fix: revert that commit. Then keep your local settings in a .env file that git ignores. And let's ask Daniel to protect the staging branch.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Thứ tự hoàn hảo: khôi phục cho cả team trước, sửa đúng cách sau. Hana đã ghi lại. Hai lần, tất nhiên.",
+          "explain_vi": "Sửa lỗi, dạy thói quen tốt, và sửa luôn quy trình. Đó chính là tinh thần không đổ lỗi.",
           "next": "end"
         },
         {
-          "text": "Try random things until it turns green.",
-          "score": 8,
-          "explain_vi": "Thử ngẫu nhiên trên staging trong khi cả team đang chờ? Hãy revert trước để mọi người làm việc được.",
-          "better": "First, revert your commit so staging works again. Then fix it on your branch.",
+          "text": "Okay. Revert it, and next time double-check the branch name before you push.",
+          "score": 20,
+          "explain_vi": "Đúng và nhẹ nhàng. Có thể chỉ thêm cách dùng file .env.",
           "next": "end"
         },
         {
-          "text": "Delete the whole staging server and start again.",
-          "score": 2,
-          "explain_vi": "Đó là cách biến một lỗi nhỏ thành một sự cố lớn. Suga sẽ tỉnh dậy. Không ai muốn điều đó.",
-          "better": "First, revert your commit so staging works again for everyone.",
+          "text": "Never touch the config again.",
+          "score": 5,
+          "explain_vi": "Cấm đoán không dạy được gì. Hana vẫn cần test trên máy mình.",
+          "better": "Revert that commit, then keep your local settings in a .env file that git ignores.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Revert first, then fix it properly on my branch. Written down twice. And I tore up my resignation letter. Both copies. ...Can I keep Tomás's photo? It's for my \"First Big Mistake\" album.",
-      "npcLine_vi": "Revert trước, rồi sửa đúng cách trên branch của em. Đã ghi lại hai lần. Và em đã xé đơn xin nghỉ rồi. Cả hai bản. ...Em giữ tấm ảnh anh Tomás chụp được không ạ? Để cho vào album \"Lỗi Lớn Đầu Tiên\" của em.",
-      "guide_vi": "Ai cũng từng làm hỏng build. Điều quan trọng là bạn phản ứng thế nào. Văn hóa blameless giúp mọi người dám báo lỗi sớm.",
+      "npcLine": "Reverted! The build is green! Daniel smiled. I think. It was very small. I put a sticky note on my screen: \"Staging is not my laptop.\" I wrote it twice. Also, I deleted the resignation letters. Both.",
+      "npcLine_vi": "Hoàn tác rồi! Build xanh rồi! Daniel cười. Em nghĩ vậy. Nụ cười rất nhỏ. Em dán một tờ giấy nhớ lên màn hình: \"Staging không phải laptop của mình.\" Em viết hai lần. À, em xóa hai lá đơn nghỉ việc rồi. Cả hai.",
+      "guide_vi": "Khi đồng nghiệp gây lỗi: trấn an, gỡ cho team trước, tìm nguyên nhân không đổ lỗi, rồi sửa cả quy trình.",
       "end": true
     }
   ]

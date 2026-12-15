@@ -5,109 +5,83 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Team lunch order",
-  "title_vi": "Đặt đồ ăn trưa cho team",
+  "title": "Team lunch order in #lunch",
+  "title_vi": "Đặt cơm trưa cho team trong kênh #lunch",
   "npc": "v",
   "location": "open_space",
   "vocab": [
     "leftovers",
-    "dietary-restriction"
+    "dietary-restriction",
+    "split-the-bill"
   ],
   "xp": 15,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "lunch order time 🍜🍕 i'm counting people for the team lunch on friday. are you in? any dietary restrictions? Kevin is vegan btw 🐛🌱",
-      "npcLine_vi": "đến giờ đặt đồ ăn trưa 🍜🍕 mình đang đếm số người cho bữa trưa của team vào thứ Sáu. bạn tham gia không? có kiêng ăn gì không? à Kevin ăn chay nhé 🐛🌱",
-      "guide_vi": "Count me in = tính cả tôi vào (tôi tham gia). Dietary restriction = chế độ ăn kiêng / kiêng khem. Trả lời: có tham gia không + kiêng gì.",
+      "npcLine": "🍱 lunch for the PDF crew! cơm tấm from the place downstairs. ordering on Grab at 11:15 so we eat at 11:30 sharp, like real Vietnamese office workers. any dietary restrictions?",
+      "npcLine_vi": "🍱 cơm trưa cho đội PDF! cơm tấm quán dưới tầng. đặt Grab lúc 11:15 để ăn đúng 11:30, như dân văn phòng Việt Nam chính hiệu. có ai kiêng ăn gì không?",
+      "guide_vi": "Dietary restriction = chế độ ăn kiêng / món không ăn được (ăn chay, dị ứng, không ăn cay...). Trả lời rõ món mình cần đổi và cảm ơn người tổ chức.",
       "choices": [
         {
-          "text": "count me in, thanks for organizing! no dietary restrictions for me, but i don't eat very spicy food. 🌶️",
+          "text": "Yes please! I'm vegetarian, so tofu instead of pork for me. Thanks for organizing! 🙏",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Rõ ràng: tham gia, cảm ơn người tổ chức, và nói rõ sở thích ăn uống.",
-          "next": "food"
-        },
-        {
-          "text": "yes",
-          "score": 10,
-          "explain_vi": "V vẫn cần biết bạn có kiêng gì không.",
-          "better": "count me in! no dietary restrictions, but i don't eat very spicy food.",
-          "next": "food"
-        },
-        {
-          "text": "depends on the food. tell me first, then i'll decide.",
-          "score": 4,
-          "explain_vi": "Người tổ chức cần con số trước. Hãy trả lời rõ ràng.",
-          "better": "count me in, thanks for organizing! no dietary restrictions for me.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "food",
-      "npcLine": "noted 📝 now the hard part: pizza or pho? the team is 50/50. jimin wants \"something that looks nice in photos\" 📸",
-      "npcLine_vi": "đã ghi 📝 giờ đến phần khó: pizza hay phở? team chia đôi 50/50. jimin muốn \"món gì chụp ảnh đẹp\" 📸",
-      "guide_vi": "Đưa ra ý kiến hoặc đề xuất cách quyết định công bằng.",
-      "choices": [
-        {
-          "text": "how about both? we could order pho for everyone and a few pizzas to share. or we can do a quick poll to decide.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Giải pháp vui vẻ cho cả hai phía, kèm phương án bình chọn.",
-          "next": "budget"
-        },
-        {
-          "text": "pho, please! it's warm, healthy, and nobody fights over the last slice.",
-          "score": 20,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Có ý kiến rõ ràng và lý do vui. Hoàn toàn ổn.",
-          "next": "budget"
+          "explain_vi": "Nói rõ chế độ ăn, đề xuất món thay thế, và cảm ơn. V không cần hỏi lại.",
+          "next": "split"
         },
         {
-          "text": "i don't care, just order something.",
-          "score": 4,
-          "explain_vi": "Nghe hơi thờ ơ với người đang tổ chức cho cả team.",
-          "better": "how about both? or we can do a quick poll to decide.",
+          "text": "No restrictions for me, thanks! Jimin asked for no chili, I think. Maybe check with him?",
+          "score": 22,
+          "explain_vi": "Trả lời phần mình và nhắc giúp đồng nghiệp. Tinh tế.",
+          "next": "split"
+        },
+        {
+          "text": "whatever lol",
+          "score": 3,
+          "explain_vi": "\"Whatever\" nghe như bạn không quan tâm, và V vẫn không biết bạn ăn được gì.",
+          "better": "No restrictions for me, thanks for organizing! 🙏",
           "retry": true
         }
       ]
     },
     {
-      "id": "budget",
-      "npcLine": "problem: jin says the budget is 15 dollars per person 💸 jungkook alone eats 30 dollars of food. ideas?",
-      "npcLine_vi": "có vấn đề: jin nói ngân sách là 15 đô mỗi người 💸 riêng jungkook đã ăn hết 30 đô. có ý tưởng gì không?",
+      "id": "split",
+      "npcLine": "noted ✅ total is 420k for 7 people. split the bill, or is it someone's birthday? Tomás says it's his birthday. it was also his birthday in March 🤔",
+      "npcLine_vi": "ghi nhận ✅ tổng là 420 nghìn cho 7 người. chia tiền, hay hôm nay là sinh nhật ai? Tomás nói hôm nay sinh nhật anh ấy. tháng Ba cũng là sinh nhật anh ấy 🤔",
+      "guide_vi": "💬 \"Split the bill\" = chia đều tiền. Trả lời rõ số tiền và cách trả. MoMo là ví điện tử phổ biến ở Việt Nam.",
       "choices": [
         {
-          "text": "maybe we can order family-size dishes to share. it's usually cheaper, and jungkook can finish the leftovers.",
+          "text": "Let's split the bill, 60k each. I'll send mine on MoMo now. And happy birthday number two, Tomás 🎂",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Thực tế, tiết kiệm, và vui vẻ. Leftovers = đồ ăn thừa.",
+          "explain_vi": "Rõ số tiền, trả ngay, và trêu Tomás một câu nhẹ nhàng. Cả kênh #lunch thả tim.",
           "next": "end"
         },
         {
-          "text": "jungkook can pay for himself.",
-          "score": 10,
-          "explain_vi": "Hiệu quả nhưng hơi lạnh lùng với đồng nghiệp. Hãy tìm giải pháp cho cả team.",
-          "better": "maybe we can order family-size dishes to share. it's usually cheaper.",
+          "text": "Split is fine! Sending 60k now 👍",
+          "score": 20,
+          "explain_vi": "Gọn, rõ, trả ngay.",
           "next": "end"
+        },
+        {
+          "text": "I'll pay later. Maybe next week.",
+          "score": 5,
+          "explain_vi": "V sẽ phải đi nhắc bạn. Và người tổ chức không nên phải đi đòi nợ.",
+          "better": "Let's split the bill, 60k each. I'll send mine on MoMo now.",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "family-size, shared, leftovers to jungkook. you're a genius 🧠 lunch is on friday at 12. Kevin will bring his own leaves 🐛🍃",
-      "npcLine_vi": "phần ăn gia đình, ăn chung, đồ thừa cho jungkook. bạn là thiên tài 🧠 bữa trưa vào thứ Sáu lúc 12 giờ. Kevin sẽ tự mang lá cây theo 🐛🍃",
-      "guide_vi": "Chat công việc nhẹ nhàng cũng cần rõ ràng: tham gia hay không, kiêng gì, và góp ý tưởng.",
+      "npcLine": "paid ✅ update: the shop sent 14 boxes, not 7. lunch today, leftovers tomorrow. Kevin 🐛 gets the pickles. he already logged a bug about it: \"too many pickles, severity high\"",
+      "npcLine_vi": "đã trả ✅ cập nhật: quán gửi 14 hộp, không phải 7. hôm nay ăn trưa, mai ăn đồ thừa. Kevin 🐛 được phần dưa chua. nó đã báo bug luôn rồi: \"quá nhiều dưa chua, mức độ nghiêm trọng: cao\"",
+      "guide_vi": "Leftovers = đồ ăn thừa. Tin nhắn nhóm về chuyện ăn uống cũng cần rõ ràng: kiêng gì, trả bao nhiêu, trả khi nào.",
       "end": true
     }
   ]

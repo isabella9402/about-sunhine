@@ -22,71 +22,105 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Welcome to your Middle Developer review! Let's start with your self-assessment. What was your biggest strength this stage? Take your time. I'll admire my reflection in the window.",
-      "npcLine_vi": "Chào mừng em đến buổi đánh giá Middle Developer! Mình bắt đầu với phần tự đánh giá nhé. Điểm mạnh lớn nhất của em ở giai đoạn này là gì? Cứ từ từ. Anh sẽ ngắm hình phản chiếu của mình trên cửa kính.",
-      "guide_vi": "Self-assessment = tự đánh giá. Strength = điểm mạnh. Nói điểm mạnh bằng ví dụ cụ thể: dự án nào, làm với ai, kết quả ra sao.",
+      "npcLine": "Welcome to your Middle Developer review! ✨ Let's start with your self-assessment. What was your biggest strength this stage? Take your time. I'll admire my reflection in the window.",
+      "npcLine_vi": "Chào mừng đến buổi đánh giá Middle Developer của bạn! ✨ Bắt đầu bằng phần tự đánh giá nhé. Điểm mạnh lớn nhất của bạn ở giai đoạn này là gì? Cứ từ từ. Tôi sẽ ngắm mình trong cửa kính.",
+      "guide_vi": "\"Self-assessment\" = tự đánh giá. \"Strength\" = điểm mạnh. Nêu một điểm mạnh kèm ví dụ cụ thể từ công việc thật, đừng chỉ dùng tính từ.",
       "choices": [
         {
-          "text": "I think my biggest strength was owning Scheduled Reports end to end. I worked with Linh on the design, Daniel on the pipeline and Mara on priorities. We fixed performance before launch.",
+          "text": "I think ownership. I owned Scheduled Reports end to end: I cut the scope when the demo moved, fixed the time zone bug, and kept Mara and J-Hope updated.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Một điểm mạnh, ví dụ cụ thể, làm việc với nhiều team, kết quả rõ ràng. Jin tạm rời mắt khỏi cửa kính.",
-          "next": "growth"
+          "explain_vi": "Điểm mạnh rõ ràng, chứng minh bằng ba ví dụ thật trong tuần. Thuyết phục.",
+          "next": "feedback"
         },
         {
-          "text": "I was good at everything, honestly.",
-          "score": 10,
-          "explain_vi": "Tự tin là tốt, nhưng không có ví dụ thì nghe như quảng cáo. Hãy kể một việc cụ thể.",
-          "better": "My biggest strength was owning Scheduled Reports end to end, and working with Linh, Daniel and Mara.",
-          "next": "growth"
+          "text": "Staying calm in incidents. When staging emailed real customers, I stopped it first, fixed the cause, and replied to Mara the same day.",
+          "score": 22,
+          "explain_vi": "Điểm mạnh có câu chuyện cụ thể. Rất tốt.",
+          "next": "feedback"
         },
         {
-          "text": "My biggest strength is my patience with the coffee machine.",
-          "score": 2,
-          "explain_vi": "Một kỹ năng hiếm có, nhưng không có trong tiêu chí thăng chức. ☕ Hãy kể về công việc.",
-          "better": "My biggest strength was owning Scheduled Reports end to end.",
+          "text": "Everything, really. I'm good at everything.",
+          "score": 8,
+          "explain_vi": "Tự tin là tốt, nhưng không có ví dụ thì nghe như khoe. Chọn một điểm và chứng minh.",
+          "better": "I think ownership. I owned Scheduled Reports end to end, from the plan to the release.",
+          "next": "feedback"
+        },
+        {
+          "text": "I don't know. Nothing special.",
+          "score": 3,
+          "explain_vi": "Khiêm tốn quá mức. Bạn đã làm rất nhiều tuần này, hãy nói ra.",
+          "better": "I think ownership. I owned Scheduled Reports end to end, from the plan to the release.",
           "retry": true
         }
       ]
     },
     {
-      "id": "growth",
-      "npcLine": "Very impressive. Daniel says you're the only developer who reads the logs before asking him. He almost cried. Now: what's one growth area? Everyone has one. Mine is being too handsome. It's a burden.",
-      "npcLine_vi": "Rất ấn tượng. Daniel nói em là developer duy nhất đọc log trước khi hỏi cậu ấy. Cậu ấy suýt khóc. Giờ thì: một điểm cần phát triển của em là gì? Ai cũng có. Của anh là đẹp trai quá. Đó là một gánh nặng.",
-      "guide_vi": "Growth area = điểm cần phát triển. Nói một điểm thật, cụ thể, kèm kế hoạch cải thiện. Đó là thái độ của người sẵn sàng lên Senior.",
+      "id": "feedback",
+      "npcLine": "Very impressive. Now, I collected some feedback. 📋 Daniel: \"Reads the logs before asking me.\" He almost cried. Hana: \"Didn't get angry when I force-pushed.\" Mara: \"Says no so politely that I say thank you.\" So: what's one growth area? Everyone has one. Mine is being too handsome. It's a burden.",
+      "npcLine_vi": "Rất ấn tượng. Giờ, tôi có thu thập vài nhận xét. 📋 Daniel: \"Đọc log trước khi hỏi tôi.\" Anh ấy suýt khóc. Hana: \"Không giận khi em force push.\" Mara: \"Nói 'không' lịch sự tới mức tôi phải cảm ơn.\" Vậy: một điểm cần cải thiện là gì? Ai cũng có. Của tôi là quá đẹp trai. Một gánh nặng.",
+      "guide_vi": "\"Growth area\" = điểm cần phát triển (cách nói tích cực của \"điểm yếu\"). Nêu một điểm thật, ví dụ cụ thể, và kế hoạch cải thiện.",
       "choices": [
         {
-          "text": "One growth area is system design. I want to plan for scale earlier, not after the load test. I'd like to lead a design review next quarter.",
+          "text": "Estimating. My first estimates were too optimistic, like \"one day\" for a ten-year export. Next stage, I'll break tasks down and add a buffer for testing.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Điểm yếu thật, ví dụ thật, kế hoạch cụ thể. Đúng công thức của một buổi đánh giá trưởng thành.",
+          "next": "bank"
+        },
+        {
+          "text": "Asking for help earlier. I sometimes try to fix everything myself. Next time, I'll share work with the team sooner.",
+          "score": 22,
+          "explain_vi": "Thành thật và có hướng cải thiện.",
+          "next": "bank"
+        },
+        {
+          "text": "I don't really have any weaknesses.",
+          "score": 3,
+          "explain_vi": "Jin vừa ngừng ngắm mình trong cửa kính. Ai cũng có điểm cần cải thiện. 😅",
+          "better": "Estimating. My first estimates were too optimistic. Next stage, I'll break tasks down and add a buffer.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "npcLine": "Honest. I like it. *The door opens. Bank walks in, holding a cookie, and sits in the corner without a word.* ...Er. He says \"continue\". So, last question: as a Senior Developer, what will you do differently?",
+      "npcLine_vi": "Thành thật. Tôi thích. *Cửa mở. Anh Bank bước vào, tay cầm một chiếc bánh quy, và ngồi vào góc phòng không nói một lời.* ...Ờ. Anh ấy nói \"tiếp tục đi\". Vậy, câu cuối: khi là Senior Developer, bạn sẽ làm gì khác đi?",
+      "guide_vi": "Pha bất ngờ: CEO ngồi nghe. Bình tĩnh, trả lời như bình thường. Senior = nghĩ rộng hơn ticket của mình: giúp người khác phát triển, chất lượng, rủi ro.",
+      "choices": [
+        {
+          "text": "Think beyond my own tickets: help people like Hana grow, review code carefully, and talk about risks before they become incidents.",
           "score": 25,
           "rep": {
             "boss": 2
           },
-          "explain_vi": "Thành thật, cụ thể, rút ra từ chính trải nghiệm, và có kế hoạch. Đúng tư duy của một Senior Developer.",
+          "explain_vi": "Đúng tầm nhìn của một Senior: con người, chất lượng, rủi ro. Bank khẽ gật đầu.",
           "next": "end"
         },
         {
-          "text": "I don't have any growth areas.",
-          "score": 8,
-          "explain_vi": "Không ai tin câu này, kể cả Jin, người tin rằng mình hoàn hảo. Hãy nói một điểm thật kèm kế hoạch.",
-          "better": "One growth area is system design. I want to plan for scale earlier.",
+          "text": "Mentor more, own bigger technical decisions, and keep asking \"what's the risk?\" early.",
+          "score": 22,
+          "explain_vi": "Ngắn gọn, đúng hướng.",
           "next": "end"
         },
         {
-          "text": "My growth area is my coffee budget. It's growing fast.",
+          "text": "Earn more money and do less work. 😎",
           "score": 2,
-          "explain_vi": "Chơi chữ hay đấy! 😄 Nhưng đây là buổi xét thăng chức. Hãy nói một điểm cần phát triển trong công việc.",
-          "better": "One growth area is system design. I'd like to lead a design review next quarter.",
+          "explain_vi": "Thật thà đấy, nhưng CEO đang ngồi ngay đó. Với một chiếc bánh quy. 😳",
+          "better": "Think beyond my own tickets: help people like Hana grow, review code carefully, and talk about risks early.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Congratulations! 🎉 You're now a Senior Developer! Mr. Bank wrote your card himself. It says \"Good work. Keep going.\" Four words. Last time it was two. Copter framed it.",
-      "npcLine_vi": "Chúc mừng! 🎉 Em đã chính thức là Senior Developer! Anh Bank tự tay viết thiệp cho em. Trên đó ghi \"Làm tốt lắm. Tiếp tục nhé.\" Bốn từ. Lần trước chỉ có hai. Copter đã đóng khung nó rồi.",
-      "guide_vi": "Chúc mừng bạn đã lên Stage 5: Senior Developer (B2)!",
+      "npcLine": "Bank stood up and said one word: \"Senior.\" Then he left the cookie on the table. ...He has never left a cookie before. Congratulations! 🎉 You're now a Senior Developer! His card says \"Good work. Keep going.\" Four words. Last time it was two. Copter framed it.",
+      "npcLine_vi": "Anh Bank đứng dậy và nói đúng một từ: \"Senior.\" Rồi anh ấy để lại chiếc bánh quy trên bàn. ...Anh ấy chưa bao giờ để lại bánh quy. Chúc mừng! 🎉 Bạn đã là Senior Developer! Tấm thiệp của anh ấy ghi \"Làm tốt lắm. Tiếp tục nhé.\" Bốn từ. Lần trước chỉ có hai. Copter đã đóng khung nó.",
       "end": true
     }
   ]

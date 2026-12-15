@@ -6,127 +6,166 @@
   "type": "conversation",
   "channel": "slack",
   "title": "The intern force-pushed your branch",
-  "title_vi": "Thực tập sinh force-push lên branch của bạn",
+  "title_vi": "Thực tập sinh force push lên nhánh của bạn",
   "npc": "hana",
   "location": "open_space",
   "requires": [
     "s4-d20-mentoring"
   ],
   "vocab": [
-    "force-push"
+    "force-push",
+    "reflog"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi!! Sorry to bother you. I wanted to update my branch, and Google said 'git push --force'. Now your commits from this morning are gone?? 😰 Did I break everything?",
-      "npcLine_vi": "Chào!! Xin lỗi đã làm phiền. Em muốn cập nhật branch của mình, và Google bảo \"git push --force\". Giờ các commit sáng nay của bạn biến mất rồi?? 😰 Em làm hỏng hết rồi phải không?",
-      "guide_vi": "Force push = ghi đè lịch sử trên server. Khi người mới mắc lỗi: trấn an trước, sửa sau, rồi mới rút bài học.",
+      "npcLine": "Hi!! Sorry to bother you. I wanted to update my branch, and Google said \"git push --force\". Now your commits from this morning are gone?? 😰 Did I break everything?",
+      "npcLine_vi": "Chào anh/chị!! Xin lỗi đã làm phiền. Em muốn cập nhật nhánh của em, và Google bảo \"git push --force\". Giờ các commit sáng nay của anh/chị biến mất rồi?? 😰 Em làm hỏng hết rồi ạ?",
+      "guide_vi": "Người mới gây sự cố: trấn an trước, rồi bảo dừng lại để không làm tệ hơn. \"Force push\" = đẩy code ghi đè lên lịch sử trên server.",
       "choices": [
         {
-          "text": "Don't panic, Hana, you didn't break everything. Git almost never really loses commits. Please don't push anything else for now. I'll check in five minutes.",
+          "text": "don't worry, Git almost never loses anything 🙂 first, please don't push anything else. which branch did you push to?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Trấn an trước, rồi đưa một chỉ dẫn quan trọng (đừng push thêm), và hẹn thời gian cụ thể.",
-          "next": "reflog"
-        },
-        {
-          "text": "Okay, deep breath. Which branch did you force-push to, yours or mine? Then I'll know where to look.",
-          "score": 22,
-          "explain_vi": "Bình tĩnh hỏi thông tin cần thiết trước khi xử lý. Cách xử lý sự cố rất chuẩn.",
+          "explain_vi": "Trấn an, chặn thiệt hại thêm, và hỏi thông tin cần thiết. Bình tĩnh như một senior.",
           "next": "which"
         },
         {
-          "text": "Hana! You deleted my work!",
-          "score": 8,
-          "explain_vi": "Đúng là vậy, nhưng Hana đang rất hoảng. Trấn an trước sẽ giúp xử lý nhanh hơn.",
-          "better": "Don't panic, Hana. Git almost never really loses commits. I'll check in five minutes.",
-          "next": "reflog"
+          "text": "no panic! everything is recoverable. please stop for now and send me the branch name, ok?",
+          "score": 22,
+          "explain_vi": "Bình tĩnh và rõ ràng.",
+          "next": "which"
         },
         {
-          "text": "Yes. Everything is gone. Forever.",
+          "text": "WHAT?! why would you do that??",
           "score": 2,
-          "explain_vi": "Hana vừa viết đơn xin nghỉ việc trong đầu. Không đúng, và rất không tử tế.",
+          "explain_vi": "Hana đã sợ sẵn rồi. Hét lên bằng chữ in hoa không giúp lấy lại commit. 😢",
+          "better": "don't worry, Git almost never loses anything. please don't push anything else. which branch was it?",
           "retry": true
         }
       ]
     },
     {
       "id": "which",
-      "npcLine": "Yours 😭 feature/scheduled-reports. I thought it was mine because my name was in a comment",
-      "npcLine_vi": "Của bạn 😭 feature/scheduled-reports. Em tưởng là của em vì có tên em trong một comment",
+      "npcLine": "Yours 😭 feature/scheduled-reports. I thought it was mine because my name was in a comment. Should I try more commands? Google has more ideas",
+      "npcLine_vi": "Của anh/chị ạ 😭 feature/scheduled-reports. Em tưởng là của em vì tên em có trong một comment. Em có nên thử thêm lệnh nào không? Google còn nhiều ý tưởng lắm",
+      "guide_vi": "Không để người mới thử thêm lệnh nguy hiểm. 💬 \"reflog\" = nhật ký Git ghi lại mọi vị trí nhánh từng trỏ tới, dùng để cứu commit.",
       "choices": [
         {
-          "text": "No problem. I still have my commits on my laptop, so I'll push them back. Then let's protect the branch, so nobody can force-push to it by accident.",
+          "text": "no more commands please 😄 I still have the commits on my laptop. I'll check git reflog and restore the branch in a few minutes",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Bình tĩnh khôi phục, rồi ngăn chuyện lặp lại bằng cách bảo vệ branch. Sửa hệ thống, không trách người.",
-          "next": "lesson"
+          "explain_vi": "Dừng Google lại kịp thời, và nói rõ kế hoạch khôi phục.",
+          "next": "twist"
         },
         {
-          "text": "Next time, read the docs before you push.",
-          "score": 10,
-          "explain_vi": "Đúng nhưng chưa giúp gì lúc này, và Hana đang hoảng. Hãy khôi phục trước, dạy sau.",
-          "better": "No problem. I still have my commits, so I'll push them back.",
-          "next": "lesson"
+          "text": "let me check my local copy first. my reflog should still have the commits",
+          "score": 22,
+          "explain_vi": "Đúng cách khôi phục.",
+          "next": "twist"
+        },
+        {
+          "text": "yes, try git reset --hard",
+          "score": 1,
+          "explain_vi": "Đó là lệnh có thể xóa nốt những gì còn lại. 😱",
+          "better": "no more commands please. I'll check git reflog and restore the branch",
+          "retry": true
         }
       ]
     },
     {
-      "id": "reflog",
-      "npcLine": "Okay 😰 not touching anything. It was your branch, feature/scheduled-reports. I thought it was mine because my name was in a comment",
-      "npcLine_vi": "Dạ 😰 em không đụng vào gì nữa. Đó là branch của bạn, feature/scheduled-reports. Em tưởng là của em vì có tên em trong một comment",
+      "id": "twist",
+      "npcLine": "Okay 😰 not touching anything. but... wait. before the force push, I added two commits of mine on top. the doSomeThings() split that RM helped me with. will they disappear if you restore?",
+      "npcLine_vi": "Dạ 😰 em không đụng vào gì nữa. nhưng... khoan. trước khi force push, em có thêm hai commit của em ở trên. phần chia nhỏ doSomeThings() mà anh RM giúp em. nếu anh/chị khôi phục thì chúng có mất không ạ?",
+      "guide_vi": "Pha bất ngờ: khôi phục nhánh có thể xóa công sức của Hana. \"Cherry-pick\" = lấy riêng từng commit áp sang nhánh khác. Khôi phục nhánh trước, rồi cherry-pick commit của Hana lên trên.",
       "choices": [
         {
-          "text": "No problem. I still have my commits on my laptop, so I'll push them back. Then let's protect the branch, so nobody can force-push to it by accident.",
+          "text": "good question! I'll restore my branch first, then cherry-pick your two commits on top. you won't lose anything",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Bình tĩnh khôi phục, rồi ngăn chuyện lặp lại bằng cách bảo vệ branch. Sửa hệ thống, không trách người.",
-          "next": "lesson"
+          "explain_vi": "Khen câu hỏi hay, giải thích ngắn gọn cách giữ công sức của cả hai người.",
+          "next": "done"
         },
         {
-          "text": "Next time, read the docs before you push.",
-          "score": 10,
-          "explain_vi": "Đúng nhưng chưa giúp gì lúc này, và Hana đang hoảng. Hãy khôi phục trước, dạy sau.",
-          "better": "No problem. I still have my commits, so I'll push them back.",
-          "next": "lesson"
+          "text": "nothing will disappear. send me the two commit hashes and I'll cherry-pick them onto the restored branch",
+          "score": 22,
+          "explain_vi": "Đúng kỹ thuật, có yêu cầu cụ thể.",
+          "next": "done"
+        },
+        {
+          "text": "probably, sorry. you can just write them again",
+          "score": 3,
+          "explain_vi": "Hana sẽ mất một buổi sáng làm lại, trong khi Git có thể giữ lại. 😢",
+          "better": "I'll restore my branch first, then cherry-pick your two commits on top",
+          "retry": true
         }
       ]
     },
     {
-      "id": "lesson",
-      "npcLine": "Thank you!! 😭🙏 It's back. I feel terrible. Can you tell me what I should do next time? I'm writing it in my notebook. The pink one, for important things.",
-      "npcLine_vi": "Cảm ơn bạn!! 😭🙏 Nó về rồi. Em thấy tệ quá. Bạn chỉ em lần sau nên làm gì được không? Em đang ghi vào sổ. Cuốn màu hồng, dành cho những điều quan trọng.",
+      "id": "done",
+      "npcLine": "Thank you!! 😭🙏 It's all back, your commits and mine. I feel terrible. What should I do next time? I'm writing it in my notebook. The pink one, for important things.",
+      "npcLine_vi": "Cảm ơn anh/chị!! 😭🙏 Mọi thứ quay lại rồi, cả commit của anh/chị và của em. Em thấy tệ quá. Lần sau em nên làm gì ạ? Em đang ghi vào sổ. Cuốn màu hồng, dành cho những điều quan trọng.",
+      "guide_vi": "Biến sai lầm thành bài học, không trách móc. 💬 \"--force-with-lease\" = force push an toàn hơn: từ chối nếu người khác đã đẩy code mới.",
       "choices": [
         {
-          "text": "Mistakes happen, and you told me fast. That's great. Next time, use your own branch, and if Git says 'force', ask someone first. Want to pair on Git basics on Monday?",
+          "text": "no need to feel terrible, it happens to everyone once 🙂 next time: work on your own branch, and if you really must force push, use --force-with-lease. and ask me first!",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Khen Hana vì đã báo ngay, đưa hai quy tắc dễ nhớ, và đề nghị kèm cặp. Người mới sẽ nhớ cách bạn phản ứng rất lâu.",
+          "explain_vi": "Trấn an, rồi đưa bài học cụ thể và an toàn. Rất mentor.",
+          "next": "protect"
+        },
+        {
+          "text": "always work on your own branch, and never force push to someone else's. if you're unsure, ping me",
+          "score": 22,
+          "explain_vi": "Quy tắc rõ ràng, dễ nhớ.",
+          "next": "protect"
+        },
+        {
+          "text": "just never use Git again 😅",
+          "score": 3,
+          "explain_vi": "Hana là developer. Cô ấy sẽ cần Git. Mỗi ngày. 😅",
+          "better": "next time, work on your own branch, and if you must force push, use --force-with-lease",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "protect",
+      "npcLine": "Writing it down 📝 RM says we should also turn on branch protection, so nobody can force push to important branches. Can you help me write the request to Daniel? I want to fix the hole I fell into 🕳️",
+      "npcLine_vi": "Em ghi lại rồi 📝 Anh RM nói nên bật thêm branch protection, để không ai force push được lên các nhánh quan trọng. Anh/chị giúp em viết yêu cầu gửi Daniel được không? Em muốn lấp cái hố mà em vừa rơi xuống 🕳️",
+      "guide_vi": "Sửa quy trình, không chỉ sửa lỗi. 💬 \"branch protection\" = cài đặt chặn force push hoặc bắt buộc review trên nhánh quan trọng.",
+      "choices": [
+        {
+          "text": "love that idea! let's write it together: \"Hi Daniel, could we turn on branch protection for main and release branches? It blocks force pushes. Happy to help test it.\"",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Khuyến khích Hana chủ động, và đưa ra một tin nhắn mẫu ngắn, lịch sự, rõ ràng.",
           "next": "end"
         },
         {
-          "text": "Just never touch Git again.",
-          "score": 10,
-          "explain_vi": "Đùa thì được, nhưng Hana cần một quy tắc cụ thể, không phải nỗi sợ Git.",
-          "better": "Next time, use your own branch, and if Git says 'force', ask someone first.",
+          "text": "sure, let's pair on it after lunch. fixing the process, not just the mistake, is a great idea",
+          "score": 22,
+          "explain_vi": "Khen đúng điểm: sửa quy trình. Và dành thời gian giúp.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Yes please!! Monday at 10. I'll bring my eleven questions. Okay, twelve now. Thank you for not being angry 🙏",
-      "npcLine_vi": "Dạ có ạ!! Thứ Hai lúc 10 giờ. Em sẽ mang theo mười một câu hỏi. À, giờ là mười hai câu rồi. Cảm ơn bạn đã không giận em 🙏",
+      "npcLine": "Sent!! Daniel replied \"great idea, doing it now\" and a 👍. He never sends emoji 😳 Monday 10 a.m., I'll bring my eleven questions. Okay, twelve. Thank you for not being angry 🙏",
+      "npcLine_vi": "Gửi rồi!! Daniel trả lời \"ý hay, làm ngay\" kèm một 👍. Anh ấy không bao giờ gửi emoji 😳 Thứ Hai 10 giờ, em sẽ mang mười một câu hỏi. À, mười hai. Cảm ơn anh/chị vì đã không giận 🙏",
       "end": true
     }
   ]

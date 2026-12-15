@@ -16,129 +16,160 @@
   "vocab": [
     "holding-statement",
     "full-disclosure",
-    "make-amends"
+    "make-amends",
+    "throw-under-the-bus"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hi,\nMy support team has had a lively morning. I understand checkout failed for about twenty minutes. My director wants a written explanation by end of day, and I need a short statement for customers right now.\nCould you help?\nMara",
-      "npcLine_vi": "Chào anh/chị,\nĐội hỗ trợ bên tôi vừa có một buổi sáng sôi động. Tôi hiểu là trang thanh toán đã lỗi khoảng hai mươi phút. Giám đốc của tôi muốn có giải trình bằng văn bản trước cuối ngày, và tôi cần một thông báo ngắn cho khách hàng ngay bây giờ.\nAnh/chị giúp được không?\nMara",
-      "guide_vi": "Holding statement = thông báo tạm thời, ngắn gọn, đưa ra ngay khi chưa có báo cáo đầy đủ. Nội dung: chuyện gì xảy ra, đã ổn chưa, khách hàng bị ảnh hưởng sẽ được xử lý thế nào. Không dùng thuật ngữ kỹ thuật.",
+      "npcLine": "Hi,\nMy support team has had a lively morning. Checkout failed for about thirty minutes, and some customers say they were charged without an order. Mr. Hùng wants a written explanation by end of day, and I need a short statement for customers right now. Our Facebook page is getting comments in capital letters.\nCould you help?\nMara",
+      "npcLine_vi": "Chào bạn,\nĐội hỗ trợ của tôi vừa có một buổi sáng sôi động. Trang thanh toán lỗi khoảng ba mươi phút, và một số khách nói họ bị trừ tiền mà không có đơn. Anh Hùng muốn một bản giải thích bằng văn bản trước cuối ngày, và tôi cần ngay một thông báo ngắn cho khách hàng. Trang Facebook của chúng tôi đang nhận bình luận viết hoa toàn bộ.\nBạn giúp được không?\nMara",
+      "guide_vi": "Holding statement = thông báo tạm thời, ngắn gọn khi chưa có đầy đủ thông tin: chuyện gì xảy ra, đã xử lý chưa, khách cần làm gì. Tránh thuật ngữ kỹ thuật.",
       "choices": [
         {
-          "text": "Hi Mara,\nI'm sorry for the disruption. Here's a holding statement for customers: \"Some card payments failed this morning. The issue is fixed, and affected customers will be refunded automatically within 24 hours.\" Full report by 5 pm.\nBest regards",
+          "text": "Hi Mara,\nI'm sorry for the disruption. Here's a holding statement for customers: \"Some card payments failed this morning. The issue is fixed, and anyone charged without an order will be refunded automatically within 24 hours.\" Full report by 5 pm.\nBest regards",
           "score": 25,
           "rep": {
-            "client": 2
+            "client": 1
           },
-          "explain_vi": "Xin lỗi ngắn gọn, đưa ngay câu thông báo dùng được, và hẹn giờ cho báo cáo đầy đủ. Mara chỉ việc sao chép.",
-          "next": "director"
+          "explain_vi": "Xin lỗi, đưa ngay thông báo dùng được, giải đáp đúng nỗi lo của khách (tiền), và hẹn giờ báo cáo.",
+          "next": "twist"
         },
         {
           "text": "Hi Mara,\nOf course, and apologies to you and your team. Could I send a customer statement within 30 minutes, and the full written report by 5 pm?\nBest regards",
           "score": 22,
-          "explain_vi": "Xin lỗi và cam kết hai mốc thời gian rõ ràng. Tốt, dù Mara phải chờ thêm 30 phút.",
+          "explain_vi": "Xin lỗi và cam kết mốc thời gian rõ ràng. Tốt, dù khách cần thông báo gấp.",
           "next": "draft"
         },
         {
           "text": "Hi Mara,\nIt was a tiny glitch, nothing to worry about. All fixed!\nBest regards",
           "score": 8,
-          "explain_vi": "Gọi sự cố có 400 đơn lỗi là \"trục trặc nhỏ\" sẽ khiến khách hàng thấy bạn xem nhẹ họ.",
-          "better": "Hi Mara,\nI'm sorry for the disruption. Here's a statement for customers: \"Some card payments failed this morning. The issue is fixed.\"\nBest regards",
+          "explain_vi": "Sáu mươi khách bị trừ tiền không phải \"trục trặc nhỏ\". Đừng giảm nhẹ khi khách đang giận.",
+          "better": "Hi Mara,\nI'm sorry for the disruption. Customers charged without an order will be refunded within 24 hours. Full report by 5 pm.\nBest regards",
           "next": "minimised"
         },
         {
           "text": "Hi Mara,\nWhat errors? Have you tried clearing your cache?\nBest regards",
           "score": 2,
-          "explain_vi": "Đổ cho bộ nhớ đệm của khách hàng trong khi chính bạn vừa rollback? Mara có số liệu. 🙃",
+          "explain_vi": "Bảo khách xoá cache khi họ bị trừ tiền oan. Mara sẽ chụp màn hình email này. 🙃",
+          "better": "Hi Mara,\nI'm sorry for the disruption. Here's a holding statement for customers.\nBest regards",
           "retry": true
         }
       ]
     },
     {
       "id": "draft",
-      "npcLine": "Hi,\nThirty minutes is fine. Please keep it simple: my customers don't know what a 'config deploy' is. Neither do I, frankly.\nMara",
-      "npcLine_vi": "Chào anh/chị,\nBa mươi phút cũng được. Làm ơn viết đơn giản thôi: khách hàng của tôi không biết 'config deploy' là gì. Nói thật, tôi cũng không biết.\nMara",
-      "guide_vi": "Viết cho khách hàng cuối: bỏ thuật ngữ, nói điều họ quan tâm: tiền của tôi có sao không, giờ dùng được chưa.",
+      "npcLine": "Hi,\nThirty minutes is fine. Please keep it simple: my customers don't know what a 'firewall callback' is. Neither do I, frankly. Neither does my VP, but he'll pretend.\nMara",
+      "npcLine_vi": "Chào bạn,\nBa mươi phút được. Làm ơn viết đơn giản thôi: khách của tôi không biết 'firewall callback' là gì. Nói thật, tôi cũng không. VP của tôi cũng không, nhưng anh ấy sẽ giả vờ biết.\nMara",
       "choices": [
         {
-          "text": "Hi Mara,\nUnderstood. Draft: \"Some card payments failed between 9:40 and 10:05. It's fixed, and affected customers will be refunded within 24 hours.\" Happy for you to edit it.\nBest regards",
+          "text": "Hi Mara,\nUnderstood. Draft: \"Some card payments failed between 9:38 and 10:10. It's fixed, and anyone charged without an order will be refunded within 24 hours.\" Happy for you to edit it.\nBest regards",
           "score": 25,
-          "rep": {
-            "client": 1
-          },
-          "explain_vi": "Ngắn, rõ thời gian, trả lời đúng điều khách hàng lo. Và mời Mara chỉnh sửa.",
-          "next": "director"
+          "explain_vi": "Ngắn, rõ, có mốc thời gian, không thuật ngữ, và để khách tự chỉnh sửa.",
+          "next": "twist"
         },
         {
-          "text": "Hi Mara,\nDraft: \"A misconfigured fraud-rule deployment caused HTTP 500 errors on the payment endpoint.\"\nBest regards",
+          "text": "Hi Mara,\nDraft: \"A firewall rule change blocked payment gateway callbacks, causing transaction failures.\"\nBest regards",
           "score": 10,
-          "explain_vi": "Chính xác về kỹ thuật, nhưng khách hàng của Mara sẽ chỉ thấy một chuỗi chữ đáng sợ.",
+          "explain_vi": "Mara vừa xin đừng dùng thuật ngữ. Và câu này còn công khai chỉ thẳng vào team IT của cô ấy.",
           "better": "Hi Mara,\nDraft: \"Some card payments failed this morning. It's fixed, and affected customers will be refunded within 24 hours.\"\nBest regards",
-          "next": "director"
+          "next": "twist"
         }
       ]
     },
     {
       "id": "minimised",
-      "npcLine": "Hi,\nA tiny glitch? About 60 of my customers were charged without getting an order. My director used words I can't repeat in an email.\nMara",
-      "npcLine_vi": "Chào anh/chị,\nTrục trặc nhỏ ư? Khoảng 60 khách hàng của tôi bị trừ tiền mà không có đơn hàng. Giám đốc của tôi đã dùng những từ tôi không thể viết lại trong email.\nMara",
-      "guide_vi": "Sửa lại thái độ: thừa nhận mức độ thật, xin lỗi, đưa ra biện pháp cụ thể.",
+      "npcLine": "Hi,\nA tiny glitch? About 60 of my customers were charged without getting an order. One of them is my aunt. Mr. Hùng used words I can't repeat in an email.\nMara",
+      "npcLine_vi": "Chào bạn,\nTrục trặc nhỏ á? Khoảng 60 khách của tôi bị trừ tiền mà không nhận được đơn. Một trong số đó là dì tôi. Anh Hùng đã dùng những từ tôi không thể viết lại trong email.\nMara",
       "choices": [
         {
-          "text": "Hi Mara,\nYou're right, and I'm sorry: that was far more than a glitch. Those customers will be refunded automatically within 24 hours, and you'll have a customer statement in ten minutes.\nBest regards",
+          "text": "Hi Mara,\nYou're right, and I'm sorry: that was far more than a glitch. Those customers, your aunt included, will be refunded automatically within 24 hours. You'll have a customer statement in ten minutes.\nBest regards",
           "score": 25,
-          "rep": {
-            "client": 1
-          },
-          "explain_vi": "Thừa nhận thẳng thắn, xin lỗi, và đưa ngay biện pháp khắc phục.",
-          "next": "director"
+          "explain_vi": "Nhận sai thẳng thắn, đưa giải pháp cụ thể, và có chút tinh tế với chi tiết \"dì của Mara\".",
+          "next": "twist"
         },
         {
           "text": "Hi Mara,\nOkay, a medium glitch. Sorry.\nBest regards",
           "score": 10,
-          "explain_vi": "Đổi \"nhỏ\" thành \"vừa\" không phải là xin lỗi. Hãy nói rõ khách hàng sẽ được hoàn tiền.",
+          "explain_vi": "\"Trục trặc vừa\" vẫn là giảm nhẹ. Hãy nói rõ hậu quả và cách khắc phục.",
           "better": "Hi Mara,\nYou're right, and I'm sorry. Those customers will be refunded automatically within 24 hours.\nBest regards",
-          "next": "director"
+          "next": "twist"
         }
       ]
     },
     {
-      "id": "director",
-      "npcLine": "Hi,\nThank you. One honest question from my director, because he'll ask me in front of the board: was it your change or ours? I'd rather know the truth now than be surprised later.\nMara",
-      "npcLine_vi": "Chào anh/chị,\nCảm ơn. Một câu hỏi thẳng thắn từ giám đốc của tôi, vì ông ấy sẽ hỏi tôi trước hội đồng quản trị: đó là thay đổi của bên anh/chị hay bên tôi? Tôi muốn biết sự thật bây giờ hơn là bị bất ngờ sau này.\nMara",
-      "guide_vi": "Full disclosure = công khai đầy đủ. Khi lỗi là của mình, nói rõ là của mình, kèm điều đã làm và sẽ làm. Khách hàng tin người nhận lỗi hơn người hoàn hảo.",
+      "id": "twist",
+      "npcLine": "Hi,\nThank you. Now, between us. Our IT director told Mr. Hùng it was 'the vendor's fraud rules'. That's you. They sit next to each other at lunch.\nWas it you? If it wasn't, could you just leave our IT out of the report? I don't need another war on my floor.\nMara",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn. Giờ thì, nói riêng nhé. Giám đốc IT bên tôi đã nói với anh Hùng là do 'quy tắc chống gian lận của nhà cung cấp'. Tức là các bạn. Họ ngồi ăn trưa cạnh nhau.\nCó phải do các bạn không? Nếu không phải, bạn có thể đừng nhắc tới IT bên tôi trong báo cáo được không? Tôi không cần thêm một cuộc chiến trên tầng của mình.\nMara",
+      "guide_vi": "Twist chính trị khách hàng: bạn bị đổ lỗi oan, và khách nhờ bạn giấu sự thật. Đừng nhận lỗi không phải của mình, cũng đừng throw someone under the bus (đẩy ai đó vào chỗ chết). Cách chuẩn: báo cáo dòng thời gian trung lập, không nêu tên người, đề xuất postmortem chung.",
       "choices": [
         {
-          "text": "Hi Mara,\nIn full disclosure: it was our change. A configuration update wasn't tested against your real payment volumes. We've switched it off, and the report will explain how we'll prevent it. I'm happy to join the board call.\nBest regards",
+          "text": "Hi Mara,\nI'd rather not leave anything out, but nobody needs to be blamed. The report will be a neutral timeline: a firewall change at 9:38, our unrelated config at 9:40, and our slow detection. I'd suggest a joint postmortem with your IT director.\nBest regards",
           "score": 25,
           "rep": {
             "client": 2
           },
-          "explain_vi": "Nhận lỗi rõ ràng, giải thích ngắn gọn, nêu biện pháp, và chủ động đứng cạnh Mara trước hội đồng. Rất C1.",
-          "next": "end"
+          "explain_vi": "Giữ sự thật, không đổ lỗi, nhận cả phần chưa tốt của mình (phát hiện chậm), và mời hợp tác. Đúng là full disclosure một cách khéo léo.",
+          "next": "timeline"
         },
         {
-          "text": "Hi Mara,\nIt was ours, and I'd rather you heard that from me. The report will cover the cause, the timeline and the fix. Would it help if I joined your director's call?\nBest regards",
+          "text": "Hi Mara,\nIn full disclosure: our fraud rules weren't the cause, a firewall change was. I won't throw anyone under the bus. Could we show your IT director the timeline together before it goes to Mr. Hùng?\nBest regards",
           "score": 22,
-          "explain_vi": "Thẳng thắn và hỗ trợ. Thêm một câu về nguyên nhân thì càng tốt.",
+          "explain_vi": "Thẳng thắn về sự thật và đề nghị cho bên IT xem trước. Tôn trọng và minh bạch.",
+          "next": "timeline"
+        },
+        {
+          "text": "Hi Mara,\nSure, let's just say it was us. Easier for everyone.\nBest regards",
+          "score": 8,
+          "explain_vi": "Nhận lỗi oan thì công ty bạn mang tiếng, và lỗ hổng thật bên IT của khách không được sửa. Lần sau nó lặp lại.",
+          "better": "Hi Mara,\nThe report will be a neutral timeline, with no names, and I'd suggest a joint postmortem with your IT director.\nBest regards",
+          "next": "timeline"
+        },
+        {
+          "text": "Hi Mara,\nIt was your IT. I'll put their names in bold.\nBest regards",
+          "score": 2,
+          "explain_vi": "Đúng sự thật, sai hoàn toàn về cách làm. Mara vừa có thêm một cuộc chiến, và bạn là người châm ngòi. 💣",
+          "better": "Hi Mara,\nThe report will be a neutral timeline, and nobody needs to be blamed.\nBest regards",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "npcLine": "Hi,\nOkay. That's fair, and honestly braver than I expected. Our IT director agreed to the joint postmortem. He said 'at least they didn't name me'.\nLast question from Mr. Hùng: what will you do so this doesn't happen again? He wants something more than 'we'll be careful'.\nMara",
+      "npcLine_vi": "Chào bạn,\nĐược. Hợp lý, và nói thật là dũng cảm hơn tôi nghĩ. Giám đốc IT bên tôi đồng ý postmortem chung. Anh ấy nói 'ít ra họ không nêu tên tôi'.\nCâu hỏi cuối từ anh Hùng: các bạn sẽ làm gì để chuyện này không lặp lại? Anh ấy muốn nghe điều gì đó hơn là 'chúng tôi sẽ cẩn thận'.\nMara",
+      "guide_vi": "Make amends = bù đắp, sửa sai. Đưa ra hành động cụ thể, đo được, và chung tay giữa hai bên.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nThree things. First, a shared change calendar, so both teams see every production change. Second, our alerts will fire within five minutes, not twenty. Third, the refunds are already out. I'm happy to walk Mr. Hùng through it.\nBest regards",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Ba hành động cụ thể, đo được, cả hai bên cùng làm. Đó là cách make amends chuyên nghiệp.",
           "next": "end"
         },
         {
-          "text": "Hi Mara,\nIt's complicated. Partly the system, partly timing. Hard to say.\nBest regards",
+          "text": "Hi Mara,\nWe'll agree a joint change calendar with your IT team and tighten our alerts. The postmortem on Thursday will turn both into actions with owners and dates.\nBest regards",
+          "score": 22,
+          "explain_vi": "Rõ ràng, có cơ chế theo dõi qua postmortem.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nWe'll be extra careful from now on.\nBest regards",
           "score": 8,
-          "explain_vi": "Câu trả lời mơ hồ sẽ bị đọc là né tránh. Mara cần một câu để nói với giám đốc.",
-          "better": "Hi Mara,\nIn full disclosure: it was our change. We've switched it off, and the report will explain how we'll prevent it.\nBest regards",
+          "explain_vi": "Mara vừa nói anh Hùng muốn nhiều hơn câu này. Đúng câu này.",
+          "better": "Hi Mara,\nA shared change calendar, faster alerts, and the refunds are already out.\nBest regards",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nThank you for being straight with me. Honestly, it's why we keep working with you. My director said \"at least they own it\", which from him is practically a standing ovation.\nIf you'd like to make amends, there's cake at our next review. You're bringing it. That's a joke. Mostly.\nMara",
-      "npcLine_vi": "Chào anh/chị,\nCảm ơn vì đã thẳng thắn với tôi. Nói thật, đó là lý do chúng tôi tiếp tục làm việc với bên anh/chị. Giám đốc của tôi nói \"ít ra họ dám nhận\", mà từ ông ấy thì gần như là một tràng pháo tay đứng.\nNếu muốn chuộc lỗi thì buổi họp đánh giá tới có bánh kem. Anh/chị mang tới. Đùa thôi. Phần lớn là đùa.\nMara",
+      "npcLine": "Hi,\nThank you for being straight with me. It's why we keep working with you. Mr. Hùng said 'they own their part', which from him is practically a standing ovation.\nIf you'd like to make amends, there's cake at our next review. You're bringing it. That's a joke. Mostly. Bánh bò is acceptable.\nMara",
+      "npcLine_vi": "Chào bạn,\nCảm ơn vì đã thẳng thắn với tôi. Đó là lý do chúng tôi tiếp tục làm việc với các bạn. Anh Hùng nói 'họ nhận phần của họ', mà với anh ấy thì gần như là đứng dậy vỗ tay.\nNếu bạn muốn bù đắp, buổi họp tới có bánh. Bạn mang tới. Đùa thôi. Phần lớn là đùa. Bánh bò cũng được.\nMara",
       "end": true
     }
   ]

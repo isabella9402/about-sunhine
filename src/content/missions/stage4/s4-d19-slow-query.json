@@ -4,8 +4,8 @@
   "day": 19,
   "kind": "main",
   "type": "conversation",
-  "title": "Explain a slow query",
-  "title_vi": "Giải thích truy vấn chậm",
+  "title": "Find the bottleneck (or two)",
+  "title_vi": "Tìm nút thắt (hoặc hai)",
   "npc": "jungkook",
   "location": "open_space",
   "vocab": [
@@ -13,7 +13,8 @@
     "database-index",
     "latency",
     "optimize",
-    "query-plan"
+    "query-plan",
+    "n-plus-one-query"
   ],
   "xp": 40,
   "start": "start",
@@ -21,178 +22,197 @@
     {
       "id": "start",
       "npcLine": "The reports page takes eight seconds to load. Eight! I finished a whole coffee while it loaded. Then I made another one. You wrote the query, right? So, where's the bottleneck?",
-      "npcLine_vi": "Trang báo cáo mất tám giây để tải. Tám giây! Tôi uống hết một ly cà phê trong lúc chờ. Rồi pha thêm ly nữa. Bạn viết câu truy vấn đó đúng không? Vậy nút thắt nằm ở đâu?",
-      "guide_vi": "Bottleneck = nút thắt cổ chai (chỗ làm chậm cả hệ thống). Giải thích nguyên nhân dựa trên số liệu đo được, không đoán mò. Database index = chỉ mục giúp tìm dữ liệu nhanh.",
+      "npcLine_vi": "Trang báo cáo mất tám giây để tải. Tám giây! Mình uống hết một ly cà phê trong lúc chờ. Rồi pha thêm ly nữa. Bạn viết câu truy vấn đó đúng không? Vậy nút thắt ở đâu?",
+      "guide_vi": "\"Bottleneck\" = nút thắt cổ chai, chỗ làm chậm cả hệ thống. Đừng đoán; hãy đo trước. 💬 \"let's not guess\" = đừng đoán mò.",
       "choices": [
         {
-          "text": "I profiled it this morning. The bottleneck is the database query. It scans the whole reports table, because there's no index on the user_id column.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Đã đo, chỉ đúng chỗ, và giải thích nguyên nhân. Jungkook đặt ly cà phê xuống để lắng nghe. Hiếm lắm đấy.",
-          "next": "proof"
-        },
-        {
-          "text": "Maybe it's the internet? Or the frontend?",
-          "score": 8,
-          "explain_vi": "Đoán mò và đổ cho người khác. Jimin ở bàn bên đã nghe thấy chữ \"frontend\". 👀",
-          "better": "I profiled it. The bottleneck is the database query: there's no index on the user_id column.",
-          "next": "measure"
-        },
-        {
-          "text": "It's probably DNS. Daniel says it's always DNS.",
-          "score": 2,
-          "explain_vi": "Daniel nói \"never DNS\". Và bây giờ Daniel đang nhìn bạn từ bên kia phòng. Hãy đo trước khi đoán.",
-          "better": "I profiled it. The bottleneck is the database query: there's no index on the user_id column.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "measure",
-      "npcLine": "The internet? Bro, my internet is faster than my legs. 😅 Let's check, not guess. How would you find out where the time goes?",
-      "npcLine_vi": "Mạng á? Ông ơi, mạng của tôi còn nhanh hơn chân tôi. 😅 Kiểm tra đi, đừng đoán. Bạn sẽ tìm xem thời gian bị tốn ở đâu bằng cách nào?",
-      "guide_vi": "Đừng đoán, hãy đo. Query plan = kế hoạch thực thi câu truy vấn, cho biết database đọc dữ liệu thế nào.",
-      "choices": [
-        {
-          "text": "I'd open the browser's network tab first. If the API call takes most of the eight seconds, I'll look at the query plan in the database.",
-          "score": 25,
-          "explain_vi": "Đo từng bước, từ ngoài vào trong: trình duyệt trước, rồi đến database. Đây là cách tìm nút thắt bài bản.",
-          "next": "proof"
-        },
-        {
-          "text": "I'll add some console.log lines everywhere.",
-          "score": 10,
-          "explain_vi": "Cũng là một cách, nhưng chậm và rối. Công cụ đo có sẵn (network tab, query plan) nhanh hơn nhiều.",
-          "better": "I'd check the browser's network tab first, then the query plan in the database.",
-          "next": "proof"
-        }
-      ]
-    },
-    {
-      "id": "proof",
-      "npcLine": "Show me. ...Okay, the query plan says 'Seq Scan on reports'. Two million rows. Every time. Golden backend, rusty query. 😅 Why does that happen?",
-      "npcLine_vi": "Cho tôi xem. ...Rồi, query plan ghi \"Seq Scan on reports\". Hai triệu dòng. Lần nào cũng vậy. Backend vàng, câu truy vấn gỉ sét. 😅 Tại sao lại thế?",
-      "choices": [
-        {
-          "text": "Because there's no index on the user_id column, the database reads every row to find one user's reports. With an index, it can jump straight to them.",
+          "text": "Let's not guess. I'll look at the query plan first and measure each part of the request.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Giải thích nguyên nhân rõ ràng và dễ hiểu: không có index thì phải đọc từng dòng; có index thì nhảy thẳng tới dữ liệu cần.",
-          "next": "options"
+          "explain_vi": "Đo trước, đoán sau. Đúng tư duy tối ưu hiệu năng.",
+          "next": "plan"
         },
         {
-          "text": "Because the table is too big.",
-          "score": 10,
-          "explain_vi": "Bảng lớn không phải vấn đề, database xử lý hàng tỷ dòng mỗi ngày. Vấn đề là không có index.",
-          "better": "There's no index on user_id, so the database reads every row to find one user's reports.",
-          "next": "options"
+          "text": "Probably the database, but let me check. Can we turn on query logging on staging?",
+          "score": 22,
+          "explain_vi": "Có giả thuyết và cách kiểm chứng. Tốt.",
+          "next": "logging"
         },
         {
-          "text": "Because the database is lazy. Like me on Mondays.",
+          "text": "Maybe it's the internet?",
+          "score": 8,
+          "explain_vi": "Đoán mò khi chưa đo gì. Jungkook sẽ phản đối.",
+          "better": "Let's not guess. I'll look at the query plan first and measure each part of the request.",
+          "next": "internet"
+        }
+      ]
+    },
+    {
+      "id": "internet",
+      "npcLine": "The internet? Bro, my internet is faster than my legs. 😅 Let's check, not guess. How would you find out where the time goes?",
+      "npcLine_vi": "Mạng á? Ông ơi, mạng của mình còn nhanh hơn chân mình. 😅 Kiểm tra đi, đừng đoán. Bạn sẽ tìm xem thời gian bị mất ở đâu bằng cách nào?",
+      "guide_vi": "Đề xuất cách đo: xem query plan, bật log truy vấn, đo từng phần của request.",
+      "choices": [
+        {
+          "text": "Fair. Let's look at the query plan and measure each part of the request.",
+          "score": 25,
+          "explain_vi": "Chuyển sang đo đạc ngay.",
+          "next": "plan"
+        },
+        {
+          "text": "Let's buy faster internet.",
           "score": 2,
-          "explain_vi": "Database không lười. Nó chỉ làm đúng những gì bạn bảo. Đó mới là vấn đề.",
+          "explain_vi": "Vẫn đang đoán. Và tốn tiền. 😅",
+          "better": "Let's look at the query plan and measure each part of the request.",
           "retry": true
         }
       ]
     },
     {
-      "id": "options",
-      "npcLine": "No index. Golden backend, rusty query. 😅 So what are our options? Mara's managers open this page every Monday at 8 a.m. With their coffee. Like me, but angrier.",
-      "npcLine_vi": "Không có index. Backend vàng, câu truy vấn gỉ sét. 😅 Vậy chúng ta có những phương án nào? Các quản lý của Mara mở trang này mỗi sáng thứ Hai lúc 8 giờ. Kèm ly cà phê. Giống tôi, nhưng cáu hơn.",
-      "guide_vi": "Latency = độ trễ. Optimize = tối ưu. Đưa ra hai phương án kèm trade-off, rồi nói rõ bạn đề xuất phương án nào.",
+      "id": "plan",
+      "npcLine": "Okay, query plan... \"Seq Scan on reports\". Two million rows. Every time. Golden backend, rusty query. 😅 Why does that happen?",
+      "npcLine_vi": "Được, query plan... \"Seq Scan on reports\". Hai triệu dòng. Lần nào cũng vậy. Backend vàng, câu truy vấn gỉ sét. 😅 Tại sao lại thế?",
+      "guide_vi": "\"Query plan\" = kế hoạch database dùng để chạy câu truy vấn. \"Seq Scan\" = đọc tuần tự từng dòng, rất chậm với bảng lớn. \"Database index\" = chỉ mục giúp tìm nhanh, như mục lục của sách.",
       "choices": [
         {
-          "text": "We could add an index, which should cut the latency to under a second. Caching is another option, but the data might be out of date. I'd start with the index.",
+          "text": "There's no index on the columns we filter by, so the database reads every row. An index on company_id and created_at should fix it.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Hai phương án, trade-off rõ ràng, và một đề xuất cụ thể. Cách nói của người hiểu hệ thống.",
+          "explain_vi": "Đọc đúng query plan, giải thích nguyên nhân, đề xuất chỉ mục cụ thể.",
+          "next": "lock"
+        },
+        {
+          "text": "The database is just slow?",
+          "score": 10,
+          "explain_vi": "Database không chậm, nó đang làm đúng điều ta bảo: đọc hai triệu dòng. Thiếu chỉ mục.",
+          "better": "There's no index on the columns we filter by, so the database reads every row.",
+          "next": "lock"
+        }
+      ]
+    },
+    {
+      "id": "logging",
+      "npcLine": "Logging on. 📜 ...One query takes 5.2 seconds: the report list. Its plan says \"Seq Scan on reports\". Two million rows. Every time. Why?",
+      "npcLine_vi": "Bật log rồi. 📜 ...Một câu truy vấn mất 5,2 giây: danh sách báo cáo. Query plan của nó ghi \"Seq Scan on reports\". Hai triệu dòng. Lần nào cũng vậy. Tại sao?",
+      "guide_vi": "\"Query plan\" = kế hoạch database dùng để chạy câu truy vấn. \"Seq Scan\" = đọc tuần tự từng dòng, rất chậm với bảng lớn. \"Database index\" = chỉ mục giúp tìm nhanh, như mục lục của sách.",
+      "choices": [
+        {
+          "text": "There's no index on the columns we filter by, so the database reads every row. An index on company_id and created_at should fix it.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đọc đúng query plan, giải thích nguyên nhân, đề xuất chỉ mục cụ thể.",
+          "next": "lock"
+        },
+        {
+          "text": "The database is just slow?",
+          "score": 10,
+          "explain_vi": "Database không chậm, nó đang làm đúng điều ta bảo: đọc hai triệu dòng. Thiếu chỉ mục.",
+          "better": "There's no index on the columns we filter by, so the database reads every row.",
+          "next": "lock"
+        }
+      ]
+    },
+    {
+      "id": "lock",
+      "npcLine": "Nice. But wait. Adding an index to a table with two million rows... will that lock the table? Mara's users are online right now. I don't want to be the guy who broke reports at lunchtime.",
+      "npcLine_vi": "Hay. Nhưng khoan. Thêm chỉ mục vào bảng hai triệu dòng... có khóa bảng không? Người dùng của Mara đang online. Mình không muốn làm người phá hỏng báo cáo vào giờ trưa.",
+      "guide_vi": "Thay đổi database trên production phải cẩn thận: tạo chỉ mục kiểu không khóa bảng (concurrently), thử trên staging, chạy vào giờ thấp điểm (off-peak).",
+      "choices": [
+        {
+          "text": "Good point. Let's create it concurrently, so the table isn't locked, and test it on staging first. Then production tonight, off-peak.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Biết rủi ro khóa bảng, có cách tránh, thử trước, và chọn giờ thấp điểm.",
           "next": "twist"
         },
         {
-          "text": "Let's rewrite the whole backend in Rust.",
-          "score": 8,
-          "explain_vi": "Viết lại toàn bộ backend để sửa một câu truy vấn? Jungkook sẽ cần thêm nhiều cà phê nữa. Hãy thử cách nhỏ nhất trước.",
-          "better": "We could add an index, which should cut the latency to under a second.",
+          "text": "Let's try it on staging first and see how long it takes.",
+          "score": 22,
+          "explain_vi": "Thận trọng, đúng quy trình.",
           "next": "twist"
         },
         {
-          "text": "Let's ask the managers to open the page on Sunday night.",
-          "score": 2,
-          "explain_vi": "Thay đổi thói quen của khách hàng để né một chỉ mục còn thiếu... Hãy tối ưu câu truy vấn.",
-          "better": "We could add an index, which should cut the latency to under a second.",
+          "text": "Just add it now. It'll be fast.",
+          "score": 3,
+          "explain_vi": "\"Sẽ nhanh thôi\" là câu cuối trước nhiều sự cố. 😬",
+          "better": "Let's create it concurrently, so the table isn't locked, and test it on staging first.",
           "retry": true
         }
       ]
     },
     {
       "id": "twist",
-      "npcLine": "Wait. Adding an index to a table with two million rows... will that lock the table? Mara's users are online right now. I don't want to be the guy who broke reports at lunchtime.",
-      "npcLine_vi": "Khoan. Thêm index vào bảng hai triệu dòng... có khóa bảng không? Người dùng của Mara đang online đấy. Tôi không muốn thành người làm sập báo cáo vào giờ ăn trưa.",
-      "guide_vi": "Thay đổi database trên production cần cẩn thận: có khóa bảng không? Nên làm lúc nào? Thử trên staging chưa?",
+      "npcLine": "Staging test done. 🧪 The index works: that query went from 5 seconds to 40 milliseconds. 🚀 But... the page still takes 3 seconds. 🤨 Wait. The log shows 401 queries for one page load.",
+      "npcLine_vi": "Thử trên staging xong. 🧪 Chỉ mục có tác dụng: câu truy vấn đó từ 5 giây xuống 40 mili giây. 🚀 Nhưng... trang vẫn mất 3 giây. 🤨 Khoan. Log cho thấy 401 câu truy vấn cho một lần tải trang.",
+      "guide_vi": "Pha bất ngờ: còn một nút thắt thứ hai. 💬 \"N+1 query\" = chạy 1 truy vấn lấy danh sách rồi thêm 1 truy vấn cho mỗi dòng. Cách sửa: lấy dữ liệu liên quan trong một truy vấn (join).",
       "choices": [
         {
-          "text": "Good point. We can create the index concurrently, so the table isn't locked. It takes longer, but users won't notice. Or we wait until tonight.",
+          "text": "That's an N+1 query! We load the list, then one query per report for the owner's name. Let's load the owners in one query with a join.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Biết cách tạo index mà không khóa bảng (concurrently), và còn đưa phương án dự phòng. Jungkook gật gù.",
+          "explain_vi": "Nhận ra N+1 ngay, giải thích nguyên nhân và cách sửa cụ thể.",
           "next": "test"
         },
         {
-          "text": "Let's be safe and add it tonight, after 10 p.m., when traffic is low. I'll test it on staging this afternoon first.",
+          "text": "401 queries... one per row? Looks like an N+1 problem. Can we fetch everything in one or two queries?",
           "score": 22,
-          "explain_vi": "Cẩn thận: làm vào giờ ít người dùng và thử trên staging trước. Một lựa chọn an toàn khác.",
+          "explain_vi": "Suy luận đúng từ con số 401.",
           "next": "test"
         },
         {
-          "text": "It'll be fine. It's just an index.",
-          "score": 8,
-          "explain_vi": "Trên bảng lớn, tạo index có thể khóa bảng và làm chậm cả hệ thống. Đừng chủ quan với production.",
-          "better": "We can create the index concurrently, so the table isn't locked.",
-          "next": "test"
-        },
-        {
-          "text": "Let's add it at lunchtime and blame the internet.",
-          "score": 2,
-          "explain_vi": "Jungkook đã thử đổ lỗi cho mạng rồi. Không ăn thua.",
+          "text": "Three seconds is fine. Ship it.",
+          "score": 3,
+          "explain_vi": "Ba giây vẫn là chậm, và nguyên nhân đang nằm ngay trong log. 😅",
+          "better": "That's an N+1 query! Let's load the owners in one query with a join.",
           "retry": true
         }
       ]
     },
     {
       "id": "test",
-      "npcLine": "Nice. Staging first, always. Last thing: how will we know it actually worked? 'It feels faster' is not a metric. I tried that once. Bank said no.",
-      "npcLine_vi": "Hay. Luôn luôn staging trước. Cuối cùng: làm sao biết nó thật sự hiệu quả? \"Cảm giác nhanh hơn\" không phải là chỉ số. Tôi thử nói thế một lần rồi. Bank bảo không.",
+      "npcLine": "Fixed on staging: 2 queries instead of 401. 🎉 Last thing: how will we know it actually worked in production? \"It feels faster\" is not a metric. I tried that once. Bank said no.",
+      "npcLine_vi": "Đã sửa trên staging: 2 câu truy vấn thay vì 401. 🎉 Câu cuối: làm sao biết nó thật sự hiệu quả trên production? \"Cảm thấy nhanh hơn\" không phải chỉ số. Mình thử nói vậy một lần rồi. Bank nói không.",
+      "guide_vi": "\"Latency\" = độ trễ, thời gian phản hồi. Đo trước và sau, cả trung vị lẫn nhóm chậm nhất, và theo dõi vào giờ cao điểm.",
       "choices": [
         {
-          "text": "We'll compare the latency before and after. It's eight seconds now, and our target is under one second. I'll check the dashboard on Monday at 8 a.m.",
+          "text": "Let's measure latency before and after: the median and the slowest 5% of page loads. And we watch the dashboards on Monday at 8 a.m., our peak time.",
           "score": 25,
           "rep": {
+            "team": 1,
             "boss": 1
           },
-          "explain_vi": "Có số liệu trước và sau, có mục tiêu rõ ràng, và kiểm tra đúng lúc cao điểm. Bank sẽ nói \"được\".",
+          "explain_vi": "Chỉ số cụ thể, có so sánh trước sau, và kiểm tra đúng lúc tải cao nhất.",
           "next": "end"
         },
         {
-          "text": "We'll ask Mara if it feels faster.",
-          "score": 10,
-          "explain_vi": "Cảm nhận của khách hàng quan trọng, nhưng cần số liệu đo được: độ trễ trước và sau.",
-          "better": "We'll compare the latency before and after. Our target is under one second.",
+          "text": "We compare the page load time on the dashboard before and after the release.",
+          "score": 20,
+          "explain_vi": "Có đo đạc, có so sánh. Ổn.",
           "next": "end"
+        },
+        {
+          "text": "If nobody complains, it worked.",
+          "score": 3,
+          "explain_vi": "Người dùng thường không phàn nàn. Họ chỉ... rời đi. 😢",
+          "better": "Let's measure latency before and after: the median and the slowest 5% of page loads.",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Index added. Eight seconds down to 0.3. 🚀 That's faster than my coffee machine. I'm a bit jealous. Of the database. Not you. ...Okay, also you.",
-      "npcLine_vi": "Đã thêm index. Từ tám giây xuống còn 0,3. 🚀 Nhanh hơn cả máy pha cà phê của tôi. Tôi hơi ghen tị. Với cái database. Không phải với bạn. ...Thôi được, cả với bạn nữa.",
+      "npcLine": "Eight seconds down to 0.3 on staging. 🚀 That's faster than my coffee machine. I'm a bit jealous. Of the database. Not you. ...Okay, also you. Index goes to production tonight, off-peak.",
+      "npcLine_vi": "Từ tám giây xuống 0,3 giây trên staging. 🚀 Còn nhanh hơn máy pha cà phê của mình. Mình hơi ghen tị. Với database. Không phải bạn. ...Thôi được, cả bạn nữa. Tối nay đưa chỉ mục lên production, giờ thấp điểm.",
       "end": true
     }
   ]

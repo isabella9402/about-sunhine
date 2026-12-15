@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "slack",
   "title": "Announce a breaking API change",
-  "title_vi": "Thông báo thay đổi API gây ảnh hưởng",
+  "title_vi": "Thông báo một thay đổi API gây lỗi",
   "npc": "v",
   "location": "open_space",
   "requires": [
@@ -17,7 +17,8 @@
     "deprecate",
     "backward-compatible",
     "migrate",
-    "grace-period"
+    "grace-period",
+    "git-blame"
   ],
   "xp": 40,
   "start": "start",
@@ -25,169 +26,175 @@
     {
       "id": "start",
       "npcLine": "heyyy 👀 Kevin's tests are red. like, all of them 🔴 did someone rename schedule_time to scheduledAt in the reports API?? Kevin is confused. he's a bug, but still",
-      "npcLine_vi": "chàooo 👀 test của Kevin đỏ hết rồi. kiểu, tất cả luôn 🔴 có ai đổi tên schedule_time thành scheduledAt trong API báo cáo không?? Kevin bối rối lắm. nó là con bug, nhưng mà vẫn bối rối",
-      "guide_vi": "Breaking change = thay đổi làm hỏng code của người khác đang dùng API. Khi mình gây ra: nhận nhanh, giải thích ngắn, và nói cách khắc phục ngay.",
+      "npcLine_vi": "êêê 👀 test của Kevin đỏ hết. kiểu, toàn bộ luôn 🔴 có ai đổi tên schedule_time thành scheduledAt trong API báo cáo không?? Kevin bối rối lắm. dù nó là con bug, nhưng mà vẫn",
+      "guide_vi": "Nếu có thể là lỗi của bạn, nhận trước rồi kiểm tra. \"Breaking change\" = thay đổi làm hỏng code của người đang dùng API. 💬 \"git blame\" = lệnh xem ai sửa dòng code nào.",
       "choices": [
         {
-          "text": "Yes, that was me, sorry! It's a breaking change for the mobile view. I'll add the old field back for now, so your tests pass again today.",
+          "text": "oh no, that was probably me 😬 I renamed it yesterday to match the style guide. checking now",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Nhận lỗi nhanh, giải thích lý do, và đưa cách khắc phục ngay trong hôm nay. V gửi lại một trái tim tím. 💜",
+          "explain_vi": "Nhận ngay, giải thích lý do, và hành động. V và Kevin đều nể.",
           "next": "why"
         },
         {
-          "text": "Maybe? Lots of people touch the API.",
-          "score": 8,
-          "explain_vi": "Né tránh khi chính mình đã đổi tên field khiến team mất lòng tin. Git log sẽ nói sự thật thôi. 😅",
-          "better": "Yes, that was me, sorry! I'll add the old field back for now, so your tests pass again.",
+          "text": "let me check git blame 👀",
+          "score": 20,
+          "explain_vi": "Kiểm tra bằng dữ liệu. Nhưng hãy chuẩn bị tinh thần. 😅",
           "next": "blame"
         },
         {
-          "text": "Not my problem. Just update the tests.",
+          "text": "wasn't me 🙈",
           "score": 2,
-          "explain_vi": "Thay đổi của bạn làm hỏng việc của người khác, nên đó chính là việc của bạn. Kevin đã ghi tên bạn vào sổ.",
-          "better": "Yes, that was me, sorry! I'll add the old field back for now.",
+          "explain_vi": "git blame không nói dối. Và V sẽ kiểm tra. 😅",
+          "better": "oh no, that was probably me. I renamed it yesterday to match the style guide. checking now",
           "retry": true
         }
       ]
     },
     {
       "id": "blame",
-      "npcLine": "lol I checked git blame 👀 it says... you. yesterday, 6:42 pm. Kevin saw everything",
-      "npcLine_vi": "haha mình xem git blame rồi 👀 nó ghi là... bạn. hôm qua, 6 giờ 42 tối. Kevin thấy hết rồi",
-      "guide_vi": "Git blame cho biết ai sửa dòng code nào. Khi bị \"bắt quả tang\", cách tốt nhất vẫn là nhận lỗi và nói cách sửa.",
+      "npcLine": "lol I checked git blame too 👀 it says... you. yesterday, 6:42 pm. Kevin saw everything",
+      "npcLine_vi": "haha mình cũng check git blame rồi 👀 nó nói... là bạn. hôm qua, 6:42 tối. Kevin thấy hết rồi",
+      "guide_vi": "Nhận lỗi gọn gàng và gọi đúng tên vấn đề (breaking change).",
       "choices": [
         {
-          "text": "Okay, that was me, sorry! I renamed it to match our naming rules, and I forgot the mobile view uses it. I'll add the old field back today.",
+          "text": "yep, that's me, sorry! I renamed it for the style guide and forgot it's a breaking change",
           "score": 25,
-          "explain_vi": "Nhận lỗi thẳng thắn, nói lý do và cách khắc phục. Muộn một nhịp, nhưng vẫn rất chuyên nghiệp.",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận lỗi rõ ràng, gọi đúng tên vấn đề. Không vòng vo.",
           "next": "why"
         },
         {
-          "text": "Oh. Right. Sorry.",
-          "score": 10,
-          "explain_vi": "Có xin lỗi nhưng chưa nói sẽ làm gì. V vẫn đang chờ test xanh lại.",
-          "better": "That was me, sorry! I'll add the old field back today, so your tests pass again.",
-          "next": "why"
+          "text": "maybe git blame is wrong?",
+          "score": 2,
+          "explain_vi": "git blame chưa bao giờ sai. Nó chỉ làm ta đau. 😅",
+          "better": "yep, that's me, sorry! I renamed it and forgot it's a breaking change",
+          "retry": true
         }
       ]
     },
     {
       "id": "why",
-      "npcLine": "ok thank u 💜 but why rename it at all? schedule_time worked fine. Kevin liked it. it had character",
-      "npcLine_vi": "ok cảm ơn nha 💜 mà sao lại đổi tên vậy? schedule_time vẫn chạy ngon mà. Kevin thích nó. nó có cá tính",
+      "npcLine": "ok thank u for owning it 💜 but other teams use this API too. the mobile team and the data team. Kevin's cousin too probably. what's the plan?",
+      "npcLine_vi": "ok cảm ơn vì đã nhận 💜 nhưng các team khác cũng dùng API này. team mobile và team data. chắc cả anh họ của Kevin nữa. kế hoạch là gì?",
+      "guide_vi": "\"Backward compatible\" = tương thích ngược: code cũ vẫn chạy. \"Deprecate\" = đánh dấu sắp bỏ, khuyên không dùng nữa. \"Migrate\" = chuyển sang cách mới.",
       "choices": [
         {
-          "text": "Fair question. All our other fields use camelCase, like createdAt. One naming rule makes the API easier for new teams. But I should've announced it first. That's on me.",
+          "text": "let's make it backward compatible: return both schedule_time and scheduledAt for now, deprecate the old one, and give teams time to migrate",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Giải thích lý do kỹ thuật ngắn gọn, và tự nhận phần sai về cách làm (\"That's on me\" = lỗi ở tôi).",
+          "explain_vi": "Giải pháp chuẩn: không ai bị hỏng hôm nay, và có lộ trình chuyển đổi.",
           "next": "announce"
         },
         {
-          "text": "Because camelCase is better.",
-          "score": 10,
-          "explain_vi": "Chỉ là ý kiến, chưa phải lý do. Hãy nói lợi ích: thống nhất, dễ dùng cho team mới.",
-          "better": "All our other fields use camelCase, so one naming rule makes the API easier to use.",
+          "text": "I'll revert the rename today so nothing breaks, then plan the change properly with the other teams",
+          "score": 22,
+          "explain_vi": "An toàn nhất trước mắt: quay lại, rồi lên kế hoạch.",
+          "next": "revert"
+        },
+        {
+          "text": "the other teams can just update their code today",
+          "score": 3,
+          "explain_vi": "Bắt cả công ty sửa code trong ngày vì bạn đổi tên một trường. 😬",
+          "better": "let's make it backward compatible: return both schedule_time and scheduledAt for now, deprecate the old one, and give teams time to migrate",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "revert",
+      "npcLine": "reverted ✅ Kevin is green. but the style guide still wants scheduledAt one day. how do we get there without breaking anyone this time?",
+      "npcLine_vi": "revert rồi ✅ Kevin xanh lại. nhưng style guide vẫn muốn có scheduledAt một ngày nào đó. làm sao đi tới đó mà lần này không làm hỏng của ai?",
+      "guide_vi": "Đổi tên an toàn: chạy song song cả hai trường, đánh dấu trường cũ là deprecated, cho thời gian chuyển đổi.",
+      "choices": [
+        {
+          "text": "return both fields for a while, mark schedule_time as deprecated, and give teams time to migrate",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đúng quy trình thay đổi API an toàn.",
           "next": "announce"
         },
         {
-          "text": "Because Kevin needed a challenge.",
-          "score": 2,
-          "explain_vi": "Kevin không cần thử thách. Kevin cần test xanh.",
+          "text": "just rename it again on Friday night when nobody is watching",
+          "score": 1,
+          "explain_vi": "Kevin luôn theo dõi. 🐛",
+          "better": "return both fields for a while, mark schedule_time as deprecated, and give teams time to migrate",
           "retry": true
         }
       ]
     },
     {
       "id": "announce",
-      "npcLine": "ok phew 💜 but other teams use this API too. the mobile team, the data team, and Kevin's cousin. can you post an announcement in #dev so they can migrate and nobody gets surprised?",
-      "npcLine_vi": "ok phù 💜 nhưng các team khác cũng dùng API này. team mobile, team data, và cả anh họ của Kevin. bạn đăng thông báo trong #dev để họ chuyển đổi và không ai bị bất ngờ được không?",
-      "guide_vi": "Deprecate = đánh dấu sắp ngừng hỗ trợ. Backward compatible = tương thích ngược (code cũ vẫn chạy). Migrate = chuyển sang cái mới. Thông báo tốt: thay đổi gì, dùng gì thay thế, đến khi nào, hỏi ai.",
+      "npcLine": "nice, both fields work and Kevin is green 🟢 can you post an announcement in #dev so the other teams can migrate? with a date pls",
+      "npcLine_vi": "hay, cả hai trường đều chạy và Kevin xanh 🟢 bạn đăng thông báo trong #dev để các team khác chuyển đổi được không? kèm ngày nha",
+      "guide_vi": "Thông báo thay đổi: nói rõ cái gì thay đổi, cần làm gì, hạn bao giờ, hỏi ai. 💬 \"heads-up\" = báo trước. 💬 \"ping me\" = nhắn mình.",
       "choices": [
         {
-          "text": "📢 Heads-up: in the reports API, schedule_time is deprecated. Please use scheduledAt instead. Both fields work until March 1, so it's backward compatible for now. Questions? Ping me.",
+          "text": "📢 heads-up: in the reports API, schedule_time is deprecated. please migrate to scheduledAt. both work until March 1. questions? ping me!",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Thay đổi gì, dùng gì thay, hạn chót, và người liên hệ: một thông báo hoàn hảo. Không ai bị bất ngờ, kể cả anh họ của Kevin.",
-          "next": "date"
+          "explain_vi": "Đủ bốn ý: cái gì, làm gì, hạn chót, hỏi ai. Ngắn gọn kiểu Slack.",
+          "next": "twist"
         },
         {
-          "text": "FYI, I changed a field. Good luck, everyone!",
-          "score": 8,
-          "explain_vi": "Field nào? Đổi thành gì? Đến khi nào? \"Good luck\" không phải là hướng dẫn chuyển đổi.",
-          "better": "Heads-up: schedule_time is deprecated. Please use scheduledAt instead. Both work until March 1.",
-          "next": "date"
+          "text": "FYI: schedule_time is now scheduledAt. the old name goes away on March 1. thanks!",
+          "score": 20,
+          "explain_vi": "Rõ ràng, có ngày. Có thể thêm người để hỏi.",
+          "next": "twist"
         },
         {
-          "text": "I'll keep it secret. If nobody notices, it's not a breaking change.",
+          "text": "renamed a field, good luck 👍",
           "score": 2,
-          "explain_vi": "Nó vẫn là breaking change. Chỉ là sẽ có người phát hiện vào lúc 2 giờ sáng. 🌚",
-          "better": "Heads-up: schedule_time is deprecated. Please use scheduledAt. Both work until March 1.",
+          "explain_vi": "Trường nào? API nào? Hạn bao giờ? Không ai biết phải làm gì. 😅",
+          "better": "heads-up: schedule_time is deprecated. please migrate to scheduledAt. both work until March 1. questions? ping me!",
           "retry": true
         }
       ]
     },
     {
-      "id": "date",
-      "npcLine": "nice 📢 the mobile team replied: 'March 1 is too soon, our release is March 10.' 😬 what now?",
-      "npcLine_vi": "hay 📢 team mobile trả lời: \"1/3 sớm quá, bản release của bọn mình là 10/3.\" 😬 giờ sao?",
-      "guide_vi": "Grace period = thời gian ân hạn / chuyển tiếp, khi cả cách cũ và cách mới đều còn chạy.",
+      "id": "twist",
+      "npcLine": "the mobile team replied 😬 \"our next release is March 10. and lots of users never update the app. old versions will call schedule_time for months.\" what now?",
+      "npcLine_vi": "team mobile trả lời rồi 😬 \"bản phát hành tiếp theo của bọn mình là 10/3. và rất nhiều người dùng không bao giờ cập nhật app. bản cũ sẽ còn gọi schedule_time trong nhiều tháng.\" giờ sao?",
+      "guide_vi": "Pha bất ngờ thật của API: app điện thoại cũ sống rất lâu. \"Grace period\" = thời gian ân hạn. Đặt hạn theo dữ liệu thực tế (tỷ lệ người dùng bản cũ) thay vì theo ngày cố định.",
       "choices": [
         {
-          "text": "No problem. Let's extend the grace period to March 31, so they have time after their release. I'll update the announcement and the API docs.",
+          "text": "good point, I forgot about old app versions. let's keep schedule_time for a longer grace period, until old versions drop below 5% of traffic. I'll track it",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Linh hoạt gia hạn thời gian chuyển tiếp (grace period) và nhớ cập nhật cả thông báo lẫn tài liệu.",
+          "explain_vi": "Nhận điểm mình bỏ sót, đặt điều kiện dựa trên dữ liệu thật, và tự nhận theo dõi.",
           "next": "end"
         },
         {
-          "text": "Could they tell me which screens use the old field? If it's only one or two, I can help them migrate before March 1.",
+          "text": "ok, no removal date yet. we keep both fields and decide together when old app versions are rare",
           "score": 22,
-          "explain_vi": "Một hướng khác: tìm hiểu phạm vi ảnh hưởng và đề nghị giúp chuyển đổi. Rất có tinh thần đồng đội.",
-          "next": "help"
-        },
-        {
-          "text": "March 1 is the rule. Sorry.",
-          "score": 8,
-          "explain_vi": "Cứng nhắc. Mục đích của thời gian chuyển tiếp là để các team kịp chuyển, không phải để làm khó nhau.",
-          "better": "No problem. Let's extend the grace period to March 31, so they have time.",
-          "next": "end"
-        }
-      ]
-    },
-    {
-      "id": "help",
-      "npcLine": "omg they said yes 😭 it's just two screens. they're booking 30 min with you tomorrow. also they want the announcement to say who to ask",
-      "npcLine_vi": "trời ơi họ đồng ý rồi 😭 chỉ có hai màn hình thôi. họ đang đặt lịch 30 phút với bạn ngày mai. còn nữa, họ muốn thông báo ghi rõ hỏi ai",
-      "choices": [
-        {
-          "text": "Sure, I'll edit it: 'Questions about the migration? Ask me in #reports-api.' I'll also pin it, so new people can find it.",
-          "score": 25,
-          "explain_vi": "Cập nhật thông báo, ghi rõ kênh hỏi và ghim lại. Thông báo tốt luôn trả lời câu \"hỏi ai?\".",
+          "explain_vi": "Linh hoạt và tôn trọng team khác. Tốt.",
           "next": "end"
         },
         {
-          "text": "They can just DM me.",
-          "score": 10,
-          "explain_vi": "Được, nhưng câu trả lời nằm trong tin nhắn riêng thì người khác không thấy. Ghi vào thông báo công khai tốt hơn.",
-          "better": "I'll add 'Questions? Ask me in #reports-api' to the announcement and pin it.",
-          "next": "end"
+          "text": "they should force users to update the app",
+          "score": 3,
+          "explain_vi": "Bắt người dùng cập nhật app để sửa lỗi đổi tên của mình? 😅",
+          "better": "let's keep schedule_time for a longer grace period, until old versions drop below 5% of traffic",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "perfect ✨ the mobile team already said thanks. Kevin's tests are green again. he's a little disappointed tbh. he likes attention 🐛",
-      "npcLine_vi": "hoàn hảo ✨ team mobile cảm ơn rồi đó. test của Kevin xanh lại rồi. nói thật nó hơi thất vọng. nó thích được chú ý 🐛",
+      "npcLine": "perfect ✨ the mobile team sent a 🙏, the data team said \"finally, a dev who reads replies\". Kevin's tests are green. he's a little disappointed tbh, he likes attention 🐛",
+      "npcLine_vi": "hoàn hảo ✨ team mobile gửi một 🙏, team data nói \"cuối cùng cũng có một dev chịu đọc trả lời\". test của Kevin xanh rồi. nói thật nó hơi buồn, nó thích được chú ý 🐛",
       "end": true
     }
   ]

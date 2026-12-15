@@ -12,103 +12,142 @@
   "vocab": [
     "fingers-crossed",
     "last-minute",
-    "countdown"
+    "countdown",
+    "bus-factor"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, launch crew! 🚀 Today's the day: go/no-go at ten, launch at six. I slept two hours and I feel incredible. Suspiciously incredible. Yesterday, today, blockers. PM first!",
-      "npcLine_vi": "Chào buổi sáng, đội ra mắt! 🚀 Hôm nay là ngày đó: họp go/no-go lúc mười giờ, ra mắt lúc sáu giờ. Mình ngủ có hai tiếng mà thấy tuyệt vời. Tuyệt vời một cách đáng ngờ. Hôm qua, hôm nay, vướng mắc. PM trước!",
-      "guide_vi": "Stand-up ngày ra mắt: ngắn, rõ mốc giờ, và nêu vướng mắc thật sự còn lại. Đây không phải lúc kể chuyện dài.",
+      "npcLine": "Morning, launch crew! 🚀 Today's the day: go/no-go at ten, launch at six. I slept two hours and I feel incredible. Suspiciously incredible. I can hear colours. Yesterday, today, blockers. PM first!",
+      "npcLine_vi": "Chào buổi sáng, đội ra mắt! 🚀 Hôm nay là ngày đó: họp go/no-go lúc mười giờ, ra mắt lúc sáu giờ. Mình ngủ có hai tiếng mà thấy tuyệt vời. Tuyệt vời một cách đáng ngờ. Mình nghe được cả màu sắc. Hôm qua, hôm nay, vướng mắc. PM trước!",
+      "guide_vi": "Ngày ra mắt: stand-up ngắn, rõ mốc giờ (countdown = đếm ngược), nêu blocker cụ thể còn lại. 💬 \"go/no-go\" = cuộc họp quyết định có ra mắt hay không.",
       "choices": [
         {
-          "text": "Morning! Yesterday the steering committee approved option one, and the incident report went to Mara. Today: go/no-go at ten, launch at six. One blocker: Mara's support team still needs a briefing.",
+          "text": "Morning! Yesterday the steering committee approved our plan, and the POS vendor moved their maintenance. Today: go/no-go at ten, launch at six. One blocker: Mara's support team still needs a briefing.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đủ ba phần, có mốc giờ, và vướng mắc cụ thể có thể xử lý ngay trong buổi sáng.",
+          "explain_vi": "Kết quả rõ (cả tin tốt về nhà cung cấp POS), lịch đếm ngược, và một blocker cụ thể.",
           "next": "hana"
         },
         {
-          "text": "Yesterday went well: Bank approved the plan. Today is launch day. Could I grab ten minutes with each owner before the go/no-go?",
+          "text": "Big news first: the POS vendor moved their maintenance, so Saturday is safe. Today is launch day. Could I grab ten minutes with each owner before the go/no-go?",
           "score": 22,
-          "explain_vi": "Gọn, và chủ động gặp từng người phụ trách trước buổi go/no-go. Tốt.",
+          "explain_vi": "Mở đầu bằng tin tốt nhất và nhờ vả cụ thể.",
           "next": "hana"
         },
         {
           "text": "Yesterday: stress. Today: more stress. Blockers: my blood pressure.",
           "score": 8,
-          "explain_vi": "Thật lòng, nhưng team cần thông tin, không cần chỉ số huyết áp. Hãy nêu mốc giờ và vướng mắc.",
-          "better": "Yesterday the steering committee approved option one. Today: go/no-go at ten, launch at six. Blocker: support still needs a briefing.",
+          "explain_vi": "Vui, nhưng ngày ra mắt team cần một PM bình tĩnh và rõ ràng.",
+          "better": "Today: go/no-go at ten, launch at six. One blocker: Mara's support team still needs a briefing.",
           "next": "hana"
         },
         {
           "text": "Today I'm launching. Tomorrow I'm hiding under my desk.",
           "score": 2,
-          "explain_vi": "Gầm bàn của bạn đã bị Suga chiếm làm chỗ ngủ trưa. Và J-Hope vẫn chờ bản cập nhật thật. 🙈",
+          "explain_vi": "Bàn của bạn đã có Suga ngủ dưới đó rồi. 😴",
+          "better": "Today: go/no-go at ten, launch at six.",
           "retry": true
         }
       ]
     },
     {
       "id": "hana",
-      "npcLine": "Hana raises her hand, then lowers it, then raises it again. \"Um, quick question! The customer email says 'launching at 6 pm'. But Mara's customers are in three time zones. Is that 6 pm... ours?\" Silence. J-Hope stops chewing.",
-      "npcLine_vi": "Hana giơ tay, rồi hạ xuống, rồi lại giơ lên. \"Ừm, em hỏi nhanh! Email gửi khách hàng ghi 'ra mắt lúc 6 giờ chiều'. Nhưng khách của chị Mara ở ba múi giờ. Vậy 6 giờ đó là... giờ của mình ạ?\" Im lặng. J-Hope ngừng nhai.",
-      "guide_vi": "Lỗi phút chót (last-minute) do người mới phát hiện: khen cụ thể, sửa ngay, và giao cho họ một phần việc để họ tự tin hơn.",
+      "npcLine": "Hana raises her hand, then lowers it, then raises it again. \"Um, quick question! The launch push notification says 'Join today and get 100 points!' But the terms and conditions say 50. Which one is true?\" Silence. J-Hope stops chewing.",
+      "npcLine_vi": "Hana giơ tay, hạ xuống, rồi lại giơ lên. \"Ừm, hỏi nhanh ạ! Thông báo đẩy ngày ra mắt ghi 'Tham gia hôm nay nhận ngay 100 điểm!' Nhưng điều khoản sử dụng ghi 50. Cái nào mới đúng ạ?\" Im lặng. J-Hope ngừng nhai.",
+      "guide_vi": "Phát hiện vào phút chót (last-minute): khen người phát hiện, xác định nguồn sự thật (điều khoản đã được pháp chế duyệt), và giao việc sửa có hạn chót.",
       "choices": [
         {
-          "text": "Great catch, Hana. Let's say 6 pm Vietnam time and add the times for the other two zones. Could you draft it? I'll review it before noon.",
+          "text": "Great catch, Hana. The terms are legally approved, so the notification changes to 50. Could you draft the fix with Linh? I'll confirm it with Mara before noon.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "client": 1
+          },
+          "explain_vi": "Khen cụ thể, chọn đúng nguồn sự thật, giao việc và hẹn giờ xác nhận với khách.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Good question. Let's check with Mara which number she promised, and fix the notification this morning. Thanks for spotting it.",
+          "score": 22,
+          "explain_vi": "Kiểm tra với khách trước khi sửa. An toàn, có cảm ơn.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Nobody reads the terms anyway.",
+          "score": 8,
+          "explain_vi": "Cơ quan quản lý và luật sư đọc. Và khách hàng cũng đọc khi chỉ nhận được 50 điểm.",
+          "better": "Great catch. The terms are legally approved, so the notification changes to 50.",
+          "next": "jungkook"
+        }
+      ]
+    },
+    {
+      "id": "jungkook",
+      "npcLine": "J-Hope's phone buzzes. He reads it, and his smile freezes. \"Jungkook. Fever, thirty-nine degrees. He's sorry. He's very sorry. He sent a photo of the thermometer as proof.\" Daniel, quietly: \"He's the only one who's run the migration.\"",
+      "npcLine_vi": "Điện thoại J-Hope rung. Anh ấy đọc, và nụ cười đông cứng lại. \"Jungkook. Sốt ba mươi chín độ. Cậu ấy xin lỗi. Rất xin lỗi. Cậu ấy còn gửi ảnh nhiệt kế làm bằng chứng.\" Daniel nói khẽ: \"Cậu ấy là người duy nhất từng chạy migration.\"",
+      "guide_vi": "Twist thật: người chủ chốt bị ốm đúng ngày ra mắt. Bus factor = số người phải \"biến mất\" thì dự án đình trệ; bus factor = 1 là rủi ro lớn. Ưu tiên sức khoẻ, rồi tìm cách chuyển giao kiến thức.",
+      "choices": [
+        {
+          "text": "First, he rests. No laptop. Could he do a fifteen-minute call at eleven to walk Daniel through the runbook? Daniel runs the migration, Jungkook stays reachable only for emergencies.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "Khen đúng lúc, giải pháp rõ ràng, và tin tưởng giao việc cho Hana kèm thời hạn. Hana sẽ còn hỏi nhiều câu hay nữa.",
+          "explain_vi": "Ưu tiên con người, chuyển giao kiến thức tối thiểu và có giới hạn, có người thay rõ ràng.",
           "next": "bank"
         },
         {
-          "text": "Good question. Let's check with Mara which time zone her customers expect, and update the email this morning. Thanks for spotting it.",
+          "text": "Our bus factor just hit one. Daniel, could you rehearse the migration on staging this morning from the runbook? If it's clean, we're still a go.",
           "score": 22,
-          "explain_vi": "Cảm ơn và kiểm tra với khách hàng trước khi sửa. Cẩn thận.",
+          "explain_vi": "Gọi đúng tên rủi ro và kiểm chứng ngay bằng một lần chạy thử.",
           "next": "bank"
         },
         {
-          "text": "Everybody knows what 6 pm means.",
+          "text": "Can he just come in for a few hours? It's launch day.",
           "score": 8,
-          "explain_vi": "Ở ba múi giờ thì \"6 giờ\" có ba nghĩa. Và Hana vừa cứu bạn khỏi ba trăm email thắc mắc.",
-          "better": "Great catch, Hana. Let's say 6 pm Vietnam time and add the other two time zones.",
+          "explain_vi": "Người sốt 39 độ chạy migration production. Hai sự cố thay vì một.",
+          "better": "First, he rests. Could he do a short call to walk Daniel through the runbook?",
           "next": "bank"
+        },
+        {
+          "text": "Tell him to take paracetamol and log in.",
+          "score": 2,
+          "explain_vi": "Jin (HR) đang đi ngang qua cửa. Jin đã nghe thấy. 😷",
+          "better": "First, he rests. Daniel runs the migration with the runbook.",
+          "retry": true
         }
       ]
     },
     {
       "id": "bank",
-      "npcLine": "The door opens. Bank. Everyone straightens up. \"Carry on.\" He places a large box of cookies on the table. \"For six o'clock. Not before.\" He leaves. J-Hope, whispering: \"Did that just happen? PM, what do we do with the cookies?\"",
-      "npcLine_vi": "Cửa mở. Bank. Cả phòng ngồi thẳng lưng. \"Cứ tiếp tục.\" Anh ấy đặt một hộp bánh quy to lên bàn. \"Cho lúc sáu giờ. Không phải trước đó.\" Anh ấy đi ra. J-Hope thì thầm: \"Vừa rồi là thật à? PM ơi, mình làm gì với hộp bánh đây?\"",
-      "guide_vi": "Countdown = đếm ngược. Fingers crossed = cầu mong may mắn (bắt chéo ngón tay). Chen ngang vui vẻ: trả lời nhanh, giữ tinh thần, rồi kết thúc stand-up.",
+      "npcLine": "The door opens. Bank. Everyone straightens up. \"Carry on.\" He places a large box of cookies on the table. \"For six o'clock. Not before.\" He looks at J-Hope's phone. \"Tell Jungkook to sleep. That's from the CEO.\" He leaves. J-Hope, whispering: \"Did that just happen? PM, what do we do with the cookies?\"",
+      "npcLine_vi": "Cửa mở. Bank. Mọi người ngồi thẳng lưng. \"Cứ tiếp tục.\" Anh ấy đặt một hộp bánh quy lớn lên bàn. \"Cho sáu giờ. Không phải trước đó.\" Anh ấy nhìn điện thoại của J-Hope. \"Bảo Jungkook ngủ đi. Lệnh của CEO.\" Anh ấy rời đi. J-Hope thì thầm: \"Vừa rồi là thật à? PM, mình làm gì với hộp bánh đây?\"",
+      "guide_vi": "Fingers crossed = cầu mong may mắn (bắt chéo ngón tay). Countdown = đếm ngược.",
       "choices": [
         {
-          "text": "We respect the countdown: the cookies stay sealed until six. Copter will know if we open them early. Copter always knows.",
+          "text": "We respect the countdown: the cookies stay sealed until six. Copter will know if we open them early. Copter always knows. And one goes to Jungkook.",
           "score": 25,
           "rep": {
-            "team": 1,
-            "boss": 1
+            "team": 1
           },
-          "explain_vi": "Vui, đúng tinh thần Bank, và biến hộp bánh thành mục tiêu chung cho cả team. Kết stand-up gọn gàng.",
+          "explain_vi": "Giữ kỷ luật đếm ngược, đùa đúng chất văn phòng, và nhớ tới đồng đội vắng mặt.",
           "next": "end"
         },
         {
           "text": "Let's put them in the meeting room for the go/no-go, sealed. A little motivation. Fingers crossed we earn them.",
           "score": 22,
-          "explain_vi": "Dùng hộp bánh làm động lực, vẫn tôn trọng điều kiện của Bank.",
+          "explain_vi": "Biến hộp bánh thành động lực. Dễ thương.",
           "next": "end"
         },
         {
           "text": "Let's eat them now. What could go wrong?",
           "score": 8,
-          "explain_vi": "Câu \"có gì sai được chứ\" vào ngày ra mắt là lời mời gọi xui xẻo. Và Bank đã nói rõ: sáu giờ.",
+          "explain_vi": "Câu \"có gì sai được chứ?\" vào ngày ra mắt là lời nguyền kinh điển.",
           "better": "We respect the countdown: the cookies stay sealed until six.",
           "next": "end"
         }
@@ -116,8 +155,8 @@
     },
     {
       "id": "end",
-      "npcLine": "J-Hope: \"Great stand-up! Time zones fixed, cookies sealed, nerves... mostly fine. Fingers crossed, everyone. And if anything breaks at the last minute, we stay calm and blame nobody.\" Daniel, quietly: \"Especially not DNS.\"",
-      "npcLine_vi": "J-Hope: \"Stand-up tuyệt vời! Múi giờ đã sửa, bánh còn niêm phong, thần kinh... phần lớn ổn. Cầu may nhé mọi người. Và nếu có gì hỏng vào phút chót, ta bình tĩnh và không đổ lỗi cho ai.\" Daniel khẽ nói: \"Nhất là không đổ cho DNS.\"",
+      "npcLine": "J-Hope: \"Great stand-up! Terms fixed, Jungkook sleeping, migration covered, cookies sealed. Fingers crossed, everyone. If anything breaks at the last minute, we stay calm and blame nobody.\" Daniel, quietly: \"Especially not DNS.\"",
+      "npcLine_vi": "J-Hope: \"Stand-up tuyệt vời! Điều khoản đã sửa, Jungkook đi ngủ, migration có người lo, bánh còn niêm phong. Cầu may nhé mọi người. Nếu có gì hỏng vào phút chót, chúng ta bình tĩnh và không đổ lỗi cho ai.\" Daniel nói khẽ: \"Nhất là không đổ cho DNS.\"",
       "end": true
     }
   ]

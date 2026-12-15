@@ -4,8 +4,8 @@
   "day": 13,
   "kind": "main",
   "type": "conversation",
-  "title": "Demo a feature to the client",
-  "title_vi": "Demo tính năng cho khách hàng",
+  "title": "Live demo for the client's CEO (and a very slow spinner)",
+  "title_vi": "Demo trực tiếp cho CEO của khách (và một vòng xoay rất chậm)",
   "npc": "mara",
   "location": "meeting_room",
   "vocab": [
@@ -13,165 +13,194 @@
     "stakeholder",
     "valid-point",
     "take-on-board",
-    "upfront"
+    "upfront",
+    "live-demo"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hello! Mara Okafor, Product Owner. Quick one: I have twelve quick ones. But first, show me the PDF export. Walk me through it, please. In bullet points, if your voice can do bullet points.",
-      "npcLine_vi": "Xin chào! Mara Okafor, Product Owner. Hỏi nhanh: mình có mười hai câu hỏi nhanh. Nhưng trước tiên, cho mình xem tính năng xuất PDF. Hướng dẫn mình từng bước nhé. Theo kiểu gạch đầu dòng, nếu giọng bạn làm được gạch đầu dòng.",
-      "guide_vi": "Walk through = hướng dẫn từng bước. Dùng First / Second / Third để người nghe dễ theo dõi.",
+      "npcLine": "Lovely to see you! This is Mr. Hùng, our CEO. He has seven minutes and a lot of opinions. Mr. Hùng is already looking at his watch. Could you walk us through the PDF export?",
+      "npcLine_vi": "Rất vui được gặp bạn! Đây là ông Hùng, CEO của chúng tôi. Ông ấy có bảy phút và rất nhiều ý kiến. Ông Hùng đã bắt đầu nhìn đồng hồ. Bạn có thể dẫn chúng tôi xem qua tính năng xuất PDF không?",
+      "guide_vi": "Walk someone through = dẫn ai đó xem qua từng bước. Mở đầu demo tốt: nói trước sẽ có mấy bước, hoặc hỏi người xem quan tâm điều gì nhất. 💬 \"live demo\" = demo trực tiếp trên hệ thống thật.",
       "choices": [
         {
-          "text": "Sure! Let me share my screen. First, you choose a report. Second, you click \"Export\". Third, the PDF downloads with your logo and charts. It takes about three seconds.",
+          "text": "Of course. Three steps: choose a report, click Export, and open the PDF. This is a live demo on our staging server.",
           "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Rõ ràng, có thứ tự, có con số. Đúng kiểu \"gạch đầu dòng bằng giọng nói\".",
-          "next": "live"
-        },
-        {
-          "text": "Here it is. You click, and it works.",
-          "score": 10,
-          "explain_vi": "Quá ngắn cho một buổi demo. Khách hàng muốn thấy từng bước.",
-          "better": "First, you choose a report. Second, you click \"Export\". Third, the PDF downloads.",
-          "next": "live"
-        },
-        {
-          "text": "Can you wait a minute? I didn't test it before the meeting.",
-          "score": 4,
-          "explain_vi": "Đừng bao giờ nói vậy với khách hàng! Luôn test trước khi demo.",
-          "better": "Sure! Let me share my screen. First, you choose a report...",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "live",
-      "npcLine": "Lovely. Quick one: can you export the March report? That's the one my boss looks at. ...Oh. It says \"Loading\", and the little circle is spinning. Is the circle part of the feature?",
-      "npcLine_vi": "Tuyệt. Hỏi nhanh: bạn xuất thử báo cáo tháng Ba được không? Đó là cái sếp mình hay xem. ...Ồ. Nó hiện \"Loading\", và cái vòng tròn nhỏ đang quay. Vòng tròn là một phần của tính năng à?",
-      "guide_vi": "Sự cố trong demo: bình tĩnh, giải thích ngắn gọn, rồi đưa ra hướng xử lý. Có hai cách tốt, câu chuyện sẽ đi theo hướng khác nhau.",
-      "choices": [
-        {
-          "text": "Not on purpose! The March report is big, so it takes longer on this test server. While it loads, let me show you the settings page.",
-          "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Bình tĩnh, thành thật, và giữ cho buổi demo tiếp tục. Rất chuyên nghiệp.",
-          "next": "feedback"
-        },
-        {
-          "text": "Good catch. This test server is slow with big reports. I'll write it down and check performance with real data. Can I show you a smaller report for now?",
-          "score": 20,
           "rep": {
             "client": 1
           },
-          "explain_vi": "Thành thật nhận vấn đề và ghi lại. Mara sẽ muốn bạn theo dõi việc này.",
-          "next": "slow"
+          "explain_vi": "Nói trước lộ trình ba bước, rõ ràng, ngắn gọn. Người bận rộn rất thích biết trước sẽ mất bao lâu.",
+          "next": "click"
         },
         {
-          "text": "That's not a bug. It's a loading animation feature.",
-          "score": 4,
-          "explain_vi": "Khách hàng không ngốc đâu 😅 Hãy thành thật.",
-          "better": "Not on purpose! The March report is big, so it takes longer on this test server.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "slow",
-      "npcLine": "Fine, a smaller report. But please put the slow one on the list. My boss is not a patient man. He microwaves soup for eleven seconds.",
-      "npcLine_vi": "Được, báo cáo nhỏ hơn. Nhưng làm ơn ghi cái chậm vào danh sách. Sếp mình không phải người kiên nhẫn. Ông ấy hâm súp bằng lò vi sóng có mười một giây.",
-      "choices": [
-        {
-          "text": "Noted. I'll test the March report with real data and send you the results by tomorrow.",
-          "score": 25,
+          "text": "Sure. Before I start, Mr. Hùng, what matters most to you? I'll show that part first.",
+          "score": 22,
           "rep": {
-            "client": 2
+            "client": 1
           },
-          "explain_vi": "Cam kết cụ thể với thời hạn rõ ràng.",
-          "next": "feedback"
+          "explain_vi": "Hỏi người ra quyết định họ cần gì: demo đúng thứ họ quan tâm.",
+          "next": "hung"
         },
         {
-          "text": "I'm sure it'll be fine in production.",
+          "text": "Okay, so, um, first let me show you the code.",
           "score": 8,
-          "explain_vi": "Đừng hứa khi chưa kiểm tra. Hãy nói bạn sẽ test và báo lại.",
-          "better": "Noted. I'll test it with real data and send you the results by tomorrow.",
-          "next": "feedback"
-        }
-      ]
-    },
-    {
-      "id": "feedback",
-      "npcLine": "Brilliant. Quick one: the charts are lovely, but the font is tiny. My stakeholders are... let's say, experienced. They'll need glasses for their glasses. Quick two: can the export include last year's data?",
-      "npcLine_vi": "Tuyệt vời. Hỏi nhanh: biểu đồ đẹp, nhưng chữ quá nhỏ. Các bên liên quan của mình thì... nói sao nhỉ, nhiều kinh nghiệm. Họ sẽ cần kính cho cái kính của họ. Hỏi nhanh số hai: bản xuất có thể gồm dữ liệu năm ngoái không?",
-      "guide_vi": "Valid point = ý kiến xác đáng. Take on board = tiếp thu. To be upfront = nói thẳng, nói rõ ngay từ đầu. Đừng hứa ngay việc ngoài phạm vi: hãy hẹn kiểm tra rồi trả lời.",
-      "choices": [
-        {
-          "text": "Valid point about the font. We'll take it on board and make it bigger. To be upfront, last year's data isn't included yet. Can I check the effort and reply by Thursday?",
-          "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Hoàn hảo: tiếp thu góp ý, nói rõ phạm vi, và hẹn thời gian trả lời.",
-          "next": "stakeholders"
+          "explain_vi": "CEO không cần xem code. Ông ấy cần thấy tính năng giải quyết vấn đề gì.",
+          "better": "Of course. Three steps: choose a report, click Export, and open the PDF.",
+          "next": "click"
         },
         {
-          "text": "No problem! We'll do both today.",
-          "score": 8,
-          "explain_vi": "Hứa vội sẽ gây áp lực cho cả team. Dữ liệu năm ngoái cần được ước lượng trước.",
-          "better": "We'll make the font bigger. To be upfront, last year's data isn't included, so can I check and reply by Thursday?",
-          "next": "stakeholders"
-        },
-        {
-          "text": "The font is fine. Your stakeholders should buy a bigger screen.",
-          "score": 2,
-          "explain_vi": "Không bao giờ chê người dùng của khách hàng! Góp ý về font là hợp lý.",
-          "better": "Valid point about the font. We'll take it on board.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "stakeholders",
-      "npcLine": "Thursday is fine. Last quick one, I promise. Number twelve. Who else should see this before it goes live? I hate surprises. Except cake. Cake surprises are acceptable.",
-      "npcLine_vi": "Thứ Năm được. Câu nhanh cuối cùng, hứa đấy. Số mười hai. Còn ai nên xem cái này trước khi chạy chính thức? Mình ghét bất ngờ. Trừ bánh kem. Bất ngờ bánh kem thì chấp nhận được.",
-      "guide_vi": "Stakeholder = các bên liên quan. Gợi ý đúng người dùng thật và đề nghị họ thử trên staging.",
-      "choices": [
-        {
-          "text": "Your finance team, because they use the report every month. Could they try it on staging this week and send us feedback?",
-          "score": 25,
-          "rep": {
-            "client": 2
-          },
-          "explain_vi": "Rất chủ động: chọn đúng người dùng thật và đề xuất cách lấy feedback cụ thể.",
-          "next": "end"
-        },
-        {
-          "text": "Nobody. It's ready.",
-          "score": 10,
-          "explain_vi": "Tự tin quá mức. Người dùng thật luôn tìm ra điều bạn không nghĩ tới.",
-          "better": "Your finance team. Could they try it on staging this week?",
-          "next": "end"
-        },
-        {
-          "text": "Can we skip question twelve? I'm tired.",
+          "text": "Sorry, can we start in ten minutes? I need to fix something.",
           "score": 3,
-          "explain_vi": "Hiểu cảm giác đó 😅 nhưng đây là câu hỏi quan trọng.",
-          "better": "Your finance team, because they use the report every month.",
+          "explain_vi": "Ông Hùng chỉ có bảy phút. Mười phút nữa ông ấy đã ở cuộc họp khác.",
+          "better": "Of course. Three steps: choose a report, click Export, and open the PDF.",
           "retry": true
+        }
+      ]
+    },
+    {
+      "id": "hung",
+      "npcLine": "Mr. Hùng: \"The monthly sales report. For the board. On Friday.\" He says it like a threat. Mara whispers: \"It's a friendly threat. Mostly.\"",
+      "npcLine_vi": "Ông Hùng: \"Báo cáo doanh số hằng tháng. Cho hội đồng quản trị. Vào thứ Sáu.\" Ông ấy nói như một lời đe dọa. Mara thì thầm: \"Lời đe dọa thân thiện thôi. Phần lớn là vậy.\"",
+      "choices": [
+        {
+          "text": "Perfect, then let's export the monthly sales report right now, live.",
+          "score": 22,
+          "explain_vi": "Demo đúng thứ người ra quyết định cần.",
+          "next": "click"
+        },
+        {
+          "text": "Okay. But first, the settings page.",
+          "score": 8,
+          "explain_vi": "Ông Hùng vừa nói ông cần gì. Hãy cho ông ấy xem đúng cái đó.",
+          "better": "Perfect, then let's export the monthly sales report right now.",
+          "next": "click"
+        }
+      ]
+    },
+    {
+      "id": "click",
+      "npcLine": "You click Export. The spinner spins. And spins. Fifteen seconds. Twenty. Mr. Hùng checks his watch again. Mara whispers: \"Is it meant to do that?\"",
+      "npcLine_vi": "Bạn bấm Export. Vòng xoay chạy. Và chạy. Mười lăm giây. Hai mươi giây. Ông Hùng lại nhìn đồng hồ. Mara thì thầm: \"Nó vốn như vậy à?\"",
+      "guide_vi": "Bất ngờ: demo trực tiếp bị chậm. Upfront = nói thẳng ngay từ đầu. Đừng giả vờ là bình thường. Nói thật, rồi chuyển sang phương án dự phòng.",
+      "choices": [
+        {
+          "text": "Not at all. Let me be upfront: staging is slow right now. I'll show you a recording from this morning and send a live link after the meeting.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Thành thật ngay lập tức, có phương án dự phòng, và hứa gửi link thật. Khách tin bạn hơn cả khi demo chạy trơn tru.",
+          "next": "recording"
+        },
+        {
+          "text": "No, it usually takes three seconds. Someone may be testing on staging. Can I show you this morning's recording instead?",
+          "score": 22,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Giải thích ngắn và chuyển sang dự phòng. Tốt.",
+          "next": "recording"
+        },
+        {
+          "text": "Let's wait a bit more. It'll come.",
+          "score": 8,
+          "explain_vi": "Mỗi giây chờ, ông Hùng mất thêm một chút kiên nhẫn. Hãy dùng phương án dự phòng.",
+          "better": "Let me be upfront: staging is slow right now. I'll show you a recording from this morning.",
+          "next": "wait"
+        },
+        {
+          "text": "Yes, it's always this slow.",
+          "score": 2,
+          "explain_vi": "Bạn vừa nói với CEO khách hàng rằng sản phẩm luôn chậm. Nó không chậm! 😱",
+          "better": "Let me be upfront: staging is slow right now. I'll show you a recording from this morning.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "npcLine": "Forty seconds. Mr. Hùng has started reading his emails. Mara is smiling the smile of someone who is not smiling.",
+      "npcLine_vi": "Bốn mươi giây. Ông Hùng bắt đầu đọc email. Mara đang cười nụ cười của một người không hề cười.",
+      "choices": [
+        {
+          "text": "Sorry, staging is slow right now. Let me show you this morning's recording, and I'll send a live link later.",
+          "score": 22,
+          "explain_vi": "Muộn hơn một chút, nhưng vẫn thành thật và có dự phòng.",
+          "next": "recording"
+        },
+        {
+          "text": "Just a few more seconds, I promise.",
+          "score": 3,
+          "explain_vi": "Lời hứa này bạn không kiểm soát được. Chuyển sang bản ghi hình đi!",
+          "better": "Sorry, staging is slow right now. Let me show you this morning's recording.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "recording",
+      "npcLine": "The recording plays. The PDF opens in three seconds. \"Nguyễn Văn Hùng\", perfect. Mr. Hùng puts his phone down. Then: \"The logo is too small. And I want it on every page.\"",
+      "npcLine_vi": "Bản ghi hình chạy. File PDF mở ra trong ba giây. \"Nguyễn Văn Hùng\", hoàn hảo. Ông Hùng đặt điện thoại xuống. Rồi: \"Logo nhỏ quá. Và tôi muốn nó ở mọi trang.\"",
+      "guide_vi": "Valid point = ý kiến xác đáng. Take something on board = tiếp thu. Nhận góp ý của stakeholder (người có quyền lợi trong dự án): cảm ơn, xác nhận, nói khi nào làm, nhưng đừng hứa vội những thứ lớn.",
+      "choices": [
+        {
+          "text": "That's a valid point. I'll take it on board: a bigger logo on every page is a small change. We can show it tomorrow.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Công nhận, tiếp thu, đánh giá độ lớn, và hẹn thời gian cụ thể.",
+          "next": "scope"
+        },
+        {
+          "text": "Thank you, Mr. Hùng. Should the logo be at the top left, like on your invoices? I'd like it to match your other documents.",
+          "score": 22,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Hỏi chi tiết để làm đúng ngay lần đầu. Ông Hùng thấy bạn thật sự lắng nghe.",
+          "next": "scope"
+        },
+        {
+          "text": "The designer chose that size.",
+          "score": 8,
+          "explain_vi": "Đổ cho người khác không giúp gì. Khách chỉ cần biết bạn đã nghe và sẽ làm gì.",
+          "better": "That's a valid point. I'll take it on board. We can show it tomorrow.",
+          "next": "scope"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "npcLine": "Mara: \"He likes you. He said 'hmm'. That's a lot for him.\" Then, as the main stakeholder: \"So what exactly can we expect by Friday?\"",
+      "npcLine_vi": "Mara: \"Ông ấy thích bạn đấy. Ông ấy nói 'hmm'. Với ông ấy thế là nhiều lắm rồi.\" Rồi, với tư cách người có quyền lợi chính: \"Vậy chính xác thì đến thứ Sáu chúng tôi có gì?\"",
+      "guide_vi": "Chốt cam kết rõ ràng: có gì, không có gì, và gửi tóm tắt bằng văn bản.",
+      "choices": [
+        {
+          "text": "By Friday: PDF export with tables, Vietnamese names, and the bigger logo. Charts come next sprint. I'll send a summary today.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Cam kết rõ ràng, nói luôn phần chưa có, và hứa gửi văn bản. Mara không cần hỏi thêm.",
+          "next": "end"
+        },
+        {
+          "text": "Everything you saw, and maybe the charts too.",
+          "score": 8,
+          "explain_vi": "\"Có thể có biểu đồ\" sẽ thành \"bạn đã hứa có biểu đồ\" vào thứ Sáu. Đừng hứa vội.",
+          "better": "By Friday: tables, Vietnamese names and the bigger logo. Charts come next sprint.",
+          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Perfect. Font: bigger. Old data: you'll check and reply on Thursday. Finance: testing on staging. I've written it all in bullet points. I've also written \"nice person\" as a bullet point. That's rare. Don't tell anyone.",
-      "npcLine_vi": "Hoàn hảo. Font: to hơn. Dữ liệu cũ: bạn kiểm tra và trả lời vào thứ Năm. Team tài chính: test trên staging. Mình đã ghi tất cả bằng gạch đầu dòng. Mình còn ghi \"người dễ thương\" thành một gạch đầu dòng. Hiếm lắm đấy. Đừng nói với ai.",
-      "guide_vi": "Demo tốt: hướng dẫn rõ ràng, bình tĩnh khi có sự cố, tiếp thu góp ý, và không hứa vội việc ngoài phạm vi.",
+      "npcLine": "Brilliant. Please send me the notes in bullet points. ...And please tell whoever ran a load test on staging during my demo that I know where they sit. Sorry: Mr. Hùng knows. He asked.",
+      "npcLine_vi": "Tuyệt vời. Nhớ gửi tôi biên bản dạng gạch đầu dòng nhé. ...Và làm ơn nói với người đã chạy load test trên staging đúng lúc tôi đang xem demo rằng tôi biết họ ngồi ở đâu. À xin lỗi: ông Hùng biết. Ông ấy đã hỏi.",
+      "guide_vi": "Demo thật luôn có thể hỏng. Điều làm khách tin: nói thật ngay, có phương án dự phòng, tiếp thu góp ý, và chốt cam kết rõ ràng.",
       "end": true
     }
   ]

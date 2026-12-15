@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "talk",
   "title": "Rescue a sprint in trouble",
-  "title_vi": "Giải cứu một sprint đang gặp khó",
+  "title_vi": "Giải cứu một sprint gặp nạn",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -20,218 +20,224 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Okay, war council. ☕ Three days left, 34 story points still open, and realistically the team can finish about 18. Jungkook is here with his fifth coffee. Hope is my strategy, but today I need a plan. Where do we start?",
-      "npcLine_vi": "Được rồi, hội đồng chiến lược. ☕ Còn ba ngày, 34 story point chưa xong, mà thực tế team chỉ làm được khoảng 18. Jungkook có mặt với ly cà phê thứ năm. Hy vọng là chiến lược của mình, nhưng hôm nay mình cần một kế hoạch. Bắt đầu từ đâu?",
-      "guide_vi": "Lên lại kế hoạch giữa sprint: hiểu dữ kiện trước (việc nào bắt buộc, việc nào phụ thuộc nhau), rồi mới cắt phạm vi. Đừng giải quyết bằng cách bắt team tăng ca.",
+      "npcLine": "Okay, war room. ☕ Three days left, 34 story points open, and realistically we can finish about 18. Friday is the prototype demo. Jungkook is here with his fifth coffee and a face like a failed build. Hope is my strategy, but today I need a plan. Where do we start?",
+      "npcLine_vi": "Được rồi, phòng tác chiến. ☕ Còn ba ngày, 34 story point chưa xong, thực tế làm được khoảng 18. Thứ Sáu là demo prototype. Jungkook có mặt với ly cà phê thứ năm và gương mặt như một bản build thất bại. Hy vọng là chiến lược của tôi, nhưng hôm nay tôi cần kế hoạch. Bắt đầu từ đâu?",
+      "guide_vi": "Critical path = những việc quyết định ngày giao. Descope = cắt bớt phạm vi. Khi không đủ thời gian: giữ cái quan trọng nhất, cắt phần còn lại. Đừng giải bằng tăng ca.",
       "choices": [
         {
-          "text": "Let's start with what really matters. Which stories are on the critical path for the release? Everything else is a candidate to descope.",
+          "text": "Let's start with what really matters. Which stories are on the critical path for Friday's demo? Everything else is a candidate to descope.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đi thẳng vào câu hỏi quan trọng nhất: việc nào bắt buộc phải có. Phần còn lại mới đem ra cắt.",
+          "explain_vi": "Bắt đầu từ giá trị, không phải từ danh sách việc. Đúng tư duy giải cứu sprint.",
           "next": "critical"
         },
         {
           "text": "Before we cut anything: are the 34 points still accurate? Some stories might be bigger or smaller than we thought.",
           "score": 22,
-          "explain_vi": "Kiểm tra lại dữ kiện trước khi quyết định. Ước lượng cũ thường đã sai sau bảy ngày.",
+          "explain_vi": "Kiểm tra lại dữ liệu trước khi quyết định. Thường sẽ có bất ngờ.",
           "next": "reestimate"
         },
         {
           "text": "Simple: everyone works the weekend and we finish everything.",
           "score": 8,
-          "explain_vi": "Tăng ca là cách nhanh nhất để đốt cháy team, và sprint sau sẽ chậm hơn. Hãy cắt phạm vi trước.",
-          "better": "Let's start with what really matters. Which stories are on the critical path? Everything else is a candidate to descope.",
+          "explain_vi": "Cuối tuần là khoản vay, không phải kế hoạch. Team sẽ trả lãi bằng bug và kiệt sức.",
+          "better": "Let's start with what really matters. Which stories are on the critical path for Friday's demo?",
           "next": "overtime"
         },
         {
           "text": "Let's move the sprint end date. Nobody will notice.",
           "score": 2,
-          "explain_vi": "Mara sẽ để ý. Bank sẽ để ý. Copter có nó trong lịch. 📅",
+          "explain_vi": "Mara sẽ để ý. Bank sẽ để ý. Copter đã để ý rồi. 👀",
+          "better": "Let's start with what really matters. Which stories are on the critical path for Friday's demo?",
           "retry": true
         }
       ]
     },
     {
       "id": "overtime",
-      "npcLine": "Jungkook stops mid-sip. \"I worked last weekend. And the one before.\" J-Hope, gently: \"Weekends are a loan, not a plan. We pay them back next sprint, with interest.\" Another approach?",
-      "npcLine_vi": "Jungkook khựng lại giữa ngụm cà phê. \"Cuối tuần trước mình đã làm rồi. Cả cuối tuần trước nữa.\" J-Hope nhẹ nhàng: \"Cuối tuần là khoản vay, không phải kế hoạch. Sprint sau mình phải trả, kèm lãi.\" Thử cách khác nhé?",
+      "npcLine": "Jungkook stops mid-sip. 'I worked last weekend. And the one before.' J-Hope, gently: 'Weekends are a loan, not a plan, mate. We pay them back next sprint, with interest. Usually in bugs.'",
+      "npcLine_vi": "Jungkook dừng ngụm cà phê giữa chừng. \"Em làm cuối tuần trước rồi. Và cả cuối tuần trước nữa.\" J-Hope, nhẹ nhàng: \"Cuối tuần là khoản vay, không phải kế hoạch, bạn ạ. Sprint sau sẽ phải trả, kèm lãi. Thường là trả bằng bug.\"",
       "choices": [
         {
-          "text": "You're right, sorry. Let's look at what really matters: which stories are on the critical path? Everything else is a candidate to descope.",
+          "text": "You're right, sorry. Let's look at what really matters: which stories are on the critical path for Friday? Everything else is a candidate to descope.",
           "score": 25,
-          "explain_vi": "Nhận sai nhanh và quay về đúng câu hỏi: việc nào bắt buộc phải có.",
+          "explain_vi": "Nhận sai, quay về cách làm đúng. Jungkook uống tiếp.",
           "next": "critical"
         },
         {
           "text": "Okay, only Saturday, then.",
           "score": 10,
-          "explain_vi": "Bớt một ngày vẫn là tăng ca. Vấn đề là phạm vi, không phải số giờ.",
-          "better": "Let's look at what really matters: which stories are on the critical path? The rest can be descoped.",
+          "explain_vi": "Vẫn là tăng ca, chỉ ít hơn. Hãy cắt phạm vi thay vì cắt ngày nghỉ.",
+          "better": "Sorry. Which stories are on the critical path for Friday? Everything else is a candidate to descope.",
           "next": "critical"
         }
       ]
     },
     {
       "id": "reestimate",
-      "npcLine": "Good call. Jungkook re-checks: \"Payment retries are bigger than we thought. 8 points, not 5. But the PDF export is already done, we just forgot to move the card.\" 😅 So, 32 points open. Still too many. Next?",
-      "npcLine_vi": "Hỏi hay. Jungkook kiểm tra lại: \"Phần thanh toán lại lớn hơn mình tưởng. 8 điểm, không phải 5. Nhưng phần xuất PDF thì xong rồi, chỉ là quên kéo thẻ.\" 😅 Vậy còn 32 điểm. Vẫn quá nhiều. Tiếp theo?",
+      "npcLine": "Good call. Jungkook re-checks: 'Sync retries are bigger than we thought: 8 points, not 5. But the order list is already done. We just forgot to move the card.' 😅 So, 32 points open. Still too many. Classic Jira.",
+      "npcLine_vi": "Hay đấy. Jungkook kiểm tra lại: \"Phần retry đồng bộ lớn hơn mình tưởng: 8 điểm, không phải 5. Nhưng danh sách đơn hàng xong rồi. Chỉ là quên kéo thẻ thôi.\" 😅 Vậy còn 32 điểm. Vẫn quá nhiều. Jira kinh điển.",
       "choices": [
         {
-          "text": "Thanks, that helps. Now, which of those 32 points are on the critical path for the release? Let's protect those and descope the rest.",
+          "text": "Thanks, that helps. Now, which of those 32 points are on the critical path for Friday? Let's protect those and descope the rest.",
           "score": 25,
-          "explain_vi": "Dùng dữ kiện mới để đi tiếp: bảo vệ việc bắt buộc, cắt phần còn lại.",
+          "explain_vi": "Dữ liệu đã chính xác hơn, giờ ưu tiên.",
           "next": "critical"
         },
         {
           "text": "Still too much. Let's hope we're faster than usual.",
           "score": 10,
-          "explain_vi": "\"Hope is my strategy\" là câu đùa của J-Hope, không phải kế hoạch thật. Hãy cắt phạm vi.",
-          "better": "Which of those 32 points are on the critical path? Let's protect those and descope the rest.",
+          "explain_vi": "\"Hy vọng\" là chiến lược của J-Hope, không phải của bạn. Cần cắt phạm vi.",
+          "better": "Which of those 32 points are on the critical path for Friday? Let's protect those and descope the rest.",
           "next": "critical"
         }
       ]
     },
     {
       "id": "critical",
-      "npcLine": "J-Hope writes on the whiteboard. \"Critical path: login, card payment, order history. Nice-to-have: wallets, dark mode, and... the confetti animation when you pay.\" Jungkook: \"Bank asked for the confetti. Personally.\" 🎉",
-      "npcLine_vi": "J-Hope viết lên bảng. \"Đường găng: đăng nhập, thanh toán thẻ, lịch sử đơn hàng. Có thì tốt: ví điện tử, chế độ tối, và... hiệu ứng pháo giấy khi thanh toán.\" Jungkook: \"Pháo giấy là Bank đích thân yêu cầu đấy.\" 🎉",
-      "guide_vi": "Descope = cắt bớt phạm vi. Critical path = đường găng, chuỗi việc bắt buộc phải xong mới phát hành được. Việc sếp thích mà không nằm trên đường găng vẫn có thể cắt, miễn là giải thích rõ lý do.",
+      "npcLine": "J-Hope writes on the whiteboard. 'Critical path: login, offline approvals, order list. Nice-to-have: push notifications, dark mode, and... Excel export.' Jungkook: 'Bank asked for Excel export. Personally. He said \"I need my numbers in cells.\"'",
+      "npcLine_vi": "J-Hope viết lên bảng. \"Critical path: đăng nhập, duyệt đơn offline, danh sách đơn. Có thì tốt: thông báo đẩy, dark mode, và... xuất Excel.\" Jungkook: \"Bank đòi xuất Excel. Đích thân đòi. Anh ấy nói 'Tôi cần con số của tôi nằm trong ô'.\"",
+      "guide_vi": "Nice-to-have = có thì tốt, không có cũng được. Yêu cầu từ sếp lớn không tự động thành ưu tiên số một: hãy cân theo mục tiêu của buổi demo.",
       "choices": [
         {
-          "text": "Then we descope wallets and dark mode, and move the confetti to next sprint. I'll explain it to Bank myself: a payment that works beats a payment that sparkles.",
+          "text": "Then we descope push notifications and dark mode, and Excel export waits for next sprint. I'll explain it to Bank myself: an approval that works beats a spreadsheet.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Quyết định dứt khoát theo đường găng, dám cắt cả ý tưởng của CEO, và tự nhận việc giải thích. Câu chốt rất đáng nhớ.",
+          "explain_vi": "Cắt đúng chỗ, dám nói với CEO, và có một câu chốt dễ nhớ.",
           "next": "carry"
         },
         {
-          "text": "What does the confetti actually cost? If it's one point, maybe we keep it. If it's five, it waits, and I'll tell Bank why.",
+          "text": "What does Excel export actually cost? If it's one point, maybe we keep it. If it's five, it waits, and I'll tell Bank why.",
           "score": 22,
-          "explain_vi": "Hỏi chi phí thật trước khi quyết. Công bằng với ý tưởng của Bank, nhưng vẫn giữ nguyên tắc.",
-          "next": "confetti"
+          "explain_vi": "Cân bằng chi phí trước khi quyết. Công bằng với cả Bank.",
+          "next": "excel"
         },
         {
-          "text": "Keep the confetti, it's Bank's idea. Let's cut order history instead.",
+          "text": "Keep Excel export, it's Bank's idea. Let's cut the order list instead.",
           "score": 8,
-          "explain_vi": "Cắt một việc trên đường găng để giữ hiệu ứng pháo giấy? Đó là quyết định vì sếp, không phải vì sản phẩm.",
-          "better": "Then we descope wallets and dark mode, and move the confetti to next sprint. I'll explain it to Bank myself.",
+          "explain_vi": "Danh sách đơn nằm trên critical path. Cắt nó vì sợ CEO là đặt sai ưu tiên.",
+          "better": "Then we descope push notifications and dark mode, and Excel export waits for next sprint. I'll explain it to Bank myself: an approval that works beats a spreadsheet.",
           "next": "history"
         },
         {
-          "text": "Let's cut testing. QA can test after the release.",
+          "text": "Let's cut testing. QA can test after the demo.",
           "score": 2,
-          "explain_vi": "V vừa đánh rơi bút. Phát hành phần thanh toán mà không test là mời Kevin và cả họ hàng nhà nó lên production. 🐛",
+          "explain_vi": "V vừa đứng dậy. V hiếm khi đứng dậy. Đó là dấu hiệu xấu. 🧪",
+          "better": "Then we descope push notifications and dark mode, and Excel export waits for next sprint. I'll explain it to Bank myself: an approval that works beats a spreadsheet.",
           "retry": true
         }
       ]
     },
     {
-      "id": "confetti",
-      "npcLine": "Jungkook: \"Honestly? The animation is one point. But it needs a new library, and the library is 2 MB.\" Linh is going to cry about the page load time. So?",
-      "npcLine_vi": "Jungkook: \"Nói thật nhé? Hiệu ứng chỉ một điểm. Nhưng nó cần một thư viện mới, nặng 2 MB.\" Linh sẽ khóc vì thời gian tải trang mất. Vậy sao?",
+      "id": "excel",
+      "npcLine": "Jungkook: 'Honestly? Export itself is two points. But Mara's API returns dates in three different formats. Fixing that is five more.' Linh, passing by: 'Also the button would ruin my layout.'",
+      "npcLine_vi": "Jungkook: \"Thật lòng á? Xuất file thì hai điểm. Nhưng API của Mara trả ngày tháng theo ba định dạng khác nhau. Sửa vụ đó thêm năm điểm nữa.\" Linh đi ngang qua: \"Với lại cái nút đó phá bố cục của mình.\"",
       "choices": [
         {
-          "text": "Then it waits. Two megabytes for confetti isn't worth the risk this sprint. Let's carry it over, and I'll tell Bank today, with the reason.",
+          "text": "Then it waits. Seven points for a demo nice-to-have isn't worth the risk. Let's carry it over, and I'll tell Bank today, with the reason.",
           "score": 25,
-          "explain_vi": "Quyết định dựa trên rủi ro thật, và hẹn báo Bank kèm lý do. Đúng cách.",
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Quyết định dựa trên con số thật. Bank tôn trọng con số.",
           "next": "carry"
         },
         {
-          "text": "One point is cheap. Let's keep it and see.",
+          "text": "Two points is cheap. Let's keep it and see.",
           "score": 10,
-          "explain_vi": "Một điểm thì rẻ, nhưng 2 MB và một thư viện mới thì không, nhất là trong ba ngày cuối.",
-          "better": "Then it waits. Two megabytes for confetti isn't worth the risk this sprint. Let's carry it over.",
+          "explain_vi": "Hai điểm thành bảy điểm. \"Keep it and see\" là cách sprint thất bại.",
+          "better": "Then it waits. Seven points for a nice-to-have isn't worth the risk. Let's carry it over.",
           "next": "carry"
         }
       ]
     },
     {
       "id": "history",
-      "npcLine": "J-Hope winces. \"Order history is on the critical path. Mara's support team needs it on day one, or they'll answer every call with 'let me check'.\" Try again?",
-      "npcLine_vi": "J-Hope nhăn mặt. \"Lịch sử đơn hàng nằm trên đường găng. Đội hỗ trợ của Mara cần nó ngay ngày đầu, không thì cuộc gọi nào họ cũng trả lời 'để tôi kiểm tra'.\" Thử lại nhé?",
+      "npcLine": "J-Hope winces. 'Order list is on the critical path, mate. Without it, Mara's managers approve orders they can't see. Like signing a cheque with your eyes closed.'",
+      "npcLine_vi": "J-Hope nhăn mặt. \"Danh sách đơn nằm trên critical path đấy bạn. Không có nó, quản lý của Mara duyệt những đơn họ không nhìn thấy. Như ký séc mà nhắm mắt.\"",
       "choices": [
         {
-          "text": "Fair point. Then we keep order history, descope wallets and dark mode, and move the confetti to next sprint. I'll explain it to Bank.",
+          "text": "Fair point. We keep the order list, descope push notifications and dark mode, and Excel export waits for next sprint. I'll explain it to Bank.",
           "score": 25,
-          "explain_vi": "Nghe góp ý và sửa ngay quyết định theo đường găng.",
+          "explain_vi": "Sửa ưu tiên đúng, và vẫn nhận phần nói chuyện với CEO.",
           "next": "carry"
         },
         {
           "text": "Okay, let's cut dark mode, then. Just dark mode.",
           "score": 10,
-          "explain_vi": "Cắt chế độ tối là đúng, nhưng vẫn chưa đủ điểm. Ví điện tử và pháo giấy cũng phải hoãn.",
-          "better": "Then we keep order history, descope wallets and dark mode, and move the confetti to next sprint.",
+          "explain_vi": "Mới cắt được 3 điểm. Chưa đủ để kịp thứ Sáu.",
+          "better": "We keep the order list, descope push notifications and dark mode, and Excel export waits for next sprint.",
           "next": "carry"
         }
       ]
     },
     {
       "id": "carry",
-      "npcLine": "Board updated: 18 points in, 14 carried over. J-Hope: \"Doable!\" ...Then Jungkook goes pale. \"Wait. The provider just emailed. They're upgrading the sandbox on Thursday. We lose a whole day of testing.\"",
-      "npcLine_vi": "Bảng đã cập nhật: 18 điểm giữ lại, 14 điểm chuyển sang sprint sau. J-Hope: \"Làm được!\" ...Rồi Jungkook tái mặt. \"Khoan. Nhà cung cấp vừa gửi email. Thứ Năm họ nâng cấp sandbox. Mình mất trọn một ngày test.\"",
-      "guide_vi": "Carry over = chuyển việc chưa làm sang sprint sau. MVP (minimum viable product) = phiên bản tối thiểu vẫn dùng được. Rủi ro mới xuất hiện: thu nhỏ phạm vi hơn nữa và báo sớm cho các bên liên quan.",
+      "npcLine": "Board updated: 18 points in, 14 carried over. J-Hope: 'Doable!' Then Jungkook's laptop pings. He goes pale. 'Mara's IT. They're upgrading the sandbox on Thursday. All day. We lose our last full day of testing.'",
+      "npcLine_vi": "Bảng đã cập nhật: 18 điểm giữ lại, 14 điểm chuyển sang sprint sau. J-Hope: \"Làm được!\" Rồi laptop của Jungkook kêu ting. Mặt cậu ấy tái đi. \"IT bên Mara. Họ nâng cấp sandbox vào thứ Năm. Cả ngày. Mình mất ngày test trọn vẹn cuối cùng.\"",
+      "guide_vi": "Twist thật: phụ thuộc bên ngoài thay đổi đúng lúc tệ nhất. MVP (minimum viable product) = phiên bản nhỏ nhất vẫn chứng minh được giá trị. Thu hẹp thêm, test sớm hơn, và báo rủi ro ngay hôm nay.",
       "choices": [
         {
-          "text": "Then let's define an MVP for payment: card only, this sprint. We test against the sandbox before Thursday, and I'll flag the risk to Mara and Bank today.",
+          "text": "Then let's define a demo MVP: offline approval of one order type. We test on the sandbox by Wednesday night, and I'll flag the risk to Mara and Bank today.",
           "score": 25,
           "rep": {
             "team": 1,
             "boss": 1
           },
-          "explain_vi": "Thu nhỏ thành MVP, đổi lịch test để né ngày nâng cấp, và báo rủi ro sớm. Ba hành động, một câu.",
+          "explain_vi": "Thu hẹp phạm vi có chủ đích, dời lịch test, báo rủi ro sớm. Tình huống xấu được kiểm soát.",
           "next": "people"
         },
         {
-          "text": "Can we ask the provider to delay the upgrade, or give us a second sandbox? If not, we cut payment to an MVP: card only.",
+          "text": "Can we ask Mara's IT to delay the upgrade, or give us a second sandbox? If not, we cut the demo to an MVP.",
           "score": 22,
-          "explain_vi": "Thử thương lượng với nhà cung cấp trước, và có sẵn phương án dự phòng. Rất thực tế.",
+          "explain_vi": "Thử thương lượng trước, có phương án dự phòng. Hợp lý.",
           "next": "people"
         },
         {
           "text": "Let's not tell anyone and see what happens on Thursday.",
-          "score": 8,
-          "explain_vi": "Giấu rủi ro đến thứ Năm thì tin xấu sẽ đến muộn hơn và nặng hơn. Hãy báo sớm.",
-          "better": "Let's define an MVP for payment: card only. We test before Thursday, and I'll flag the risk to Mara and Bank today.",
+          "score": 5,
+          "explain_vi": "Giấu rủi ro đến thứ Năm thì thứ Sáu nó sẽ tự lộ, trước mặt CEO của khách.",
+          "better": "Let's define an MVP for the demo, test by Wednesday night, and flag the risk to Mara and Bank today.",
           "next": "people"
         },
         {
           "text": "Thursday is a problem for Thursday-us. Present-us is busy.",
           "score": 2,
-          "explain_vi": "\"Bạn của thứ Năm\" sẽ rất giận \"bạn của hôm nay\". Rủi ro đã biết thì phải xử lý ngay. 😅",
+          "explain_vi": "Thursday-us gửi lời hỏi thăm: \"Cảm ơn nhiều nhé.\" 🙃",
+          "better": "Let's define an MVP for the demo, test by Wednesday night, and flag the risk to Mara and Bank today.",
           "retry": true
         }
       ]
     },
     {
       "id": "people",
-      "npcLine": "J-Hope nods. \"Last thing. Jimin already built half of dark mode. Late nights, pixel-perfect. He's going to see it disappear from the board.\" Jungkook: \"He named the colour palette after his cat.\"",
-      "npcLine_vi": "J-Hope gật đầu. \"Việc cuối. Jimin đã làm xong một nửa chế độ tối. Thức khuya, chuẩn từng pixel. Cậu ấy sắp thấy nó biến mất khỏi bảng.\" Jungkook: \"Cậu ấy còn đặt tên bảng màu theo tên con mèo.\"",
-      "guide_vi": "Khi cắt phạm vi, có người đã bỏ công vào phần bị cắt. Báo riêng cho họ trước khi họ tự phát hiện, giải thích lý do và ghi nhận công sức.",
+      "npcLine": "J-Hope nods. 'Last thing. Jimin already built half of dark mode. Late nights, pixel-perfect. He's going to watch it disappear from the board.' Jungkook: 'He named the colour palette after his cat. Every shade.'",
+      "npcLine_vi": "J-Hope gật đầu. \"Việc cuối. Jimin đã làm xong nửa dark mode rồi. Thức khuya, hoàn hảo từng pixel. Cậu ấy sẽ thấy nó biến mất khỏi bảng.\" Jungkook: \"Cậu ấy đặt tên bảng màu theo tên con mèo. Từng sắc độ một.\"",
+      "guide_vi": "Carry over = chuyển việc sang sprint sau. Khi cắt việc ai đó đã làm, hãy nói trực tiếp với họ trước khi bảng thay đổi, và cho thấy công sức không bị bỏ đi.",
       "choices": [
         {
-          "text": "I'll tell Jimin myself, before the board changes. His dark mode isn't wasted: it's parked on a branch for next sprint. And I'll thank him for the work.",
+          "text": "I'll tell Jimin myself, before the board changes. His dark mode isn't wasted: it's parked on a branch, first in line next sprint. And I'll thank him for the work.",
           "score": 25,
           "rep": {
-            "team": 2
+            "team": 1
           },
-          "explain_vi": "Báo riêng, báo trước, giải thích rằng công sức không mất, và cảm ơn. Đó là cách giữ lòng tin của team.",
+          "explain_vi": "Tôn trọng công sức, nói trực tiếp, có lời hứa cụ thể. Jimin sẽ buồn ít hơn nhiều.",
           "next": "end"
         },
         {
           "text": "Let's explain the new scope in the team channel, with the reasons. But I'll talk to Jimin privately first.",
           "score": 20,
-          "explain_vi": "Minh bạch với cả team và tôn trọng Jimin bằng một cuộc nói chuyện riêng trước. Tốt.",
+          "explain_vi": "Minh bạch với cả team, riêng tư với người bị ảnh hưởng nhiều nhất.",
           "next": "end"
         },
         {
           "text": "He'll see it on the board. No need to make it a big thing.",
           "score": 8,
-          "explain_vi": "Tự thấy công sức của mình biến mất trên bảng là cảm giác rất tệ. Một câu nói trực tiếp tốn có hai phút.",
+          "explain_vi": "Với Jimin, đó là chuyện lớn. Thấy việc của mình biến mất mà không ai nói gì rất tổn thương.",
           "better": "I'll tell Jimin myself, before the board changes. His dark mode is parked on a branch for next sprint.",
           "next": "end"
         }
@@ -239,8 +245,8 @@
     },
     {
       "id": "end",
-      "npcLine": "J-Hope takes a photo of the whiteboard. 📸 \"Eighteen points, a card-only MVP, a risk list, and nobody loses a weekend. Jungkook, drink some water. And you: you're telling Bank about the confetti. I'll bring snacks. For courage.\"",
-      "npcLine_vi": "J-Hope chụp ảnh tấm bảng. 📸 \"Mười tám điểm, một MVP chỉ có thanh toán thẻ, một danh sách rủi ro, và không ai mất cuối tuần. Jungkook, uống nước đi. Còn bạn: bạn sẽ báo Bank chuyện pháo giấy. Mình sẽ mang đồ ăn vặt. Để lấy can đảm.\"",
+      "npcLine": "J-Hope photographs the whiteboard. 📸 'Eighteen points, a demo MVP, a risk flagged, and nobody loses a weekend. Jungkook, drink some water. And you: you're telling Bank about Excel. I'll bring snacks. For courage.'",
+      "npcLine_vi": "J-Hope chụp ảnh bảng trắng. 📸 \"Mười tám điểm, một MVP cho demo, rủi ro đã báo, và không ai mất cuối tuần. Jungkook, uống chút nước đi. Còn bạn: bạn sẽ báo với Bank vụ Excel. Tôi mang đồ ăn vặt. Để lấy can đảm.\"",
       "end": true
     }
   ]

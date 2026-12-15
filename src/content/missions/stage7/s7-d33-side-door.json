@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "slack",
   "title": "Stop a change sneaking in through the side door",
-  "title_vi": "Chặn thay đổi lén lút đi cửa sau",
+  "title_vi": "Chặn một thay đổi lách qua cửa sau",
   "npc": "jimin",
   "location": "open_space",
   "requires": [
@@ -15,16 +15,17 @@
   "vocab": [
     "change-control",
     "proper-channels",
-    "paper-trail"
+    "paper-trail",
+    "decision-log"
   ],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hey 😇 small thing. Mara messaged me directly: 'can you make the points balance bigger and gold? quick one'. it's 20 min of work. should I just do it? I love gold ✨",
-      "npcLine_vi": "chào 😇 chuyện nhỏ thôi. Mara nhắn riêng cho mình: 'bạn làm số điểm to hơn và màu vàng kim được không? nhanh thôi'. mất 20 phút. mình cứ làm luôn nhé? mình mê màu vàng kim ✨",
-      "guide_vi": "Change control = quy trình kiểm soát thay đổi. Thay đổi nhỏ cũng nên đi qua quy trình, để mọi người cùng biết và đánh giá tác động.",
+      "npcLine": "hey 😇 small thing. Mara DM'd me directly: 'can you make the points balance bigger and gold? quick one, my VP loves gold'. it's 20 min of work. should I just do it? I also love gold ✨",
+      "npcLine_vi": "hey 😇 chuyện nhỏ thôi. Mara nhắn riêng cho mình: 'em làm số điểm to hơn và màu vàng được không? nhanh thôi, VP của chị thích màu vàng'. việc mất 20 phút. mình làm luôn nhé? mình cũng thích màu vàng ✨",
+      "guide_vi": "Change control = quy trình kiểm soát thay đổi. Proper channels = đúng kênh, đúng quy trình. Khách nhắn thẳng cho dev là \"cửa sau\": thay đổi nhỏ nhưng không ai đánh giá tác động. 💬 \"DM\" = tin nhắn riêng.",
       "choices": [
         {
           "text": "thanks for checking first! it sounds small, but let's run it through change control: could you ask Mara to send a change request? then Linh can check it against the design system",
@@ -32,111 +33,161 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Cảm ơn vì đã hỏi, giải thích vì sao thay đổi nhỏ cũng cần quy trình, và chỉ rõ bước tiếp theo.",
+          "explain_vi": "Khen Jimin vì đã hỏi, giải thích vì sao vẫn cần quy trình, và chỉ rõ bước tiếp theo.",
           "next": "reply"
         },
         {
-          "text": "good instinct to ask. what else would 'bigger and gold' affect? if it touches other screens, it's not really 20 minutes",
+          "text": "good instinct to ask. what else would 'bigger and gold' touch? if it affects other screens, it's not really 20 minutes",
           "score": 22,
-          "explain_vi": "Giúp Jimin tự nhận ra tác động lan rộng của một thay đổi \"nhỏ\".",
-          "next": "reply"
+          "explain_vi": "Đặt câu hỏi về tác động trước. Việc \"20 phút\" hay ẩn chứa nhiều thứ khác.",
+          "next": "affects"
         },
         {
           "text": "sure, just do it, it's small",
           "score": 8,
-          "explain_vi": "Thay đổi nhỏ đi cửa sau hôm nay, mười thay đổi nhỏ đi cửa sau tuần sau.",
-          "better": "thanks for checking! it sounds small, but let's run it through change control: could you ask Mara to send a change request?",
+          "explain_vi": "Nhỏ, nhưng không ai kiểm tra thiết kế. Hãy xem chuyện gì xảy ra sau 20 phút.",
+          "better": "thanks for checking first! could you ask Mara to send a change request? then Linh can check it",
           "next": "done"
         },
         {
           "text": "make it bigger, gold, AND spinning 💫",
           "score": 3,
-          "explain_vi": "Jimin đã mở Figma. Làm ơn đừng. Linh sẽ ngất. 🌀",
+          "explain_vi": "Jimin sẽ làm thật. Trong 20 phút. Và Linh sẽ nghỉ việc trong 21 phút. 🌀",
+          "better": "let's run it through change control: could you ask Mara to send a change request?",
           "retry": true
         }
       ]
     },
     {
+      "id": "affects",
+      "npcLine": "hmm 🤔 the balance component is shared. it's on 6 screens. and gold on white fails the contrast check, Linh will cry. ok it's not 20 min 😅",
+      "npcLine_vi": "hmm 🤔 component hiển thị số điểm dùng chung. nó có ở 6 màn hình. và màu vàng trên nền trắng không đạt kiểm tra độ tương phản, Linh sẽ khóc mất. ok không phải 20 phút rồi 😅",
+      "choices": [
+        {
+          "text": "exactly. could you ask Mara to send a change request? then Linh can review the contrast and we can estimate all 6 screens properly",
+          "score": 25,
+          "explain_vi": "Dùng chính phát hiện của Jimin để dẫn về quy trình. Jimin tự thấy lý do.",
+          "next": "reply"
+        },
+        {
+          "text": "ok, just change one screen then",
+          "score": 10,
+          "explain_vi": "Một màn hình vàng, năm màn hình không. Người dùng sẽ nghĩ app bị lỗi.",
+          "better": "could you ask Mara to send a change request? then Linh can review it and we estimate it properly",
+          "next": "reply"
+        }
+      ]
+    },
+    {
       "id": "done",
-      "npcLine": "done ✨ ...oh. Linh just asked why the balance is gold. she says gold on white fails the contrast check. and now Mara wants the button gold too. and the header 😬",
-      "npcLine_vi": "xong ✨ ...ôi. Linh vừa hỏi sao số điểm lại màu vàng kim. cô ấy nói vàng trên nền trắng không đạt kiểm tra độ tương phản. và giờ Mara muốn cả nút cũng vàng. cả header nữa 😬",
+      "npcLine": "done ✨ ...oh. Linh just asked why the balance is gold on all 6 screens. she says gold on white fails the contrast check. and Mara saw it on staging and now wants the button gold too. and the header 😬",
+      "npcLine_vi": "xong ✨ ...ơ. Linh vừa hỏi sao số điểm lại vàng trên cả 6 màn hình. cô ấy nói vàng trên nền trắng không đạt kiểm tra độ tương phản. và Mara thấy trên staging rồi, giờ muốn nút bấm cũng vàng. cả header nữa 😬",
       "choices": [
         {
           "text": "my mistake, that one's on me. let's roll it back for now and send all three ideas through a change request, so Linh can review them properly",
           "score": 25,
-          "explain_vi": "Nhận lỗi về mình thay vì để Jimin chịu, hoàn tác, và đưa về đúng quy trình.",
+          "explain_vi": "Nhận lỗi về mình (không đổ cho Jimin), rollback, và đưa về đúng quy trình.",
           "next": "reply"
         },
         {
           "text": "just make everything gold then",
           "score": 10,
-          "explain_vi": "Ba thay đổi không qua ai duyệt, và một vấn đề khả năng tiếp cận. Hãy dừng lại và đi đúng quy trình.",
-          "better": "my mistake. let's roll it back for now and send all three ideas through a change request",
+          "explain_vi": "Đây chính là scope creep đang diễn ra trước mắt bạn. Tiếp theo là logo, rồi cả công ty.",
+          "better": "my mistake. let's roll it back and send all three ideas through a change request",
           "next": "reply"
         }
       ]
     },
     {
       "id": "reply",
-      "npcLine": "ok I asked her. she replied: 'it's 20 minutes, why so formal? 🙄'. I don't know what to say. she's the client 😰",
-      "npcLine_vi": "ok mình đã hỏi cô ấy. cô ấy trả lời: 'có 20 phút thôi, sao phải trịnh trọng thế? 🙄'. mình không biết nói gì. cô ấy là khách hàng 😰",
-      "guide_vi": "Go through the proper channels = đi đúng kênh, đúng quy trình. Paper trail = dấu vết giấy tờ, bằng chứng bằng văn bản về ai yêu cầu gì, khi nào.",
+      "npcLine": "ok I asked her. she replied: 'it's just colours, why so formal? 🙄 you guys are slower than our bank'. I don't know what to say. she's the client 😰",
+      "npcLine_vi": "ok mình hỏi rồi. chị ấy trả lời: 'chỉ là màu thôi mà, sao phải trịnh trọng thế? 🙄 các em còn chậm hơn ngân hàng của chị'. mình không biết nói gì. chị ấy là khách hàng 😰",
+      "guide_vi": "Khi khách gây áp lực lên dev, PM đứng ra nhận cuộc trò chuyện. Paper trail = dấu vết bằng văn bản, để sau này biết ai quyết định gì, khi nào.",
       "choices": [
         {
           "text": "totally understandable. I'll reply to her myself, so you're not stuck in the middle. small changes are welcome, they just go through proper channels, so we keep a paper trail",
           "score": 25,
           "rep": {
-            "team": 1,
-            "client": 1
+            "team": 1
           },
-          "explain_vi": "Đứng ra che chắn cho đồng đội, và giải thích quy trình cho khách hàng thay vì để dev tự xoay xở.",
-          "next": "result"
+          "explain_vi": "Che chắn cho đồng đội, giữ quan hệ với khách, và giải thích lý do của quy trình.",
+          "next": "twist"
         },
         {
-          "text": "you don't need to handle that. forward me her message, and I'll explain the process. you were right to ask",
+          "text": "you don't need to handle that. forward me her message and I'll explain the process. you were right to ask",
           "score": 22,
-          "explain_vi": "Nhận việc khó về mình và khen Jimin đã làm đúng.",
-          "next": "result"
+          "explain_vi": "Nhận việc khó về mình và khẳng định Jimin đã làm đúng.",
+          "next": "twist"
         },
         {
           "text": "tell her she's not allowed to do that",
           "score": 8,
-          "explain_vi": "Bắt dev nói \"không\" với khách hàng là việc của PM chứ không phải của Jimin.",
-          "better": "I'll reply to her myself, so you're not stuck in the middle. small changes just go through proper channels",
+          "explain_vi": "Bắt dev nói \"không\" với khách thay cho PM là đẩy họ vào thế khó.",
+          "better": "I'll reply to her myself, so you're not stuck in the middle",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "update 😳 while I was reading her old DMs I found another one from Monday: 'also show the balance in VND, not points, customers understand money better'. I said 'sure' 🫠 I thought it was just a label. Jungkook says it changes the points conversion in the backend",
+      "npcLine_vi": "cập nhật 😳 lúc đọc lại tin nhắn cũ mình thấy thêm một cái từ thứ Hai: 'hiển thị số dư bằng tiền VND thay vì điểm nhé, khách hiểu tiền dễ hơn'. mình đã trả lời 'ok' 🫠 mình tưởng chỉ là đổi nhãn. Jungkook nói nó thay đổi cách quy đổi điểm ở backend",
+      "guide_vi": "Twist thật: thay đổi \"nhỏ\" thứ hai đụng tới logic tiền tệ và có thể cả điều khoản sử dụng. Không trách Jimin. Dừng lại, đưa vào change request, ghi vào decision log (nhật ký quyết định).",
+      "choices": [
+        {
+          "text": "thanks for telling me, no blame. let's pause that one: showing money touches the conversion logic and maybe the terms. I'll add both to one change request and our decision log",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Không trách, dừng đúng lúc, nhận ra rủi ro pháp lý và kỹ thuật, và ghi lại quyết định.",
+          "next": "result"
+        },
+        {
+          "text": "good find. nothing ships until Jungkook and Mara's legal team look at it. I'll tell Mara today that 'sure' meant 'we'll check'",
+          "score": 22,
+          "explain_vi": "Giữ chất lượng và minh bạch với khách về một lời hứa vội.",
+          "next": "result"
+        },
+        {
+          "text": "it's already promised, so let's just do it",
+          "score": 8,
+          "explain_vi": "Một chữ \"ok\" trên DM không phải là hợp đồng. Thay đổi cách quy đổi điểm cần được phân tích.",
+          "better": "let's pause that one: it touches the conversion logic. I'll add it to the change request and our decision log",
           "next": "result"
         }
       ]
     },
     {
       "id": "result",
-      "npcLine": "you're a lifesaver 🙏 Mara just replied to your message: 'fair enough. change request sent.' it's one page. it has 3 shades of gold attached",
-      "npcLine_vi": "bạn cứu mình rồi 🙏 Mara vừa trả lời tin của bạn: 'cũng hợp lý. đã gửi yêu cầu thay đổi.' nó dài một trang. có đính kèm 3 sắc độ vàng kim",
+      "npcLine": "you're a lifesaver 🙏 Mara just replied to your message: 'fair enough. change request sent.' it's one page. it has 3 shades of gold attached. and a note: 'VND idea withdrawn, legal said no 😂'",
+      "npcLine_vi": "bạn đúng là cứu tinh 🙏 Mara vừa trả lời tin nhắn của bạn: 'hợp lý. đã gửi change request.' một trang. đính kèm 3 sắc độ vàng. và một ghi chú: 'rút lại ý tưởng VND, pháp chế nói không 😂'",
       "choices": [
         {
           "text": "perfect, that's exactly how it should work. let's review the three golds with Linh tomorrow and decide together. and thanks again for flagging it",
           "score": 25,
-          "explain_vi": "Khẳng định quy trình vừa chạy đúng, hẹn xem xét cùng đúng người, và cảm ơn Jimin lần nữa.",
+          "explain_vi": "Khẳng định quy trình đã hoạt động, hẹn đánh giá cùng designer, và cảm ơn đồng đội.",
           "next": "end"
         },
         {
           "text": "great. could you estimate it properly now, including the contrast check? then I'll add it to Friday's review",
           "score": 22,
-          "explain_vi": "Ước lượng đầy đủ, kể cả phần kiểm tra khả năng tiếp cận. Chuẩn quy trình.",
+          "explain_vi": "Đi tiếp bước kế tiếp của quy trình: ước tính đầy đủ rồi duyệt.",
           "next": "end"
         },
         {
           "text": "ok, now you can do it",
           "score": 8,
-          "explain_vi": "Chưa ai đánh giá, chưa ai duyệt. Yêu cầu thay đổi không có nghĩa là tự động được làm.",
-          "better": "perfect. let's review the three golds with Linh tomorrow and decide together",
+          "explain_vi": "Change request chưa được đánh giá hay duyệt. Gửi xong chưa có nghĩa là làm được.",
+          "better": "let's review the three golds with Linh tomorrow and decide together",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "estimate done: 20 min of work + 2 hours of arguing about gold 😂 Linh has already made a mood board. it's called 'Golden Hour (Pending Approval)'",
-      "npcLine_vi": "ước lượng xong: 20 phút làm + 2 tiếng tranh luận về màu vàng kim 😂 Linh đã làm sẵn một bảng cảm hứng. tên là 'Giờ Vàng (Đang chờ duyệt)'",
+      "npcLine": "estimate done: 20 min of work + 2 hours of arguing about gold 😂 Linh has already made a mood board. it's called 'Golden Hour (Pending Approval)'. I've added it to the decision log. under 'decisions: none yet'",
+      "npcLine_vi": "ước tính xong: 20 phút làm + 2 tiếng cãi nhau về màu vàng 😂 Linh đã làm mood board rồi. tên là 'Giờ vàng (Đang chờ duyệt)'. mình đã thêm vào decision log. ở mục 'quyết định: chưa có'",
       "end": true
     }
   ]

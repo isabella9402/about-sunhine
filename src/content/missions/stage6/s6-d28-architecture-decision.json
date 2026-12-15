@@ -16,160 +16,225 @@
     "architecture-decision-record",
     "pet-project",
     "boring-technology",
-    "two-way-door"
+    "two-way-door",
+    "yak-shaving"
   ],
   "xp": 40,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "so... no CloudSync? 🎉 great, because i have an idea. hear me out: we build our own sync engine. in Rust. with CRDTs. i've been reading about it for 3 weekends 🦀",
-      "npcLine_vi": "vậy là... không dùng CloudSync? 🎉 tuyệt, vì em có một ý tưởng. nghe em nói đã: mình tự xây engine đồng bộ. bằng Rust. dùng CRDT. em đọc về nó suốt 3 cuối tuần rồi 🦀",
-      "guide_vi": "Pet project = dự án \"con cưng\" ai đó rất thích. Boring technology = công nghệ \"nhàm chán\": cũ, ổn định, cả team đã quen. Từ chối ý tưởng của đồng đội: ghi nhận đam mê, nói lý do theo mục tiêu dự án.",
+      "npcLine": "so... no CloudSync? 🎉 great, because i have an idea. hear me out: we build our own sync engine. in Rust. with CRDTs. i've been reading about it for 3 weekends 🦀 i also bought a Rust mug",
+      "npcLine_vi": "vậy là... không dùng CloudSync? 🎉 tuyệt, vì em có ý này. nghe em nói đã: mình tự viết engine đồng bộ. bằng Rust. dùng CRDT. em đọc về nó suốt 3 cuối tuần rồi 🦀 em còn mua cả cốc Rust",
+      "guide_vi": "Pet project = dự án \"con cưng\" mà ai đó rất thích. Boring technology = công nghệ \"nhàm chán\" đã quen, ổn định, ít rủi ro. 💬 \"Yak shaving\" = sa vào chuỗi việc phụ, quên mục tiêu chính. \"Hear me out\" = nghe tôi nói hết đã.",
       "choices": [
         {
-          "text": "love the energy 🦀 but a custom sync engine in Rust is too risky for a ten-week pilot. let's use boring technology we know: Postgres and simple last-write-wins sync",
+          "text": "love the energy 🦀 but a custom engine in Rust for a ten-week pilot is yak shaving. let's use boring technology we know: Postgres and a simple sync table",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Ghi nhận nhiệt huyết, lý do gắn với rủi ro thật của dự án, và đưa phương án thay thế rõ ràng.",
-          "next": "adr"
+          "explain_vi": "Ghi nhận nhiệt huyết, gọi đúng tên rủi ro, và đưa ra hướng an toàn. Không dập tắt Jungkook.",
+          "next": "twist"
         },
         {
           "text": "3 weekends, respect 😄 what problem would it solve that Postgres plus a simple sync table can't?",
           "score": 22,
-          "explain_vi": "Hỏi về vấn đề trước khi bàn về giải pháp. Có khi pet project đang che một vấn đề thật.",
+          "explain_vi": "Hỏi vấn đề thật trước khi bàn giải pháp. Jungkook phải tự nghĩ lại.",
           "next": "problem"
         },
         {
           "text": "sure, sounds fun, go for it",
           "score": 8,
-          "explain_vi": "Đồng ý một dự án Rust tự chế trong một pilot mười tuần. J-Hope sắp nhắn tin cho bạn.",
-          "better": "love the energy, but a custom engine in Rust is too risky for a ten-week pilot. let's use boring technology we know",
+          "explain_vi": "Đồng ý viết lại engine đồng bộ bằng ngôn ngữ mới trong dự án mười tuần. J-Hope sẽ biết. Ngay lập tức.",
+          "better": "love the energy 🦀 but a custom engine in Rust for a ten-week pilot is too risky. let's use boring technology we know",
           "next": "yikes"
         },
         {
           "text": "Rust? we're a Vietnamese company, we only write phở-script",
           "score": 2,
-          "explain_vi": "Jungkook cười. Rồi hỏi phở-script có hỗ trợ CRDT không. Bạn vẫn chưa trả lời. 🍜",
+          "explain_vi": "Jungkook gửi một cái 😐. Rồi một con cua 🦀 buồn bã. Đùa thì vui, nhưng chưa trả lời ý của cậu ấy.",
+          "better": "love the energy 🦀 but a custom engine in Rust for a ten-week pilot is too risky. let's use boring technology we know",
           "retry": true
         }
       ]
     },
     {
       "id": "problem",
-      "npcLine": "hmm. honestly? conflicts. if two managers edit the same order offline, CRDTs merge them automatically ✨ ...but also it's cool. mostly it's cool",
-      "npcLine_vi": "hmm. thật lòng á? xung đột. nếu hai quản lý cùng sửa một đơn hàng khi offline, CRDT tự gộp lại ✨ ...nhưng mà nó cũng ngầu nữa. chủ yếu là vì ngầu",
+      "npcLine": "hmm. honestly? conflicts. if two people edit the same order offline, CRDTs merge them automatically ✨ ...but also it's cool. mostly it's cool. 70% cool, 30% conflicts",
+      "npcLine_vi": "hừm. thật lòng á? xung đột dữ liệu. nếu hai người sửa cùng một đơn khi offline, CRDT tự gộp lại ✨ ...nhưng chủ yếu là vì nó ngầu. 70% ngầu, 30% xung đột",
       "choices": [
         {
-          "text": "honest answer, thanks 😄 for the pilot, conflicts are rare: one manager per branch. so let's start simple with last-write-wins, log every conflict, and revisit if they're common",
+          "text": "honest answer, thanks 😄 for the pilot, it's one manager per branch, so conflicts should be rare. let's start with Postgres and a simple sync table, and log every conflict",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Cảm ơn sự thành thật, dùng dữ liệu thật của pilot để quyết, và để ngỏ đường quay lại.",
-          "next": "adr"
+          "explain_vi": "Cảm ơn sự thật thà, đưa ra lý lẽ dựa trên thực tế người dùng, và đề xuất đo đạc.",
+          "next": "twist"
         },
         {
           "text": "conflicts don't matter",
           "score": 10,
-          "explain_vi": "Có matter, chỉ là hiếm. Hãy nói vì sao chấp nhận được và cách theo dõi.",
-          "better": "for the pilot, conflicts are rare, so let's start with last-write-wins and log every conflict",
-          "next": "adr"
+          "explain_vi": "Xung đột dữ liệu luôn quan trọng. Hãy giải thích vì sao lúc này nó hiếm.",
+          "better": "for the pilot, it's one manager per branch, so conflicts should be rare. let's start simple and log every conflict",
+          "next": "twist"
         }
       ]
     },
     {
       "id": "yikes",
-      "npcLine": "wait, really?? 😳 J-Hope just messaged me: 'did our Tech Lead approve a Rust rewrite in a ten-week project?' he added a skull 💀",
-      "npcLine_vi": "khoan, thật á?? 😳 J-Hope vừa nhắn em: \"Tech Lead của chúng ta vừa duyệt viết lại bằng Rust trong một dự án mười tuần à?\" anh ấy kèm một cái đầu lâu 💀",
+      "npcLine": "wait, really?? 😳 J-Hope just messaged me: 'did our Tech Lead approve a Rust rewrite in a ten-week project?' he added a 💀. then another 💀",
+      "npcLine_vi": "khoan, thật á?? 😳 J-Hope vừa nhắn em: \"Tech Lead của mình duyệt viết lại bằng Rust trong dự án mười tuần à?\" anh ấy thêm một cái 💀. rồi thêm cái nữa",
       "choices": [
         {
-          "text": "you're right to check, i said yes too fast 😅 for a ten-week pilot, let's use boring technology: Postgres and simple sync. let's write it up properly",
+          "text": "J-Hope's right, i said yes too fast 😅 for a ten-week pilot, let's use boring technology: Postgres and a simple sync table",
           "score": 25,
-          "explain_vi": "Thừa nhận nhanh và đổi quyết định trước khi quá muộn. Đổi ý đúng lúc cũng là bản lĩnh.",
-          "next": "adr"
+          "explain_vi": "Nhận sai nhanh, quay lại hướng an toàn. Hai cái đầu lâu biến mất.",
+          "next": "twist"
         },
         {
           "text": "it's fine, Jungkook is fast",
           "score": 10,
-          "explain_vi": "Nhanh không bù được rủi ro của công nghệ mới trong mười tuần.",
-          "better": "i said yes too fast. for a ten-week pilot, let's use boring technology: Postgres and simple sync",
+          "explain_vi": "Nhanh không có nghĩa là không có rủi ro. Công nghệ mới cần thời gian học.",
+          "better": "i said yes too fast 😅 for a ten-week pilot, let's use boring technology: Postgres and a simple sync table",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "ok 😔 fair. BUT. Mara just answered in the client channel: regional managers can ALSO approve orders. so two people, same order, both offline in a warehouse with no 4G. conflicts aren't rare anymore 😬 so... CRDTs? 🦀👀",
+      "npcLine_vi": "ok 😔 công bằng. NHƯNG. Mara vừa trả lời trong kênh với khách: quản lý vùng CŨNG duyệt được đơn. vậy là hai người, cùng một đơn, cả hai đều offline trong kho không có 4G. xung đột không còn hiếm nữa 😬 vậy thì... CRDT nhé? 🦀👀",
+      "guide_vi": "Twist thật: khách bổ sung một thông tin làm thay đổi giả định kỹ thuật. Đừng cứng đầu giữ giải pháp cũ, nhưng cũng đừng nhảy sang giải pháp phức tạp nhất. Với thao tác \"duyệt\" (có/không), server quyết định thường đơn giản và đúng hơn \"gộp tự động\".",
+      "choices": [
+        {
+          "text": "good catch, that changes things. but an approval is yes or no, not a text to merge. so the server decides: first approval wins, the second person sees 'already approved by Minh'. still boring tech",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Chấp nhận thông tin mới, phân tích đúng bản chất bài toán, giữ giải pháp đơn giản. Rất Tech Lead.",
+          "next": "adr"
+        },
+        {
+          "text": "hmm, fair. before we decide: what should happen when two people approve the same order? let's ask Mara, it's a business rule, not a tech one",
+          "score": 22,
+          "explain_vi": "Nhận ra đây là quy tắc nghiệp vụ, hỏi đúng người quyết. Chín chắn.",
+          "next": "rule"
+        },
+        {
+          "text": "ok fine, CRDTs then 🦀",
+          "score": 8,
+          "explain_vi": "Nhảy sang giải pháp phức tạp nhất chỉ vì giả định thay đổi. Hãy xem bản chất của thao tác duyệt.",
+          "better": "good catch. but an approval is yes or no, not a text to merge. so the server decides: first approval wins",
+          "next": "adr"
+        },
+        {
+          "text": "tell Mara to remove regional managers",
+          "score": 2,
+          "explain_vi": "Bạn vừa đề nghị khách thay đổi sơ đồ tổ chức để vừa với code. Mara sẽ không vui. 🙃",
+          "better": "good catch. but an approval is yes or no. so the server decides: first approval wins, the second person sees 'already approved'",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "npcLine": "asked 📨 Mara: 'first one wins, obviously. the second person just needs to know it's done.' she added: 'please don't make my managers read a merge conflict' 😂",
+      "npcLine_vi": "hỏi rồi 📨 Mara: \"người đầu tiên thắng, hiển nhiên rồi. người thứ hai chỉ cần biết là đã duyệt xong.\" chị ấy thêm: \"làm ơn đừng bắt quản lý của tôi đọc merge conflict\" 😂",
+      "choices": [
+        {
+          "text": "then no CRDTs needed: the server decides, first approval wins, and the second person sees 'already approved by Minh'. boring, simple, and Mara-approved",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "client": 1
+          },
+          "explain_vi": "Biến quy tắc nghiệp vụ thành thiết kế đơn giản. Có cả xác nhận của khách.",
+          "next": "adr"
+        },
+        {
+          "text": "ok, we'll figure out the details later",
+          "score": 10,
+          "explain_vi": "Đã có quy tắc rõ ràng, hãy chốt thiết kế luôn.",
+          "better": "then the server decides: first approval wins, and the second person sees 'already approved'",
           "next": "adr"
         }
       ]
     },
     {
       "id": "adr",
-      "npcLine": "ok 😔 fair. J-Hope wants an ADR for this. architecture decision record. can you write the summary here? context, decision, consequences. i'll paste it into the wiki",
-      "npcLine_vi": "ok 😔 hợp lý. J-Hope muốn có ADR cho chuyện này. bản ghi quyết định kiến trúc. sếp viết tóm tắt ở đây được không? bối cảnh, quyết định, hệ quả. em sẽ dán lên wiki",
-      "guide_vi": "Architecture decision record (ADR) = bản ghi quyết định kiến trúc: Context (bối cảnh) → Decision (quyết định) → Consequences (hệ quả, kể cả mặt xấu). ADR tốt thành thật về cái giá phải trả.",
+      "npcLine": "ok 😔 boring wins. J-Hope wants an ADR. architecture decision record. can you write the summary here? context, decision, consequences. i'll paste it into the wiki as ADR-007. 007 because it sounds cool",
+      "npcLine_vi": "ok 😔 nhàm chán thắng. J-Hope muốn một ADR. bản ghi quyết định kiến trúc. viết tóm tắt ở đây giúp em nhé? bối cảnh, quyết định, hệ quả. em sẽ dán lên wiki thành ADR-007. 007 vì nghe ngầu",
+      "guide_vi": "ADR (Architecture Decision Record) = bản ghi quyết định kiến trúc: Context (bối cảnh), Decision (quyết định), Consequences (hệ quả, kể cả mặt trái). Một ADR tốt phải trung thực về cái giá phải trả.",
       "choices": [
         {
-          "text": "context: offline approvals, 40 branches, ten weeks. decision: Postgres plus last-write-wins sync, no vendor, no custom engine. consequences: familiar and fast, but rare conflicts may overwrite an edit",
+          "text": "context: offline approvals, 40 branches, ten weeks. decision: Postgres, server decides, first approval wins. no vendor, no custom engine. consequences: simple and familiar, but offline approvers may get 'already approved'",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Đủ ba phần, ngắn gọn, và thành thật về nhược điểm. Một ADR mà sáu tháng sau ai đọc cũng hiểu.",
+          "explain_vi": "Đủ ba phần, trung thực về mặt trái. Sáu tháng sau ai đọc cũng hiểu vì sao.",
           "next": "door"
         },
         {
           "text": "context and decision are easy. for consequences, can you list what we lose without CRDTs? you know them better than me, and i want the ADR to be honest",
           "score": 22,
-          "explain_vi": "Mời người hiểu rõ nhất viết phần hệ quả: vừa chính xác, vừa giúp Jungkook thấy ý tưởng của mình được tôn trọng.",
+          "explain_vi": "Mời chuyên gia viết phần mình rành nhất. Vừa trung thực vừa gắn kết.",
           "next": "door"
         },
         {
           "text": "decision: no Rust. the end",
           "score": 8,
-          "explain_vi": "Thiếu bối cảnh và hệ quả. Sáu tháng sau không ai hiểu vì sao.",
-          "better": "context: offline approvals, 40 branches, ten weeks. decision: Postgres plus last-write-wins sync, no vendor, no custom engine. consequences: familiar and fast, but rare conflicts may overwrite an edit",
+          "explain_vi": "Không có bối cảnh, không có hệ quả. Sáu tháng nữa không ai hiểu vì sao.",
+          "better": "context: offline approvals, 40 branches, ten weeks. decision: Postgres, server decides, first approval wins. no vendor, no custom engine. consequences: simple and familiar, but offline approvers may get 'already approved'",
           "next": "door"
         },
         {
           "text": "decision: Jungkook is banned from weekends",
           "score": 2,
-          "explain_vi": "Jungkook đã chụp màn hình gửi cho Jin. Jin gửi lại một 😐.",
+          "explain_vi": "Jin (HR) đã thấy tin này. Jin không thích đùa về luật lao động. 😅",
+          "better": "context: offline approvals, 40 branches, ten weeks. decision: Postgres, server decides, first approval wins. no vendor, no custom engine. consequences: simple and familiar, but offline approvers may get 'already approved'",
           "retry": true
         }
       ]
     },
     {
       "id": "door",
-      "npcLine": "pasted 📝 last thing: Jungkook is still a bit sad. he asks 'is this forever? 🥺'",
-      "npcLine_vi": "dán rồi 📝 chuyện cuối: Jungkook vẫn hơi buồn. cậu ấy hỏi \"vậy là mãi mãi luôn ạ? 🥺\"",
-      "guide_vi": "Two-way door = \"cửa hai chiều\": quyết định có thể đảo ngược. Cho đồng đội một con đường: điều kiện để xem xét lại, hoặc nơi để chia sẻ nghiên cứu.",
+      "npcLine": "pasted 📝 last thing: Jungkook is still a bit sad. he asks 'is this forever? 🥺' the Rust mug is on his desk. facing you",
+      "npcLine_vi": "dán rồi 📝 còn một việc: Jungkook vẫn hơi buồn. cậu ấy hỏi \"vậy là mãi mãi à? 🥺\" cái cốc Rust đang để trên bàn. quay về phía bạn",
+      "guide_vi": "Two-way door = quyết định có thể quay lại được, nên không cần quá lâu để quyết. Nói rõ điều kiện xem xét lại giúp người bị từ chối không thấy ý tưởng bị chôn vùi.",
       "choices": [
         {
-          "text": "not forever. it's a two-way door: if conflicts go above 1% after the pilot, we revisit, and your sync research goes straight into that ADR. want to do a tech talk on it?",
+          "text": "not forever. it's a two-way door: if conflicts go above 1% in the pilot, we revisit, and your research goes straight into that ADR. want to do a tech talk on CRDTs?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Điều kiện xem lại rõ ràng, và biến ba cuối tuần nghiên cứu thành một buổi chia sẻ. Jungkook hết buồn.",
+          "explain_vi": "Có điều kiện xem xét lại rõ ràng, và biến 3 cuối tuần của Jungkook thành cơ hội tỏa sáng.",
           "next": "end"
         },
         {
           "text": "yes, forever. sorry",
           "score": 10,
-          "explain_vi": "Không cần thiết đóng cửa mãi mãi. Hãy nói khi nào sẽ xem lại.",
-          "better": "not forever. it's a two-way door: if conflicts go above 1%, we revisit",
+          "explain_vi": "Thật thà nhưng không đúng: quyết định kiến trúc nên có điều kiện xem xét lại.",
+          "better": "not forever. it's a two-way door: if conflicts go above 1% in the pilot, we revisit",
           "next": "end"
         },
         {
           "text": "only until you forget about it 🙂",
           "score": 2,
-          "explain_vi": "Jungkook không bao giờ quên. Cậu ấy sẽ hỏi lại mỗi thứ Hai. 🦀",
+          "explain_vi": "Jungkook không bao giờ quên. Cậu ấy có cả cái cốc. 🦀",
+          "better": "not forever. it's a two-way door: if conflicts go above 1% in the pilot, we revisit",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "a tech talk?? 🦀✨ ok i'm not sad anymore. i'm making slides. 40 slides. ADR-007 is in the wiki. J-Hope replaced his 💀 with a 🏆",
-      "npcLine_vi": "một buổi tech talk?? 🦀✨ ok em hết buồn rồi. em đang làm slide. 40 slide. ADR-007 đã lên wiki. J-Hope đổi 💀 thành 🏆",
+      "npcLine": "a tech talk?? 🦀✨ ok i'm not sad anymore. i'm making slides. 40 slides. ADR-007 is in the wiki. J-Hope replaced his 💀💀 with a 🏆. Hana asked what 'boring technology' means. i said 'the stuff that lets us sleep'",
+      "npcLine_vi": "một buổi tech talk?? 🦀✨ ok em hết buồn rồi. em đang làm slide. 40 slide. ADR-007 đã lên wiki. J-Hope đổi 💀💀 thành 🏆. Hana hỏi \"boring technology\" là gì. em bảo \"là thứ giúp mình được ngủ\"",
       "end": true
     }
   ]

@@ -7,7 +7,7 @@
   "channel": "email",
   "subject": "Quick one: Monday all-hands",
   "title": "Present at the client's all-hands",
-  "title_vi": "Trình bày ở buổi họp toàn công ty của khách hàng",
+  "title_vi": "Thuyết trình ở buổi họp toàn công ty của khách",
   "npc": "mara",
   "location": "meeting_room",
   "requires": [
@@ -22,91 +22,97 @@
     {
       "id": "start",
       "npcLine": "Hi,\nQuick one: our CEO would like you to demo Scheduled Reports at our all-hands on Monday. Five minutes. About 200 people. No pressure!\nCould you do it?\nCheers,\nMara",
-      "npcLine_vi": "Chào bạn,\nHỏi nhanh: CEO bên tôi muốn bạn demo Scheduled Reports ở buổi họp toàn công ty vào thứ Hai. Năm phút. Khoảng 200 người. Không áp lực đâu!\nBạn làm được không?\nThân,\nMara",
-      "guide_vi": "Rehearsal = buổi diễn tập trước khi trình bày thật. All-hands = buổi họp toàn công ty.",
+      "npcLine_vi": "Chào bạn,\nHỏi nhanh: CEO của chúng tôi muốn bạn demo Scheduled Reports trong buổi họp toàn công ty vào thứ Hai. Năm phút. Khoảng 200 người. Không áp lực đâu!\nBạn làm được không?\nThân,\nMara",
+      "guide_vi": "Nhận lời một cách chuyên nghiệp: đề nghị tập dượt (rehearsal) và hỏi về khán giả.",
       "choices": [
         {
-          "text": "Hi Mara,\nThanks, I'd be happy to! Could we do a short rehearsal this afternoon? I'd like to check the screen sharing and the timing first.\nBest regards",
+          "text": "Hi Mara,\nI'd be happy to! Could we do a short rehearsal before Monday? And who will be in the audience?\nBest regards",
           "score": 25,
           "rep": {
             "client": 1
           },
-          "explain_vi": "Nhận lời vui vẻ và đề nghị diễn tập (rehearsal) để kiểm tra kỹ thuật và thời gian. Người trình bày chuyên nghiệp luôn làm vậy.",
-          "next": "dryrun"
+          "explain_vi": "Nhận lời, đề nghị tập dượt, và hỏi khán giả. Ba bước của một buổi demo thành công.",
+          "next": "rehearsal"
         },
         {
-          "text": "Hi Mara,\nSure! A few questions first: who is the audience, and what do they care about most? I'll keep the demo focused on that.\nBest regards",
+          "text": "Hi Mara,\nYes, with pleasure. Who's in the audience, mostly?\nBest regards",
           "score": 22,
-          "explain_vi": "Hỏi về khán giả trước khi chuẩn bị. Một cách rất đúng để bắt đầu một bài trình bày.",
+          "explain_vi": "Nhận lời và hỏi đúng câu quan trọng nhất.",
           "next": "audience"
         },
         {
-          "text": "Hi Mara,\nOK, I'll just show the app.\nBest regards",
-          "score": 8,
-          "explain_vi": "Nhận lời nhưng chưa chuẩn bị gì. 200 người đáng được nhiều hơn thế.",
-          "better": "Hi Mara,\nI'd be happy to! Could we do a short rehearsal this afternoon?\nBest regards",
-          "next": "dryrun"
-        },
-        {
-          "text": "Hi Mara,\n200 people? I think I'll be sick that day.\nBest regards",
+          "text": "Hi Mara,\n200 people? No way.\nBest regards",
           "score": 2,
-          "explain_vi": "Mara cười. Rồi Mara nhận ra bạn không đùa.",
+          "explain_vi": "Khách hàng mời bạn lên sân khấu. Đây là cơ hội, không phải hình phạt. 😅",
+          "better": "Hi Mara,\nI'd be happy to! Could we do a short rehearsal before Monday?\nBest regards",
           "retry": true
         }
       ]
     },
     {
-      "id": "dryrun",
+      "id": "rehearsal",
       "npcLine": "Hi,\nRehearsal today at 3, booked. Our CEO will join for one minute. He always joins for one minute, then stays for an hour.\nOne thing: most of the audience are sales people, not developers.\nMara",
-      "npcLine_vi": "Chào bạn,\nĐã đặt buổi diễn tập lúc 3 giờ chiều nay. CEO bên tôi sẽ vào một phút. Anh ấy lúc nào cũng vào một phút, rồi ngồi luôn một tiếng.\nMột điều nữa: phần lớn khán giả là dân sales, không phải developer.\nMara",
-      "guide_vi": "Trình bày cho người không làm kỹ thuật: bỏ thuật ngữ, kể một câu chuyện ngắn về lợi ích cho người dùng.",
+      "npcLine_vi": "Chào bạn,\nĐã đặt buổi tập dượt lúc 3 giờ chiều nay. CEO của chúng tôi sẽ tham gia một phút. Ông ấy luôn nói tham gia một phút, rồi ở lại cả tiếng.\nMột điều: phần lớn khán giả là nhân viên bán hàng, không phải lập trình viên.\nMara",
+      "guide_vi": "Thuyết trình cho người không chuyên kỹ thuật: nói về lợi ích (tiết kiệm thời gian), không nói về code. Luôn có phương án dự phòng cho demo trực tiếp. 💬 \"jargon\" = thuật ngữ chuyên ngành khó hiểu.",
       "choices": [
         {
-          "text": "Hi Mara,\nGreat, then I'll skip the technical details. I'll show one story: a manager schedules a weekly report in 30 seconds, and it arrives on Monday at 8. No code, no jargon.\nBest regards",
+          "text": "Hi Mara,\nThen I'll keep it simple: no code, no jargon. I'll show a manager scheduling a report in 30 seconds, then the email arriving. Live, with a recorded video as a backup.\nBest regards",
           "score": 25,
           "rep": {
-            "client": 2
+            "client": 1
           },
-          "explain_vi": "Hiểu khán giả và kể một câu chuyện ngắn từ góc nhìn người dùng. Demo cho người không làm kỹ thuật nên như vậy.",
+          "explain_vi": "Đúng khán giả, kể chuyện bằng lợi ích, và có video dự phòng nếu demo trực tiếp gặp sự cố.",
           "next": "end"
         },
         {
-          "text": "Hi Mara,\nI'll explain the database index first. It's the best part.\nBest regards",
-          "score": 10,
-          "explain_vi": "Với dân sales, index là phần chán nhất. Hãy cho họ thấy lợi ích, không phải kỹ thuật.",
-          "better": "Hi Mara,\nI'll skip the technical details and show how a manager schedules a report in 30 seconds.\nBest regards",
+          "text": "Hi Mara,\nGot it. I'll focus on the time it saves and skip the technical details.\nBest regards",
+          "score": 22,
+          "explain_vi": "Hiểu khán giả. Tốt.",
           "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nGreat! I'll explain our database architecture. It's really interesting.\nBest regards",
+          "score": 3,
+          "explain_vi": "Với 150 người bán hàng lúc 9 giờ sáng thứ Hai? Họ sẽ ngủ. Cả CEO. 😴",
+          "better": "Hi Mara,\nThen I'll keep it simple: no code, no jargon. I'll show a manager scheduling a report in 30 seconds.\nBest regards",
+          "retry": true
         }
       ]
     },
     {
       "id": "audience",
       "npcLine": "Hi,\nMostly sales people, about 150. They care about one thing: \"Will this save me time on Monday mornings?\" Our CEO cares about one thing too: \"Does it work?\"\nMara",
-      "npcLine_vi": "Chào bạn,\nChủ yếu là dân sales, khoảng 150 người. Họ quan tâm một điều: \"Cái này có giúp tôi tiết kiệm thời gian sáng thứ Hai không?\" CEO bên tôi cũng quan tâm một điều: \"Nó có chạy không?\"\nMara",
-      "guide_vi": "Trình bày cho người không làm kỹ thuật: bỏ thuật ngữ, kể một câu chuyện ngắn về lợi ích cho người dùng.",
+      "npcLine_vi": "Chào bạn,\nChủ yếu là nhân viên bán hàng, khoảng 150 người. Họ chỉ quan tâm một điều: \"Cái này có giúp tôi tiết kiệm thời gian vào sáng thứ Hai không?\" CEO của chúng tôi cũng chỉ quan tâm một điều: \"Nó có chạy không?\"\nMara",
+      "guide_vi": "Thuyết trình cho người không chuyên kỹ thuật: nói về lợi ích (tiết kiệm thời gian), không nói về code. Luôn có phương án dự phòng cho demo trực tiếp. 💬 \"jargon\" = thuật ngữ chuyên ngành khó hiểu.",
       "choices": [
         {
-          "text": "Hi Mara,\nGreat, then I'll skip the technical details. I'll show one story: a manager schedules a weekly report in 30 seconds, and it arrives on Monday at 8. No code, no jargon.\nBest regards",
+          "text": "Hi Mara,\nThen I'll keep it simple: no code, no jargon. I'll show a manager scheduling a report in 30 seconds, then the email arriving. Live, with a recorded video as a backup.\nBest regards",
           "score": 25,
           "rep": {
-            "client": 2
+            "client": 1
           },
-          "explain_vi": "Hiểu khán giả và kể một câu chuyện ngắn từ góc nhìn người dùng. Demo cho người không làm kỹ thuật nên như vậy.",
+          "explain_vi": "Đúng khán giả, kể chuyện bằng lợi ích, và có video dự phòng nếu demo trực tiếp gặp sự cố.",
           "next": "end"
         },
         {
-          "text": "Hi Mara,\nI'll explain the database index first. It's the best part.\nBest regards",
-          "score": 10,
-          "explain_vi": "Với dân sales, index là phần chán nhất. Hãy cho họ thấy lợi ích, không phải kỹ thuật.",
-          "better": "Hi Mara,\nI'll skip the technical details and show how a manager schedules a report in 30 seconds.\nBest regards",
+          "text": "Hi Mara,\nGot it. I'll focus on the time it saves and skip the technical details.\nBest regards",
+          "score": 22,
+          "explain_vi": "Hiểu khán giả. Tốt.",
           "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nGreat! I'll explain our database architecture. It's really interesting.\nBest regards",
+          "score": 3,
+          "explain_vi": "Với 150 người bán hàng lúc 9 giờ sáng thứ Hai? Họ sẽ ngủ. Cả CEO. 😴",
+          "better": "Hi Mara,\nThen I'll keep it simple: no code, no jargon. I'll show a manager scheduling a report in 30 seconds.\nBest regards",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hi,\nNo code, no jargon? You're my favourite developer. Don't tell the others. See you at 3.\nCheers,\nMara",
-      "npcLine_vi": "Chào bạn,\nKhông code, không thuật ngữ? Bạn là developer yêu thích của tôi. Đừng nói với những người khác nhé. Hẹn gặp lúc 3 giờ.\nThân,\nMara",
+      "npcLine": "Hi,\nNo code, no jargon, and a backup video? You're my favourite developer. Don't tell the others. See you at 3.\nCheers,\nMara\nP.S. Our CEO asked if the demo can be in dark mode. I said \"next sprint\". I'm learning.",
+      "npcLine_vi": "Chào bạn,\nKhông code, không thuật ngữ, còn có video dự phòng? Bạn là lập trình viên tôi quý nhất. Đừng nói với người khác. Hẹn gặp lúc 3 giờ.\nThân,\nMara\nT.B. CEO của chúng tôi hỏi demo có thể dùng chế độ tối không. Tôi nói \"sprint sau\". Tôi đang học đấy.",
       "end": true
     }
   ]

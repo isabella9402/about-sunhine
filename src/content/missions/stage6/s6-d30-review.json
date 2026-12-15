@@ -15,72 +15,111 @@
     "step-up",
     "accountability",
     "in-hindsight",
-    "growth-mindset"
+    "growth-mindset",
+    "360-feedback"
   ],
   "xp": 70,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Welcome to your Tech Lead review! 🌟 I've watched the all-hands video four times. Twice for the content, twice for my hair in the background. First question: what are you proudest of this stage?",
-      "npcLine_vi": "Chào mừng đến buổi đánh giá Tech Lead! 🌟 Tôi đã xem video buổi họp toàn công ty bốn lần. Hai lần vì nội dung, hai lần vì mái tóc của tôi ở phía sau. Câu đầu tiên: ở giai đoạn này, bạn tự hào nhất về điều gì?",
-      "guide_vi": "Step up = đứng ra, nhận trách nhiệm lớn hơn. Kể thành tích bằng việc cụ thể, và nhấn mạnh tác động lên team, không chỉ lên bản thân.",
+      "npcLine": "Welcome to your Tech Lead review! 🌟 I've watched the all-hands video four times. Twice for the airplane-mode moment, twice for my hair in the background. First question: what are you proudest of this stage?",
+      "npcLine_vi": "Chào mừng đến buổi đánh giá Tech Lead! 🌟 Tôi đã xem video all-hands bốn lần. Hai lần vì khoảnh khắc chế độ máy bay, hai lần vì mái tóc của tôi ở phía sau. Câu hỏi đầu tiên: trong giai đoạn này, điều bạn tự hào nhất là gì?",
+      "guide_vi": "Buổi đánh giá: nói về thành quả bằng \"we\" (team), có ví dụ cụ thể. Step up = đứng ra nhận trách nhiệm lớn hơn.",
       "choices": [
         {
-          "text": "I'm proudest of how the team stepped up. We kicked off a new project, rescued a sprint, fixed the on-call rotation, and still shipped on time. Nobody lost a weekend.",
+          "text": "I'm proudest of how the team stepped up. We kicked off a new project, rescued a sprint, fixed the on-call rotation, and delivered the demo. Nobody lost a weekend.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Thành tích cụ thể, đủ các mặt (dự án, kế hoạch, con người), và đặt team lên trước. Jin ghi chú bằng bút mực vàng.",
-          "next": "mistake"
+          "explain_vi": "Thành quả của team, ví dụ cụ thể, và một chi tiết về con người. Jin gật đầu, tóc không lay động.",
+          "next": "feedback"
         },
         {
           "text": "Honestly? The meeting with Bank and Mara. I gave them bad news with options, and Bank slid the cookie jar towards me. I don't think that's ever happened.",
           "score": 22,
-          "explain_vi": "Một câu chuyện cụ thể, đáng nhớ, có kết quả rõ ràng. Jin xác nhận: chưa từng xảy ra.",
-          "next": "mistake"
+          "explain_vi": "Một khoảnh khắc cụ thể, đáng nhớ, và thật. Jin cười to.",
+          "next": "feedback"
         },
         {
           "text": "Me, mostly. I basically did everything myself.",
           "score": 8,
-          "explain_vi": "Tech Lead làm tất cả một mình là Tech Lead chưa biết dẫn dắt. Hãy nói về team.",
-          "better": "I'm proudest of how the team stepped up. We rescued a sprint and still shipped on time.",
-          "next": "mistake"
+          "explain_vi": "Tech Lead mà \"tự làm hết\" là dấu hiệu chưa biết giao việc. Nói về team.",
+          "better": "I'm proudest of how the team stepped up. We kicked off a new project, rescued a sprint, and delivered the demo.",
+          "next": "feedback"
         },
         {
           "text": "My hair in the all-hands video. Better than yours, I think.",
           "score": 2,
-          "explain_vi": "Jin là \"Worldwide Handsome\". Bạn vừa thách đấu sai người, sai buổi. 💇",
+          "explain_vi": "Jin im lặng ba giây. Đây là chủ đề duy nhất anh ấy không đùa. 💇",
+          "better": "I'm proudest of how the team stepped up. We kicked off a new project, rescued a sprint, and delivered the demo.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "npcLine": "Lovely. Now, your 360-degree feedback. 📋 Jungkook: 'Said no to my Rust idea so kindly that I said thank you.' Hana: 'Answered question twelve.' Daniel: 'Covered my on-call. Also covers too much themself.' Hmm. That last one is a growth area. Your thoughts?",
+      "npcLine_vi": "Tuyệt. Giờ đến kết quả đánh giá 360 độ. 📋 Jungkook: \"Từ chối ý tưởng Rust của em nhẹ nhàng đến mức em còn cảm ơn.\" Hana: \"Đã trả lời câu hỏi thứ mười hai.\" Daniel: \"Trực thay ca cho mình. Nhưng cũng tự ôm quá nhiều.\" Hừm. Câu cuối là điểm cần cải thiện. Bạn nghĩ sao?",
+      "guide_vi": "360-degree feedback = góp ý từ mọi phía (sếp, đồng nghiệp, cấp dưới). Nhận góp ý tiêu cực: cảm ơn, đồng ý phần đúng, đưa ra hành động cụ thể. Growth mindset = tư duy phát triển: xem góp ý là cơ hội học.",
+      "choices": [
+        {
+          "text": "Daniel's right. I covered on-call myself instead of fixing the rotation first. Next quarter, I'll delegate more, and protect my own time like I protect the team's.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nhận góp ý không phòng thủ, chỉ ra hành vi cụ thể và cách sửa. Tư duy phát triển thật sự.",
+          "next": "mistake"
+        },
+        {
+          "text": "Thanks for sharing it. Could I ask Daniel for one example? I'd like to understand what 'too much' looks like from his side.",
+          "score": 22,
+          "explain_vi": "Tò mò thay vì phòng thủ. Hỏi ví dụ cụ thể là cách học nhanh nhất.",
+          "next": "mistake"
+        },
+        {
+          "text": "That's not fair. Someone had to do it.",
+          "score": 8,
+          "explain_vi": "Phản ứng phòng thủ. Có thể đúng là phải có người làm, nhưng không nhất thiết luôn là bạn.",
+          "better": "Daniel's right. I covered on-call myself instead of fixing the rotation first. Next quarter, I'll delegate more.",
+          "next": "mistake"
+        },
+        {
+          "text": "Who wrote that? It was anonymous, right? It was Daniel.",
+          "score": 2,
+          "explain_vi": "Jin che tên lại. Rất chậm. Đó chính là Daniel, và giờ ai cũng biết bạn biết. 🙈",
+          "better": "Daniel's right. I covered on-call myself instead of fixing the rotation first. Next quarter, I'll delegate more.",
           "retry": true
         }
       ]
     },
     {
       "id": "mistake",
-      "npcLine": "Lovely. Now, a Project Manager owns outcomes, not just tasks. Tell me about a mistake you made this stage. Be honest. I once sent a salary spreadsheet to the whole company. We don't talk about it.",
-      "npcLine_vi": "Tuyệt. Giờ thì, một Project Manager chịu trách nhiệm về kết quả, không chỉ đầu việc. Kể tôi nghe một sai lầm của bạn trong giai đoạn này. Thật lòng nhé. Tôi từng gửi bảng lương cho cả công ty. Chúng ta không nhắc chuyện đó.",
-      "guide_vi": "Accountability = tinh thần chịu trách nhiệm. In hindsight = nhìn lại thì, khi đã biết kết quả. Nhận lỗi rõ ràng, không đổ lỗi, và nêu thay đổi cụ thể.",
+      "npcLine": "That's a growth mindset. Now, a Project Manager owns outcomes, not just tasks. Tell me about one mistake you made this stage. Be honest. I once sent a salary spreadsheet to the whole company. We don't talk about it. We especially don't talk about row 14.",
+      "npcLine_vi": "Đó là tư duy phát triển. Giờ, Project Manager chịu trách nhiệm cho kết quả, không chỉ cho đầu việc. Kể tôi nghe một sai lầm bạn mắc phải trong giai đoạn này. Thành thật nhé. Tôi từng gửi bảng lương cho toàn công ty. Chúng ta không nói về chuyện đó. Nhất là không nói về dòng 14.",
+      "guide_vi": "In hindsight = nhìn lại. Accountability = tinh thần chịu trách nhiệm. Kể sai lầm: chuyện gì, do mình, đã sửa thế nào. Không đổ lỗi cho hoàn cảnh.",
       "choices": [
         {
-          "text": "In hindsight, I raised the sprint risk too late. The burndown was flat on day five, and I told Bank on day eight. That's on me. Now he gets a risk update every Wednesday.",
+          "text": "In hindsight, I raised the sprint risk too late. The burndown was flat on day five, and I told Bank on day seven. That's on me. Now he gets a risk update every Wednesday.",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Nhận lỗi bằng dữ kiện cụ thể, câu \"That's on me\" rất mạnh, và có thay đổi đang được áp dụng. Đó là accountability thật.",
+          "explain_vi": "Sai lầm thật, nhận về mình, và có thói quen mới cụ thể. Đúng tinh thần chịu trách nhiệm.",
           "next": "pm"
         },
         {
-          "text": "I almost let Daniel stay on call alone for a fourth week. I didn't notice until he told me. Now I check in with each person every week.",
+          "text": "I forgot Tết in my first roadmap. Bank caught it with a red pen. Now every plan I make starts with the holiday calendar.",
           "score": 22,
-          "explain_vi": "Một sai lầm về con người, thừa nhận thật lòng, và có thói quen mới. Rất trưởng thành.",
+          "explain_vi": "Một lỗi thật, hơi buồn cười, và có bài học rõ ràng. Rất người.",
           "next": "pm"
         },
         {
-          "text": "The sandbox provider made a lot of mistakes. And the projector.",
+          "text": "Mara's sandbox made a lot of mistakes. And the projector.",
           "score": 8,
-          "explain_vi": "Đổ lỗi cho nhà cung cấp và cái máy chiếu. Jin muốn nghe về sai lầm của chính bạn.",
+          "explain_vi": "Sandbox và máy chiếu không có mặt trong buổi đánh giá. Bạn thì có.",
           "better": "In hindsight, I raised the sprint risk too late. That's on me. Now Bank gets a risk update every Wednesday.",
           "next": "pm"
         }
@@ -88,8 +127,9 @@
     },
     {
       "id": "pm",
-      "npcLine": "That's real accountability. Now, the big news: Bank wants to promote you to Project Manager. Timelines, budgets, three teams, and much less code. Maybe no code. How do you feel about that?",
-      "npcLine_vi": "Đó mới là tinh thần chịu trách nhiệm thật sự. Giờ là tin lớn: Bank muốn thăng chức bạn lên Project Manager. Tiến độ, ngân sách, ba team, và ít code hơn nhiều. Có thể không code nữa. Bạn cảm thấy thế nào?",
+      "npcLine": "That's real accountability. Now, the big news: Bank wants to promote you to Project Manager. Timelines, budgets, three teams, and much less code. Maybe no code. Jungkook has already offered to 'keep your IDE warm'. How do you feel?",
+      "npcLine_vi": "Đó là tinh thần chịu trách nhiệm thật sự. Giờ, tin lớn: Bank muốn thăng chức bạn lên Project Manager. Tiến độ, ngân sách, ba team, và ít code hơn nhiều. Có khi không code nữa. Jungkook đã xung phong \"giữ ấm IDE cho bạn\". Bạn cảm thấy thế nào?",
+      "guide_vi": "Trả lời đề nghị thăng chức: thành thật về cảm xúc (cả hào hứng lẫn lo lắng), và cho thấy bạn hiểu vai trò mới khác gì.",
       "choices": [
         {
           "text": "Excited, and a little nervous. I'll miss the code. But helping three teams succeed is a bigger impact than one more pull request. I'm ready to step up.",
@@ -97,19 +137,19 @@
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Thật lòng về cảm xúc, hiểu rõ vai trò mới, và sẵn sàng. Jin đặt bút xuống và mỉm cười.",
+          "explain_vi": "Thành thật về cảm xúc, hiểu rõ giá trị của vai trò mới. Câu trả lời của một PM.",
           "next": "budget"
         },
         {
           "text": "Honestly, I'd like to ask first: what does success look like in the first three months? Then I can tell you if I'm ready.",
           "score": 22,
-          "explain_vi": "Hỏi tiêu chí thành công trước khi nhận việc. Đúng tư duy của một Project Manager.",
+          "explain_vi": "Hỏi tiêu chí thành công trước khi nhận. Tư duy PM ngay từ câu đầu.",
           "next": "success"
         },
         {
           "text": "Less code? Then no thanks. Code is my life.",
           "score": 8,
-          "explain_vi": "Thật lòng, nhưng từ chối ngay mà không hỏi gì thêm. Ít nhất hãy tìm hiểu vai trò mới.",
+          "explain_vi": "Thật lòng thì tốt, nhưng bạn đã làm Tech Lead cả giai đoạn: phần lớn thời gian là con người, không phải code.",
           "better": "Excited, and a little nervous. I'll miss the code, but helping three teams succeed is a bigger impact.",
           "next": "budget"
         }
@@ -117,19 +157,22 @@
     },
     {
       "id": "success",
-      "npcLine": "Great question. Jin checks his notes. \"Three things: every team has a realistic plan, Mara stays happy, and Bank hears about problems before Copter does.\" That last one is very hard.",
-      "npcLine_vi": "Câu hỏi hay. Jin xem ghi chú. \"Ba điều: team nào cũng có kế hoạch thực tế, Mara luôn hài lòng, và Bank biết về vấn đề trước cả Copter.\" Điều cuối cùng rất khó.",
+      "npcLine": "Great question. Jin checks his notes. 'Three things: every team has a realistic plan, Mara stays happy, and Bank hears about problems before Copter does.' That last one is very hard. Nobody has ever done it.",
+      "npcLine_vi": "Câu hỏi hay. Jin xem lại ghi chú. \"Ba điều: mọi team có kế hoạch thực tế, Mara luôn hài lòng, và Bank nghe về vấn đề trước khi Copter kịp biết.\" Điều cuối rất khó. Chưa ai từng làm được.",
       "choices": [
         {
-          "text": "That's clear, thank you. I'm excited, and ready to step up. And I'll try to beat Copter. Nobody has done that yet.",
+          "text": "That's clear, thank you. I'm excited, and ready to step up. And I'll try to beat Copter. Somebody has to be first.",
           "score": 25,
-          "explain_vi": "Nhận vai trò với mục tiêu rõ ràng, kèm một câu đùa nhẹ. Jin bật cười.",
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nhận lời với tự tin và một chút hài hước. Jin ghi \"có chí khí\".",
           "next": "budget"
         },
         {
           "text": "Okay. That sounds like a lot.",
           "score": 10,
-          "explain_vi": "Thật lòng, nhưng chưa nói mình có sẵn sàng hay không.",
+          "explain_vi": "Đúng là nhiều, nhưng câu này nghe như đang lùi lại. Hãy cho thấy bạn sẵn sàng.",
           "better": "That's clear, thank you. I'm excited, and ready to step up.",
           "next": "budget"
         }
@@ -137,39 +180,38 @@
     },
     {
       "id": "budget",
-      "npcLine": "Wonderful. One honest concern from Bank: \"Has never managed a budget.\" He wrote it in red. Copter says the red pen is new. How do you answer that?",
-      "npcLine_vi": "Tuyệt vời. Một băn khoăn thẳng thắn từ Bank: \"Chưa từng quản lý ngân sách.\" Anh ấy viết bằng mực đỏ. Copter nói cây bút đỏ là mới mua. Bạn trả lời thế nào?",
-      "guide_vi": "Growth mindset = tư duy phát triển: tin rằng kỹ năng có thể học được. Thừa nhận điểm yếu, rồi đưa ra kế hoạch học cụ thể.",
+      "npcLine": "Wonderful. One honest concern from Bank: 'Has never managed a budget.' He wrote it in red. Copter says the red pen is new. It's the same one from the Tết roadmap. How do you answer that?",
+      "npcLine_vi": "Tuyệt vời. Bank có một mối lo thật lòng: \"Chưa từng quản lý ngân sách.\" Anh ấy viết bằng mực đỏ. Copter nói cây bút đỏ đó là bút mới. Thật ra là cây bút từ vụ roadmap quên Tết. Bạn trả lời thế nào?",
+      "guide_vi": "Thừa nhận điểm yếu thật, rồi đưa kế hoạch học cụ thể. Đừng xem nhẹ (\"chỉ là con số thôi\"), cũng đừng tự ti.",
       "choices": [
         {
           "text": "He's right, I haven't. But I learned to lead people this stage, and I can learn budgets too. Could I shadow the finance team for two weeks, and review my first budget with Bank?",
           "score": 25,
           "rep": {
-            "boss": 2
+            "boss": 1
           },
-          "explain_vi": "Thừa nhận thẳng, dẫn chứng mình học nhanh, và có kế hoạch học cụ thể. Đúng tinh thần growth mindset.",
+          "explain_vi": "Thừa nhận, dẫn chứng khả năng học, và kế hoạch cụ thể có người kèm. Bank sẽ gạch dòng mực đỏ.",
           "next": "end"
         },
         {
           "text": "That's fair. I'd like a mentor for that part. Maybe Bank himself? Thirty minutes a week, cookies optional.",
           "score": 22,
-          "explain_vi": "Nhận điểm yếu, chủ động xin người hướng dẫn, kèm một câu đùa đúng kiểu Bank sẽ thích.",
+          "explain_vi": "Xin chính người lo lắng làm mentor. Táo bạo, khôn khéo, và có bánh quy.",
           "next": "end"
         },
         {
           "text": "Budgets are just numbers. How hard can it be?",
           "score": 8,
-          "explain_vi": "Coi nhẹ điểm yếu mà CEO vừa viết bằng mực đỏ. Hãy cho thấy bạn sẵn sàng học.",
-          "better": "He's right, I haven't. But I can learn. Could I shadow the finance team for two weeks?",
+          "explain_vi": "Bank có ba cái máy tính vì ngân sách không \"chỉ là con số\". Hãy nghiêm túc.",
+          "better": "He's right, I haven't. Could I shadow the finance team for two weeks, and review my first budget with Bank?",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Congratulations! 🎉 You're our new Project Manager! Bank wrote your card himself. Six words this time: \"Honest. Calm. Learns fast. Budget next.\" And Copter says the cookie jar is now officially shared property. That has never happened. Copter can't lie, so it's true.",
-      "npcLine_vi": "Chúc mừng! 🎉 Bạn là Project Manager mới của chúng ta! Bank tự tay viết tấm thiệp cho bạn. Lần này sáu chữ: \"Trung thực. Bình tĩnh. Học nhanh. Tiếp theo: ngân sách.\" Và Copter nói hũ bánh quy giờ chính thức là tài sản chung. Chuyện chưa từng có. Copter không biết nói dối, nên đó là sự thật.",
-      "guide_vi": "Chúc mừng bạn đã lên Stage 7: Project Manager (C1)!",
+      "npcLine": "Congratulations! 🎉 You're our new Project Manager! Bank wrote your card himself. Six words: 'Honest. Calm. Remembers Tết now. Budget next.' Copter says the cookie jar is now officially shared property. That has never happened. Copter can't lie, so it's true. Jungkook is already in your chair.",
+      "npcLine_vi": "Chúc mừng! 🎉 Bạn là Project Manager mới của chúng ta! Bank tự tay viết thiệp cho bạn. Sáu từ: \"Thành thật. Bình tĩnh. Giờ đã nhớ Tết. Tiếp theo: ngân sách.\" Copter nói hũ bánh quy giờ chính thức là tài sản chung. Chuyện chưa từng có. Copter không nói dối được, nên đó là thật. Jungkook đã ngồi vào ghế của bạn rồi.",
       "end": true
     }
   ]
