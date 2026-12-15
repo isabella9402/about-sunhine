@@ -163,8 +163,8 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   // tự đọc câu thoại của NPC khi sang câu mới (nếu bật âm thanh)
   const sound = useGame((s) => s.settings.sound);
   useEffect(() => {
-    // chỉ tự đọc khi nói chuyện trực tiếp; tin nhắn Slack/email là bài đọc
-    if (sound && channel === 'talk') speak(node.npcLine, { voice: voiceForNpc(npc.id), slow });
+    // tự đọc cả nói chuyện trực tiếp, tin nhắn Slack và email
+    if (sound) speak(node.npcLine, { voice: voiceForNpc(npc.id), slow });
     setShowVi(false);
     setShowGuide(guide === 'always');
     setTried([]);
