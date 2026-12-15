@@ -41,7 +41,11 @@ const bigrams = (w: string[]) => w.slice(1).map((x, i) => w[i] + ' ' + x);
 export function similarity(a: string, b: string) {
   const wa = words(a);
   const wb = words(b);
-  return 0.6 * dice(wa, wb) + 0.4 * dice(bigrams(wa), bigrams(wb));
+  const ba = bigrams(wa);
+  const bb = bigrams(wb);
+  // câu một từ không có cặp từ: chỉ so từng từ (nếu không "Good" vs "Good" chỉ được 0.6)
+  if (!ba.length && !bb.length) return dice(wa, wb);
+  return 0.6 * dice(wa, wb) + 0.4 * dice(ba, bb);
 }
 
 /** Tìm đáp án giống nhất */

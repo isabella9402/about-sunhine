@@ -5,6 +5,9 @@ import {
 } from './art';
 import { MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
+import { DELTA, buildGrid, canTalkFrom, talkSpots, walkable, type Grid } from './grid';
+import { baseZoomFor, clampZoom, fitZoomFor } from './camera';
+import { WALL_DECOR } from './wallDecor';
 import { NPCS } from '../content';
 import type { CharacterPalette } from '../content/types';
 import { useGame } from '../store/gameStore';
@@ -15,7 +18,6 @@ const PLAYER_PALETTE: CharacterPalette = {
   skin: '#f1c27d', hair: '#1a1a1a', shirt: '#5b6ee1', pants: '#2d2d44', hairStyle: 'short',
 };
 const STEP_MS = 150;
-const DELTA: Record<Dir, P> = { down: { x: 0, y: 1 }, up: { x: 0, y: -1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
 
 interface NpcObj {
   id: string;
@@ -35,10 +37,8 @@ const dirBetween = (from: P, to: P): Dir => {
 };
 
 export class OfficeScene extends Phaser.Scene {
-  private solid: boolean[][] = [];
-  private counter: boolean[][] = [];
+  private grid!: Grid;
   private npcs = new Map<string, NpcObj>();
-  private npcAt = new Map<string, string>();
   private player!: Phaser.GameObjects.Sprite;
   private tile: P = { x: PLAYER_START.x, y: PLAYER_START.y };
   private dir: Dir = PLAYER_START.dir;
@@ -60,8 +60,7 @@ export class OfficeScene extends Phaser.Scene {
   }
 
   create() {
-    this.solid = Array.from({ length: MAP_H }, (_, y) => Array.from({ length: MAP_W }, () => y < WALL_ROWS));
-    this.counter = Array.from({ length: MAP_H }, () => Array.from({ length: MAP_W }, () => false));
+    this.grid = buildGrid();
 
     this.makeTextures();
     this.add.image(0, 0, 'bg').setOrigin(0, 0).setDepth(-1000);
@@ -120,14 +119,14 @@ export class OfficeScene extends Phaser.Scene {
       for (let y = WALL_ROWS; y < MAP_H; y++)
         for (let x = 0; x < MAP_W; x++) drawFloorTile(c, x * T, y * T, floorAt(x, y), x, y);
       drawWall(c, MAP_W);
-      drawSign(c, 3 * T, 'HR', '#6d5ca3');
-      drawWindow(c, 60, 32);
-      drawNeon(c, 8 * T + 12, 'SUNSHINE', '#ff4d9d');
-      drawKanban(c, 10 * T);
-      drawClock(c, 14 * T + 2);
-      drawWindow(c, 15 * T, 36);
-      drawPoster(c, 278, 'SHIP IT', '#2b2d42', '#84dcc6');
-      drawSign(c, 21 * T + 6, 'IT HELPDESK', '#2a6fdb');
+      for (const d of WALL_DECOR) {
+        if (d.kind === 'sign') drawSign(c, d.cx, d.text, d.bg, d.fg);
+        else if (d.kind === 'neon') drawNeon(c, d.cx, d.text, d.col);
+        else if (d.kind === 'poster') drawPoster(c, d.x, d.text, d.bg, d.fg);
+        else if (d.kind === 'window') drawWindow(c, d.x, d.w);
+        else if (d.kind === 'kanban') drawKanban(c, d.x);
+        else drawClock(c, d.x);
+      }
       // viền khu vực
       c.fillStyle = 'rgba(0,0,0,0.08)';
       c.fillRect(0, 8 * T, 6 * T, 1);
@@ -169,12 +168,6 @@ export class OfficeScene extends Phaser.Scene {
       const bottom = (p.y + fh) * T;
       const x = p.x * T + Math.round((fw * T - art.w) / 2);
       this.add.image(x, bottom, `prop-${p.art}`).setOrigin(0, 1).setDepth(bottom - 1);
-      if (p.solid !== false)
-        for (let dy = 0; dy < fh; dy++)
-          for (let dx = 0; dx < fw; dx++) {
-            this.solid[p.y + dy][p.x + dx] = true;
-            if (p.counter) this.counter[p.y + dy][p.x + dx] = true;
-          }
     }
   }
 
@@ -186,8 +179,6 @@ export class OfficeScene extends Phaser.Scene {
       this.tweens.add({ targets: marker, y: marker.y - 3, yoyo: true, repeat: -1, duration: 500, ease: 'Sine.inOut' });
       const label = this.add.image(sprite.x, sprite.y + 1, `label-${n.id}`).setOrigin(0.5, 0).setDepth(4999).setAlpha(0.9);
       this.npcs.set(n.id, { id: n.id, x: n.x, y: n.y, homeDir: n.dir, sprite, marker, label });
-      this.npcAt.set(`${n.x},${n.y}`, n.id);
-      this.solid[n.y][n.x] = true;
     }
   }
 
@@ -279,11 +270,11 @@ export class OfficeScene extends Phaser.Scene {
       const ty = Math.floor(wy / T);
       if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return;
       // chạm vào NPC (hoặc phần đầu nhân vật ở ô phía trên)
-      const npcId = this.npcAt.get(`${tx},${ty}`) ?? this.npcAt.get(`${tx},${ty + 1}`);
+      const npcId = this.grid.npcAt.get(`${tx},${ty}`) ?? this.grid.npcAt.get(`${tx},${ty + 1}`);
       if (npcId) return this.goTalk(npcId);
       // chạm vào quầy có NPC phía sau
-      if (this.counter[ty]?.[tx]) {
-        const behind = this.npcAt.get(`${tx},${ty - 1}`);
+      if (this.grid.counter[ty]?.[tx]) {
+        const behind = this.grid.npcAt.get(`${tx},${ty - 1}`);
         if (behind) return this.goTalk(behind);
       }
       const goal = this.walkable(tx, ty) ? { x: tx, y: ty } : null;
@@ -308,32 +299,23 @@ export class OfficeScene extends Phaser.Scene {
   }
 
   private walkable(x: number, y: number) {
-    return x >= 0 && y >= 0 && x < MAP_W && y < MAP_H && !this.solid[y][x];
+    return walkable(this.grid, x, y);
   }
 
   /** Các ô mà từ đó có thể nói chuyện với NPC */
   private talkSpots(n: NpcObj): P[] {
-    const spots: P[] = [];
-    for (const d of Object.values(DELTA)) {
-      const a = { x: n.x + d.x, y: n.y + d.y };
-      if (this.walkable(a.x, a.y)) spots.push(a);
-      else if (this.counter[a.y]?.[a.x]) {
-        const b = { x: n.x + d.x * 2, y: n.y + d.y * 2 };
-        if (this.walkable(b.x, b.y)) spots.push(b);
-      }
-    }
-    return spots;
+    return talkSpots(this.grid, n);
   }
 
   private canTalkFrom(t: P, n: NpcObj) {
-    return this.talkSpots(n).some((s) => s.x === t.x && s.y === t.y);
+    return canTalkFrom(this.grid, t, n);
   }
 
   private nearestNpc(): NpcObj | null {
     // ưu tiên NPC ở hướng đang nhìn
     const d = DELTA[this.dir];
     for (const k of [1, 2]) {
-      const id = this.npcAt.get(`${this.tile.x + d.x * k},${this.tile.y + d.y * k}`);
+      const id = this.grid.npcAt.get(`${this.tile.x + d.x * k},${this.tile.y + d.y * k}`);
       if (id && this.canTalkFrom(this.tile, this.npcs.get(id)!)) return this.npcs.get(id)!;
     }
     for (const n of this.npcs.values()) if (this.canTalkFrom(this.tile, n)) return n;
@@ -437,14 +419,14 @@ export class OfficeScene extends Phaser.Scene {
   /** Zoom vừa khít để thấy toàn bộ văn phòng */
   private fitZoom() {
     const { width: w, height: h } = this.scale.gameSize;
-    return Math.min(w / (MAP_W * T), h / (MAP_H * T));
+    return fitZoomFor(w, h);
   }
 
   private setZoomLevel(z: number) {
-    const zoom = Phaser.Math.Clamp(z, Math.min(this.fitZoom(), this.baseZoom), 6);
+    const { width: w, height: h } = this.scale.gameSize;
     const cam = this.cameras.main;
     const mid = cam.midPoint.clone();
-    this.applyZoom(zoom);
+    this.applyZoom(clampZoom(z, w, h));
     if (!this.following) cam.centerOn(mid.x, mid.y);
   }
 
@@ -474,7 +456,7 @@ export class OfficeScene extends Phaser.Scene {
 
   private onResize() {
     const { width: w, height: h } = this.scale.gameSize;
-    this.baseZoom = Math.max(2, Math.floor(Math.min(w / (T * 20), h / (T * 13))));
+    this.baseZoom = baseZoomFor(w, h);
     this.applyZoom(this.baseZoom);
   }
 

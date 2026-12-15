@@ -82,3 +82,11 @@ export const WRITE_UNLOCK_LEVEL = 2; // Intern III
 /** Tên level, ví dụ 1 -> "Intern II" */
 export const STAGES_LABEL = (level: number) =>
   `${STAGES[Math.floor(level / SUBLEVELS)].title} ${ROMAN[level % SUBLEVELS]}`;
+
+export type AnswerModeId = 'pick' | 'speak' | 'write';
+/** Chế độ trả lời thực tế: không bao giờ trả về chế độ chưa mở khóa (save cũ không có answerMode → 'pick') */
+export function resolveAnswerMode(saved: AnswerModeId | undefined, level: number, sttAvailable: boolean): AnswerModeId {
+  if (saved === 'speak' && level >= SPEAK_UNLOCK_LEVEL && sttAvailable) return 'speak';
+  if (saved === 'write' && level >= WRITE_UNLOCK_LEVEL) return 'write';
+  return 'pick';
+}

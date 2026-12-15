@@ -3,9 +3,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { MISSIONS, NPCS } from '../content';
 import type { Choice } from '../content/types';
 import { useGame, type AnswerMode } from '../store/gameStore';
-import { gradeOf, guideLevelFor, levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL, STAGES_LABEL } from '../systems/progression';
+import { gradeOf, guideLevelFor, levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL, STAGES_LABEL, resolveAnswerMode } from '../systems/progression';
 import { bestMatch, wordCheck } from '../systems/answerMatch';
 import { reviewWriting, type WritingReview } from '../systems/writingCoach';
+import { answerScore, shuffledOrder } from '../systems/answers';
 import { listen, sttAvailable } from '../speech/stt';
 import { channelOf, idleLine, isDayComplete } from '../systems/missions';
 import { PLAYER_VOICE, speak, stopSpeaking, ttsAvailable, voiceForNpc } from '../speech/tts';
@@ -156,14 +157,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   const node = nodes[nodeId];
   const channel = channelOf(mission);
   // Xáo trộn thứ tự đáp án mỗi khi sang câu mới, để người chơi không đoán theo vị trí A/B/C.
-  const order = useMemo(() => {
-    const idx = (node.choices ?? []).map((_, i) => i);
-    for (let i = idx.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [idx[i], idx[j]] = [idx[j], idx[i]];
-    }
-    return idx;
-  }, [node]);
+  const order = useMemo(() => shuffledOrder(node.choices?.length ?? 0), [node]);
 
   // tự đọc câu thoại của NPC khi sang câu mới (nếu bật âm thanh)
   const sound = useGame((s) => s.settings.sound);
@@ -183,7 +177,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
       const firstTry = tried.length === 0;
       // trả lời lại sau khi sai: chỉ nhận một nửa điểm
       // Đáp án sai (phải chọn lại) không được điểm.
-      const score = choice.retry ? 0 : firstTry ? choice.score : Math.floor(choice.score / 2);
+      const score = answerScore(choice, firstTry);
       const bonus = score > 0 ? (extra.bonus ?? 0) : 0;
       recordAnswer(score + bonus, firstTry, choice.rep);
       setEarned((e) => e + score + bonus);
@@ -409,7 +403,7 @@ function useAnswerMode() {
   const level = levelFromXp(xp, stage).level;
   const canSpeak = level >= SPEAK_UNLOCK_LEVEL && sttAvailable();
   const canWrite = level >= WRITE_UNLOCK_LEVEL;
-  const mode: AnswerMode = saved === 'speak' && canSpeak ? 'speak' : saved === 'write' && canWrite ? 'write' : 'pick';
+  const mode: AnswerMode = resolveAnswerMode(saved, level, sttAvailable());
   return { mode, canSpeak, canWrite };
 }
 

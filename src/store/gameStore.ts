@@ -24,6 +24,20 @@ interface DayStats {
 
 const emptyDayStats = (): DayStats => ({ xp: 0, answers: 0, firstTry: 0, translations: 0 });
 
+/** Ảnh chụp tiến trình lúc bắt đầu ngày, để "Chơi lại ngày" khôi phục chính xác */
+export interface DayStart {
+  xp: number;
+  stage: number;
+  completed: string[];
+  vocab: string[];
+  srs: Record<string, SrsCard>;
+  rep: Record<RepKind, number>;
+  totals: { answers: number; firstTry: number; translations: number };
+}
+const takeDayStart = (s: DayStart): DayStart => ({
+  xp: s.xp, stage: s.stage, completed: [...s.completed], vocab: [...s.vocab], srs: { ...s.srs }, rep: { ...s.rep }, totals: { ...s.totals },
+});
+
 export interface GameState {
   // tiến trình (được lưu)
   screen: Screen;
@@ -40,6 +54,8 @@ export interface GameState {
   totals: { answers: number; firstTry: number; translations: number };
   dayStats: DayStats;
   settings: { guide: GuideSetting; slowSpeech: boolean; sound: boolean; answerMode?: AnswerMode };
+  /** undefined ở save cũ */
+  dayStart?: DayStart;
 
   // trạng thái tạm (không lưu)
   activeMission: string | null;
@@ -66,6 +82,8 @@ export interface GameState {
   dismissToast: (id: number) => void;
   resetDay: () => void;
   resetAll: () => void;
+  /** Ghi lại tiến trình hiện tại làm mốc đầu ngày */
+  markDayStart: () => void;
 }
 
 const initial = {
@@ -82,6 +100,7 @@ const initial = {
   dayStats: emptyDayStats(),
   settings: { guide: 'auto' as GuideSetting, slowSpeech: false, sound: true },
 };
+const initialDayStart = (): DayStart => takeDayStart(initial);
 
 let toastId = 1;
 
@@ -89,6 +108,7 @@ export const useGame = create<GameState>()(
   persist(
     (set, get) => ({
       ...initial,
+      dayStart: initialDayStart(),
       activeMission: null,
       idleNpc: null,
       nearNpc: null,
@@ -126,6 +146,8 @@ export const useGame = create<GameState>()(
 
       completeMission: (id, bonusXp) => {
         const m = MISSIONS[id];
+        // đã xong rồi thì không cộng thưởng lần nữa (ví dụ bấm hai lần)
+        if (get().completed.includes(id)) return;
         const promoted = m.kind === 'review' && get().stage === m.stage && m.stage < STAGES.length;
         set((s) => {
           const srs = { ...s.srs };
@@ -148,7 +170,7 @@ export const useGame = create<GameState>()(
       startNextDay: () =>
         set((s) =>
           DAYS.some((d) => d.day === s.day + 1)
-            ? { day: s.day + 1, clock: 540, dayStats: emptyDayStats(), screen: 'email', panel: 'none' }
+            ? { day: s.day + 1, clock: 540, dayStats: emptyDayStats(), screen: 'email', panel: 'none', dayStart: takeDayStart(s) }
             : {},
         ),
 
@@ -178,6 +200,17 @@ export const useGame = create<GameState>()(
       /** Chơi lại ngày hiện tại: bỏ tiến trình của các mission trong ngày nhưng giữ cài đặt */
       resetDay: () =>
         set((s) => {
+          if (s.dayStart) {
+            return {
+              ...takeDayStart(s.dayStart),
+              dayStats: emptyDayStats(),
+              clock: 540,
+              screen: 'email',
+              activeMission: null,
+              idleNpc: null,
+            };
+          }
+          // save cũ chưa có mốc đầu ngày: hoàn tác gần đúng như trước
           const dayMissions = Object.values(MISSIONS).filter((m) => m.day === s.day);
           const ids = dayMissions.map((m) => m.id);
           const undoPromotion = dayMissions.some((m) => m.kind === 'review' && s.completed.includes(m.id));
@@ -192,7 +225,8 @@ export const useGame = create<GameState>()(
             idleNpc: null,
           };
         }),
-      resetAll: () => set({ ...initial, settings: get().settings, activeMission: null, idleNpc: null, panel: 'none' }),
+      resetAll: () => set({ ...initial, dayStart: initialDayStart(), settings: get().settings, activeMission: null, idleNpc: null, panel: 'none' }),
+      markDayStart: () => set((s) => ({ dayStart: takeDayStart(s) })),
     }),
     {
       name: 'office-quest-save-v1',
@@ -209,6 +243,7 @@ export const useGame = create<GameState>()(
         totals: s.totals,
         dayStats: s.dayStats,
         settings: s.settings,
+        dayStart: s.dayStart,
       }),
     },
   ),

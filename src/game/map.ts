@@ -110,8 +110,8 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   ...[11, 12, 14, 15, 16].map((y) => ({ art: 'glassV', x: 17, y })),
   { art: 'screen', x: 20, y: 11, fw: 3 },
   { art: 'meetingTable', x: 19, y: 12, fw: 4, fh: 2 },
-  { art: 'stool', x: 18, y: 12 },
-  { art: 'stool', x: 23, y: 13 },
+  // ghế đặt ở cạnh dưới bàn họp để không bịt kín góc phòng (xem tests/map.test.ts)
+  { art: 'stool', x: 19, y: 14 },
   { art: 'stool', x: 20, y: 14 },
   { art: 'stool', x: 22, y: 14 },
 ];

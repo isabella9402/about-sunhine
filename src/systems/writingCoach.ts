@@ -47,12 +47,12 @@ const GRAMMAR: Rule[] = [
   { re: /\b(will|can|could|should|must|would) (\w+ed)\b/i, vi: 'Sau will / can / should dùng động từ nguyên mẫu, không chia quá khứ.' },
   { re: /\b(he|she|it) (don't|have)\b/i, vi: 'Ngôi thứ ba số ít: he / she / it doesn\'t, has.', fix: (s) => s.replace(/\b(he|she|it) don't\b/gi, "$1 doesn't").replace(/\b(he|she|it) have\b/gi, '$1 has') },
   { re: /\bi has\b/i, vi: 'Dùng "I have", không dùng "I has".', fix: (s) => s.replace(/\bi has\b/gi, 'I have') },
-  { re: /\byesterday\b.*\b(i|we) (am|is|are|do|go|set|get|fix|finish|install|start|work|meet|read)\b|\b(i|we) (am|is|are) \w+ing\b.*\byesterday\b/i, vi: 'Có "yesterday" thì dùng thì quá khứ (Yesterday I set up / fixed / finished...).', fix: toPast },
+  { re: /\byesterday\b.*\b(i|we) (am|is|are|do|go|get|fix|finish|install|start|work|meet)\b|\b(i|we) (am|is|are) \w+ing\b.*\byesterday\b/i, vi: 'Có "yesterday" thì dùng thì quá khứ (Yesterday I set up / fixed / finished...).', fix: toPast },
   { re: /\bmore (better|easier|faster|bigger)\b/i, vi: 'Không dùng "more" với so sánh hơn đã có -er: nói "better", không phải "more better".', fix: (s) => s.replace(/\bmore (better|easier|faster|bigger)\b/gi, '$1') },
   { re: /\bdiscuss about\b/i, vi: '"discuss" không đi với "about": discuss the bug.', fix: (s) => s.replace(/\bdiscuss about\b/gi, 'discuss') },
   { re: /\bexplain me\b/i, vi: 'Nói "explain it to me", không phải "explain me".', fix: (s) => s.replace(/\bexplain me\b/gi, 'explain it to me') },
   { re: /\bvery like\b/i, vi: 'Nói "really like", không nói "very like".', fix: (s) => s.replace(/\bvery like\b/gi, 'really like') },
-  { re: /\ba (?!one\b|once\b|eu|us)([aeio]\w+)\b/i, vi: 'Trước nguyên âm dùng "an" (an email, an error).', fix: (s) => s.replace(/\ba (?!one\b|once\b|eu|us)([aeio]\w+)\b/gi, 'an $1') },
+  { re: /\ba (?!one\b|once\b|eu|us|an\b)([aeio]\w+)\b/i, vi: 'Trước nguyên âm dùng "an" (an email, an error).', fix: (s) => s.replace(/\ba (?!one\b|once\b|eu|us|an\b)([aeio]\w+)\b/gi, 'an $1') },
   { re: /\bI (am|'m) (\w+) (yesterday|last week)\b/i, vi: 'Việc đã xảy ra dùng thì quá khứ.' },
 ];
 
@@ -121,7 +121,8 @@ export function reviewWriting(text: string, choices: Choice[], channel: Channel)
     cons.push('Viết hoa chữ cái đầu câu.');
     corrected = capitalizeFirst(corrected);
   }
-  if (!casual && channel !== 'email' && !/[.!?)]\s*$/.test(t) && wc > 3) {
+  // đếm từ trên câu đã sửa, để sửa lần hai không thêm dấu chấm mới (tính lũy đẳng)
+  if (!casual && channel !== 'email' && !/[.!?)]\s*$/.test(corrected) && words(corrected).length > 3) {
     corrected = corrected.replace(/\s*$/, '.');
   }
   if (/[!?]{2,}/.test(t)) {
@@ -138,7 +139,13 @@ export function reviewWriting(text: string, choices: Choice[], channel: Channel)
     toneIssues++;
     cons.push('Giọng hơi cộc, giống ra lệnh. Thêm "Could you..." hoặc "please" cho mềm hơn.');
   }
-  if (channel === 'email') {
+  // chỉ đòi lời chào / câu kết khi câu mẫu là một email đầy đủ (không phải câu trả lời ngắn trong cùng luồng)
+  const fullEmail = channel === 'email' && /^\s*(hi|hello|dear)\b/i.test(great.text);
+  if (channel === 'email' && SLANG.test(t)) {
+    toneIssues++;
+    cons.push('Email công việc nên tránh viết tắt / slang (gonna, pls, btw...).');
+  }
+  if (fullEmail) {
     if (!/^\s*(hi|hello|dear|good (morning|afternoon))\b/i.test(t)) {
       toneIssues++;
       cons.push('Email nên mở đầu bằng lời chào, ví dụ "Hi Copter,".');
@@ -147,11 +154,7 @@ export function reviewWriting(text: string, choices: Choice[], channel: Channel)
       toneIssues++;
       cons.push('Email nên có câu kết như "Best regards" hoặc "Thanks".');
     }
-    if (SLANG.test(t)) {
-      toneIssues++;
-      cons.push('Email công việc nên tránh viết tắt / slang (gonna, pls, btw...).');
-    }
-  } else {
+  } else if (channel !== 'email') {
     if (CONTRACTION.test(t) && grammarErrors === 0) pros.push('Dùng dạng rút gọn (I\'m, I\'ll...) nên nghe tự nhiên như người bản xứ.');
     if (casual && SLANG.test(t)) pros.push('Văn phong chat thoải mái, hợp với Slack.');
   }
