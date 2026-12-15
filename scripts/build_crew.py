@@ -139,7 +139,7 @@ def asianize(im, key):
         if ramp[2] in present:
             skin_map.update(zip(ramp, SKIN_ASIA[skin_t]))
             # bóng tóc đổ lên nửa mặt dùng màu tối nhất (cũng là viền người): chỉ trong vùng mặt thì làm sáng lại
-            soft = _mix([SKIN_ASIA[skin_t][2]], [SKIN_ASIA[skin_t][3]], 0.35)[0]
+            soft = _mix([SKIN_ASIA[skin_t][2]], [SKIN_ASIA[skin_t][3]], 0.1)[0]
             face_map[ramp[4]] = soft
             face_map[ramp[3]] = soft
     hair_map = {}
@@ -168,11 +168,32 @@ def face_inner(px, x, y, col):
     r = px[x + 1, y] if x + 1 < w else (0, 0, 0, 0)
     return l[3] > 0 and r[3] > 0
 
+def soften_eye(im, skin_base):
+    """Lia: mắt phải mở to trừng (khối đen 3x4) cạnh mắt trái nhắm → trông cau có. Vẽ lại thành mắt cười ^ như mắt trái."""
+    px = im.load()
+    fw, fh = meta['frameW'], meta['frameH']
+    dark = {(21, 17, 27), (28, 20, 26), (31, 25, 39)}
+    for c in range(meta['cols']):
+        pts = [(x, y) for x in range(c * fw + fw // 2, (c + 1) * fw) for y in range(22, 31) if px[x, y][3] and px[x, y][:3] in dark]
+        if len(pts) < 5:
+            continue
+        x0, x1 = min(x for x, _ in pts), max(x for x, _ in pts)
+        y0, y1 = min(y for _, y in pts), max(y for _, y in pts)
+        for x, y in pts:
+            px[x, y] = (*skin_base, 255)
+        line = (67, 53, 62, 255)
+        cx, ey = (x0 + x1) // 2, (y0 + y1) // 2
+        for dx, dy in ((-1, 1), (0, 0), (1, 0), (2, 1)):
+            px[cx + dx, ey + dy] = line
+
 BASES = {}  # ảnh gốc (chưa đổi da/tóc) cho các ngoại hình phối riêng bên dưới
 for key, _ in looks:
     im = Image.open(OUT / f'{key}.png').convert('RGBA')
     BASES[key] = im.copy()
-    asianize(im, key).save(OUT / f'{key}.png', optimize=True)
+    asianize(im, key)
+    if key.startswith('Lia_'):
+        soften_eye(im, SKIN_ASIA[ASIA[key][0]][2])
+    im.save(OUT / f'{key}.png', optimize=True)
 print('asianized', len(looks))
 
 # ---------- ngoại hình phối riêng cho nhân vật chính ----------
@@ -268,5 +289,41 @@ for key, (src, rules, name, role) in CUSTOM.items():
     asianize(im, key)  # chỉ đổi tông da, giữ tóc đã phối
     im.save(OUT / f'{key}.png', optimize=True)
     meta['looks'][key] = {'name': name, 'role': role, 'body': 'M'}
+
+# ---------- biến thể cho nhân viên phụ: đổi màu áo/quần + màu tóc ----------
+import colorsys
+VARIANTS = {  # gốc: (xoay màu áo theo độ, tóc mới)
+    'Leo_a': (140, 'brown'), 'Leo_b': (200, 'vdbrown'), 'Leo_c': (90, 'black'), 'Theo_a': (160, 'brown'),
+    'Theo_b': (110, 'vdbrown'), 'Theo_c': (220, 'black'), 'Otto_a': (180, 'brown'), 'Otto_b': (120, 'vdbrown'),
+    'Otto_c': (60, 'black'), 'Maya_a': (150, 'black'), 'Jade_a': (100, 'brown'), 'Rosa_b': (200, 'vdbrown'),
+}
+def variant(key, turn, hair_new):
+    im = Image.open(OUT / f'{key}.png').convert('RGBA')
+    px = im.load()
+    fh = meta['frameH']
+    skin = {c for r in SKIN_ASIA.values() for c in r}
+    hair_old = ASIA[key][1]
+    hair_map = dict(zip(HAIR_ASIA[hair_old], HAIR_ASIA[hair_new])) if hair_old and hair_old != hair_new else {}
+    cache = {}
+    for y in range(im.height):
+        fy = y % fh
+        for x in range(im.width):
+            p = px[x, y]
+            if not p[3]:
+                continue
+            c = p[:3]
+            if fy <= HAIR_Y and c in hair_map:
+                px[x, y] = (*hair_map[c], p[3])
+            elif fy >= 33 and c not in skin:
+                if c not in cache:
+                    h, l, s_ = colorsys.rgb_to_hls(*(v / 255 for v in c))
+                    cache[c] = tuple(round(v * 255) for v in colorsys.hls_to_rgb((h + turn / 360) % 1, l, s_)) if s_ > 0.22 and 0.12 < l < 0.92 else c
+                px[x, y] = (*cache[c], p[3])
+    return im
+for key, (turn, hair) in VARIANTS.items():
+    vk = f'{key}_v'
+    variant(key, turn, hair).save(OUT / f'{vk}.png', optimize=True)
+    meta['looks'][vk] = {**meta['looks'][key], 'extra': True}
+print('variants', len(VARIANTS))
 (OUT.parent.parent.parent / 'src/content/crew.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False) + '\n')
 print('custom', list(CUSTOM))

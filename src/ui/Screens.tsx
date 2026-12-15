@@ -57,7 +57,7 @@ export function TitleScreen() {
 
 const SKINS = ['#f3d9c0', '#f1c27d', '#e8b796', '#d9a066', '#c68642', '#8d5524'];
 /** Ngoại hình người chơi chọn được: mọi ngoại hình office-crew, trừ của nhân vật chính */
-const PLAYER_LOOKS = LOOKS.filter((l) => !Object.values(NPCS).some((n) => n.look === l));
+const PLAYER_LOOKS = LOOKS.filter((l) => !('extra' in CREW.looks[l]) && !Object.values(NPCS).some((n) => n.look === l));
 export const NAME_MAX = 14;
 /** Nickname hợp lệ: bỏ khoảng trắng thừa, tối đa NAME_MAX ký tự */
 export const cleanName = (n: string) => n.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
