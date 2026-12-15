@@ -49,6 +49,8 @@ export interface Mission {
 }
 
 export interface Npc {
+  /** ngoại hình office-crew, vd. "Otto_b" (xem src/content/crew.json) */
+  look: string;
   id: string;
   name: string;
   role: string;
@@ -123,4 +125,6 @@ export interface PlayerProfile {
   shirt: string;
   glasses: boolean;
   accessory?: CharacterPalette['accessory'];
+  /** ngoại hình office-crew đã chọn */
+  look?: string;
 }

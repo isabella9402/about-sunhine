@@ -215,7 +215,7 @@ export const PROPS_LAYOUT: PropPlacement[] = [
 ];
 
 export const NPC_LAYOUT: NpcPlacement[] = [
-  { id: 'rm', x: 13, y: 3, dir: 'down' },
+  { id: 'rm', x: 12, y: 4, dir: 'up' },
   { id: 'jin', x: 3, y: 3, dir: 'down' },
   { id: 'suga', x: 35, y: 12, dir: 'down' },
   { id: 'jhope', x: 6, y: 21, dir: 'left' },

@@ -586,7 +586,7 @@ button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; font-weig
   border-radius: 14px; border: 2px solid var(--paper-edge);
   background: radial-gradient(circle at 50% 35%, #fff4d6, #f3e6c8 60%, #e6d4ae);
 }
-.cc-sprite { width: 112px; height: 140px; image-rendering: pixelated; animation: cc-bob 1.2s ease-in-out infinite; }
+.cc-sprite { width: 100px; height: 142px; image-rendering: pixelated; animation: cc-bob 1.2s ease-in-out infinite; }
 @keyframes cc-bob { 50% { transform: translateY(-3px); } }
 .cc-badge { display: grid; justify-items: center; background: var(--panel); color: #fff; border-radius: 10px; padding: 5px 12px; box-shadow: 0 3px 0 var(--edge); }
 .cc-badge b { font-size: 14px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -616,7 +616,7 @@ button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; font-weig
 @media (max-width: 480px) {
   .cc-body { grid-template-columns: 1fr; }
   .cc-preview { grid-template-columns: auto auto; align-items: center; padding: 8px; }
-  .cc-sprite { width: 64px; height: 80px; }
+  .cc-sprite { width: 60px; height: 85px; }
   .sw { width: 26px; height: 26px; }
 }
 
@@ -627,4 +627,13 @@ button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; font-weig
   font-size: 11px; font-style: italic; color: var(--muted); max-width: 100%;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   border-left: 3px solid var(--accent, var(--gold)); padding-left: 6px;
+}
+
+/* chọn ngoại hình nhân vật */
+.cc-looks { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc-looks button { padding: 2px; border-radius: 12px; border: 2px solid transparent; background: none; cursor: pointer; line-height: 0; }
+.cc-looks button.on { border-color: var(--gold, #ffcf4a); }
+.cc-looks button .portrait { border-radius: 10px; }
+@media (hover: hover) {
+  .cc-looks button:hover { border-color: rgba(255, 207, 74, 0.5); }
 }

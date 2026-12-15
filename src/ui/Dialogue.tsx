@@ -106,7 +106,7 @@ function Header({ npcId }: { npcId: string }) {
   const npc = NPCS[npcId];
   return (
     <div className="who" style={{ ['--accent' as string]: npc.palette.accent ?? npc.palette.shirt }}>
-      <Portrait palette={npc.palette} />
+      <Portrait look={npc.look} tint={npc.palette.accent ?? npc.palette.shirt} />
       <div className="name-box">
         <div className="name px-font">{npc.name.toUpperCase()}</div>
         <div className="role">{npc.role}</div>

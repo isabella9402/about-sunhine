@@ -2,7 +2,8 @@
 // đồng nghiệp quay sang tán gẫu với nhau; bạn có thể bắt chuyện với bất kỳ ai.
 import Phaser from 'phaser';
 import banter from '../content/banter.json';
-import { CHAR_H, T, type Dir } from './art';
+import { T, type Dir } from './art';
+import { SPRITE_H as CHAR_H } from './crew';
 import { faceToward, neighborPairs } from './funLogic';
 import type { Line, OfficeFun, Speaker } from './fun';
 import type { P } from './pathfinding';

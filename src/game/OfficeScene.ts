@@ -1,15 +1,15 @@
 import Phaser from 'phaser';
 import {
-  CHAR_H, CHAR_W, DIRS, PROPS, T, drawCharacterSheet, drawClock, drawPainting, drawFloorTile, drawKanban, drawMarker,
-  drawNeon, drawPoster, playerPalette, outlineRegion, extraPalette, drawSign, drawWall, drawWindow, type Dir,
+  DIRS, PROPS, T, drawClock, drawPainting, drawFloorTile, drawKanban, drawMarker,
+  drawNeon, drawPoster, outlineRegion, drawSign, drawWall, drawWindow, type Dir,
 } from './art';
+import { CREW_SCALE, CREW, LOOKS, SPRITE_H, crewFrames, crewUrl, defaultLook, isLook, walkFrames, type Look } from './crew';
 import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
 import { DELTA, buildGrid, canTalkFrom, talkSpots, walkable, type Grid } from './grid';
 import { baseZoomFor, clampZoom, fitZoomFor } from './camera';
 import { WALL_DECOR } from './wallDecor';
 import { NPCS } from '../content';
-import type { CharacterPalette } from '../content/types';
 import { useGame } from '../store/gameStore';
 import { npcStatus } from '../systems/missions';
 import { bus } from '../bus';
@@ -39,6 +39,9 @@ const dirBetween = (from: P, to: P): Dir => {
   return dy > 0 ? 'down' : 'up';
 };
 
+/** Đồng nghiệp làm nền dùng các ngoại hình chưa thuộc về nhân vật chính */
+const EXTRA_LOOKS = LOOKS.filter((l) => !Object.values(NPCS).some((n) => n.look === l));
+
 export class OfficeScene extends Phaser.Scene {
   private grid!: Grid;
   private npcs = new Map<string, NpcObj>();
@@ -48,11 +51,9 @@ export class OfficeScene extends Phaser.Scene {
   private fun?: OfficeFun;
   private life?: OfficeLife;
   private pendingExtra: number | null = null;
-  private addCharTex?: (key: string, pal: CharacterPalette) => void;
   private tile: P = { x: PLAYER_START.x, y: PLAYER_START.y };
   private dir: Dir = PLAYER_START.dir;
   private moving = false;
-  private stepFlip = false;
   private path: P[] = [];
   private pendingNpc: string | null = null;
   private target!: Phaser.GameObjects.Rectangle;
@@ -68,6 +69,21 @@ export class OfficeScene extends Phaser.Scene {
     super('office');
   }
 
+  preload() {
+    for (const look of LOOKS) this.load.image(`crew-${look}`, crewUrl(look));
+  }
+
+  /** Ngoại hình người chơi đã chọn (hồ sơ cũ chưa có thì lấy mặc định theo giới tính) */
+  private playerLook(): Look {
+    const p = useGame.getState().profile;
+    return isLook(p?.look) ? p.look : defaultLook(p?.gender ?? 'male');
+  }
+
+  /** Sprite nhân vật office-crew, chân đặt ở đáy ô */
+  private crewSprite(look: string, dir: Dir) {
+    return this.add.sprite(0, 0, `crew-${look}`, `${dir}-0`).setOrigin(0.5, CREW.footY / CREW.frameH).setScale(CREW_SCALE);
+  }
+
   create() {
     this.grid = buildGrid();
 
@@ -78,7 +94,7 @@ export class OfficeScene extends Phaser.Scene {
     this.placeNpcs();
     this.placeExtras();
 
-    this.player = this.add.sprite(0, 0, 'char-player', `${this.dir}-0`).setOrigin(0.5, 1);
+    this.player = this.crewSprite(this.playerLook(), this.dir);
     this.syncSprite(this.player, this.tile);
     this.makePlayerLabel();
 
@@ -206,14 +222,14 @@ export class OfficeScene extends Phaser.Scene {
         if (!art.noOutline) outlineRegion(c, 0, 0, art.w + 2, art.h + 2);
       });
 
-    const addCharTex = (key: string, pal: CharacterPalette) => {
-      const tex = this.canvasTex(key, CHAR_W * 3, CHAR_H * 4, (c) => drawCharacterSheet(c, pal));
-      DIRS.forEach((d, row) => [0, 1, 2].forEach((s) => tex.add(`${d}-${s}`, 0, s * CHAR_W, row * CHAR_H, CHAR_W, CHAR_H)));
-    };
-    addCharTex('char-player', playerPalette(useGame.getState().profile));
-    this.addCharTex = addCharTex;
-    for (const n of Object.values(NPCS)) addCharTex(`char-${n.id}`, n.palette);
-    EXTRAS.forEach((_, i) => addCharTex(`char-extra-${i}`, extraPalette(i)));
+    // khung hình cho sprite office-crew (4 hướng × đứng yên + 8 bước) và hoạt ảnh đi bộ
+    for (const look of LOOKS) {
+      const tex = this.textures.get(`crew-${look}`);
+      tex.setFilter(Phaser.Textures.FilterMode.LINEAR);
+      for (const f of crewFrames()) tex.add(f.name, 0, f.x, f.y, CREW.frameW, CREW.frameH);
+      for (const d of DIRS)
+        this.anims.create({ key: `walk-${look}-${d}`, frames: walkFrames(d).map((frame) => ({ key: `crew-${look}`, frame })), frameRate: 18, repeat: -1 });
+    }
 
     this.canvasTex('marker-main', 10, 12, (c) => drawMarker(c, 'main'));
     this.canvasTex('marker-side', 10, 12, (c) => drawMarker(c, 'side'));
@@ -285,8 +301,10 @@ export class OfficeScene extends Phaser.Scene {
 
   /** Đồng nghiệp làm nền: người ngồi thì thỉnh thoảng gõ phím / quay sang, người đi tuần thì đi qua lại */
   private placeExtras() {
+    // không để đồng nghiệp nào trùng ngoại hình với người chơi
+    const extraLooks = EXTRA_LOOKS.filter((l) => l !== this.playerLook());
     EXTRAS.forEach((e, i) => {
-      const sprite = this.add.sprite(0, 0, `char-extra-${i}`, `${e.dir}-0`).setOrigin(0.5, 1);
+      const sprite = this.crewSprite(extraLooks[i % extraLooks.length], e.dir);
       this.syncSprite(sprite, e);
       this.extraSprites.push(sprite);
       if (!e.walkTo) {
@@ -355,11 +373,11 @@ export class OfficeScene extends Phaser.Scene {
 
   private placeNpcs() {
     for (const n of NPC_LAYOUT) {
-      const sprite = this.add.sprite(0, 0, `char-${n.id}`, `${n.dir}-0`).setOrigin(0.5, 1);
+      const sprite = this.crewSprite(NPCS[n.id].look, n.dir);
       this.syncSprite(sprite, n);
       // Người ngồi sau quầy (ô ngay dưới là quầy): bảng tên lên trên đầu để không đè lên quầy
       const behindCounter = !!this.grid.counter[n.y + 1]?.[n.x];
-      const headY = sprite.y - CHAR_H;
+      const headY = sprite.y - SPRITE_H;
       const label = this.add
         .text(sprite.x, sprite.y + 1, NPCS[n.id].name, {
           fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
@@ -560,13 +578,13 @@ export class OfficeScene extends Phaser.Scene {
   private chatExtra(i: number) {
     const t = this.life!.tileOfExtra(i);
     this.dir = dirBetween(this.tile, t);
-    this.player.setFrame(`${this.dir}-0`);
+    this.stand();
     this.life!.talkToExtra(i, this.tile);
   }
 
   private talkTo(n: NpcObj) {
     this.dir = dirBetween(this.tile, n);
-    this.player.setFrame(`${this.dir}-0`);
+    this.stand();
     n.sprite.setFrame(`${dirBetween(n, this.tile)}-0`);
     this.path = [];
     this.pendingNpc = null;
@@ -584,18 +602,23 @@ export class OfficeScene extends Phaser.Scene {
     return null;
   }
 
+  /** Dừng hoạt ảnh đi bộ, đứng yên nhìn theo hướng hiện tại */
+  private stand() {
+    this.player.anims.stop();
+    this.player.setFrame(`${this.dir}-0`);
+  }
+
   private step(dir: Dir) {
     if (!this.following) this.resumeFollowing();
     this.dir = dir;
     const d = DELTA[dir];
     const next = { x: this.tile.x + d.x, y: this.tile.y + d.y };
     if (!this.walkable(next.x, next.y)) {
-      this.player.setFrame(`${dir}-0`);
+      this.stand();
       return false;
     }
     this.moving = true;
-    this.stepFlip = !this.stepFlip;
-    this.player.setFrame(`${dir}-${this.stepFlip ? 1 : 2}`);
+    this.player.anims.play(`walk-${this.playerLook()}-${dir}`, true);
     this.tile = next;
     this.player.setDepth(next.y * T + T);
     this.tweens.add({
@@ -605,7 +628,7 @@ export class OfficeScene extends Phaser.Scene {
       duration: STEP_MS,
       onComplete: () => {
         this.moving = false;
-        if (!this.heldDir() && !this.path.length) this.player.setFrame(`${this.dir}-0`);
+        if (!this.heldDir() && !this.path.length) this.stand();
       },
     });
     return true;
@@ -622,7 +645,7 @@ export class OfficeScene extends Phaser.Scene {
     const name = useGame.getState().profile?.name;
     if (!name) return;
     this.playerLabel = this.add
-      .text(this.player.x, this.player.y - CHAR_H, name, {
+      .text(this.player.x, this.player.y - SPRITE_H, name, {
         fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
         fontSize: '5px',
         fontStyle: '700',
@@ -638,16 +661,15 @@ export class OfficeScene extends Phaser.Scene {
   }
 
   private refreshPlayerLook() {
-    const frame = this.player.frame.name;
-    this.addCharTex?.('char-player', playerPalette(useGame.getState().profile));
-    this.player.setTexture('char-player', frame);
+    this.player.anims.stop();
+    this.player.setTexture(`crew-${this.playerLook()}`, `${this.dir}-0`);
     this.makePlayerLabel();
   }
 
   update() {
     this.fun?.update();
     this.life?.update();
-    this.playerLabel?.setPosition(Math.round(this.player.x), Math.round(this.player.y - CHAR_H));
+    this.playerLabel?.setPosition(Math.round(this.player.x), Math.round(this.player.y - SPRITE_H));
     if (this.isBlocked()) {
       this.path = [];
       this.pendingNpc = null;

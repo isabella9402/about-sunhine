@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+ 
 import { useGame, formatClock } from '../store/gameStore';
 import { levelFromXp } from '../systems/progression';
 import { inboxMissions } from '../systems/missions';
@@ -6,7 +6,7 @@ import { NPCS } from '../content';
 import { bus } from '../bus';
 import Portrait from './Portrait';
 import { PixelIcon } from './Icons';
-import { playerPalette } from '../game/art';
+import { defaultLook, isLook } from '../game/crew';
 
 export default function Hud() {
   const xp = useGame((s) => s.xp);
@@ -24,7 +24,7 @@ export default function Hud() {
 
   const stage = useGame((s) => s.stage);
   const profile = useGame((s) => s.profile);
-  const palette = useMemo(() => playerPalette(profile), [profile]);
+  const look = isLook(profile?.look) ? profile.look : defaultLook(profile?.gender ?? 'male');
   const lv = levelFromXp(xp, stage);
   const pct = Math.min(100, Math.round((lv.xpInLevel / lv.xpNeeded) * 100));
 
@@ -32,7 +32,7 @@ export default function Hud() {
     <>
       <div className="hud">
         <div className="player-card">
-          <Portrait palette={palette} size={44} />
+          <Portrait look={look} size={44} />
           <div className="pc-info">
             <div className="pc-rank px-font">
               {profile && <span className="pc-name">{profile.name} · </span>}

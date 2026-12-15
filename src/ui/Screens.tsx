@@ -3,9 +3,10 @@ import { useState } from 'react';
 import { useGame } from '../store/gameStore';
 import { dayDef, hasNextDay } from '../systems/missions';
 import { levelFromXp } from '../systems/progression';
-import { STAGES, MISSIONS } from '../content';
+import { STAGES, MISSIONS, NPCS } from '../content';
 import { speak, ttsAvailable } from '../speech/tts';
-import { drawCharacter, outlineRegion, playerPalette } from '../game/art';
+import { CREW, LOOKS, bodyOf, defaultLook, isLook } from '../game/crew';
+import Portrait from './Portrait';
 import type { PlayerProfile } from '../content/types';
 
 export function TitleScreen() {
@@ -55,27 +56,8 @@ export function TitleScreen() {
 }
 
 const SKINS = ['#f3d9c0', '#f1c27d', '#e8b796', '#d9a066', '#c68642', '#8d5524'];
-const HAIRS = ['#1a1a1a', '#3b2314', '#6b3e26', '#b5651d', '#c9a227', '#8e8e9e', '#d96a8a', '#5b6ee1'];
-const SHIRTS = ['#5b6ee1', '#4fd8a8', '#ff6f91', '#ffcf4a', '#9b5de5', '#f4f0e8', '#2b2d42', '#e9735a'];
-const STYLES: Record<PlayerProfile['gender'], { id: PlayerProfile['hairStyle']; vi: string }[]> = {
-  male: [
-    { id: 'short', vi: 'Ngắn' },
-    { id: 'spiky', vi: 'Dựng' },
-    { id: 'bald', vi: 'Cạo' },
-  ],
-  female: [
-    { id: 'long', vi: 'Dài' },
-    { id: 'bun', vi: 'Búi' },
-    { id: 'short', vi: 'Ngắn' },
-  ],
-};
-const ACCESSORIES: { id: PlayerProfile['accessory']; vi: string }[] = [
-  { id: undefined, vi: 'Không' },
-  { id: 'headphones', vi: 'Tai nghe' },
-  { id: 'beret', vi: 'Mũ beret' },
-  { id: 'headband', vi: 'Băng đô' },
-  { id: 'tie', vi: 'Cà vạt' },
-];
+/** Ngoại hình người chơi chọn được: mọi ngoại hình office-crew, trừ của nhân vật chính */
+const PLAYER_LOOKS = LOOKS.filter((l) => !Object.values(NPCS).some((n) => n.look === l));
 export const NAME_MAX = 14;
 /** Nickname hợp lệ: bỏ khoảng trắng thừa, tối đa NAME_MAX ký tự */
 export const cleanName = (n: string) => n.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
@@ -83,29 +65,13 @@ export const cleanName = (n: string) => n.replace(/\s+/g, ' ').trim().slice(0, N
 export function CharacterScreen() {
   const s = useGame();
   const [p, setP] = useState<PlayerProfile>(
-    s.profile ?? { name: '', gender: 'male', skin: SKINS[1], hair: HAIRS[0], hairStyle: 'short', shirt: SHIRTS[0], glasses: false },
+    s.profile ?? { name: '', gender: 'male', skin: SKINS[1], hair: '#1a1a1a', hairStyle: 'short', shirt: '#5b6ee1', glasses: false, look: defaultLook('male') },
   );
   const set = (patch: Partial<PlayerProfile>) => setP((q) => ({ ...q, ...patch }));
   const name = cleanName(p.name);
   const hasSave = s.completed.length > 0 || s.xp > 0;
-  const swatches = (key: 'skin' | 'hair' | 'shirt', cols: string[], label: string) => (
-    <div className="cc-row">
-      <span className="cc-label">{label}</span>
-      <div className="swatches" role="radiogroup" aria-label={label}>
-        {cols.map((col) => (
-          <button
-            key={col}
-            role="radio"
-            aria-checked={p[key] === col}
-            aria-label={col}
-            className={p[key] === col ? 'sw on' : 'sw'}
-            style={{ background: col }}
-            onClick={() => set({ [key]: col })}
-          />
-        ))}
-      </div>
-    </div>
-  );
+  const look = isLook(p.look) ? p.look : defaultLook(p.gender);
+  const choices = PLAYER_LOOKS.filter((l) => bodyOf(l) === (p.gender === 'female' ? 'F' : 'M'));
   return (
     <div className="overlay">
       <div className="modal character">
@@ -113,7 +79,7 @@ export function CharacterScreen() {
         <p className="cc-sub">Tạo nhân vật: nhân viên mới của Sunshine Software là ai?</p>
         <div className="cc-body">
           <div className="cc-preview">
-            <CharacterFull profile={p} />
+            <Portrait look={look} full />
             <div className="cc-badge">
               <b>{name || 'Your name'}</b>
               <span>Intern I</span>
@@ -140,47 +106,30 @@ export function CharacterScreen() {
                     role="radio"
                     aria-checked={p.gender === g}
                     className={p.gender === g ? 'on' : ''}
-                    onClick={() => set({ gender: g, hairStyle: STYLES[g][0].id })}
+                    onClick={() => set({ gender: g, look: defaultLook(g) })}
                   >
                     {g === 'male' ? '♂ Nam' : '♀ Nữ'}
                   </button>
                 ))}
               </div>
             </div>
-            <div className="cc-row">
-              <span className="cc-label">Kiểu tóc</span>
-              <div className="seg" role="radiogroup" aria-label="Kiểu tóc">
-                {STYLES[p.gender].map((st) => (
-                  <button key={st.id} role="radio" aria-checked={p.hairStyle === st.id} className={p.hairStyle === st.id ? 'on' : ''} onClick={() => set({ hairStyle: st.id })}>
-                    {st.vi}
+            <div className="cc-row cc-looks-row">
+              <span className="cc-label">Ngoại hình</span>
+              <div className="cc-looks" role="radiogroup" aria-label="Ngoại hình">
+                {choices.map((l) => (
+                  <button key={l} role="radio" aria-checked={look === l} aria-label={CREW.looks[l].role} title={CREW.looks[l].role} className={look === l ? 'on' : ''} onClick={() => set({ look: l })}>
+                    <Portrait look={l} size={40} />
                   </button>
                 ))}
               </div>
             </div>
-            {swatches('skin', SKINS, 'Màu da')}
-            {swatches('hair', HAIRS, 'Màu tóc')}
-            {swatches('shirt', SHIRTS, 'Màu áo')}
-            <div className="cc-row">
-              <span className="cc-label">Phụ kiện</span>
-              <div className="seg" role="radiogroup" aria-label="Phụ kiện">
-                {ACCESSORIES.map((a) => (
-                  <button key={a.vi} role="radio" aria-checked={p.accessory === a.id} className={p.accessory === a.id ? 'on' : ''} onClick={() => set({ accessory: a.id })}>
-                    {a.vi}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <label className="cc-row cc-check">
-              <span className="cc-label">Kính</span>
-              <input type="checkbox" checked={p.glasses} onChange={(e) => set({ glasses: e.target.checked })} />
-            </label>
           </div>
         </div>
         <button
           className="btn primary wide"
           disabled={!name}
           onClick={() => {
-            s.setProfile({ ...p, name });
+            s.setProfile({ ...p, name, look });
             s.setScreen(s.profile && hasSave ? 'title' : hasSave ? 'play' : 'tutorial');
           }}
         >
@@ -188,25 +137,6 @@ export function CharacterScreen() {
         </button>
       </div>
     </div>
-  );
-}
-
-/** Nhân vật toàn thân, đi bộ tại chỗ (xem trước) */
-function CharacterFull({ profile }: { profile: PlayerProfile }) {
-  return (
-    <canvas
-      className="cc-sprite"
-      width={16}
-      height={20}
-      aria-hidden
-      ref={(el) => {
-        const c = el?.getContext('2d');
-        if (!c) return;
-        c.clearRect(0, 0, 16, 20);
-        drawCharacter(c, 0, 0, playerPalette(profile), 'down', 0);
-        outlineRegion(c, 0, 0, 16, 20);
-      }}
-    />
   );
 }
 

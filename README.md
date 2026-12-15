@@ -66,3 +66,8 @@ Workflow `.github/workflows/deploy.yml` tự build và đưa lên GitHub Pages k
 File asset tải về (nhân vật, nội thất…) nằm ở repo **riêng tư** `about-sunhine-assets`,
 vì nhiều bộ có giấy phép cấm đăng lại file gốc. Repo này chỉ chứa những sprite game thực sự dùng.
 Đừng upload file asset gốc vào repo này (repo công khai).
+
+## Ghi công
+
+- Sprite nhân vật: bộ "office crew" miễn phí trên itch.io (file gốc ở repo asset riêng tư),
+  xuất sang `public/sprites/crew/` bằng `python3 scripts/build_crew.py ../about-sunhine-assets`.

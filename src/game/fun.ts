@@ -2,7 +2,8 @@
 // Phần logic thuần nằm ở funLogic.ts để kiểm thử bằng property test (không cần Phaser).
 import Phaser from 'phaser';
 import banter from '../content/banter.json';
-import { CHAR_H, T } from './art';
+import { T } from './art';
+import { SPRITE_H as CHAR_H } from './crew';
 import type { Grid } from './grid';
 import type { P } from './pathfinding';
 import { ShuffleBag, bugSpawn, bugStep } from './funLogic';
