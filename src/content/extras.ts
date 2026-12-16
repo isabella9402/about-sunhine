@@ -14,6 +14,8 @@ export interface Vibe {
   emoji: string;
   sit: Line[];
   recap: string;
+  /** thêm tiêu đề bản tin để đổi theo ngày */
+  recaps?: string[];
 }
 export interface Promotion {
   card: string;
@@ -25,6 +27,8 @@ export interface Extras {
   promotion: Record<string, Promotion>;
   desk: { capybara: Line[]; boba: Line[]; bobaEmpty: Line[]; neon: Line[] };
   vibes: Vibe[];
+  /** người phụ trách review nói khi người chơi chưa đủ XP */
+  reviewWait: Line;
   recap: {
     headline: Line[];
     perfect: Line[];

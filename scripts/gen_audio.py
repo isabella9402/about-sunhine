@@ -115,6 +115,12 @@ def collect(only=None):
     for n in json.load(open(os.path.join(C, 'npcs.json'), encoding='utf-8')):
         add(npc_voice[n['id']], n['lockedLine'])
         add(npc_voice[n['id']], n['doneLine'])
+    # câu của người phụ trách review khi người chơi chưa đủ XP (src/systems/missions.ts idleLine)
+    extras = json.load(open(os.path.join(C, 'extras.json'), encoding='utf-8'))
+    for p in glob.glob(os.path.join(C, 'missions', '**', '*.json'), recursive=True):
+        m = json.load(open(p, encoding='utf-8'))
+        if m.get('kind') == 'review':
+            add(npc_voice[m['npc']], extras['reviewWait']['en'])
     vocab = json.load(open(os.path.join(C, 'vocab.json'), encoding='utf-8'))
     for vp in sorted(glob.glob(os.path.join(C, 'vocab', '*.json'))):
         vocab += json.load(open(vp, encoding='utf-8'))

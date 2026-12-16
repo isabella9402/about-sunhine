@@ -1,4 +1,5 @@
 import { DAYS, MISSIONS, NPCS } from '../content';
+import { EXTRAS } from '../content/extras';
 import type { Mission } from '../content/types';
 import { SUBLEVELS, levelFromXp, xpToReachLevel } from './progression';
 
@@ -19,10 +20,25 @@ export const progressOf = (s: { day: number; completed: string[]; xp: number; st
 });
 
 /** XP còn thiếu để được Performance Review (0 = đủ). Không biết XP thì coi như đủ. */
+/** Ngưỡng XP của review = đầu sub-level III trừ một khoảng "châm chước", để người chơi trả lời
+ *  tạm ổn (không phải lúc nào cũng hay nhất) vẫn kịp review mà không phải cày luyện thêm cả trăm câu */
+export const REVIEW_GRACE = 450;
+export const reviewXpTarget = (stage: number) => xpToReachLevel(stage * SUBLEVELS - 1) - REVIEW_GRACE;
+
 export function xpShortForReview(p: ProgressSnapshot): number {
   if (p.xp === undefined || p.stage === undefined) return 0;
   if (levelFromXp(p.xp, p.stage).needsReview) return 0;
-  return Math.max(1, xpToReachLevel(p.stage * SUBLEVELS - 1) - p.xp);
+  return Math.max(0, reviewXpTarget(p.stage) - p.xp);
+}
+
+/** Hôm nay có Performance Review mà chưa đủ XP: luyện thêm được nhân XP để bắt kịp */
+export function reviewCatchUp(p: ProgressSnapshot): boolean {
+  return missionsOfDay(p.day).some((m) => !p.completed.includes(m.id) && reviewLocked(m, p));
+}
+
+/** Ngày mai là Performance Review: còn thiếu bao nhiêu XP (0 = đủ hoặc mai không có review) */
+export function xpShortForTomorrowReview(p: ProgressSnapshot): number {
+  return missionsOfDay(p.day + 1).some((m) => m.kind === 'review' && m.stage === p.stage) ? xpShortForReview(p) : 0;
 }
 
 export const dayDef = (day: number) => DAYS.find((d) => d.day === day) ?? DAYS[DAYS.length - 1];
@@ -64,6 +80,9 @@ export function idleLine(npcId: string, p: ProgressSnapshot) {
   const pending = missionsOfDay(p.day).some(
     (m) => m.npc === npcId && channelOf(m) === 'talk' && !p.completed.includes(m.id),
   );
+  const lockedReview = missionsOfDay(p.day).some((m) => m.npc === npcId && !p.completed.includes(m.id) && reviewLocked(m, p));
+  if (lockedReview)
+    return EXTRAS.reviewWait;
   return pending
     ? { en: npc.lockedLine, vi: npc.lockedLine_vi }
     : { en: npc.doneLine, vi: npc.doneLine_vi };
@@ -82,7 +101,7 @@ export function nextHint(p: ProgressSnapshot): string | null {
   if (!next) {
     const review = missionsOfDay(p.day).find((m) => m.kind === 'review' && !p.completed.includes(m.id) && isUnlocked(m, p.completed));
     if (review && reviewLocked(review, p))
-      return `⭐ Cần thêm ${xpShortForReview(p)} XP để được Performance Review. Ôn từ vựng trong 📖 Sổ tay (Luyện thêm) hoặc làm side task để kiếm XP.`;
+      return `⭐ Cần thêm ${xpShortForReview(p)} XP để được Performance Review. Làm side task, hoặc vào 📖 Sổ tay › Luyện thêm (hôm nay được x3 XP mỗi câu đúng).`;
     return null;
   }
   const npc = NPCS[next.npc];

@@ -3,11 +3,12 @@ import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import { DAYS, MISSIONS, NPCS, STAGES } from '../src/content';
 import { EXTRAS, VIBES } from '../src/content/extras';
-import { availableMissionFor, missionMaxXp, nextHint, xpShortForReview } from '../src/systems/missions';
+import { availableMissionFor, idleLine, missionMaxXp, nextHint, reviewXpTarget, xpShortForReview, xpShortForTomorrowReview } from '../src/systems/missions';
+
 import { SUBLEVELS, xpToReachLevel } from '../src/systems/progression';
 import { buildRecap } from '../src/systems/recap';
 import { nextThread, emptySlack, SLACK_THREADS } from '../src/systems/slack';
-import { useGame } from '../src/store/gameStore';
+import { PRACTICE_XP, practiceXpOf, useGame } from '../src/store/gameStore';
 
 const VI = /[ăâđêôơưàảãạấầẩẫậắằẳẵặèẻẽẹếềểễệìỉĩịòỏõọốồổỗộớờởỡợùủũụứừửữựỳỷỹỵ]/i;
 const reviews = Object.values(MISSIONS).filter((m) => m.kind === 'review');
@@ -17,7 +18,8 @@ describe('Performance Review needs enough XP (user: "bắt buộc đủ XP mới
     for (const m of reviews) {
       const day = DAYS.find((d) => d.missions.includes(m.id))!.day;
       const completed = DAYS.find((d) => d.day === day)!.missions.filter((id) => id !== m.id);
-      const need = xpToReachLevel(m.stage * SUBLEVELS - 1);
+      const need = reviewXpTarget(m.stage);
+      expect(need).toBeLessThan(xpToReachLevel(m.stage * SUBLEVELS - 1));
       const base = xpToReachLevel((m.stage - 1) * SUBLEVELS);
       const short = { day, completed, xp: base + 10, stage: m.stage };
       expect(availableMissionFor(m.npc, short)?.id, m.id).not.toBe(m.id);
@@ -106,6 +108,8 @@ describe('Today at Sunshine recap', () => {
     useGame.getState().resetAll();
     useGame.getState().recordAnswer(3, true, undefined, 'x:a');
     useGame.getState().recordAnswer(25, true, undefined, 'x:b');
+    // câu gossip: được 0 điểm (recordAnswer) rồi mở nhánh gossip, không tính là câu sai
+    useGame.getState().recordAnswer(0, true, undefined, 'x:c');
     useGame.getState().findGossip('s1-d3-design');
     useGame.getState().recordBug();
     const d = useGame.getState().dayStats;
@@ -140,5 +144,54 @@ describe('desk toys and vibes', () => {
       expect(EXTRAS.desk[k].length).toBeGreaterThanOrEqual(3);
       for (const l of EXTRAS.desk[k]) expect(VI.test(l.en), l.en).toBe(false);
     }
+  });
+});
+
+describe('QA round 2 regressions', () => {
+  const dayOf = (id: string) => DAYS.find((d) => d.missions.includes(id))!.day;
+  it('on a locked review day the reviewer explains why, and practice gives x3 XP', () => {
+    for (const m of reviews) {
+      const day = dayOf(m.id);
+      const base = xpToReachLevel((m.stage - 1) * SUBLEVELS);
+      const p = { day, completed: [], xp: base, stage: m.stage };
+      expect(idleLine(m.npc, p)).toEqual(EXTRAS.reviewWait);
+      expect(practiceXpOf(p)).toBe(PRACTICE_XP * 3);
+      expect(practiceXpOf({ ...p, xp: reviewXpTarget(m.stage) })).toBe(PRACTICE_XP);
+      // hôm trước: báo trước số XP còn thiếu
+      expect(xpShortForTomorrowReview({ ...p, day: day - 1 })).toBe(reviewXpTarget(m.stage) - base);
+      expect(xpShortForTomorrowReview({ ...p, day: day - 2 })).toBe(0);
+    }
+  });
+  it('replaying a day counts the gossip again and gossip is never a wrong answer', () => {
+    useGame.getState().resetAll();
+    useGame.getState().markDayStart();
+    useGame.getState().recordAnswer(0, true, undefined, 'x:g');
+    useGame.getState().findGossip('s1-d3-design');
+    useGame.getState().resetDay();
+    useGame.getState().recordAnswer(0, true, undefined, 'x:g');
+    useGame.getState().findGossip('s1-d3-design');
+    const d = useGame.getState().dayStats;
+    expect([d.wrong, d.gossip]).toEqual([0, 1]);
+  });
+  it('an old save without the wrong counter does not get a "perfect day" recap', () => {
+    const old = buildRecap(4, 'Linh', 'chill', { answers: 4, firstTry: 2 });
+    const perfect = new Set(EXTRAS.recap.perfect.map((l) => l.en.replace('{name}', 'Linh')));
+    expect(perfect.has(old.lines[0].en)).toBe(false);
+  });
+  it('recap office lines and vibe titles rotate day by day instead of repeating', () => {
+    const seen = new Set<string>();
+    const titles = new Set<string>();
+    for (let day = 1; day <= 9; day++) {
+      const r = buildRecap(day, 'Linh', 'main', { answers: 0 });
+      r.lines.slice(-2).forEach((l) => seen.add(l.en));
+      titles.add(r.title);
+    }
+    expect(seen.size).toBe(18);
+    expect(titles.size).toBeGreaterThanOrEqual(5);
+  });
+  it('no retry reaction repeats the "Try again" button text', () => {
+    for (const m of Object.values(MISSIONS))
+      for (const n of m.nodes)
+        for (const c of n.choices ?? []) if (c.react) expect(c.react, m.id).not.toMatch(/(^|[.!?…,]\s*)(try|choose|pick) (that |it )?again[.?!]*\W*$|[.!?] Again[.?!]+\W*$/i);
   });
 });

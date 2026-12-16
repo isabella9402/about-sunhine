@@ -67,9 +67,9 @@ function IdleDialogue({ npcId }: { npcId: string }) {
   const close = useGame((s) => s.closeDialogue);
   const recordTranslation = useGame((s) => s.recordTranslation);
   const guide = useGuide();
-  const line = idleLine(npcId, { day, completed });
   const xp = useGame((s) => s.xp);
   const stage = useGame((s) => s.stage);
+  const line = idleLine(npcId, progressOf({ day, completed, xp, stage }));
   // người phụ trách Performance Review hôm nay, mà XP chưa đủ: nói rõ còn thiếu bao nhiêu
   const reviewShort = missionsOfDay(day).some((m) => m.kind === 'review' && m.npc === npcId && !completed.includes(m.id))
     ? xpShortForReview(progressOf({ day, completed, xp, stage }))
@@ -235,7 +235,10 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   const answerMode = useAnswerMode().mode;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (feedback && (e.code === 'Enter' || e.code === 'Space')) {
+      if (e.code === 'Escape' && mission.kind !== 'review' && !(e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement)) {
+        e.preventDefault();
+        close();
+      } else if (feedback && (e.code === 'Enter' || e.code === 'Space')) {
         e.preventDefault();
         proceed();
       } else if (!feedback && node.end && (e.code === 'Enter' || e.code === 'Space')) {
@@ -248,7 +251,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [feedback, node, order, proceed, finish, choose, answerMode]);
+  }, [feedback, node, order, proceed, finish, choose, answerMode, close, mission.kind]);
 
   // màn nhỏ: nhận xét + nút Tiếp tục nằm dưới mép hộp thoại, cuộn tới để người chơi thấy ngay
   const fbRef = useRef<HTMLDivElement>(null);

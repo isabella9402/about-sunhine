@@ -1,7 +1,7 @@
 import { VocabChip } from './WordCard';
 import { useEffect, useMemo, useState } from 'react';
 import { useGame } from '../store/gameStore';
-import { dayDef, hasNextDay } from '../systems/missions';
+import { dayDef, hasNextDay, progressOf, xpShortForTomorrowReview } from '../systems/missions';
 import { levelFromXp } from '../systems/progression';
 import { STAGES, MISSIONS, NPCS } from '../content';
 import { speak, stopSpeaking, ttsAvailable, voiceForSender } from '../speech/tts';
@@ -366,11 +366,16 @@ export function EndOfDay() {
             <VocabChip key={v} id={v} />
           ))}
         </div>
+        {xpShortForTomorrowReview(progressOf(s)) > 0 && (
+          <div className="promo warn">
+            ⭐ Mai là Performance Review: còn thiếu ~{xpShortForTomorrowReview(progressOf(s))} XP. Mai vào 📖 Sổ tay › Luyện thêm được x3 XP mỗi câu đúng, hoặc làm side task.
+          </div>
+        )}
         <div className="next-day">
           🔜 {day.next_vi}
           {hasNextDay(s.day) ? '' : ' (sắp ra mắt)'}
         </div>
-        <div className="row-btns primary-first">
+        <div className="row-btns primary-first modal-foot">
           {hasNextDay(s.day) ? (
             <button className="btn primary" onClick={() => s.startNextDay()}>
               ▶ Bắt đầu Day {s.day + 1}
@@ -380,12 +385,25 @@ export function EndOfDay() {
               Dạo quanh văn phòng
             </button>
           )}
-          <button className="btn" onClick={() => s.resetDay()}>
-            ↺ Chơi lại Day {s.day}
-          </button>
+          <ReplayButton day={s.day} onReplay={() => s.resetDay()} />
         </div>
       </div>
     </div>
+  );
+}
+
+/** Chơi lại ngày: bấm 2 lần mới xoá tiến độ, tránh bấm nhầm cạnh nút Day mới */
+function ReplayButton({ day, onReplay }: { day: number; onReplay: () => void }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const t = setTimeout(() => setArmed(false), 3500);
+    return () => clearTimeout(t);
+  }, [armed]);
+  return (
+    <button className={`btn${armed ? ' danger' : ''}`} onClick={() => (armed ? onReplay() : setArmed(true))}>
+      {armed ? `Chắc chưa? Bấm lần nữa để chơi lại` : `↺ Chơi lại Day ${day}`}
+    </button>
   );
 }
 
@@ -396,6 +414,8 @@ function TodayAtSunshine() {
   const st = useGame((s) => s.dayStats);
   const guide = useGame((s) => s.settings.guide);
   const r = useMemo(() => buildRecap(day, profile?.name ?? 'The intern', profile?.vibe, st), [day, profile, st]);
+  const [more, setMore] = useState(false);
+  const lines = more ? r.lines : r.lines.slice(0, 2);
   return (
     <div className="recap">
       <div className="recap-mast">
@@ -407,13 +427,18 @@ function TodayAtSunshine() {
         {guide !== 'off' && <small>{r.headline.vi}</small>}
       </h4>
       <ul>
-        {r.lines.map((l, i) => (
+        {lines.map((l, i) => (
           <li key={i}>
             {l.en}
             {guide !== 'off' && <small>{l.vi}</small>}
           </li>
         ))}
       </ul>
+      {r.lines.length > 2 && (
+        <button className="link-btn" onClick={() => setMore((m) => !m)}>
+          {more ? 'Thu gọn ▴' : `Xem thêm ${r.lines.length - 2} tin ▾`}
+        </button>
+      )}
     </div>
   );
 }

@@ -11,7 +11,7 @@ import { findPath, type P } from './pathfinding';
 import { DELTA, buildGrid, canTalkFrom, talkSpots, walkable, type Grid } from './grid';
 import { DPR, baseZoomFor, clampZoom, fitZoomFor, snapZoom } from './camera';
 import { WALL_DECOR } from './wallDecor';
-import { NPCS } from '../content';
+import { MISSIONS, NPCS } from '../content';
 import { useGame } from '../store/gameStore';
 import { npcStatus, progressOf } from '../systems/missions';
 import { bus } from '../bus';
@@ -58,6 +58,8 @@ const dirBetween = (from: P, to: P): Dir => {
 
 /** Đồng nghiệp làm nền dùng các ngoại hình chưa thuộc về nhân vật chính */
 const EXTRA_LOOKS = LOOKS.filter((l) => !NOT_FOR_EXTRAS.includes(l) && !Object.values(NPCS).some((n) => n.look === l));
+
+const BOBA_KEY = 'office-quest-boba';
 
 export class OfficeScene extends Phaser.Scene {
   private grid!: Grid;
@@ -220,7 +222,7 @@ export class OfficeScene extends Phaser.Scene {
 
     this.refreshMarkers();
     this.drawUpgrades();
-    this.tickBoba(true);
+    this.loadBoba();
     this.unsub.push(
       useGame.subscribe((s, prev) => {
         if (s.completed !== prev.completed || s.day !== prev.day || s.xp !== prev.xp || s.stage !== prev.stage) this.refreshMarkers();
@@ -467,7 +469,12 @@ export class OfficeScene extends Phaser.Scene {
 
   /** Bảng tên và dấu nhiệm vụ đi theo nhân vật chính khi họ rời chỗ */
   private syncNpcTags() {
+    // đang nói chuyện: tên người đối diện đã có trên hộp thoại, ẩn bảng tên của họ và của bạn để khỏi chồng lên người kia
+    const st = useGame.getState();
+    const talking = st.activeMission ? MISSIONS[st.activeMission]?.npc : st.idleNpc;
+    this.playerLabel?.setAlpha(talking ? 0 : 1);
     for (const n of this.npcs.values()) {
+      n.label.setAlpha(n.id === talking ? 0 : 1);
       const atHome = !this.npcRoutine?.isOut(n.id);
       const x = Math.round(n.sprite.x);
       if (atHome) {
@@ -681,7 +688,7 @@ export class OfficeScene extends Phaser.Scene {
 
   private isBlocked() {
     const s = useGame.getState();
-    return s.screen !== 'play' || !!s.activeMission || !!s.idleNpc || s.panel !== 'none';
+    return s.screen !== 'play' || !!s.activeMission || !!s.idleNpc || s.panel !== 'none' || s.ceremony != null;
   }
 
   /** Người chơi đi được cả vào ghế của mình (ghế vẫn "cứng" với người khác) */
@@ -725,7 +732,7 @@ export class OfficeScene extends Phaser.Scene {
       // ngồi xuống thì lẩm bẩm một câu đúng "vibe" của mình
       this.lastSitLine = this.time.now;
       const vibe = vibeOf(useGame.getState().profile?.vibe);
-      this.time.delayedCall(350, () => this.seated && this.fun?.bubble(this.playerSpeaker(), this.nextLine(`sit-${vibe.id}`, vibe.sit)));
+      this.time.delayedCall(350, () => this.seated && this.fun?.bubble(this.playerSpeaker(), this.nextLine(`sit-${vibe.id}`, vibe.sit), { focus: true }));
     }
   }
 
@@ -760,15 +767,16 @@ export class OfficeScene extends Phaser.Scene {
         const h = this.add.text(d.x + 2 + i * 2, d.y + 2, '♥', { fontFamily: 'sans-serif', fontSize: '6px', color: '#ff5fa2', resolution: 8 }).setOrigin(0.5).setDepth(7002);
         this.tweens.add({ targets: h, y: h.y - 10 - i * 3, x: h.x + (i - 1) * 3, alpha: 0, delay: i * 120, duration: 900, onComplete: () => h.destroy() });
       }
-      fun.bubble({ key: 'capy', sprite: this.capy, lift: 0, name: 'Capy' }, this.nextLine('capy', FUN.desk.capybara));
+      fun.bubble({ key: 'capy', sprite: this.capy, lift: 0, name: 'Capy' }, this.nextLine('capy', FUN.desk.capybara), { focus: true });
     } else if (kind === 'boba') {
-      if (this.bobaLevel() <= 0) return fun.bubble(this.playerSpeaker(), this.nextLine('bobaEmpty', FUN.desk.bobaEmpty));
+      if (this.bobaLevel() <= 0) return fun.bubble(this.playerSpeaker(), this.nextLine('bobaEmpty', FUN.desk.bobaEmpty), { focus: true });
       this.bobaSips++;
       this.updateBobaMask();
-      fun.bubble(this.playerSpeaker(), this.bobaLevel() <= 0 ? this.nextLine('bobaEmpty', FUN.desk.bobaEmpty) : this.nextLine('boba', FUN.desk.boba));
+      this.saveBoba();
+      fun.bubble(this.playerSpeaker(), this.bobaLevel() <= 0 ? this.nextLine('bobaEmpty', FUN.desk.bobaEmpty) : this.nextLine('boba', FUN.desk.boba), { focus: true });
     } else if (kind === 'neon' && this.neonGlow) {
       this.tweens.add({ targets: this.neonGlow, scale: 1.08, yoyo: true, repeat: 2, duration: 90 });
-      fun.bubble(this.playerSpeaker(), this.nextLine('neon', FUN.desk.neon));
+      fun.bubble(this.playerSpeaker(), this.nextLine('neon', FUN.desk.neon), { focus: true });
     }
   }
 
@@ -780,6 +788,30 @@ export class OfficeScene extends Phaser.Scene {
 
   private updateBobaMask() {
     this.bobaMask?.setSize(4, Math.round(6 * (1 - this.bobaLevel())));
+  }
+
+  /** Ly trà sữa nhớ qua lần tải lại trang (cùng ngày): không rót lại ly trưa lần hai, không đầy lại từ 9 giờ */
+  private loadBoba() {
+    try {
+      const b = JSON.parse(localStorage.getItem(BOBA_KEY) ?? 'null');
+      if (b && b.day === useGame.getState().day) {
+        this.bobaSips = b.sips;
+        this.bobaFrom = b.from;
+        this.bobaRefilled = b.refilled;
+        return this.tickBoba(false);
+      }
+    } catch {
+      /* bỏ qua: ly mới */
+    }
+    this.tickBoba(true);
+  }
+
+  private saveBoba() {
+    try {
+      localStorage.setItem(BOBA_KEY, JSON.stringify({ day: useGame.getState().day, sips: this.bobaSips, from: this.bobaFrom, refilled: this.bobaRefilled }));
+    } catch {
+      /* hết chỗ / chế độ riêng tư: không sao */
+    }
   }
 
   private tickBoba(newDay: boolean) {
@@ -796,6 +828,7 @@ export class OfficeScene extends Phaser.Scene {
       useGame.getState().toast('🧋 Lunch boba run! Ly trà sữa mới đã về bàn bạn.', 'info');
     }
     this.updateBobaMask();
+    this.saveBoba();
   }
 
   /** Thăng chức là bàn có thêm đồ: chậu cây, cúp, tai nghe, bảng tên, tủ lạnh mini… */
@@ -806,42 +839,51 @@ export class OfficeScene extends Phaser.Scene {
     const st = useGame.getState().stage;
     g.clear();
     const r = (x: number, y: number, w: number, h: number, c: number) => g.fillStyle(c, 1).fillRect(d.x + x, d.y + y, w, h);
+    // mỗi món một chỗ trống riêng trên nửa bàn của bạn, không đè mặt người ngồi, biển neon hay ly trà sữa
     if (st >= 2) {
-      // chậu sen đá
-      r(8, 1, 3, 2, 0xc8643c);
-      r(8, -1, 1, 2, 0x4caf50);
-      r(9, -2, 1, 3, 0x66c76a);
-      r(10, -1, 1, 2, 0x4caf50);
+      // chậu sen đá: góc trái, dưới gấu capybara
+      r(0, 11, 3, 2, 0xc8643c);
+      r(0, 9, 1, 2, 0x4caf50);
+      r(1, 8, 1, 3, 0x66c76a);
+      r(2, 9, 1, 2, 0x4caf50);
     }
     if (st >= 3) {
-      // cúp vàng "Bug Hunter"
-      r(12, 0, 3, 2, 0xffd25f);
-      r(13, 2, 1, 1, 0xd9a520);
-      r(12, 3, 3, 1, 0x8a6a20);
+      // cúp vàng "Bug Hunter" đặt trên nóc màn hình
+      r(13, 8, 3, 2, 0xffd25f);
+      r(14, 10, 1, 1, 0xd9a520);
+      r(13, 11, 3, 1, 0x8a6a20);
     }
     if (st >= 4) {
-      // tai nghe chống ồn trên giá
-      r(16, -1, 1, 4, 0x6a6478);
-      r(15, -2, 3, 1, 0x2a2238);
-      r(15, -1, 1, 2, 0xff5fd2);
-      r(17, -1, 1, 2, 0xff5fd2);
+      // tai nghe chống ồn trên giá, cạnh màn hình
+      r(1, 15, 1, 5, 0x6a6478);
+      r(0, 14, 3, 1, 0x2a2238);
+      r(0, 15, 1, 2, 0xff5fd2);
+      r(2, 15, 1, 2, 0xff5fd2);
+      r(0, 20, 3, 1, 0x2a2238);
     }
     if (st >= 5) {
-      // màn hình thứ hai (lưng màn hình nhỏ cạnh màn chính)
-      r(-6, 12, 6, 6, 0x3a3448);
-      r(-5, 13, 4, 4, 0x4a4458);
-      r(-4, 18, 2, 2, 0x6a6478);
+      // màn hình thứ hai (lưng màn hình nhỏ bên phải màn chính)
+      r(18, 13, 6, 6, 0x3a3448);
+      r(19, 14, 4, 4, 0x4a4458);
+      r(20, 19, 2, 2, 0x6a6478);
     }
     if (st >= 6) {
-      // bảng tên LEAD phía trước bàn
-      r(6, 23, 10, 4, 0x2a1f4a);
-      r(7, 24, 8, 2, 0xffd25f);
+      // bảng tên LEAD gắn mép trước bàn
+      r(3, 23, 10, 4, 0x2a1f4a);
+      r(4, 24, 8, 2, 0xffd25f);
     }
     if (st >= 7) {
-      // tủ lạnh mini cạnh bàn
-      r(-7, 20, 6, 9, 0xeef2ff);
-      r(-7, 24, 6, 1, 0xb8bfd6);
-      r(-2, 21, 1, 2, 0x8a90a8);
+      // tủ lạnh mini dưới gầm bàn bên phải
+      r(16, 21, 6, 8, 0xeef2ff);
+      r(16, 24, 6, 1, 0xb8bfd6);
+      r(21, 22, 1, 2, 0x8a90a8);
+    }
+    if (st >= 8) {
+      // đèn bàn: ở mép giữa hai nửa bàn
+      r(23, 10, 3, 1, 0x2a2238);
+      r(24, 5, 1, 5, 0x6a6478);
+      r(23, 4, 3, 1, 0x2a2238);
+      r(23, 5, 3, 1, 0xffe08a);
     }
   }
 

@@ -38,6 +38,8 @@ const FONT = '"Be Vietnam Pro", system-ui, sans-serif';
 export class OfficeFun {
   private lastAmbient = -1e9;
   private recent: string[] = [];
+  private focusUntil = -1e9;
+  private fading = new Set<Phaser.GameObjects.Container>();
   private bags = new Map<string, ShuffleBag<Line>>();
   private squashBag = new ShuffleBag(banter.squash);
   private bubbles: Phaser.GameObjects.Container[] = [];
@@ -87,11 +89,17 @@ export class OfficeFun {
   }
 
   /** Bong bóng nói. `ambient`: câu nói vu vơ, bỏ qua nếu đang có nhiều bong bóng để màn hình không rối */
-  bubble(s: Speaker, line: Line, opts: { ambient?: boolean } = {}) {
+  bubble(s: Speaker, line: Line, opts: { ambient?: boolean; focus?: boolean } = {}) {
+    const dur = 3600 + line.en.length * 25;
+    // bạn / đồ trên bàn đang nói: cả văn phòng "im" một nhịp, không chen câu vu vơ vào
+    if (opts.focus) this.focusUntil = this.scene.time.now + dur;
     if (opts.ambient) {
       // câu vu vơ: tối đa ~1 câu mỗi 2,5 giây và không lặp lại câu vừa nói gần đây (đỡ "Got a sec?" ×4)
       const now = this.scene.time.now;
-      if (this.bubbles.length >= 3 || now - this.lastAmbient < 2500 || this.recent.includes(line.en)) return;
+      if (this.bubbles.length >= 3 || now - this.lastAmbient < 2500 || this.recent.includes(line.en) || this.focused()) return;
+      // người nói đang bị thẻ nhiệm vụ / HUD che thì thôi, bong bóng sẽ nằm sau UI
+      const lim = hudLimits(this.scene, s.sprite.x - 4, s.sprite.x + 4);
+      if (s.sprite.y > lim.bottom || s.sprite.y - CHAR_H < lim.top) return;
       this.lastAmbient = now;
       this.recent.push(line.en);
       if (this.recent.length > 40) this.recent.shift();
@@ -161,28 +169,43 @@ export class OfficeFun {
     this.placers.set(c, place);
     this.bubbles.push(c);
     this.scene.tweens.add({ targets: c, alpha: 1, scale: 1, duration: 180, ease: 'Back.out' });
-    this.scene.time.delayedCall(3600 + line.en.length * 25, () => this.dropBubble(c));
+    this.scene.time.delayedCall(dur, () => this.dropBubble(c));
   }
 
   /** Bong bóng mới đè lên bong bóng cũ gần đó thì xếp chồng (thường: lên trên; lật: xuống dưới), không che nhau */
   private stack(c: Phaser.GameObjects.Container, x: number, y: number, bw: number, bh: number, flip: boolean) {
-    const older = this.bubbles.slice(0, Math.max(0, this.bubbles.indexOf(c))).flatMap((b) => {
+    const older = [...this.fading, ...this.bubbles.slice(0, Math.max(0, this.bubbles.indexOf(c)))].flatMap((b) => {
       const m = this.meta.get(b);
       return m && b.active ? [{ x: b.x, y: b.y, bw: m.bw, bh: m.bh, flip: m.flip }] : [];
     });
     return stackBox(x, y, bw, bh, flip, older);
   }
 
+  /** bạn hoặc đồ trên bàn vừa nói (câu vu vơ và cặp nói chuyện tạm nhường) */
+  focused() {
+    return this.scene.time.now < this.focusUntil;
+  }
+
   private dropBubble(c: Phaser.GameObjects.Container) {
-    if (!c.active) return;
+    if (!c.active || this.fading.has(c)) return;
     this.placers.delete(c);
-    this.meta.delete(c);
-    this.scene.tweens.add({ targets: c, alpha: 0, y: c.y - 4, duration: 220, onComplete: () => c.destroy() });
+    // giữ meta tới khi mờ hẳn để bong bóng mới vẫn xếp né bong bóng đang mờ
+    this.fading.add(c);
+    this.scene.tweens.add({
+      targets: c, alpha: 0, y: c.y - 4, duration: 220,
+      onComplete: () => {
+        this.fading.delete(c);
+        this.meta.delete(c);
+        c.destroy();
+      },
+    });
     this.bubbles = this.bubbles.filter((b) => b !== c);
   }
 
   private clearBubbles() {
     this.bubbles.forEach((b) => b.destroy());
+    this.fading.forEach((b) => b.destroy());
+    this.fading.clear();
     this.placers.clear();
     this.meta.clear();
     this.bubbles = [];

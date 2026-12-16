@@ -1,7 +1,7 @@
 import { WordDetail } from './WordCard';
 import { useMemo, useState } from 'react';
 import { VOCAB } from '../content';
-import { PRACTICE_XP, useGame } from '../store/gameStore';
+import { practiceXpOf, useGame } from '../store/gameStore';
 import { speak, ttsAvailable } from '../speech/tts';
 
 const shuffle = <T,>(a: T[]) => {
@@ -19,6 +19,7 @@ export default function Notebook() {
   const day = useGame((s) => s.day);
   const setPanel = useGame((s) => s.setPanel);
   const due = vocab.filter((v) => (srs[v]?.due ?? day) <= day);
+  const boost = useGame((s) => practiceXpOf(s) > 3);
   const [tab, setTab] = useState<'list' | 'review' | 'practice'>(due.length ? 'review' : 'list');
 
   return (
@@ -37,7 +38,7 @@ export default function Notebook() {
           ☕ Ôn tập {due.length > 0 && `(${due.length})`}
         </button>
         <button className={tab === 'practice' ? 'on' : ''} onClick={() => setTab('practice')}>
-          💪 Luyện thêm
+          💪 Luyện thêm{boost && ' ×3'}
         </button>
       </div>
       {tab === 'list' ? <WordList /> : tab === 'review' ? <Review dueIds={due} /> : <Review key="practice" dueIds={vocab} practice />}
@@ -94,6 +95,7 @@ function Review({ dueIds, practice = false }: { dueIds: string[]; practice?: boo
   const vocab = useGame((s) => s.vocab);
   const reviewWord = useGame((s) => s.reviewWord);
   const practiceWord = useGame((s) => s.practiceWord);
+  const pxp = useGame(practiceXpOf);
   const slow = useGame((s) => s.settings.slowSpeech);
   // Chốt danh sách câu hỏi khi mở tab (tối đa 10 từ)
   const [queue] = useState(() => shuffle(dueIds).slice(0, 10));
@@ -117,7 +119,7 @@ function Review({ dueIds, practice = false }: { dueIds: string[]; practice?: boo
           <b>
             {score}/{queue.length}
           </b>
-          Hoàn thành buổi {practice ? 'luyện thêm' : 'ôn tập'}! +{score * (practice ? PRACTICE_XP : 5)} XP
+          Hoàn thành buổi {practice ? 'luyện thêm' : 'ôn tập'}! +{score * (practice ? pxp : 5)} XP
         </div>
         <p className="vi">
           {practice

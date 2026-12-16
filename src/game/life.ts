@@ -5,7 +5,7 @@ import Phaser from 'phaser';
 import banter from '../content/banter.json';
 import { T, type Dir } from './art';
 import { SPRITE_H as CHAR_H } from './crew';
-import { faceToward, neighborPairs } from './funLogic';
+import { ShuffleBag, faceToward, neighborPairs } from './funLogic';
 import type { Line, OfficeFun, Speaker } from './fun';
 import type { P } from './pathfinding';
 
@@ -212,6 +212,7 @@ export class OfficeLife {
 
   /** cặp đang nói chuyện trên màn hình nói tới lúc này */
   private talkUntil = 0;
+  private chatBag?: ShuffleBag<Line[]>;
 
   private visible(s: Phaser.GameObjects.Sprite) {
     return this.scene.cameras.main.worldView.contains(s.x, s.y - CHAR_H / 2);
@@ -226,7 +227,7 @@ export class OfficeLife {
       .filter(([a, b]) => this.visible(a.sprite) && !this.busy.has(a.sprite) && !this.busy.has(b.sprite));
     if (!pairs.length) return;
     const [a, b] = pick(pairs);
-    const chat = pick(banter.chats) as Line[];
+    const chat = (this.chatBag ??= new ShuffleBag(banter.chats as Line[][])).next();
     this.conversation([
       { who: a, sp: { key: 'extra', sprite: a.sprite, lift: 0, name: a.name }, other: b },
       { who: b, sp: { key: 'extra', sprite: b.sprite, lift: 0, name: b.name }, other: a },
@@ -266,7 +267,7 @@ export class OfficeLife {
     // trên màn hình chỉ một cặp đang nói chuyện thành lời; cặp khác cùng lúc thì "nói thầm" (chỉ hiện dấu ...)
     const now = this.scene.time.now;
     const onScreen = people.some((p) => this.visible(p.who.sprite));
-    const quiet = onScreen && this.talkUntil > now;
+    const quiet = onScreen && (this.talkUntil > now || this.o.fun.focused());
     if (onScreen && !quiet) this.talkUntil = now + total - 1500;
     for (const p of people) {
       p.who.sprite.setFrame(`${faceToward(tileOf(p.who.sprite), tileOf(p.other.sprite))}-0`);
@@ -277,7 +278,7 @@ export class OfficeLife {
         if (this.o.blocked()) return;
         const p = people[l.who === 'a' ? 0 : 1];
         this.hop(p.who.sprite);
-        if (quiet) this.emote(p.who.sprite, 'dots', 0);
+        if (quiet || this.o.fun.focused()) this.emote(p.who.sprite, 'dots', 0);
         else this.o.fun.bubble(p.sp, l);
       }),
     );

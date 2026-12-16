@@ -209,7 +209,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .radio-group input { grid-row: span 2; accent-color: var(--violet); }
 .radio-group span { font-size: 12.5px; color: var(--muted); }
 .toggle { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 14px; }
-.toggle input { accent-color: var(--violet); width: 18px; height: 18px; }
+.toggle input { accent-color: var(--violet); width: 18px; height: 18px; flex: none; }
 .volume { display: flex; gap: 10px; align-items: center; margin: 4px 0 8px 26px; font-size: 13px; }
 .volume input { flex: 1; min-width: 0; accent-color: var(--violet); height: 24px; }
 .volume b { width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
@@ -717,6 +717,10 @@ button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; font-weig
 @media (pointer: coarse) {
   .close { width: 40px; height: 40px; }
   .mini { min-width: 32px; min-height: 32px; }
+  .cc-swatches { gap: 8px; }
+  .cc-swatches button { width: 34px; height: 34px; }
+  .mission-title .later-btn { min-height: 34px; padding: 6px 11px; }
+  .toggle input[type=checkbox] { width: 20px; height: 20px; flex: none; }
 }
 @media (pointer: coarse) and (min-width: 361px) {
   .icon-btn { width: 40px; height: 40px; }
@@ -748,17 +752,26 @@ button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; font-weig
 .vibe-grid button.on { border-color: var(--violet); box-shadow: 0 2px 0 var(--violet); }
 
 /* ---------------- màn thăng chức ---------------- */
-.ceremony { text-align: center; position: relative; overflow: hidden; }
+.ceremony { text-align: center; position: relative; overflow-x: hidden; padding-bottom: 0; }
+/* chân modal dính đáy: nút chính luôn thấy được dù nội dung dài */
+.modal-foot { position: sticky; bottom: 0; z-index: 2; margin: 8px -20px 0; padding: 10px 20px 14px; background: var(--paper); box-shadow: 0 -8px 12px -8px rgba(14, 10, 34, .25); }
+.modal.eod { padding-bottom: 0; }
+.link-btn { background: none; border: 0; color: var(--violet); font-weight: 800; font-size: 13px; padding: 8px 4px; min-height: 36px; cursor: pointer; }
+@media (max-height: 560px) {
+  .biz-card { max-width: 230px; padding: 9px 12px; margin-bottom: 8px; }
+  .biz-card .nm { font-size: 16px; }
+  .ceremony .px-font.big { margin: 2px 0 6px; }
+}
 .ceremony .px-font.big { font-size: 16px; color: var(--coral); margin: 6px 0 10px; line-height: 1.5; text-shadow: 0 3px 0 var(--paper-edge); }
 .biz-card { margin: 4px auto 12px; max-width: 320px; aspect-ratio: 1.75; border-radius: 12px; padding: 14px 16px; text-align: left; color: #fff; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #2a1f4a, #5b3fa0 60%, #ff8a5c); box-shadow: 0 0 0 2px var(--edge), 0 6px 0 2px var(--edge); animation: cardIn .7s cubic-bezier(.2, .9, .3, 1.3); }
 .biz-card .co { font-size: 10px; letter-spacing: .14em; opacity: .85; }
-.biz-card .nm { font-size: 20px; font-weight: 800; }
+.biz-card .nm { font-size: 20px; font-weight: 800; overflow-wrap: anywhere; line-height: 1.15; }
 .biz-card .tt { font-size: 12px; color: #ffe08a; }
 .biz-card .tag { font-size: 11px; font-style: italic; opacity: .9; background: none; padding: 0; }
 @keyframes cardIn { from { transform: rotateY(90deg) scale(.8); opacity: 0; } }
 .ceremony .perk { font-size: 14px; background: #fff; border: 2px dashed var(--paper-edge); border-radius: 12px; padding: 8px; margin: 0 0 10px; }
 .ceremony .perk small, .ceremony .sl-cg small { display: block; color: var(--muted); font-size: 12px; }
-.sl-cg { text-align: left; display: flex; flex-direction: column; gap: 7px; margin: 0 0 12px; max-height: 38vh; overflow-y: auto; }
+.sl-cg { text-align: left; display: flex; flex-direction: column; gap: 7px; margin: 0 0 4px; }
 .sl-cg .row { display: flex; gap: 8px; align-items: flex-start; animation: slIn .3s ease-out both; }
 .sl-cg .row > :first-child { flex: none; border-radius: 8px; overflow: hidden; }
 .sl-cg .row b { font-size: 12.5px; }
@@ -771,3 +784,4 @@ button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; font-weig
   .task-card { padding: 8px 12px 9px 16px; gap: 3px; font-size: 14px; }
   .task-card em { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; }
 }
+.promo.warn { background: #fff4d6; border-color: #e8b64a; color: #6b4a00; font-size: 13.5px; }

@@ -4,6 +4,7 @@ import { persist } from 'zustand/middleware';
 import type { PlayerProfile, RepKind } from '../content/types';
 import { DAYS, EVENTS, MISSIONS, STAGES, missionById } from '../content';
 import { SUBLEVELS, migrateXp, xpToReachLevel } from '../systems/progression';
+import { progressOf, reviewCatchUp } from '../systems/missions';
 
 export type AnswerMode = 'pick' | 'speak' | 'write';
 export type Screen = 'title' | 'character' | 'tutorial' | 'email' | 'play' | 'endOfDay';
@@ -26,6 +27,8 @@ interface DayStats {
   /** cho bản tin cuối ngày "Today at Sunshine" */
   wrong?: number;
   gossip?: number;
+  /** nhánh gossip đã tìm hôm nay (chơi lại ngày vẫn đếm lại được) */
+  gossipIds?: string[];
   slack?: number;
   bugs?: number;
 }
@@ -150,6 +153,9 @@ let toastId = 1;
 
 /** XP mỗi câu đúng khi luyện thêm trong sổ tay (ít hơn ôn tập đúng lịch: 5) */
 export const PRACTICE_XP = 3;
+/** ngày review mà chưa đủ XP: luyện thêm được gấp ba để bắt kịp */
+export const practiceXpOf = (s: { day: number; completed: string[]; xp: number; stage: number }) =>
+  reviewCatchUp(progressOf(s)) ? PRACTICE_XP * 3 : PRACTICE_XP;
 
 export const useGame = create<GameState>()(
   persist(
@@ -226,7 +232,7 @@ export const useGame = create<GameState>()(
           };
         });
         get().toast(`✅ ${m.title}  +${bonusXp} XP`, 'xp');
-        if (promoted) get().toast(`🎉 PROMOTED! Bạn đã lên ${STAGES[m.stage].title}`, 'level');
+        // thăng chức: màn Ceremony đã chúc mừng, không bắn thêm toast trùng
       },
 
       startNextDay: () =>
@@ -238,7 +244,7 @@ export const useGame = create<GameState>()(
 
       practiceWord: (correct) =>
         set((s) =>
-          correct ? { xp: s.xp + PRACTICE_XP, dayStats: { ...s.dayStats, xp: s.dayStats.xp + PRACTICE_XP } } : {},
+          correct ? { xp: s.xp + practiceXpOf(s), dayStats: { ...s.dayStats, xp: s.dayStats.xp + practiceXpOf(s) } } : {},
         ),
 
       reviewWord: (id, correct) =>
@@ -301,11 +307,13 @@ export const useGame = create<GameState>()(
       resetAll: () => set({ ...initial, slack: undefined, gossip: undefined, incoming: null, dayStart: initialDayStart(), settings: get().settings, profile: get().profile, activeMission: null, idleNpc: null, panel: 'none' }),
       setLaptopTab: (laptopTab) => set({ laptopTab }),
       findGossip: (id) =>
-        set((s) =>
-          s.gossip?.includes(id)
-            ? {}
-            : { gossip: [...(s.gossip ?? []), id], dayStats: { ...s.dayStats, gossip: (s.dayStats.gossip ?? 0) + 1 } },
-        ),
+        set((s) => {
+          // câu gossip được 0 điểm nhưng không phải câu sai: trả lại lượt "wrong" mà recordAnswer vừa đếm
+          const ds = { ...s.dayStats, wrong: Math.max(0, (s.dayStats.wrong ?? 0) - 1) };
+          const today = ds.gossipIds ?? [];
+          if (!today.includes(id)) Object.assign(ds, { gossipIds: [...today, id], gossip: (ds.gossip ?? 0) + 1 });
+          return { gossip: s.gossip?.includes(id) ? s.gossip : [...(s.gossip ?? []), id], dayStats: ds };
+        }),
       recordBug: () => set((s) => ({ dayStats: { ...s.dayStats, bugs: (s.dayStats.bugs ?? 0) + 1 } })),
       closeCeremony: () => set({ ceremony: null }),
       deliverSlack: (id) =>

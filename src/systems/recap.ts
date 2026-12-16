@@ -3,6 +3,7 @@ import { EXTRAS, vibeOf, type Line } from '../content/extras';
 
 export interface RecapStats {
   answers: number;
+  firstTry?: number;
   wrong?: number;
   slack?: number;
   gossip?: number;
@@ -30,12 +31,17 @@ export function buildRecap(day: number, name: string, vibe: string | undefined, 
   const L = (l: Line, n = 0): Line => ({ en: fill(l.en, name, n), vi: fill(l.vi, name, n) });
   const R = EXTRAS.recap;
   const lines: Line[] = [];
-  const wrong = st.wrong ?? 0;
+  // save cũ chưa có bộ đếm wrong: ước lượng bằng số câu không đúng ngay lần đầu
+  const wrong = st.wrong ?? Math.max(0, st.answers - (st.firstTry ?? st.answers));
   if (st.answers > 0) lines.push(wrong === 0 ? L(pick(R.perfect)) : L(pick(R.wrong), wrong));
   lines.push((st.slack ?? 0) > 0 ? L(pick(R.slack), st.slack) : L(pick(R.noSlack)));
   if ((st.gossip ?? 0) > 0) lines.push(L(pick(R.gossip), st.gossip));
   if ((st.bugs ?? 0) > 0) lines.push(L(pick(R.bugs), st.bugs));
-  const office = [...R.office];
-  for (let i = 0; i < 2 && office.length; i++) lines.push(L(office.splice(Math.floor(r() * office.length), 1)[0]));
-  return { title: fill(vibeOf(vibe).recap, name), headline: L(pick(R.headline)), lines };
+  // tin văn phòng và tiêu đề xoay vòng theo ngày: hết một lượt mới lặp lại (không bốc ngẫu nhiên trùng hoài)
+  const o = R.office;
+  const start = (day * 2) % o.length;
+  for (let i = 0; i < Math.min(2, o.length); i++) lines.push(L(o[(start + i) % o.length]));
+  const v = vibeOf(vibe);
+  const titles = [v.recap, ...(v.recaps ?? [])];
+  return { title: fill(titles[day % titles.length], name), headline: L(R.headline[(day * 5) % R.headline.length]), lines };
 }

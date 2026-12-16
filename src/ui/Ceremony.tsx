@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { NPCS, STAGES } from '../content';
 import { EXTRAS } from '../content/extras';
 import { useGame } from '../store/gameStore';
@@ -13,6 +13,7 @@ export default function Ceremony() {
   const close = useGame((s) => s.closeCeremony);
   const guide = useGame((s) => s.settings.guide);
   const [shown, setShown] = useState(0);
+  const lastRef = useRef<HTMLDivElement>(null);
   const promo = stage ? EXTRAS.promotion[String(stage)] : undefined;
   const msgs = promo?.slack ?? [];
   // tin chúc mừng hiện dần như đang có người gõ
@@ -24,6 +25,23 @@ export default function Ceremony() {
     const t = setTimeout(() => setShown((n) => n + 1), shown === 0 ? 900 : 1100);
     return () => clearTimeout(t);
   }, [shown, msgs.length]);
+  // tin mới hiện ra thì cuộn tới (nút chính vẫn dính đáy)
+  useEffect(() => {
+    if (shown > 0) lastRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [shown]);
+  // Esc / Enter đóng như các panel khác
+  useEffect(() => {
+    if (!stage) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [stage, close]);
   const confetti = useMemo(
     () => Array.from({ length: 36 }, (_, i) => ({ left: Math.random() * 100, delay: Math.random() * 1.5, dur: 2.4 + Math.random() * 2, color: COLORS[i % COLORS.length] })),
     [stage],
@@ -60,7 +78,7 @@ export default function Ceremony() {
               # announcements
             </small>
             {msgs.slice(0, shown).map((m, i) => (
-              <div className="row" key={i}>
+              <div className="row" key={i} ref={i === shown - 1 ? lastRef : undefined}>
                 {NPCS[m.from] ? <Portrait look={NPCS[m.from].look} size={30} /> : <PlayerPortrait profile={profile} size={30} />}
                 <div>
                   <b>{NPCS[m.from]?.name ?? m.from}</b>
@@ -72,9 +90,11 @@ export default function Ceremony() {
             {shown < msgs.length && <small style={{ color: 'var(--muted)' }}>{NPCS[msgs[shown].from]?.name ?? 'Someone'} is typing…</small>}
           </div>
         )}
-        <button className="btn primary wide" onClick={close}>
-          Nhận chức mới 🎉
-        </button>
+        <div className="modal-foot">
+          <button className="btn primary wide" onClick={close}>
+            Nhận chức mới 🎉
+          </button>
+        </div>
       </div>
     </div>
   );

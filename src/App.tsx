@@ -11,7 +11,7 @@ import EventTicker from './ui/EventTicker';
 import { CharacterScreen, EndOfDay, MorningEmail, TitleScreen, Tutorial } from './ui/Screens';
 import { useGame } from './store/gameStore';
 import { useSlackFeed } from './ui/useSlackFeed';
-import { availableMissionFor, channelOf, missionsOfDay, progressOf } from './systems/missions';
+import { availableMissionFor, channelOf, missionsOfDay, progressOf, xpShortForTomorrowReview } from './systems/missions';
 import { levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL } from './systems/progression';
 import { bus } from './bus';
 import { setAmbience, setAmbienceVolume } from './speech/ambience';
@@ -21,6 +21,7 @@ export default function App() {
   const panel = useGame((s) => s.panel);
   const dialogueOpen = useGame((s) => !!s.activeMission || !!s.idleNpc);
   const toasts = useGame((s) => s.toasts);
+  const ceremonyOpen = useGame((s) => s.ceremony != null);
 
   // NPC được chọn trên bản đồ → mở mission hoặc câu thoại idle
   useEffect(
@@ -54,6 +55,17 @@ export default function App() {
   useEffect(() => {
     if (import.meta.env.DEV) Object.assign(window, { __game: useGame, __missions: { missionsOfDay, channelOf } });
   }, []);
+
+  // hôm trước ngày review mà XP còn thiếu: nhắc sớm để còn làm side task, khỏi tới ngày review mới biết
+  const day = useGame((s) => s.day);
+  const warnedDay = useRef(0);
+  useEffect(() => {
+    if (screen !== 'play' || warnedDay.current === day) return;
+    const st = useGame.getState();
+    const short = xpShortForTomorrowReview(progressOf(st));
+    warnedDay.current = day;
+    if (short > 0) st.toast(`📋 Mai là Performance Review! Hồ sơ còn thiếu ~${short} XP. Hôm nay làm thêm side task nhé.`, 'info');
+  }, [screen, day]);
 
   // thông báo lên cấp
   const xp = useGame((s) => s.xp);
@@ -112,7 +124,7 @@ export default function App() {
       {screen === 'endOfDay' && <EndOfDay />}
 
       <div className="toasts">
-        {screen === 'play' && toasts.map((t) => (
+        {screen === 'play' && !ceremonyOpen && toasts.map((t) => (
           <div key={t.id} className={`toast ${t.kind}`}>
             {t.text}
           </div>
