@@ -47,6 +47,20 @@ export default function Settings() {
         <input type="checkbox" checked={settings.ambience !== false} onChange={(e) => setSetting('ambience', e.target.checked)} />
         Tiếng nền văn phòng (xì xào, gõ phím…)
       </label>
+      <label className={`volume${settings.ambience === false ? ' off' : ''}`}>
+        <span>Âm lượng tiếng nền</span>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          step={5}
+          value={settings.ambienceVolume ?? 50}
+          disabled={settings.ambience === false}
+          aria-label="Âm lượng tiếng nền"
+          onChange={(e) => setSetting('ambienceVolume', Number(e.target.value))}
+        />
+        <b>{settings.ambienceVolume ?? 50}%</b>
+      </label>
 
       <h4>Tiến trình</h4>
       <div className="row-btns">

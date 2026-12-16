@@ -214,10 +214,12 @@ describe('office ambience', () => {
   it('ships the murmur loop and is a no-op without AudioContext', async () => {
     const { existsSync } = await import('node:fs');
     expect(existsSync('public/audio/ambience/office-murmur.mp3')).toBe(true);
-    const { setAmbience, setAmbienceRoom } = await import('../src/speech/ambience');
+    const { setAmbience, setAmbienceRoom, setAmbienceVolume } = await import('../src/speech/ambience');
     expect(() => {
       setAmbience(true);
       setAmbienceRoom(0.4);
+      setAmbienceVolume(0.8);
+      setAmbienceVolume(NaN);
       setAmbience(false);
     }).not.toThrow();
   });

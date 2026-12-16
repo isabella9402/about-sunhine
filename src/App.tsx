@@ -12,7 +12,7 @@ import { useGame } from './store/gameStore';
 import { availableMissionFor, channelOf, missionsOfDay } from './systems/missions';
 import { levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL } from './systems/progression';
 import { bus } from './bus';
-import { setAmbience } from './speech/ambience';
+import { setAmbience, setAmbienceVolume } from './speech/ambience';
 
 export default function App() {
   const screen = useGame((s) => s.screen);
@@ -33,6 +33,8 @@ export default function App() {
 
   // tiếng nền văn phòng chỉ khi đang ở trong văn phòng
   const ambience = useGame((s) => s.settings.ambience !== false);
+  const ambienceVolume = useGame((s) => s.settings.ambienceVolume ?? 50);
+  useEffect(() => setAmbienceVolume(ambienceVolume / 100), [ambienceVolume]);
   useEffect(() => setAmbience(ambience && (screen === 'play' || screen === 'email')), [ambience, screen]);
 
   // Cổng debug cho test tự động (chỉ ở bản dev)

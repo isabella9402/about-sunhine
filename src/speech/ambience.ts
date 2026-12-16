@@ -19,7 +19,9 @@ let room = 1;
 let ducked = false;
 const timers: number[] = [];
 
-const MASTER = 0.55;
+/** 0.55 ứng với âm lượng mặc định 50% trong Cài đặt */
+const MASTER = 1.1;
+let volume = 0.5;
 const DUCK = 0.3;
 
 function ensureCtx() {
@@ -42,7 +44,7 @@ function ensureCtx() {
   return ctx;
 }
 
-const level = () => (wanted ? MASTER * room * (ducked ? DUCK : 1) : 0);
+const level = () => (wanted ? MASTER * volume * room * (ducked ? DUCK : 1) : 0);
 function applyLevel(t = 0.4) {
   if (!ctx || !master) return;
   master.gain.cancelScheduledValues(ctx.currentTime);
@@ -194,6 +196,14 @@ export function setAmbience(on: boolean) {
 }
 
 /** Độ ồn theo phòng: 1 = khu làm việc chung, nhỏ hơn trong phòng kín */
+/** Âm lượng tiếng nền, 0..1 (thanh trượt trong Cài đặt) */
+export function setAmbienceVolume(v: number) {
+  const nv = Math.min(1, Math.max(0, Number.isFinite(v) ? v : 0.5));
+  if (nv === volume) return;
+  volume = nv;
+  applyLevel(0.15);
+}
+
 export function setAmbienceRoom(level: number) {
   if (level === room) return;
   room = level;
