@@ -30,6 +30,7 @@
       "choices": [
         {
           "text": "agreed 😄 let's rebuild it properly: each risk with likelihood, impact and an owner. top three I see: the 2009 POS, the pen test slot, referral fraud. what am I missing?",
+          "text_vi": "đồng ý 😄 mình làm lại cho đàng hoàng: mỗi rủi ro có khả năng xảy ra, mức tác động và người phụ trách. top ba mình thấy: POS đời 2009, lịch kiểm thử xâm nhập (pen test), gian lận ở tính năng giới thiệu bạn bè (referral). mình còn thiếu gì?",
           "score": 25,
           "rep": {
             "team": 1
@@ -39,26 +40,31 @@
         },
         {
           "text": "ha, fair. could we do 20 minutes now? you list the infra risks, I'll add scope and people risks, then we score them together before tomorrow",
+          "text_vi": "haha, công bằng. giờ mình làm 20 phút được không? bạn liệt kê rủi ro hạ tầng, mình thêm rủi ro phạm vi và con người, rồi cùng chấm điểm trước ngày mai",
           "score": 22,
           "explain_vi": "Chia việc rõ ràng, làm cùng nhau, có giới hạn thời gian.",
           "next": "missing"
         },
         {
           "text": "Mara isn't a risk, she's the client. let's just delete both lines and add a few generic ones like 'delay' and 'budget', that should be enough for tomorrow",
+          "text_vi": "chị Mara đâu phải rủi ro, chị ấy là khách hàng. xoá cả hai dòng rồi thêm vài cái chung chung như \"trễ\" với \"ngân sách\", vậy là đủ cho mai rồi",
           "score": 8,
           "explain_vi": "Đúng, nhưng đó mới là sửa một dòng. Log vẫn gần như trống và mai đã họp ban chỉ đạo.",
           "react": "fair, Mara isn't a risk. but 'delay' and 'budget' aren't risks either, they're feelings",
           "react_vi": "đúng, Mara không phải rủi ro. nhưng 'trễ' với 'ngân sách' cũng không phải, đó là cảm xúc",
           "better": "let's rebuild it properly: each risk with likelihood, impact and an owner. what am I missing?",
+          "better_vi": "mình làm lại cho đàng hoàng: mỗi rủi ro có khả năng xảy ra, mức tác động và người phụ trách. mình còn thiếu gì?",
           "next": "missing"
         },
         {
           "text": "2 risks is great 👍 if we don't write it down, it isn't real. that's how i handle my bank balance too",
+          "text_vi": "2 rủi ro là tuyệt 👍 không ghi ra thì nó không có thật. mình cũng xử lý số dư tài khoản ngân hàng kiểu vậy",
           "score": 2,
           "explain_vi": "Rủi ro không biến mất khi bạn không ghi nó ra, cũng như số dư tài khoản vậy. Nó chỉ xuất hiện bất ngờ hơn, ngay trước ban chỉ đạo. 🙈",
           "react": "i handled an SSL certificate like that once. it ended at 2 a.m.",
           "react_vi": "mình từng xử lý một chứng chỉ SSL kiểu đó. kết thúc lúc 2 giờ sáng.",
           "better": "let's rebuild it properly: each risk with likelihood, impact and an owner",
+          "better_vi": "mình làm lại cho đàng hoàng: mỗi rủi ro có khả năng xảy ra, mức tác động và người phụ trách",
           "retry": true
         }
       ]
@@ -71,23 +77,27 @@
       "choices": [
         {
           "text": "good catches, both. could you own the certificate risk? renew it this week and we close it. and let's ask the POS vendor about weekends today",
+          "text_vi": "phát hiện hay, cả hai. bạn phụ trách rủi ro chứng chỉ được không? gia hạn trong tuần này là mình đóng nó. và hôm nay mình hỏi bên cung cấp POS về chuyện cuối tuần luôn",
           "score": 25,
           "explain_vi": "Gán chủ cho rủi ro, có hạn chót, và kiểm chứng giả định ngay thay vì để nằm đó.",
           "next": "score"
         },
         {
           "text": "classic. who has access to renew it? whoever that is should own it, with a due date before launch week, and we log it in the register today",
+          "text_vi": "kinh điển. ai có quyền gia hạn? người đó nên phụ trách, với hạn chót trước tuần ra mắt, và hôm nay mình ghi vào sổ rủi ro (register)",
           "score": 22,
           "explain_vi": "Logic đúng: người có quyền làm thì nhận trách nhiệm, kèm hạn chót.",
           "next": "score"
         },
         {
           "text": "certificates renew themselves, right? I think it's automatic on most platforms, so we can probably leave it off the list for now",
+          "text_vi": "chứng chỉ tự gia hạn mà, đúng không? mình nghĩ hầu hết nền tảng đều tự động, nên chắc tạm thời bỏ nó khỏi danh sách cũng được",
           "score": 8,
           "explain_vi": "Chứng chỉ tự gia hạn... cho tới khi không. Đây là nguyên nhân của rất nhiều sự cố thật.",
           "react": "'automatic' is the word right before 'outage' in most of my incident reports",
           "react_vi": "'tự động' là từ đứng ngay trước 'sự cố' trong phần lớn báo cáo sự cố của mình",
           "better": "could you be the risk owner for the certificate? renew it this week and we close it",
+          "better_vi": "bạn làm người phụ trách rủi ro (risk owner) chứng chỉ được không? gia hạn trong tuần này là mình đóng nó",
           "next": "score"
         }
       ]
@@ -100,6 +110,7 @@
       "choices": [
         {
           "text": "high likelihood, high impact: it's old, undocumented and on the critical path. early warning sign: POS errors above 2% in testing. mitigation: integrate in week one",
+          "text_vi": "khả năng cao, tác động cao: nó cũ, không có tài liệu và nằm trên đường găng (critical path). dấu hiệu cảnh báo sớm: lỗi POS trên 2% khi test. giảm thiểu: tích hợp ngay tuần đầu",
           "score": 25,
           "rep": {
             "team": 1
@@ -109,17 +120,20 @@
         },
         {
           "text": "let's score it with evidence: how often has the POS API failed in Mara's logs this month? that tells us more than a feeling, and Jungkook can pull it today",
+          "text_vi": "mình chấm điểm bằng bằng chứng nhé: tháng này API của POS lỗi bao nhiêu lần trong log của chị Mara? cái đó nói được nhiều hơn cảm giác, và hôm nay Jungkook lấy số liệu được",
           "score": 22,
           "explain_vi": "Đòi dữ liệu thay vì cảm tính. Rất đúng.",
           "next": "twist"
         },
         {
           "text": "medium sounds fine. Jungkook knows the system best, and if he says medium, I'd trust him. let's not overthink the scoring, we have a lot to cover",
+          "text_vi": "trung bình nghe ổn mà. Jungkook rành hệ thống nhất, bạn ấy nói trung bình thì mình tin. đừng nghĩ nhiều vụ chấm điểm, còn nhiều thứ phải làm",
           "score": 8,
           "explain_vi": "Hệ thống từ 2009, tài liệu scan xoay ngang, nằm trên đường găng... mà \"trung bình\"?",
           "react": "jungkook also rated a ghost pepper 'medium'. then he cried for an hour",
           "react_vi": "jungkook cũng chấm ớt ma là 'trung bình'. sau đó khóc cả tiếng",
           "better": "high likelihood and high impact: it's old, undocumented and on the critical path",
+          "better_vi": "khả năng cao và tác động cao: nó cũ, không có tài liệu và nằm trên đường găng (critical path)",
           "next": "twist"
         }
       ]
@@ -132,6 +146,7 @@
       "choices": [
         {
           "text": "good thing we asked today, not on launch day. let's log it as a dependency, get the exact hours, and put it on tomorrow's steering agenda with two options",
+          "text_vi": "may mà hôm nay hỏi, chứ không phải vào ngày ra mắt. mình ghi nó là một phụ thuộc (dependency), hỏi giờ chính xác, rồi đưa vào chương trình họp ban chỉ đạo (steering) ngày mai kèm hai phương án",
           "score": 25,
           "rep": {
             "boss": 1
@@ -141,17 +156,20 @@
         },
         {
           "text": "could we ask them to move maintenance by one weekend? if they can't, we launch on Monday instead. either way it goes to Bank tomorrow, with the cost of each",
+          "text_vi": "mình nhờ họ dời bảo trì sang tuần sau được không? nếu không được thì mình ra mắt vào thứ Hai. đằng nào mai cũng đưa lên anh Bank, kèm chi phí của từng phương án",
           "score": 22,
           "explain_vi": "Đề xuất hai hướng cụ thể và nêu rõ ai cần biết.",
           "next": "vendor"
         },
         {
           "text": "let's not mention it tomorrow, it might get fixed. no point worrying the steering committee before we know what the vendor will actually do",
+          "text_vi": "mai đừng nhắc tới, biết đâu nó tự ổn. lo cho ban chỉ đạo trước khi biết bên cung cấp thật sự làm gì cũng chẳng để làm gì",
           "score": 8,
           "explain_vi": "Giấu rủi ro khỏi ban chỉ đạo là cách nhanh nhất để mất lòng tin. Ngày mai Bank sẽ hỏi.",
           "react": "it might get fixed. it might also become the whole meeting tomorrow",
           "react_vi": "có thể nó được sửa. cũng có thể nó thành toàn bộ cuộc họp ngày mai",
           "better": "let's log it as a dependency and put it on tomorrow's steering agenda with two options",
+          "better_vi": "mình ghi nó là một phụ thuộc (dependency) rồi đưa vào chương trình họp ban chỉ đạo (steering) ngày mai kèm hai phương án",
           "next": "appetite"
         }
       ]
@@ -163,17 +181,20 @@
       "choices": [
         {
           "text": "then let's ask Mara to make that call this week. I'll log it as a dependency with her as owner, and plan a Monday launch as our backup",
+          "text_vi": "vậy mình nhờ chị Mara gọi cuộc đó trong tuần này. mình sẽ ghi nó là phụ thuộc (dependency) do chị ấy phụ trách, và lên kế hoạch ra mắt thứ Hai làm phương án dự phòng",
           "score": 25,
           "explain_vi": "Chọn đúng người có quan hệ, gán chủ, và có phương án dự phòng.",
           "next": "appetite"
         },
         {
           "text": "ok, let's wait and see. maybe the vendor will move the date on their own, and we don't want to push them while the contract is being renewed",
+          "text_vi": "ok, chờ xem sao. biết đâu bên cung cấp tự dời ngày, mà mình cũng không muốn ép họ khi đang gia hạn hợp đồng",
           "score": 10,
           "explain_vi": "\"Chờ xem\" với một phụ thuộc rơi đúng ngày ra mắt là quá mạo hiểm.",
           "react": "wait and see is a great strategy for bread dough. not for launch weekends",
           "react_vi": "chờ xem là chiến lược tuyệt vời cho bột bánh mì. không phải cho cuối tuần ra mắt",
           "better": "let's ask Mara to make that call this week, and plan a Monday launch as our backup",
+          "better_vi": "mình nhờ chị Mara gọi cuộc đó trong tuần này, và lên kế hoạch ra mắt thứ Hai làm phương án dự phòng",
           "next": "appetite"
         }
       ]
@@ -186,6 +207,7 @@
       "choices": [
         {
           "text": "tell him our risk appetite for launch is low: referral only switches on with fraud checks and legal approval. the POS weekend goes to tomorrow's steering with options",
+          "text_vi": "nói với anh ấy là mức chấp nhận rủi ro (risk appetite) cho buổi ra mắt của mình thấp: tính năng giới thiệu bạn bè chỉ bật khi có kiểm tra chống gian lận và được pháp lý duyệt. vụ POS cuối tuần sẽ đưa lên họp ban chỉ đạo mai kèm phương án",
           "score": 25,
           "rep": {
             "boss": 1
@@ -195,17 +217,20 @@
         },
         {
           "text": "could I answer him directly? two lines from me beats a translation. Copter translates very literally, and I'd rather he hear the numbers from me",
+          "text_vi": "mình trả lời trực tiếp anh ấy được không? hai dòng từ mình còn hơn một bản dịch. anh Copter dịch sát chữ lắm, mình muốn anh Bank nghe số liệu từ chính mình",
           "score": 22,
           "explain_vi": "Trao đổi trực tiếp với sếp về rủi ro thay vì qua trung gian. Hợp lý.",
           "next": "end"
         },
         {
           "text": "tell him no risk at all. we have a plan for everything, the team is strong, and the client is happy, so he can relax about the launch this weekend. I'd even bet my weekend on it",
+          "text_vi": "nói với anh ấy là không có rủi ro gì hết. mình có kế hoạch cho mọi thứ, team mạnh, khách hàng vui, nên cuối tuần này anh ấy cứ yên tâm vụ ra mắt. mình còn dám cược cả cuối tuần của mình",
           "score": 8,
           "explain_vi": "Không có dự án nào \"không rủi ro\". Bank biết điều đó, và giờ Bank nghi ngờ bạn.",
           "react": "your weekend is already in the RAID log. under 'risks'",
           "react_vi": "cuối tuần của bạn đã nằm trong RAID log rồi. ở mục 'rủi ro'",
           "better": "tell him our risk appetite for launch is low: referral only switches on with fraud checks and legal approval",
+          "better_vi": "nói với anh ấy là mức chấp nhận rủi ro (risk appetite) cho buổi ra mắt của mình thấp: tính năng giới thiệu bạn bè chỉ bật khi có kiểm tra chống gian lận và được pháp lý duyệt",
           "next": "end"
         }
       ]

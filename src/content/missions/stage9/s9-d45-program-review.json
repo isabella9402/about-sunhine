@@ -1,0 +1,292 @@
+{
+  "id": "s9-d45-program-review",
+  "stage": 9,
+  "day": 45,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Give the steering committee an honest program status",
+  "title_vi": "Báo cáo trung thực trạng thái chương trình trước ban chỉ đạo",
+  "npc": "bank",
+  "location": "ceo_office",
+  "vocab": [
+    "roll-up",
+    "benefits-realization",
+    "rag-status",
+    "watermelon-project"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Steering committee. Copter had printed a forty-page pack; the printer jammed on page two, so it's now one page. Around the table: Bank, Mara with a flat white, and Priya Raman on screen from Nova, with an eyebrow exactly like Linh's impression. Bank: \"Sunshine Platform. One colour for the program first, then the projects.\"",
+      "npcLine_vi": "Họp ban chỉ đạo. Copter đã in bộ tài liệu bốn mươi trang; máy in kẹt giấy ở trang hai, nên giờ chỉ còn một trang. Quanh bàn: anh Bank, Mara với ly flat white, và Priya Raman trên màn hình từ Nova, với cái nhướng mày y hệt Linh diễn lại. Anh Bank: \"Sunshine Platform. Một màu cho cả chương trình trước, rồi tới từng dự án.\"",
+      "guide_vi": "RAG status = trạng thái Đỏ/Vàng/Xanh (Red/Amber/Green). Báo cáo cấp chương trình: một màu cho cả chương trình trước, rồi từng dự án, rồi quyết định cần xin.",
+      "choices": [
+        {
+          "text": "Program: amber. Lotus is green, Nova is amber after the migration delay, and the design system is amber after the budget cut. One decision needed today.",
+          "text_vi": "Chương trình: vàng. Lotus xanh, Nova vàng sau sự chậm trễ của đợt chuyển hệ thống, và hệ thống thiết kế vàng sau vụ cắt ngân sách. Hôm nay cần một quyết định.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Đúng thứ tự anh Bank yêu cầu: màu chương trình, màu từng dự án kèm lý do, rồi báo trước có quyết định cần xin.",
+          "next": "rollup"
+        },
+        {
+          "text": "Amber overall. Good news first, though: we absorbed the fifteen percent cut without missing a single client milestone. The amber comes from a week's slip on Nova and a smaller design system. I'll need one decision from you.",
+          "text_vi": "Tổng thể là vàng. Nhưng tin tốt trước: chúng ta đã xử lý vụ cắt mười lăm phần trăm mà không trễ một mốc nào của khách hàng. Màu vàng đến từ việc Nova chậm một tuần và hệ thống thiết kế nhỏ lại. Em sẽ cần anh chị ra một quyết định.",
+          "score": 22,
+          "explain_vi": "Màu trước, tin tốt có số liệu. Chỉ thiếu màu riêng của từng dự án.",
+          "next": "goodnews"
+        },
+        {
+          "text": "Green! Two of the three projects are basically fine, so on average the program is green.",
+          "text_vi": "Xanh! Hai trên ba dự án về cơ bản là ổn, nên tính trung bình thì chương trình là xanh.",
+          "score": 8,
+          "explain_vi": "Màu của chương trình không phải là trung bình cộng. Đây là cách một dự án 'dưa hấu' ra đời.",
+          "react": "On average. If one foot is in ice and one is in fire, on average I'm comfortable.",
+          "react_vi": "Tính trung bình. Nếu một chân trong băng và một chân trong lửa, thì trung bình anh thấy dễ chịu.",
+          "better": "Program: amber. Lotus green, Nova amber, design system amber. One decision needed today.",
+          "better_vi": "Chương trình: vàng. Lotus xanh, Nova vàng, hệ thống thiết kế vàng. Hôm nay cần một quyết định.",
+          "next": "rollup"
+        },
+        {
+          "text": "Let me start with a forty-slide history of the program, from the very beginning.",
+          "text_vi": "Để em bắt đầu bằng bốn mươi trang chiếu (slide) về lịch sử chương trình, từ thuở ban đầu.",
+          "score": 2,
+          "explain_vi": "Bốn mươi trang lịch sử trong một buổi họp mười lăm phút. Máy in của Copter đã từ chối thay bạn. 🖨️",
+          "react": "Copter's printer died on page two. I believe it was mercy.",
+          "react_vi": "Máy in của Copter chết ở trang hai. Anh tin đó là lòng thương xót.",
+          "better": "Program: amber. Then one line per project.",
+          "better_vi": "Chương trình: vàng. Rồi mỗi dự án một dòng.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "goodnews",
+      "npcLine": "Bank: \"Good news noted. Copter, underline it.\" Copter underlines it. \"Now the projects. One colour each.\"",
+      "npcLine_vi": "Anh Bank: \"Đã ghi nhận tin tốt. Copter, gạch chân.\" Copter gạch chân. \"Giờ tới từng dự án. Mỗi dự án một màu.\"",
+      "guide_vi": "Mỗi dự án: một màu và một lý do ngắn.",
+      "choices": [
+        {
+          "text": "Lotus: green. Nova: amber, one week behind from the migration. Design system: amber, smaller scope after the cut.",
+          "text_vi": "Lotus: xanh. Nova: vàng, chậm một tuần vì đợt chuyển hệ thống. Hệ thống thiết kế: vàng, phạm vi nhỏ lại sau vụ cắt ngân sách.",
+          "score": 25,
+          "explain_vi": "Ba dự án, ba màu, ba lý do. Không thừa một chữ.",
+          "next": "rollup"
+        },
+        {
+          "text": "They're all roughly on track, more or less, in their own way. I'd say mostly greenish, with some amber moments.",
+          "text_vi": "Tất cả đều đại khái đúng tiến độ, ít nhiều, theo cách riêng của chúng. Em thấy phần lớn là hơi xanh, có vài lúc vàng.",
+          "score": 8,
+          "explain_vi": "'Hơi xanh, có lúc vàng' không phải là trạng thái. Ban chỉ đạo cần màu rõ ràng cho từng dự án.",
+          "react": "'Greenish, with amber moments.' This is a status report, not a sunset.",
+          "react_vi": "'Hơi xanh, có lúc vàng.' Đây là báo cáo trạng thái, không phải hoàng hôn.",
+          "better": "Lotus: green. Nova: amber, one week behind. Design system: amber, smaller scope.",
+          "better_vi": "Lotus: xanh. Nova: vàng, chậm một tuần. Hệ thống thiết kế: vàng, phạm vi nhỏ lại.",
+          "next": "rollup"
+        }
+      ]
+    },
+    {
+      "id": "rollup",
+      "npcLine": "Priya, on screen: \"One question. At my last vendor, every report was green outside and red inside. A watermelon project, every month. Here, Lotus is green, two projects are amber, and the program is amber. How exactly do you roll up the status?\"",
+      "npcLine_vi": "Priya, trên màn hình: \"Một câu hỏi. Ở nhà cung cấp trước của tôi, báo cáo nào cũng xanh bên ngoài, đỏ bên trong. Tháng nào cũng là một dự án dưa hấu (watermelon project). Ở đây, Lotus xanh, hai dự án vàng, và chương trình là vàng. Chính xác thì các bạn tổng hợp trạng thái thế nào?\"",
+      "guide_vi": "Roll-up = tổng hợp trạng thái từ cấp dự án lên cấp chương trình. Quy tắc rõ ràng: chương trình không thể 'xanh hơn' dự án tệ nhất đang ảnh hưởng tới mục tiêu chung.",
+      "choices": [
+        {
+          "text": "Simple rule: the program can't be greener than its worst project on a shared goal. Two ambers on the critical path means amber. No averaging.",
+          "text_vi": "Quy tắc đơn giản: chương trình không thể xanh hơn dự án tệ nhất ảnh hưởng tới mục tiêu chung. Hai dự án vàng trên đường găng nghĩa là vàng. Không tính trung bình.",
+          "score": 25,
+          "rep": {
+            "client": 2
+          },
+          "explain_vi": "Một quy tắc tổng hợp (roll-up) ngắn, rõ, ai cũng kiểm tra được. Đúng thứ Priya chưa từng có ở nhà cung cấp cũ.",
+          "next": "decision"
+        },
+        {
+          "text": "We don't average colours. Each project reports its own status against the same criteria, and the program takes the most serious one that touches a shared milestone. You'll get the same rule every month, written in the charter.",
+          "text_vi": "Chúng tôi không tính trung bình các màu. Mỗi dự án báo cáo trạng thái của mình theo cùng một bộ tiêu chí, và chương trình lấy màu nghiêm trọng nhất có ảnh hưởng tới mốc chung. Chị sẽ thấy cùng một quy tắc mỗi tháng, ghi rõ trong điều lệ.",
+          "score": 22,
+          "explain_vi": "Đầy đủ và minh bạch, có cả cam kết nhất quán. Hơi dài cho một câu trả lời trên màn hình.",
+          "next": "decision"
+        },
+        {
+          "text": "We look at the overall feeling, really. If the team feels positive, we lean closer to green.",
+          "text_vi": "Thật ra chúng tôi nhìn vào cảm giác chung. Nếu team thấy tích cực, chúng tôi nghiêng về màu xanh.",
+          "score": 8,
+          "explain_vi": "Cảm giác của team không phải là tiêu chí. Đây chính xác là cách dự án dưa hấu ra đời.",
+          "react": "'Overall feeling.' Priya's eyebrow just left the frame. Literally.",
+          "react_vi": "'Cảm giác chung.' Cái nhướng mày của Priya vừa vọt ra khỏi khung hình. Theo đúng nghĩa đen.",
+          "better": "The program can't be greener than its worst project on a shared goal. No averaging.",
+          "better_vi": "Chương trình không thể xanh hơn dự án tệ nhất ảnh hưởng tới mục tiêu chung. Không tính trung bình.",
+          "next": "decision"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "npcLine": "Bank: \"Good. The decision?\" Priya leans in. Mara puts her cup down.",
+      "npcLine_vi": "Anh Bank: \"Tốt. Quyết định là gì?\" Priya nghiêng người tới gần màn hình. Mara đặt ly xuống.",
+      "guide_vi": "Xin quyết định: nêu vấn đề, các phương án, đề xuất của bạn, và hạn chót cần quyết.",
+      "choices": [
+        {
+          "text": "Nova's go-live. Option one: keep the date, but ship without live tracking. Option two: one week later, complete. I recommend option two. Priya, your call by Friday.",
+          "text_vi": "Ngày chạy chính thức của Nova. Phương án một: giữ ngày, nhưng ra mắt khi chưa có theo dõi trực tiếp. Phương án hai: lùi một tuần, đầy đủ tính năng. Tôi đề xuất phương án hai. Priya, chị quyết trước thứ Sáu nhé.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Hai phương án thật, một đề xuất, đúng người quyết, và hạn chót. Mẫu xin quyết định chuẩn.",
+          "next": "mara"
+        },
+        {
+          "text": "Priya, this one is yours. We can keep the original date and add live tracking a week later, or move go-live by one week and launch complete. My recommendation is the full launch, because your drivers get one training, not two.",
+          "text_vi": "Priya, quyết định này là của chị. Chúng tôi có thể giữ ngày ban đầu và bổ sung theo dõi trực tiếp một tuần sau, hoặc lùi ngày chạy chính thức một tuần và ra mắt đầy đủ. Tôi đề xuất ra mắt đầy đủ, vì tài xế của chị chỉ phải học một lần, không phải hai.",
+          "score": 22,
+          "explain_vi": "Lý do đề xuất rất thuyết phục (tài xế chỉ học một lần). Chỉ thiếu hạn chót.",
+          "next": "mara"
+        },
+        {
+          "text": "We'll try our best to keep the date. If it slips, we'll let you know as soon as we can.",
+          "text_vi": "Chúng tôi sẽ cố hết sức để giữ ngày. Nếu bị trễ, chúng tôi sẽ báo chị sớm nhất có thể.",
+          "score": 8,
+          "explain_vi": "Không có phương án, không có đề xuất. Ban chỉ đạo không có gì để quyết định cả.",
+          "react": "'Try our best.' Priya didn't join by video for 'try our best'.",
+          "react_vi": "'Cố hết sức.' Priya không gọi video vào đây để nghe 'cố hết sức'.",
+          "better": "Option one: keep the date without live tracking. Option two: one week later, complete. I recommend two.",
+          "better_vi": "Phương án một: giữ ngày, chưa có theo dõi trực tiếp. Phương án hai: lùi một tuần, đầy đủ. Tôi đề xuất phương án hai.",
+          "next": "mara"
+        }
+      ]
+    },
+    {
+      "id": "mara",
+      "npcLine": "Priya: \"Option two. One week, complete. Fine.\" Mara sets her cup down. \"Before we move on: if Nova needs an extra week, does that week come out of Lotus? I have four hundred posters' worth of trauma.\"",
+      "npcLine_vi": "Priya: \"Phương án hai. Một tuần, đầy đủ. Được.\" Mara đặt ly xuống. \"Trước khi chuyển ý: nếu Nova cần thêm một tuần, tuần đó có bị lấy từ Lotus không? Tôi vẫn còn ám ảnh với bốn trăm tấm poster.\"",
+      "guide_vi": "Bảo vệ cam kết với khách hàng khác trong cùng chương trình: nói rõ nguồn lực nào bị ảnh hưởng và nguồn lực nào không.",
+      "choices": [
+        {
+          "text": "No. Nova's extra week uses Nova's own team; Lotus keeps everyone. The only shared piece is the design system, and its core is already delivered.",
+          "text_vi": "Không ạ. Tuần thêm của Nova dùng chính team của Nova; Lotus giữ nguyên mọi người. Phần dùng chung duy nhất là hệ thống thiết kế, và phần lõi của nó đã bàn giao rồi.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Trả lời thẳng 'không', rồi chứng minh bằng việc tách nguồn lực rõ ràng. Mara có thể cất bộ poster đi.",
+          "next": "benefits"
+        },
+        {
+          "text": "Good question, and the answer is no. We checked it with J-Hope yesterday: Jungkook stays on Nova, Jimin stays on Lotus, and the shared design system components are already delivered. Your phase 2 dates don't move.",
+          "text_vi": "Câu hỏi hay, và câu trả lời là không. Hôm qua chúng tôi đã kiểm tra với anh J-Hope: Jungkook ở lại Nova, Jimin ở lại Lotus, và các thành phần dùng chung của hệ thống thiết kế đã bàn giao xong. Các mốc giai đoạn 2 của chị không thay đổi.",
+          "score": 22,
+          "explain_vi": "Cụ thể tới từng người. Rất trấn an.",
+          "next": "benefits"
+        },
+        {
+          "text": "Probably not. We'll see how it goes and keep you posted if anything changes.",
+          "text_vi": "Chắc là không đâu. Để xem tình hình thế nào, có gì thay đổi chúng tôi sẽ báo chị.",
+          "score": 8,
+          "explain_vi": "'Chắc là không' với một khách hàng từng bị ám ảnh vì trễ hạn? Mara cần câu trả lời chắc chắn.",
+          "react": "'Probably. We'll see.' Mara is reaching for her poster folder.",
+          "react_vi": "'Chắc là. Để xem.' Mara đang với lấy tập hồ sơ poster của chị ấy.",
+          "better": "No. Nova's extra week uses Nova's own team; Lotus keeps everyone.",
+          "better_vi": "Không ạ. Tuần thêm của Nova dùng team của Nova; Lotus giữ nguyên mọi người.",
+          "next": "benefits"
+        }
+      ]
+    },
+    {
+      "id": "benefits",
+      "npcLine": "Bank: \"Now the investors' question. They cut fifteen percent. They'll ask what they're still getting for the other eighty-five. Not features. Benefits.\"",
+      "npcLine_vi": "Anh Bank: \"Giờ tới câu hỏi của các nhà đầu tư. Họ cắt mười lăm phần trăm. Họ sẽ hỏi với tám mươi lăm phần trăm còn lại, họ vẫn nhận được gì. Không phải tính năng. Lợi ích.\"",
+      "guide_vi": "Benefits realization = hiện thực hoá lợi ích: chứng minh dự án tạo ra giá trị kinh doanh thật (doanh thu, tiết kiệm), không chỉ giao tính năng.",
+      "choices": [
+        {
+          "text": "Three benefits we track: Lotus has 40,000 loyalty members since launch, Nova cuts dispatch time by a third, and the design system saves each team about a sprint per quarter.",
+          "text_vi": "Ba lợi ích chúng ta theo dõi: Lotus có 40.000 thành viên khách hàng thân thiết từ khi ra mắt, Nova giảm một phần ba thời gian điều phối xe, và hệ thống thiết kế giúp mỗi team tiết kiệm khoảng một sprint mỗi quý.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Ba lợi ích kinh doanh, mỗi dự án một con số. Đúng ngôn ngữ của nhà đầu tư.",
+          "next": "copter"
+        },
+        {
+          "text": "I'd show a benefits realization page: for each project, the business goal from the charter, today's number, and the target. Lotus members, Nova dispatch time, design system hours saved. Investors see value, not a feature list.",
+          "text_vi": "Em sẽ trình bày một trang về hiện thực hoá lợi ích (benefits realization): với mỗi dự án, mục tiêu kinh doanh trong điều lệ, con số hiện tại, và mục tiêu. Thành viên của Lotus, thời gian điều phối của Nova, số giờ tiết kiệm nhờ hệ thống thiết kế. Nhà đầu tư thấy giá trị, không phải danh sách tính năng.",
+          "score": 22,
+          "explain_vi": "Một cấu trúc báo cáo lợi ích rất tốt. Đưa luôn con số thì còn mạnh hơn.",
+          "next": "copter"
+        },
+        {
+          "text": "We delivered forty-two features this quarter. That's a lot of features.",
+          "text_vi": "Quý này chúng ta đã giao bốn mươi hai tính năng. Nhiều tính năng lắm.",
+          "score": 8,
+          "explain_vi": "Anh Bank vừa nói: không phải tính năng. Số lượng tính năng không cho biết giá trị kinh doanh.",
+          "react": "Forty-two features. The investors will ask which ones made money. Then they will ask again.",
+          "react_vi": "Bốn mươi hai tính năng. Các nhà đầu tư sẽ hỏi cái nào làm ra tiền. Rồi họ sẽ hỏi lại lần nữa.",
+          "better": "Lotus has 40,000 loyalty members, Nova cuts dispatch time by a third, and the design system saves a sprint per quarter.",
+          "better_vi": "Lotus có 40.000 thành viên thân thiết, Nova giảm một phần ba thời gian điều phối, và hệ thống thiết kế tiết kiệm một sprint mỗi quý.",
+          "next": "copter"
+        }
+      ]
+    },
+    {
+      "id": "copter",
+      "npcLine": "Copter raises his pen. \"Sorry. For the minutes. The design system 'saves a sprint per quarter': is that measured, or estimated? I need to write one of those two words.\"",
+      "npcLine_vi": "Copter giơ bút lên. \"Xin lỗi. Để ghi biên bản. Hệ thống thiết kế 'tiết kiệm một sprint mỗi quý': đó là số đo thực tế, hay số ước tính? Em cần ghi một trong hai chữ đó.\"",
+      "guide_vi": "Copter không biết nói dối và buộc bạn phải chính xác. Phân biệt số đo thực tế (measured) và số ước tính (estimated). Thừa nhận ngay, và nói khi nào có số đo thật.",
+      "choices": [
+        {
+          "text": "Estimated, thank you, Copter. It's based on the first two sprints. We'll have a measured number at the end of the quarter, and I'll report it then.",
+          "text_vi": "Ước tính ạ, cảm ơn anh Copter. Nó dựa trên hai sprint đầu tiên. Cuối quý chúng ta sẽ có số đo thực tế, và em sẽ báo cáo lúc đó.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Thừa nhận ngay, nói rõ cơ sở của con số, và hẹn ngày có số đo thật. Uy tín tăng, không giảm.",
+          "next": "end"
+        },
+        {
+          "text": "Good catch. Please write 'estimated, from two sprints of data'. Linh is tracking reuse in every pull request now, so next month's pack will show the measured figure, whether it's better or worse.",
+          "text_vi": "Phát hiện hay đấy anh. Anh ghi giúp em 'ước tính, từ dữ liệu của hai sprint'. Giờ Linh đang theo dõi mức tái sử dụng trong mọi PR, nên bộ tài liệu tháng sau sẽ có số đo thực tế, dù tốt hơn hay tệ hơn.",
+          "score": 22,
+          "explain_vi": "Chính xác và minh bạch, kèm cách đo trong tương lai. Rất tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Just write 'measured'. It's close enough, and nobody's going to check.",
+          "text_vi": "Cứ ghi 'đo thực tế' đi anh. Cũng gần đúng mà, chẳng ai kiểm tra đâu.",
+          "score": 8,
+          "explain_vi": "Copter không ghi 'gần đúng'. Và nhà đầu tư thì có kiểm tra.",
+          "react": "Copter just put his pen down. In this room, that is a very loud sound.",
+          "react_vi": "Copter vừa đặt bút xuống. Trong căn phòng này, đó là một âm thanh rất lớn.",
+          "better": "Estimated, from the first two sprints. We'll have a measured number at quarter end.",
+          "better_vi": "Ước tính, từ hai sprint đầu tiên. Cuối quý sẽ có số đo thực tế.",
+          "next": "end"
+        },
+        {
+          "text": "Copter, why are you always so picky about everything?",
+          "text_vi": "Anh Copter, sao lúc nào anh cũng khó tính với mọi thứ vậy?",
+          "score": 2,
+          "explain_vi": "Chính sự 'khó tính' đó giúp biên bản của Copter vượt qua mọi cuộc kiểm toán. Đừng tấn công người giữ sự thật. 📝",
+          "react": "Copter is picky. That's why his minutes survive audits. Yours would not.",
+          "react_vi": "Copter khó tính. Vì vậy biên bản của cậu ấy qua được kiểm toán. Của em thì không.",
+          "better": "Estimated. We'll have a measured number at the end of the quarter.",
+          "better_vi": "Ước tính ạ. Cuối quý sẽ có số đo thực tế.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Bank closes the page. \"Amber, with a plan, and the numbers labelled honestly.\" Priya: \"Better than my last vendor's green.\" She leaves the call. Mara finishes her flat white and nods at you. Copter writes the last line of the minutes and turns the page towards Bank. Bank reads it, and for a second the corner of his mouth moves. Copter, quietly: \"Minuted, sir. All of it.\"",
+      "npcLine_vi": "Anh Bank gập trang giấy lại. \"Vàng, có kế hoạch, và các con số được ghi nhãn trung thực.\" Priya: \"Tốt hơn màu xanh của nhà cung cấp cũ của tôi.\" Chị rời cuộc gọi. Mara uống nốt ly flat white và gật đầu với bạn. Copter viết dòng cuối của biên bản rồi xoay trang giấy về phía anh Bank. Anh Bank đọc, và trong một giây khoé miệng anh ấy khẽ động. Copter nói khẽ: \"Đã ghi biên bản, thưa anh. Tất cả.\"",
+      "end": true
+    }
+  ]
+}

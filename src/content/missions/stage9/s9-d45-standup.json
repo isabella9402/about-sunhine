@@ -1,0 +1,171 @@
+{
+  "id": "s9-d45-standup",
+  "stage": 9,
+  "day": 45,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up: dress rehearsal",
+  "title_vi": "Stand-up: tổng duyệt",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "dress-rehearsal",
+    "talking-points"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "J-Hope bursts in with a stopwatch. \"Speed stand-up! Today it doubles as a dress rehearsal for your steering committee. You get sixty seconds for the program status, exactly like at two o'clock. The whole team is the audience. Linh is playing Priya. She's practised the eyebrow.\"",
+      "npcLine_vi": "J-Hope xông vào với chiếc đồng hồ bấm giờ. \"Stand-up tốc độ! Hôm nay nó kiêm luôn buổi tổng duyệt (dress rehearsal) cho buổi họp ban chỉ đạo của em. Em có sáu mươi giây cho trạng thái chương trình, y như lúc hai giờ chiều. Cả team là khán giả. Linh đóng vai Priya. Cô ấy đã tập cả cái nhướng mày.\"",
+      "guide_vi": "Talking points = các ý chính cần nói. Báo cáo chương trình: trạng thái chung trước, rồi từng dự án, rồi quyết định cần xin.",
+      "choices": [
+        {
+          "text": "Overall: amber. Lotus green, Nova amber because the migration cost us a week, design system amber after the cut. One decision needed: Nova's go-live date.",
+          "text_vi": "Tổng thể: vàng. Lotus xanh, Nova vàng vì đợt chuyển hệ thống làm mình mất một tuần, hệ thống thiết kế vàng sau khi bị cắt. Cần một quyết định: ngày chạy chính thức của Nova.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Màu tổng thể trước, mỗi dự án một lý do, và quyết định cần xin ở cuối. Năm mươi giây là đủ.",
+          "next": "priya"
+        },
+        {
+          "text": "Three talking points. One: the budget cut is absorbed with no client milestone lost. Two: Nova is a week behind because of the migration. Three: I need a decision on Nova's date today. Overall colour: amber.",
+          "text_vi": "Ba ý chính (talking points). Một: vụ cắt ngân sách đã được xử lý mà không trễ mốc nào của khách hàng. Hai: Nova chậm một tuần vì đợt chuyển hệ thống. Ba: hôm nay em cần một quyết định về ngày của Nova. Màu tổng thể: vàng.",
+          "score": 22,
+          "explain_vi": "Cấu trúc rõ ràng, nhưng màu tổng thể nên đặt lên đầu, không phải cuối.",
+          "next": "points"
+        },
+        {
+          "text": "Everything is basically fine! A few small delays here and there, but nothing anyone needs to worry about.",
+          "text_vi": "Về cơ bản mọi thứ đều ổn! Có vài chậm trễ nhỏ chỗ này chỗ kia, nhưng không có gì ai phải lo cả.",
+          "score": 8,
+          "explain_vi": "Không màu, không con số, không quyết định. Và 'không có gì phải lo' là câu khiến ban chỉ đạo lo nhất.",
+          "react": "'Basically fine'? Linh's Priya-eyebrow just went all the way up!",
+          "react_vi": "'Về cơ bản là ổn' á? Cái nhướng mày kiểu Priya của Linh vừa vọt lên tận trời!",
+          "better": "Overall: amber. Lotus green, Nova amber, design system amber. One decision needed: Nova's date.",
+          "better_vi": "Tổng thể: vàng. Lotus xanh, Nova vàng, hệ thống thiết kế vàng. Cần một quyết định: ngày của Nova.",
+          "next": "priya"
+        },
+        {
+          "text": "Can I go last? I need sixty seconds to think about my sixty seconds.",
+          "text_vi": "Em nói cuối được không? Em cần sáu mươi giây để nghĩ về sáu mươi giây của em.",
+          "score": 2,
+          "explain_vi": "Lúc hai giờ chiều không có ai nói sau bạn: bạn chính là chương trình họp. ⏱️",
+          "react": "Ha! At two o'clock, nobody goes after you. You ARE the agenda!",
+          "react_vi": "Ha! Lúc hai giờ, không ai nói sau em cả. Em CHÍNH LÀ chương trình họp!",
+          "better": "Overall: amber. One decision needed: Nova's go-live date.",
+          "better_vi": "Tổng thể: vàng. Cần một quyết định: ngày chạy chính thức của Nova.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "npcLine": "J-Hope clicks the stopwatch. \"Fifty-five seconds! Good. But Bank will stop you after 'three talking points' and say: 'Colour.' He always does. Try the opening again, colour first.\"",
+      "npcLine_vi": "J-Hope bấm đồng hồ. \"Năm mươi lăm giây! Tốt. Nhưng anh Bank sẽ ngắt lời em ngay sau câu 'ba ý chính' và nói: 'Màu.' Lần nào cũng vậy. Thử lại câu mở đầu đi, màu trước.\"",
+      "guide_vi": "Với lãnh đạo cấp cao: kết luận (màu tổng thể) luôn ở câu đầu tiên.",
+      "choices": [
+        {
+          "text": "Amber. No client milestone lost to the cut, Nova a week behind, and one decision needed on Nova's date.",
+          "text_vi": "Vàng. Không trễ mốc nào của khách hàng vì vụ cắt ngân sách, Nova chậm một tuần, và cần một quyết định về ngày của Nova.",
+          "score": 25,
+          "explain_vi": "Màu ở từ đầu tiên, rồi ba ý chính gói trong một câu.",
+          "next": "priya"
+        },
+        {
+          "text": "Okay, so first some context about how we got here, and then I'll get to the colour at the end, as a reveal.",
+          "text_vi": "Vâng, vậy trước hết là chút bối cảnh về việc mình đã đi tới đây thế nào, rồi cuối cùng em mới công bố màu, như một màn bất ngờ.",
+          "score": 8,
+          "explain_vi": "Anh Bank ghét hồi hộp. Có lần anh ấy bỏ về giữa phim vì hồi hộp.",
+          "react": "A reveal? Bank once walked out of a film because of suspense!",
+          "react_vi": "Màn bất ngờ á? Anh Bank từng bỏ về giữa phim chỉ vì hồi hộp đấy!",
+          "better": "Amber. No milestone lost to the cut, Nova a week behind, one decision needed.",
+          "better_vi": "Vàng. Không trễ mốc nào vì vụ cắt ngân sách, Nova chậm một tuần, cần một quyết định.",
+          "next": "priya"
+        }
+      ]
+    },
+    {
+      "id": "priya",
+      "npcLine": "Linh, as Priya, raises the eyebrow: \"Amber. Again. Why should my board believe your new date for Nova?\" The team goes 'ooooh'. Jungkook films it 'for training purposes'.",
+      "npcLine_vi": "Linh, trong vai Priya, nhướng mày: \"Vàng. Lại vàng. Vì sao hội đồng quản trị của tôi nên tin ngày mới của các bạn cho Nova?\" Cả team ồ lên. Jungkook quay video 'để phục vụ đào tạo'.",
+      "guide_vi": "Trả lời câu hỏi khó: dùng bằng chứng (nguyên nhân đã được xử lý, ngày mới có dự phòng), không hứa suông.",
+      "choices": [
+        {
+          "text": "Because the cause is fixed: the migration finished on Tuesday. The new date has a week of buffer, and you'll see our progress every Friday.",
+          "text_vi": "Vì nguyên nhân đã được xử lý: đợt chuyển hệ thống đã xong hôm thứ Ba. Ngày mới có một tuần dự phòng, và chị sẽ thấy tiến độ của chúng tôi mỗi thứ Sáu.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ba bằng chứng: nguyên nhân đã hết, có dự phòng, có cập nhật định kỳ. Priya thật cũng sẽ hạ mày.",
+          "next": "tip"
+        },
+        {
+          "text": "Fair question. The slip came from one dependency, Daniel's migration, which is now done and verified. I'd rather give you a date with buffer that we hit than a nicer date that we miss.",
+          "text_vi": "Câu hỏi hợp lý. Sự chậm trễ đến từ một phụ thuộc duy nhất, đợt chuyển hệ thống của Daniel, giờ đã xong và được kiểm chứng. Tôi thà đưa chị một ngày có dự phòng mà chúng tôi giữ được, còn hơn một ngày đẹp hơn mà chúng tôi lỡ.",
+          "score": 22,
+          "explain_vi": "Thành thật và có lập luận tốt về khoảng dự phòng.",
+          "next": "tip"
+        },
+        {
+          "text": "Because we promise. The whole team is working really, really hard on it.",
+          "text_vi": "Vì chúng tôi hứa. Cả team đang làm việc rất, rất chăm chỉ cho nó.",
+          "score": 8,
+          "explain_vi": "Lời hứa và sự chăm chỉ không phải là bằng chứng. Priya cần lý do để tin ngày mới.",
+          "react": "'We promise' is what I told my dentist about flossing. Evidence!",
+          "react_vi": "'Chúng tôi hứa' là câu anh nói với nha sĩ về chuyện dùng chỉ nha khoa. Bằng chứng đi!",
+          "better": "Because the migration is done, the new date has a week of buffer, and you'll see progress every Friday.",
+          "better_vi": "Vì đợt chuyển hệ thống đã xong, ngày mới có một tuần dự phòng, và chị sẽ thấy tiến độ mỗi thứ Sáu.",
+          "next": "tip"
+        }
+      ]
+    },
+    {
+      "id": "tip",
+      "npcLine": "J-Hope stops the stopwatch. \"Fifty-eight seconds! One tip from me: Bank always asks one question you didn't prepare for. Last time it was 'What keeps you up at night?' So. What keeps you up at night?\"",
+      "npcLine_vi": "J-Hope dừng đồng hồ. \"Năm mươi tám giây! Một mẹo từ anh: anh Bank luôn hỏi một câu em không chuẩn bị. Lần trước là 'Điều gì khiến em mất ngủ?' Vậy. Điều gì khiến em mất ngủ?\"",
+      "guide_vi": "Câu hỏi bất ngờ của CEO: trả lời ngắn, thật, kèm hành động bạn đang làm.",
+      "choices": [
+        {
+          "text": "Honestly? People. Tomás was burning out covering two projects. We've rebalanced the work, but our QA bus factor is still too low. I'm fixing that next.",
+          "text_vi": "Thật lòng ạ? Con người. Tomás suýt kiệt sức vì gánh hai dự án. Bọn em đã chia lại việc, nhưng mảng kiểm thử vẫn quá phụ thuộc vào một người. Đó là việc tiếp theo em sửa.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Một nỗi lo thật, đã có hành động, và còn việc tiếp theo. Câu trả lời của người quản lý chương trình.",
+          "next": "end"
+        },
+        {
+          "text": "The design system. Both apps depend on it, and it's the part we cut hardest. If it slips, Lotus and Nova slip together. That's why I'm checking in with Linh every week now.",
+          "text_vi": "Hệ thống thiết kế. Cả hai app đều phụ thuộc vào nó, và đó là phần bị cắt mạnh nhất. Nếu nó trễ, Lotus và Nova trễ theo. Vì vậy giờ tuần nào em cũng trao đổi với Linh.",
+          "score": 22,
+          "explain_vi": "Một rủi ro chương trình thật, có hành động theo dõi. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Nothing! I sleep like a baby.",
+          "text_vi": "Chẳng có gì cả! Em ngủ ngon như em bé.",
+          "score": 8,
+          "explain_vi": "Một Program Manager không có nỗi lo nào nghĩa là chưa nhìn kỹ chương trình.",
+          "react": "Like a baby? Babies wake up every two hours, screaming. That's... actually very PM.",
+          "react_vi": "Như em bé á? Em bé cứ hai tiếng lại thức dậy khóc ré lên. Thế thì... đúng chất PM thật.",
+          "better": "Honestly? People. Our QA bus factor is still too low, and I'm fixing that next.",
+          "better_vi": "Thật lòng ạ? Con người. Mảng kiểm thử vẫn quá phụ thuộc vào một người, và em sẽ sửa chuyện đó tiếp theo.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "J-Hope: \"You're ready! Colour first, evidence second, decision third.\" Linh drops the eyebrow. \"Being Priya is exhausting. I don't know how she does it.\" Jungkook: \"uploaded. 14 views. 13 are Jin.\"",
+      "npcLine_vi": "J-Hope: \"Em sẵn sàng rồi! Màu trước, bằng chứng sau, quyết định cuối.\" Linh hạ mày xuống. \"Làm Priya mệt thật. Không biết chị ấy làm thế nào.\" Jungkook: \"đăng rồi. 14 lượt xem. 13 lượt là anh Jin.\"",
+      "end": true
+    }
+  ]
+}

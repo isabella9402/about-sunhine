@@ -1,0 +1,182 @@
+{
+  "id": "s9-d45-exec-summary",
+  "stage": 9,
+  "day": 45,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Executive summary for the investors (P'Bank: 'short')",
+  "title": "Write the executive summary for the investors",
+  "title_vi": "Viết bản tóm tắt điều hành gửi nhà đầu tư",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [
+    "s9-d45-program-review"
+  ],
+  "vocab": [
+    "executive-summary",
+    "bottom-line-up-front"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nP'Bank would like an executive summary of today's review for the investors. They read it tonight. He said 'short'. Then he said 'shorter than that'. I hadn't said anything.\nI have the minutes: eleven pages. They include the moment the printer jammed. I can't remove facts, but I can choose not to send them.\nHow should the summary start?\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank muốn có một bản tóm tắt điều hành (executive summary) về buổi rà soát hôm nay để gửi các nhà đầu tư. Tối nay họ sẽ đọc. Anh ấy nói 'ngắn thôi'. Rồi anh ấy nói 'ngắn hơn thế nữa'. Tôi còn chưa nói gì.\nTôi có biên bản: mười một trang. Trong đó có cả khoảnh khắc máy in kẹt giấy. Tôi không thể xoá sự thật, nhưng tôi có thể chọn không gửi chúng đi.\nBản tóm tắt nên bắt đầu thế nào?\nTrân trọng,\nCopter",
+      "guide_vi": "Executive summary = bản tóm tắt cho lãnh đạo. BLUF (bottom line up front) = đưa kết luận lên đầu: người đọc bận chỉ đọc hai dòng đầu vẫn phải hiểu điều quan trọng nhất.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nBottom line up front: 'The program is amber, on budget after the 15% cut, with no client milestone missed. One decision taken: Nova moves one week.' Details go below that.\nBest regards",
+          "text_vi": "Chào anh Copter,\nKết luận lên đầu (bottom line up front): 'Chương trình ở mức vàng, đúng ngân sách sau khi cắt 15%, không trễ mốc nào của khách hàng. Một quyết định đã đưa ra: Nova lùi một tuần.' Chi tiết để bên dưới.\nThân,",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Hai câu đầu đã đủ toàn bộ câu chuyện: trạng thái, ngân sách, quyết định. Nhà đầu tư không cần đọc thêm cũng hiểu.",
+          "next": "subject"
+        },
+        {
+          "text": "Hi Copter,\nLet's open with the conclusion, not the history. Two sentences: the overall status and the one decision we made. Everything else, the colours per project, the benefits and the risks, goes underneath for anyone who wants it.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình mở đầu bằng kết luận, không phải lịch sử. Hai câu: trạng thái tổng thể và một quyết định đã đưa ra. Mọi thứ khác, màu từng dự án, lợi ích và rủi ro, để bên dưới cho ai muốn đọc.\nThân,",
+          "score": 22,
+          "explain_vi": "Đúng nguyên tắc, chỉ chưa viết ra hai câu đó.",
+          "next": "subject"
+        },
+        {
+          "text": "Hi Copter,\nLet's start with the background: how the program began in January, the original charter and the team structure. Context first.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình bắt đầu bằng bối cảnh: chương trình khởi đầu từ tháng Một thế nào, điều lệ ban đầu và cơ cấu team. Bối cảnh trước.\nThân,",
+          "score": 8,
+          "explain_vi": "Nhà đầu tư đã biết bối cảnh. Họ cần kết luận trước, và có thể không đọc tới đoạn thứ hai.",
+          "react": "Context first. The investors will be asleep by the charter. I can't lie: so will I.",
+          "react_vi": "Bối cảnh trước. Tới đoạn điều lệ là các nhà đầu tư ngủ rồi. Tôi không nói dối được: tôi cũng vậy.",
+          "better": "Hi Copter,\nBottom line up front: amber, on budget, no client milestone missed, Nova moves one week.\nBest regards",
+          "better_vi": "Chào anh Copter,\nKết luận lên đầu: vàng, đúng ngân sách, không trễ mốc nào của khách hàng, Nova lùi một tuần.\nThân,",
+          "next": "subject"
+        },
+        {
+          "text": "Hi Copter,\nJust send all eleven pages. Including the printer. Investors love transparency.\nBest regards",
+          "text_vi": "Chào anh Copter,\nCứ gửi cả mười một trang đi. Kể cả vụ máy in. Nhà đầu tư thích minh bạch mà.\nThân,",
+          "score": 2,
+          "explain_vi": "Minh bạch không có nghĩa là gửi mọi thứ. Mười một trang là cách chắc chắn nhất để không ai đọc. 📄",
+          "react": "Eleven pages, including a paper jam. P'Bank would read my resignation letter faster.",
+          "react_vi": "Mười một trang, kể cả một vụ kẹt giấy. Anh Bank đọc đơn xin nghỉ việc của tôi còn nhanh hơn.",
+          "better": "Hi Copter,\nTwo sentences up front: the status and the decision.\nBest regards",
+          "better_vi": "Chào anh Copter,\nHai câu ở đầu: trạng thái và quyết định.\nThân,",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "subject",
+      "npcLine": "Hi,\nAgreed. Now the subject line. Mine was 'Update'. P'Bank said that's what his phone notifications say. He ignores those.\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐồng ý. Giờ tới tiêu đề email. Tôi đặt là 'Cập nhật'. Anh Bank nói đó là chữ trên mấy cái thông báo điện thoại của anh ấy. Anh ấy toàn bỏ qua chúng.\nCopter",
+      "guide_vi": "Tiêu đề email cho lãnh đạo: chứa luôn kết luận, ngắn, cụ thể, để người đọc hiểu mà không cần mở.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nHow about: 'Sunshine Platform: amber, on budget, Nova +1 week (decided)'. The whole story fits in the subject.\nBest regards",
+          "text_vi": "Chào anh Copter,\nThế này thì sao: 'Sunshine Platform: vàng, đúng ngân sách, Nova +1 tuần (đã quyết)'. Cả câu chuyện nằm gọn trong tiêu đề.\nThân,",
+          "score": 25,
+          "explain_vi": "Tiêu đề kiểu BLUF: đọc tiêu đề là đủ hiểu. Không ai bỏ qua được.",
+          "next": "body"
+        },
+        {
+          "text": "Hi Copter,\nSomething they can understand without opening it: the program name, the colour and the decision. For example, 'Sunshine Platform review: amber, one decision taken'. Plain, but nobody can ignore it.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMột tiêu đề họ hiểu được mà không cần mở: tên chương trình, màu và quyết định. Ví dụ 'Rà soát Sunshine Platform: vàng, đã có một quyết định'. Giản dị, nhưng không ai bỏ qua được.\nThân,",
+          "score": 22,
+          "explain_vi": "Nguyên tắc đúng và có ví dụ. Có thể nói luôn quyết định là gì.",
+          "next": "body"
+        },
+        {
+          "text": "Hi Copter,\n'IMPORTANT!!! Please read!!!' That way they'll definitely open it.\nBest regards",
+          "text_vi": "Chào anh Copter,\n'QUAN TRỌNG!!! Vui lòng đọc!!!' Như vậy chắc chắn họ sẽ mở.\nThân,",
+          "score": 8,
+          "explain_vi": "Chữ in hoa và ba dấu chấm than trông giống thư rác hơn là báo cáo cho nhà đầu tư.",
+          "react": "Three exclamation marks. P'Bank's spam filter shares P'Bank's opinion.",
+          "react_vi": "Ba dấu chấm than. Bộ lọc thư rác của anh Bank có cùng quan điểm với anh Bank.",
+          "better": "Hi Copter,\n'Sunshine Platform: amber, on budget, Nova +1 week (decided)'.\nBest regards",
+          "better_vi": "Chào anh Copter,\n'Sunshine Platform: vàng, đúng ngân sách, Nova +1 tuần (đã quyết)'.\nThân,",
+          "next": "body"
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "npcLine": "Hi,\nGood. Now the body. P'Bank wants three bullet points at most. I drafted these:\n- The team worked extremely hard.\n- Morale is good despite challenges.\n- Copter printed the pack (one page).\nI can't lie: I'm proud of the third one. Do we keep it?\nCopter",
+      "npcLine_vi": "Chào bạn,\nTốt. Giờ tới phần nội dung. Anh Bank muốn tối đa ba gạch đầu dòng. Tôi đã soạn thế này:\n- Team đã làm việc cực kỳ chăm chỉ.\n- Tinh thần tốt dù có nhiều thử thách.\n- Copter đã in bộ tài liệu (một trang).\nTôi không nói dối được: tôi tự hào về gạch đầu dòng thứ ba. Mình giữ nó chứ?\nCopter",
+      "guide_vi": "Gạch đầu dòng trong bản tóm tắt điều hành phải là kết quả có số liệu, không phải tính từ. Từ chối khéo đề xuất của Copter.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nThe printing was heroic, but let's use results: one, benefits so far, with numbers; two, the 15% saving and where it came from; three, the top risk and its owner.\nBest regards",
+          "text_vi": "Chào anh Copter,\nVụ in ấn đúng là anh hùng, nhưng mình dùng kết quả nhé: một, lợi ích đạt được tới giờ, có số liệu; hai, khoản tiết kiệm 15% và nó đến từ đâu; ba, rủi ro lớn nhất và người chịu trách nhiệm.\nThân,",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Ghi nhận Copter, rồi thay ba tính từ bằng ba kết quả nhà đầu tư thật sự quan tâm.",
+          "next": "risk"
+        },
+        {
+          "text": "Hi Copter,\nLet's swap adjectives for numbers. 'Worked hard' becomes '15% saved with zero client milestones missed'. 'Morale' becomes 'no departures this quarter'. The printer stays in the minutes, where it will be remembered forever.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình đổi tính từ thành con số. 'Làm việc chăm chỉ' thành 'tiết kiệm 15% mà không trễ mốc nào của khách hàng'. 'Tinh thần' thành 'quý này không ai nghỉ việc'. Còn máy in thì ở lại trong biên bản, nơi nó sẽ được ghi nhớ mãi mãi.\nThân,",
+          "score": 22,
+          "explain_vi": "Biến tính từ thành số liệu rất khéo, và còn an ủi Copter. Tốt.",
+          "next": "risk"
+        },
+        {
+          "text": "Hi Copter,\nKeep all three! The investors should know how hard everyone worked this quarter.\nBest regards",
+          "text_vi": "Chào anh Copter,\nGiữ cả ba! Các nhà đầu tư nên biết mọi người đã làm việc chăm chỉ thế nào trong quý này.\nThân,",
+          "score": 8,
+          "explain_vi": "Chăm chỉ là quá trình, không phải kết quả. Nhà đầu tư muốn biết tiền của họ tạo ra gì.",
+          "react": "They will know we worked hard. They will not know if it worked.",
+          "react_vi": "Họ sẽ biết chúng ta làm việc chăm chỉ. Họ sẽ không biết nó có hiệu quả không.",
+          "better": "Hi Copter,\nLet's use results: benefits with numbers, the 15% saving, and the top risk.\nBest regards",
+          "better_vi": "Chào anh Copter,\nMình dùng kết quả nhé: lợi ích có số liệu, khoản tiết kiệm 15%, và rủi ro lớn nhất.\nThân,",
+          "next": "risk"
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "npcLine": "Hi,\nLast question. Should we mention that the design system benefit is estimated, not measured? P'Bank asked me to 'keep it positive'. I can't lie. But I can ask you first.\nCopter",
+      "npcLine_vi": "Chào bạn,\nCâu hỏi cuối. Mình có nên ghi rằng lợi ích của hệ thống thiết kế là số ước tính, không phải số đo thực tế không? Anh Bank dặn tôi 'giữ giọng tích cực'. Tôi không nói dối được. Nhưng tôi có thể hỏi bạn trước.\nCopter",
+      "guide_vi": "Trung thực trong báo cáo cho nhà đầu tư: ghi rõ số ước tính. Vẫn tích cực được: nói khi nào sẽ có số đo thật.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nYes, mention it: 'Estimated at about one sprint saved per quarter; measured figure due at quarter end.' Honest and still positive. Investors trust labels.\nBest regards",
+          "text_vi": "Chào anh Copter,\nCó, ghi rõ nhé: 'Ước tính tiết kiệm khoảng một sprint mỗi quý; số đo thực tế sẽ có vào cuối quý.' Trung thực mà vẫn tích cực. Nhà đầu tư tin những con số được ghi nhãn rõ.\nThân,",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Trung thực và tích cực cùng lúc, bằng một câu cụ thể. Copter sẽ không phải chọn giữa anh Bank và sự thật.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nYes. Positive and honest aren't opposites. If we hide it and the measured number comes in lower, the next summary loses all credibility. Label it 'estimated' and give the date we'll measure it.\nBest regards",
+          "text_vi": "Chào anh Copter,\nCó. Tích cực và trung thực không đối lập nhau. Nếu mình giấu đi và số đo thực tế thấp hơn, bản tóm tắt sau sẽ mất hết uy tín. Ghi nhãn 'ước tính' và nêu ngày sẽ đo.\nThân,",
+          "score": 22,
+          "explain_vi": "Lập luận sắc về uy tín lâu dài. Rất tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nLet's leave it out this time. P'Bank wants it positive, and the number is probably right anyway.\nBest regards",
+          "text_vi": "Chào anh Copter,\nLần này mình bỏ qua đi. Anh Bank muốn tích cực, mà con số chắc cũng đúng thôi.\nThân,",
+          "score": 8,
+          "explain_vi": "'Chắc cũng đúng' không phải là cơ sở để báo cáo nhà đầu tư. Và Copter không biết nói dối.",
+          "react": "'Probably right.' I would have to minute that the summary is probably right. I don't think I can.",
+          "react_vi": "'Chắc cũng đúng.' Tôi sẽ phải ghi biên bản rằng bản tóm tắt chắc là đúng. Tôi không nghĩ là tôi làm được.",
+          "better": "Hi Copter,\nYes, label it 'estimated', with the date we'll measure it.\nBest regards",
+          "better_vi": "Chào anh Copter,\nCó, ghi nhãn 'ước tính', kèm ngày sẽ đo.\nThân,",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nSent at 18:02. Two sentences, three bullets, one honest label. P'Bank read it before I had finished saying 'sent'.\nHe replied: 'Good.' Then a second message: 'Very good.' Then a third: 'Copter, why did you tell them I said very good?' I didn't. He replied to all.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐã gửi lúc 18:02. Hai câu, ba gạch đầu dòng, một nhãn trung thực. Anh Bank đọc xong trước khi tôi kịp nói hết chữ 'đã gửi'.\nAnh ấy trả lời: 'Tốt.' Rồi tin thứ hai: 'Rất tốt.' Rồi tin thứ ba: 'Copter, sao cậu lại nói với họ là anh khen rất tốt?' Tôi không nói. Anh ấy bấm trả lời tất cả.\nTrân trọng,\nCopter",
+      "end": true
+    }
+  ]
+}

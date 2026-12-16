@@ -1,0 +1,109 @@
+{
+  "id": "s9-d45-printer",
+  "stage": 9,
+  "day": 45,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Rescue the steering committee pack",
+  "title_vi": "Cứu bộ tài liệu họp ban chỉ đạo",
+  "npc": "rm",
+  "location": "open_space",
+  "vocab": [
+    "hard-copy",
+    "paper-jam"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "RM is standing three metres from the printer, hands up, like a suspect. The printer is blinking PAPER JAM. \"I didn't touch it! Copter was printing the steering committee pack, forty pages, and it jammed on page two. Then Copter looked at me. Everyone always looks at me.\"",
+      "npcLine_vi": "Anh RM đứng cách máy in ba mét, giơ hai tay lên như một nghi phạm. Máy in đang nhấp nháy dòng KẸT GIẤY. \"Anh không đụng vào! Copter đang in bộ tài liệu cho buổi họp ban chỉ đạo, bốn mươi trang, và nó kẹt giấy ở trang hai. Rồi Copter nhìn anh. Lúc nào mọi người cũng nhìn anh.\"",
+      "guide_vi": "Paper jam = kẹt giấy. Đừng đổ lỗi; tập trung vào giải pháp cho cuộc họp lúc hai giờ.",
+      "choices": [
+        {
+          "text": "I believe you, RM. The printer just hates forty pages. Let's skip most of the hard copies: one page for the table, the full pack on screen.",
+          "text_vi": "Em tin anh, anh RM. Cái máy in chỉ ghét bốn mươi trang thôi. Mình bỏ phần lớn bản in giấy (hard copy) đi: một trang để trên bàn, cả bộ tài liệu chiếu trên màn hình.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Bênh RM, không đổ lỗi, và đưa ra giải pháp thực tế cho cuộc họp.",
+          "next": "onepage"
+        },
+        {
+          "text": "Nobody's blaming you; Copter looks at everyone like that, it's his minuting face. Do we really need forty printed pages, though? Most of the pack could just be a link people open on their laptops.",
+          "text_vi": "Không ai trách anh đâu; Copter nhìn ai cũng vậy, đó là khuôn mặt ghi biên bản của anh ấy. Nhưng mình có thật sự cần bốn mươi trang in không? Phần lớn tài liệu chỉ cần là một đường link mọi người mở trên laptop.",
+          "score": 22,
+          "explain_vi": "Trấn an RM bằng sự hài hước, và đặt đúng câu hỏi về số trang.",
+          "next": "onepage"
+        },
+        {
+          "text": "RM, maybe just stay away from the printer today? To be on the safe side.",
+          "text_vi": "Anh RM, hay hôm nay anh tránh xa cái máy in ra? Cho chắc ăn.",
+          "score": 8,
+          "explain_vi": "Bạn vừa ngầm đồng ý rằng RM là thủ phạm, dù anh ấy không đụng vào.",
+          "react": "Twenty years in software. My legacy is 'stays away from the printer'. Great.",
+          "react_vi": "Hai mươi năm làm phần mềm. Di sản của anh là 'tránh xa cái máy in'. Tuyệt thật.",
+          "better": "I believe you. Let's skip most of the hard copies: one page on the table, the rest on screen.",
+          "better_vi": "Em tin anh. Mình bỏ phần lớn bản in giấy: một trang trên bàn, phần còn lại trên màn hình.",
+          "next": "onepage"
+        },
+        {
+          "text": "Let's call Suga and say RM broke it again. It's faster that way.",
+          "text_vi": "Mình gọi anh Suga và nói anh RM lại làm hỏng nó đi. Như vậy nhanh hơn.",
+          "score": 2,
+          "explain_vi": "Nhanh hơn, nhưng sai sự thật, và RM đang đứng ngay đó. 🖨️",
+          "react": "Again?! Suga already has a ticket template called 'RM vs printer'.",
+          "react_vi": "Lại á?! Anh Suga đã có sẵn một mẫu ticket tên là 'RM đấu với máy in' rồi đấy.",
+          "better": "I believe you, RM. Let's print one page instead of forty.",
+          "better_vi": "Em tin anh, anh RM. Mình in một trang thay vì bốn mươi trang nhé.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "onepage",
+      "npcLine": "RM: \"One page. Good. But Bank likes paper. He reads with a pen. He says screens don't let him underline with feeling. So what goes on the one page?\"",
+      "npcLine_vi": "Anh RM: \"Một trang. Được. Nhưng anh Bank thích giấy. Anh ấy đọc với cây bút trong tay. Anh ấy nói màn hình không cho anh ấy gạch chân bằng cảm xúc. Vậy một trang đó ghi gì?\"",
+      "guide_vi": "Hard copy = bản in giấy. Một trang in cho lãnh đạo: trạng thái, quyết định cần xin, rủi ro chính. Phần còn lại để ở bản điện tử.",
+      "choices": [
+        {
+          "text": "Status colours for the three projects, the one decision we need, and the top three risks. Everything else stays digital. Bank can underline with feeling.",
+          "text_vi": "Màu trạng thái của ba dự án, một quyết định mình cần, và ba rủi ro lớn nhất. Mọi thứ khác để bản điện tử. Anh Bank có thể gạch chân bằng cảm xúc.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đúng ba thứ lãnh đạo cần trên giấy. Gọn gàng, và còn đáp lại câu đùa của RM.",
+          "next": "end"
+        },
+        {
+          "text": "The program colour at the top, then one line per project, the decision for today in a box, and the risks at the bottom. If Bank wants details, the forty pages are one click away on the screen.",
+          "text_vi": "Màu chương trình ở trên cùng, rồi mỗi dự án một dòng, quyết định hôm nay đóng khung, và rủi ro ở cuối trang. Nếu anh Bank cần chi tiết, bốn mươi trang chỉ cách một cú nhấp chuột trên màn hình.",
+          "score": 22,
+          "explain_vi": "Bố cục trang rất rõ ràng. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Just print page one of the forty and hope it's the important one.",
+          "text_vi": "Cứ in trang một trong bốn mươi trang rồi cầu mong đó là trang quan trọng.",
+          "score": 8,
+          "explain_vi": "Trang một thường là trang bìa. Anh Bank sẽ gạch chân dòng chữ 'Sunshine Platform'.",
+          "react": "Page one is the cover. It says 'Sunshine Platform'. In a lovely font. Nothing else.",
+          "react_vi": "Trang một là trang bìa. Nó ghi 'Sunshine Platform'. Bằng một phông chữ đẹp. Hết.",
+          "better": "Status colours, the one decision we need, and the top three risks. The rest stays digital.",
+          "better_vi": "Màu trạng thái, một quyết định cần xin, và ba rủi ro lớn nhất. Phần còn lại để bản điện tử.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "RM sends the one-page version. The printer considers it. Whirrs. Prints it perfectly. RM stares. \"It printed. For me.\" He holds the page up like a trophy. Copter walks past, takes the page, and says, \"Thank you, RM.\" RM, quietly, to you: \"Twenty years. First time anyone's thanked me at the printer.\"",
+      "npcLine_vi": "Anh RM gửi bản một trang. Máy in cân nhắc. Kêu rè rè. Rồi in ra hoàn hảo. Anh RM nhìn chằm chằm. \"Nó in rồi. Cho anh.\" Anh ấy giơ tờ giấy lên như một chiếc cúp. Copter đi ngang qua, cầm lấy tờ giấy, và nói: \"Cảm ơn anh RM.\" Anh RM nói khẽ với bạn: \"Hai mươi năm. Lần đầu tiên có người cảm ơn anh ở chỗ máy in.\"",
+      "end": true
+    }
+  ]
+}
