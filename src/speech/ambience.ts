@@ -266,3 +266,22 @@ if (typeof window !== 'undefined' && AC) {
     applyLevel(on ? 0.08 : 0.6);
   });
 }
+
+/** Tiếng "ting" báo tin nhắn mới (phát cả khi tắt tiếng nền) */
+export function notifyPing() {
+  const c = ensureCtx();
+  if (!c || c.state !== 'running') return;
+  const t = c.currentTime;
+  for (const [f, d, at] of [[880, 0.18, 0], [1320, 0.32, 0.09]] as const) {
+    const o = c.createOscillator();
+    o.type = 'sine';
+    o.frequency.value = f;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0, t + at);
+    g.gain.linearRampToValueAtTime(0.14, t + at + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + at + d);
+    o.connect(g).connect(c.destination);
+    o.start(t + at);
+    o.stop(t + at + d + 0.05);
+  }
+}

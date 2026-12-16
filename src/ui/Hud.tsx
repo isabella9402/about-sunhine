@@ -1,6 +1,7 @@
  
 import { useGame, formatClock } from '../store/gameStore';
 import { levelFromXp } from '../systems/progression';
+import { unreadCount } from '../systems/slack';
 import { inboxMissions } from '../systems/missions';
 import { NPCS } from '../content';
 import { bus } from '../bus';
@@ -19,6 +20,7 @@ export default function Hud() {
   const vocab = useGame((s) => s.vocab);
   const srs = useGame((s) => s.srs);
   const unread = inboxMissions({ day, completed }).length;
+  const slackUnread = useGame((s) => unreadCount(s.slack, s.day));
   const due = vocab.filter((v) => (srs[v]?.due ?? day) <= day).length;
 
   const stage = useGame((s) => s.stage);
@@ -56,8 +58,17 @@ export default function Hud() {
             <button className={`icon-btn ${panel === 'tasks' ? 'on' : ''}`} onClick={() => setPanel('tasks')} aria-label="Tasks">
               <PixelIcon name="tasks" />
             </button>
-            <button className={`icon-btn ${panel === 'inbox' ? 'on' : ''}`} onClick={() => setPanel('inbox')} aria-label="Laptop">
-              <PixelIcon name="laptop" />{unread > 0 && <span className="badge">{unread}</span>}
+            <button
+              className={`icon-btn ${panel === 'inbox' ? 'on' : ''}`}
+              onClick={() => {
+                // chỉ có tin tám chuyện mới: mở thẳng tab Slack
+                if (panel !== 'inbox') useGame.getState().setLaptopTab(unread === 0 && slackUnread > 0 ? 'slack' : 'work');
+                setPanel('inbox');
+              }}
+              aria-label="Laptop"
+            >
+              <PixelIcon name="laptop" />
+              {unread > 0 ? <span className="badge">{unread}</span> : slackUnread > 0 && <span className="badge pink">{slackUnread}</span>}
             </button>
             <button className={`icon-btn ${panel === 'notebook' ? 'on' : ''}`} onClick={() => setPanel('notebook')} aria-label="Notebook">
               <PixelIcon name="book" />{due > 0 && <span className="badge blue">{due}</span>}

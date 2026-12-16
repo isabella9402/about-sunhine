@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { rollDay, type SlackState } from '../systems/slack';
 import { persist } from 'zustand/middleware';
 import type { PlayerProfile, RepKind } from '../content/types';
 import { DAYS, EVENTS, MISSIONS, STAGES, missionById } from '../content';
@@ -60,6 +61,8 @@ export interface GameState {
   profile: PlayerProfile | null;
   eventDay: number;
   eventsToday: number;
+  /** Slack tám chuyện (undefined ở save cũ) */
+  slack?: SlackState;
 
   // trạng thái tạm (không lưu)
   activeMission: string | null;
@@ -70,6 +73,8 @@ export interface GameState {
   toasts: { id: number; text: string; kind: 'xp' | 'level' | 'info' }[];
   /** sự kiện bất ngờ đang chờ người chơi mở */
   incoming: string | null;
+  /** tab đang mở trong Laptop */
+  laptopTab: 'work' | 'slack';
 
   // actions
   setScreen: (s: Screen) => void;
@@ -94,6 +99,10 @@ export interface GameState {
   offerEvent: (id: string) => void;
   acceptEvent: () => void;
   dismissEvent: () => void;
+  setLaptopTab: (t: 'work' | 'slack') => void;
+  deliverSlack: (id: string) => void;
+  readSlack: (id: string) => void;
+  replySlack: (id: string, choice: number) => void;
 }
 
 const initial = {
@@ -127,6 +136,7 @@ export const useGame = create<GameState>()(
       idleNpc: null,
       nearNpc: null,
       panel: 'none',
+      laptopTab: 'work',
       toasts: [],
       incoming: null,
       offerEvent: (id) => set((s) => ({ incoming: id, eventsToday: s.eventDay === s.day ? s.eventsToday + 1 : 1, eventDay: s.day })),
@@ -228,6 +238,7 @@ export const useGame = create<GameState>()(
               screen: 'email',
               activeMission: null,
               idleNpc: null,
+              slack: s.slack && { ...s.slack, delivered: [], read: [] },
             };
           }
           // save cũ chưa có mốc đầu ngày: hoàn tác gần đúng như trước
@@ -243,9 +254,26 @@ export const useGame = create<GameState>()(
             screen: 'email',
             activeMission: null,
             idleNpc: null,
+            slack: s.slack && { ...s.slack, delivered: [], read: [] },
           };
         }),
-      resetAll: () => set({ ...initial, dayStart: initialDayStart(), settings: get().settings, profile: get().profile, activeMission: null, idleNpc: null, panel: 'none' }),
+      resetAll: () => set({ ...initial, slack: undefined, dayStart: initialDayStart(), settings: get().settings, profile: get().profile, activeMission: null, idleNpc: null, panel: 'none' }),
+      setLaptopTab: (laptopTab) => set({ laptopTab }),
+      deliverSlack: (id) =>
+        set((s) => {
+          const cur = rollDay(s.slack, s.day);
+          return cur.delivered.includes(id) ? {} : { slack: { ...cur, delivered: [...cur.delivered, id] } };
+        }),
+      readSlack: (id) =>
+        set((s) => {
+          const cur = rollDay(s.slack, s.day);
+          return cur.read.includes(id) ? {} : { slack: { ...cur, read: [...cur.read, id] } };
+        }),
+      replySlack: (id, choice) =>
+        set((s) => {
+          const cur = rollDay(s.slack, s.day);
+          return { slack: { ...cur, replies: { ...cur.replies, [id]: choice } } };
+        }),
       markDayStart: () => set((s) => ({ dayStart: takeDayStart(s) })),
     }),
     {
@@ -278,6 +306,7 @@ export const useGame = create<GameState>()(
         eventsToday: s.eventsToday,
         dayStart: s.dayStart,
         profile: s.profile,
+        slack: s.slack,
       }),
     },
   ),

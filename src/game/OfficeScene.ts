@@ -210,6 +210,12 @@ export class OfficeScene extends Phaser.Scene {
     );
     this.unsub.push(bus.on('talk-request', () => this.tryTalk()));
     this.unsub.push(bus.on('map-overview', () => this.toggleOverview()));
+    this.unsub.push(
+      bus.on('slack', (id) => {
+        const n = this.npcs.get(id as string);
+        if (n) this.life?.emote(n.sprite, 'dots', this.npcSpeaker(n.id).lift);
+      }),
+    );
     // Hủy đăng ký khi cảnh dừng hoặc game bị hủy (React StrictMode tạo/hủy game 2 lần ở bản dev)
     const cleanup = () => {
       this.unsub.forEach((u) => u());

@@ -9,6 +9,7 @@ import Inbox from './ui/Inbox';
 import EventTicker from './ui/EventTicker';
 import { CharacterScreen, EndOfDay, MorningEmail, TitleScreen, Tutorial } from './ui/Screens';
 import { useGame } from './store/gameStore';
+import { useSlackFeed } from './ui/useSlackFeed';
 import { availableMissionFor, channelOf, missionsOfDay } from './systems/missions';
 import { levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL } from './systems/progression';
 import { bus } from './bus';
@@ -36,6 +37,7 @@ export default function App() {
   const ambienceVolume = useGame((s) => s.settings.ambienceVolume ?? 50);
   useEffect(() => setAmbienceVolume(ambienceVolume / 100), [ambienceVolume]);
   useEffect(() => setAmbience(ambience && (screen === 'play' || screen === 'email')), [ambience, screen]);
+  useSlackFeed();
 
   // Cổng debug cho test tự động (chỉ ở bản dev)
   useEffect(() => {
