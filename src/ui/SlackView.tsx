@@ -56,7 +56,9 @@ function Thread({ id, back }: { id: string; back: () => void }) {
   const [after, setAfter] = useState(chosen === undefined ? 0 : t.replies[chosen].then.length);
   const end = useRef<HTMLDivElement>(null);
 
-  useEffect(() => read(id), [id, read]);
+  useEffect(() => {
+    read(id);
+  }, [id, read]);
   useEffect(() => {
     if (shown >= t.messages.length) return;
     const h = window.setTimeout(() => setShown((n) => n + 1), TYPING_MS);
@@ -67,7 +69,9 @@ function Thread({ id, back }: { id: string; back: () => void }) {
     const h = window.setTimeout(() => setAfter((n) => n + 1), TYPING_MS);
     return () => clearTimeout(h);
   }, [chosen, after, t.replies]);
-  useEffect(() => end.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), [shown, after, chosen]);
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [shown, after, chosen]);
 
   const typingNext =
     shown < t.messages.length ? t.messages[shown].from : chosen !== undefined && after < t.replies[chosen].then.length ? t.replies[chosen].then[after].from : null;
