@@ -96,7 +96,7 @@ export const onSpeakingChange = (cb: (on: boolean) => void) => {
 const setSpeaking = (on: boolean) => speakingListeners.forEach((cb) => cb(on));
 let audioHooked = false;
 const hookAudio = (a: HTMLAudioElement) => {
-  if (audioHooked) return;
+  if (audioHooked || typeof a.addEventListener !== 'function') return;
   audioHooked = true;
   a.addEventListener('playing', () => a.src !== SILENT && setSpeaking(true));
   for (const ev of ['ended', 'pause', 'error']) a.addEventListener(ev, () => setSpeaking(false));
