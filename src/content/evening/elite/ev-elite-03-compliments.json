@@ -1,0 +1,206 @@
+{
+  "id": "ev-elite-03",
+  "kind": "evening",
+  "track": "elite",
+  "n": 3,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Gracious compliments, without flattery",
+  "title_vi": "Lời khen tinh tế, không nịnh",
+  "npc": "celeste",
+  "location": "evening",
+  "vocab": [
+    "gracious",
+    "flattery",
+    "accept-a-compliment"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "A wedding reception at a riverside hotel. The bride's mother, Mrs. Hoa, organised everything herself. She is, shall we say, waiting to be noticed. I'm Mrs. Hoa. Compliment the evening.",
+      "npcLine_vi": "Tiệc cưới ở một khách sạn ven sông. Mẹ cô dâu, bà Hoa, tự tay lo hết mọi thứ. Có thể nói là bà ấy đang chờ được để ý. Cô là bà Hoa. Em khen buổi tiệc đi.",
+      "guide_vi": "💬 \"Gracious\" = tử tế, duyên dáng, lịch thiệp. Lời khen tinh tế: cụ thể, chân thành, khen lựa chọn và công sức của người ta, không khen giá tiền.",
+      "choices": [
+        {
+          "text": "The flowers on every table are beautiful. Did you choose them all yourself?",
+          "text_vi": "Hoa trên từng bàn đẹp quá ạ. Bác tự tay chọn hết phải không ạ?",
+          "score": 25,
+          "explain_vi": "Cụ thể (hoa trên bàn), rồi hỏi về công sức của bà. Bà Hoa sẽ kể cho bạn nghe cả buổi.",
+          "next": "speech"
+        },
+        {
+          "text": "Everything tonight feels so personal. You can tell someone took real care over every detail.",
+          "text_vi": "Mọi thứ tối nay đều rất có dấu ấn riêng. Nhìn là biết có người chăm chút từng chi tiết.",
+          "score": 22,
+          "explain_vi": "Khen sự chăm chút, đúng điều bà muốn được ghi nhận. Tinh tế.",
+          "next": "speech"
+        },
+        {
+          "text": "Wow, this must have cost a fortune! The flowers alone, what, fifty million dong?",
+          "text_vi": "Chà, chắc tốn cả gia tài! Riêng hoa thôi đã, bao nhiêu, năm mươi triệu à?",
+          "score": 4,
+          "explain_vi": "Không bao giờ khen bằng giá tiền. Người thanh lịch khen gu và công sức, không đoán hóa đơn.",
+          "react": "She has just quietly moved your seat to somewhere near the kitchen.",
+          "react_vi": "Bà ấy vừa lặng lẽ chuyển chỗ ngồi của em ra gần bếp.",
+          "better": "The flowers on every table are beautiful. Did you choose them yourself?",
+          "better_vi": "Hoa trên từng bàn đẹp quá ạ. Bác tự tay chọn phải không ạ?",
+          "retry": true
+        },
+        {
+          "text": "Slay, auntie! The whole vibe is giving main character. You ate and left no crumbs.",
+          "text_vi": "Đỉnh quá bác ơi! Cả không khí toát ra năng lượng nhân vật chính. Bác \"ăn trọn\", không chừa một mẩu vụn.",
+          "score": 3,
+          "explain_vi": "Tiếng lóng Gen Z (slay, giving, ate) không hợp với người lớn ở tiệc cưới. Ý \"đỉnh quá\" nói thanh lịch là: \"You've done a beautiful job.\"",
+          "react": "'Slay' is not a word one says to the mother of the bride. And 'ate' is what she hopes the guests did.",
+          "react_vi": "'Slay' không phải từ để nói với mẹ cô dâu. Còn 'ate' (ăn) là điều bà ấy mong khách đã làm với đồ ăn.",
+          "better": "You've done a beautiful job, Mrs. Hoa. Everything feels so personal.",
+          "better_vi": "Bác làm đẹp quá ạ. Mọi thứ đều rất có dấu ấn riêng.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "npcLine": "Mrs. Hoa beams. Then the groom's boss, a rather pompous man, asks you: 'And what did you think of my speech?' It was nineteen minutes long. Mostly about golf.",
+      "npcLine_vi": "Bà Hoa rạng rỡ. Rồi sếp của chú rể, một ông khá tự mãn, hỏi em: 'Thế cậu thấy bài phát biểu của tôi thế nào?' Nó dài mười chín phút. Chủ yếu về golf.",
+      "guide_vi": "💬 \"Flattery\" = lời nịnh hót. Khi phải khen điều mình không thích, tìm một điểm có thật (một câu chuyện, sự tự tin) để khen. Không nói dối, cũng không chê thẳng.",
+      "choices": [
+        {
+          "text": "The story about meeting the groom was lovely. You clearly think the world of him.",
+          "text_vi": "Câu chuyện lần đầu gặp chú rể hay lắm ạ. Rõ ràng anh rất quý cậu ấy.",
+          "score": 25,
+          "explain_vi": "Khen một điểm có thật (câu chuyện về chú rể), không nhắc đến độ dài. Chân thành mà không nịnh.",
+          "next": "receive"
+        },
+        {
+          "text": "You certainly held the room. Nobody will forget that golf story.",
+          "text_vi": "Anh đúng là giữ được cả khán phòng. Không ai quên được câu chuyện golf đó đâu.",
+          "score": 22,
+          "explain_vi": "\"Held the room\" là sự thật, và câu về golf vừa đủ tinh nghịch. Celeste rất thích kiểu đùa khô này.",
+          "next": "receive"
+        },
+        {
+          "text": "Honestly? It was the greatest speech I've ever heard. You should be a TED speaker. Or a president.",
+          "text_vi": "Nói thật ạ? Đó là bài phát biểu hay nhất em từng nghe. Anh nên lên TED. Hoặc làm tổng thống.",
+          "score": 4,
+          "explain_vi": "Nịnh quá lố, ai cũng nhận ra là giả. Lời khen phải có thật mới có giá trị.",
+          "react": "Even he doesn't believe that, and he believes a great deal about himself.",
+          "react_vi": "Đến ông ta còn không tin, mà ông ta tin vào bản thân nhiều lắm đấy.",
+          "better": "The story about meeting the groom was lovely.",
+          "better_vi": "Câu chuyện lần đầu gặp chú rể hay lắm ạ.",
+          "retry": true
+        },
+        {
+          "text": "It was a bit long, to be honest. I think people got bored around the golf part.",
+          "text_vi": "Nói thật thì hơi dài ạ. Em nghĩ mọi người bắt đầu chán từ đoạn golf.",
+          "score": 3,
+          "explain_vi": "Thật nhưng quá thẳng, giữa tiệc cưới. Hãy tìm một điểm tốt để khen.",
+          "react": "True, and now the speaker, the groom and the golf club all dislike you.",
+          "react_vi": "Đúng, và giờ người phát biểu, chú rể và cả câu lạc bộ golf đều ghét em.",
+          "better": "You certainly held the room. Nobody will forget that golf story.",
+          "better_vi": "Anh đúng là giữ được cả khán phòng. Không ai quên được câu chuyện golf đó đâu.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "receive",
+      "npcLine": "Now someone compliments you: 'What a wonderful outfit. You look marvellous tonight.' Most people panic at this point. Don't.",
+      "npcLine_vi": "Giờ có người khen em: 'Bộ đồ đẹp quá. Tối nay trông bạn thật tuyệt.' Hầu hết mọi người hoảng ở đoạn này. Em đừng hoảng.",
+      "guide_vi": "💬 \"Accept a compliment\" = đón nhận lời khen. Cách thanh lịch: cảm ơn, có thể thêm một chi tiết nhỏ. Không chối đây đẩy, không khoe giá.",
+      "choices": [
+        {
+          "text": "Thank you, that's very kind. It was my mother's, actually.",
+          "text_vi": "Cảm ơn chị, chị tử tế quá. Thật ra đây là đồ của mẹ tôi.",
+          "score": 25,
+          "explain_vi": "Cảm ơn, thêm một chi tiết nhỏ ấm áp. Không chối, không khoe. Đón nhận lời khen hoàn hảo.",
+          "next": "mothers"
+        },
+        {
+          "text": "How kind of you to say. I nearly wore something else, so I'm very glad I didn't.",
+          "text_vi": "Chị nói vậy thật tử tế. Suýt nữa tôi mặc bộ khác, nên giờ mừng là đã không làm vậy.",
+          "score": 22,
+          "explain_vi": "Cảm ơn và đùa nhẹ về mình. Người khen thấy vui vì lời khen được đón nhận.",
+          "next": "mothers"
+        },
+        {
+          "text": "Oh no, this old thing? I look terrible. I didn't even have time to do my hair. Please don't look at me.",
+          "text_vi": "Ôi không, bộ cũ này á? Trông tôi tệ lắm. Tôi còn chẳng kịp làm tóc. Đừng nhìn tôi.",
+          "score": 4,
+          "explain_vi": "Chối quá mức làm người khen khó xử, như thể họ khen sai. Chỉ cần nói cảm ơn.",
+          "react": "She tried to hand you a gift, and you threw it in the river. Just say thank you.",
+          "react_vi": "Chị ấy định tặng em một món quà, và em ném nó xuống sông. Chỉ cần nói cảm ơn thôi.",
+          "better": "Thank you, that's very kind.",
+          "better_vi": "Cảm ơn chị, chị tử tế quá.",
+          "retry": true
+        },
+        {
+          "text": "Thanks! It's designer. Twenty-two million dong, but I got it on sale for eighteen.",
+          "text_vi": "Cảm ơn! Đồ hiệu đấy. Hai mươi hai triệu, nhưng tôi mua được giá giảm còn mười tám.",
+          "score": 3,
+          "explain_vi": "Lại là giá tiền. Người ta khen gu của bạn, không hỏi hóa đơn.",
+          "react": "Eighteen million. She'll remember the number, not the outfit.",
+          "react_vi": "Mười tám triệu. Chị ấy sẽ nhớ con số, chứ không nhớ bộ đồ.",
+          "better": "How kind of you to say. It was my mother's, actually.",
+          "better_vi": "Chị nói vậy thật tử tế. Thật ra đây là đồ của mẹ tôi.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "mothers",
+      "npcLine": "Final test. The groom's mother, Mrs. Kim, overheard you praising Mrs. Hoa's flowers. Her face says: 'And what about me?' She chose all the music.",
+      "npcLine_vi": "Bài cuối. Mẹ chú rể, bà Kim, nghe thấy em khen hoa của bà Hoa. Gương mặt bà ấy nói: 'Thế còn tôi thì sao?' Bà ấy là người chọn toàn bộ âm nhạc.",
+      "guide_vi": "Khen một người trước mặt người khác thì đừng để ai bị bỏ rơi. Khen cụ thể phần đóng góp của người kia, công bằng và ấm áp, không so sánh.",
+      "choices": [
+        {
+          "text": "And the music, Mrs. Kim! The first dance made half the room cry, me included.",
+          "text_vi": "Còn âm nhạc nữa, thưa bác Kim! Điệu nhảy đầu tiên làm nửa khán phòng khóc, cả cháu nữa.",
+          "score": 25,
+          "explain_vi": "Khen cụ thể (bài hát cho điệu nhảy đầu tiên), cảm xúc thật. Bà Kim được ghi nhận ngang bằng.",
+          "next": "end"
+        },
+        {
+          "text": "Mrs. Kim, the music has been perfect all evening. Was the first dance your choice?",
+          "text_vi": "Bác Kim ơi, âm nhạc cả tối hoàn hảo quá. Bài cho điệu nhảy đầu tiên là bác chọn ạ?",
+          "score": 22,
+          "explain_vi": "Khen và hỏi về lựa chọn của bà. Bà Kim sẽ rất vui được kể.",
+          "next": "end"
+        },
+        {
+          "text": "Don't worry, the music was fine too. Not as nice as the flowers, but fine.",
+          "text_vi": "Bác đừng lo, nhạc cũng được ạ. Không đẹp bằng hoa, nhưng cũng được.",
+          "score": 4,
+          "explain_vi": "Khen nửa vời kèm so sánh còn tệ hơn không khen. Mỗi người một lời khen riêng, không xếp hạng.",
+          "react": "'Fine.' She heard 'fine'. Mrs. Kim will now remember you at every family wedding.",
+          "react_vi": "'Cũng được.' Bà ấy nghe thấy chữ 'cũng được'. Từ giờ đám cưới nào trong họ bà Kim cũng sẽ nhớ đến em.",
+          "better": "And the music, Mrs. Kim! The first dance song was perfect.",
+          "better_vi": "Còn âm nhạc nữa, thưa bác Kim! Bài hát cho điệu nhảy đầu tiên hoàn hảo ạ.",
+          "retry": true
+        },
+        {
+          "text": "Oh, hi! Sorry, I only compliment one mother per wedding. House rules.",
+          "text_vi": "Ồ, chào bác! Xin lỗi, cháu chỉ khen một bà mẹ mỗi đám cưới thôi. Luật riêng ạ.",
+          "score": 3,
+          "explain_vi": "Đùa trên sự tự ái của người khác, ngay tại đám cưới con trai họ. Tinh nghịch sai chỗ.",
+          "react": "A joke at her expense, at her own son's wedding. Bold. Wrong, but bold.",
+          "react_vi": "Đùa vào bà ấy, ngay tại đám cưới con trai bà. Táo bạo. Sai, nhưng táo bạo.",
+          "better": "Mrs. Kim, the music has been perfect all evening.",
+          "better_vi": "Bác Kim ơi, âm nhạc cả tối hoàn hảo quá.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Beautifully done. Specific, sincere, and nobody felt left out. Compliment choices, never price tags. And when someone compliments you, treat it like tea: say thank you and sip. Don't argue with the teapot.",
+      "npcLine_vi": "Làm đẹp lắm. Cụ thể, chân thành, và không ai bị bỏ rơi. Khen lựa chọn, đừng bao giờ khen giá tiền. Và khi có người khen em, hãy đón nó như một tách trà: nói cảm ơn rồi nhấp một ngụm. Đừng cãi nhau với ấm trà.",
+      "guide_vi": "Khen tinh tế: cụ thể, chân thành, khen gu và công sức. Khen điều mình không thích: tìm một điểm có thật. Được khen: cảm ơn, không chối, không khoe giá.",
+      "end": true
+    }
+  ]
+}

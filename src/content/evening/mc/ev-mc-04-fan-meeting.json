@@ -1,0 +1,192 @@
+{
+  "id": "ev-mc-04",
+  "kind": "evening",
+  "track": "mc",
+  "n": 4,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Fan meeting: warming up the crowd",
+  "title_vi": "Fan meeting: khuấy động khán giả",
+  "npc": "seoyeon",
+  "location": "evening",
+  "vocab": [
+    "warm-up-the-crowd",
+    "call-and-response",
+    "give-it-up-for"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Fan meeting night! Three thousand fans, light sticks everywhere, and some of them have waited outside since 6 a.m. The group, Lumina, comes out in ten minutes. Your job: warm up the crowd. My Korean opener first.",
+      "npcLine_vi": "Đêm fan meeting! Ba nghìn fan, lightstick khắp nơi, có bạn đã đứng chờ ngoài cửa từ 6 giờ sáng. Nhóm Lumina sẽ ra sau mười phút nữa. Việc của em: khuấy động khán giả. Câu mở đầu tiếng Hàn của chị trước.",
+      "ko": "루미 여러분, 안녕하세요! 오늘 사이공에서 루미나를 만날 준비 되셨나요?",
+      "ko_vi": "Chào các Lumie! Hôm nay các bạn đã sẵn sàng gặp Lumina ở Sài Gòn chưa?",
+      "guide_vi": "Warm up the crowd = khuấy động khán giả trước khi nghệ sĩ ra. Fan meeting khác gala: thân thiện, năng lượng cao, gọi đúng tên fandom, nhưng vẫn rõ ràng và an toàn.",
+      "choices": [
+        {
+          "text": "Hello, Lumies! Are you ready to meet Lumina tonight in Saigon? Let me hear you!",
+          "text_vi": "Chào các Lumie! Các bạn đã sẵn sàng gặp Lumina tối nay ở Sài Gòn chưa? Cho mình nghe tiếng các bạn nào!",
+          "score": 25,
+          "explain_vi": "Gọi đúng tên fandom, hỏi một câu để khán giả đáp lại, và kết bằng lời mời hò reo. Đúng năng lượng fan meeting.",
+          "next": "call"
+        },
+        {
+          "text": "Good evening, Saigon! Lumies, how are we feeling tonight? Make some noise!",
+          "text_vi": "Chào buổi tối, Sài Gòn! Các Lumie, tối nay thấy thế nào? Hò reo lên nào!",
+          "score": 22,
+          "explain_vi": "Năng lượng cao, thân thiện, mời khán giả tham gia ngay.",
+          "next": "call"
+        },
+        {
+          "text": "Good evening, ladies and gentlemen. We sincerely welcome you to this fan meeting. Please remain seated.",
+          "text_vi": "Chào buổi tối quý vị. Chúng tôi chân thành chào mừng quý vị đến với buổi fan meeting này. Xin vui lòng ngồi yên tại chỗ.",
+          "score": 3,
+          "explain_vi": "Giọng gala trang trọng không hợp với fan meeting. Fan cần năng lượng và sự gần gũi, không cần \"quý vị\".",
+          "react": "Three thousand teenagers just went quiet. One of them yawned. Her light stick turned itself off.",
+          "react_vi": "Ba nghìn bạn trẻ vừa im bặt. Một bạn ngáp. Cây lightstick của bạn ấy tự tắt luôn.",
+          "better": "Hello, Lumies! Are you ready to meet Lumina tonight? Let me hear you!",
+          "better_vi": "Chào các Lumie! Các bạn đã sẵn sàng gặp Lumina tối nay chưa? Cho mình nghe tiếng các bạn nào!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "npcLine": "Good energy! Now the classic: call and response. You shout part of the group's name, they shout the rest. In Korean I set it up like this. Explain the rule in English first, so everyone can join.",
+      "npcLine_vi": "Năng lượng tốt! Giờ đến màn kinh điển: MC hô, khán giả đáp. Em hô một nửa tên nhóm, khán giả hô nửa còn lại. Bằng tiếng Hàn chị dẫn thế này. Em giải thích luật bằng tiếng Anh trước, để ai cũng tham gia được.",
+      "ko": "제가 '루미'라고 외치면, 여러분은 '나!'라고 크게 외쳐 주세요!",
+      "ko_vi": "Khi mình hô \"Lumi\", các bạn hãy hô thật to \"Na!\" nhé!",
+      "guide_vi": "Call and response = MC hô, khán giả đáp. Giải thích luật thật ngắn, làm thử một lần, rồi mới làm thật.",
+      "choices": [
+        {
+          "text": "Okay, when I say 'Lumi', you say 'Na'! Let's practice first. Lumi!",
+          "text_vi": "Rồi, khi mình hô \"Lumi\", các bạn hô \"Na\"! Tập thử trước nhé. Lumi!",
+          "score": 25,
+          "explain_vi": "Luật một câu, tập thử một lần, rồi làm thật. Khán giả nào cũng theo kịp.",
+          "next": "safety"
+        },
+        {
+          "text": "Here's how it works: I shout 'Lumi', you shout 'Na' as loud as you can. Ready? Lumi!",
+          "text_vi": "Luật thế này: mình hô \"Lumi\", các bạn hô \"Na\" to hết cỡ. Sẵn sàng chưa? Lumi!",
+          "score": 22,
+          "explain_vi": "Luật rõ ràng và có câu hỏi \"Ready?\" để khán giả chuẩn bị.",
+          "next": "safety"
+        },
+        {
+          "text": "Lumi! ... Hello? You're supposed to say 'Na'. Didn't anyone read the rules? They were on the website.",
+          "text_vi": "Lumi! ... Alo? Các bạn phải hô \"Na\" chứ. Không ai đọc luật à? Có trên website mà.",
+          "score": 2,
+          "explain_vi": "Không giải thích luật trước rồi quay ra trách khán giả. Khi khán giả không đáp, lỗi là của MC.",
+          "react": "They didn't know the rule because you didn't tell them. Now they feel bad, and they paid for tickets.",
+          "react_vi": "Họ không biết luật vì em không nói. Giờ họ thấy có lỗi, mà họ còn bỏ tiền mua vé nữa.",
+          "better": "When I say 'Lumi', you say 'Na'! Let's practice first. Lumi!",
+          "better_vi": "Khi mình hô \"Lumi\", các bạn hô \"Na\"! Tập thử trước nhé. Lumi!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "npcLine": "Uh-oh. The front rows are pushing toward the stage, and security is looking at you. This happened to me in Busan once. A fan lost a shoe, and we found it on the lighting rig. Keep the energy, but calm them down.",
+      "npcLine_vi": "Ôi. Mấy hàng đầu đang chen về phía sân khấu, và bảo vệ đang nhìn em. Chuyện này từng xảy ra với chị ở Busan. Một bạn fan rơi mất chiếc giày, và tụi chị tìm thấy nó trên giàn đèn. Giữ năng lượng, nhưng làm họ bình tĩnh lại.",
+      "ko": "앞쪽에 계신 분들, 안전을 위해 한 걸음씩만 뒤로 물러나 주세요. 루미나도 여러분이 안전하길 바랄 거예요!",
+      "ko_vi": "Các bạn ở phía trước, vì an toàn, xin lùi lại một bước nhé. Lumina cũng mong các bạn được an toàn mà!",
+      "guide_vi": "An toàn là trên hết, nhưng đừng làm khán giả hoảng. Nhờ nhẹ nhàng, nêu lý do, và dùng chính thần tượng để động viên.",
+      "choices": [
+        {
+          "text": "Front rows, could everyone take one small step back for me? Lumina wants every Lumie safe tonight!",
+          "text_vi": "Các bạn hàng đầu ơi, lùi lại một bước nhỏ giúp mình được không? Lumina muốn Lumie nào tối nay cũng an toàn!",
+          "score": 25,
+          "explain_vi": "Nhờ nhẹ nhàng, yêu cầu cụ thể (một bước nhỏ), và dùng chính thần tượng để động viên. An toàn mà vẫn vui.",
+          "next": "intro"
+        },
+        {
+          "text": "Friends at the front, let's give each other a little space, please. Your safety comes first, and the show isn't going anywhere.",
+          "text_vi": "Các bạn phía trước ơi, mình chừa cho nhau chút khoảng trống nhé. An toàn của các bạn là trên hết, và chương trình không chạy đi đâu đâu.",
+          "score": 22,
+          "explain_vi": "Bình tĩnh, nêu lý do, và trấn an rằng không ai bị lỡ gì cả.",
+          "next": "intro"
+        },
+        {
+          "text": "Stop! Stop pushing! Security! Somebody is going to get hurt! Oh no, oh no, oh no!",
+          "text_vi": "Dừng lại! Đừng chen nữa! Bảo vệ đâu! Có người sắp bị thương rồi! Ôi không, ôi không, ôi không!",
+          "score": 0,
+          "explain_vi": "Hoảng loạn trên micro lan ra cả khán phòng. MC phải là người bình tĩnh nhất.",
+          "react": "Now the back rows are pushing too, to see what the 'oh no' is about.",
+          "react_vi": "Giờ mấy hàng sau cũng chen lên luôn, để xem cái \"ôi không\" là chuyện gì.",
+          "better": "Front rows, could everyone take one small step back for me? Lumina wants every Lumie safe tonight!",
+          "better_vi": "Các bạn hàng đầu ơi, lùi lại một bước nhỏ giúp mình được không? Lumina muốn Lumie nào tối nay cũng an toàn!",
+          "retry": true
+        },
+        {
+          "text": "If you don't step back, Lumina won't come out. And it'll be your fault. Think about it.",
+          "text_vi": "Nếu các bạn không lùi lại, Lumina sẽ không ra đâu. Và đó là lỗi của các bạn. Nghĩ đi.",
+          "score": 3,
+          "explain_vi": "Đe dọa khán giả và đổ lỗi cho họ làm mất thiện cảm, có khi còn làm họ hoảng hơn. Hãy nhờ, đừng dọa.",
+          "react": "Twelve fans are crying now. Their fan account will post about you in four languages.",
+          "react_vi": "Giờ mười hai bạn fan đang khóc. Fanpage của họ sẽ đăng bài về em bằng bốn thứ tiếng.",
+          "better": "Front rows, could everyone take one small step back? Lumina wants every Lumie safe!",
+          "better_vi": "Các bạn hàng đầu ơi, lùi lại một bước nhỏ được không? Lumina muốn Lumie nào cũng an toàn!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "intro",
+      "npcLine": "Safe and screaming. Perfect. The manager gives you the signal: Lumina is ready. This is the moment. Bring them out!",
+      "npcLine_vi": "An toàn mà vẫn hò hét. Tuyệt. Quản lý ra hiệu: Lumina đã sẵn sàng. Đây là khoảnh khắc đó. Mời họ ra đi!",
+      "ko": "자, 여러분이 기다리고 기다리던 그 순간입니다! 루미나를 큰 함성으로 맞이해 주세요!",
+      "ko_vi": "Nào, đây chính là khoảnh khắc mà các bạn đã chờ đợi bấy lâu! Hãy chào đón Lumina bằng những tiếng reo hò thật lớn!",
+      "guide_vi": "\"Give it up for...\" = hãy reo hò, vỗ tay cho... Dùng ở sự kiện vui (fan meeting, concert), không dùng ở gala trang trọng. Tăng dần năng lượng và hô tên nghệ sĩ ở cuối câu.",
+      "choices": [
+        {
+          "text": "This is the moment you've all been waiting for. Saigon, give it up for Lumina!",
+          "text_vi": "Đây là khoảnh khắc mà tất cả các bạn đã chờ đợi. Sài Gòn ơi, hò reo thật lớn cho Lumina nào!",
+          "score": 25,
+          "explain_vi": "Tăng dần năng lượng, giữ tên nhóm ở cuối câu để bùng nổ. \"Give it up for...\" đúng chất fan meeting.",
+          "next": "end"
+        },
+        {
+          "text": "Are you ready? I can't hear you! Please welcome to the stage, Lumina!",
+          "text_vi": "Các bạn sẵn sàng chưa? Mình không nghe thấy gì cả! Xin chào đón Lumina lên sân khấu!",
+          "score": 22,
+          "explain_vi": "Kéo khán giả hò hét hai lần trước khi gọi tên. Cách kinh điển.",
+          "next": "end"
+        },
+        {
+          "text": "So, um, I think they're ready now? Maybe? Here they are, I guess. Lumina.",
+          "text_vi": "Thì, ừm, chắc họ sẵn sàng rồi? Có lẽ vậy? Họ đây, chắc thế. Lumina.",
+          "score": 2,
+          "explain_vi": "Giới thiệu nhạt, ậm ừ, tên nghệ sĩ không có điểm nhấn. Khoảnh khắc lớn nhất đêm bị phí.",
+          "react": "Three thousand light sticks, and you introduced them like a dentist calling the next patient.",
+          "react_vi": "Ba nghìn cây lightstick, mà em giới thiệu như nha sĩ gọi bệnh nhân tiếp theo.",
+          "better": "This is the moment you've all been waiting for. Saigon, give it up for Lumina!",
+          "better_vi": "Đây là khoảnh khắc mà tất cả các bạn đã chờ đợi. Sài Gòn ơi, hò reo thật lớn cho Lumina nào!",
+          "retry": true
+        },
+        {
+          "text": "Give it up for Lumina! Especially Jae-min, my bias! Jae-min, call me!",
+          "text_vi": "Hò reo cho Lumina nào! Nhất là Jae-min, idol ruột của mình! Jae-min ơi, gọi cho mình nhé!",
+          "score": 3,
+          "explain_vi": "MC chuyên nghiệp không thiên vị thành viên nào trên sân khấu, càng không công khai idol yêu thích (bias) của mình.",
+          "react": "The other four members heard that. So did your future clients. An MC never picks a favorite on the mic.",
+          "react_vi": "Bốn thành viên còn lại nghe hết rồi. Khách hàng tương lai của em cũng vậy. MC không bao giờ thiên vị ai trên micro.",
+          "better": "This is the moment you've all been waiting for. Saigon, give it up for Lumina!",
+          "better_vi": "Đây là khoảnh khắc mà tất cả các bạn đã chờ đợi. Sài Gòn ơi, hò reo thật lớn cho Lumina nào!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "That's how you warm up a crowd! My voice is gone just from watching you. Tonight: warm water, honey, and no shouting at your roommate.",
+      "npcLine_vi": "Khuấy động khán giả là phải thế! Chị mất giọng chỉ vì đứng xem em đấy. Tối nay: nước ấm, mật ong, và không hét với bạn cùng phòng.",
+      "guide_vi": "Fan meeting: gọi đúng tên fandom, giải thích luật call and response trước khi làm, giữ an toàn mà không làm khán giả hoảng, và giới thiệu nghệ sĩ với năng lượng tăng dần. Không thiên vị ai.",
+      "end": true
+    }
+  ]
+}

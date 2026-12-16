@@ -1,0 +1,169 @@
+{
+  "id": "ev-mc-07",
+  "kind": "evening",
+  "track": "mc",
+  "n": 7,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Award night: nominees, winners, and an empty seat",
+  "title_vi": "Đêm trao giải: đề cử, người thắng và chiếc ghế trống",
+  "npc": "seoyeon",
+  "location": "evening",
+  "vocab": [
+    "nominee",
+    "accept-on-behalf-of"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Award show tonight: the Vietnam-Korea Business Awards. Category: Young Entrepreneur of the Year. First, announce the nominees. My rule: every nominee is a winner for ten seconds. Korean first.",
+      "npcLine_vi": "Tối nay là lễ trao giải: Giải thưởng Doanh nghiệp Việt Nam – Hàn Quốc. Hạng mục: Doanh nhân trẻ của năm. Trước tiên, công bố các đề cử. Quy tắc của chị: mỗi người được đề cử là người chiến thắng trong mười giây. Tiếng Hàn trước.",
+      "ko": "다음은 올해의 젊은 기업인상입니다. 후보를 소개해 드리겠습니다.",
+      "ko_vi": "Tiếp theo là giải Doanh nhân trẻ của năm. Xin được giới thiệu các ứng viên.",
+      "guide_vi": "Nominee = người được đề cử. Đọc danh sách đề cử với sự tôn trọng như nhau: tên rõ ràng, ngắt nghỉ, cho thời gian vỗ tay. Không ai là \"người thua\".",
+      "choices": [
+        {
+          "text": "It's time for one of tonight's most exciting categories. The nominees for Young Entrepreneur of the Year are...",
+          "text_vi": "Đã đến lúc dành cho một trong những hạng mục hấp dẫn nhất tối nay. Các đề cử cho giải Doanh nhân trẻ của năm là...",
+          "score": 25,
+          "explain_vi": "Tạo hứng thú cho hạng mục, rồi dừng đúng chỗ trước danh sách. Đề cử (nominees) được giới thiệu trân trọng.",
+          "next": "env"
+        },
+        {
+          "text": "Let's meet the nominees for Young Entrepreneur of the Year. Each of them has had an incredible year.",
+          "text_vi": "Hãy cùng gặp gỡ các đề cử cho giải Doanh nhân trẻ của năm. Mỗi người trong số họ đã có một năm thật phi thường.",
+          "score": 22,
+          "explain_vi": "Tôn vinh tất cả các đề cử trước khi công bố. Rất chuyên nghiệp.",
+          "next": "env"
+        },
+        {
+          "text": "Okay, the losers... sorry, I mean the other nominees, and the winner, are...",
+          "text_vi": "Rồi, những người thua... à xin lỗi, ý tôi là các đề cử khác, và người thắng, là...",
+          "score": 2,
+          "explain_vi": "Gọi người không thắng là \"losers\", dù là lỡ lời, là xúc phạm. Mọi người được đề cử đều đáng được tôn trọng như nhau.",
+          "react": "You called four people losers on a live stream. The clip has three million views. In your nightmares.",
+          "react_vi": "Em vừa gọi bốn người là kẻ thua cuộc trên sóng trực tiếp. Đoạn clip có ba triệu lượt xem. Trong ác mộng của em.",
+          "better": "The nominees for Young Entrepreneur of the Year are...",
+          "better_vi": "Các đề cử cho giải Doanh nhân trẻ của năm là...",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "env",
+      "npcLine": "Nominees done. Now the envelope. My hands still shake, even in rehearsal. This is the most famous sentence in award-show English. Korean first.",
+      "npcLine_vi": "Xong phần đề cử. Giờ đến phong bì. Tay chị vẫn run, kể cả khi tập. Đây là câu nổi tiếng nhất trong tiếng Anh của các lễ trao giải. Tiếng Hàn trước.",
+      "ko": "올해의 젊은 기업인상, 수상자는... 비엣 그린 에너지의 쩐 민 코아 대표님입니다!",
+      "ko_vi": "Giải Doanh nhân trẻ của năm, người chiến thắng là... Giám đốc Trần Minh Khoa của Viet Green Energy!",
+      "guide_vi": "Câu kinh điển: \"And the award goes to...\" Ngắt một nhịp sau \"goes to\", rồi đọc tên và tổ chức thật rõ. Tên người Việt và người Hàn đều phải tập phát âm trước.",
+      "choices": [
+        {
+          "text": "And the award goes to... Mr. Tran Minh Khoa, CEO of Viet Green Energy!",
+          "text_vi": "Và giải thưởng thuộc về... ông Trần Minh Khoa, Giám đốc điều hành Viet Green Energy!",
+          "score": 25,
+          "explain_vi": "Câu kinh điển \"And the award goes to...\", ngắt một nhịp, rồi đọc tên và tổ chức thật rõ.",
+          "next": "absent"
+        },
+        {
+          "text": "This year's Young Entrepreneur is... from Viet Green Energy, Mr. Tran Minh Khoa!",
+          "text_vi": "Doanh nhân trẻ của năm nay là... đến từ Viet Green Energy, ông Trần Minh Khoa!",
+          "score": 22,
+          "explain_vi": "Giữ tên người thắng ở cuối câu để tạo cao trào. Tốt.",
+          "next": "absent"
+        },
+        {
+          "text": "And the winner is Mister... Tran... Minkoh? Mink? Something from Green Energy. Congrats!",
+          "text_vi": "Và người thắng là ông... Trần... Minkoh? Mink? Ai đó bên Green Energy. Chúc mừng nha!",
+          "score": 2,
+          "explain_vi": "Đọc sai, đọc ẩu tên người thắng giải là lỗi nặng nhất của MC. Luôn tập phát âm tên trước khi lên sân khấu.",
+          "react": "He waited his whole career to hear his name. You gave him 'Mink'. Always practise the names before the show.",
+          "react_vi": "Ông ấy chờ cả sự nghiệp để được nghe tên mình. Em tặng ông ấy chữ \"Mink\". Luôn tập đọc tên trước khi lên show.",
+          "better": "And the award goes to... Mr. Tran Minh Khoa, CEO of Viet Green Energy!",
+          "better_vi": "Và giải thưởng thuộc về... ông Trần Minh Khoa, Giám đốc điều hành Viet Green Energy!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "absent",
+      "npcLine": "Plot twist! Mr. Khoa is stuck at the airport. His colleague, Ms. Le Thanh Mai, will accept on his behalf. The spotlight is on an empty seat. Save the moment.",
+      "npcLine_vi": "Bất ngờ! Ông Khoa bị kẹt ở sân bay. Đồng nghiệp của ông, bà Lê Thanh Mai, sẽ nhận giải thay. Đèn sân khấu đang chiếu vào một chiếc ghế trống. Cứu khoảnh khắc này đi.",
+      "ko": "아쉽게도 쩐 민 코아 대표님께서는 오늘 일정상 참석하지 못하셨습니다. 대신 레 타잉 마이 이사님께서 대리 수상하시겠습니다.",
+      "ko_vi": "Rất tiếc, Giám đốc Trần Minh Khoa không thể có mặt hôm nay vì lý do lịch trình. Thay mặt ông, bà Lê Thanh Mai sẽ lên nhận giải.",
+      "guide_vi": "\"Accept on behalf of\" = nhận thay. Khi người thắng vắng mặt: nói lý do ngắn gọn và trung tính, không đùa về sự vắng mặt, rồi mời người nhận thay lên với sự trang trọng như người thắng.",
+      "choices": [
+        {
+          "text": "Unfortunately, Mr. Khoa couldn't be with us tonight. Accepting on his behalf, please welcome Ms. Le Thanh Mai!",
+          "text_vi": "Rất tiếc, ông Khoa không thể có mặt tối nay. Thay mặt ông nhận giải, xin chào đón bà Lê Thanh Mai!",
+          "score": 25,
+          "explain_vi": "Nói lý do ngắn gọn, trung tính, rồi mời người nhận thay (accept on his behalf) với sự trang trọng như người thắng.",
+          "next": "speech"
+        },
+        {
+          "text": "Mr. Khoa sends his apologies from the airport. Here to accept the award for him is his colleague, Ms. Le Thanh Mai!",
+          "text_vi": "Ông Khoa gửi lời xin lỗi từ sân bay. Lên nhận giải thay ông là đồng nghiệp của ông, bà Lê Thanh Mai!",
+          "score": 22,
+          "explain_vi": "Lý do có chút màu sắc, không đùa cợt, và giới thiệu người nhận thay rõ ràng.",
+          "next": "speech"
+        },
+        {
+          "text": "Oh, he's not here? Wow. I guess the award wasn't that important to him, haha. Does anyone else want it?",
+          "text_vi": "Ồ, ông ấy không có ở đây à? Chà. Chắc giải thưởng không quan trọng với ông ấy lắm, haha. Có ai muốn lấy không?",
+          "score": 0,
+          "explain_vi": "Đùa rằng người thắng không coi trọng giải là xúc phạm cả người thắng lẫn ban tổ chức.",
+          "react": "His mother is watching the live stream. She's typing a comment. A long one.",
+          "react_vi": "Mẹ ông ấy đang xem trực tiếp. Bà đang gõ bình luận. Một bình luận dài.",
+          "better": "Unfortunately, Mr. Khoa couldn't be with us tonight. Accepting on his behalf, please welcome Ms. Le Thanh Mai!",
+          "better_vi": "Rất tiếc, ông Khoa không thể có mặt tối nay. Thay mặt ông nhận giải, xin chào đón bà Lê Thanh Mai!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "npcLine": "Ms. Mai studied in Seoul, so she says her thank-you in Korean. The foreign guests look at you. Give them a short English summary, then lead the applause.",
+      "npcLine_vi": "Bà Mai từng du học ở Seoul, nên bà cảm ơn bằng tiếng Hàn. Khách nước ngoài nhìn sang em. Tóm tắt ngắn bằng tiếng Anh cho họ, rồi dẫn tràng pháo tay.",
+      "ko": "코아 대표님을 대신해 진심으로 감사드립니다. 이 상은 저희 직원 모두의 것입니다.",
+      "ko_vi": "Thay mặt Giám đốc Khoa, tôi xin chân thành cảm ơn. Giải thưởng này thuộc về tất cả nhân viên của chúng tôi.",
+      "guide_vi": "Tóm tắt lời người khác: nói ở ngôi thứ ba (She says... / Ms. Mai thanks...), ngắn hơn bản gốc, giữ ý chính và cảm xúc.",
+      "choices": [
+        {
+          "text": "On behalf of Mr. Khoa, Ms. Mai thanks you all, and says this award belongs to their whole team. Congratulations!",
+          "text_vi": "Thay mặt ông Khoa, bà Mai cảm ơn tất cả quý vị, và nói rằng giải thưởng này thuộc về toàn thể đội ngũ của họ. Xin chúc mừng!",
+          "score": 25,
+          "explain_vi": "Tóm tắt ở ngôi thứ ba (Ms. Mai thanks...), đủ hai ý chính, rồi chúc mừng để mời vỗ tay.",
+          "next": "end"
+        },
+        {
+          "text": "A big thank-you from Ms. Mai, who dedicates this award to every employee at Viet Green Energy.",
+          "text_vi": "Bà Mai gửi lời cảm ơn lớn, và dành tặng giải thưởng này cho mọi nhân viên của Viet Green Energy.",
+          "score": 22,
+          "explain_vi": "Ngắn, tự nhiên, giữ được cảm xúc. \"Dedicates\" là từ rất hợp ở lễ trao giải.",
+          "next": "end"
+        },
+        {
+          "text": "I sincerely thank you instead of CEO Khoa. This prize is all of our employees' thing.",
+          "text_vi": "Tôi chân thành cảm ơn thay cho Giám đốc Khoa. Giải này là đồ của tất cả nhân viên chúng tôi.",
+          "score": 2,
+          "explain_vi": "Dịch nguyên ngôi thứ nhất (\"I thank you\") khiến khán giả tưởng MC đang nói về mình, còn \"employees' thing\" là dịch máy móc.",
+          "react": "Now the audience thinks you work at Viet Green Energy. And that the prize is a 'thing'.",
+          "react_vi": "Giờ khán giả tưởng em làm ở Viet Green Energy. Và tưởng giải thưởng là một \"món đồ\".",
+          "better": "On behalf of Mr. Khoa, Ms. Mai thanks you all, and says this award belongs to their whole team.",
+          "better_vi": "Thay mặt ông Khoa, bà Mai cảm ơn tất cả quý vị, và nói rằng giải thưởng này thuộc về toàn thể đội ngũ của họ.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Envelope opened, empty seat saved, and nobody was called 'Mink'. Last year a real MC read the wrong envelope. I won't say who. It was me. In rehearsal. I still have nightmares.",
+      "npcLine_vi": "Phong bì đã mở, chiếc ghế trống được cứu, và không ai bị gọi là \"Mink\". Năm ngoái có một MC thật đọc nhầm phong bì. Chị không nói là ai đâu. Là chị đấy. Lúc tập. Đến giờ chị vẫn gặp ác mộng.",
+      "guide_vi": "Lễ trao giải: tôn trọng mọi đề cử (nominees), \"And the award goes to...\" với một nhịp ngắt, tập đọc tên trước, xử lý người vắng mặt bằng người nhận thay (accept on behalf of), và tóm tắt lời cảm ơn ở ngôi thứ ba.",
+      "end": true
+    }
+  ]
+}

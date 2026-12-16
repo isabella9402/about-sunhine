@@ -1,0 +1,227 @@
+{
+  "id": "ev-mc-05",
+  "kind": "evening",
+  "track": "mc",
+  "n": 5,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "When the mic dies: filling time gracefully",
+  "title_vi": "Khi sự cố ập đến: lấp khoảng trống thật duyên",
+  "npc": "seoyeon",
+  "location": "evening",
+  "vocab": [
+    "technical-difficulties",
+    "ad-lib",
+    "buy-time"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Story time. At my first award show, the main screen went black for six minutes. Six! I talked about the weather for four of them. Tonight we practise. The opening video is about to play. My Korean cue first.",
+      "npcLine_vi": "Giờ kể chuyện. Ở lễ trao giải đầu tiên của chị, màn hình chính tắt ngúm sáu phút. Sáu phút! Chị nói về thời tiết hết bốn phút. Tối nay mình tập tình huống đó. Video mở màn sắp chiếu. Câu dẫn tiếng Hàn của chị trước.",
+      "ko": "그럼 지난 10년의 발자취를 담은 영상을 함께 보시겠습니다.",
+      "ko_vi": "Vậy mời quý vị cùng xem đoạn video ghi lại dấu ấn 10 năm qua.",
+      "guide_vi": "Sự cố kỹ thuật xảy ra ở mọi sự kiện. Khán giả không nhớ sự cố, họ nhớ MC xử lý ra sao. Nguyên tắc: bình tĩnh, thừa nhận ngắn gọn, rồi lấp khoảng trống bằng nội dung có ích.",
+      "choices": [
+        {
+          "text": "Let's take a look back at the last ten years together. Please enjoy the video.",
+          "text_vi": "Mời quý vị cùng nhìn lại mười năm qua. Xin mời thưởng thức đoạn video.",
+          "score": 25,
+          "explain_vi": "Dẫn vào video gọn gàng. Đội kỹ thuật nghe câu này là biết đến lúc bấm nút.",
+          "next": "black"
+        },
+        {
+          "text": "Ten years of memories, in just three minutes. Let's watch together.",
+          "text_vi": "Mười năm kỷ niệm, gói gọn trong ba phút. Mời quý vị cùng xem.",
+          "score": 22,
+          "explain_vi": "Ngắn, gợi tò mò. Rất hợp để dẫn vào video.",
+          "next": "black"
+        },
+        {
+          "text": "Okay, now the video. Technician, play the video. Play it. Now, please. Hello? Technician?",
+          "text_vi": "Rồi, giờ đến video. Anh kỹ thuật ơi, bật video đi. Bật đi. Ngay bây giờ. Alo? Anh kỹ thuật?",
+          "score": 3,
+          "explain_vi": "Gọi kỹ thuật viên qua micro làm lộ hậu trường, kể cả khi chưa có sự cố. Chỉ cần dẫn vào video, đội kỹ thuật sẽ nhận tín hiệu.",
+          "react": "You pulled the technician into the spotlight before anything went wrong. Now he's nervous too.",
+          "react_vi": "Em kéo anh kỹ thuật ra giữa ánh đèn trước cả khi có gì trục trặc. Giờ anh ấy cũng run luôn rồi.",
+          "better": "Let's take a look back at the last ten years together. Please enjoy the video.",
+          "better_vi": "Mời quý vị cùng nhìn lại mười năm qua. Xin mời thưởng thức đoạn video.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "black",
+      "npcLine": "Aaand the screen is black. No sound. The technician is waving both arms. Two hundred guests turn to look at you. I'm your Korean co-host tonight. My line first.",
+      "npcLine_vi": "Và... màn hình tối đen. Không có tiếng. Anh kỹ thuật đang vẫy cả hai tay. Hai trăm vị khách quay sang nhìn em. Tối nay chị là MC tiếng Hàn đi cùng em. Câu của chị trước.",
+      "ko": "잠시 기술적인 문제가 있는 것 같습니다. 양해 부탁드립니다.",
+      "ko_vi": "Có vẻ như đang có chút trục trặc kỹ thuật. Mong quý vị thông cảm.",
+      "guide_vi": "\"We're having some technical difficulties\" = chúng tôi đang gặp chút trục trặc kỹ thuật. Thừa nhận một câu, bình tĩnh, có chút duyên, rồi đi tiếp. Không bao giờ đổ lỗi trên micro.",
+      "choices": [
+        {
+          "text": "It looks like we're having some technical difficulties. Thank you for your patience. Our team is on it.",
+          "text_vi": "Có vẻ chúng ta đang gặp chút trục trặc kỹ thuật. Cảm ơn quý vị đã kiên nhẫn. Đội kỹ thuật đang xử lý.",
+          "score": 25,
+          "explain_vi": "Thừa nhận một câu, cảm ơn sự kiên nhẫn, trấn an rằng đang có người lo. Bình tĩnh và chuyên nghiệp.",
+          "next": "adlib"
+        },
+        {
+          "text": "Well, it seems our video wants a little more attention tonight. We'll be right back with it.",
+          "text_vi": "Có vẻ video của chúng ta muốn được chú ý thêm chút nữa tối nay. Chúng tôi sẽ quay lại với nó ngay.",
+          "score": 22,
+          "explain_vi": "Thừa nhận sự cố bằng một câu đùa nhẹ về tình huống, không đổ lỗi cho ai. Duyên.",
+          "next": "adlib"
+        },
+        {
+          "text": "Oh no, the technician broke it again! Seriously, who hired this guy? Sorry, everyone, not my fault!",
+          "text_vi": "Ôi không, anh kỹ thuật lại làm hỏng rồi! Nói thật, ai thuê anh này vậy? Xin lỗi mọi người, không phải lỗi của tôi đâu!",
+          "score": 0,
+          "explain_vi": "Đổ lỗi cho kỹ thuật viên qua micro: mất chuyên nghiệp và làm xấu mặt cả đội tổ chức.",
+          "react": "The technician is the client's nephew. Table one just stopped clapping. Forever.",
+          "react_vi": "Anh kỹ thuật là cháu của khách hàng. Bàn số một vừa ngừng vỗ tay. Vĩnh viễn.",
+          "better": "It looks like we're having some technical difficulties. Thank you for your patience.",
+          "better_vi": "Có vẻ chúng ta đang gặp chút trục trặc kỹ thuật. Cảm ơn quý vị đã kiên nhẫn.",
+          "retry": true
+        },
+        {
+          "text": "Uh... um... so... uh... yeah. Uh. The video. Um. Soon? Uh.",
+          "text_vi": "Ờ... ừm... thì... ờ... ừ. Ờ. Video. Ừm. Sắp có? Ờ.",
+          "score": 2,
+          "explain_vi": "Ậm ừ và im lặng làm khán giả căng thẳng theo. Nói một câu trọn vẹn, rồi lấp thời gian bằng nội dung.",
+          "react": "That was six 'uh's. My studio record from 2015 is safe. Barely.",
+          "react_vi": "Sáu tiếng \"ờ\". Kỷ lục năm 2015 của chị vẫn an toàn. Suýt soát thôi.",
+          "better": "It looks like we're having some technical difficulties. Our team is on it.",
+          "better_vi": "Có vẻ chúng ta đang gặp chút trục trặc kỹ thuật. Đội kỹ thuật đang xử lý.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "adlib",
+      "npcLine": "The technician signals: two more minutes. Two minutes is a long time on stage. You need to ad-lib, something useful, not random. In Korean I'd tell a little story about the company. Like this.",
+      "npcLine_vi": "Anh kỹ thuật ra hiệu: thêm hai phút nữa. Hai phút trên sân khấu là rất lâu. Em phải ứng biến, mà phải có ích, không phải nói bừa. Bằng tiếng Hàn, chị sẽ kể một chuyện nhỏ về công ty. Thế này.",
+      "ko": "기다리시는 동안, 10년 전 첫 사무실 이야기를 잠깐 들려 드릴까요? 그때는 직원이 단 다섯 명이었다고 합니다.",
+      "ko_vi": "Trong lúc chờ, quý vị có muốn nghe kể một chút về văn phòng đầu tiên 10 năm trước không? Nghe nói khi đó chỉ có năm nhân viên thôi.",
+      "guide_vi": "Ad-lib = nói ứng biến, không có trong kịch bản. Ứng biến tốt vẫn bám chủ đề sự kiện: một câu chuyện, một câu hỏi cho khán giả. Trước mỗi show, chuẩn bị sẵn vài câu chuyện dự phòng.",
+      "choices": [
+        {
+          "text": "While we wait, here's a fun fact: ten years ago, this company started with just five people in one small office.",
+          "text_vi": "Trong lúc chờ, xin kể quý vị một chuyện thú vị: mười năm trước, công ty này bắt đầu chỉ với năm người trong một văn phòng nhỏ.",
+          "score": 25,
+          "explain_vi": "Ứng biến (ad-lib) bám đúng chủ đề buổi tối, và làm khán giả tò mò. Đây là lý do MC giỏi luôn chuẩn bị vài \"câu chuyện dự phòng\".",
+          "next": "buy"
+        },
+        {
+          "text": "While our team works its magic, let's hear from you. Who here has been with the company for more than five years?",
+          "text_vi": "Trong lúc đội kỹ thuật làm phép, mình nghe quý vị nhé. Ai ở đây đã gắn bó với công ty hơn năm năm rồi ạ?",
+          "score": 22,
+          "explain_vi": "Hỏi khán giả một câu liên quan đến sự kiện: họ bận trả lời nên không thấy chờ lâu.",
+          "next": "buy"
+        },
+        {
+          "text": "So, while we wait... does anyone have a favorite dinosaur? Mine is the one with the long neck. Anyone?",
+          "text_vi": "Thì, trong lúc chờ... có ai có loài khủng long yêu thích không? Của tôi là con cổ dài. Có ai không?",
+          "score": 3,
+          "explain_vi": "Ứng biến lạc đề làm khán giả bối rối. Hãy nói điều liên quan đến sự kiện: công ty, khách mời, kỷ niệm.",
+          "react": "That's random, not ad-lib. And now the chairman wants to talk about dinosaurs for an hour.",
+          "react_vi": "Cái đó là nói bừa, không phải ứng biến. Mà giờ ông chủ tịch muốn bàn về khủng long cả tiếng đồng hồ.",
+          "better": "While we wait, here's a fun fact: ten years ago, this company started with just five people.",
+          "better_vi": "Trong lúc chờ, xin kể quý vị một chuyện thú vị: mười năm trước, công ty này bắt đầu chỉ với năm người.",
+          "retry": true
+        },
+        {
+          "text": "Honestly, everyone, this is my nightmare. Last week I dreamed about exactly this, and I cried. Anyway!",
+          "text_vi": "Nói thật với mọi người, đây là ác mộng của tôi. Tuần trước tôi mơ đúng y cảnh này, và tôi đã khóc. Mà thôi!",
+          "score": 2,
+          "explain_vi": "Kể nỗi sợ của mình trên sân khấu chuyển sự chú ý sang sự lo lắng của MC. Đừng bao giờ cho khán giả thấy mình hoảng.",
+          "react": "Now everyone is worried about you, not the video. Never show the audience your panic.",
+          "react_vi": "Giờ mọi người lo cho em chứ không còn lo cho video nữa. Đừng bao giờ để khán giả thấy em hoảng.",
+          "better": "While we wait, here's a fun fact: ten years ago, this company started with just five people.",
+          "better_vi": "Trong lúc chờ, xin kể quý vị một chuyện thú vị: mười năm trước, công ty này bắt đầu chỉ với năm người.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "buy",
+      "npcLine": "Your story worked! People are smiling. But the technician holds up one finger: one more minute. Buy time, and keep the room on your side.",
+      "npcLine_vi": "Câu chuyện của em hiệu quả rồi! Mọi người đang cười. Nhưng anh kỹ thuật giơ một ngón tay: thêm một phút nữa. Câu giờ đi, và giữ cho khán phòng đứng về phía em.",
+      "ko": "조금만 더 기다려 주시면 곧 영상을 보실 수 있습니다. 그동안 옆자리 분과 인사 한번 나눠 보시는 건 어떨까요?",
+      "ko_vi": "Chỉ cần chờ thêm một chút nữa là quý vị có thể xem video. Trong lúc đó, quý vị chào hỏi người ngồi bên cạnh một chút thì sao ạ?",
+      "guide_vi": "Buy time = câu giờ một cách khéo léo. Mẹo hay: giao cho khán giả một việc nhỏ (chào người bên cạnh, giơ tay trả lời). Khán giả bận thì không thấy chờ lâu.",
+      "choices": [
+        {
+          "text": "Just one more minute, everyone. In the meantime, why not say hello to the person next to you?",
+          "text_vi": "Chỉ một phút nữa thôi ạ. Trong lúc chờ, quý vị chào người ngồi bên cạnh mình một câu nhé?",
+          "score": 25,
+          "explain_vi": "Câu giờ (buy time) bằng cách giao cho khán giả một việc nhỏ, dễ thương. Khán giả bận thì không thấy chờ.",
+          "next": "back"
+        },
+        {
+          "text": "We're almost there. While we wait, turn to your neighbor and share your favorite company memory.",
+          "text_vi": "Sắp xong rồi ạ. Trong lúc chờ, quý vị quay sang người bên cạnh và kể một kỷ niệm đẹp nhất với công ty nhé.",
+          "score": 22,
+          "explain_vi": "Giao việc cho khán giả và vẫn bám chủ đề kỷ niệm. Rất khéo.",
+          "next": "back"
+        },
+        {
+          "text": "One more minute! Let's all stare at the black screen together in total silence. Fun, right?",
+          "text_vi": "Thêm một phút! Mọi người cùng nhìn màn hình đen trong im lặng tuyệt đối nhé. Vui ghê ha?",
+          "score": 3,
+          "explain_vi": "Mỉa mai trên micro nghe như MC đang bực mình với khán giả hoặc ban tổ chức.",
+          "react": "Sarcasm on a mic sounds like you're angry at the audience. They hear it, even when they laugh.",
+          "react_vi": "Mỉa mai qua micro nghe như em đang bực khán giả. Họ nghe ra hết, kể cả khi họ cười.",
+          "better": "Just one more minute, everyone. In the meantime, why not say hello to the person next to you?",
+          "better_vi": "Chỉ một phút nữa thôi ạ. Trong lúc chờ, quý vị chào người ngồi bên cạnh mình một câu nhé?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "npcLine": "The screen flickers. Music! The video is back. Don't just go quiet and press play. Welcome it back with a smile. Korean first.",
+      "npcLine_vi": "Màn hình nhấp nháy. Có nhạc! Video quay lại rồi. Đừng chỉ im lặng rồi bấm chiếu. Chào đón nó quay lại bằng một nụ cười. Tiếng Hàn trước.",
+      "ko": "기다려 주셔서 감사합니다. 이제 준비가 되었습니다! 함께 보시겠습니다.",
+      "ko_vi": "Cảm ơn quý vị đã chờ đợi. Giờ đã sẵn sàng rồi! Mời quý vị cùng xem.",
+      "guide_vi": "Khi sự cố được khắc phục: cảm ơn sự kiên nhẫn, đưa khán giả về nội dung. Không nhắc lại sự cố, không than phiền.",
+      "choices": [
+        {
+          "text": "And we're back! Thank you so much for your patience. Here are ten years of memories.",
+          "text_vi": "Và chúng ta đã trở lại! Cảm ơn quý vị rất nhiều vì đã kiên nhẫn. Đây là mười năm kỷ niệm.",
+          "score": 25,
+          "explain_vi": "Vui vẻ, cảm ơn khán giả, rồi đưa sự chú ý về nội dung chứ không về sự cố.",
+          "next": "end"
+        },
+        {
+          "text": "Thank you for waiting, everyone. The video is ready, and I promise it was worth the wait!",
+          "text_vi": "Cảm ơn mọi người đã chờ. Video đã sẵn sàng, và tôi hứa là đáng để chờ đợi!",
+          "score": 22,
+          "explain_vi": "Cảm ơn và biến thời gian chờ thành sự háo hức. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Finally! That took forever. Okay, the video. Let's hope it doesn't die again, haha.",
+          "text_vi": "Cuối cùng! Lâu muốn xỉu. Rồi, video đây. Mong là nó không chết lần nữa, haha.",
+          "score": 3,
+          "explain_vi": "Nhắc lại sự cố và than phiền khiến khán giả nhớ sự cố chứ không nhớ nội dung, còn đội kỹ thuật thì bẽ mặt.",
+          "react": "'Finally' and 'die again'. Now everyone watches the video waiting for it to break.",
+          "react_vi": "\"Cuối cùng\" với \"chết lần nữa\". Giờ cả phòng vừa xem video vừa chờ nó hỏng.",
+          "better": "And we're back! Thank you so much for your patience. Here are ten years of memories.",
+          "better_vi": "Và chúng ta đã trở lại! Cảm ơn quý vị rất nhiều vì đã kiên nhẫn. Đây là mười năm kỷ niệm.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Six minutes of black screen, and you'd survive. I talked about the weather. You'd talk about the company. That's the difference between a host and a hostage.",
+      "npcLine_vi": "Sáu phút màn hình đen, em vẫn sống sót. Chị thì nói về thời tiết. Em sẽ nói về công ty. Đó là khác biệt giữa người dẫn chương trình và con tin của chương trình.",
+      "guide_vi": "Sự cố kỹ thuật: thừa nhận một câu (technical difficulties), không đổ lỗi, ứng biến (ad-lib) bám chủ đề, câu giờ (buy time) bằng cách cho khán giả việc để làm, rồi vui vẻ đón nội dung quay lại.",
+      "end": true
+    }
+  ]
+}

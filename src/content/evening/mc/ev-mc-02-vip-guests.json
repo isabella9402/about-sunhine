@@ -1,0 +1,216 @@
+{
+  "id": "ev-mc-02",
+  "kind": "evening",
+  "track": "mc",
+  "n": 2,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Introducing VIP guests: names and titles",
+  "title_vi": "Giới thiệu khách VIP: tên và chức danh",
+  "npc": "seoyeon",
+  "location": "evening",
+  "vocab": [
+    "distinguished-guests",
+    "round-of-applause",
+    "join-me-in-welcoming"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Tonight: introducing the VIPs. True story: I once called a vice chairman 'chairman'. The real chairman was sitting next to him. Titles and names matter more than your outfit. Here's the Korean script.",
+      "npcLine_vi": "Tối nay: giới thiệu khách VIP. Chuyện thật: có lần chị gọi một phó chủ tịch là \"chủ tịch\". Mà ông chủ tịch thật đang ngồi ngay bên cạnh. Chức danh và tên quan trọng hơn cả bộ đồ em mặc. Đây là kịch bản tiếng Hàn.",
+      "ko": "먼저 오늘 귀한 걸음 해 주신 내빈 여러분을 소개해 드리겠습니다.",
+      "ko_vi": "Trước tiên, xin được giới thiệu những vị khách quý đã dành thời gian đến với chúng ta hôm nay.",
+      "guide_vi": "Giới thiệu khách VIP (내빈 소개): chức danh + tên + tổ chức, nói chậm, rõ. Khách Hàn gọi bằng chức danh + họ (Chairman Park); khách Việt gọi bằng tên (Ms. Ha).",
+      "choices": [
+        {
+          "text": "Allow me to introduce some of the distinguished guests who have joined us this evening.",
+          "text_vi": "Cho phép tôi giới thiệu một số vị khách quý đã đến với chúng ta tối nay.",
+          "score": 25,
+          "explain_vi": "\"Distinguished guests\" = quý vị khách quý. Câu dẫn trang trọng, chuẩn mở đầu phần giới thiệu khách mời.",
+          "next": "chairman"
+        },
+        {
+          "text": "First, it's my honor to introduce the special guests who are with us tonight.",
+          "text_vi": "Trước tiên, tôi rất vinh dự được giới thiệu những vị khách đặc biệt có mặt cùng chúng ta tối nay.",
+          "score": 22,
+          "explain_vi": "Trang trọng, rõ ràng. \"It's my honor\" rất hợp với phần này.",
+          "next": "chairman"
+        },
+        {
+          "text": "First, I will introduce the guests who gave us their precious footsteps today.",
+          "text_vi": "Trước tiên, tôi sẽ giới thiệu những vị khách đã trao cho chúng ta những bước chân quý giá hôm nay.",
+          "score": 3,
+          "explain_vi": "귀한 걸음 là thành ngữ tiếng Hàn (bước chân quý giá = đã bớt chút thời gian đến). Dịch nguyên văn sang tiếng Anh nghe kỳ. Dùng \"distinguished guests\" hoặc \"special guests\".",
+          "react": "'Precious footsteps'? Beautiful in Korean. In English, people check their shoes.",
+          "react_vi": "\"Những bước chân quý giá\"? Trong tiếng Hàn thì hay lắm. Sang tiếng Anh, mọi người cúi xuống kiểm tra giày.",
+          "better": "Allow me to introduce the distinguished guests who have joined us this evening.",
+          "better_vi": "Cho phép tôi giới thiệu những vị khách quý đã đến với chúng ta tối nay.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "chairman",
+      "npcLine": "First VIP. The card says: Park Sung-ho, Chairman, Hanbit Group. In Korean, the family name comes first. Watch how you say it in English.",
+      "npcLine_vi": "Vị khách đầu tiên. Thẻ ghi: Park Sung-ho, Chủ tịch, Tập đoàn Hanbit. Trong tiếng Hàn, họ đứng trước. Chú ý cách em nói bằng tiếng Anh nhé.",
+      "ko": "한빛그룹 박성호 회장님께서 함께해 주셨습니다.",
+      "ko_vi": "Chủ tịch Park Sung-ho của Tập đoàn Hanbit đã có mặt cùng chúng ta.",
+      "guide_vi": "Người Hàn: họ đứng trước (Park), tên sau (Sung-ho). Trong tiếng Anh, gọi trang trọng bằng chức danh + họ (Chairman Park) hoặc đủ họ tên (Mr. Park Sung-ho). Không bao giờ \"Mr. Sung-ho\".",
+      "choices": [
+        {
+          "text": "We are honored to have with us the Chairman of Hanbit Group, Mr. Park Sung-ho.",
+          "text_vi": "Chúng ta rất vinh dự được đón tiếp Chủ tịch Tập đoàn Hanbit, ông Park Sung-ho.",
+          "score": 25,
+          "explain_vi": "Chức danh, tổ chức, rồi đủ họ tên theo đúng thứ tự Hàn. Trang trọng và chính xác.",
+          "next": "vn"
+        },
+        {
+          "text": "Please welcome Chairman Park Sung-ho of Hanbit Group.",
+          "text_vi": "Xin chào mừng Chủ tịch Park Sung-ho của Tập đoàn Hanbit.",
+          "score": 22,
+          "explain_vi": "Ngắn gọn, đúng chức danh và tên. Hoàn toàn ổn.",
+          "next": "vn"
+        },
+        {
+          "text": "Please welcome our good friend, Mr. Sung-ho! Hi, Sung-ho!",
+          "text_vi": "Xin chào mừng người bạn thân của chúng ta, ông Sung-ho! Chào Sung-ho!",
+          "score": 2,
+          "explain_vi": "Gọi tên riêng (Sung-ho) với một chủ tịch là quá suồng sã và sai cách gọi. Dùng chức danh + họ: Chairman Park, hoặc Mr. Park Sung-ho.",
+          "react": "You just called a chairman by his first name, on a microphone, with a wave. His assistant is writing your name in a small black book.",
+          "react_vi": "Em vừa gọi một ông chủ tịch bằng tên riêng, qua micro, kèm cái vẫy tay. Trợ lý của ông đang ghi tên em vào một cuốn sổ đen nhỏ.",
+          "better": "Please welcome Chairman Park Sung-ho of Hanbit Group.",
+          "better_vi": "Xin chào mừng Chủ tịch Park Sung-ho của Tập đoàn Hanbit.",
+          "retry": true
+        },
+        {
+          "text": "And here is Chairman Park, the boss of everybody in this room, so clap loudly or you're fired, haha!",
+          "text_vi": "Và đây là Chủ tịch Park, sếp của tất cả mọi người trong phòng này, nên vỗ tay to vào không là bị đuổi đấy, haha!",
+          "score": 3,
+          "explain_vi": "Đùa về quyền lực của khách làm cả khách lẫn khán giả khó xử. Không ai dám cười.",
+          "react": "Haha... nobody is laughing. Half of them really work for him.",
+          "react_vi": "Haha... không ai cười cả. Một nửa trong số họ làm việc cho ông ấy thật.",
+          "better": "We are honored to have with us the Chairman of Hanbit Group, Mr. Park Sung-ho.",
+          "better_vi": "Chúng ta rất vinh dự được đón tiếp Chủ tịch Tập đoàn Hanbit, ông Park Sung-ho.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "vn",
+      "npcLine": "Second VIP: Nguyen Thu Ha, Deputy Director of the city's Department of Planning and Investment. Vietnamese names also start with the family name, but people use the given name. My Korean line is done. Your turn.",
+      "npcLine_vi": "Vị khách thứ hai: bà Nguyễn Thu Hà, Phó Giám đốc Sở Kế hoạch và Đầu tư thành phố. Tên người Việt cũng bắt đầu bằng họ, nhưng người ta gọi bằng tên. Chị nói xong câu tiếng Hàn rồi. Đến lượt em.",
+      "ko": "호치민시 기획투자국 응우옌 투 하 부국장님께서도 자리를 빛내 주셨습니다.",
+      "ko_vi": "Bà Nguyễn Thu Hà, Phó Giám đốc Sở Kế hoạch và Đầu tư Thành phố Hồ Chí Minh, cũng đã đến làm rạng rỡ buổi lễ.",
+      "guide_vi": "Tên người Việt: gọi trang trọng bằng Ms./Mr. + tên (Ms. Ha), hoặc đọc đủ họ tên. \"Ms. Nguyen\" không sai ngữ pháp nhưng người Việt ít khi gọi vậy, mà cả khán phòng có thể có mười bà Nguyễn.",
+      "choices": [
+        {
+          "text": "We're also delighted to welcome Ms. Nguyen Thu Ha, Deputy Director of the Department of Planning and Investment.",
+          "text_vi": "Chúng ta cũng rất vui được chào đón bà Nguyễn Thu Hà, Phó Giám đốc Sở Kế hoạch và Đầu tư.",
+          "score": 25,
+          "explain_vi": "Đủ họ tên, đúng chức danh và cơ quan. Người Việt nghe sẽ thấy được tôn trọng.",
+          "next": "applause"
+        },
+        {
+          "text": "Joining us from the Department of Planning and Investment, please welcome Deputy Director Nguyen Thu Ha.",
+          "text_vi": "Đến từ Sở Kế hoạch và Đầu tư, xin chào mừng Phó Giám đốc Nguyễn Thu Hà.",
+          "score": 22,
+          "explain_vi": "Cách dẫn tự nhiên: cơ quan trước, chức danh và tên ở cuối để nhấn mạnh.",
+          "next": "applause"
+        },
+        {
+          "text": "Also here is Ms. Nguyen. You know, one of the Nguyens. There are a lot of you, right? Haha.",
+          "text_vi": "Cũng có mặt ở đây là bà Nguyễn. Kiểu, một trong những người họ Nguyễn ấy. Họ Nguyễn đông lắm đúng không? Haha.",
+          "score": 2,
+          "explain_vi": "Đùa về họ phổ biến của khách là thiếu tôn trọng, và \"Ms. Nguyen\" không rõ là ai. Hãy đọc đủ họ tên hoặc gọi bằng tên: Ms. Ha.",
+          "react": "About forty percent of this room is named Nguyen. They are all looking at you now.",
+          "react_vi": "Khoảng bốn mươi phần trăm khán phòng này họ Nguyễn. Giờ tất cả đang nhìn em đấy.",
+          "better": "We're also delighted to welcome Ms. Nguyen Thu Ha, Deputy Director of the Department of Planning and Investment.",
+          "better_vi": "Chúng ta cũng rất vui được chào đón bà Nguyễn Thu Hà, Phó Giám đốc Sở Kế hoạch và Đầu tư.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "applause",
+      "npcLine": "We have three more VIPs and only two minutes. If people clap after every name, dinner gets cold and the chef cries. Here's the trick, Korean first.",
+      "npcLine_vi": "Mình còn ba khách VIP nữa mà chỉ còn hai phút. Nếu mọi người vỗ tay sau mỗi cái tên, đồ ăn nguội và bếp trưởng khóc. Mẹo đây, tiếng Hàn trước.",
+      "ko": "내빈 한 분 한 분 소개해 드린 후, 마지막에 큰 박수 부탁드리겠습니다.",
+      "ko_vi": "Sau khi giới thiệu lần lượt từng vị khách, xin quý vị dành một tràng pháo tay thật lớn ở cuối.",
+      "guide_vi": "\"Round of applause\" = tràng pháo tay. Khi có nhiều khách: xin khán giả giữ tiếng vỗ tay đến cuối (hold your applause), rồi mời vỗ tay một lần cho tất cả.",
+      "choices": [
+        {
+          "text": "Please hold your applause until the end, and then we'll give all our guests a big round of applause.",
+          "text_vi": "Xin quý vị giữ tràng pháo tay đến cuối, rồi chúng ta sẽ cùng vỗ tay thật lớn chào mừng tất cả các vị khách.",
+          "score": 25,
+          "explain_vi": "\"Hold your applause\" là cách nói lịch sự, chuẩn MC. Khán giả biết khi nào vỗ tay, chương trình đúng giờ.",
+          "next": "join"
+        },
+        {
+          "text": "I'll introduce each of our guests, and at the end, let's welcome them all with a big round of applause.",
+          "text_vi": "Tôi sẽ giới thiệu từng vị khách, và đến cuối, chúng ta cùng chào đón tất cả bằng một tràng pháo tay thật lớn nhé.",
+          "score": 22,
+          "explain_vi": "Giải thích rõ trình tự, giọng mời gọi thân thiện.",
+          "next": "join"
+        },
+        {
+          "text": "Okay, no clapping! Stop clapping! Seriously, nobody clap until I say so, we're running super late!",
+          "text_vi": "Rồi, không vỗ tay! Dừng vỗ tay! Nói thật đấy, không ai vỗ tay đến khi tôi bảo, chúng ta đang trễ giờ kinh khủng!",
+          "score": 2,
+          "explain_vi": "Cấm đoán và than trễ giờ qua micro làm không khí căng thẳng. Hãy xin khán giả \"hold your applause\" một cách nhẹ nhàng.",
+          "react": "Now they're scared of their own hands. And 'super late' tells the chairman the show is a mess.",
+          "react_vi": "Giờ khán giả sợ luôn đôi tay của mình. Còn câu \"trễ giờ kinh khủng\" báo cho ông chủ tịch biết chương trình đang lộn xộn.",
+          "better": "Please hold your applause until the end, and then we'll give all our guests a big round of applause.",
+          "better_vi": "Xin quý vị giữ tràng pháo tay đến cuối, rồi chúng ta sẽ cùng vỗ tay thật lớn chào mừng tất cả các vị khách.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "npcLine": "All names done. Now invite the whole room to clap for everyone at once. Make it sound like a celebration, not a shopping list.",
+      "npcLine_vi": "Đọc xong hết tên rồi. Giờ mời cả khán phòng vỗ tay cho tất cả cùng lúc. Làm sao cho nghe như một màn chúc mừng, không phải danh sách đi chợ.",
+      "ko": "오늘 함께해 주신 모든 내빈 여러분께 다시 한번 뜨거운 박수 부탁드립니다!",
+      "ko_vi": "Một lần nữa, xin quý vị dành một tràng pháo tay thật nồng nhiệt cho tất cả các vị khách quý đã có mặt hôm nay!",
+      "guide_vi": "\"Please join me in welcoming...\" = xin hãy cùng tôi chào đón... Câu chốt phần giới thiệu, mời cả khán phòng cùng vỗ tay.",
+      "choices": [
+        {
+          "text": "Ladies and gentlemen, please join me in welcoming all of our distinguished guests!",
+          "text_vi": "Thưa quý vị, xin hãy cùng tôi chào đón tất cả các vị khách quý của chúng ta!",
+          "score": 25,
+          "explain_vi": "\"Please join me in welcoming...\" kéo cả khán phòng cùng tham gia. Ngắn, trang trọng, đầy năng lượng.",
+          "next": "end"
+        },
+        {
+          "text": "Let's give a warm round of applause to all of our special guests tonight!",
+          "text_vi": "Chúng ta hãy dành một tràng pháo tay nồng nhiệt cho tất cả các vị khách đặc biệt tối nay!",
+          "score": 22,
+          "explain_vi": "Ấm áp và rõ ràng. Rất tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Guests one, two, three, four, five. Applause now, please. Next item on the run sheet: dinner.",
+          "text_vi": "Khách số một, hai, ba, bốn, năm. Giờ vỗ tay đi ạ. Mục tiếp theo trong kịch bản chạy chương trình: ăn tối.",
+          "score": 3,
+          "explain_vi": "Đọc nguyên kịch bản nội bộ (run sheet) và gọi khách bằng số thứ tự. Khán giả không cần biết kịch bản, họ cần cảm xúc.",
+          "react": "You read the run sheet out loud. Including the words 'run sheet'. The guests now feel like items.",
+          "react_vi": "Em đọc to cả kịch bản chạy chương trình. Đọc luôn cả chữ \"kịch bản\". Giờ khách cảm thấy mình là một món hàng.",
+          "better": "Ladies and gentlemen, please join me in welcoming all of our distinguished guests!",
+          "better_vi": "Thưa quý vị, xin hãy cùng tôi chào đón tất cả các vị khách quý của chúng ta!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect titles, zero black books. Do you know what the chairman will remember tomorrow? Not your English. He'll remember that you said his name right.",
+      "npcLine_vi": "Chức danh chuẩn, không ai bị ghi sổ đen. Em biết ngày mai ông chủ tịch sẽ nhớ gì không? Không phải tiếng Anh của em đâu. Ông sẽ nhớ là em đọc đúng tên ông.",
+      "guide_vi": "Giới thiệu VIP: chức danh + tên đúng thứ tự (Hàn: họ trước, gọi bằng họ; Việt: gọi bằng tên), không đùa về khách, giữ tiếng vỗ tay đến cuối, rồi \"please join me in welcoming...\".",
+      "end": true
+    }
+  ]
+}

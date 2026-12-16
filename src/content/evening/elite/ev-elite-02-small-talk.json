@@ -1,0 +1,206 @@
+{
+  "id": "ev-elite-02",
+  "kind": "evening",
+  "track": "elite",
+  "n": 2,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Small talk: safe topics and good questions",
+  "title_vi": "Chuyện phiếm: chủ đề an toàn và câu hỏi hay",
+  "npc": "celeste",
+  "location": "evening",
+  "vocab": [
+    "draw-someone-out",
+    "good-listener",
+    "put-someone-at-ease"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Tonight: an investor dinner. You're seated next to Mr. Hargreaves, a retired banker. The soup is late, and the silence is getting rather loud. I'm Mr. Hargreaves. Begin.",
+      "npcLine_vi": "Tối nay: bữa tối với các nhà đầu tư. Em ngồi cạnh ông Hargreaves, một chủ ngân hàng đã nghỉ hưu. Món súp đến muộn, và sự im lặng đang ồn ào dần. Cô là ông Hargreaves. Bắt đầu đi.",
+      "guide_vi": "Chuyện phiếm (small talk) an toàn: nơi chốn, buổi tiệc, đồ ăn, du lịch, sở thích. Tránh: tiền bạc, chính trị, tôn giáo, tuổi tác, cân nặng. Hỏi câu mở rồi lắng nghe.",
+      "choices": [
+        {
+          "text": "First time at this hotel? I hear the chef is rather good, once the soup arrives.",
+          "text_vi": "Lần đầu ông đến khách sạn này ạ? Tôi nghe nói đầu bếp ở đây khá giỏi, khi nào súp ra thì biết.",
+          "score": 25,
+          "explain_vi": "Chủ đề an toàn (nơi chốn, đồ ăn), câu hỏi dễ trả lời, thêm chút hài hước nhẹ về món súp đến muộn.",
+          "next": "roses"
+        },
+        {
+          "text": "What brings you here this evening, Mr. Hargreaves?",
+          "text_vi": "Điều gì đưa ông đến đây tối nay, thưa ông Hargreaves?",
+          "score": 22,
+          "explain_vi": "Ngắn, gọi đúng tên, câu hỏi mở. Đơn giản mà hiệu quả.",
+          "next": "roses"
+        },
+        {
+          "text": "So, how much did you make in banking, roughly? I'm just curious, everyone says bankers do well.",
+          "text_vi": "Vậy hồi làm ngân hàng ông kiếm được khoảng bao nhiêu? Tôi tò mò thôi, ai cũng bảo dân ngân hàng giàu lắm.",
+          "score": 4,
+          "explain_vi": "Hỏi thu nhập là cấm kỵ, nhất là với người lạ. Người thanh lịch không bao giờ nói về tiền ở bàn ăn.",
+          "react": "Roughly. He's turned the colour of the tablecloth. Money is the one dish we never serve.",
+          "react_vi": "Khoảng chừng. Ông ấy tái như khăn trải bàn rồi. Tiền là món duy nhất không bao giờ được dọn lên bàn.",
+          "better": "Is this your first time at this hotel? I've heard the chef is rather good.",
+          "better_vi": "Đây là lần đầu ông đến khách sạn này ạ? Tôi nghe nói đầu bếp ở đây khá giỏi.",
+          "retry": true
+        },
+        {
+          "text": "Honestly, I hate these dinners. Everyone's so fake. No offence. Are you fake?",
+          "text_vi": "Nói thật, tôi ghét mấy bữa tối kiểu này. Ai cũng giả tạo. Không có ý gì đâu. Ông có giả tạo không?",
+          "score": 3,
+          "explain_vi": "Than phiền và hỏi xoáy khiến người kia phải phòng thủ. Small talk là để người khác thấy dễ chịu.",
+          "react": "'Are you fake?' He is now. He's pretending to look for the waiter.",
+          "react_vi": "'Ông có giả tạo không?' Giờ thì có rồi. Ông ấy đang giả vờ tìm bồi bàn.",
+          "better": "What brings you here this evening, Mr. Hargreaves?",
+          "better_vi": "Điều gì đưa ông đến đây tối nay, thưa ông Hargreaves?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "roses",
+      "npcLine": "Mr. Hargreaves: 'Oh, I come every year. I don't do much these days. A bit of gardening. Roses, mostly.' He's handed you one tiny thread. Pull it.",
+      "npcLine_vi": "Ông Hargreaves: 'Ồ, năm nào tôi cũng đến. Dạo này tôi chẳng làm gì nhiều. Làm vườn chút thôi. Chủ yếu là hoa hồng.' Ông ấy vừa đưa em một sợi chỉ nhỏ. Kéo nó ra đi.",
+      "guide_vi": "💬 \"Draw someone out\" = khéo gợi chuyện để người ít nói mở lòng. Bắt lấy chi tiết họ vừa nhắc (hoa hồng) và hỏi tiếp bằng câu mở: what, how, which.",
+      "choices": [
+        {
+          "text": "Roses! Which ones do you grow? I hear they're terribly hard to keep happy.",
+          "text_vi": "Hoa hồng ạ! Ông trồng loại nào? Tôi nghe nói hoa hồng khó chiều lắm.",
+          "score": 25,
+          "explain_vi": "Bắt đúng sợi chỉ, hỏi câu mở, và khen khéo công sức của ông ấy. Đây chính là draw someone out.",
+          "next": "listen"
+        },
+        {
+          "text": "How did you get into roses? It sounds like a lovely way to spend a morning.",
+          "text_vi": "Sao ông lại mê hoa hồng ạ? Nghe như một cách tuyệt vời để tận hưởng buổi sáng.",
+          "score": 22,
+          "explain_vi": "Câu hỏi \"how\" mở ra cả một câu chuyện. Rất khéo.",
+          "next": "listen"
+        },
+        {
+          "text": "Cool. I had a cactus once. It died. Anyway, have you seen the new iPhone?",
+          "text_vi": "Hay đấy. Tôi từng có một cây xương rồng. Nó chết rồi. Mà ông đã xem iPhone mới chưa?",
+          "score": 4,
+          "explain_vi": "Bỏ qua chi tiết người kia đưa ra để nói chuyện của mình. Hãy hỏi tiếp về hoa hồng.",
+          "react": "From roses to a dead cactus to phones in one breath. The thread has snapped.",
+          "react_vi": "Từ hoa hồng sang cây xương rồng chết rồi sang điện thoại trong một hơi. Sợi chỉ đứt rồi.",
+          "better": "Roses! Which ones do you grow?",
+          "better_vi": "Hoa hồng ạ! Ông trồng loại nào?",
+          "retry": true
+        },
+        {
+          "text": "Gardening? Wow, retirement must be so boring. My grandfather just watches TV all day.",
+          "text_vi": "Làm vườn ạ? Chà, nghỉ hưu chắc chán lắm. Ông tôi suốt ngày chỉ xem TV.",
+          "score": 3,
+          "explain_vi": "Câu này vừa chê vừa so người ta với ông nội. Hãy tò mò về điều họ yêu thích.",
+          "react": "Boring, and a grandfather comparison. He's now pruning you out of the conversation.",
+          "react_vi": "Chán, lại còn so với ông nội. Ông ấy đang tỉa em ra khỏi câu chuyện như tỉa cành hồng.",
+          "better": "How did you get into roses? It sounds lovely.",
+          "better_vi": "Sao ông lại mê hoa hồng ạ? Nghe tuyệt quá.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "npcLine": "He's off: twenty minutes on aphids, his rival at the village flower show, and a rose he named after his late dog, Biscuit. You haven't said a word. What now?",
+      "npcLine_vi": "Ông ấy say sưa: hai mươi phút về rệp cây, đối thủ ở hội thi hoa của làng, và một giống hồng ông đặt theo tên chú chó đã mất, Biscuit. Em chưa nói được câu nào. Giờ sao?",
+      "guide_vi": "💬 \"A good listener\" = người biết lắng nghe. Người nghe giỏi nhắc lại một chi tiết họ đã kể, cho thấy mình thật sự để tâm. Không cần chen chuyện của mình vào.",
+      "choices": [
+        {
+          "text": "A rose named after Biscuit. That's rather wonderful. Did it win at the show?",
+          "text_vi": "Một giống hồng mang tên Biscuit. Thật tuyệt. Nó có đoạt giải ở hội thi không ạ?",
+          "score": 25,
+          "explain_vi": "Nhắc lại chi tiết cảm động nhất (tên chú chó), rồi hỏi tiếp. Ông ấy sẽ nhớ bạn cả năm.",
+          "next": "ease"
+        },
+        {
+          "text": "I had no idea aphids were so dramatic. So who's winning, you or your rival?",
+          "text_vi": "Tôi không ngờ rệp cây lại kịch tính thế. Vậy ai đang thắng, ông hay đối thủ?",
+          "score": 22,
+          "explain_vi": "Đùa nhẹ về chuyện ông vừa kể và hỏi tiếp. Người nghe giỏi và có duyên.",
+          "next": "ease"
+        },
+        {
+          "text": "Sorry, one sec, I just have to reply to this Slack message from work. Carry on, I'm listening.",
+          "text_vi": "Xin lỗi, chờ chút, tôi phải trả lời tin nhắn Slack của công ty. Ông cứ nói tiếp, tôi đang nghe.",
+          "score": 4,
+          "explain_vi": "Nhìn điện thoại giữa lúc người ta đang kể chuyện thân thiết là rất bất lịch sự. Cất điện thoại đi.",
+          "react": "He was mid-sentence about his dog. You were mid-sentence about Slack. Guess who lost.",
+          "react_vi": "Ông ấy đang kể dở về chú chó. Em đang dở tin nhắn Slack. Đoán xem ai thua.",
+          "better": "A rose named after Biscuit. That's wonderful. Did it win?",
+          "better_vi": "Một giống hồng mang tên Biscuit. Tuyệt thật. Nó có đoạt giải không ạ?",
+          "retry": true
+        },
+        {
+          "text": "Speaking of dogs, mine has an Instagram with eleven thousand followers. Want to see? Here, scroll.",
+          "text_vi": "Nhân nói về chó, chó của tôi có Instagram mười một nghìn người theo dõi. Ông muốn xem không? Đây, ông lướt đi.",
+          "score": 3,
+          "explain_vi": "Cướp lời để khoe chuyện của mình. Người nghe giỏi giữ ánh đèn cho người đang kể.",
+          "react": "Eleven thousand followers. Biscuit, sadly, has none. You've stolen his moment.",
+          "react_vi": "Mười một nghìn người theo dõi. Còn Biscuit, buồn thay, chẳng có ai. Em vừa cướp mất khoảnh khắc của ông ấy.",
+          "better": "I had no idea aphids were so dramatic. Who's winning?",
+          "better_vi": "Tôi không ngờ rệp cây lại kịch tính thế. Ai đang thắng ạ?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "ease",
+      "npcLine": "The soup arrives. The young man across from you, the chairman's nephew, hasn't spoken all night. He's holding his spoon like a lifebelt. Bring him in.",
+      "npcLine_vi": "Súp đã ra. Chàng trai trẻ ngồi đối diện, cháu của ông chủ tịch, cả tối chưa nói câu nào. Cậu ấy cầm thìa như cầm phao cứu sinh. Kéo cậu ấy vào câu chuyện đi.",
+      "guide_vi": "💬 \"Put someone at ease\" = làm ai đó thấy thoải mái. Mời người im lặng vào câu chuyện bằng một câu hỏi dễ, nối với chủ đề đang nói, đừng đặt họ vào thế khó.",
+      "choices": [
+        {
+          "text": "Mr. Hargreaves grows prize roses. Do you garden at all, or are you more of a city person?",
+          "text_vi": "Ông Hargreaves trồng hoa hồng đoạt giải đấy. Anh có làm vườn không, hay anh thuộc kiểu người thành phố hơn?",
+          "score": 25,
+          "explain_vi": "Nối cậu ấy vào chủ đề đang nói, câu hỏi dễ trả lời, có sẵn hai lựa chọn. Cậu ấy thở phào.",
+          "next": "end"
+        },
+        {
+          "text": "We've been talking about roses. Do you have a favourite flower, or is that a terrible question?",
+          "text_vi": "Bọn tôi đang nói về hoa hồng. Anh có loài hoa yêu thích không, hay câu hỏi này dở quá?",
+          "score": 22,
+          "explain_vi": "Câu hỏi nhẹ, tự đùa về mình để cậu ấy không thấy áp lực. Rất ấm áp.",
+          "next": "end"
+        },
+        {
+          "text": "Hey, you've been really quiet all night. Are you okay? Is something wrong?",
+          "text_vi": "Này, cả tối anh im lặng quá. Anh ổn không? Có chuyện gì à?",
+          "score": 4,
+          "explain_vi": "Chỉ ra việc ai đó im lặng trước mặt mọi người làm họ ngượng hơn. Hãy mời họ vào bằng một câu hỏi nhẹ nhàng.",
+          "react": "Now the whole table is looking at him. He'd like to dissolve into the soup.",
+          "react_vi": "Giờ cả bàn đang nhìn cậu ấy. Cậu ấy chỉ muốn tan vào bát súp.",
+          "better": "We've been talking about roses. Do you have a favourite flower?",
+          "better_vi": "Bọn tôi đang nói về hoa hồng. Anh có loài hoa yêu thích không?",
+          "retry": true
+        },
+        {
+          "text": "So, the chairman's nephew! Must be nice. Did your uncle get you in, or did you actually apply?",
+          "text_vi": "Vậy là cháu ông chủ tịch! Sướng nhỉ. Chú anh xin cho anh vào, hay anh nộp đơn thật?",
+          "score": 3,
+          "explain_vi": "Ám chỉ người ta được nâng đỡ nhờ quan hệ là xúc phạm. Hỏi về sở thích, đừng hỏi về gia thế.",
+          "react": "With one question, the nephew has a new enemy, and his uncle has a new name to remember.",
+          "react_vi": "Chỉ một câu hỏi, cậu cháu có thêm một kẻ thù, và ông chú có thêm một cái tên cần nhớ.",
+          "better": "Mr. Hargreaves grows prize roses. Do you garden at all?",
+          "better_vi": "Ông Hargreaves trồng hoa hồng đoạt giải đấy. Anh có làm vườn không?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Splendid. A real Mr. Hargreaves would invite you to his flower show. Remember: ask, listen, pull the thread, and pass the conversation round the table like the bread basket.",
+      "npcLine_vi": "Tuyệt lắm. Nếu là ông Hargreaves thật, ông ấy sẽ mời em đến hội thi hoa của mình. Nhớ nhé: hỏi, lắng nghe, kéo sợi chỉ, và chuyền câu chuyện quanh bàn như chuyền giỏ bánh mì.",
+      "guide_vi": "Small talk giỏi: chủ đề an toàn, câu hỏi mở, nhắc lại chi tiết người kia kể, và kéo người im lặng vào câu chuyện một cách nhẹ nhàng.",
+      "end": true
+    }
+  ]
+}

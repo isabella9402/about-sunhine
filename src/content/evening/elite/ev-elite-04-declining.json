@@ -1,0 +1,206 @@
+{
+  "id": "ev-elite-04",
+  "kind": "evening",
+  "track": "elite",
+  "n": 4,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Declining elegantly",
+  "title_vi": "Từ chối thanh lịch",
+  "npc": "celeste",
+  "location": "evening",
+  "vocab": [
+    "graciously-decline",
+    "how-kind-of-you",
+    "prior-engagement"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Invitations: the great danger of a social life. Mr. Bauer, a client's finance director, asks: 'Join us for karaoke after dinner? We go until three.' You have a demo at nine tomorrow. I'm Mr. Bauer.",
+      "npcLine_vi": "Lời mời: hiểm họa lớn nhất của đời sống xã giao. Ông Bauer, giám đốc tài chính bên khách hàng, hỏi: 'Đi karaoke với chúng tôi sau bữa tối nhé? Chúng tôi hát đến ba giờ sáng.' Chín giờ sáng mai em có buổi demo. Cô là ông Bauer.",
+      "guide_vi": "💬 \"Graciously decline\" = từ chối một cách lịch thiệp. Ba phần: cảm ơn lời mời (How kind of you), từ chối rõ nhưng mềm (I'm afraid...), và chúc vui hoặc hẹn dịp khác. Không cần giải thích dài.",
+      "choices": [
+        {
+          "text": "How kind of you to ask. I'm afraid I'll have to pass tonight, but please sing one for me.",
+          "text_vi": "Ông mời thật chu đáo. Tôi e là tối nay phải xin phép, nhưng ông hát giúp tôi một bài nhé.",
+          "score": 25,
+          "explain_vi": "Cảm ơn, từ chối mềm, và một câu đùa ấm áp. Ông Bauer vẫn vui, bạn vẫn kịp ngủ.",
+          "next": "engagement"
+        },
+        {
+          "text": "That sounds wonderful, but I have an early start tomorrow. Next time, I'd love to join you.",
+          "text_vi": "Nghe vui quá, nhưng sáng mai tôi phải dậy sớm. Lần sau tôi rất muốn đi cùng ông.",
+          "score": 22,
+          "explain_vi": "Một lý do ngắn, rồi mở cửa cho lần sau. Lịch sự và rõ ràng.",
+          "next": "engagement"
+        },
+        {
+          "text": "Karaoke? Absolutely not. I hate karaoke, and honestly, staying out till three on a weeknight is irresponsible.",
+          "text_vi": "Karaoke á? Không đời nào. Tôi ghét karaoke, mà nói thật, ngày thường đi chơi đến ba giờ sáng là vô trách nhiệm.",
+          "score": 4,
+          "explain_vi": "Từ chối kèm phán xét người mời. Bạn có quyền nói không, nhưng không cần lên lớp.",
+          "react": "He asked you to sing, not for a lecture on sleep.",
+          "react_vi": "Ông ấy mời em đi hát, chứ không mời em giảng bài về giấc ngủ.",
+          "better": "How kind of you to ask. I'm afraid I'll have to pass tonight.",
+          "better_vi": "Ông mời thật chu đáo. Tôi e là tối nay phải xin phép.",
+          "retry": true
+        },
+        {
+          "text": "Oh, um, maybe? I'll see. I might come. Probably. Text me? Actually, I don't know.",
+          "text_vi": "Ồ, ờm, chắc là có? Để xem. Có thể tôi đến. Chắc vậy. Ông nhắn tôi nhé? Thật ra tôi không biết nữa.",
+          "score": 3,
+          "explain_vi": "Ậm ừ không rõ ràng khiến người mời phải chờ. Từ chối rõ ràng mới là tôn trọng.",
+          "react": "He now has to save a seat for someone who may or may not exist.",
+          "react_vi": "Giờ ông ấy phải giữ một chỗ cho một người có thể có, có thể không.",
+          "better": "That sounds wonderful, but I have an early start tomorrow.",
+          "better_vi": "Nghe vui quá, nhưng sáng mai tôi phải dậy sớm.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "engagement",
+      "npcLine": "Next: Mrs. Ng invites you to her son's engagement party. You have no conflict. You simply don't want to go. It's in Vung Tau. On a Sunday. With a magician.",
+      "npcLine_vi": "Tiếp theo: bà Ng mời em dự tiệc đính hôn của con trai bà. Em không bận gì. Em chỉ đơn giản là không muốn đi. Tiệc ở Vũng Tàu. Vào Chủ nhật. Có cả ảo thuật gia.",
+      "guide_vi": "💬 \"Prior engagement\" = có hẹn trước. Câu kinh điển để từ chối mà không phải kể chi tiết. Người lịch sự sẽ không hỏi thêm. Và luôn gửi lời chúc mừng.",
+      "choices": [
+        {
+          "text": "How lovely, thank you for thinking of me. Sadly, I have a prior engagement that Sunday.",
+          "text_vi": "Thật tuyệt, cảm ơn bác đã nghĩ đến cháu. Tiếc là Chủ nhật đó cháu có hẹn trước rồi ạ.",
+          "score": 25,
+          "explain_vi": "Cảm ơn, rồi \"prior engagement\": lịch sự, ngắn gọn, không ai hỏi thêm.",
+          "next": "insist"
+        },
+        {
+          "text": "Oh, that's so kind. I'm afraid I can't make it, but do send them my warmest congratulations.",
+          "text_vi": "Ôi, bác chu đáo quá. Cháu e là không đến được, nhưng bác gửi giúp cháu lời chúc mừng nồng nhiệt nhất nhé.",
+          "score": 22,
+          "explain_vi": "Từ chối mềm, rồi chuyển sự chú ý sang lời chúc. Rất ấm áp.",
+          "next": "insist"
+        },
+        {
+          "text": "Vung Tau? On a Sunday? With a magician? I'd rather fix bugs in production on a Friday night.",
+          "text_vi": "Vũng Tàu á? Chủ nhật á? Có cả ảo thuật gia á? Cháu thà sửa bug trên production vào tối thứ Sáu còn hơn.",
+          "score": 4,
+          "explain_vi": "Câu đùa này ở công ty thì vui, nhưng với bà Ng thì nghĩa là \"ngày vui của con bác là ác mộng của cháu\".",
+          "react": "Funny at the office. Here, Mrs. Ng just heard 'your son's big day is my nightmare'.",
+          "react_vi": "Ở công ty thì vui. Ở đây, bà Ng vừa nghe thấy 'ngày trọng đại của con bác là ác mộng của cháu'.",
+          "better": "How lovely, thank you for thinking of me. Sadly, I have a prior engagement.",
+          "better_vi": "Thật tuyệt, cảm ơn bác đã nghĩ đến cháu. Tiếc là cháu có hẹn trước rồi ạ.",
+          "retry": true
+        },
+        {
+          "text": "I can't, I'm busy. Well, I'm not busy, I just don't want to. Long drive. Magicians scare me. Sorry!",
+          "text_vi": "Cháu không đi được, cháu bận. À, cháu không bận, chỉ là không muốn đi. Đường xa. Cháu sợ ảo thuật gia. Xin lỗi bác!",
+          "score": 3,
+          "explain_vi": "Kể hết lý do thật là quá thừa. Từ chối lịch sự không cần thú nhận mọi thứ.",
+          "react": "Honesty is a virtue. That much honesty is a hostage situation.",
+          "react_vi": "Thành thật là đức tính tốt. Thành thật đến mức đó là bắt người ta làm con tin.",
+          "better": "Oh, that's so kind. I'm afraid I can't make it, but do send them my congratulations.",
+          "better_vi": "Ôi, bác chu đáo quá. Cháu e là không đến được, nhưng bác gửi giúp cháu lời chúc mừng nhé.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "insist",
+      "npcLine": "Mr. Bauer returns, two glasses of wine later: 'Come on! Just one song! Everybody's coming! Don't be boring!' He's insisting.",
+      "npcLine_vi": "Ông Bauer quay lại, sau hai ly rượu vang: 'Đi mà! Một bài thôi! Ai cũng đi hết! Đừng chán thế!' Ông ấy đang nài.",
+      "guide_vi": "Khi bị nài, nhắc lại lời từ chối một lần nữa, vẫn ấm áp, không đổi ý, không giải thích thêm. Lần từ chối thứ hai ngắn hơn lần đầu.",
+      "choices": [
+        {
+          "text": "You're very persuasive, but I really must say no. Have a wonderful time.",
+          "text_vi": "Ông thuyết phục giỏi lắm, nhưng tôi thật sự phải từ chối. Chúc mọi người vui vẻ.",
+          "score": 25,
+          "explain_vi": "Khen nhẹ, từ chối dứt khoát, chúc vui. Ngắn hơn lần đầu, đúng như sách.",
+          "next": "book"
+        },
+        {
+          "text": "I'm tempted, truly, but not tonight. Save me a song for the next team dinner.",
+          "text_vi": "Tôi thấy hấp dẫn thật đấy, nhưng tối nay thì không. Để dành cho tôi một bài vào bữa tối lần sau nhé.",
+          "score": 22,
+          "explain_vi": "Vẫn ấm áp, vẫn là \"không\", và hẹn lần sau. Rất khéo.",
+          "next": "book"
+        },
+        {
+          "text": "Fine, fine, one song. Okay, two. Okay, I'm coming. Where's my jacket?",
+          "text_vi": "Thôi được, một bài. Ừ thì hai. Thôi, tôi đi. Áo khoác tôi đâu rồi?",
+          "score": 4,
+          "explain_vi": "Bị nài là xuôi. Ngày mai bạn sẽ trả giá ở buổi demo. Một lời từ chối tốt thì không đổi.",
+          "react": "And at three in the morning you'll be singing 'My Way' while your demo slides weep.",
+          "react_vi": "Và ba giờ sáng em sẽ đang hát 'My Way', trong khi slide demo ngồi khóc.",
+          "better": "You're very persuasive, but I really must say no. Have a wonderful time.",
+          "better_vi": "Ông thuyết phục giỏi lắm, nhưng tôi thật sự phải từ chối. Chúc mọi người vui vẻ.",
+          "retry": true
+        },
+        {
+          "text": "I said no! Why does nobody ever listen to me? Please stop asking!",
+          "text_vi": "Tôi đã nói không rồi mà! Sao chẳng ai chịu nghe tôi vậy? Làm ơn đừng hỏi nữa!",
+          "score": 3,
+          "explain_vi": "Dứt khoát là đúng, nhưng to tiếng với khách hàng thì không. Giữ giọng nhẹ và ấm.",
+          "react": "The whole restaurant heard that. Firm is good. Loud is not.",
+          "react_vi": "Cả nhà hàng nghe thấy rồi. Dứt khoát thì tốt. To tiếng thì không.",
+          "better": "I'm tempted, truly, but not tonight. Save me a song for next time.",
+          "better_vi": "Tôi thấy hấp dẫn thật đấy, nhưng tối nay thì không. Để dành cho tôi một bài lần sau nhé.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "npcLine": "Last one, and this one is real. I'm inviting you to my book club on Saturday. We're reading eight hundred pages on the history of the teaspoon.",
+      "npcLine_vi": "Câu cuối, và lần này là thật. Cô mời em đến câu lạc bộ sách của cô vào thứ Bảy. Bọn cô đang đọc tám trăm trang về lịch sử chiếc thìa pha trà.",
+      "guide_vi": "Từ chối người mình quý (lại còn là cô giáo!) càng cần ấm áp: cảm ơn, từ chối, và cho thấy mình vẫn quan tâm đến điều họ yêu thích.",
+      "choices": [
+        {
+          "text": "I'm afraid I'll have to pass, but how kind of you to think of me. I'll expect a summary.",
+          "text_vi": "Em e là phải xin phép cô, nhưng cô nghĩ đến em thật quý quá. Em chờ cô tóm tắt lại nhé.",
+          "score": 25,
+          "explain_vi": "Câu từ chối kinh điển của Celeste, cộng một lời hỏi han về cuốn sách. Cô ấy sẽ cười.",
+          "next": "end"
+        },
+        {
+          "text": "I'm honoured, truly. Saturday is impossible for me, but I'll happily bring biscuits to class instead.",
+          "text_vi": "Em thấy vinh dự thật sự. Thứ Bảy em không thể đi được, nhưng em sẽ vui vẻ mang bánh quy đến lớp thay vào đó.",
+          "score": 22,
+          "explain_vi": "Từ chối rõ, kèm một cử chỉ ấm áp thay thế. (Bánh quy để ăn, không để nhúng.)",
+          "next": "end"
+        },
+        {
+          "text": "Eight hundred pages about spoons? Respectfully, that sounds like a punishment.",
+          "text_vi": "Tám trăm trang về thìa á? Với tất cả sự tôn trọng, nghe như hình phạt vậy.",
+          "score": 4,
+          "explain_vi": "Chê sở thích của người mời. Bạn có thể không đi, nhưng đừng giẫm lên điều họ yêu thích.",
+          "react": "Respectfully, the teaspoon has outlived empires, and it will certainly outlive you.",
+          "react_vi": "Với tất cả sự tôn trọng, chiếc thìa pha trà đã sống lâu hơn các đế chế, và chắc chắn sẽ sống lâu hơn em.",
+          "better": "I'm afraid I'll have to pass, but how kind of you to think of me.",
+          "better_vi": "Em e là phải xin phép cô, nhưng cô nghĩ đến em thật quý quá.",
+          "retry": true
+        },
+        {
+          "text": "Yes, of course! I'll be there! (I will not be there.)",
+          "text_vi": "Dạ có ạ! Em sẽ đến! (Em sẽ không đến.)",
+          "score": 3,
+          "explain_vi": "Nhận lời cho xong rồi không đến còn tệ hơn từ chối thẳng. Từ chối thanh lịch ngay từ đầu.",
+          "react": "I heard the brackets. Everyone always hears the brackets.",
+          "react_vi": "Cô nghe thấy cái ngoặc đơn rồi. Ai cũng luôn nghe thấy cái ngoặc đơn.",
+          "better": "I'm honoured, truly, but Saturday is impossible for me.",
+          "better_vi": "Em thấy vinh dự thật sự, nhưng thứ Bảy em không thể đi được.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Lovely. The secret: thank them, decline, wish them well, and stop talking. Explanations are like sugar cubes; one is plenty. And yes, the teaspoon book is magnificent. You'll regret this.",
+      "npcLine_vi": "Rất tốt. Bí quyết: cảm ơn, từ chối, chúc họ vui, rồi thôi không nói nữa. Lời giải thích giống viên đường: một viên là đủ. Và đúng vậy, cuốn sách về thìa trà tuyệt vời lắm. Em sẽ hối hận đấy.",
+      "guide_vi": "Từ chối thanh lịch: How kind of you... I'm afraid I'll have to pass... Bị nài thì nhắc lại ngắn hơn. Không phán xét, không kể lể, không nhận lời rồi bỏ.",
+      "end": true
+    }
+  ]
+}

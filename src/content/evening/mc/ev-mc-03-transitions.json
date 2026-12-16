@@ -1,0 +1,181 @@
+{
+  "id": "ev-mc-03",
+  "kind": "evening",
+  "track": "mc",
+  "n": 3,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Smooth transitions between segments",
+  "title_vi": "Chuyển đoạn mượt mà giữa các phần chương trình",
+  "npc": "seoyeon",
+  "location": "evening",
+  "vocab": [
+    "segue",
+    "housekeeping-announcement",
+    "up-next"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Today: transitions. A bad MC says, 'Okay, next.' A good MC builds a bridge. We just heard a speech about the new factory in Binh Duong. Next is a traditional dance. Korean first, then give me a segue.",
+      "npcLine_vi": "Hôm nay: chuyển đoạn. MC dở nói: \"Rồi, tiếp theo.\" MC giỏi xây một cây cầu. Mình vừa nghe bài phát biểu về nhà máy mới ở Bình Dương. Tiếp theo là một tiết mục múa truyền thống. Tiếng Hàn trước, rồi em cho chị một câu chuyển đoạn.",
+      "ko": "김 대표님, 뜻깊은 말씀 감사합니다. 이어서 아름다운 전통 공연이 준비되어 있습니다.",
+      "ko_vi": "Cảm ơn Giám đốc Kim vì những lời phát biểu ý nghĩa. Tiếp theo, một tiết mục biểu diễn truyền thống tuyệt đẹp đã được chuẩn bị.",
+      "guide_vi": "Segue (đọc là /ˈseɡweɪ/) = câu chuyển đoạn: cảm ơn phần vừa xong, nối bằng một ý chung, rồi giới thiệu phần tiếp theo. Đừng nói trống không \"Next\".",
+      "choices": [
+        {
+          "text": "Thank you, Mr. Kim, for those inspiring words. From building the future, let's turn to a beautiful tradition.",
+          "text_vi": "Cảm ơn ông Kim vì những lời truyền cảm hứng. Từ câu chuyện xây dựng tương lai, mời quý vị đến với một nét đẹp truyền thống.",
+          "score": 25,
+          "explain_vi": "Cảm ơn diễn giả, rồi nối hai phần bằng một ý đối nhau (tương lai / truyền thống). Đây là một câu chuyển đoạn (segue) đẹp.",
+          "next": "housekeeping"
+        },
+        {
+          "text": "Thank you, Mr. Kim. And now, to celebrate in style, please enjoy a traditional dance performance.",
+          "text_vi": "Cảm ơn ông Kim. Và bây giờ, để ăn mừng thật xứng đáng, mời quý vị thưởng thức một tiết mục múa truyền thống.",
+          "score": 22,
+          "explain_vi": "Cảm ơn, rồi giới thiệu phần tiếp theo rõ ràng. Gọn và chuyên nghiệp.",
+          "next": "housekeeping"
+        },
+        {
+          "text": "Okay. Speech done. Next: dance. Go.",
+          "text_vi": "Rồi. Phát biểu xong. Tiếp: múa. Đi.",
+          "score": 2,
+          "explain_vi": "Chuyển đoạn cụt lủn, không cảm ơn diễn giả. Khán giả thấy chương trình rời rạc như đọc danh sách.",
+          "react": "That wasn't a segue, that was a stop sign. And Mr. Kim is still walking off the stage.",
+          "react_vi": "Đó không phải chuyển đoạn, đó là biển báo dừng. Mà ông Kim vẫn đang đi xuống sân khấu kìa.",
+          "better": "Thank you, Mr. Kim, for those inspiring words. Now, please enjoy a traditional dance.",
+          "better_vi": "Cảm ơn ông Kim vì những lời truyền cảm hứng. Giờ mời quý vị thưởng thức một tiết mục múa truyền thống.",
+          "retry": true
+        },
+        {
+          "text": "Thank you, Mr. Kim, for that very long, very detailed speech about concrete. I'm sure we all learned a lot. So now, finally, dance!",
+          "text_vi": "Cảm ơn ông Kim vì bài phát biểu rất dài, rất chi tiết về bê tông. Chắc ai cũng học được nhiều lắm. Vậy giờ, cuối cùng thì, múa nào!",
+          "score": 3,
+          "explain_vi": "Ngầm chê bài phát biểu dài (\"very long\", \"finally\") là đùa trên lưng diễn giả, ngay khi ông còn nghe thấy.",
+          "react": "'Very long'? 'Finally'? The factory manager is at table two, and he wrote half of that speech.",
+          "react_vi": "\"Rất dài\"? \"Cuối cùng thì\"? Giám đốc nhà máy ngồi ở bàn số hai, và ông ấy viết một nửa bài phát biểu đó đấy.",
+          "better": "Thank you, Mr. Kim, for those inspiring words. Now, please enjoy a traditional dance.",
+          "better_vi": "Cảm ơn ông Kim vì những lời truyền cảm hứng. Giờ mời quý vị thưởng thức một tiết mục múa truyền thống.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "housekeeping",
+      "npcLine": "Before the dance, the venue asks us to do housekeeping. Every gala has it: exits, toilets, phones. Boring? Yes. Your job is to make it not boring, and still clear.",
+      "npcLine_vi": "Trước tiết mục múa, khách sạn nhờ mình đọc thông báo hậu cần. Gala nào cũng có: lối thoát hiểm, nhà vệ sinh, điện thoại. Chán không? Chán. Việc của em là làm cho nó bớt chán, mà vẫn rõ ràng.",
+      "ko": "본격적인 공연에 앞서 몇 가지 안내 말씀 드리겠습니다. 비상구는 양쪽 출입문 옆에 있으며, 휴대전화는 무음으로 전환해 주시기 바랍니다.",
+      "ko_vi": "Trước khi vào phần biểu diễn chính, xin gửi đến quý vị một vài thông báo. Lối thoát hiểm nằm cạnh hai cửa ra vào hai bên, và xin quý vị vui lòng chuyển điện thoại sang chế độ im lặng.",
+      "guide_vi": "Housekeeping announcement = thông báo hậu cần (lối thoát hiểm, nhà vệ sinh, điện thoại). Nói ngắn, rõ, có thể thêm chút duyên, nhưng không bao giờ đùa về an toàn.",
+      "choices": [
+        {
+          "text": "Just a few quick housekeeping notes: emergency exits are by the side doors, and please switch your phones to silent.",
+          "text_vi": "Xin gửi quý vị vài thông báo nhanh: lối thoát hiểm nằm cạnh các cửa hai bên, và xin quý vị chuyển điện thoại sang chế độ im lặng.",
+          "score": 25,
+          "explain_vi": "Ngắn, rõ, đủ thông tin. \"Housekeeping notes\" báo trước cho khách biết đây là phần thông báo.",
+          "next": "upnext"
+        },
+        {
+          "text": "A little housekeeping before we continue: exits are on both sides, and phones on silent, please. Selfies are still allowed!",
+          "text_vi": "Một chút thông báo trước khi tiếp tục: lối ra ở hai bên, và xin để điện thoại ở chế độ im lặng. Chụp selfie thì vẫn thoải mái nhé!",
+          "score": 22,
+          "explain_vi": "Đủ thông tin, thêm một câu đùa nhẹ về selfie để khách chịu nghe. Duyên.",
+          "next": "upnext"
+        },
+        {
+          "text": "Fire exits are there and there. If there's a fire, don't panic. Actually, panic a little, it's a fire. Phones off.",
+          "text_vi": "Lối thoát hiểm ở đó và đó. Nếu có cháy thì đừng hoảng. À thật ra, hoảng một chút cũng được, cháy mà. Tắt điện thoại.",
+          "score": 3,
+          "explain_vi": "Đùa về hỏa hoạn khi đọc thông tin an toàn làm khách lo lắng. Thông tin an toàn phải rõ ràng, bình tĩnh, không đùa.",
+          "react": "You just made eight hundred people think about fire during dessert.",
+          "react_vi": "Em vừa làm tám trăm người nghĩ về hỏa hoạn ngay giữa lúc ăn tráng miệng.",
+          "better": "Just a few quick housekeeping notes: emergency exits are by the side doors, and please switch your phones to silent.",
+          "better_vi": "Xin gửi quý vị vài thông báo nhanh: lối thoát hiểm nằm cạnh các cửa hai bên, và xin quý vị chuyển điện thoại sang chế độ im lặng.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "upnext",
+      "npcLine": "After the dance, there's a ten-minute break. Danger! People go to the bar and never come back. Tell them what's up next, so they want to return.",
+      "npcLine_vi": "Sau tiết mục múa có mười phút giải lao. Nguy hiểm đấy! Mọi người ra quầy bar rồi không bao giờ quay lại. Hãy cho họ biết tiết mục tiếp theo là gì, để họ muốn quay về.",
+      "ko": "10분간 휴식 후, 오늘의 하이라이트인 경품 추첨이 이어집니다. 꼭 자리로 돌아와 주세요!",
+      "ko_vi": "Sau 10 phút giải lao, sẽ là phần quay số trúng thưởng, điểm nhấn của tối nay. Nhớ quay lại chỗ ngồi nhé!",
+      "guide_vi": "\"Up next\" = tiết mục tiếp theo. Trước giờ giải lao, hé lộ phần hấp dẫn sắp tới để khách quay lại đúng giờ.",
+      "choices": [
+        {
+          "text": "Let's take a ten-minute break. Up next is our lucky draw, so be back in your seats, or you might miss your prize!",
+          "text_vi": "Chúng ta giải lao mười phút. Tiếp theo là phần quay số trúng thưởng, nên nhớ quay lại chỗ ngồi, kẻo lỡ mất giải của mình!",
+          "score": 25,
+          "explain_vi": "Báo giờ nghỉ, hé lộ phần hấp dẫn sắp tới (up next), và cho khách một lý do để quay lại đúng giờ.",
+          "next": "sponsor"
+        },
+        {
+          "text": "We'll take a short break now. When we come back, it's the lucky draw, so don't go too far!",
+          "text_vi": "Giờ chúng ta nghỉ giải lao một chút. Khi quay lại là phần quay số trúng thưởng, nên đừng đi xa quá nhé!",
+          "score": 22,
+          "explain_vi": "Thân thiện, rõ ràng, có lý do để quay lại. Chỉ thiếu con số mười phút.",
+          "next": "sponsor"
+        },
+        {
+          "text": "Ten minutes rest after, today's highlight lucky draw is continuing. Everyone must come back to seat, absolutely must!",
+          "text_vi": "Mười phút nghỉ sau, điểm nhấn hôm nay quay số đang tiếp tục. Mọi người phải quay lại chỗ ngồi, nhất định phải!",
+          "score": 2,
+          "explain_vi": "Dịch theo trật tự câu tiếng Hàn, mất cả ngữ pháp lẫn sự ấm áp.",
+          "react": "That sounded like a robot at the airport. A sad robot.",
+          "react_vi": "Nghe như robot thông báo ở sân bay. Một con robot buồn.",
+          "better": "Let's take a ten-minute break. Up next is our lucky draw, so be back in your seats!",
+          "better_vi": "Chúng ta giải lao mười phút. Tiếp theo là phần quay số trúng thưởng, nên nhớ quay lại chỗ ngồi nhé!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "sponsor",
+      "npcLine": "Back from the break. Before the lucky draw, we play the sponsor's video. The sponsor makes instant noodles. The client wants a smooth link. Yes, really. Welcome to MC life.",
+      "npcLine_vi": "Hết giờ giải lao. Trước phần quay số, mình chiếu video của nhà tài trợ. Nhà tài trợ làm mì gói. Khách hàng muốn một câu nối thật mượt. Đúng vậy đấy. Chào mừng em đến với nghề MC.",
+      "ko": "다음은 오늘 행사를 후원해 주신 골든볼 라면의 영상을 함께 보시겠습니다.",
+      "ko_vi": "Tiếp theo, mời quý vị cùng xem đoạn video của mì Golden Bowl, nhà tài trợ của chương trình hôm nay.",
+      "guide_vi": "Nhắc nhà tài trợ: cảm ơn chân thành, nối nhẹ vào chương trình. Không quảng cáo lố, không bao giờ đùa chê sản phẩm.",
+      "choices": [
+        {
+          "text": "Tonight is made possible by our generous sponsor, Golden Bowl. Let's take a look at their story.",
+          "text_vi": "Đêm nay có được là nhờ nhà tài trợ hào phóng của chúng ta, Golden Bowl. Mời quý vị cùng xem câu chuyện của họ.",
+          "score": 25,
+          "explain_vi": "Cảm ơn nhà tài trợ một cách trân trọng (\"made possible by\") và dẫn vào video tự nhiên.",
+          "next": "end"
+        },
+        {
+          "text": "A big thank you to Golden Bowl for supporting tonight's event. Please enjoy this short video.",
+          "text_vi": "Xin gửi lời cảm ơn lớn đến Golden Bowl vì đã đồng hành cùng sự kiện tối nay. Mời quý vị thưởng thức đoạn video ngắn này.",
+          "score": 22,
+          "explain_vi": "Rõ ràng, lịch sự. Chuẩn.",
+          "next": "end"
+        },
+        {
+          "text": "And now, a word from our sponsor, Golden Bowl! Honestly I prefer the other brand, but they paid, so watch!",
+          "text_vi": "Và bây giờ là đôi lời từ nhà tài trợ Golden Bowl! Nói thật tôi thích hãng kia hơn, nhưng họ trả tiền rồi, nên xem đi!",
+          "score": 2,
+          "explain_vi": "Chê nhà tài trợ trên sân khấu, dù là đùa, có thể khiến công ty tổ chức mất hợp đồng.",
+          "react": "The Golden Bowl marketing director is in the front row. With the contract. And a pen.",
+          "react_vi": "Giám đốc marketing của Golden Bowl đang ngồi hàng đầu. Cầm theo hợp đồng. Và một cây bút.",
+          "better": "Tonight is made possible by our generous sponsor, Golden Bowl. Let's take a look at their story.",
+          "better_vi": "Đêm nay có được là nhờ nhà tài trợ hào phóng của chúng ta, Golden Bowl. Mời quý vị cùng xem câu chuyện của họ.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Smooth! A good segue is like a good bridge: nobody notices it, they just arrive. Fun fact: I once had to link a funeral home ad to a K-pop dance. I did it. Don't ask how.",
+      "npcLine_vi": "Mượt lắm! Một câu chuyển đoạn hay giống như một cây cầu tốt: không ai để ý tới nó, họ chỉ thấy mình đã sang bờ bên kia. Chuyện vui: có lần chị phải nối quảng cáo nhà tang lễ với một tiết mục nhảy K-pop. Chị làm được. Đừng hỏi bằng cách nào.",
+      "guide_vi": "Chuyển đoạn: cảm ơn phần vừa xong + ý nối + giới thiệu phần sau. Thông báo hậu cần ngắn, rõ, không đùa về an toàn. Trước giờ nghỉ, hé lộ \"up next\". Cảm ơn nhà tài trợ trân trọng.",
+      "end": true
+    }
+  ]
+}

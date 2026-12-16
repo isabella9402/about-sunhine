@@ -1,0 +1,206 @@
+{
+  "id": "ev-elite-01",
+  "kind": "evening",
+  "track": "elite",
+  "n": 1,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "May I introduce...: introductions with context",
+  "title_vi": "Xin phép giới thiệu...: giới thiệu kèm ngữ cảnh",
+  "npc": "celeste",
+  "location": "evening",
+  "vocab": [
+    "may-i-introduce",
+    "pleasure-to-meet-you",
+    "mutual-acquaintance"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Good evening, and welcome to the Ivory Room. I'm Celeste. House rules: milk goes in after the tea, and nobody dunks a biscuit in my presence. Now, pretend we've just met at a client gala. Introduce yourself.",
+      "npcLine_vi": "Chào buổi tối, chào mừng em đến Ivory Room. Cô là Celeste. Nội quy: sữa cho vào sau trà, và không ai được nhúng bánh quy trước mặt cô. Giờ em coi như chúng ta vừa gặp nhau ở tiệc gala của khách hàng. Em tự giới thiệu đi.",
+      "guide_vi": "Bài 1: giới thiệu kèm ngữ cảnh. Người thanh lịch không chỉ nói mình là ai, mà thêm một chi tiết nhỏ để người kia có chuyện tiếp lời: mình làm gì, liên quan gì đến buổi tiệc, rồi hỏi lại. Ngắn, ấm áp, không khoe. 💬 \"It's a pleasure to meet you\" = rất hân hạnh được gặp.",
+      "choices": [
+        {
+          "text": "Good evening. I'm with Sunshine Software; we built the app our hosts launched tonight. How do you know them?",
+          "text_vi": "Chào buổi tối ạ. Em làm ở Sunshine Software; bọn em làm ứng dụng mà chủ tiệc ra mắt tối nay. Cô quen chủ tiệc thế nào ạ?",
+          "score": 25,
+          "explain_vi": "Công ty, một chi tiết gắn với buổi tiệc, rồi một câu hỏi mở để người kia nói. Đúng công thức giới thiệu kèm ngữ cảnh.",
+          "next": "pair"
+        },
+        {
+          "text": "Good evening, it's a pleasure to meet you. I work with our hosts on their new app. Are you a friend of the family?",
+          "text_vi": "Chào buổi tối, rất hân hạnh được gặp cô. Em đang cùng chủ tiệc làm ứng dụng mới của họ. Cô là bạn của gia đình ạ?",
+          "score": 22,
+          "explain_vi": "Lời chào trang trọng (a pleasure to meet you), một chi tiết về mình, và câu hỏi lại. Rất lịch thiệp.",
+          "next": "pair"
+        },
+        {
+          "text": "Hi! I'm an intern, I'm on my third coffee, I nearly didn't come tonight, and these shoes are borrowed. So, what's your story?",
+          "text_vi": "Chào! Em là thực tập sinh, đang uống ly cà phê thứ ba, suýt nữa tối nay không đến, và đôi giày này là đi mượn. Thế còn chuyện của cô?",
+          "score": 4,
+          "explain_vi": "Kể lể quá nhiều (oversharing) ngay câu đầu. Lần đầu gặp chỉ cần: mình là ai, liên quan gì đến buổi tiệc, rồi hỏi lại người ta.",
+          "react": "Borrowed shoes, three coffees and a near escape, all before I know your name. Keep a little mystery for the main course.",
+          "react_vi": "Giày đi mượn, ba ly cà phê, suýt trốn về, tất cả trước khi cô biết tên em. Giữ lại chút bí ẩn cho món chính chứ.",
+          "better": "Good evening. I'm with Sunshine Software, our hosts' tech partner. How do you know them?",
+          "better_vi": "Chào buổi tối. Em làm ở Sunshine Software, đối tác công nghệ của chủ tiệc. Cô quen họ thế nào ạ?",
+          "retry": true
+        },
+        {
+          "text": "Hello. I'm a senior developer, basically. I'm sure you've heard of our app, it's very successful.",
+          "text_vi": "Xin chào. Về cơ bản em là lập trình viên cấp cao. Chắc cô đã nghe đến ứng dụng của bọn em rồi, nó thành công lắm.",
+          "score": 3,
+          "explain_vi": "Vừa phóng đại chức danh vừa khoe thành tích. Người thanh lịch không tự khen, họ để người khác hỏi.",
+          "react": "Basically senior? At a gala, the word 'basically' is doing a great deal of heavy lifting.",
+          "react_vi": "Về cơ bản là cấp cao á? Ở tiệc gala, chữ 'về cơ bản' đang phải gánh nặng quá rồi đấy.",
+          "better": "Good evening, it's a pleasure to meet you. I work with our hosts on their new app.",
+          "better_vi": "Chào buổi tối, rất hân hạnh được gặp cô. Em đang cùng chủ tiệc làm ứng dụng mới của họ.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "npcLine": "Very nice. Now the clever part. I'll play two guests. On your left, Mr. Tanaka, an investor who adores jazz. On your right, Ms. Thu Pham, who runs a charity teaching girls to code. They've never met. Introduce them.",
+      "npcLine_vi": "Rất tốt. Giờ đến phần khéo léo. Cô sẽ đóng hai vị khách. Bên trái em là ông Tanaka, nhà đầu tư mê nhạc jazz. Bên phải là chị Thu Pham, người điều hành một quỹ từ thiện dạy lập trình cho các em gái. Họ chưa gặp nhau bao giờ. Em giới thiệu họ với nhau đi.",
+      "guide_vi": "💬 \"May I introduce...\" = xin phép giới thiệu. Thứ tự lịch sự: nói với người lớn tuổi hoặc vai vế cao hơn trước, rồi mỗi người một chi tiết, để họ có điểm chung mà bắt chuyện.",
+      "choices": [
+        {
+          "text": "Mr. Tanaka, may I introduce Ms. Thu Pham, who teaches girls to code? Thu, Mr. Tanaka invests, and loves jazz.",
+          "text_vi": "Thưa ông Tanaka, cho phép tôi giới thiệu chị Thu Pham, người dạy lập trình cho các em gái. Chị Thu, ông Tanaka là nhà đầu tư, và rất mê jazz.",
+          "score": 25,
+          "explain_vi": "Xin phép người vai vế cao hơn trước, mỗi người một chi tiết, và để lại \"cái móc\" (jazz, dạy lập trình) cho họ tự nói chuyện.",
+          "next": "names"
+        },
+        {
+          "text": "Thu, I'd like you to meet Mr. Tanaka. He invests in education start-ups, so you two may have plenty to discuss.",
+          "text_vi": "Chị Thu, tôi muốn giới thiệu chị với ông Tanaka. Ông ấy đầu tư vào các công ty khởi nghiệp giáo dục, nên chắc hai người sẽ có nhiều chuyện để nói.",
+          "score": 22,
+          "explain_vi": "Nêu đúng điểm chung (giáo dục) để hai người có chuyện ngay. Rất tinh tế.",
+          "next": "names"
+        },
+        {
+          "text": "Okay, so, this is Tanaka, he's got money, and this is Thu, she needs money. You two should definitely talk.",
+          "text_vi": "Rồi, đây là Tanaka, ông ấy có tiền, còn đây là Thu, chị ấy cần tiền. Hai người nhất định nên nói chuyện.",
+          "score": 4,
+          "explain_vi": "Nói thẳng chuyện tiền trong lời giới thiệu là đại kỵ. Hãy nói về con người và điểm chung, chuyện đầu tư sẽ tự đến sau.",
+          "react": "Accurate, and absolutely catastrophic. Thu has just choked on her canape.",
+          "react_vi": "Chính xác, và thảm họa hoàn toàn. Chị Thu vừa bị sặc miếng bánh khai vị.",
+          "better": "Mr. Tanaka, may I introduce Ms. Thu Pham, who teaches girls to code?",
+          "better_vi": "Thưa ông Tanaka, cho phép tôi giới thiệu chị Thu Pham, người dạy lập trình cho các em gái.",
+          "retry": true
+        },
+        {
+          "text": "Um, do you two know each other? No? Okay. Well. I'll just go and get more of those little sausages.",
+          "text_vi": "Ờm, hai người có quen nhau không? Không ạ? Vâng. Thế thì. Tôi đi lấy thêm mấy cái xúc xích nhỏ kia nhé.",
+          "score": 3,
+          "explain_vi": "Bỏ đi giữa chừng làm hai người lúng túng. Người giới thiệu phải nối họ với nhau bằng một chi tiết rồi mới rút lui.",
+          "react": "And off goes our host to the sausages, leaving two strangers staring at a potted fern.",
+          "react_vi": "Và người giới thiệu đi mất về phía đĩa xúc xích, bỏ lại hai người lạ nhìn chằm chằm vào chậu dương xỉ.",
+          "better": "Thu, I'd like you to meet Mr. Tanaka. He invests in education start-ups.",
+          "better_vi": "Chị Thu, tôi muốn giới thiệu chị với ông Tanaka. Ông ấy đầu tư vào các công ty khởi nghiệp giáo dục.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "npcLine": "Lovely. Ten minutes later, Ms. Pham comes back to you, and... you've forgotten her name. Completely. She's smiling at you, expectantly. Go.",
+      "npcLine_vi": "Rất đẹp. Mười phút sau, chị Pham quay lại chỗ em, và... em quên mất tên chị ấy. Quên sạch. Chị ấy đang mỉm cười chờ em. Bắt đầu.",
+      "guide_vi": "Quên tên là chuyện ai cũng gặp. Người thanh lịch nhận lỗi nhẹ nhàng, nhận phần lỗi về mình, và hỏi lại. Không lấp liếm.",
+      "choices": [
+        {
+          "text": "Forgive me, I'm hopeless with names and yours has just escaped me. Would you remind me?",
+          "text_vi": "Chị thứ lỗi, tôi nhớ tên kém lắm và tên chị vừa chạy mất khỏi đầu tôi. Chị nhắc lại giúp tôi được không?",
+          "score": 25,
+          "explain_vi": "Thành thật, nhận lỗi về mình, nhẹ nhàng hỏi lại. Ai cũng thông cảm, và chị ấy sẽ thấy bạn dễ mến.",
+          "next": "mutual"
+        },
+        {
+          "text": "How lovely to see you again. Forgive me, remind me of your name? I'd hate to get it wrong.",
+          "text_vi": "Gặp lại chị vui quá. Chị thứ lỗi, chị nhắc tôi tên chị nhé? Tôi không muốn gọi sai.",
+          "score": 22,
+          "explain_vi": "Mở đầu ấm áp, rồi hỏi lại vì tôn trọng (sợ gọi sai). Rất duyên.",
+          "next": "mutual"
+        },
+        {
+          "text": "Hey... you! Bestie! Great to see you again, uh, friend.",
+          "text_vi": "Ơ... bạn! Bạn thân ơi! Gặp lại vui quá, ờ, bạn.",
+          "score": 4,
+          "explain_vi": "Gọi \"bestie\" để lấp liếm chỉ càng lộ là bạn quên tên, mà còn quá suồng sã. Cứ thành thật hỏi lại.",
+          "react": "Bestie. She's sixty-two and chairs a foundation. She has never been anyone's bestie.",
+          "react_vi": "Bạn thân. Chị ấy sáu mươi hai tuổi và làm chủ tịch một quỹ. Chị ấy chưa bao giờ là bạn thân của ai cả.",
+          "better": "Forgive me, your name has just escaped me. Would you remind me?",
+          "better_vi": "Chị thứ lỗi, tên chị vừa chạy mất khỏi đầu tôi. Chị nhắc lại giúp tôi nhé?",
+          "retry": true
+        },
+        {
+          "text": "Sorry, what was your name again? I meet so many important people at these things, I can't keep track.",
+          "text_vi": "Xin lỗi, tên chị là gì nhỉ? Ở mấy buổi thế này tôi gặp nhiều người quan trọng quá, nhớ không xuể.",
+          "score": 3,
+          "explain_vi": "Câu này ngầm nói chị ấy không đủ quan trọng để nhớ. Nhận lỗi về mình, đừng đổ cho \"quá nhiều người quan trọng\".",
+          "react": "So many important people, and apparently she isn't one of them. Ouch.",
+          "react_vi": "Nhiều người quan trọng quá, và hình như chị ấy không nằm trong số đó. Đau đấy.",
+          "better": "Forgive me, I'm hopeless with names. Would you remind me?",
+          "better_vi": "Chị thứ lỗi, tôi nhớ tên kém lắm. Chị nhắc lại giúp tôi nhé?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "mutual",
+      "npcLine": "Last one. A gentleman approaches: 'I believe we have a friend in common. Mara Okafor? She said I simply had to find you.' Mara is your client. Respond.",
+      "npcLine_vi": "Câu cuối. Một quý ông tiến lại: 'Tôi nghĩ chúng ta có một người bạn chung. Mara Okafor? Cô ấy bảo tôi nhất định phải tìm gặp bạn.' Mara là khách hàng của em. Em đáp lại đi.",
+      "guide_vi": "💬 \"Mutual acquaintance\" = người quen chung. Khi được giới thiệu qua người quen chung, nói vài lời tốt đẹp về người đó, rồi hỏi về người đang đứng trước mặt. Không kể chuyện nội bộ của khách hàng.",
+      "choices": [
+        {
+          "text": "How kind of Mara. We work together on her company's new app. How do you two know each other?",
+          "text_vi": "Mara thật chu đáo. Tôi đang cùng làm ứng dụng mới của công ty cô ấy. Anh với Mara quen nhau thế nào?",
+          "score": 25,
+          "explain_vi": "Cảm ơn người quen chung, một chi tiết vừa đủ về mình, rồi hỏi về anh ấy. Kín đáo và ấm áp.",
+          "next": "end"
+        },
+        {
+          "text": "Mara is wonderful, I'm lucky to work with her. So any friend of hers is very welcome. What do you do?",
+          "text_vi": "Mara tuyệt lắm, tôi may mắn được làm cùng cô ấy. Nên bạn của cô ấy luôn được chào đón. Anh làm nghề gì?",
+          "score": 22,
+          "explain_vi": "Khen người quen chung chân thành, chào đón anh ấy, rồi hỏi lại. Rất lịch thiệp.",
+          "next": "end"
+        },
+        {
+          "text": "Oh, Mara! Between us, her team changes the requirements every single week. Has she told you about the budget fight?",
+          "text_vi": "Ồ, Mara! Nói nhỏ nhé, team cô ấy tuần nào cũng đổi yêu cầu. Cô ấy đã kể anh nghe vụ cãi nhau về ngân sách chưa?",
+          "score": 4,
+          "explain_vi": "Kể chuyện nội bộ của khách hàng với người lạ là thiếu kín đáo (discretion). Nói tốt về người quen chung, giữ chuyện công việc cho riêng mình.",
+          "react": "And there it is: a client's secrets, served with the canapes. He'll repeat that by dessert.",
+          "react_vi": "Đấy: bí mật của khách hàng, dọn ra cùng bánh khai vị. Đến món tráng miệng là anh ta kể lại cho người khác rồi.",
+          "better": "How kind of Mara. We work together on her company's new app. How do you know her?",
+          "better_vi": "Mara thật chu đáo. Tôi đang cùng làm ứng dụng mới của công ty cô ấy. Anh quen cô ấy thế nào?",
+          "retry": true
+        },
+        {
+          "text": "Mara? Yes, my client. Did she mention we're the best agency in Saigon? Here's my card. And my other card.",
+          "text_vi": "Mara á? Vâng, khách hàng của tôi. Cô ấy có nói bọn tôi là công ty giỏi nhất Sài Gòn không? Danh thiếp của tôi đây. Và cái danh thiếp kia nữa.",
+          "score": 3,
+          "explain_vi": "Khoe công ty và dúi danh thiếp ngay là quá vồ vập. Người thanh lịch để người ta tự hỏi mình làm gì.",
+          "react": "Two business cards in ten seconds. He now suspects you're selling holiday flats.",
+          "react_vi": "Hai tấm danh thiếp trong mười giây. Giờ anh ta nghi em đang đi bán căn hộ nghỉ dưỡng.",
+          "better": "Mara is wonderful, I'm lucky to work with her. What do you do?",
+          "better_vi": "Mara tuyệt lắm, tôi may mắn được làm cùng cô ấy. Anh làm nghề gì?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Splendid. You introduced, connected, forgot a name and survived. Next time: small talk. Bring questions, not opinions. And put that biscuit down. I saw it hovering over your tea.",
+      "npcLine_vi": "Tuyệt lắm. Em đã giới thiệu, kết nối, quên tên và vẫn sống sót. Buổi sau: chuyện phiếm (small talk). Mang theo câu hỏi, đừng mang theo quan điểm. Và bỏ cái bánh quy đó xuống. Cô thấy nó lơ lửng trên tách trà của em rồi.",
+      "guide_vi": "Giới thiệu thanh lịch: một chi tiết về mình, một câu hỏi lại. Giới thiệu hai người: người vai vế cao hơn trước, mỗi người một điểm chung. Quên tên thì nhận lỗi nhẹ nhàng.",
+      "end": true
+    }
+  ]
+}

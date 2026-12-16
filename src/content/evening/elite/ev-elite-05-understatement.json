@@ -1,0 +1,206 @@
+{
+  "id": "ev-elite-05",
+  "kind": "evening",
+  "track": "elite",
+  "n": 5,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Understatement and softeners",
+  "title_vi": "Nói giảm nói tránh và từ làm mềm câu",
+  "npc": "celeste",
+  "location": "evening",
+  "vocab": [
+    "understatement",
+    "softener",
+    "not-entirely-convinced"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Tonight, the most British skill of all. When my house flooded, I told the neighbours, 'We've had a bit of a damp week.' Now: a client's product launch has gone badly. The screen froze. Twice. The client asks, 'How did that go?'",
+      "npcLine_vi": "Tối nay là kỹ năng Anh nhất trong mọi kỹ năng. Khi nhà cô bị ngập, cô nói với hàng xóm: 'Tuần này nhà tôi hơi ẩm một chút.' Giờ thì: buổi ra mắt sản phẩm của khách hàng vừa diễn ra không suôn sẻ. Màn hình bị đơ. Hai lần. Khách hàng hỏi: 'Thế nào rồi?'",
+      "guide_vi": "💬 \"Understatement\" = cách nói giảm. Người Anh thượng lưu nói \"not ideal\" thay cho \"thảm họa\". Thừa nhận sự thật, nhưng nhẹ nhàng, rồi hướng về giải pháp.",
+      "choices": [
+        {
+          "text": "Not quite the evening we'd planned. The fix is simple, and the audience stayed with us.",
+          "text_vi": "Không hẳn là buổi tối như chúng ta dự tính. Cách sửa đơn giản thôi, và khán giả vẫn ở lại với mình.",
+          "score": 25,
+          "explain_vi": "Thừa nhận nhẹ nhàng (understatement), rồi chuyển ngay sang tin tốt và giải pháp.",
+          "next": "soften"
+        },
+        {
+          "text": "Well, it was a little more exciting than we'd hoped. Shall we talk about what's next?",
+          "text_vi": "Ừm, nó hơi kịch tính hơn chúng ta mong muốn một chút. Mình bàn bước tiếp theo nhé?",
+          "score": 22,
+          "explain_vi": "\"A little more exciting than we'd hoped\" là understatement kiểu Anh chuẩn mực, có duyên.",
+          "next": "soften"
+        },
+        {
+          "text": "Total disaster. Honestly the worst launch I've ever seen. Everyone was laughing at us.",
+          "text_vi": "Thảm họa hoàn toàn. Nói thật là buổi ra mắt tệ nhất tôi từng thấy. Ai cũng cười chúng ta.",
+          "score": 4,
+          "explain_vi": "Thật nhưng quá nặng nề, làm khách hàng hoảng thêm. Nói giảm, rồi nói giải pháp.",
+          "react": "Accurate, perhaps, but now he needs a lie-down and a very strong tea.",
+          "react_vi": "Có lẽ chính xác, nhưng giờ ông ấy cần nằm nghỉ và một tách trà thật đặc.",
+          "better": "Not quite the evening we'd planned. The fix is simple, though.",
+          "better_vi": "Không hẳn là buổi tối như chúng ta dự tính. Nhưng cách sửa đơn giản thôi.",
+          "retry": true
+        },
+        {
+          "text": "It went perfectly! Nothing went wrong at all! The freezing was a deliberate artistic pause.",
+          "text_vi": "Hoàn hảo luôn ạ! Không có gì sai cả! Màn hình đơ là một khoảng lặng nghệ thuật có chủ ý.",
+          "score": 3,
+          "explain_vi": "Nói giảm khác với chối bỏ sự thật. Khách hàng đã ở đó và nhìn thấy hết.",
+          "react": "He was in the room. He saw both artistic pauses.",
+          "react_vi": "Ông ấy có mặt ở đó. Ông ấy thấy cả hai khoảng lặng nghệ thuật.",
+          "better": "Well, it was a little more exciting than we'd hoped.",
+          "better_vi": "Ừm, nó hơi kịch tính hơn chúng ta mong muốn một chút.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "soften",
+      "npcLine": "Next, at a board member's garden party, Mrs. Lim announces: 'I think AI will replace all developers by next year.' You disagree. Strongly. Soften it.",
+      "npcLine_vi": "Tiếp theo, ở tiệc trong vườn của một thành viên hội đồng quản trị, bà Lim tuyên bố: 'Tôi nghĩ sang năm AI sẽ thay thế toàn bộ lập trình viên.' Em không đồng ý. Rất không đồng ý. Nói mềm thôi.",
+      "guide_vi": "💬 \"Softener\" = từ làm mềm câu: I'm not entirely convinced, perhaps, slightly, I wonder if... Giúp bất đồng mà không làm mất lòng.",
+      "choices": [
+        {
+          "text": "I'm not entirely convinced. Perhaps it'll change how we work, rather than replace us?",
+          "text_vi": "Tôi chưa hoàn toàn bị thuyết phục. Có lẽ nó sẽ thay đổi cách chúng ta làm việc, hơn là thay thế chúng ta?",
+          "score": 25,
+          "explain_vi": "\"Not entirely convinced\" + \"perhaps\": bất đồng rõ ràng, nhưng nhẹ như lụa.",
+          "next": "decode"
+        },
+        {
+          "text": "That's one way to look at it. I do wonder if it might take a little longer than a year.",
+          "text_vi": "Đó là một cách nhìn. Tôi tự hỏi liệu có lẽ nó sẽ mất hơn một năm một chút không.",
+          "score": 22,
+          "explain_vi": "\"That's one way to look at it\" và \"I wonder if\": hai softener kinh điển.",
+          "next": "decode"
+        },
+        {
+          "text": "No, that's completely wrong. You clearly don't understand how software works.",
+          "text_vi": "Không, sai hoàn toàn. Rõ ràng bà không hiểu phần mềm hoạt động thế nào.",
+          "score": 4,
+          "explain_vi": "Quá thẳng và hạ thấp người nói. Dùng softener để bất đồng mà vẫn giữ thể diện cho cả hai.",
+          "react": "Mrs. Lim chairs the board. She understands exactly how your contract works.",
+          "react_vi": "Bà Lim là chủ tịch hội đồng quản trị. Bà ấy hiểu rất rõ hợp đồng của em hoạt động thế nào.",
+          "better": "I'm not entirely convinced. Perhaps it'll change how we work, rather than replace us?",
+          "better_vi": "Tôi chưa hoàn toàn bị thuyết phục. Có lẽ nó sẽ thay đổi cách chúng ta làm việc, hơn là thay thế?",
+          "retry": true
+        },
+        {
+          "text": "No cap, that's so wrong. AI can't even center a div, bestie.",
+          "text_vi": "Nói thật không xạo, sai bét. AI còn chẳng căn giữa nổi một cái div, bạn thân ơi.",
+          "score": 3,
+          "explain_vi": "Tiếng lóng Gen Z (no cap, bestie) và thuật ngữ kỹ thuật ở tiệc trong vườn. Bà Lim không hiểu gì, chỉ thấy bị gọi là \"bestie\".",
+          "react": "'No cap'. 'Bestie'. 'Div'. Mrs. Lim needs a translator, and possibly a sherry.",
+          "react_vi": "'No cap'. 'Bestie'. 'Div'. Bà Lim cần một phiên dịch viên, và có lẽ cả một ly rượu.",
+          "better": "That's one way to look at it. I wonder if it might take a little longer.",
+          "better_vi": "Đó là một cách nhìn. Tôi tự hỏi liệu nó có mất lâu hơn một chút không.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "decode",
+      "npcLine": "Now decode. Mrs. Lim says your project proposal is 'very brave' and 'interesting, in its own way'. Reply to her.",
+      "npcLine_vi": "Giờ giải mã. Bà Lim nói đề xuất dự án của em \"rất can đảm\" và \"thú vị, theo cách riêng của nó\". Em trả lời bà ấy đi.",
+      "guide_vi": "Hiểu ngầm: \"very brave\" thường nghĩa là \"liều quá\", \"interesting\" là \"tôi chưa thích\". Người tinh ý sẽ mời họ nói rõ băn khoăn, không mừng vội.",
+      "choices": [
+        {
+          "text": "Thank you. I sense a few reservations, though. What would you change?",
+          "text_vi": "Cảm ơn bà. Nhưng tôi cảm thấy bà còn vài băn khoăn. Bà sẽ thay đổi điều gì?",
+          "score": 25,
+          "explain_vi": "Hiểu đúng ẩn ý và mời bà nói thẳng. Bà Lim sẽ nể bạn.",
+          "next": "rocket"
+        },
+        {
+          "text": "That's kind. Is there a part you're less sure about? I'd really value your view.",
+          "text_vi": "Bà thật tử tế. Có phần nào bà còn chưa chắc không? Tôi rất trân trọng ý kiến của bà.",
+          "score": 22,
+          "explain_vi": "Đọc được ẩn ý, hỏi nhẹ nhàng. Rất tinh tế.",
+          "next": "rocket"
+        },
+        {
+          "text": "Brave and interesting! Thank you so much, I'll tell my boss you loved it!",
+          "text_vi": "Can đảm và thú vị! Cảm ơn bà nhiều lắm, tôi sẽ báo sếp là bà rất thích!",
+          "score": 4,
+          "explain_vi": "Hiểu theo nghĩa đen. Với người Anh, \"very brave\" hiếm khi là lời khen.",
+          "react": "She did not love it. 'Brave' is how we describe someone walking into traffic.",
+          "react_vi": "Bà ấy không thích đâu. 'Can đảm' là từ người Anh dùng cho ai đó đi bộ thẳng vào dòng xe.",
+          "better": "Thank you. I suspect you have a few reservations, though.",
+          "better_vi": "Cảm ơn bà. Nhưng tôi đoán bà còn vài băn khoăn.",
+          "retry": true
+        },
+        {
+          "text": "Brave? What's that supposed to mean? Just say you hate it.",
+          "text_vi": "Can đảm á? Thế nghĩa là sao? Cứ nói thẳng là bà ghét nó đi.",
+          "score": 3,
+          "explain_vi": "Bạn đọc đúng ẩn ý, nhưng phản ứng gay gắt. Hỏi lại nhẹ nhàng để bà nói rõ.",
+          "react": "She meant exactly that, but you were meant to find out politely.",
+          "react_vi": "Bà ấy đúng là có ý đó, nhưng em phải tìm hiểu một cách lịch sự chứ.",
+          "better": "That's kind. Is there a part you're less sure about?",
+          "better_vi": "Bà thật tử tế. Có phần nào bà còn chưa chắc không?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "rocket",
+      "npcLine": "Last: your team lead wants to launch the app on the first day of Tet. You must say it's a bad idea, softly. He's very excited. He's drawn a rocket on the whiteboard.",
+      "npcLine_vi": "Cuối cùng: trưởng nhóm của em muốn ra mắt ứng dụng vào mùng Một Tết. Em phải nói đó là ý tồi, một cách nhẹ nhàng. Anh ấy đang rất hào hứng. Anh ấy còn vẽ cả tên lửa lên bảng trắng.",
+      "guide_vi": "Làm mềm một lời phản đối: ghi nhận năng lượng của người kia, dùng \"I wonder if...\" hoặc \"might\", và đưa phương án khác.",
+      "choices": [
+        {
+          "text": "I love the energy. I wonder if the week after Tet might work better?",
+          "text_vi": "Em rất thích năng lượng này. Em tự hỏi liệu tuần sau Tết có hợp hơn không?",
+          "score": 25,
+          "explain_vi": "Ghi nhận, làm mềm bằng \"I wonder if\", và đưa phương án cụ thể. Tên lửa vẫn được bay, chỉ là muộn một tuần.",
+          "next": "end"
+        },
+        {
+          "text": "It's a bold idea. Might we be competing with a lot of family dinners that day, though?",
+          "text_vi": "Ý tưởng táo bạo đấy ạ. Nhưng hôm đó liệu mình có phải cạnh tranh với rất nhiều bữa cơm gia đình không?",
+          "score": 22,
+          "explain_vi": "Đặt câu hỏi gợi mở thay vì phủ định. Anh ấy sẽ tự nhận ra.",
+          "next": "end"
+        },
+        {
+          "text": "Launch on Tet? Nobody will be online. That's the worst idea I've heard all year.",
+          "text_vi": "Ra mắt vào Tết á? Chẳng ai online đâu. Đó là ý tưởng tệ nhất em nghe cả năm nay.",
+          "score": 4,
+          "explain_vi": "Đúng về nội dung, nhưng dập tắt hứng khởi của người khác. Làm mềm trước, góp ý sau.",
+          "react": "True, and now he's quietly rubbing out the rocket. Morale, gone.",
+          "react_vi": "Đúng, và giờ anh ấy đang lặng lẽ xóa cái tên lửa. Tinh thần, tan biến.",
+          "better": "I love the energy. I wonder if the week after Tet might work better?",
+          "better_vi": "Em rất thích năng lượng này. Em tự hỏi liệu tuần sau Tết có hợp hơn không?",
+          "retry": true
+        },
+        {
+          "text": "Amazing idea, let's do it! I'll just quietly hope that nobody notices.",
+          "text_vi": "Ý tưởng tuyệt vời, làm thôi! Em sẽ lặng lẽ cầu cho không ai để ý.",
+          "score": 3,
+          "explain_vi": "Đồng ý với một thảm họa cho lịch sự không phải là thanh lịch. Hãy góp ý, nhưng nhẹ nhàng.",
+          "react": "Agreeing to a disaster to be polite isn't elegance. It's a disaster with good manners.",
+          "react_vi": "Đồng ý với một thảm họa cho lịch sự không phải là thanh lịch. Đó là thảm họa có phép tắc.",
+          "better": "It's a bold idea. Might we be competing with family dinners that day?",
+          "better_vi": "Ý tưởng táo bạo đấy ạ. Nhưng hôm đó liệu mình có phải cạnh tranh với các bữa cơm gia đình không?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Very good. Understatement is honesty in a velvet glove: tell the truth, but lower the volume. My flood, by the way, was waist-deep. 'A bit of a damp week.' You see?",
+      "npcLine_vi": "Rất tốt. Nói giảm là sự thật đeo găng nhung: nói thật, nhưng vặn nhỏ âm lượng. Nhân tiện, trận ngập nhà cô sâu đến thắt lưng. 'Hơi ẩm một chút.' Em thấy chưa?",
+      "guide_vi": "Understatement: thừa nhận sự thật nhẹ nhàng (not ideal, a little more exciting than we'd hoped). Softeners: I'm not entirely convinced, perhaps, I wonder if. Hiểu ngầm: \"very brave\" ít khi là lời khen.",
+      "end": true
+    }
+  ]
+}

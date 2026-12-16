@@ -1,0 +1,180 @@
+{
+  "id": "ev-mc-08",
+  "kind": "evening",
+  "track": "mc",
+  "n": 8,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Moderating Q&A: summarising a Korean speaker",
+  "title_vi": "Điều phối hỏi đáp: tóm tắt lời diễn giả Hàn Quốc",
+  "npc": "seoyeon",
+  "location": "evening",
+  "vocab": [
+    "moderator",
+    "paraphrase"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Tonight you're the moderator at a tech forum. The speaker, Dr. Yoon Ji-woo, answers in Korean, and you summarise in English. First, open the Q&A and set the rules. Korean first.",
+      "npcLine_vi": "Tối nay em là người điều phối ở một diễn đàn công nghệ. Diễn giả, Tiến sĩ Yoon Ji-woo, trả lời bằng tiếng Hàn, còn em tóm tắt bằng tiếng Anh. Trước tiên, mở phần hỏi đáp và đặt luật. Tiếng Hàn trước.",
+      "ko": "지금부터 질의응답 시간을 갖겠습니다. 질문하실 분은 손을 들어 주시고, 성함과 소속을 먼저 말씀해 주십시오.",
+      "ko_vi": "Bây giờ chúng ta sẽ bắt đầu phần hỏi đáp. Quý vị nào muốn đặt câu hỏi xin giơ tay, và vui lòng cho biết họ tên và đơn vị công tác trước.",
+      "guide_vi": "Moderator = người điều phối. Mở phần hỏi đáp: nói luật (giơ tay, giới thiệu tên, hỏi ngắn) và cho biết thời gian có hạn. Luật rõ thì không ai giành micro.",
+      "choices": [
+        {
+          "text": "We now have time for a few questions. Please raise your hand, and tell us your name and company before you ask.",
+          "text_vi": "Bây giờ chúng ta có thời gian cho vài câu hỏi. Xin quý vị giơ tay, và cho biết tên cùng công ty trước khi hỏi.",
+          "score": 25,
+          "explain_vi": "Nói rõ \"vài câu hỏi\" (thời gian có hạn), cách xin hỏi, và việc giới thiệu bản thân. Luật rõ thì phần hỏi đáp không bị kéo dài.",
+          "next": "summary"
+        },
+        {
+          "text": "Let's open the floor for questions. Please keep them short, and introduce yourself first, so everyone gets a turn.",
+          "text_vi": "Xin mời quý vị đặt câu hỏi. Xin hỏi ngắn gọn và giới thiệu bản thân trước, để ai cũng có lượt.",
+          "score": 22,
+          "explain_vi": "Đặt luật kèm lý do (để ai cũng có lượt). Rất công bằng.",
+          "next": "summary"
+        },
+        {
+          "text": "Okay, questions? Anyone? Just shout it out, we have like an hour, it's totally fine.",
+          "text_vi": "Rồi, có câu hỏi không? Ai không? Cứ hét lên thôi, mình có cả tiếng đồng hồ mà, thoải mái.",
+          "score": 2,
+          "explain_vi": "Không đặt luật, để khán giả la to và hứa nhiều thời gian là mời gọi hỗn loạn.",
+          "react": "'Shout it out' and 'an hour'. The man in the third row has been waiting all day to talk for an hour.",
+          "react_vi": "\"Cứ hét lên\" với \"cả tiếng đồng hồ\". Ông chú ở hàng thứ ba đã chờ cả ngày để được nói cả tiếng đồng hồ.",
+          "better": "We now have time for a few questions. Please raise your hand, and tell us your name and company.",
+          "better_vi": "Bây giờ chúng ta có thời gian cho vài câu hỏi. Xin quý vị giơ tay, và cho biết tên cùng công ty.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "npcLine": "A student asks about AI and jobs. Dr. Yoon answers in Korean for two minutes. Here's the core of it. Now paraphrase it in English: short, clear, and faithful.",
+      "npcLine_vi": "Một bạn sinh viên hỏi về AI và việc làm. Tiến sĩ Yoon trả lời bằng tiếng Hàn trong hai phút. Đây là ý chính. Giờ em diễn đạt lại bằng tiếng Anh: ngắn, rõ, và đúng ý.",
+      "ko": "AI가 일자리를 빼앗는다기보다는, 일하는 방식을 바꿀 것이라고 생각합니다. 그래서 무엇보다 배우는 능력이 중요합니다.",
+      "ko_vi": "Tôi nghĩ AI không hẳn sẽ cướp đi việc làm, mà sẽ thay đổi cách chúng ta làm việc. Vì vậy, trên hết, khả năng học hỏi là quan trọng nhất.",
+      "guide_vi": "Paraphrase = diễn đạt lại bằng lời của mình. Tóm tắt lời diễn giả: dùng \"Dr. Yoon believes...\" hoặc \"In short...\", giữ đúng ý và sắc thái, không thêm ý kiến cá nhân.",
+      "choices": [
+        {
+          "text": "In short, Dr. Yoon believes AI won't take our jobs so much as change how we work, so the ability to learn matters most.",
+          "text_vi": "Tóm lại, Tiến sĩ Yoon cho rằng AI không hẳn lấy mất việc của chúng ta mà sẽ thay đổi cách chúng ta làm việc, nên khả năng học hỏi là quan trọng nhất.",
+          "score": 25,
+          "explain_vi": "Diễn đạt lại (paraphrase) đủ cả hai ý, đúng sắc thái \"không hẳn... mà là...\", và mở đầu bằng \"In short\" để báo đây là bản tóm tắt.",
+          "next": "ramble"
+        },
+        {
+          "text": "Dr. Yoon's point is that AI will change the way we work, which is why learning new skills is so important.",
+          "text_vi": "Ý của Tiến sĩ Yoon là AI sẽ thay đổi cách chúng ta làm việc, và vì thế việc học kỹ năng mới rất quan trọng.",
+          "score": 22,
+          "explain_vi": "Gọn và đúng ý chính. Chỉ hơi mất sắc thái \"không hẳn cướp việc\".",
+          "next": "ramble"
+        },
+        {
+          "text": "Dr. Yoon says AI will change jobs. Personally, I think AI will take all our jobs, so good luck, students!",
+          "text_vi": "Tiến sĩ Yoon nói AI sẽ thay đổi công việc. Riêng tôi thì nghĩ AI sẽ lấy hết việc của chúng ta, nên chúc các bạn sinh viên may mắn nhé!",
+          "score": 2,
+          "explain_vi": "Người điều phối không chen ý kiến riêng vào bản tóm tắt, nhất là ý tiêu cực ngược với diễn giả.",
+          "react": "The student came for Dr. Yoon's view, not yours. And now she's crying into her notebook.",
+          "react_vi": "Bạn sinh viên đến để nghe quan điểm của Tiến sĩ Yoon, không phải của em. Giờ bạn ấy đang khóc vào cuốn sổ.",
+          "better": "In short, Dr. Yoon believes AI will change how we work, so the ability to learn matters most.",
+          "better_vi": "Tóm lại, Tiến sĩ Yoon cho rằng AI sẽ thay đổi cách chúng ta làm việc, nên khả năng học hỏi là quan trọng nhất.",
+          "retry": true
+        },
+        {
+          "text": "Rather than AI steals jobs, it is thinking that working way will change. So more than anything, learning ability is important.",
+          "text_vi": "Hơn là AI cướp việc, là đang nghĩ rằng cách làm việc sẽ thay đổi. Nên hơn mọi thứ, khả năng học là quan trọng.",
+          "score": 3,
+          "explain_vi": "Dịch theo cấu trúc câu tiếng Hàn làm câu tiếng Anh rối rắm. Hãy hiểu ý trước, rồi nói lại tự nhiên.",
+          "react": "Every word is there. The meaning is in a different room.",
+          "react_vi": "Chữ nào cũng có mặt. Còn ý nghĩa thì đang ở phòng bên cạnh.",
+          "better": "In short, Dr. Yoon believes AI won't take our jobs so much as change how we work.",
+          "better_vi": "Tóm lại, Tiến sĩ Yoon cho rằng AI không hẳn lấy mất việc của chúng ta mà sẽ thay đổi cách chúng ta làm việc.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "ramble",
+      "npcLine": "Next question. A man stands up and talks about his own startup. Three minutes. Still no question. Dr. Yoon is smiling politely, which in Korean means 'help'. Step in gently.",
+      "npcLine_vi": "Câu hỏi tiếp theo. Một người đàn ông đứng dậy và nói về startup của mình. Ba phút. Vẫn chưa có câu hỏi nào. Tiến sĩ Yoon đang mỉm cười lịch sự, mà trong tiếng Hàn nghĩa là \"cứu tôi với\". Vào cuộc nhẹ nhàng thôi.",
+      "ko": "좋은 말씀 감사합니다. 시간 관계상 질문을 간단히 부탁드려도 될까요?",
+      "ko_vi": "Cảm ơn ông đã chia sẻ. Vì thời gian có hạn, ông có thể nêu câu hỏi ngắn gọn được không ạ?",
+      "guide_vi": "Ngắt lời khéo: cảm ơn trước, nêu lý do khách quan (thời gian, nhiều người chờ), rồi mời đặt câu hỏi. Không làm người hỏi mất mặt.",
+      "choices": [
+        {
+          "text": "Thank you, that's very interesting. In the interest of time, could I ask you for your question?",
+          "text_vi": "Cảm ơn ông, rất thú vị ạ. Vì thời gian có hạn, xin ông cho biết câu hỏi của mình được không ạ?",
+          "score": 25,
+          "explain_vi": "Cảm ơn trước, nêu lý do khách quan (\"in the interest of time\"), rồi mời đặt câu hỏi. Người hỏi không mất mặt.",
+          "next": "lastq"
+        },
+        {
+          "text": "I'm sorry to interrupt, but we have many hands up. What would you like to ask Dr. Yoon?",
+          "text_vi": "Xin lỗi vì ngắt lời, nhưng còn nhiều người đang giơ tay. Ông muốn hỏi Tiến sĩ Yoon điều gì ạ?",
+          "score": 22,
+          "explain_vi": "Xin lỗi lịch sự, nêu lý do công bằng (nhiều người chờ), và đưa thẳng về câu hỏi.",
+          "next": "lastq"
+        },
+        {
+          "text": "Sir, this is a Q&A, not your TED talk. Ask a question or sit down, please.",
+          "text_vi": "Thưa ông, đây là phần hỏi đáp, không phải buổi diễn thuyết TED của ông. Hỏi đi hoặc ngồi xuống giùm.",
+          "score": 0,
+          "explain_vi": "Mỉa mai và đuổi khéo trước đám đông làm người hỏi mất mặt, và cả phòng thấy khó chịu.",
+          "react": "He sat down. So did the energy in the room. Also, his company is a sponsor.",
+          "react_vi": "Ông ấy ngồi xuống. Năng lượng cả phòng cũng ngồi xuống theo. Mà công ty ông ấy còn là nhà tài trợ.",
+          "better": "Thank you, that's very interesting. In the interest of time, could I ask you for your question?",
+          "better_vi": "Cảm ơn ông, rất thú vị ạ. Vì thời gian có hạn, xin ông cho biết câu hỏi của mình được không ạ?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "lastq",
+      "npcLine": "Time for one last question, then Dr. Yoon has a flight. Announce the last question, and close the session warmly. Korean first.",
+      "npcLine_vi": "Còn thời gian cho một câu hỏi cuối, sau đó Tiến sĩ Yoon phải ra sân bay. Báo câu hỏi cuối, và khép lại phiên thật ấm áp. Tiếng Hàn trước.",
+      "ko": "시간 관계상 마지막으로 한 분의 질문만 더 받겠습니다.",
+      "ko_vi": "Vì thời gian có hạn, chúng tôi xin nhận thêm câu hỏi cuối cùng của một vị nữa.",
+      "guide_vi": "Báo trước \"câu hỏi cuối\" giúp khán giả chuẩn bị và giúp bạn kết thúc đúng giờ. Đã nói \"câu cuối\" thì giữ lời.",
+      "choices": [
+        {
+          "text": "We have time for one final question. Yes, the lady in the blue jacket, please.",
+          "text_vi": "Chúng ta còn thời gian cho một câu hỏi cuối. Vâng, mời chị mặc áo khoác xanh.",
+          "score": 25,
+          "explain_vi": "Báo rõ \"câu hỏi cuối\" và chỉ định người hỏi lịch sự. Kiểm soát thời gian tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Let's take one last question. And after that, please join me in thanking Dr. Yoon.",
+          "text_vi": "Chúng ta nhận một câu hỏi cuối. Và sau đó, xin quý vị cùng tôi cảm ơn Tiến sĩ Yoon.",
+          "score": 22,
+          "explain_vi": "Báo câu hỏi cuối và chuẩn bị luôn phần cảm ơn diễn giả. Gọn.",
+          "next": "end"
+        },
+        {
+          "text": "Last question! ... Okay, maybe two more. Three? Fine, everyone ask, Dr. Yoon can take a later flight.",
+          "text_vi": "Câu hỏi cuối! ... Thôi, chắc thêm hai câu. Ba câu? Được rồi, ai cũng hỏi đi, Tiến sĩ Yoon bay chuyến sau cũng được.",
+          "score": 2,
+          "explain_vi": "Nói \"câu cuối\" rồi tự phá lời: khán giả không còn tin bạn, và diễn giả lỡ lịch trình.",
+          "react": "Dr. Yoon's assistant just fainted. Gently. Onto a chair.",
+          "react_vi": "Trợ lý của Tiến sĩ Yoon vừa ngất. Nhẹ nhàng thôi. Ngã xuống ghế.",
+          "better": "We have time for one final question. Yes, the lady in the blue jacket, please.",
+          "better_vi": "Chúng ta còn thời gian cho một câu hỏi cuối. Vâng, mời chị mặc áo khoác xanh.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "You were a bridge, not a wall. Dr. Yoon's assistant told me you made her boss sound smarter in English than in Korean. Don't tell Dr. Yoon.",
+      "npcLine_vi": "Em là cây cầu, không phải bức tường. Trợ lý của Tiến sĩ Yoon bảo chị là em làm sếp cô ấy nghe thông minh bằng tiếng Anh hơn cả bằng tiếng Hàn. Đừng kể với Tiến sĩ Yoon nhé.",
+      "guide_vi": "Điều phối hỏi đáp: đặt luật từ đầu, diễn đạt lại (paraphrase) đúng ý diễn giả ở ngôi thứ ba, không chen ý kiến riêng, ngắt lời khéo, và giữ lời khi nói \"câu hỏi cuối\".",
+      "end": true
+    }
+  ]
+}

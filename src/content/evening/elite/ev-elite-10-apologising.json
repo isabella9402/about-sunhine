@@ -1,0 +1,205 @@
+{
+  "id": "ev-elite-10",
+  "kind": "evening",
+  "track": "elite",
+  "n": 10,
+  "stage": 1,
+  "day": 0,
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Apologising with dignity",
+  "title_vi": "Xin lỗi có phẩm giá",
+  "npc": "celeste",
+  "location": "evening",
+  "vocab": [
+    "grovel",
+    "unreservedly"
+  ],
+  "xp": 60,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Tonight, apologies. You forgot to send a client the slides before her board meeting. She had to present without them. Now she's at the hotel bar. I'm her. 'I had to wing it in front of my entire board.'",
+      "npcLine_vi": "Tối nay học xin lỗi. Em quên gửi slide cho khách hàng trước cuộc họp hội đồng quản trị của chị ấy. Chị ấy phải thuyết trình không có slide. Giờ chị ấy đang ở quầy bar khách sạn. Cô là chị ấy. 'Tôi phải ứng biến trước toàn bộ hội đồng quản trị đấy.'",
+      "guide_vi": "Xin lỗi có phẩm giá: nhận lỗi rõ ràng, không đổ lỗi, không quỵ lụy, nói cách khắc phục. Ngắn gọn và chân thành. Người thanh lịch xin lỗi như cúi chào, không như sụp đổ.",
+      "choices": [
+        {
+          "text": "I'm sorry. That was my mistake, and it put you in a difficult position. Here's how I'll put it right.",
+          "text_vi": "Tôi xin lỗi chị. Đó là lỗi của tôi, và nó đã đặt chị vào thế khó. Đây là cách tôi sẽ khắc phục.",
+          "score": 25,
+          "explain_vi": "Nhận lỗi rõ ràng, thừa nhận ảnh hưởng đến chị ấy, rồi chuyển ngay sang khắc phục. Đúng chuẩn.",
+          "next": "again"
+        },
+        {
+          "text": "You're right, and I apologise. I should have sent them on Monday. It won't happen again.",
+          "text_vi": "Chị nói đúng, và tôi xin lỗi. Lẽ ra tôi phải gửi từ thứ Hai. Chuyện này sẽ không lặp lại.",
+          "score": 22,
+          "explain_vi": "Ngắn, nhận lỗi, nói rõ lẽ ra nên làm gì. Đáng tin.",
+          "next": "again"
+        },
+        {
+          "text": "I'm so sorry, I'm a terrible person, I don't deserve this job, please don't hate me, I'll do anything.",
+          "text_vi": "Tôi xin lỗi, tôi là người tồi tệ, tôi không xứng với công việc này, xin chị đừng ghét tôi, tôi sẽ làm bất cứ điều gì.",
+          "score": 4,
+          "explain_vi": "Quỵ lụy (grovel) khiến người bị hại phải an ủi ngược lại bạn. Xin lỗi có phẩm giá: nhận lỗi và khắc phục.",
+          "react": "Now she has to comfort you. That's two jobs for her tonight.",
+          "react_vi": "Giờ chị ấy lại phải an ủi em. Tối nay chị ấy phải làm hai việc rồi.",
+          "better": "I'm sorry. That was my mistake. Here's how I'll put it right.",
+          "better_vi": "Tôi xin lỗi chị. Đó là lỗi của tôi. Đây là cách tôi sẽ khắc phục.",
+          "retry": true
+        },
+        {
+          "text": "Well, technically, the email said Tuesday, and you didn't remind me, so it's partly a communication issue.",
+          "text_vi": "Thì, về mặt kỹ thuật, email ghi là thứ Ba, và chị cũng không nhắc tôi, nên đây một phần là vấn đề giao tiếp.",
+          "score": 3,
+          "explain_vi": "Biện hộ và đổ một phần lỗi cho khách hàng. Xin lỗi trước, không có \"technically\".",
+          "react": "'Partly a communication issue.' She is now partly looking for a new agency.",
+          "react_vi": "'Một phần là vấn đề giao tiếp.' Giờ chị ấy một phần đang tìm công ty khác.",
+          "better": "You're right, and I apologise. I should have sent them on Monday.",
+          "better_vi": "Chị nói đúng, và tôi xin lỗi. Lẽ ra tôi phải gửi từ thứ Hai.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "npcLine": "Better. She softens a little: 'Fine. But how do I know it won't happen again?'",
+      "npcLine_vi": "Tốt hơn rồi. Chị ấy dịu lại một chút: 'Thôi được. Nhưng làm sao tôi biết chuyện này sẽ không lặp lại?'",
+      "guide_vi": "💬 \"Grovel\" = quỵ lụy, xin lỗi hèn mọn. Thay vì thề thốt, đưa ra hành động cụ thể (gửi sớm hai ngày, đặt lịch nhắc). Lời hứa có quy trình đi kèm mới đáng tin.",
+      "choices": [
+        {
+          "text": "From now on, slides reach you two days early, and I'll check in the day before.",
+          "text_vi": "Từ giờ, slide sẽ đến tay chị sớm hai ngày, và tôi sẽ hỏi lại chị một ngày trước cuộc họp.",
+          "score": 25,
+          "explain_vi": "Hai hành động cụ thể, có thời hạn rõ. Không thề thốt, không quỵ lụy.",
+          "next": "name"
+        },
+        {
+          "text": "I've added a reminder for every board date, and my lead will double-check with me.",
+          "text_vi": "Tôi đã đặt lịch nhắc cho mọi buổi họp hội đồng, và trưởng nhóm của tôi sẽ kiểm tra lại cùng tôi.",
+          "score": 22,
+          "explain_vi": "Một hệ thống thay vì một lời thề. Rất chuyên nghiệp.",
+          "next": "name"
+        },
+        {
+          "text": "I promise, I swear on my life, it will never ever ever happen again. Pinky promise?",
+          "text_vi": "Tôi hứa, tôi thề trên mạng sống của mình, chuyện này sẽ không bao giờ bao giờ lặp lại. Ngoéo tay nhé?",
+          "score": 4,
+          "explain_vi": "Thề thốt không thay được kế hoạch. Đưa ra hành động cụ thể.",
+          "react": "Pinky promises are for nieces. Board members prefer calendars.",
+          "react_vi": "Ngoéo tay là dành cho cháu gái. Hội đồng quản trị thích lịch làm việc hơn.",
+          "better": "From now on, slides reach you two days early.",
+          "better_vi": "Từ giờ, slide sẽ đến tay chị sớm hai ngày.",
+          "retry": true
+        },
+        {
+          "text": "Honestly, it might. I'm very busy. But I'll try my best, no promises.",
+          "text_vi": "Nói thật thì có thể lắm. Tôi bận lắm. Nhưng tôi sẽ cố hết sức, không hứa đâu.",
+          "score": 3,
+          "explain_vi": "Thành thật sai chỗ: khách hàng cần sự an tâm, không cần nghe bạn bận. Đưa ra cam kết cụ thể.",
+          "react": "'No promises.' That's exactly what she'll tell her board about you.",
+          "react_vi": "'Không hứa đâu.' Đó chính xác là điều chị ấy sẽ nói về em với hội đồng quản trị.",
+          "better": "I've added a reminder for every board date.",
+          "better_vi": "Tôi đã đặt lịch nhắc cho mọi buổi họp hội đồng.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "npcLine": "A different case. At a dinner, you've called a guest by the wrong name, twice. She corrects you, coolly: it's Margaret, not Martha.",
+      "npcLine_vi": "Một tình huống khác. Ở một bữa tối, em gọi sai tên một vị khách, hai lần. Bà ấy lạnh lùng sửa lại: là Margaret, không phải Martha.",
+      "guide_vi": "Lỗi nhỏ ở bàn tiệc: một lời xin lỗi gọn, gọi lại đúng tên, rồi tiếp tục câu chuyện bình thường. Không làm to chuyện, cũng không lờ đi.",
+      "choices": [
+        {
+          "text": "Margaret, I do apologise. Twice, no less. Please, tell me more about your trip.",
+          "text_vi": "Bà Margaret, tôi thành thật xin lỗi. Lại còn hai lần. Xin bà kể tiếp về chuyến đi của bà.",
+          "score": 25,
+          "explain_vi": "Xin lỗi, tự nhận nhẹ nhàng (twice, no less), gọi đúng tên, rồi trả lại sự chú ý cho bà. Hoàn hảo.",
+          "next": "big"
+        },
+        {
+          "text": "I'm so sorry, Margaret. That's unforgivable, and I certainly won't forget it now.",
+          "text_vi": "Tôi xin lỗi bà Margaret. Thật không thể tha thứ, và chắc chắn giờ tôi sẽ không quên nữa.",
+          "score": 22,
+          "explain_vi": "Xin lỗi chân thành, gọi đúng tên, một câu hóm hỉnh nhẹ. Rất duyên.",
+          "next": "big"
+        },
+        {
+          "text": "Margaret, Martha, close enough, right? They both start with 'Mar'!",
+          "text_vi": "Margaret, Martha, cũng gần giống mà, đúng không? Đều bắt đầu bằng 'Mar' cả!",
+          "score": 4,
+          "explain_vi": "Xem nhẹ tên người khác là xem nhẹ chính người đó. Xin lỗi và gọi đúng tên.",
+          "react": "Close enough is for horseshoes. Margaret's lips have become a very straight line.",
+          "react_vi": "\"Gần giống\" chỉ dùng cho trò ném móng ngựa. Môi bà Margaret giờ đã mím thành một đường thẳng tắp.",
+          "better": "Margaret, I do apologise. Please, tell me more about your trip.",
+          "better_vi": "Bà Margaret, tôi thành thật xin lỗi. Xin bà kể tiếp về chuyến đi của bà.",
+          "retry": true
+        },
+        {
+          "text": "I'm so sorry, Martha, I mean Margaret, sorry, I mean, I'm so sorry, Martha. Margaret!",
+          "text_vi": "Tôi xin lỗi, Martha, à Margaret, xin lỗi, ý tôi là, tôi xin lỗi, Martha. Margaret!",
+          "score": 3,
+          "explain_vi": "Hoảng loạn và xin lỗi dồn dập làm lỗi nhỏ thành màn hài. Bình tĩnh: một lời xin lỗi, đúng tên.",
+          "react": "Three names and four apologies. You've invented a new lady called Marthagaret.",
+          "react_vi": "Ba cái tên và bốn lời xin lỗi. Em vừa tạo ra một bà mới tên là Marthagaret.",
+          "better": "I'm so sorry, Margaret. I certainly won't forget it now.",
+          "better_vi": "Tôi xin lỗi bà Margaret. Chắc chắn giờ tôi sẽ không quên nữa.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "big",
+      "npcLine": "Last, a serious one. A bug from your team sent the client's customers a discount meant only for staff. You're meeting the client's director now. Open your apology.",
+      "npcLine_vi": "Cuối cùng, một chuyện nghiêm túc. Một lỗi từ team em đã gửi cho khách hàng của khách hàng một mã giảm giá vốn chỉ dành cho nhân viên. Em đang gặp giám đốc bên khách hàng. Mở đầu lời xin lỗi đi.",
+      "guide_vi": "💬 \"Unreservedly\" = hoàn toàn, không chút giữ lại. Lỗi lớn cần lời xin lỗi trang trọng: \"We apologise unreservedly\", nhận lỗi, nói đã sửa, và sẽ làm gì tiếp. Không biện hộ trước khi xin lỗi.",
+      "choices": [
+        {
+          "text": "We apologise unreservedly. The error was ours, it's fixed, and we'll make it right with your customers.",
+          "text_vi": "Chúng tôi thành thật xin lỗi, không chút biện hộ. Lỗi là của chúng tôi, đã được sửa xong, và chúng tôi sẽ giải quyết ổn thỏa với khách hàng của anh.",
+          "score": 25,
+          "explain_vi": "Xin lỗi trọn vẹn (unreservedly), nhận lỗi, đã sửa, cam kết khắc phục. Đủ bốn ý trong một câu.",
+          "next": "end"
+        },
+        {
+          "text": "This was our error, and I'm truly sorry. Here's what happened, and what we've already done.",
+          "text_vi": "Đây là lỗi của chúng tôi, và tôi thật lòng xin lỗi. Đây là chuyện đã xảy ra, và những gì chúng tôi đã làm.",
+          "score": 22,
+          "explain_vi": "Nhận lỗi trước, rồi mới giải thích và báo việc đã làm. Đúng thứ tự.",
+          "next": "end"
+        },
+        {
+          "text": "Before I apologise, I'd like to walk you through the technical root cause, which is actually quite interesting.",
+          "text_vi": "Trước khi xin lỗi, tôi muốn trình bày với anh nguyên nhân kỹ thuật gốc, thật ra nó khá thú vị.",
+          "score": 4,
+          "explain_vi": "Giải thích trước khi xin lỗi nghe như biện hộ. Xin lỗi trước, kỹ thuật để sau, nếu anh ấy hỏi.",
+          "react": "Interesting to you. To him, it's three thousand angry customers.",
+          "react_vi": "Thú vị với em. Với anh ấy, đó là ba nghìn khách hàng đang nổi giận.",
+          "better": "We apologise unreservedly. The error was ours, and it's already fixed.",
+          "better_vi": "Chúng tôi thành thật xin lỗi, không chút biện hộ. Lỗi là của chúng tôi, và đã được sửa xong.",
+          "retry": true
+        },
+        {
+          "text": "Mistakes happen! At least people got a nice discount, right? Every cloud has a silver lining!",
+          "text_vi": "Ai mà chẳng có lúc sai! Ít ra mọi người cũng được giảm giá, đúng không? Trong cái rủi có cái may mà!",
+          "score": 3,
+          "explain_vi": "Xem nhẹ thiệt hại của khách hàng. Lỗi lớn cần nghiêm túc nhận lỗi, không đùa cợt.",
+          "react": "That silver lining cost his company a great deal, and his patience entirely.",
+          "react_vi": "Cái \"may\" đó làm công ty anh ấy tốn kém không ít, và làm anh ấy hết sạch kiên nhẫn.",
+          "better": "This was our error, and I'm truly sorry. Here's what we've already done.",
+          "better_vi": "Đây là lỗi của chúng tôi, và tôi thật lòng xin lỗi. Đây là những gì chúng tôi đã làm.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Excellent. Own it, fix it, prevent it, then stop. An apology is a bow, not a collapse. My rule: one sorry, one plan, then a cup of tea.",
+      "npcLine_vi": "Xuất sắc. Nhận lỗi, sửa lỗi, phòng lỗi, rồi dừng. Lời xin lỗi là một cái cúi chào, không phải một lần sụp đổ. Quy tắc của cô: một lời xin lỗi, một kế hoạch, rồi một tách trà.",
+      "guide_vi": "Xin lỗi có phẩm giá: nhận lỗi rõ, không biện hộ, không quỵ lụy (grovel), đưa hành động cụ thể. Lỗi lớn: We apologise unreservedly.",
+      "end": true
+    }
+  ]
+}
