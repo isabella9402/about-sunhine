@@ -27,6 +27,7 @@
       "choices": [
         {
           "text": "don't worry, Git almost never loses anything 🙂 please don't push anything else. which branch is it?",
+          "text_vi": "đừng lo, Git hầu như không bao giờ làm mất gì đâu 🙂 em đừng đẩy thêm gì lên nhé. nhánh nào vậy em?",
           "score": 25,
           "rep": {
             "team": 1
@@ -36,17 +37,20 @@
         },
         {
           "text": "no panic! everything is recoverable. please stop for now and send me the branch name, ok? I'll be at your desk in two minutes",
+          "text_vi": "đừng hoảng! cái gì cũng khôi phục được. giờ em dừng tay đã và gửi mình tên nhánh nhé? hai phút nữa mình qua bàn em",
           "score": 22,
           "explain_vi": "Bình tĩnh và rõ ràng.",
           "next": "which"
         },
         {
           "text": "lol you force-pushed MY branch? I'm screenshotting this for the team group chat 📸",
+          "text_vi": "lol em force push đè lên nhánh CỦA MÌNH á? mình chụp màn hình gửi nhóm chat của team đây 📸",
           "score": 2,
           "explain_vi": "Cười và chụp màn hình gửi nhóm chat khi Hana đang hoảng chỉ làm em ấy xấu hổ, và không lấy lại được commit nào. 😢 Hãy trấn an và bảo em ấy dừng lại.",
           "react": "please don't 😭 recover the commits, not the screenshots!",
           "react_vi": "đừng mà 😭 khôi phục commit chứ đừng lưu ảnh chụp!",
           "better": "don't worry, Git almost never loses anything. please don't push anything else. which branch is it?",
+          "better_vi": "đừng lo, Git hầu như không bao giờ làm mất gì đâu. em đừng đẩy thêm gì lên nhé. nhánh nào vậy em?",
           "retry": true
         }
       ]
@@ -59,6 +63,7 @@
       "choices": [
         {
           "text": "no more commands please 😄 I still have the commits on my laptop. I'll check git reflog and restore the branch",
+          "text_vi": "đừng chạy lệnh nào nữa nhé 😄 mình vẫn còn các commit trên laptop. mình sẽ xem git reflog và khôi phục nhánh",
           "score": 25,
           "rep": {
             "team": 1
@@ -68,17 +73,20 @@
         },
         {
           "text": "let me check my local copy first. my reflog should still have the commits, and I'll ask Daniel if the server keeps a backup too",
+          "text_vi": "để mình xem bản trên máy mình trước. reflog của mình chắc vẫn còn các commit, mình cũng sẽ hỏi Daniel xem server có giữ bản sao lưu không",
           "score": 22,
           "explain_vi": "Đúng cách khôi phục.",
           "next": "twist"
         },
         {
           "text": "yes, try git reset --hard. it usually fixes everything, and if it doesn't, we can try git clean after that",
+          "text_vi": "có, thử git reset --hard đi. nó thường sửa được hết, không được thì sau đó mình thử git clean",
           "score": 1,
           "explain_vi": "Đó là lệnh có thể xóa nốt những gì còn lại. 😱",
           "react": "Google says reset --hard is 'destructive'. that word scares me. are you sure?? 😰",
           "react_vi": "Google bảo reset --hard là 'phá hủy'. từ đó làm em sợ. anh/chị chắc không ạ?? 😰",
           "better": "no more commands please. I'll check git reflog and restore the branch",
+          "better_vi": "đừng chạy lệnh nào nữa nhé. mình sẽ xem git reflog và khôi phục nhánh",
           "retry": true
         }
       ]
@@ -91,6 +99,7 @@
       "choices": [
         {
           "text": "good question! I'll restore my branch first, then cherry-pick your two commits on top. you won't lose anything",
+          "text_vi": "hỏi hay đấy! mình sẽ khôi phục nhánh của mình trước, rồi cherry-pick hai commit của em lên trên. em không mất gì đâu",
           "score": 25,
           "rep": {
             "team": 1
@@ -100,17 +109,20 @@
         },
         {
           "text": "nothing will disappear. send me the two commit hashes and I'll cherry-pick them onto the restored branch. it takes five minutes",
+          "text_vi": "không có gì biến mất đâu. gửi mình mã băm (hash) của hai commit, mình sẽ cherry-pick chúng lên nhánh đã khôi phục. mất năm phút thôi",
           "score": 22,
           "explain_vi": "Đúng kỹ thuật, có yêu cầu cụ thể.",
           "next": "done"
         },
         {
           "text": "probably, sorry. you can just write them again, it was only two small commits, so it shouldn't take long",
+          "text_vi": "chắc là có, xin lỗi nhé. em viết lại là được, chỉ có hai commit nhỏ thôi, chắc không lâu đâu",
           "score": 3,
           "explain_vi": "Hana sẽ mất một buổi sáng làm lại, trong khi Git có thể giữ lại. 😢",
           "react": "write them again?? RM helped me for two hours. I can't 😭 is there another way?",
           "react_vi": "viết lại ạ?? anh RM giúp em mất hai tiếng. em không chịu nổi 😭 có cách nào khác không ạ?",
           "better": "I'll restore my branch first, then cherry-pick your two commits on top",
+          "better_vi": "mình sẽ khôi phục nhánh của mình trước, rồi cherry-pick hai commit của em lên trên",
           "retry": true
         }
       ]
@@ -123,6 +135,7 @@
       "choices": [
         {
           "text": "it happens to everyone once 🙂 next time: use your own branch, and if you must force push, use --force-with-lease. or ask me first!",
+          "text_vi": "ai cũng bị một lần mà 🙂 lần sau: dùng nhánh của riêng em, và nếu buộc phải force push thì dùng --force-with-lease. hoặc hỏi mình trước!",
           "score": 25,
           "rep": {
             "team": 1
@@ -132,17 +145,20 @@
         },
         {
           "text": "always work on your own branch, and never force push to someone else's. if you're unsure, ping me. also, read the git docs on rebase this weekend",
+          "text_vi": "luôn làm trên nhánh của riêng em, và đừng bao giờ force push lên nhánh của người khác. không chắc thì nhắn mình. à, cuối tuần này đọc tài liệu git về rebase nhé",
           "score": 22,
           "explain_vi": "Quy tắc rõ ràng, dễ nhớ.",
           "next": "protect"
         },
         {
           "text": "just never use Git again 😅 or only use the buttons in the editor, they can't break anything",
+          "text_vi": "đừng bao giờ dùng Git nữa 😅 hoặc chỉ bấm mấy nút trong editor thôi, mấy nút đó không làm hỏng gì được",
           "score": 3,
           "explain_vi": "Hana là developer. Cô ấy sẽ cần Git. Mỗi ngày. 😅",
           "react": "no Git?? then what do I put on my CV? 'emails zip files'?",
           "react_vi": "không dùng Git ạ?? vậy em ghi gì vào CV? 'gửi file zip qua email'?",
           "better": "next time, work on your own branch, and if you must force push, use --force-with-lease",
+          "better_vi": "lần sau, làm trên nhánh của riêng em, và nếu buộc phải force push thì dùng --force-with-lease",
           "retry": true
         }
       ]
@@ -155,6 +171,7 @@
       "choices": [
         {
           "text": "love that idea! let's write it: \"Hi Daniel, could we turn on branch protection for main and release branches? It blocks force pushes. Happy to help test.\"",
+          "text_vi": "ý hay quá! mình viết nhé: \"Chào Daniel, mình bật bảo vệ nhánh (branch protection) cho main và các nhánh release được không? Nó chặn force push. Tụi mình sẵn sàng giúp test.\"",
           "score": 25,
           "rep": {
             "team": 1
@@ -164,6 +181,7 @@
         },
         {
           "text": "sure, let's pair on it after lunch. fixing the process, not just the mistake, is a great idea. I'll show you where the settings are on GitHub",
+          "text_vi": "được, sau bữa trưa mình làm cùng nhau nhé. sửa quy trình, chứ không chỉ sửa lỗi, là ý rất hay. mình sẽ chỉ em chỗ cài đặt trên GitHub",
           "score": 22,
           "explain_vi": "Khen đúng điểm: sửa quy trình. Và dành thời gian giúp.",
           "next": "end"
