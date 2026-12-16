@@ -130,6 +130,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--model-dir', required=True)
     ap.add_argument('--bitrate', default='56k')
+    ap.add_argument('--prune', action='store_true', help='xóa clip không còn dùng (mặc định giữ lại cho bản game cũ trong cache)')
     ap.add_argument('--only', help='chỉ tạo clip cho mission có đường dẫn khớp regex này (không xóa clip cũ, không ghi manifest)')
     a = ap.parse_args()
     from kokoro_onnx import Kokoro
@@ -184,10 +185,12 @@ def main():
     if a.only:
         print('done (partial)', len(items))
         return
-    # xóa file không còn dùng, ghi manifest
-    for f in glob.glob(os.path.join(OUT, '*.mp3')):
-        if os.path.basename(f)[:-4] not in items:
-            os.remove(f)
+    # giữ lại clip cũ (máy người chơi có thể còn chạy bản game cũ trong cache → vẫn có tiếng);
+    # chỉ xóa khi chạy với --prune
+    if a.prune:
+        for f in glob.glob(os.path.join(OUT, '*.mp3')):
+            if os.path.basename(f)[:-4] not in items:
+                os.remove(f)
     json.dump(sorted(items), open(MANIFEST, 'w'), indent=0)
     print('done', len(items))
 
