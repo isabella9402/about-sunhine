@@ -4,8 +4,9 @@
   "day": 22,
   "kind": "main",
   "type": "conversation",
-  "title": "Stand-up on hiring day",
-  "title_vi": "Stand-up trong ngày phỏng vấn",
+  "channel": "talk",
+  "title": "You run stand-up on hiring day",
+  "title_vi": "Bạn chủ trì stand-up vào ngày tuyển dụng",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -18,116 +19,113 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning! 🌞 Hiring day. You're on Minh's interview panel with Jin at ten. Jin has been practising his 'friendly but serious' face in the bathroom mirror since eight. Your update?",
-      "npcLine_vi": "Chào buổi sáng! 🌞 Hôm nay là ngày tuyển dụng. Bạn ngồi hội đồng phỏng vấn Minh cùng anh Jin lúc mười giờ. Anh Jin đã tập vẻ mặt \"thân thiện nhưng nghiêm túc\" trước gương nhà vệ sinh từ tám giờ. Cập nhật của bạn?",
-      "guide_vi": "Uninterrupted = không bị gián đoạn. Khi cần thời gian tập trung, nói rõ khung giờ và lý do, để team biết khi nào nên nhắn bạn.",
+      "npcLine": "*J-Hope's voice crackles out of his phone on the table.* \"Morning from Mara's office! The Wi-Fi here is... krrr... so you run stand-up today, okay? You're on Minh's interview panel at ten, so time-box it. I'll just... krrr... listen.\"",
+      "npcLine_vi": "*Giọng J-Hope rè rè phát ra từ điện thoại trên bàn.* \"Chào buổi sáng từ văn phòng của Mara! Wi-Fi ở đây thì... rè rè... nên hôm nay em chủ trì stand-up nhé? Mười giờ em ngồi hội đồng phỏng vấn Minh, nên giới hạn thời gian thôi. Anh chỉ... rè rè... ngồi nghe.\"",
+      "guide_vi": "Time-box = đặt giới hạn thời gian cho một việc. Uninterrupted = không bị gián đoạn. Người chủ trì nên nói giới hạn thời gian ngay từ đầu, rồi tự cập nhật thật ngắn.",
       "choices": [
         {
-          "text": "Morning! Capacity estimate approved yesterday. Today I'm interviewing at ten, so I'd like a quiet hour from nine to prepare. No blockers.",
+          "text": "Got it! Morning, all. Let's time-box this to ten minutes. Me first: interview at ten, so I need an uninterrupted hour from nine. Tomás?",
           "score": 25,
           "rep": {
-            "team": 1
+            "team": 2
           },
-          "explain_vi": "Đủ ý, đúng thì, và xin thời gian tập trung có khung giờ rõ ràng. Team biết lúc nào không nên làm phiền bạn.",
+          "explain_vi": "Đặt giới hạn thời gian, cập nhật mẫu thật gọn, xin một giờ không bị làm phiền, rồi chuyển lượt luôn.",
           "next": "tomas"
         },
         {
-          "text": "Interview prep all morning, so please don't message me unless production is on fire. Jungkook, you can review my PRs if anything is urgent.",
-          "score": 20,
-          "explain_vi": "Rõ ràng và có chút hài hước. Chỉ thiếu phần hôm qua bạn đã làm gì.",
+          "text": "Okay. So, everyone, just say whatever you want to say, and we'll see how long it takes. There's no rush at all today.",
+          "score": 10,
+          "explain_vi": "Không giới hạn thời gian vào đúng ngày bạn phải đi phỏng vấn lúc mười giờ.",
+          "react": "Krrr... no rush? You have an interview at ten... krrr...",
+          "react_vi": "Rè rè... không vội á? Mười giờ em có phỏng vấn mà... rè rè...",
+          "better": "Morning, all! Let's time-box this to ten minutes. I'll go first.",
           "next": "tomas"
         },
         {
-          "text": "Busy. Interview. I have a lot to prepare and I can't talk about anything else right now, sorry. Please don't ask me for details.",
-          "score": 8,
-          "explain_vi": "Hai từ thì quá ít cho một Senior. Hôm qua xong gì? Hôm nay cần gì?",
-          "react": "Two words! Very mysterious. Are you a movie trailer now, mate?",
-          "react_vi": "Hai chữ! Bí ẩn ghê. Giờ bạn là trailer phim à?",
-          "better": "The capacity estimate was approved yesterday. Today I'm interviewing at ten, so I'd like an uninterrupted hour from nine.",
-          "next": "tomas"
-        },
-        {
-          "text": "I'll ask Minh all the questions I couldn't answer in my own interview. Revenge is best served in a technical round.",
+          "text": "Can you hear me? HELLO? J-HOPE? CAN YOU HEAR ME NOW?",
           "score": 3,
-          "explain_vi": "Một cách trả thù rất sáng tạo. Nhưng Jin đang nghe. 😅",
-          "react": "Ha! The revenge round. But Jin is right there with his serious face on.",
-          "react_vi": "Haha! Vòng trả thù. Nhưng Jin đang đứng ngay đó với gương mặt nghiêm túc.",
+          "explain_vi": "Hét to không sửa được Wi-Fi. Cứ chủ trì buổi họp đi.",
+          "react": "Krrr... I can hear you. Everyone in Mara's office can hear you.",
+          "react_vi": "Rè rè... anh nghe thấy em. Cả văn phòng của Mara cũng nghe thấy em.",
+          "better": "Got it! Morning, all. Let's time-box this to ten minutes.",
           "retry": true
         }
       ]
     },
     {
       "id": "tomas",
-      "npcLine": "Good morning! Tomás here. I broke three things before coffee. Highlight: the new report charts crash on Safari. Only Safari. Only on iPads. Mara's boss uses an iPad. Who should I loop in?",
-      "npcLine_vi": "Chào buổi sáng! Tomás đây. Trước khi uống cà phê mình đã làm hỏng ba thứ. Nổi bật nhất: biểu đồ báo cáo mới bị crash trên Safari. Chỉ Safari. Chỉ trên iPad. Mà sếp của Mara dùng iPad. Mình nên kéo ai vào cuộc?",
-      "guide_vi": "💬 \"Loop in\" = kéo ai đó vào cuộc trao đổi để họ nắm thông tin. Gợi ý đúng người và hẹn thời gian cụ thể, đừng giải quyết bug ngay trong stand-up.",
+      "npcLine": "Tomás: \"Tomás here. I broke three things before coffee. Highlight: the new report charts crash on Safari. Only on iPads. Mara's boss uses an iPad.\" He starts sharing his screen. Six people lean in.",
+      "npcLine_vi": "Tomás: \"Tomás đây. Trước khi uống cà phê mình đã làm hỏng ba thứ. Nổi bật nhất: biểu đồ báo cáo mới bị crash trên Safari. Chỉ trên iPad. Mà sếp của Mara dùng iPad.\" Cậu ấy bắt đầu chia sẻ màn hình. Sáu người chồm tới xem.",
+      "guide_vi": "Loop in = kéo đúng người vào cuộc. Stand-up không phải để debug: chỉ định người phù hợp và hẹn sau buổi họp.",
       "choices": [
         {
-          "text": "Good find, Tomás! Loop in Jimin, since the charts are his. Could you two take it after stand-up? Ping me if it touches the backend.",
+          "text": "Good find, Tomás! Let's loop in Jimin, since the charts are his. Can you two take it after stand-up, so we stay in our time-box?",
           "score": 25,
           "rep": {
-            "team": 1
+            "team": 2
           },
-          "explain_vi": "Khen phát hiện, chỉ đúng người, đưa việc ra sau stand-up và để ngỏ nếu cần bạn. Jimin đã tháo tai nghe ra.",
+          "explain_vi": "Khen phát hiện, kéo đúng người vào, và giữ buổi họp trong giới hạn thời gian.",
           "next": "jin"
         },
         {
-          "text": "Let's debug it now, everyone. Share your screen, Tomás, and we'll find it together before anyone goes back to work.",
+          "text": "Let's all debug it now. Share your screen, Tomás, and we'll find it together before anyone goes back to work.",
           "score": 8,
-          "explain_vi": "Debug ngay trong stand-up thì mười người ngồi xem một người. Hãy đưa ra sau họp.",
-          "react": "Ten people watching one screen? That's not debugging, mate, that's cinema.",
-          "react_vi": "Mười người xem một màn hình? Đó không phải debug, đó là đi xem phim.",
-          "better": "Loop in Jimin, since the charts are his. Could you two take it after stand-up?",
+          "explain_vi": "Cả team cùng nhìn một màn hình là cách nhanh nhất để mất cả buổi sáng.",
+          "react": "Krrr... six people, one screen... that's not debugging, that's cinema... krrr...",
+          "react_vi": "Rè rè... sáu người, một màn hình... đó không phải debug, đó là đi xem phim... rè rè...",
+          "better": "Good find! Let's loop in Jimin. Can you two take it after stand-up?",
           "next": "jin"
         },
         {
-          "text": "New plan: we give Mara's boss a laptop for his birthday. Bug solved, and he likes us more.",
+          "text": "New plan: we buy Mara's boss a laptop for his birthday.",
           "score": 2,
-          "explain_vi": "Tặng khách hàng laptop để né bug! Khách hàng không đổi thiết bị vì bug của mình. Sếp của Mara dùng iPad thì sản phẩm phải chạy được trên iPad. 🙃",
-          "react": "Lovely gift, mate. The bug is still on his iPad though. Have another go.",
-          "react_vi": "Món quà dễ thương đấy. Nhưng bug vẫn nằm trên iPad của ông ấy. Thử lại đi.",
+          "explain_vi": "Vui, nhưng bug vẫn còn đó.",
+          "react": "Krrr... lovely gift... the bug is still on his iPad, though...",
+          "react_vi": "Rè rè... quà dễ thương đấy... nhưng bug vẫn nằm trên iPad của ông ấy...",
+          "better": "Good find, Tomás! Let's loop in Jimin, since the charts are his.",
           "retry": true
         }
       ]
     },
     {
       "id": "jin",
-      "npcLine": "Interruption! 🚪 Jin pops his head in: 'Minh is here. Forty minutes early. And Jungkook just called in sick. He was our second technical interviewer.' So you're the only backend person on the panel now. Everyone looks at you.",
-      "npcLine_vi": "Có người chen ngang! 🚪 Anh Jin ló đầu vào: \"Minh đến rồi. Sớm bốn mươi phút. Và Jungkook vừa báo ốm. Cậu ấy là người phỏng vấn kỹ thuật thứ hai.\" Vậy giờ bạn là người duy nhất về backend trong hội đồng. Cả phòng nhìn bạn.",
-      "guide_vi": "Time-box = giới hạn thời gian cho một việc. Khi có biến: rút ngắn họp, giao việc nhỏ cho đúng người, và điều chỉnh kế hoạch phỏng vấn.",
+      "npcLine": "Jin pops his head in: \"Minh is here. Forty minutes early. And Jungkook just called in sick. He was our second technical interviewer.\" The phone goes quiet. Even the static is waiting for you.",
+      "npcLine_vi": "Anh Jin ló đầu vào: \"Minh đến rồi. Sớm bốn mươi phút. Và Jungkook vừa báo ốm. Cậu ấy là người phỏng vấn kỹ thuật thứ hai.\" Điện thoại im bặt. Đến tiếng rè cũng đang chờ bạn.",
+      "guide_vi": "Kế hoạch đổi phút chót: kết thúc stand-up gọn, rồi phân việc rõ ràng cho từng người.",
       "choices": [
         {
-          "text": "Okay, two minutes for stand-up. Jin, could you offer Minh a coffee and a tour? I'll cover the technical part. Daniel, one systems question?",
+          "text": "Okay, let's wrap up. Jin, could you offer Minh a coffee and a tour? I'll cover the technical part. Daniel, one systems question?",
           "score": 25,
           "rep": {
-            "team": 1
+            "team": 2
           },
-          "explain_vi": "Rút ngắn họp, lo cho ứng viên, và tìm người thay thế cho phần kỹ thuật. Bình tĩnh như một Tech Lead tương lai.",
+          "explain_vi": "Kết thúc họp đúng lúc, chăm sóc ứng viên, và tìm người thay Jungkook. Bình tĩnh và rõ ràng.",
           "next": "end"
         },
         {
-          "text": "Can we postpone the interview until Jungkook is back? It's not fair to Minh to have only one interviewer, and the panel should be complete.",
+          "text": "Can we postpone the interview until Jungkook is back? It's not fair to Minh to have only one technical person, and the panel should be complete.",
           "score": 10,
-          "explain_vi": "Ứng viên đã đến rồi. Hoãn lúc này là trải nghiệm rất tệ cho Minh. Hãy điều chỉnh, đừng hủy.",
-          "react": "Minh's already here with a coffee, mate. Sending him home now? Terrible first impression.",
-          "react_vi": "Minh tới rồi, tay còn cầm cà phê. Bắt cậu ấy về bây giờ là ấn tượng đầu tiên tệ lắm.",
-          "better": "Let's time-box stand-up to two minutes. Jin, could you offer Minh a coffee? I'll cover the technical part.",
+          "explain_vi": "Ứng viên đã đến rồi. Dời lịch lúc này là ấn tượng đầu tiên rất tệ.",
+          "react": "Krrr... Minh is already here, with a coffee... bad first impression... krrr...",
+          "react_vi": "Rè rè... Minh tới rồi, tay còn cầm cà phê... ấn tượng đầu tiên tệ lắm... rè rè...",
+          "better": "Let's wrap up. Jin, could you give Minh a tour? I'll cover the technical part.",
           "next": "end"
         },
         {
-          "text": "Forty minutes early? Red flag. Who does that? Maybe he didn't read the email, or he's a bit too desperate for this job.",
+          "text": "Forty minutes early? That's a red flag. Who does that?",
           "score": 3,
-          "explain_vi": "Đến sớm không phải là dấu hiệu xấu. Hồi đi phỏng vấn, chính bạn cũng đến sớm năm mươi phút. Jin nhớ. 😏",
-          "react": "Early is a red flag? Then I'm a walking fire alarm. I get in at seven!",
-          "react_vi": "Đến sớm là cờ đỏ á? Vậy mình là cái chuông báo cháy di động rồi. Mình đến lúc bảy giờ đấy!",
+          "explain_vi": "Đến sớm không phải cờ đỏ. Đánh giá ứng viên vì chuyện này là không công bằng.",
+          "react": "Krrr... I'm early every day... so I'm a walking red flag?",
+          "react_vi": "Rè rè... ngày nào anh cũng đến sớm... vậy anh là cờ đỏ di động à?",
+          "better": "Okay, let's wrap up. Jin, could you offer Minh a coffee and a tour?",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Stand-up done in eleven minutes! 🏆 Daniel says yes, but only if he can ask about DNS. Jin is taking Minh to see the coffee machine, which works today. Tomás broke a fourth thing on the way out. It was the door.",
-      "npcLine_vi": "Stand-up xong trong mười một phút! 🏆 Daniel đồng ý, nhưng chỉ khi được hỏi về DNS. Anh Jin đưa Minh đi xem máy pha cà phê, hôm nay nó chạy được. Tomás làm hỏng thứ thứ tư trên đường ra. Là cái cửa.",
+      "npcLine": "*Suddenly, J-Hope is crystal clear.* \"Nine minutes, and I did nothing! Best kind of stand-up.\" Then: \"krrrrr\". Daniel says yes, but only if he can ask about DNS. Jin is giving Minh the coffee machine tour. It works today.",
+      "npcLine_vi": "*Bỗng nhiên giọng J-Hope rõ mồn một.* \"Chín phút, mà anh không phải làm gì! Kiểu stand-up tuyệt nhất.\" Rồi: \"rèèèè\". Daniel đồng ý, nhưng chỉ khi được hỏi về DNS. Anh Jin đang dẫn Minh đi xem máy pha cà phê. Hôm nay nó chạy được.",
       "end": true
     }
   ]

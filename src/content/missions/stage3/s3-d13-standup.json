@@ -4,8 +4,8 @@
   "day": 13,
   "kind": "main",
   "type": "conversation",
-  "title": "Stand-up: the client moves the demo earlier",
-  "title_vi": "Stand-up: khách hàng dời buổi demo lên sớm hơn",
+  "title": "Thirty-second stand-up in the corridor",
+  "title_vi": "Stand-up ba mươi giây ngoài hành lang",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -18,146 +18,76 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Demo day! Mara at 11:00, in this room, on that TV. The TV that ate our last demo. Quick round: are we ready?",
-      "npcLine_vi": "Ngày demo! Gặp Mara lúc 11:00, tại phòng này, trên cái TV kia. Cái TV đã \"nuốt\" buổi demo lần trước của chúng ta. Một vòng nhanh: chúng ta sẵn sàng chưa?",
-      "guide_vi": "Run-through = chạy thử toàn bộ từ đầu đến cuối. Fallback = phương án dự phòng. Trước demo, luôn chạy thử trên đúng thiết bị sẽ dùng, và chuẩn bị một phương án dự phòng.",
+      "npcLine": "Change of plan! Mara moved the demo to 10:15, and her CEO is joining. So stand-up is thirty seconds, right here in the corridor. One question only: are we ready? And remember, that TV ate our last demo.",
+      "npcLine_vi": "Đổi kế hoạch! Mara dời buổi demo lên 10:15, và CEO của chị ấy sẽ tham gia. Nên stand-up chỉ ba mươi giây, ngay ngoài hành lang này. Một câu hỏi thôi: mình sẵn sàng chưa? Và nhớ nhé, cái TV kia đã \"nuốt\" buổi demo lần trước.",
+      "guide_vi": "Run-through = chạy thử, tập dượt. Fallback = phương án dự phòng. Trả lời thật, rồi đề xuất ngay một bước kiểm tra trên thiết bị thật và một phương án dự phòng.",
       "choices": [
         {
-          "text": "Almost. I'll do a full run-through at 10 on this TV, not my laptop. Fallback: a short screen recording of the export.",
+          "text": "Not yet. Let's do a ten-minute run-through on the real TV now, and keep a screen recording as our fallback.",
           "score": 25,
           "rep": {
-            "team": 2
-          },
-          "explain_vi": "Chạy thử trên đúng thiết bị, có giờ cụ thể, và có phương án dự phòng. J-Hope yên tâm hẳn.",
-          "next": "interrupt"
-        },
-        {
-          "text": "I think so. Should we test on the real TV first? Last time the cable lost the demo for us.",
-          "score": 22,
-          "explain_vi": "Học từ lần trước: kiểm tra đúng thiết bị thật.",
-          "next": "interrupt"
-        },
-        {
-          "text": "Yes. I tested it three times on my laptop last night, and it was fast every time. No need to worry.",
-          "score": 8,
-          "explain_vi": "Máy của bạn không đi họp. Cái TV mới là thứ đi họp.",
-          "react": "Three times! Love the effort, mate. Hmm... on which screen, though?",
-          "react_vi": "Ba lần! Quý sự cố gắng đó. Hmm... mà trên màn hình nào?",
-          "better": "Almost. I'll do a full run-through on this TV, and keep a screen recording as a fallback.",
-          "next": "machine"
-        }
-      ]
-    },
-    {
-      "id": "machine",
-      "npcLine": "Your laptop isn't coming to the meeting, mate. The TV is. And the TV hates us. It has hated us since 2022.",
-      "npcLine_vi": "Laptop của bạn không đi họp đâu. Cái TV mới đi. Và cái TV ghét chúng ta. Nó ghét chúng ta từ năm 2022.",
-      "choices": [
-        {
-          "text": "Fair. I'll test on the TV before the demo and record a short video as a fallback.",
-          "score": 22,
-          "explain_vi": "Sửa lại kế hoạch ngay: thử trên thiết bị thật, có dự phòng.",
-          "next": "interrupt"
-        },
-        {
-          "text": "The TV will be fine. Probably. And if it isn't, I can just use my laptop and share my screen.",
-          "score": 3,
-          "explain_vi": "\"Chắc là ổn\" là hai chữ nguy hiểm nhất trước một buổi demo.",
-          "react": "'Probably' is the TV's favourite word. Right before it eats a demo.",
-          "react_vi": "'Chắc là' là từ cái TV thích nhất. Ngay trước khi nó nuốt buổi demo.",
-          "better": "I'll test on the TV before the demo and record a short video as a fallback.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "interrupt",
-      "npcLine": "J-Hope's phone buzzes. \"Uh-oh. Mara: 'Quick one: can we do 10:00 instead? My CEO wants to join.' That's in fifty minutes. With her CEO.\" Jimin drops his pen.",
-      "npcLine_vi": "Điện thoại của J-Hope rung. \"Ôi. Mara: 'Hỏi nhanh: chúng ta làm lúc 10:00 được không? CEO của tôi muốn tham gia.' Tức là năm mươi phút nữa. Có cả CEO của cô ấy.\" Jimin đánh rơi cây bút.",
-      "guide_vi": "Bất ngờ: buổi họp bị dời sớm hơn. Hai cách đều ổn: điều chỉnh kế hoạch cho vừa thời gian mới, hoặc lịch sự đề xuất một giờ khác.",
-      "choices": [
-        {
-          "text": "Okay, no time for a full run-through. Let's do a ten-minute test on the TV now and keep the recording as a fallback.",
-          "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Điều chỉnh kế hoạch ngay: rút gọn phần chạy thử, giữ phương án dự phòng. Bình tĩnh và thực tế.",
-          "next": "plan"
-        },
-        {
-          "text": "Could we ask for 10:30 instead? That gives us time for a run-through, and her CEO can still join.",
-          "score": 22,
-          "rep": {
+            "team": 2,
             "client": 1
           },
-          "explain_vi": "Đề xuất giờ khác lịch sự, vẫn giữ được điều khách muốn (CEO tham gia).",
-          "next": "counter"
+          "explain_vi": "Thành thật, có kế hoạch kiểm tra trên đúng thiết bị, và có phương án dự phòng. Gọn trong ba mươi giây.",
+          "next": "plan"
         },
         {
-          "text": "Can we say no? Ten is too early, we're not morning people. Her CEO can watch the recording.",
-          "score": 3,
-          "explain_vi": "Từ chối khách vì \"tụi mình không quen dậy sớm\" khi CEO của khách muốn tham gia? Đây là cơ hội, không phải vấn đề.",
-          "react": "Not morning people? Mate, it's a client CEO. We're morning people now.",
-          "react_vi": "Không quen dậy sớm à? CEO khách hàng đấy. Từ giờ tụi mình là người của buổi sáng.",
-          "better": "Let's do a ten-minute test on the TV now and keep the recording as our fallback.",
-          "retry": true
-        }
-      ]
-    },
-    {
-      "id": "counter",
-      "npcLine": "J-Hope types fast. \"Mara says: '10:15, final offer. I'll bring banh mi.' Deal. Forty minutes to save the world.\"",
-      "npcLine_vi": "J-Hope gõ thật nhanh. \"Mara nói: '10:15, đề nghị cuối cùng. Tôi sẽ mang bánh mì.' Chốt. Bốn mươi phút để cứu thế giới.\"",
-      "choices": [
-        {
-          "text": "Perfect. I'll test on the TV right now and keep the recording ready, just in case.",
+          "text": "Almost. Can Jimin and I test on the TV right now? If the cable fails, the recording is ready.",
           "score": 22,
-          "explain_vi": "Dùng ngay thời gian vừa có được.",
+          "explain_vi": "Tốt: kiểm tra trên TV thật và có video dự phòng.",
           "next": "plan"
         },
         {
-          "text": "Great, more time for coffee. And maybe I can finish my other ticket before the demo starts, too.",
+          "text": "Yes! I tested it three times on my laptop last night, and it was fast every time, so there's nothing to worry about.",
           "score": 8,
-          "explain_vi": "Bốn mươi phút đó là để chạy thử, không phải để uống cà phê. ☕",
-          "react": "Ha! Your other ticket can wait, legend. The TV cannot.",
-          "react_vi": "Ha! Ticket kia chờ được. Còn cái TV thì không.",
-          "better": "Perfect. I'll test on the TV right now and keep the recording ready.",
+          "explain_vi": "Laptop của bạn không phải là màn hình sẽ dùng trong buổi demo.",
+          "react": "Your laptop isn't coming to the meeting. The TV is. And the TV hates us.",
+          "react_vi": "Laptop của em đâu có đi họp. Cái TV mới đi. Mà cái TV ghét mình lắm.",
+          "better": "Almost. Let's do a quick run-through on the real TV, with a recording as a fallback.",
           "next": "plan"
+        },
+        {
+          "text": "Can we say no to 10:15? We're not morning people.",
+          "score": 3,
+          "explain_vi": "CEO của khách muốn tham gia. Hôm nay cả team là người của buổi sáng.",
+          "react": "Her CEO is a morning person. So today, we're all morning people.",
+          "react_vi": "CEO của chị ấy là người của buổi sáng. Nên hôm nay, cả team mình cũng thế.",
+          "better": "Not yet. Let's do a quick run-through on the TV now.",
+          "retry": true
         }
       ]
     },
     {
       "id": "plan",
-      "npcLine": "Good. Who does what? At the last demo, three people clicked the mouse at the same time. The client thought it was a feature.",
-      "npcLine_vi": "Tốt. Ai làm gì? Buổi demo trước, ba người cùng bấm chuột một lúc. Khách hàng tưởng đó là một tính năng.",
-      "guide_vi": "Phân vai rõ ràng trước demo: một người điều khiển, một người trả lời câu hỏi, một người canh giờ.",
+      "npcLine": "Good. Last thing: who does what? At the last demo, three people clicked the mouse at the same time. The client thought it was a feature.",
+      "npcLine_vi": "Tốt. Việc cuối: ai làm gì? Buổi demo trước, ba người cùng bấm chuột một lúc. Khách hàng tưởng đó là một tính năng.",
+      "guide_vi": "Chia vai rõ ràng trước demo: một người điều khiển, một người trả lời câu hỏi, một người canh giờ.",
       "choices": [
         {
-          "text": "I'll drive the demo, Jimin answers design questions, and you keep time. If anything breaks, we switch to the recording.",
+          "text": "I drive the demo, Jimin takes design questions, and you keep time. If anything breaks, we switch to the recording.",
           "score": 25,
           "rep": {
-            "team": 1
+            "team": 2
           },
-          "explain_vi": "Mỗi người một vai, và đã thống nhất khi nào dùng phương án dự phòng.",
+          "explain_vi": "Mỗi người một vai, và đã có sẵn phương án dự phòng khi có sự cố.",
           "next": "end"
         },
         {
-          "text": "Everyone helps, I guess. We can all click and talk when we need to, and answer questions together. It's more natural and friendly like that.",
+          "text": "Everyone helps, I guess. We can all click and talk when we need to, and answer questions together. It feels friendlier.",
           "score": 8,
-          "explain_vi": "\"Mọi người cùng giúp\" chính là lý do lần trước ba người cùng bấm chuột.",
+          "explain_vi": "Không chia vai thì lại ba con chuột, một con trỏ.",
           "react": "Three mice, one cursor. We've seen that film. It's a horror film.",
           "react_vi": "Ba con chuột, một con trỏ. Mình xem phim này rồi. Phim kinh dị.",
-          "better": "I'll drive the demo, Jimin answers design questions, and you keep time.",
+          "better": "I drive the demo, Jimin takes design questions, and you keep time.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Love a plan. Now, everyone: pray to the demo gods. Jungkook, no deploys to staging until noon. I'm looking at you. With hope. Lots of hope.",
-      "npcLine_vi": "Thích có kế hoạch. Giờ thì mọi người: cầu nguyện các vị thần demo đi. Jungkook, không deploy lên staging trước buổi trưa. Tôi đang nhìn cậu đấy. Với hy vọng. Rất nhiều hy vọng.",
-      "guide_vi": "💬 \"The demo gods\" = \"các vị thần demo\", câu đùa của dân IT vì demo hay hỏng đúng lúc quan trọng nhất. Cách xin phép thần demo tốt nhất: chạy thử và có phương án dự phòng.",
+      "npcLine": "Thirty seconds. Shortest stand-up in Sunshine history. Now go and pray to the demo gods. And Jungkook, no deploys to staging until noon. I'm looking at you. With love. And suspicion.",
+      "npcLine_vi": "Ba mươi giây. Buổi stand-up ngắn nhất lịch sử Sunshine. Giờ đi cầu nguyện các vị thần demo đi. Còn Jungkook, không deploy lên staging trước buổi trưa. Anh đang nhìn cậu đấy. Bằng tình thương. Và sự nghi ngờ.",
       "end": true
     }
   ]
