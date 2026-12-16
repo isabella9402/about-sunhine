@@ -5,12 +5,15 @@ export type RepKind = 'team' | 'boss' | 'client';
 
 export interface Choice {
   text: string;
+  /** Bản dịch câu trả lời (hiện khi bấm Dịch) */
+  text_vi?: string;
   /** Điểm của lựa chọn. >= 20: tốt, 8–19: tạm được, < 8: sai */
   score: number;
   rep?: Partial<Record<RepKind, number>>;
   explain_vi: string;
   /** Câu mẫu tốt hơn (tiếng Anh) khi lựa chọn chưa tối ưu */
   better?: string;
+  better_vi?: string;
   /** NPC phản ứng tại chỗ (tiếng Anh, đúng tính cách) khi người chơi chọn câu chưa tốt; NPC đọc bằng giọng của mình */
   react?: string;
   react_vi?: string;

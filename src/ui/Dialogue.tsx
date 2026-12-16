@@ -390,7 +390,10 @@ function MissionDialogue({ missionId }: { missionId: string }) {
               </p>
             </div>
           ) : (
-            <p className="fb-choice">“{feedback.choice.text}”</p>
+            <p className="fb-choice">
+              “{feedback.choice.text}”
+              {showVi && feedback.choice.text_vi && <small className="choice-vi">{feedback.choice.text_vi}</small>}
+            </p>
           )}
           {guide !== 'vocab-only' && !feedback.review && <p className="vi">{feedback.choice.explain_vi}</p>}
           {!gossip && !feedback.review && feedback.model && feedback.model !== feedback.choice.text && (
@@ -411,6 +414,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
                   🔊
                 </button>
               )}
+              {showVi && feedback.choice.better_vi && <small className="choice-vi">{feedback.choice.better_vi}</small>}
             </p>
           )}
           <button className="btn primary wide" onClick={proceed}>
@@ -444,7 +448,10 @@ function MissionDialogue({ missionId }: { missionId: string }) {
             return (
               <button key={i} className="choice" disabled={tried.includes(i)} onClick={() => choose(c, i)}>
                 <b>{String.fromCharCode(65 + pos)}</b>
-                {c.text}
+                <span className="choice-txt">
+                  {c.text}
+                  {showVi && c.text_vi && <small className="choice-vi">{c.text_vi}</small>}
+                </span>
                 <span className="key-hint">{pos + 1}</span>
               </button>
             );
