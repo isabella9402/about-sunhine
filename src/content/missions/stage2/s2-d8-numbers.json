@@ -6,8 +6,8 @@
   "type": "conversation",
   "channel": "email",
   "subject": "Mr. Bank needs a number",
-  "title": "Copter checks your number. Twice.",
-  "title_vi": "Copter kiểm tra con số của bạn. Hai lần.",
+  "title": "One number for the board",
+  "title_vi": "Một con số cho hội đồng quản trị",
   "npc": "copter",
   "location": "open_space",
   "requires": [
@@ -21,8 +21,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hello,\nMr. Bank asks: how many users were affected by this morning's outage? He wants one number. He meets the board at 2 p.m.\nI will check your number. I always check numbers. Twice.\nCopter",
-      "npcLine_vi": "Chào bạn,\nAnh Bank hỏi: có bao nhiêu người dùng bị ảnh hưởng bởi sự cố sáng nay? Anh ấy muốn một con số. Anh ấy họp hội đồng quản trị lúc 2 giờ chiều.\nTôi sẽ kiểm tra con số của bạn. Tôi luôn kiểm tra số liệu. Hai lần.\nCopter",
+      "npcLine": "Hello,\nMr. Bank asks: how many users were affected by this morning's outage? He wants one number. He meets the board at 2 p.m.\nI will check your number. I check every number. Even the ones on receipts.\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank hỏi: có bao nhiêu người dùng bị ảnh hưởng bởi sự cố sáng nay? Anh ấy muốn một con số. Anh ấy họp hội đồng quản trị lúc 2 giờ chiều.\nTôi sẽ kiểm tra con số của bạn. Tôi kiểm tra mọi con số. Kể cả số trên hóa đơn.\nCopter",
       "guide_vi": "Affected = bị ảnh hưởng. Khi sếp cần số liệu, đừng đoán. Hãy nói bạn sẽ lấy từ đâu và khi nào gửi.",
       "choices": [
         {
@@ -38,6 +38,8 @@
           "text": "Hi Copter,\n\nAbout 5,000, I think. Last time the number was similar, so I used it again. I can send you a more exact one later, if you want.\n\nBest regards",
           "score": 8,
           "explain_vi": "\"I think\" trong một con số gửi CEO? Copter sẽ không chấp nhận.",
+          "react": "\"I think\" and \"similar\" in one sentence. My calculator is worried.",
+          "react_vi": "\"Tôi nghĩ\" và \"tương tự\" trong cùng một câu. Máy tính của tôi đang lo lắng.",
           "better": "I'll get the exact number from the login logs between 09:02 and 09:41. You'll have it by 11:00.",
           "next": "guess"
         }
@@ -62,6 +64,8 @@
           "text": "It comes from my experience. I have seen many outages before, and the number is usually around 5,000 for a login problem.",
           "score": 4,
           "explain_vi": "Bạn mới làm Fresher được ba ngày. 😅 Hãy lấy số từ log.",
+          "react": "Your experience here is three days long. I checked HR. Logs, please.",
+          "react_vi": "Kinh nghiệm của bạn ở đây dài ba ngày. Tôi đã hỏi HR. Làm ơn lấy từ log.",
           "better": "You're right, it was a guess. I'll check the login logs and send you the exact number by 11:00.",
           "retry": true
         }
@@ -69,8 +73,8 @@
     },
     {
       "id": "first",
-      "npcLine": "Thank you. You found 4,812 failed logins. I checked twice. 1,900 of them came from one account: \"test-bot-tomas\". It tried to log in every second.\nCopter",
-      "npcLine_vi": "Cảm ơn bạn. Bạn tìm được 4.812 lượt đăng nhập lỗi. Tôi đã kiểm tra hai lần. 1.900 lượt trong số đó đến từ một tài khoản: \"test-bot-tomas\". Nó thử đăng nhập mỗi giây.\nCopter",
+      "npcLine": "Thank you. You found 4,812 failed logins. I checked it against the raw logs. 1,900 of them came from one account: \"test-bot-tomas\". It tried to log in every second.\nCopter",
+      "npcLine_vi": "Cảm ơn bạn. Bạn tìm được 4.812 lượt đăng nhập lỗi. Tôi đã đối chiếu với log gốc. 1.900 lượt trong số đó đến từ một tài khoản: \"test-bot-tomas\". Nó thử đăng nhập mỗi giây.\nCopter",
       "guide_vi": "Bất ngờ: \"lượt đăng nhập lỗi\" khác với \"số người dùng bị ảnh hưởng\"! Bot test và người thử nhiều lần làm số bị phóng đại. Cần đếm số người dùng thật, mỗi người một lần.",
       "choices": [
         {
@@ -86,6 +90,8 @@
           "text": "4,812 is a bigger number. It shows we worked hard. Mr. Bank will see how serious the problem was, and the board will understand the team's work.",
           "score": 6,
           "explain_vi": "Thổi phồng số liệu sự cố trước hội đồng quản trị? Copter thà nghỉ việc còn hơn.",
+          "react": "A bigger number is not a better number. I cannot send that to the board.",
+          "react_vi": "Số to hơn không phải số tốt hơn. Tôi không thể gửi con số đó cho hội đồng.",
           "better": "Failed logins are not the same as users. I'll count unique real users and remove the test bot.",
           "retry": true
         }
@@ -111,6 +117,8 @@
           "text": "Yes. Tell him it was Tomás. He made the bot and forgot to turn it off. Mr. Bank should know who made this mistake, and the team should know it too.",
           "score": 10,
           "explain_vi": "Đúng sự thật, nhưng chỉ tên một người trước CEO không giúp gì. Hãy nói về hệ thống.",
+          "react": "Tomás already knows. He apologized to me, the bot and the server. No names, please.",
+          "react_vi": "Tomás biết rồi. Cậu ấy đã xin lỗi tôi, con bot và cả server. Đừng nêu tên nhé.",
           "better": "Let's say \"We removed test traffic from the number.\" No names needed.",
           "next": "real"
         }
@@ -118,8 +126,8 @@
     },
     {
       "id": "real",
-      "npcLine": "Your new number: 2,347 unique users affected. I checked it twice. It is correct.\nMr. Bank wants one sentence for the board. Please write it.\nCopter",
-      "npcLine_vi": "Con số mới của bạn: 2.347 người dùng bị ảnh hưởng. Tôi đã kiểm tra hai lần. Chính xác.\nAnh Bank muốn một câu cho hội đồng quản trị. Bạn viết giúp nhé.\nCopter",
+      "npcLine": "Your new number: 2,347 unique users affected. I checked it. Then I asked the database. We agree. It is correct.\nMr. Bank wants one sentence for the board. Please write it.\nCopter",
+      "npcLine_vi": "Con số mới của bạn: 2.347 người dùng bị ảnh hưởng. Tôi đã kiểm tra. Rồi hỏi lại cơ sở dữ liệu. Chúng tôi đồng ý với nhau. Chính xác.\nAnh Bank muốn một câu cho hội đồng quản trị. Bạn viết giúp nhé.\nCopter",
       "guide_vi": "Một câu cho lãnh đạo: con số + thời gian + tình trạng hiện tại. Không thuật ngữ, không cảm xúc.",
       "choices": [
         {
@@ -135,6 +143,8 @@
           "text": "Around 2,300 users had a bad morning, sorry about that! It was a small problem with a certificate, and the team fixed it quickly.",
           "score": 10,
           "explain_vi": "Thân thiện nhưng làm tròn số đã kiểm tra kỹ, và thiếu thời lượng, tình trạng.",
+          "react": "\"Around\" and \"a bad morning\" are not board words. You have the exact number.",
+          "react_vi": "\"Khoảng\" và \"một buổi sáng tệ\" không phải từ ngữ cho hội đồng. Bạn có con số chính xác mà.",
           "better": "2,347 users could not log in for 39 minutes this morning. The issue is resolved.",
           "next": "end"
         }

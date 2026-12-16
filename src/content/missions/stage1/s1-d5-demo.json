@@ -21,8 +21,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Sprint review time! The whole team is here. Mr. Bank too, with the cookie jar. Can you give us a quick demo of your login fix?",
-      "npcLine_vi": "Đến giờ sprint review rồi! Cả team có mặt. Anh Bank cũng tới, mang theo hũ bánh quy. Bạn demo nhanh bản sửa nút đăng nhập cho mọi người nhé?",
+      "npcLine": "Sprint review time! The whole team is here. Mr. Bank too, with a bag of dried mango. Can you give us a quick demo of your login fix?",
+      "npcLine_vi": "Đến giờ sprint review rồi! Cả team có mặt. Anh Bank cũng tới, mang theo một túi xoài sấy. Bạn demo nhanh bản sửa nút đăng nhập cho mọi người nhé?",
       "guide_vi": "\"Sprint review\" = buổi cuối sprint, team trình bày kết quả. \"Demo\" = trình bày trực tiếp sản phẩm. Nhớ mẹo của RM: trước rồi sau.",
       "choices": [
         {
@@ -35,9 +35,11 @@
           "next": "share"
         },
         {
-          "text": "Um... can RM do it? I'm new and I don't know the project very well yet.",
+          "text": "Um, can I demo it next sprint? My screen-sharing face isn't ready yet 😅",
           "score": 4,
-          "explain_vi": "Đây là việc của bạn và cơ hội của bạn! Hít một hơi và bắt đầu.",
+          "explain_vi": "Né demo với lý do \"chưa sẵn sàng lên hình\" 😅 Đây là việc của bạn và cơ hội của bạn! Hít một hơi và bắt đầu.",
+          "react": "Your face is fine. Nobody looks at faces in a demo, they look at bugs. Try again?",
+          "react_vi": "Mặt em ổn mà. Trong demo không ai nhìn mặt đâu, người ta nhìn bug. Thử lại nhé?",
           "better": "Sure! I'll share my screen and show the bug first, then the fix.",
           "retry": true
         }
@@ -88,6 +90,8 @@
           "text": "It worked yesterday, I promise! I tested it two times before I came to the meeting room.",
           "score": 10,
           "explain_vi": "Câu ai cũng từng nói 😅 nhưng tìm nguyên nhân sẽ thuyết phục hơn.",
+          "react": "I believe you. The browser doesn't, apparently. Any idea why?",
+          "react_vi": "Anh tin em. Còn trình duyệt thì có vẻ không tin. Em đoán vì sao không?",
           "better": "I think it's my browser cache. Let me do a hard refresh.",
           "next": "promise"
         }
@@ -106,9 +110,11 @@
           "next": "explain"
         },
         {
-          "text": "My cache is fine. I cleared it this morning, so it can't be the problem.",
+          "text": "Clear my cache? No way. It has all my saved passwords and my memories 😭",
           "score": 4,
-          "explain_vi": "Cứ thử đi! Cache là nghi phạm số một khi thấy bản cũ.",
+          "explain_vi": "Từ chối thử chỉ vì sợ mất dữ liệu 😭 Hard refresh không xóa mật khẩu đã lưu đâu. Cache là nghi phạm số một khi thấy bản cũ, cứ thử đi!",
+          "react": "A hard refresh won't delete your memories, I promise. Want to try it?",
+          "react_vi": "Hard refresh không xóa kỷ niệm của em đâu, anh hứa. Thử đi nhé?",
           "better": "Good idea, thanks! Hard refresh... there it is.",
           "retry": true
         }
@@ -133,6 +139,8 @@
           "text": "I changed the CSS flex-wrap property in the button component and updated the snapshot tests.",
           "score": 12,
           "explain_vi": "Đúng về kỹ thuật, nhưng CEO và khách không hiểu. Nói theo vấn đề của người dùng.",
+          "react": "Correct, but Mr. Bank just looked at the ceiling. Simpler words for the business people?",
+          "react_vi": "Đúng rồi, nhưng anh Bank vừa ngước nhìn trần nhà. Nói đơn giản hơn cho dân kinh doanh nhé?",
           "better": "The Vietnamese text was too long. Now it wraps to two lines, so it fits on small screens.",
           "next": "question"
         }
@@ -157,6 +165,8 @@
           "text": "Only on my laptop, but it should be fine. I used Chrome and it looked good.",
           "score": 6,
           "explain_vi": "\"Should be fine\" là câu Kevin thích nhất. Bạn đã test nhiều thiết bị mà, kể ra đi!",
+          "react": "\"Should be fine\" in front of QA? V just took out a notebook. Try again.",
+          "react_vi": "Nói \"chắc ổn\" trước mặt QA á? V vừa rút sổ ra rồi kìa. Thử lại đi.",
           "better": "Yes, on an iPhone 13, an Android phone, and with a large font size.",
           "retry": true
         }
@@ -164,8 +174,8 @@
     },
     {
       "id": "bank",
-      "npcLine": "Great. One more, from Mr. Bank, with his mouth full of cookie: \"When can the client see it?\"",
-      "npcLine_vi": "Tốt. Thêm một câu, từ anh Bank, miệng đầy bánh quy: \"Khi nào khách thấy được?\"",
+      "npcLine": "Great. One more, from Mr. Bank, with his mouth full of dried mango: \"When can the client see it?\"",
+      "npcLine_vi": "Tốt. Thêm một câu, từ anh Bank, miệng đầy xoài sấy: \"Khi nào khách thấy được?\"",
       "guide_vi": "Trả lời CEO: rõ thời điểm và điều kiện (sau khi QA test lại xong).",
       "choices": [
         {
@@ -181,6 +191,8 @@
           "text": "Right now! It's perfect. I'm sure the client will love it.",
           "score": 8,
           "explain_vi": "QA chưa test lại xong. Đừng hứa trước khi chắc chắn.",
+          "react": "Perfect is a big word with V in the room. The retest isn't done yet.",
+          "react_vi": "\"Hoàn hảo\" là từ to tát khi có V trong phòng đấy. V còn chưa test lại xong mà.",
           "better": "It's in today's release, after V finishes the retest.",
           "next": "end"
         }

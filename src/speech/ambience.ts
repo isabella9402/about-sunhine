@@ -185,9 +185,10 @@ async function startMurmur() {
   murmurLoading = true;
   try {
     // giải mã một lần, tắt/bật lại tiếng nền không phải tải và giải mã lại file 640 KB
-    murmurData ??= await fetch(`${import.meta.env.BASE_URL}audio/ambience/office-murmur.mp3`)
-      .then((r) => r.arrayBuffer())
-      .then((b) => ctx!.decodeAudioData(b));
+    if (!murmurData) {
+      const bytes = await fetch(`${import.meta.env.BASE_URL}audio/ambience/office-murmur.mp3`).then((r) => r.arrayBuffer());
+      murmurData = await ctx.decodeAudioData(bytes);
+    }
     const data = murmurData;
     if (!running || murmur) return;
     murmur = ctx.createBufferSource();

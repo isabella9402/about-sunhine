@@ -92,7 +92,7 @@ describe('Today at Sunshine recap', () => {
         (day, vibe, st) => {
           const r = buildRecap(day, 'Linh', vibe, st);
           expect(buildRecap(day, 'Linh', vibe, st)).toEqual(r); // ổn định khi mở lại
-          const all = [r.title, r.headline, ...r.lines.flatMap((l) => [l.en, l.vi])].join(' ');
+          const all = [r.title, r.headline.en, r.headline.vi, ...r.lines.flatMap((l) => [l.en, l.vi])].join(' ');
           expect(all).not.toMatch(/\{name\}|\{n\}/);
           const en = r.lines.map((l) => l.en);
           if (st.answers > 0) expect(en.some((e) => [...EXTRAS.recap.perfect, ...EXTRAS.recap.wrong].some((l) => l.en.replace(/\{n\}/g, String(st.wrong)).replace(/\{name\}/g, 'Linh') === e))).toBe(true);

@@ -10,7 +10,7 @@ export interface RecapStats {
 }
 export interface Recap {
   title: string;
-  headline: string;
+  headline: Line;
   lines: Line[];
 }
 
@@ -37,5 +37,5 @@ export function buildRecap(day: number, name: string, vibe: string | undefined, 
   if ((st.bugs ?? 0) > 0) lines.push(L(pick(R.bugs), st.bugs));
   const office = [...R.office];
   for (let i = 0; i < 2 && office.length; i++) lines.push(L(office.splice(Math.floor(r() * office.length), 1)[0]));
-  return { title: fill(vibeOf(vibe).recap, name), headline: fill(pick(R.headline), name), lines };
+  return { title: fill(vibeOf(vibe).recap, name), headline: L(pick(R.headline)), lines };
 }

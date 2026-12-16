@@ -26,7 +26,7 @@ export interface Extras {
   desk: { capybara: Line[]; boba: Line[]; bobaEmpty: Line[]; neon: Line[] };
   vibes: Vibe[];
   recap: {
-    headline: string[];
+    headline: Line[];
     perfect: Line[];
     wrong: Line[];
     slack: Line[];

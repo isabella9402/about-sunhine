@@ -25,8 +25,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hello,\nMr. Bank wants a recap of today's client call before 5 p.m. Please send me a draft first. I will check it. Twice. As always.\nCopter",
-      "npcLine_vi": "Chào bạn,\nAnh Bank muốn có bản tóm tắt (recap) cuộc gọi khách hàng hôm nay trước 5 giờ chiều. Vui lòng gửi tôi bản nháp trước. Tôi sẽ kiểm tra. Hai lần. Như mọi khi.\nCopter",
+      "npcLine": "Hello,\nMr. Bank wants a recap of today's client call before 5 p.m. Please send me a draft first. I will check it against the recording. As always.\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank muốn có bản tóm tắt (recap) cuộc gọi khách hàng hôm nay trước 5 giờ chiều. Vui lòng gửi tôi bản nháp trước. Tôi sẽ kiểm tra lại với bản ghi âm. Như mọi khi.\nCopter",
       "guide_vi": "Recap = bản tóm tắt. Follow-up email = email gửi sau cuộc họp. Recap tốt có: đã thống nhất gì, việc cần làm (action item), ai làm, hạn chót (deadline).",
       "choices": [
         {
@@ -39,9 +39,11 @@
           "next": "check"
         },
         {
-          "text": "Can I send it tomorrow morning? I'm really tired after the call, and my head is full of ideas. I'll write a much better recap when I feel fresh. Mr. Bank can wait one night, I think.",
+          "text": "Can it wait till tomorrow? That call drained my social battery to 0% 🪫 Mr. Bank can wait one night, right?",
           "score": 6,
-          "explain_vi": "Recap nên gửi ngay khi mọi người còn nhớ. Và anh Bank cần trước 5 giờ.",
+          "explain_vi": "Recap nên gửi ngay khi mọi người còn nhớ. Anh Bank cần trước 5 giờ, và \"hết pin giao tiếp\" không phải lý do.",
+          "react": "I checked his calendar. Mr. Bank cannot wait one night. He has never waited one night.",
+          "react_vi": "Tôi đã xem lịch. Anh Bank không thể chờ một đêm. Anh ấy chưa bao giờ chờ một đêm.",
           "better": "Sure! Here is my draft: \"Mara liked the profile page. She asked for photo upload and Facebook sharing.\"",
           "retry": true
         }
@@ -49,8 +51,8 @@
     },
     {
       "id": "check",
-      "npcLine": "I listened to the recording. Twice. Mara did not say \"agreed\". She said: \"Friday is fine, I think, maybe.\"\nI cannot send \"agreed\". It is not true.\nCopter",
-      "npcLine_vi": "Tôi đã nghe lại bản ghi âm. Hai lần. Mara không nói \"đồng ý\". Cô ấy nói: \"Thứ Sáu chắc là được, tôi nghĩ vậy, có lẽ.\"\nTôi không thể gửi chữ \"đồng ý\". Nó không đúng sự thật.\nCopter",
+      "npcLine": "I listened to the recording. All 31 minutes. Mara did not say \"agreed\". She said: \"Friday is fine, I think, maybe.\"\nI cannot send \"agreed\". It is not true.\nCopter",
+      "npcLine_vi": "Tôi đã nghe lại bản ghi âm. Trọn 31 phút. Mara không nói \"đồng ý\". Cô ấy nói: \"Thứ Sáu chắc là được, tôi nghĩ vậy, có lẽ.\"\nTôi không thể gửi chữ \"đồng ý\". Nó không đúng sự thật.\nCopter",
       "guide_vi": "Bất ngờ: bản nháp của bạn \"làm tròn\" lời khách hàng! Recap phải chính xác. Khi khách chưa chốt, hãy ghi là \"đề xuất\" và xin xác nhận.",
       "choices": [
         {
@@ -67,6 +69,8 @@
           "text": "\"I think, maybe\" means yes in Vietnam. When people say maybe, they are usually polite and they want to agree, so I think \"agreed\" is fine.",
           "score": 8,
           "explain_vi": "Mara không ở Việt Nam, và recap không phải chỗ để đoán ý. Hãy xin xác nhận.",
+          "react": "Mara is from London. In London, \"maybe\" means maybe. I asked Google.",
+          "react_vi": "Mara đến từ London. Ở London, \"có lẽ\" nghĩa là có lẽ. Tôi đã hỏi Google.",
           "better": "Let's write: \"We plan to send the estimate by Friday. Mara, could you confirm this works for you?\"",
           "next": "insist"
         }
@@ -91,6 +95,8 @@
           "text": "Okay, let's remove the date completely. Then there is no deadline, and Mr. Bank can't promise anything to her CEO. It's safer.",
           "score": 10,
           "explain_vi": "Bỏ ngày thì Mara không biết khi nào nhận được ước lượng. Hãy đề xuất ngày và xin xác nhận.",
+          "react": "No date is also not true. We do plan Friday. I would like the truth, please.",
+          "react_vi": "Không ghi ngày cũng không đúng sự thật. Mình thật sự định gửi thứ Sáu mà. Tôi muốn sự thật.",
           "better": "Let's write: \"We plan to send the estimate by Friday. Mara, could you confirm?\"",
           "next": "cc"
         }
@@ -116,6 +122,8 @@
           "text": "Let's CC everyone, just in case. More people will know about the call, and nobody will say they didn't get the information.",
           "score": 6,
           "explain_vi": "\"Just in case\" = 214 email \"thanks\". Copter vừa kể rồi mà. 😅",
+          "react": "Everyone? I still have the 214 \"thanks\" emails. I keep them as a warning.",
+          "react_vi": "Tất cả mọi người á? Tôi vẫn còn giữ 214 email \"thanks\". Giữ để làm bài học.",
           "better": "Let's send it to Mara, and CC RM, J-Hope and Mr. Bank.",
           "retry": true
         },
@@ -123,6 +131,8 @@
           "text": "Only Mara. Nobody else needs it. RM was in the call already, and the others can read the notes in Slack if they want.",
           "score": 12,
           "explain_vi": "Thiếu người. J-Hope cần biết để lên kế hoạch sprint, anh Bank thì đã hỏi.",
+          "react": "Slack is not where Mr. Bank reads. He reads email. On paper. Printed by RM.",
+          "react_vi": "Anh Bank không đọc Slack. Anh ấy đọc email. Trên giấy. Do RM in ra.",
           "better": "Let's send it to Mara, and CC RM, J-Hope and Mr. Bank.",
           "next": "items"
         }
@@ -148,6 +158,8 @@
           "text": "Action items: estimate things and send them soon. Jungkook and I will look at photo upload, and the others will help if they have some time this week.",
           "score": 8,
           "explain_vi": "Không có tên, không có hạn. Anh Bank sẽ hỏi Copter. Copter sẽ không vui.",
+          "react": "\"Things\" and \"soon\". Mr. Bank will ask me who and when. I will not know.",
+          "react_vi": "\"Mấy việc\" và \"sớm\". Anh Bank sẽ hỏi tôi ai và khi nào. Tôi sẽ không biết trả lời.",
           "better": "1. Jungkook and I estimate photo upload by Thursday. 2. I send Mara the estimate by Friday.",
           "next": "end"
         }
@@ -155,8 +167,8 @@
     },
     {
       "id": "end",
-      "npcLine": "Checked twice. Sent at 4:12 p.m. Mara replied: \"Friday works. Confirmed.\" Now it is true. I like it when things are true.\nMr. Bank forwarded it to J-Hope with one word: \"Template.\"\nCopter",
-      "npcLine_vi": "Đã kiểm tra hai lần. Gửi lúc 4:12 chiều. Mara trả lời: \"Thứ Sáu được. Xác nhận.\" Giờ thì nó đúng sự thật rồi. Tôi thích khi mọi thứ đúng sự thật.\nAnh Bank chuyển tiếp cho J-Hope kèm một chữ: \"Mẫu.\"\nCopter",
+      "npcLine": "Checked. Sent at 4:12 p.m. Mara replied: \"Friday works. Confirmed.\" Now it is true. I like it when things are true.\nMr. Bank forwarded it to J-Hope with one word: \"Template.\"\nCopter",
+      "npcLine_vi": "Đã kiểm tra. Gửi lúc 4:12 chiều. Mara trả lời: \"Thứ Sáu được. Xác nhận.\" Giờ thì nó đúng sự thật rồi. Tôi thích khi mọi thứ đúng sự thật.\nAnh Bank chuyển tiếp cho J-Hope kèm một chữ: \"Mẫu.\"\nCopter",
       "guide_vi": "Follow-up email: tóm tắt chính xác (không \"làm tròn\" lời khách) → CC đúng người → action item có ai, việc gì, khi nào.",
       "end": true
     }

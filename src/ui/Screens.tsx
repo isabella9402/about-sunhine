@@ -402,7 +402,10 @@ function TodayAtSunshine() {
         <span className="px-font">TODAY AT SUNSHINE</span>
         <small>Day {day} · {r.title}</small>
       </div>
-      <h4>{r.headline}</h4>
+      <h4>
+        {r.headline.en}
+        {guide !== 'off' && <small>{r.headline.vi}</small>}
+      </h4>
       <ul>
         {r.lines.map((l, i) => (
           <li key={i}>

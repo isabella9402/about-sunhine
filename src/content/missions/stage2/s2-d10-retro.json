@@ -19,8 +19,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Welcome to the sprint retrospective! 🗒️ Sticky notes, markers, and Jungkook's cookies. First column: what went well? Fresher, you start.",
-      "npcLine_vi": "Chào mừng tới buổi sprint retrospective! 🗒️ Giấy nhớ, bút dạ, và bánh quy của Jungkook. Cột đầu tiên: điều gì đã làm tốt (went well)? Fresher, bạn bắt đầu nhé.",
+      "npcLine": "Welcome to the sprint retrospective! 🗒️ Sticky notes, markers, and Jungkook's banana bread. First column: what went well? Fresher, you start.",
+      "npcLine_vi": "Chào mừng tới buổi sprint retrospective! 🗒️ Giấy nhớ, bút dạ, và bánh chuối của Jungkook. Cột đầu tiên: điều gì đã làm tốt (went well)? Fresher, bạn bắt đầu nhé.",
       "guide_vi": "Retrospective (retro) = buổi nhìn lại sau mỗi sprint: điều làm tốt, điều cần cải thiện, và hành động cụ thể. Nói về sự việc cụ thể, khen cả người khác.",
       "choices": [
         {
@@ -33,9 +33,11 @@
           "next": "prev"
         },
         {
-          "text": "Everything went well! Great sprint, team! We shipped a lot, nobody was sad, and the cookies were really good this time. Let's do it again!",
+          "text": "Everything went well! Great sprint, team! We shipped a lot, nobody was sad, and the banana bread was really good this time. Let's do it again!",
           "score": 10,
           "explain_vi": "Tích cực, nhưng chung chung. Retro cần ví dụ cụ thể để lặp lại điều tốt.",
+          "react": "The banana bread will be in the minutes. But what exactly went well, mate?",
+          "react_vi": "Bánh chuối sẽ được ghi vào biên bản. Nhưng cụ thể điều gì làm tốt vậy?",
           "better": "The incident went well: we found the real cause in 39 minutes, and the status updates kept everyone calm.",
           "next": "prev"
         }
@@ -60,6 +62,8 @@
           "text": "Who was supposed to do it? Please tell us the name. I think we should know who forgot, and then we can ask them why it was not finished.",
           "score": 10,
           "explain_vi": "Câu hỏi này khiến cả phòng nhìn xuống đất. Retro tốt tìm vấn đề của quy trình, không tìm người có lỗi.",
+          "react": "Whoa, easy, detective! We look for broken steps here, not suspects.",
+          "react_vi": "Ơ từ từ, thám tử! Ở đây mình tìm bước nào hỏng, không tìm nghi phạm.",
           "better": "The action item had no owner, so nobody did it. Maybe every action item needs a name and a date?",
           "next": "silence"
         }
@@ -67,8 +71,8 @@
     },
     {
       "id": "silence",
-      "npcLine": "Silence. Everyone looks at their sticky notes. Jungkook eats a cookie very slowly. J-Hope: \"Um. In a retro, we look at the process, not at people.\"",
-      "npcLine_vi": "Im lặng. Ai cũng nhìn xuống giấy nhớ của mình. Jungkook ăn bánh quy rất chậm. J-Hope: \"Ờm. Trong retro, mình nhìn vào quy trình, không nhìn vào con người.\"",
+      "npcLine": "Silence. Everyone looks at their sticky notes. Jungkook eats his banana bread very slowly. J-Hope: \"Um. In a retro, we look at the process, not at people.\"",
+      "npcLine_vi": "Im lặng. Ai cũng nhìn xuống giấy nhớ của mình. Jungkook ăn bánh chuối rất chậm. J-Hope: \"Ờm. Trong retro, mình nhìn vào quy trình, không nhìn vào con người.\"",
       "guide_vi": "Retro là \"blameless\" (không đổ lỗi). Sửa lại câu hỏi theo hướng quy trình.",
       "choices": [
         {
@@ -84,6 +88,8 @@
           "text": "I was only asking a normal question. Why is everyone so serious? Somebody did not do the task, and that's a fact.",
           "score": 8,
           "explain_vi": "Phòng thủ làm không khí nặng hơn. Hãy chuyển sang câu hỏi về quy trình.",
+          "react": "Jungkook just stopped chewing. That's a bad sign. Process, not people, yeah?",
+          "react_vi": "Jungkook vừa ngừng nhai. Dấu hiệu xấu đấy. Quy trình, không phải con người, nhé?",
           "better": "Sorry. What can we change, so action items don't get lost?",
           "next": "improve"
         }
@@ -108,6 +114,8 @@
           "text": "My idea: no more incidents, no more bugs and no more late releases. Then we can all go home at 5 p.m. every single day 😄",
           "score": 6,
           "explain_vi": "Ai cũng muốn vậy, nhưng đây là mong ước, không phải hành động. 😄",
+          "react": "Gorgeous dream! I'll pin it to my vision board. Now, one real action? Try again.",
+          "react_vi": "Ước mơ đẹp quá! Mình sẽ ghim nó lên bảng ước mơ. Giờ thì một hành động thật? Thử lại nào.",
           "better": "My idea: a release checklist. Check certificates and test the login before every release.",
           "retry": true
         },
@@ -115,6 +123,8 @@
           "text": "My idea: fewer meetings. We have too many meetings, and I never have time to write code. Maybe only one meeting per day?",
           "score": 12,
           "explain_vi": "Ý tưởng được yêu thích nhất mọi thời đại! Nhưng cần cụ thể hơn: họp nào, bớt thế nào?",
+          "react": "A classic! Sadly, \"fewer meetings\" needs a meeting. Something about the incident?",
+          "react_vi": "Kinh điển! Tiếc là muốn \"bớt họp\" thì phải họp. Có gì liên quan tới sự cố không?",
           "better": "My idea: a release checklist. Check certificates and test the login before every release.",
           "next": "vote"
         }
@@ -140,6 +150,8 @@
           "text": "Maybe someone more senior should do it? I am new here, and I'm not sure I can write a good checklist for the whole team.",
           "score": 10,
           "explain_vi": "Khiêm tốn, nhưng đây là ý tưởng của bạn và cơ hội để thể hiện. Bạn có thể nhờ người senior review.",
+          "react": "New people see the gaps best, mate. And Suga and Daniel can review it. Yours!",
+          "react_vi": "Người mới mới thấy rõ lỗ hổng nhất đó. Suga với Daniel sẽ review cho. Của bạn nhé!",
           "better": "I'll own it! I'll write the first version by next Wednesday and ask Suga and Daniel to review it.",
           "next": "end"
         }
