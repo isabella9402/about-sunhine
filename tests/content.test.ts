@@ -1,5 +1,6 @@
 // Bất biến của nội dung game. Nội dung là hữu hạn nên kiểm tra toàn bộ = chứng minh bằng vét cạn
 // (đúng cho đúng bộ dữ liệu đang có; test sẽ đỏ nếu nội dung mới phá bất biến).
+import { EXTRAS } from '../src/content/extras';
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { DAYS, EVENTS, MISSIONS, NPCS, STAGES, VOCAB } from '../src/content';
@@ -141,6 +142,8 @@ describe('voice clips', () => {
     spoken.push([npcVoice[n.id], n.lockedLine, `${n.id} locked`]);
     spoken.push([npcVoice[n.id], n.doneLine, `${n.id} done`]);
   }
+  // người phụ trách review nói khi người chơi chưa đủ XP
+  for (const m of dialogues) if (m.kind === 'review') spoken.push([npcVoice[m.npc], EXTRAS.reviewWait.en, `${m.id} review wait`]);
   for (const v of Object.values(VOCAB)) {
     spoken.push([voices.narrator, v.term, v.id], [voices.narrator, v.example, v.id]);
     for (const c of v.collocations ?? []) spoken.push([voices.narrator, c, v.id]);
