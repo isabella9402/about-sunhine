@@ -19,8 +19,8 @@ let room = 1;
 let ducked = false;
 const timers: number[] = [];
 
-/** 0.55 ứng với âm lượng mặc định 50% trong Cài đặt */
-const MASTER = 1.1;
+/** âm lượng 100% trong Cài đặt; có bộ nén ở cuối nên to mà không vỡ tiếng */
+const MASTER = 1.8;
 let volume = 0.5;
 const DUCK = 0.3;
 
@@ -30,12 +30,18 @@ function ensureCtx() {
     ctx = new AC();
     master = ctx.createGain();
     master.gain.value = 0;
-    master.connect(ctx.destination);
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14;
+    comp.knee.value = 8;
+    comp.ratio.value = 4;
+    comp.attack.value = 0.005;
+    comp.release.value = 0.2;
+    master.connect(comp).connect(ctx.destination);
     murmurGain = ctx.createGain();
-    murmurGain.gain.value = 0.9;
+    murmurGain.gain.value = 1;
     murmurGain.connect(master);
     fxGain = ctx.createGain();
-    fxGain.gain.value = 0.5;
+    fxGain.gain.value = 0.9;
     fxGain.connect(master);
     noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const d = noise.getChannelData(0);
@@ -101,14 +107,45 @@ function tone(when: number, freq: number, gain: number, len: number, pan: number
 
 const SOUNDS: { every: [number, number]; play: () => void }[] = [
   // chuột
-  { every: [2, 7], play: () => { const t = ctx!.currentTime, pan = Math.random() * 1.6 - 0.8; click(t, 4200, 0.08, 0.012, pan); if (Math.random() < 0.4) click(t + 0.12, 4200, 0.07, 0.012, pan); } },
+  { every: [1, 4], play: () => { const t = ctx!.currentTime, pan = Math.random() * 1.6 - 0.8; click(t, 4200, 0.08, 0.012, pan); if (Math.random() < 0.4) click(t + 0.12, 4200, 0.07, 0.012, pan); } },
   // chuông tin nhắn Slack ở bàn ai đó
-  { every: [35, 80], play: () => { const t = ctx!.currentTime, pan = Math.random() * 1.6 - 0.8; tone(t, 1318, 0.05, 0.5, pan); tone(t + 0.11, 1760, 0.045, 0.7, pan); } },
+  { every: [10, 28], play: () => { const t = ctx!.currentTime, pan = Math.random() * 1.6 - 0.8; tone(t, 1318, 0.05, 0.5, pan); tone(t + 0.11, 1760, 0.045, 0.7, pan); } },
   // cốc chạm bàn
-  { every: [40, 90], play: () => { const t = ctx!.currentTime, pan = Math.random() * 1.6 - 0.8; tone(t, 2600, 0.03, 0.25, pan, 'triangle'); tone(t, 4100, 0.015, 0.18, pan); click(t, 700, 0.12, 0.05, pan); } },
+  { every: [20, 50], play: () => { const t = ctx!.currentTime, pan = Math.random() * 1.6 - 0.8; tone(t, 2600, 0.03, 0.25, pan, 'triangle'); tone(t, 4100, 0.015, 0.18, pan); click(t, 700, 0.12, 0.05, pan); } },
+  // điện thoại bàn reo hai hồi
+  {
+    every: [60, 140],
+    play: () => {
+      const t = ctx!.currentTime, pan = Math.random() * 1.4 - 0.7;
+      for (let r = 0; r < 2; r++) for (let k = 0; k < 10; k++) tone(t + r * 1.6 + k * 0.05, k % 2 ? 1300 : 1100, 0.035, 0.05, pan, 'square');
+    },
+  },
+  // ghế lăn bánh xe
+  {
+    every: [15, 40],
+    play: () => {
+      if (!ctx || !noise || !fxGain) return;
+      const t = ctx.currentTime;
+      const src = ctx.createBufferSource();
+      src.buffer = noise;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(260, t);
+      bp.frequency.linearRampToValueAtTime(420, t + 0.6);
+      bp.Q.value = 1.5;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.12, t + 0.1);
+      g.gain.linearRampToValueAtTime(0, t + 0.7);
+      const p = ctx.createStereoPanner();
+      p.pan.value = Math.random() * 1.6 - 0.8;
+      src.connect(bp).connect(g).connect(p).connect(fxGain);
+      src.start(t, Math.random() * 0.2, 0.75);
+    },
+  },
   // máy in chạy vài giây
   {
-    every: [80, 160],
+    every: [50, 110],
     play: () => {
       if (!ctx || !noise || !fxGain) return;
       const t = ctx.currentTime;
@@ -164,8 +201,8 @@ function startAll() {
   if (running || !ensureCtx()) return;
   running = true;
   void startMurmur();
-  // 3 người gõ phím ở các bàn khác nhau
-  for (const [pan, base] of [[-0.6, 2400], [0.1, 3000], [0.7, 2700]] as const) loop(() => typingBurst(pan, base), [1.5, 9]);
+  // 6 người gõ phím ở các bàn khác nhau
+  for (const [pan, base] of [[-0.7, 2400], [-0.3, 2900], [0.1, 3000], [0.4, 2600], [0.7, 2700], [0, 3300]] as const) loop(() => typingBurst(pan, base), [1, 6]);
   for (const s of SOUNDS) loop(s.play, s.every);
   applyLevel(1.2);
 }

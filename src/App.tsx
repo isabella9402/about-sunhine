@@ -64,6 +64,10 @@ export default function App() {
 
       {screen === 'play' && (
         <>
+          {/* bấm vào chỗ trống ngoài bảng (task, laptop, sổ tay, cài đặt) là đóng bảng */}
+          {panel !== 'none' && !dialogueOpen && (
+            <div className="panel-backdrop" aria-hidden onClick={() => useGame.getState().setPanel(panel)} />
+          )}
           <Hud />
           <EventTicker />
           {!dialogueOpen && panel === 'none' && (

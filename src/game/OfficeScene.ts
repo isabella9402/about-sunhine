@@ -60,6 +60,10 @@ export class OfficeScene extends Phaser.Scene {
   private npcs = new Map<string, NpcObj>();
   private player!: Phaser.GameObjects.Sprite;
   private playerLabel?: Phaser.GameObjects.Text;
+  /** nhãn YOU trên ghế của người chơi; ẩn khi đang ngồi */
+  private youTag?: Phaser.GameObjects.Image;
+  private seated = false;
+  private sitHinted = false;
   private extraSprites: Phaser.GameObjects.Sprite[] = [];
   private extraLooks: string[] = [];
   private fun?: OfficeFun;
@@ -365,7 +369,7 @@ export class OfficeScene extends Phaser.Scene {
         loop: true,
         callback: () => {
           k = (k + 1) % hues.length;
-          under.setFillStyle(hues[k], 0.35);
+          under.setFillStyle(hues[k], this.seated ? 0.6 : 0.35);
           led.setFillStyle(hues[k], 1);
         },
       });
@@ -377,6 +381,20 @@ export class OfficeScene extends Phaser.Scene {
     {
       const tag = this.add.image(PLAYER_DESK.x * T + T / 2, PLAYER_DESK.y * T - 6, 'tag-you').setOrigin(0.5, 1).setDepth(5000);
       this.tweens.add({ targets: tag, y: tag.y - 3, yoyo: true, repeat: -1, duration: 700, ease: 'Sine.inOut' });
+      this.youTag = tag;
+      // đang ngồi làm việc: phím RGB lóe sáng theo nhịp gõ
+      const keys = [0xff4d6d, 0xffe14d, 0x4dff88, 0x4dd2ff, 0x8a6bff, 0xff5fd2];
+      this.time.addEvent({
+        delay: 140,
+        loop: true,
+        callback: () => {
+          if (!this.seated || Math.random() < 0.35) return;
+          const kx = PLAYER_DESK.x * T + 2 + Math.floor(Math.random() * 12);
+          const ky = (PLAYER_DESK.y + 1) * T - 3;
+          const px = this.add.rectangle(kx, ky, 1, 1, keys[Math.floor(Math.random() * keys.length)], 1).setDepth(ky + 40).setBlendMode(Phaser.BlendModes.ADD);
+          this.tweens.add({ targets: px, y: ky - 3, alpha: 0, duration: 380, onComplete: () => px.destroy() });
+        },
+      });
     }
     for (const o of this.propOrigins('arcade')) {
       const glow = this.add.rectangle(o.x + 4, o.y + 8, 10, 7, 0x7ff5e6, 0).setOrigin(0, 0).setDepth(o.y + 40).setBlendMode(Phaser.BlendModes.ADD);
@@ -553,6 +571,8 @@ export class OfficeScene extends Phaser.Scene {
       const tx = Math.floor(wx / T);
       const ty = Math.floor(wy / T);
       if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return;
+      // chạm vào ghế, nửa bàn hoặc nhãn YOU của mình: về chỗ ngồi
+      if ((tx === PLAYER_DESK.x && ty >= PLAYER_DESK.y - 1 && ty <= PLAYER_DESK.y + 1) || (tx === PLAYER_DESK.x + 1 && ty === PLAYER_DESK.y + 1)) return this.goSit();
       // chạm vào NPC (hoặc phần đầu nhân vật ở ô phía trên)
       const npcId = this.grid.npcAt.get(`${tx},${ty}`) ?? this.grid.npcAt.get(`${tx},${ty + 1}`);
       if (npcId) return this.goTalk(npcId);
@@ -598,8 +618,42 @@ export class OfficeScene extends Phaser.Scene {
     return s.screen !== 'play' || !!s.activeMission || !!s.idleNpc || s.panel !== 'none';
   }
 
+  /** Người chơi đi được cả vào ghế của mình (ghế vẫn "cứng" với người khác) */
   private walkable(x: number, y: number) {
-    return walkable(this.grid, x, y);
+    return (x === PLAYER_DESK.x && y === PLAYER_DESK.y) || walkable(this.grid, x, y);
+  }
+
+  private atDesk(t: P = this.tile) {
+    return t.x === PLAYER_DESK.x && t.y === PLAYER_DESK.y;
+  }
+
+  /** Đi về bàn của mình rồi ngồi xuống */
+  private goSit() {
+    if (this.atDesk()) return this.sit();
+    const path = findPath(this.tile, [PLAYER_DESK], (x, y) => this.walkable(x, y), MAP_W, MAP_H);
+    if (!path) return;
+    this.path = path;
+    this.pendingNpc = null;
+    this.pendingExtra = null;
+    this.showTarget(PLAYER_DESK);
+  }
+
+  private sit() {
+    if (this.seated) return;
+    this.seated = true;
+    this.dir = 'down';
+    this.stand();
+    this.youTag?.setVisible(false);
+    if (!this.sitHinted) {
+      this.sitHinted = true;
+      useGame.getState().toast('💻 Bạn đã về chỗ ngồi. Bấm di chuyển để đứng dậy.', 'info');
+    }
+  }
+
+  private unsit() {
+    if (!this.seated) return;
+    this.seated = false;
+    this.youTag?.setVisible(true);
   }
 
   /** Các ô mà từ đó có thể nói chuyện với NPC */
@@ -639,7 +693,9 @@ export class OfficeScene extends Phaser.Scene {
     if (n) return this.talkTo(n);
     // không có NPC: bắt chuyện với đồng nghiệp đứng/ngồi ngay cạnh
     const e = this.life?.extraNear(this.tile) ?? -1;
-    if (e >= 0) this.chatExtra(e);
+    if (e >= 0) return this.chatExtra(e);
+    // đứng cạnh ghế của mình: ngồi xuống
+    if (Math.abs(this.tile.x - PLAYER_DESK.x) + Math.abs(this.tile.y - PLAYER_DESK.y) === 1) this.goSit();
   }
 
   private chatExtra(i: number) {
@@ -684,6 +740,7 @@ export class OfficeScene extends Phaser.Scene {
       this.stand();
       return false;
     }
+    this.unsit();
     this.moving = true;
     this.player.anims.play(`walk-player-${dir}`, true);
     this.tile = next;
@@ -696,7 +753,10 @@ export class OfficeScene extends Phaser.Scene {
       duration: STEP_MS,
       onComplete: () => {
         this.moving = false;
-        if (!this.heldDir() && !this.path.length) this.stand();
+        if (!this.heldDir() && !this.path.length) {
+          if (this.atDesk()) this.sit();
+          else this.stand();
+        }
       },
     });
     return true;

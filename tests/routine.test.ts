@@ -93,3 +93,14 @@ describe('main characters walk around and visit each other', () => {
     }
   });
 });
+
+// Người dùng: "cho người chơi ngồi vào bàn của mình được không?"
+describe('player desk', () => {
+  it('the gaming chair sits at the player desk, next to a tile reachable from the entrance', async () => {
+    const { PLAYER_DESK, PLAYER_START } = await import('../src/game/map');
+    expect(PROPS_LAYOUT.some((p) => p.art === 'chairGamer' && p.x === PLAYER_DESK.x && p.y === PLAYER_DESK.y)).toBe(true);
+    expect(PROPS_LAYOUT.some((p) => p.art === 'deskGenZ' && p.y === PLAYER_DESK.y + 1 && p.x <= PLAYER_DESK.x && PLAYER_DESK.x < p.x + (p.fw ?? 1))).toBe(true);
+    const near = [{ x: 0, y: -1 }, { x: 1, y: 0 }, { x: -1, y: 0 }].map((d) => ({ x: PLAYER_DESK.x + d.x, y: PLAYER_DESK.y + d.y })).filter((t) => walkable(g, t.x, t.y));
+    expect(near.some((t) => routeTo(PLAYER_START, [t], g) !== null)).toBe(true);
+  });
+});
