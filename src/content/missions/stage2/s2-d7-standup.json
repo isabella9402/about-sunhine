@@ -4,171 +4,133 @@
   "day": 7,
   "kind": "main",
   "type": "conversation",
-  "title": "Daily stand-up: eleven questions",
-  "title_vi": "Daily stand-up: mười một câu hỏi",
+  "channel": "slack",
+  "title": "Async stand-up in #web-standup: eleven questions",
+  "title_vi": "Stand-up không đồng bộ trên #web-standup: mười một câu hỏi",
   "npc": "jhope",
   "location": "meeting_room",
-  "vocab": [
-    "pick-up",
-    "focus-time",
-    "wip"
-  ],
+  "vocab": ["pick-up", "focus-time", "wip"],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning! ☕ The reset password API is on staging now. Jimin says his screen is still WIP. Fresher, what will you do today?",
-      "npcLine_vi": "Chào buổi sáng! ☕ API đặt lại mật khẩu đã lên staging. Jimin nói màn hình của cậu ấy vẫn đang WIP. Fresher, hôm nay bạn sẽ làm gì?",
-      "guide_vi": "💬 \"WIP\" (work in progress) = đang làm dở, chưa xong. 💬 \"pick up a ticket\" = nhận một đầu việc để làm. Nói rõ ticket nào và vì sao.",
+      "npcLine": "☀️ #web-standup: no room stand-up today, I'm at a client workshop until lunch. Post your update in this thread: yesterday / today / blockers. Jungkook: \"reset API on staging ✅\". Jimin: \"reset screen = WIP 🎨\". Your turn!",
+      "npcLine_vi": "☀️ #web-standup: hôm nay không họp stand-up ở phòng, anh đi workshop với khách tới trưa. Em đăng cập nhật vào thread này nhé: hôm qua / hôm nay / vướng mắc. Jungkook: \"API reset đã lên staging ✅\". Jimin: \"màn hình reset = WIP 🎨\". Tới lượt em!",
+      "guide_vi": "Stand-up không đồng bộ (async) = mỗi người tự viết cập nhật vào một thread Slack thay vì họp. Viết ngắn, theo đúng ba phần. 💬 \"pick up a ticket\" = nhận một đầu việc để làm. 💬 \"WIP\" = đang làm dở.",
       "choices": [
         {
-          "text": "I'll pick up the ticket to connect the reset screen to the API. Jimin's design is WIP, so I'll start with the API calls.",
+          "text": "Yesterday: finished my setup guide. Today: I'll pick up the ticket to connect the reset screen to the API, starting with the API calls. Blockers: none.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Nói rõ ticket, và có kế hoạch thông minh: làm phần không phụ thuộc vào thiết kế trước.",
+          "rep": { "team": 1 },
+          "explain_vi": "Đủ ba phần, nói rõ nhận ticket nào, và bắt đầu từ phần không phụ thuộc vào thiết kế đang WIP. Chuẩn cập nhật async.",
           "next": "focus"
         },
         {
-          "text": "I'll wait for Jimin to finish. I don't want to start the screen with an old design. Maybe I can read some documents while I wait.",
+          "text": "Yesterday: stuff. Today: waiting for Jimin to finish his design, so not much. Blockers: Jimin 😅 (sorry Jimin, I know you're reading this thread)",
           "score": 10,
-          "explain_vi": "Chờ đợi = lãng phí cả buổi sáng. Có phần việc nào bạn làm được ngay không?",
-          "react": "Reading is nice, mate, but the API is ready now. Anything you can start today?",
-          "react_vi": "Đọc tài liệu cũng hay, nhưng API sẵn sàng rồi đấy. Có gì bạn bắt đầu được hôm nay không?",
-          "better": "I'll pick up the ticket to connect the reset screen to the API, and start with the API calls.",
+          "explain_vi": "\"Stuff\" không phải cập nhật, và gọi đồng đội là blocker trước cả kênh thì hơi kỳ. API đã sẵn sàng, bạn có thể bắt đầu ngay.",
+          "react": "Jimin just reacted with 👀. The API is ready now, though. What can you start before his design is done?",
+          "react_vi": "Jimin vừa thả 👀 rồi kìa. Mà API sẵn sàng rồi đấy. Có gì em làm được trước khi thiết kế của Jimin xong không?",
+          "better": "Today: I'll pick up the reset screen ticket and start with the API calls.",
           "next": "focus"
         },
         {
-          "text": "Something with code. Probably. Maybe a ticket from the board, or maybe I'll help someone. I'll decide after my coffee.",
-          "score": 3,
-          "explain_vi": "Quá mơ hồ. J-Hope cần biết bạn làm ticket nào.",
-          "react": "\"After my coffee\" isn't a plan, mate, it's a mood. Which ticket?",
-          "react_vi": "\"Sau khi uống cà phê\" đâu phải kế hoạch, đó là tâm trạng. Ticket nào?",
-          "better": "I'll pick up the ticket to connect the reset screen to the API.",
+          "text": "will post my update after coffee ☕",
+          "score": 4,
+          "explain_vi": "Hôm nay thread chính là buổi stand-up. Viết cập nhật mất hai phút, cà phê chờ được.",
+          "react": "The thread IS the stand-up today 😅 Coffee can wait two minutes.",
+          "react_vi": "Hôm nay thread này CHÍNH LÀ buổi stand-up đó 😅 Cà phê chờ hai phút được mà.",
+          "better": "Yesterday: setup guide. Today: I'll pick up the reset screen ticket. Blockers: none.",
           "retry": true
         }
       ]
     },
     {
       "id": "focus",
-      "npcLine": "Great plan! Anything you need from the team?",
-      "npcLine_vi": "Kế hoạch hay! Bạn có cần gì từ team không?",
-      "guide_vi": "Focus time = khoảng thời gian tập trung, không họp, không bị làm phiền. Xin focus time là chuyện bình thường ở công ty IT.",
+      "npcLine": "👍 Heads-up: Jin just put a \"quick sync\" in your calendar at 10, and there's a team photo at 10:30. How does your morning look?",
+      "npcLine_vi": "👍 Báo trước nhé: anh Jin vừa đặt một cuộc \"trao đổi nhanh\" vào lịch của em lúc 10 giờ, và 10 rưỡi có chụp ảnh team. Buổi sáng của em thế nào?",
+      "guide_vi": "Focus time = khoảng thời gian tập trung, không họp. Lập trình cần những khối thời gian liền mạch. Xin focus time một cách lịch sự và đưa ra giải pháp cho cuộc họp bị dời.",
       "choices": [
         {
-          "text": "Yes, I'd like two hours of focus time this morning. Can we keep my calendar free until 11:30?",
+          "text": "Could I keep 9 to 11:30 as focus time? I'm happy to move Jin's sync to the afternoon. I'll be back for the photo, of course.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Nêu rõ nhu cầu và mốc thời gian (11:30 = giờ cơm trưa thần thánh). Rất chuyên nghiệp.",
+          "rep": { "team": 1 },
+          "explain_vi": "Xin rõ khung giờ focus time, đề xuất dời cuộc họp thay vì bỏ, và vẫn giữ việc chung của team.",
           "next": "hana"
         },
         {
-          "text": "No, nothing. I'm fine, thanks. I can work with the meetings and messages, and I'll try to be fast.",
+          "text": "It's fine, I'll do the API calls between the meetings. I'm good at multitasking, and the photo only takes a few minutes anyway, so no problem.",
           "score": 12,
-          "explain_vi": "Được, nhưng bạn đang cần tập trung đấy. Hãy nói ra nhu cầu của mình.",
-          "react": "Fast with meetings AND messages? Mate, that's how you write zero lines. Ask for focus!",
-          "react_vi": "Vừa họp VỪA nhắn tin mà nhanh á? Đó là cách viết được không dòng code nào đấy. Xin thời gian tập trung đi!",
-          "better": "I'd like two hours of focus time this morning. Can we keep my calendar free until 11:30?",
+          "explain_vi": "Code xen giữa các cuộc họp thường là không xong được gì. Nên xin một khối focus time.",
+          "react": "Between meetings? That's how you write zero lines of code. Ask for a block of focus time!",
+          "react_vi": "Xen giữa các cuộc họp á? Đó là cách viết được không dòng code nào. Xin một khối focus time đi em!",
+          "better": "Could I keep 9 to 11:30 as focus time? Jin's sync could move to the afternoon.",
           "next": "hana"
         }
       ]
     },
     {
       "id": "hana",
-      "npcLine": "The door flies open. Hana, the intern: \"Sorry! Sorry! Quick questions for the Fresher! One: what's staging? Two: is it a place? Three: can I visit? Four...\" She has a list. A long list.",
-      "npcLine_vi": "Cửa bật mở. Hana, thực tập sinh: \"Xin lỗi! Xin lỗi! Vài câu hỏi nhanh cho Fresher! Một: staging là gì? Hai: nó là một nơi à? Ba: em đến thăm được không? Bốn...\" Cô ấy có một danh sách. Một danh sách dài.",
-      "guide_vi": "Bị ngắt ngang giữa stand-up! Cách tốt: tôn trọng Hana, nhưng hẹn thời gian khác để giữ cuộc họp ngắn và giữ focus time của bạn.",
+      "npcLine": "Oh no. Hana has discovered threads. She replied: \"sorry for jumping in!! quick qs for the fresher: 1. what's staging 2. is it a place 3. can i visit 4...\" She's typing question seven.",
+      "npcLine_vi": "Ôi không. Hana vừa khám phá ra thread. Em ấy trả lời: \"xin lỗi chen vào ạ!! vài câu hỏi nhanh cho fresher: 1. staging là gì 2. nó là một nơi à 3. em tới thăm được không 4...\" Em ấy đang gõ câu thứ bảy.",
+      "guide_vi": "Giữ thread stand-up gọn gàng: cảm ơn câu hỏi, rồi hẹn một thời điểm cụ thể để trả lời riêng. Đừng gạt người mới đi.",
       "choices": [
         {
-          "text": "Hi Hana! Great questions. We're in stand-up now. Can we meet at 11:30, after my focus time? Bring the whole list.",
+          "text": "Hi Hana! Great questions 🙌 I'm in focus time until 11:30. Lunch together? Bring the whole list, and I'll answer every one.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Thân thiện, hẹn giờ cụ thể, vẫn giữ focus time. Hana gật đầu lia lịa.",
-          "next": "list"
+          "rep": { "team": 2 },
+          "explain_vi": "Thân thiện, giữ được focus time, và hẹn rõ thời điểm. Hana vui, thread vẫn gọn.",
+          "next": "wip"
         },
         {
-          "text": "Staging is a copy of our app for testing. Okay, next question? I can answer all of them right now, it's only a few minutes.",
-          "score": 12,
-          "explain_vi": "Tốt bụng, nhưng Hana có 11 câu. Stand-up sẽ thành lớp học 40 phút.",
-          "react": "\"A few minutes\" with Hana? She has a list, mate. A LONG list. Stand-up is over by then!",
-          "react_vi": "\"Vài phút\" với Hana á? Hana có cả danh sách đấy. DÀI lắm. Lúc đó hết giờ stand-up rồi!",
-          "better": "Great questions! We're in stand-up now. Can we meet at 11:30, after my focus time?",
-          "next": "teacher"
+          "text": "Staging = a test copy of our app. Next question? I can answer all of them right here, now, it's fine if the thread gets long.",
+          "score": 10,
+          "explain_vi": "Tốt bụng, nhưng thread stand-up sẽ thành một buổi hỏi đáp dài, và focus time của bạn cũng mất.",
+          "react": "The stand-up thread now has 40 replies 😅 Maybe move Hana's list to lunch?",
+          "react_vi": "Thread stand-up giờ có 40 trả lời rồi 😅 Hay dời danh sách của Hana sang giờ trưa?",
+          "better": "Great questions, Hana! Can we go through them at lunch? Bring the whole list.",
+          "next": "wip"
         },
         {
-          "text": "Hana, this is a stand-up, not a Q&A livestream. Please DM your questions to ChatGPT 🙏",
+          "text": "Hana, this is a stand-up thread, not a Q&A. Please ask ChatGPT 🙏",
           "score": 3,
-          "explain_vi": "Đuổi khéo thực tập sinh sang hỏi ChatGPT vẫn là phũ. Hãy hẹn một thời gian khác để trả lời.",
-          "react": "Oof, Hana's face just went 404. She asked YOU, mate. Kinder way?",
-          "react_vi": "Úi, mặt Hana vừa hiện lỗi 404. Hana hỏi BẠN mà. Cách nào nhẹ nhàng hơn?",
-          "better": "Hi Hana! We're in stand-up now. Can we meet at 11:30?",
+          "explain_vi": "Gạt người mới đi trước cả kênh là mất điểm với team.",
+          "react": "Oof, Hana just reacted with 🥲. She asked YOU. Kinder way?",
+          "react_vi": "Úi, Hana vừa thả 🥲. Em ấy hỏi EM mà. Cách nào nhẹ nhàng hơn?",
+          "better": "Great questions, Hana! I'm busy until 11:30. Can we talk at lunch?",
           "retry": true
         }
       ]
     },
     {
-      "id": "teacher",
-      "npcLine": "Hana: \"Thank you! Five: what is a ticket? Six: who is Kevin?\" ...J-Hope looks at the clock. Minute fourteen.",
-      "npcLine_vi": "Hana: \"Cảm ơn ạ! Năm: ticket là gì? Sáu: Kevin là ai?\" ...J-Hope nhìn đồng hồ. Phút thứ mười bốn.",
-      "guide_vi": "Chưa muộn để kéo cuộc họp về đúng hướng: hẹn Hana một buổi riêng.",
+      "id": "wip",
+      "npcLine": "Hana: \"ok lunch!! last one i promise: what does WIP mean? Jimin wrote it and i'm scared to ask him\" Jimin is typing...",
+      "npcLine_vi": "Hana: \"ok trưa nhé!! câu cuối em hứa: WIP nghĩa là gì ạ? Jimin viết mà em ngại hỏi anh ấy\" Jimin đang gõ...",
+      "guide_vi": "Giải thích thuật ngữ cho người mới: ngắn, kèm một ví dụ gần gũi.",
       "choices": [
         {
-          "text": "Hana, these are great, but let's take them offline. Lunch at 11:30? I'll answer all of them.",
-          "score": 22,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Kịp thời chuyển sang bàn riêng, vẫn giữ lời hứa trả lời. Tốt!",
-          "next": "list"
-        },
-        {
-          "text": "Seven: nobody knows who Kevin is. Eight: why does everybody say his name like a ghost? Hana, you can add a nine and ten too!",
-          "score": 8,
-          "explain_vi": "Buồn cười, nhưng giờ stand-up đã thành talk show. 😄",
-          "react": "Now she has twelve questions. Mate, you made the list longer! Minute fifteen!",
-          "react_vi": "Giờ Hana có mười hai câu rồi. Bạn làm danh sách dài thêm kìa! Phút mười lăm rồi!",
-          "better": "These are great, but let's take them offline. Lunch at 11:30?",
-          "next": "list"
-        }
-      ]
-    },
-    {
-      "id": "list",
-      "npcLine": "Hana: \"Deal!\" She leaves, then comes back: \"Question eleven: what does WIP mean?\" Everyone looks at you.",
-      "npcLine_vi": "Hana: \"Chốt!\" Cô ấy đi ra, rồi quay lại: \"Câu mười một: WIP nghĩa là gì ạ?\" Mọi người nhìn bạn.",
-      "guide_vi": "Giải thích từ viết tắt thật ngắn, một câu, bằng ví dụ có sẵn trong phòng.",
-      "choices": [
-        {
-          "text": "WIP means \"work in progress\". It's not finished yet, like Jimin's design. And like your list.",
+          "text": "WIP means \"work in progress\". It's not finished yet, like Jimin's screen. And like my coffee.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Ngắn, đúng, có ví dụ, và một câu đùa nhẹ. Cả phòng cười.",
+          "rep": { "team": 1 },
+          "explain_vi": "Định nghĩa đúng, có ví dụ ngay trong thread, thêm chút hài hước.",
           "next": "end"
         },
         {
-          "text": "It's a secret. Ask me at lunch, and I will tell you. Maybe I will also explain what a ticket is, if you buy me a coffee.",
+          "text": "It's a secret 🤫 Ask me at lunch, and I'll tell you if you buy me a boba. Maybe I'll explain what a ticket is too, for a second boba.",
           "score": 10,
-          "explain_vi": "Câu trả lời chỉ mất 5 giây thôi mà. Hãy giải thích luôn.",
-          "react": "A secret, plus a coffee fee? Mate, you just invented consulting.",
-          "react_vi": "Bí mật, kèm phí một ly cà phê á? Bạn vừa phát minh ra nghề tư vấn đấy.",
-          "better": "WIP means \"work in progress\". It's not finished yet, like Jimin's design.",
+          "explain_vi": "Vui, nhưng câu hỏi chỉ cần một dòng để trả lời ngay.",
+          "react": "A secret with a boba fee? You just invented consulting 😂",
+          "react_vi": "Bí mật kèm phí một ly trà sữa? Em vừa phát minh ra nghề tư vấn đấy 😂",
+          "better": "WIP means \"work in progress\": it's not finished yet.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Hana writes it down. Then she writes \"WIP\" on her own name tag. J-Hope: \"Fourteen minutes. Still a stand-up. Barely. Good job!\" 🎉",
-      "npcLine_vi": "Hana ghi lại. Rồi cô ấy viết \"WIP\" lên bảng tên của chính mình. J-Hope: \"Mười bốn phút. Vẫn là stand-up. Suýt soát. Làm tốt lắm!\" 🎉",
-      "guide_vi": "Stand-up: nói việc sẽ làm (pick up), nói nhu cầu (focus time), và khi bị ngắt ngang thì hẹn thời gian khác.",
+      "npcLine": "Best async stand-up yet 🙌 Nobody talked over anybody, you got your focus time, and Hana learned a word. Jimin's reply: \"my screen is WIP, not my feelings\". Back after lunch!",
+      "npcLine_vi": "Buổi stand-up async hay nhất từ trước tới giờ 🙌 Không ai nói chen ai, em có focus time, và Hana học được một từ mới. Jimin trả lời: \"màn hình của mình WIP, chứ cảm xúc thì không\". Anh về sau bữa trưa nhé!",
       "end": true
     }
   ]

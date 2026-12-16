@@ -4,169 +4,112 @@
   "day": 32,
   "kind": "main",
   "type": "conversation",
-  "channel": "talk",
-  "title": "Stand-up: estimation day",
-  "title_vi": "Stand-up: ngày ước tính",
+  "channel": "slack",
+  "title": "Async stand-up from the airport: estimation day",
+  "title_vi": "Stand-up async từ sân bay: ngày ước tính",
   "npc": "jhope",
   "location": "meeting_room",
-  "vocab": [
-    "velocity",
-    "overcommit",
-    "spillover"
-  ],
+  "vocab": ["velocity", "overcommit", "spillover"],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "G'day! Estimation day, so today we all pretend we can see the future. 🔮 Yesterday, today, blockers. PM first, then the people who actually write code. Kidding! Mostly. Jungkook, put the coffee down, you're next.",
-      "npcLine_vi": "Chào cả nhà! Hôm nay là ngày ước tính, nên tất cả chúng ta sẽ giả vờ nhìn thấy tương lai. 🔮 Hôm qua, hôm nay, vướng mắc. PM trước, rồi tới những người thật sự viết code. Đùa thôi! Phần lớn là đùa. Jungkook, đặt ly cà phê xuống, cậu là người tiếp theo.",
-      "guide_vi": "Stand-up của PM: nêu kết quả cụ thể hôm qua, việc chính hôm nay (có giờ), và blocker nếu cần ai đó giúp. 💬 \"velocity\" = số điểm (story points) team hoàn thành trung bình mỗi sprint.",
+      "npcLine": "✈️ #web-standup: morning from the airport! Async stand-up today. Estimation day, so we all pretend we can see the future 🔮 Thread below. PM first, then the people who actually write code. Kidding! Mostly.",
+      "npcLine_vi": "✈️ #web-standup: chào buổi sáng từ sân bay! Hôm nay stand-up async nhé. Ngày ước tính, nên tất cả chúng ta giả vờ nhìn thấy tương lai 🔮 Thread ở dưới. PM trước, rồi tới những người thật sự viết code. Đùa thôi! Phần lớn là đùa.",
+      "guide_vi": "Velocity = số điểm team làm xong mỗi sprint. Trước buổi ước tính, PM cần velocity thật của sprint trước. Hãy nêu nó như một blocker và nhờ đúng người.",
       "choices": [
         {
-          "text": "Morning! Yesterday I finished the charter, and Bank signed it. Today I'm running the estimation session at ten, then the budget email. Blocker: I need last sprint's velocity from Jungkook.",
+          "text": "Yesterday: Bank signed the charter. Today: estimation at 10, budget email after lunch. Blocker: I need last sprint's velocity from Jungkook.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Kết quả cụ thể, lịch hôm nay có giờ, và blocker gọi đúng tên người có thể gỡ.",
+          "rep": { "team": 1 },
+          "explain_vi": "Đủ ba phần, và blocker được gắn với đúng người, đúng số liệu.",
           "next": "jungkook"
         },
         {
-          "text": "Charter's signed, which Copter calls 'a historic moment'. Today: estimates at ten and the budget email after lunch. Could someone share last sprint's velocity before ten? Jungkook, I'd love the number by nine if you can.",
+          "text": "The charter's signed, which Copter calls \"a historic moment\". Today: estimates at 10, budget email after. Could someone share last sprint's velocity?",
           "score": 22,
-          "explain_vi": "Ngắn, vui, có lời nhờ rõ ràng. Tốt.",
+          "explain_vi": "Tốt, nhưng \"someone\" thì không ai thấy mình phải trả lời. Gọi tên người cụ thể.",
           "next": "jungkook"
         },
         {
-          "text": "Yesterday, meetings. Today, meetings. Blockers: meetings.",
+          "text": "yesterday: meetings. today: meetings. blockers: meetings.",
           "score": 8,
-          "explain_vi": "Câu đùa quen thuộc của PM, nhưng team không biết bạn đang làm gì và cần gì.",
-          "react": "Meetings, meetings, meetings. Mate, that's a haiku, not an update.",
-          "react_vi": "Họp, họp, họp. Đó là thơ haiku, không phải cập nhật.",
-          "better": "Yesterday I finished the charter. Today I'm running the estimation session at ten. Blocker: I need last sprint's velocity.",
+          "explain_vi": "Vui, nhưng team không biết bạn cần gì cho buổi ước tính.",
+          "react": "That's a haiku, not an update 😂 What's actually on today?",
+          "react_vi": "Đó là thơ haiku, không phải cập nhật 😂 Hôm nay thật sự có gì?",
+          "better": "Today: estimation at 10. Blocker: I need last sprint's velocity from Jungkook.",
           "next": "jungkook"
         },
         {
           "text": "I estimate today will take about a day.",
           "score": 3,
-          "explain_vi": "Chính xác về mặt kỹ thuật, vô dụng về mặt stand-up. J-Hope cười, rồi chờ bạn nói lại. 😄",
-          "react": "Ha! Very accurate. My crystal ball says: try again, legend.",
-          "react_vi": "Ha! Chính xác ghê. Quả cầu pha lê của tôi bảo: thử lại đi, huyền thoại.",
-          "better": "Today I'm running the estimation session at ten, then the budget email.",
+          "explain_vi": "Câu đùa hay, nhưng không có chút thông tin nào.",
+          "react": "Very accurate 😂 My crystal ball wants details, though.",
+          "react_vi": "Chính xác ghê 😂 Nhưng quả cầu pha lê của anh muốn chi tiết cơ.",
+          "better": "Today: estimation at 10 and the budget email after lunch.",
           "retry": true
         }
       ]
     },
     {
       "id": "jungkook",
-      "npcLine": "Jungkook: \"Velocity was thirty-two points. But careful: eight of those were carry-over from the sprint before. Also, I committed us to forty this sprint. I don't know why. The coffee was strong. It was a double.\"",
-      "npcLine_vi": "Jungkook: \"Velocity là ba mươi hai điểm. Nhưng cẩn thận: tám điểm trong đó là phần dồn từ sprint trước. À, tôi đã cam kết bốn mươi điểm cho sprint này. Tôi không biết tại sao. Cà phê đậm quá. Ly gấp đôi.\"",
-      "guide_vi": "Overcommit = cam kết quá sức. Spillover = việc tràn sang sprint sau vì không làm kịp. Cam kết 40 khi velocity thật chỉ khoảng 24-32 là gần như chắc chắn bị tràn.",
+      "npcLine": "Jungkook replied: \"velocity was 32. but careful: 8 of those were carry-over from the sprint before. also i committed us to 40 this sprint. idk why. the coffee was a double ☕☕\"",
+      "npcLine_vi": "Jungkook trả lời: \"velocity là 32. nhưng cẩn thận: 8 điểm trong đó là phần dồn từ sprint trước. à mình cũng đã cam kết 40 điểm cho sprint này. không hiểu sao luôn. ly cà phê là ly gấp đôi ☕☕\"",
+      "guide_vi": "Overcommit = nhận nhiều việc hơn khả năng. Spillover = việc làm không kịp, tràn sang sprint sau. Tính velocity thật (trừ phần dồn), rồi so với cam kết.",
       "choices": [
         {
-          "text": "Thanks, that helps. Forty against a real velocity of about twenty-four sounds like overcommitting. Could we pull two stories out today, so nothing spills over?",
+          "text": "Thanks! Forty against a real velocity of about 24 sounds like overcommitting. Can we pull two stories out today, so nothing spills over?",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Tính lại velocity thật (bỏ phần dồn), gọi đúng tên vấn đề, và đề xuất hành động ngay hôm nay.",
+          "rep": { "team": 2 },
+          "explain_vi": "Tính đúng velocity thật (32 - 8), gọi tên vấn đề, và đề xuất hành động cụ thể. Dùng đúng cả \"overcommit\" và \"spill over\".",
           "next": "hana"
         },
         {
-          "text": "Strong coffee, strong ambition. Let's look at the forty after stand-up and see which stories can move without hurting the demo. I'll bring the board.",
+          "text": "Strong coffee, strong ambition 😄 Let's look at the forty after the estimation session and see which stories can move.",
           "score": 22,
-          "explain_vi": "Đáp lại câu đùa và hẹn xử lý sau stand-up. Đúng nhịp.",
+          "explain_vi": "Nhẹ nhàng và có kế hoạch. Nói rõ con số thật thì thuyết phục hơn.",
           "next": "hana"
         },
         {
-          "text": "Great, forty it is. More is better, and the team has been fast lately. If we fall behind, we can always work a bit later, and Mara will be happy to see so much planned.",
+          "text": "40 it is! More is better, the team has been fast lately, and if we fall behind, we can always work late 💪",
           "score": 8,
-          "explain_vi": "Hai tuần nữa, retro sẽ có chủ đề \"vì sao lại tràn sprint\". Lần nào cũng vậy.",
-          "react": "More is better? Mate, that's how I ate four banh mi last Friday.",
-          "react_vi": "Càng nhiều càng tốt? Đó là cách tôi ăn bốn ổ bánh mì hôm thứ Sáu.",
-          "better": "Forty against a velocity of about twenty-four sounds like overcommitting. Could we pull two stories out today?",
+          "explain_vi": "Cam kết quá sức thì sprint sau đầy spillover, và làm thêm giờ không phải kế hoạch.",
+          "react": "More is better? That's how I ate four banh mi last Friday 🥖",
+          "react_vi": "Càng nhiều càng tốt á? Đó là cách anh ăn bốn ổ bánh mì hôm thứ Sáu 🥖",
+          "better": "Forty against a real velocity of 24 is overcommitting. Can we pull two stories out?",
           "next": "hana"
         }
       ]
     },
     {
       "id": "hana",
-      "npcLine": "Hana: \"Yesterday I learned what velocity is. Today I'm confused about story points. Are they hours? Jungkook says 'kind of'. V says 'never'. Tomás says 'it depends'. I wrote all three down. In different colours.\"",
-      "npcLine_vi": "Hana: \"Hôm qua em đã học velocity là gì. Hôm nay em bối rối về story points. Có phải là giờ không ạ? Jungkook bảo 'kiểu kiểu vậy'. V bảo 'không bao giờ'. Tomás bảo 'tuỳ'. Em ghi cả ba lại rồi. Bằng ba màu khác nhau.\"",
-      "guide_vi": "Câu hỏi nhỏ không nên chiếm thời gian stand-up. Trả lời ngắn và hẹn giải thích kỹ sau. 💬 \"let's take it offline\" = để bàn riêng sau, không bàn ở đây.",
+      "npcLine": "Hana, in the thread: \"sorry, newbie q: is spillover the same as carry-over? and are story points hours?? Jungkook says kind of, V says never 😵\" Boarding in five minutes. Can you take this one?",
+      "npcLine_vi": "Hana, trong thread: \"xin lỗi, câu hỏi người mới ạ: spillover có giống carry-over không? và story point có phải là giờ không?? Jungkook bảo kiểu kiểu vậy, V bảo không bao giờ 😵\" Năm phút nữa anh lên máy bay. Em trả lời giúp anh nhé?",
+      "guide_vi": "Giải thích ngắn trong thread, rồi hẹn nói kỹ sau. Story points đo độ lớn và độ phức tạp, không phải số giờ.",
       "choices": [
         {
-          "text": "Great question, Hana. Story points measure size and complexity, not hours. Let's take it offline: fifteen minutes after lunch, with real tickets.",
+          "text": "Great question, Hana! Yes, spillover is unfinished work that moves to the next sprint. Points are size, not hours. Lunch chat?",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Trả lời một câu, rồi hẹn riêng. Stand-up không bị kéo dài, Hana không bị bỏ rơi.",
-          "next": "tomas"
-        },
-        {
-          "text": "V is right, but Jungkook isn't totally wrong. Shall we compare three old tickets this afternoon? It'll click faster than a definition. I'll bring real examples from Jungkook's board.",
-          "score": 22,
-          "explain_vi": "Học qua ví dụ thật luôn nhanh hơn định nghĩa. Tốt.",
-          "next": "tomas"
-        },
-        {
-          "text": "Just guess. Everyone else does.",
-          "score": 8,
-          "explain_vi": "Buồn cười vì đúng một phần, nhưng thực tập sinh sẽ tin thật.",
-          "react": "Hana's writing 'just guess' in a fourth colour. Careful, mate.",
-          "react_vi": "Hana đang ghi 'cứ đoán đi' bằng màu thứ tư rồi. Cẩn thận đấy.",
-          "better": "Story points measure size and complexity, not hours. Let's take it offline after lunch.",
-          "next": "tomas"
-        }
-      ]
-    },
-    {
-      "id": "tomas",
-      "npcLine": "Tomás rushes in, holding his laptop like a tray of hot pho. \"Sorry! Staging is returning 502s. I checked: the payments team deployed their branch over ours at 8:15. Nobody's fault. Everybody's problem. My test run is half done.\"",
-      "npcLine_vi": "Tomás lao vào, bưng laptop như bưng tô phở nóng. \"Xin lỗi! Staging đang trả về lỗi 502. Mình kiểm tra rồi: team payments đã deploy nhánh của họ đè lên nhánh của mình lúc 8:15. Không phải lỗi của ai. Nhưng là vấn đề của tất cả. Đợt test của mình mới chạy được một nửa.\"",
-      "guide_vi": "Tình huống thật: môi trường staging dùng chung bị team khác ghi đè. Không đổ lỗi, xác định ai bị chặn, chuyển đúng người xử lý. 💬 \"502\" = lỗi máy chủ trung gian (bad gateway); \"ping\" = nhắn nhanh cho ai đó.",
-      "choices": [
-        {
-          "text": "Thanks for flagging it, Tomás. Could you ping Daniel in the incident channel? I'll talk to the payments PM about a staging schedule. Two more minutes here.",
-          "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Bình tĩnh, chuyển kỹ thuật cho đúng người, và PM nhận phần việc của PM: thống nhất lịch dùng môi trường chung.",
+          "rep": { "team": 2 },
+          "explain_vi": "Trả lời đúng cả hai ý, ngắn gọn, và hẹn giải thích thêm. Người mới được tôn trọng.",
           "next": "end"
         },
         {
-          "text": "Okay, no blame. Is anyone else blocked by staging right now? If not, let's wrap up and sort it out together right after, with the payments team.",
-          "score": 22,
-          "explain_vi": "Hỏi tác động trước khi hành động. Giữ stand-up đúng mục đích.",
+          "text": "just guess 🤷 everyone does, and nobody checks the points later anyway, so it's really not important",
+          "score": 6,
+          "explain_vi": "Người mới sẽ tin câu này thật. Một câu giải thích ngắn tốt hơn nhiều.",
+          "react": "Hana just wrote \"just guess\" in her notebook 😬 Careful, she believes you.",
+          "react_vi": "Hana vừa ghi \"cứ đoán đi\" vào sổ rồi 😬 Cẩn thận, em ấy tin em đấy.",
+          "better": "Spillover is unfinished work that moves to the next sprint. Points measure size, not hours.",
           "next": "end"
-        },
-        {
-          "text": "Who deployed over us? I want a name. This is the second time this month, and someone should explain to the whole group how it happened.",
-          "score": 8,
-          "explain_vi": "Tìm người để trách không làm staging chạy lại. Hãy tập trung vào việc ai bị chặn và ai sửa.",
-          "react": "A name won't fix staging, mate. Daniel might, though.",
-          "react_vi": "Một cái tên không sửa được staging. Daniel thì có thể.",
-          "better": "Thanks for flagging it. Could you ping Daniel? I'll talk to the payments PM about a staging schedule.",
-          "next": "end"
-        },
-        {
-          "text": "Let's deploy our branch over theirs at nine. Revenge. Then they'll learn to check the schedule before they push anything.",
-          "score": 3,
-          "explain_vi": "Và thế là hai team cùng ghi đè nhau đến tối. Daniel sẽ không bao giờ tha thứ. ⚔️",
-          "react": "A revenge deploy? Daniel just felt a disturbance in the pipeline.",
-          "react_vi": "Deploy trả thù á? Daniel vừa cảm nhận được một luồng nhiễu trong pipeline.",
-          "better": "Could you ping Daniel? I'll talk to the payments PM about a staging schedule.",
-          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Daniel, from the corridor: \"Staging's back. Payments team says sorry and sent banh bo.\" Tomás: \"Then I forgive them.\" J-Hope: \"Seven minutes, one outage, free cake. Velocity: excellent.\"",
-      "npcLine_vi": "Daniel nói vọng từ hành lang: \"Staging chạy lại rồi. Team payments xin lỗi và gửi bánh bò.\" Tomás: \"Vậy thì mình tha thứ.\" J-Hope: \"Bảy phút, một sự cố, bánh miễn phí. Velocity: xuất sắc.\"",
+      "npcLine": "Boarding now ✈️ Velocity checked, two stories out, zero spillover planned, and Hana's notebook is correct. You ran this thread better than I run real stand-ups. Don't tell Jungkook. He'll want a thread for everything.",
+      "npcLine_vi": "Lên máy bay đây ✈️ Velocity đã kiểm tra, bớt hai story, không có spillover nào trong kế hoạch, và sổ của Hana ghi đúng. Em điều phối thread này còn tốt hơn anh chạy stand-up thật. Đừng nói với Jungkook. Cậu ấy sẽ đòi làm thread cho mọi thứ mất.",
       "end": true
     }
   ]

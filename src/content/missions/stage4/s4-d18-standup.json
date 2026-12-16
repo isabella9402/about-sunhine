@@ -4,119 +4,109 @@
   "day": 18,
   "kind": "main",
   "type": "conversation",
-  "channel": "talk",
-  "title": "Stand-up: the meeting moves up",
-  "title_vi": "Stand-up: cuộc họp bị dời sớm",
+  "channel": "slack",
+  "title": "Async stand-up: J-Hope is stuck in the rain",
+  "title_vi": "Stand-up async: J-Hope kẹt mưa",
   "npc": "jhope",
   "location": "meeting_room",
-  "vocab": [
-    "on-the-same-page",
-    "keep-posted"
-  ],
+  "vocab": ["on-the-same-page", "keep-posted"],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, team! 🌞 Big day: Mara's meeting at 10. She sent a diagram. With arrows. Lots of arrows. You first, then Linh and V. Yesterday, today, blockers. Go!",
-      "npcLine_vi": "Chào buổi sáng cả team! 🌞 Ngày quan trọng: cuộc họp với Mara lúc 10 giờ. Chị ấy đã gửi một sơ đồ. Có mũi tên. Rất nhiều mũi tên. Bạn trước, rồi Linh và V. Hôm qua, hôm nay, vướng mắc. Bắt đầu!",
-      "guide_vi": "Trước cuộc họp với khách, hãy giúp cả team thống nhất. \"On the same page\" = hiểu giống nhau, cùng quan điểm.",
+      "npcLine": "🌧️🛵 #web-standup: I'm on a Grab bike in the rain, so stand-up is in this thread today. Big one: Mara's meeting at 10. She sent a diagram. With arrows. So many arrows. Your update first, please!",
+      "npcLine_vi": "🌧️🛵 #web-standup: anh đang ngồi Grab giữa trời mưa, nên hôm nay stand-up trong thread này nhé. Việc lớn: họp với Mara lúc 10 giờ. Chị ấy gửi một sơ đồ. Có mũi tên. Rất nhiều mũi tên. Em cập nhật trước nhé!",
+      "guide_vi": "Trước một cuộc họp lớn với khách, cập nhật stand-up là lúc tốt để đề xuất phạm vi (scope) chung, để cả team cùng thống nhất.",
       "choices": [
         {
-          "text": "Yesterday I fixed the time zone bug and the pipeline is green. Today is Mara's meeting. Let's agree: our demo scope is one report, sales.",
+          "text": "Yesterday: fixed the time zone bug, and the pipeline is green. Today: Mara at 10. Proposal: our demo scope is one report, sales.",
           "score": 25,
-          "rep": {
-            "team": 1,
-            "boss": 1
-          },
-          "explain_vi": "Đủ ba phần và kéo cả team thống nhất phạm vi demo trước khi gặp khách. Rất có tầm.",
+          "rep": { "team": 2 },
+          "explain_vi": "Đủ hôm qua, hôm nay, và đề xuất phạm vi demo trước cuộc họp. Cả team được thống nhất từ sớm.",
           "next": "linh"
         },
         {
           "text": "Yesterday: pipeline green, scheduler working on staging. Today: Mara's meeting at 10. No blockers. I'll also try to finish the mobile layout before lunch.",
           "score": 22,
-          "explain_vi": "Rõ ràng, nhưng hứa thêm 'xong mobile trước bữa trưa' khi cuộc họp 10h còn chưa diễn ra thì hơi liều.",
+          "explain_vi": "Rõ ràng. Nhưng trước cuộc họp với khách, đề xuất phạm vi demo sẽ giúp team hơn.",
           "next": "linh"
         },
         {
-          "text": "Yesterday I fought with Docker. Docker won. Today I'll fight it again, and I think I need a new laptop.",
+          "text": "Yesterday I fought Docker. Docker won 🐳 Today: rematch.",
           "score": 6,
-          "explain_vi": "Vui đấy, nhưng team cần biết bạn đã làm gì và hôm nay làm gì.",
-          "react": "Ha! Docker's undefeated, mate. But what's the actual plan for today?",
-          "react_vi": "Ha! Docker bất bại mà. Nhưng hôm nay kế hoạch thật là gì?",
-          "better": "Yesterday I fixed the time zone bug. Today it's Mara's meeting. No blockers.",
+          "explain_vi": "Vui, nhưng không ai biết hôm nay bạn thực sự làm gì.",
+          "react": "Docker is undefeated 😂 But what's the actual plan for today?",
+          "react_vi": "Docker bất bại mà 😂 Nhưng hôm nay kế hoạch thật là gì?",
+          "better": "Yesterday: the pipeline is green. Today: Mara's meeting at 10. No blockers.",
           "retry": true
         }
       ]
     },
     {
       "id": "linh",
-      "npcLine": "Love it. Linh? ...Linh: \"Mara emailed me a dark mode mockup at midnight. She made it in PowerPoint.\" 😱 She's looking at you. Thoughts?",
-      "npcLine_vi": "Tuyệt. Linh? ...Linh: \"Mara gửi mình một mockup chế độ tối lúc nửa đêm. Chị ấy làm bằng PowerPoint.\" 😱 Cô ấy đang nhìn bạn. Ý kiến?",
-      "guide_vi": "Đừng vội làm theo yêu cầu mới trước cuộc họp. Mời đúng người cùng tham gia. 💬 \"heads-up\" = báo trước.",
+      "npcLine": "Linh just replied: \"Mara emailed me a dark mode mockup at midnight. She made it in PowerPoint 😱 what do we do?\" Thoughts? I'm holding my phone under a raincoat.",
+      "npcLine_vi": "Linh vừa trả lời: \"Mara gửi mình một mockup chế độ tối lúc nửa đêm. Chị ấy làm bằng PowerPoint 😱 giờ làm sao?\" Em nghĩ sao? Anh đang cầm điện thoại dưới áo mưa đây.",
+      "guide_vi": "Khách gửi ý tưởng bất ngờ trước buổi họp: đừng vội làm lại thiết kế, cũng đừng phớt lờ. Kéo đúng người vào họp để cùng trả lời.",
       "choices": [
         {
-          "text": "Let's not redesign anything before the meeting. Linh, can you join at 10? If dark mode comes up, we can answer together.",
+          "text": "Let's not redesign anything before 10. Linh, can you join the meeting? If dark mode comes up, we answer together.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Bình tĩnh, không vội đổi kế hoạch, và mời chuyên gia thiết kế tham gia. Linh thở phào.",
+          "rep": { "team": 1, "client": 1 },
+          "explain_vi": "Không hoảng, không làm gấp, và kéo Linh vào để trả lời khách một cách chuyên nghiệp.",
           "next": "moved"
         },
         {
-          "text": "Thanks for the heads-up, Linh. I'll mention it as an idea for the next sprint, and I'll thank Mara for the mockup too.",
+          "text": "Thanks for the heads-up, Linh! I'll mention it as an idea for the next sprint, and thank Mara for the mockup.",
           "score": 20,
-          "explain_vi": "Ghi nhận và đặt đúng chỗ (sprint sau). Ổn.",
+          "explain_vi": "Lịch sự với khách. Có Linh trong buổi họp thì còn tốt hơn.",
           "next": "moved"
         },
         {
-          "text": "PowerPoint? 😂 Let's just ignore it. Mara can't design, and Linh's mockups are much better anyway. She'll forget it.",
+          "text": "PowerPoint? 😂 Let's just ignore it. Mara can't design, and Linh's mockups are much better anyway. She'll forget it by Friday.",
           "score": 3,
-          "explain_vi": "Mara là khách hàng, và chị ấy sẽ hỏi về nó. Đừng phớt lờ.",
-          "react": "Mara's mockup has WordArt, mate. But she's the client, so we listen.",
-          "react_vi": "Bản mockup của Mara có cả WordArt đấy. Nhưng chị ấy là khách hàng, nên mình lắng nghe.",
-          "better": "Linh, could you join at 10? If dark mode comes up, we can answer together.",
+          "explain_vi": "Chê khách trên Slack công ty là rủi ro, và phớt lờ ý kiến khách thì không bao giờ ổn.",
+          "react": "It has WordArt, I know 😅 But she's the client. We listen first.",
+          "react_vi": "Có cả WordArt, anh biết 😅 Nhưng chị ấy là khách hàng. Mình lắng nghe trước đã.",
+          "better": "Let's not redesign anything before the meeting. Linh, can you join at 10?",
           "retry": true
         }
       ]
     },
     {
       "id": "moved",
-      "npcLine": "Hold on. 📱 Calendar update: Mara moved the meeting to 9:30. That's in eighteen minutes. And V still has an update: \"Kevin found a bug in the reports API. The mobile team uses that field.\" What do we do?",
-      "npcLine_vi": "Khoan. 📱 Lịch vừa cập nhật: Mara dời cuộc họp lên 9:30. Còn mười tám phút nữa. Và V vẫn chưa báo cáo: \"Kevin tìm ra một bug trong API báo cáo. Team mobile có dùng trường đó.\" Mình làm gì đây?",
-      "guide_vi": "Cuộc họp bị dời sớm: chốt nhanh, hẹn giờ xử lý việc còn lại, hứa cập nhật. \"Keep someone posted\" = cập nhật thông tin thường xuyên cho ai đó. 💬 \"wrap up\" = kết thúc.",
+      "npcLine": "📅 Calendar ping: Mara moved the meeting to 9:30. That's in eighteen minutes. And V just posted: \"Kevin found a bug in the reports API. The mobile team uses that field.\" I'm still on the bike. Can you wrap up the thread?",
+      "npcLine_vi": "📅 Lịch vừa báo: Mara dời cuộc họp lên 9:30. Còn mười tám phút nữa. Và V vừa đăng: \"Kevin tìm ra một bug trong API báo cáo. Team mobile có dùng trường đó.\" Anh vẫn đang trên xe. Em chốt thread giúp anh được không?",
+      "guide_vi": "Keep someone posted = cập nhật tình hình cho ai đó. On the same page = cùng hiểu, cùng thống nhất. Khi thiếu thời gian: chốt việc gấp, hẹn giờ cho việc còn lại.",
       "choices": [
         {
-          "text": "Let's wrap up now. V, can we check the API together at 11? I'll keep everyone posted in Slack.",
+          "text": "On it. Linh joins me at 9:30. V, let's check the API together at 11. I'll keep everyone posted here.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Kết thúc gọn, hẹn giờ cụ thể, và hứa cập nhật cho cả team.",
+          "rep": { "team": 2 },
+          "explain_vi": "Gọn: ai làm gì, lúc nào, và hứa cập nhật trong thread. Cả team cùng một trang.",
           "next": "end"
         },
         {
           "text": "V, is it a blocker for the demo? If not, let's look at it after the meeting, and I'll keep you posted.",
           "score": 22,
-          "explain_vi": "Hỏi đúng câu: có chặn demo không. Rồi sắp xếp hợp lý.",
+          "explain_vi": "Hỏi đúng câu: có chặn demo không. Còn thiếu phần chốt cho Linh.",
           "next": "end"
         },
         {
-          "text": "Mara can wait. I'll send her a 'brb' and a cute sticker. Clients love stickers.",
+          "text": "Mara can wait. I'll send her a \"brb\" and a cute cat sticker. Clients love stickers, and it buys us at least ten minutes.",
           "score": 3,
-          "explain_vi": "Gửi khách \"brb\" (quay lại ngay) kèm sticker để họ chờ, trong khi chính họ vừa dời họp lên sớm? 😬 Hãy kết thúc nhanh và chuẩn bị họp.",
-          "react": "Mara doesn't collect stickers. She collects delays. In a spreadsheet.",
-          "react_vi": "Mara không sưu tầm sticker. Chị ấy sưu tầm những lần trễ hẹn. Trong bảng tính.",
-          "better": "Let's wrap up now. V, can we check the API together at 11? I'll keep everyone posted.",
+          "explain_vi": "Bắt khách chờ bằng sticker không phải cách làm việc chuyên nghiệp.",
+          "react": "Mara doesn't collect stickers. She collects delays. In a spreadsheet 📊",
+          "react_vi": "Mara không sưu tầm sticker. Chị ấy sưu tầm những lần trễ hẹn. Trong bảng tính 📊",
+          "better": "Let's wrap up. V, can we check the API at 11? I'll keep everyone posted.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Linh joins at 9:30, V and our owner take the API at 11, and we're all on the same page. Literally: Mara printed it. 🖨️ Hope is my strategy. Calendar notifications are my enemy.",
-      "npcLine_vi": "Linh tham gia lúc 9:30, V và người phụ trách xử lý API lúc 11 giờ, và cả team cùng một trang. Theo nghĩa đen: Mara đã in nó ra. 🖨️ Hy vọng là chiến lược của anh. Thông báo lịch là kẻ thù của anh.",
+      "npcLine": "Legend 🙌 Linh at 9:30, V at 11, and we're all on the same page. Literally: Mara printed the diagram. I'm ten minutes away and very wet. Save me a seat near the air con. Actually, far from it.",
+      "npcLine_vi": "Huyền thoại 🙌 Linh lúc 9:30, V lúc 11 giờ, và cả team cùng một trang. Theo nghĩa đen luôn: Mara in sơ đồ ra rồi. Anh còn mười phút nữa và ướt sũng. Giữ cho anh một ghế gần máy lạnh nhé. À thôi, xa máy lạnh.",
       "end": true
     }
   ]

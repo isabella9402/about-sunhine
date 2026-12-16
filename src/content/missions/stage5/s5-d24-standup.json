@@ -4,122 +4,115 @@
   "day": 24,
   "kind": "main",
   "type": "conversation",
-  "title": "Stand-up: tech-debt day",
-  "title_vi": "Stand-up: ngày của nợ kỹ thuật",
+  "channel": "slack",
+  "title": "Async stand-up on tech-debt day",
+  "title_vi": "Stand-up async vào ngày nợ kỹ thuật",
   "npc": "jhope",
   "location": "meeting_room",
-  "vocab": [
-    "heads-down",
-    "touch-base",
-    "sidetrack"
-  ],
+  "vocab": ["heads-down", "touch-base", "sidetrack"],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Morning, legends! 🌞 After Monday's outage, Bank read an article about technical debt. Copter says he thinks it's a bank loan. You're explaining it to him at two. Your update?",
-      "npcLine_vi": "Chào buổi sáng các huyền thoại! 🌞 Sau sự cố hôm thứ Hai, Bank đọc một bài báo về nợ kỹ thuật. Copter nói anh ấy nghĩ đó là một khoản vay ngân hàng. Hai giờ chiều nay bạn sẽ giải thích cho anh ấy. Cập nhật của bạn?",
-      "guide_vi": "💬 \"Heads-down\" = cắm cúi tập trung làm việc, không muốn bị làm phiền. Báo trước khung giờ bạn sẽ heads-down để team biết.",
+      "npcLine": "👇 #web-standup: async today, half the team is heads-down on postmortem follow-ups. Thread below. Reminder: you're explaining tech debt to Bank at 2. Copter says Bank thinks it's a bank loan 🏦",
+      "npcLine_vi": "👇 #web-standup: hôm nay làm async, nửa team đang tập trung xử lý việc sau postmortem. Thread ở dưới. Nhắc em: 2 giờ chiều em giải thích nợ kỹ thuật cho anh Bank. Copter bảo anh Bank tưởng đó là khoản vay ngân hàng 🏦",
+      "guide_vi": "Heads-down = tập trung cao độ, không muốn bị làm phiền. Viết cập nhật async: nói rõ khi nào bạn \"heads-down\" để mọi người biết lúc nào không nên nhắn.",
       "choices": [
         {
-          "text": "Morning! The postmortem is published. Today I'm heads-down until lunch, preparing numbers for Bank: how many bugs come from the export module, and what they cost.",
+          "text": "Yesterday: published the postmortem. Today: heads-down until lunch on numbers for Bank: bugs from the export module, and what they cost.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Cập nhật rõ, nói khung giờ tập trung và mục tiêu cụ thể. Bank thích số, và bạn biết điều đó.",
+          "rep": { "team": 1, "boss": 1 },
+          "explain_vi": "Rõ việc hôm qua, hôm nay, và báo trước bạn sẽ tập trung đến trưa. Có cả kế hoạch số liệu cho anh Bank.",
           "next": "jungkook"
         },
         {
-          "text": "Postmortem done. Today: slides for Bank. If anyone has bug data on the export module, please send it my way. Thanks in advance, team!",
+          "text": "Postmortem done. Today: slides for Bank. If anyone has bug data on the export module, please send it my way 🙏",
           "score": 20,
-          "explain_vi": "Ngắn gọn và chủ động xin dữ liệu. Tốt.",
+          "explain_vi": "Ổn, có nhờ giúp cụ thể. Nói rõ khung giờ tập trung thì tốt hơn.",
           "next": "jungkook"
         },
         {
-          "text": "Today I'm explaining debt to a CEO who thinks it's a bank loan. My plan: big font, small words, and lots of praying. It's a long afternoon ahead.",
+          "text": "today i'm explaining debt to a CEO who thinks it's a bank loan. plan: big font, small words, and lots of praying 🙏",
           "score": 4,
-          "explain_vi": "Đúng sự thật và buồn cười, nhưng đó không phải là bản cập nhật. Và Copter đang đứng ở cửa. 👀",
-          "react": "Ha! Copter is standing at the door, mate. And that wasn't an update.",
-          "react_vi": "Haha! Copter đang đứng ở cửa đấy. Mà đó cũng không phải bản cập nhật.",
+          "explain_vi": "Vui, nhưng không phải cập nhật. Và Copter đọc được kênh này đấy.",
+          "react": "Copter can read this channel 👀 And that's a prayer, not an update.",
+          "react_vi": "Copter đọc được kênh này đấy 👀 Mà đó là lời cầu nguyện, đâu phải cập nhật.",
+          "better": "Yesterday: published the postmortem. Today: heads-down on numbers for Bank.",
           "retry": true
         }
       ]
     },
     {
       "id": "jungkook",
-      "npcLine": "Nice. Jungkook, coffee #2, raises a hand: 'Since we're talking tech debt... should we rewrite the whole backend in Rust? 🦀 I watched a talk last night.' Linh groans. Jimin opens a new tab called 'Rust jobs'.",
-      "npcLine_vi": "Hay. Jungkook, ly cà phê thứ 2, giơ tay: \"Nhân tiện nói về nợ kỹ thuật... mình có nên viết lại toàn bộ backend bằng Rust không? 🦀 Tối qua mình xem một bài nói.\" Linh rên lên. Jimin mở một tab mới tên là \"việc làm Rust\".",
-      "guide_vi": "💬 \"Sidetrack\" = làm lạc hướng cuộc họp. 💬 \"Touch base\" = trao đổi nhanh. Ghi nhận ý tưởng, rồi hẹn bàn riêng để stand-up không bị kéo dài.",
+      "npcLine": "Jungkook, in the thread: \"since we're talking tech debt... should we rewrite the backend in Rust? 🦀 i watched a talk last night\" Fourteen replies already. Jimin posted a crab GIF.",
+      "npcLine_vi": "Jungkook, trong thread: \"nhân tiện nói nợ kỹ thuật... mình viết lại backend bằng Rust nhé? 🦀 tối qua mình xem một bài nói\" Đã có mười bốn trả lời. Jimin đăng cả ảnh động con cua.",
+      "guide_vi": "Sidetrack = làm lạc đề. Touch base = trao đổi nhanh. Ý tưởng lớn không thuộc về thread stand-up: ghi nhận, rồi hẹn giờ nói riêng.",
       "choices": [
         {
-          "text": "Big question, and I don't want to sidetrack stand-up. Jungkook, can we talk after lunch? Bring the talk. Today I'm focused on one module.",
+          "text": "Big question, and I don't want to sidetrack the stand-up. Jungkook, let's touch base after lunch? Bring the talk 🦀",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Tôn trọng ý tưởng, giữ stand-up gọn, hẹn giờ cụ thể và nói rõ phạm vi hôm nay. Jungkook gật đầu, hơi tiếc.",
+          "rep": { "team": 2 },
+          "explain_vi": "Tôn trọng ý tưởng, giữ thread gọn, và hẹn giờ cụ thể. Dùng đúng cả \"sidetrack\" lẫn \"touch base\".",
           "next": "copter"
         },
         {
-          "text": "No. Next person, please. We don't have time for new languages right now, and the backend works fine as it is. Rust is just a trend.",
+          "text": "No. Rust is just a trend, and the backend works fine as it is. Next update, please, we don't have time for new languages.",
           "score": 8,
-          "explain_vi": "Hiệu quả nhưng cộc. Jungkook sẽ ngừng chia sẻ ý tưởng, kể cả ý tưởng hay.",
-          "react": "Efficient. Jungkook just closed his laptop very quietly. Not great, mate.",
-          "react_vi": "Gọn ghẽ. Jungkook vừa gập laptop rất nhẹ nhàng. Không ổn lắm đâu.",
-          "better": "Big question, and I don't want to sidetrack stand-up. Can we touch base after lunch?",
+          "explain_vi": "Gạt ý tưởng của đồng đội trước cả kênh. Hiệu quả, nhưng làm mất tinh thần.",
+          "react": "Efficient 😬 Jungkook just set his status to 🦀💔. Maybe give him a time slot?",
+          "react_vi": "Gọn ghẽ 😬 Jungkook vừa đổi trạng thái thành 🦀💔. Hay cho cậu ấy một khung giờ?",
+          "better": "Big question! Let's touch base after lunch, so we don't sidetrack the stand-up.",
           "next": "copter"
         },
         {
-          "text": "Ooh, Rust! Let's vote now. Hands up? Everyone who wants to rewrite the backend, please keep your hand up until I count.",
+          "text": "ooh, let's vote! 🦀 react with a crab if you want a rewrite",
           "score": 3,
-          "explain_vi": "Bỏ phiếu viết lại cả backend trong stand-up mười lăm phút. J-Hope thở dài bằng giọng Úc. 🦘",
-          "react": "A rewrite vote in a fifteen-minute stand-up? My Aussie sigh is loading.",
-          "react_vi": "Bỏ phiếu viết lại backend trong stand-up mười lăm phút? Tiếng thở dài kiểu Úc của mình đang tải.",
+          "explain_vi": "Bỏ phiếu viết lại cả backend trong thread stand-up chính là để nó bị lạc đề hoàn toàn.",
+          "react": "A rewrite vote in the stand-up thread? Twenty-three crabs already. Please no 😭",
+          "react_vi": "Bỏ phiếu viết lại trong thread stand-up? Đã có hai mươi ba con cua rồi. Thôi xin em 😭",
+          "better": "Let's not sidetrack the stand-up. Jungkook, can we touch base after lunch?",
           "retry": true
         }
       ]
     },
     {
       "id": "copter",
-      "npcLine": "Interruption! 🚪 Copter appears at the door: 'Sorry. P'Bank moved your meeting from two to eleven. He has a flight. Also, he wants numbers. I can't lie: he's sharpening a pencil.' It's 9:20.",
-      "npcLine_vi": "Có người chen ngang! 🚪 Copter xuất hiện ở cửa: \"Xin lỗi. Anh Bank dời buổi họp của bạn từ hai giờ lên mười một giờ. Anh ấy có chuyến bay. Ngoài ra, anh ấy muốn số liệu. Tôi không biết nói dối: anh ấy đang gọt bút chì.\" Bây giờ là 9 giờ 20.",
-      "guide_vi": "Họp bị dời sớm lên là chuyện thường gặp. Cảm ơn người báo tin, sắp xếp lại kế hoạch, và nhờ đúng người hỗ trợ cụ thể.",
+      "npcLine": "Whoa, Copter just posted here. He never posts here. \"Sorry. P'Bank moved your meeting from 2 to 11. He has a flight. He wants numbers. I can't lie: he is sharpening a pencil.\" It's 9:20 👀",
+      "npcLine_vi": "Ơ, Copter vừa đăng ở đây. Copter chưa bao giờ đăng ở đây. \"Xin lỗi. Anh Bank dời buổi họp của bạn từ 2 giờ lên 11 giờ. Anh ấy có chuyến bay. Anh ấy muốn số liệu. Tôi không nói dối được: anh ấy đang gọt bút chì.\" Giờ là 9 giờ 20 👀",
+      "guide_vi": "Lịch bị dời sớm: nhận lời, rồi nhờ đúng người lấy đúng thứ quan trọng nhất trước giờ họp.",
       "choices": [
         {
-          "text": "Thanks for the heads-up, Copter. Eleven works. V, could you send me the export module bug tags by ten? That's the number Bank will ask about.",
+          "text": "Thanks for the heads-up, Copter! 11 works. V, could you send me the export module bug tags by 10? That's the number Bank will ask about.",
           "score": 25,
-          "rep": {
-            "boss": 1,
-            "team": 1
-          },
-          "explain_vi": "Bình tĩnh nhận lịch mới, nhờ đúng người đúng việc với hạn cụ thể. V đã mở Jira trước khi bạn nói xong.",
+          "rep": { "boss": 2 },
+          "explain_vi": "Nhận lời nhanh, rồi nhờ V đúng số liệu cần cho anh Bank, có hạn chót rõ ràng.",
           "next": "end"
         },
         {
-          "text": "Eleven? Can he do two like we planned? I've already prepared everything for two, and I need the morning to finish the slides.",
+          "text": "11? Can he do 2 like we planned? I've prepared everything for 2, and I really need the whole morning to finish my slides.",
           "score": 8,
-          "explain_vi": "Bank có chuyến bay. Thay vì xin đổi lại, hãy sắp xếp lại việc của mình.",
-          "react": "Mate, the man has a flight. Planes don't wait for slides.",
-          "react_vi": "Ông ấy có chuyến bay mà. Máy bay đâu có chờ slide.",
-          "better": "Thanks, Copter. Eleven works. V, could you send me the export module bug tags by ten?",
+          "explain_vi": "CEO có chuyến bay, không dời được. Tập trung vào thứ quan trọng nhất trong thời gian còn lại.",
+          "react": "The man has a flight ✈️ Planes don't wait for slides.",
+          "react_vi": "Anh ấy có chuyến bay mà ✈️ Máy bay đâu có chờ slide.",
+          "better": "11 works. V, could you send me the bug numbers by 10?",
           "next": "end"
         },
         {
-          "text": "Tell him I'm sick. I'm not ready, and I'd rather have a proper meeting tomorrow than a bad one today. I think I have a headache anyway. Please don't tell Bank I said this.",
+          "text": "Copter, could you tell him I'm sick? 🤒",
           "score": 1,
-          "explain_vi": "Copter không biết nói dối. Copter sẽ nói: \"Bạn ấy bảo tôi nói là bạn ấy ốm.\" 🤒",
-          "react": "You just asked the one person who can't lie to lie for you. Have another go.",
-          "react_vi": "Bạn vừa nhờ đúng người không biết nói dối đi nói dối giùm đấy. Thử lại đi.",
+          "explain_vi": "Nhờ người không biết nói dối đi nói dối giùm, lại còn trên kênh chung.",
+          "react": "You just asked the one person who can't lie to lie for you 😅 In a public channel.",
+          "react_vi": "Em vừa nhờ đúng người không biết nói dối đi nói dối giùm 😅 Trên kênh chung luôn.",
+          "better": "Thanks, Copter! 11 works. I'll bring the numbers.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Stand-up over! 🏆 V sends the data at 9:41 with a note: 'Kevin is in there. Many Kevins.' Jungkook books 'Rust?' for 1 p.m. with a crab emoji. And Bank's pencil is now, according to Copter, 'very sharp'. Good luck, mate!",
-      "npcLine_vi": "Hết stand-up! 🏆 V gửi dữ liệu lúc 9 giờ 41 kèm ghi chú: \"Kevin có trong này. Rất nhiều Kevin.\" Jungkook đặt lịch \"Rust?\" lúc 1 giờ chiều kèm emoji con cua. Và theo Copter, cây bút chì của Bank giờ \"rất nhọn\". Chúc may mắn nhé!",
+      "npcLine": "Nice 🙌 V sent the data at 9:41 with a note: \"Kevin is in there. Many Kevins.\" Jungkook booked \"Rust?\" at 1 p.m., with a crab emoji. Good luck with Bank. Copter says the pencil is now \"very sharp\" ✏️",
+      "npcLine_vi": "Tốt lắm 🙌 V gửi dữ liệu lúc 9 giờ 41 kèm ghi chú: \"Kevin có trong này. Rất nhiều Kevin.\" Jungkook đặt lịch \"Rust?\" lúc 1 giờ chiều, kèm emoji con cua. Chúc em may mắn với anh Bank. Copter bảo cây bút chì giờ \"rất nhọn\" rồi ✏️",
       "end": true
     }
   ]

@@ -4,154 +4,112 @@
   "day": 14,
   "kind": "main",
   "type": "conversation",
-  "title": "Release day stand-up: a tighter window than planned",
-  "title_vi": "Stand-up ngày release: khung giờ hẹp hơn dự kiến",
+  "channel": "slack",
+  "title": "Release day: stand-up in a Slack thread",
+  "title_vi": "Ngày release: stand-up trong một thread Slack",
   "npc": "jhope",
   "location": "meeting_room",
-  "vocab": [
-    "code-freeze",
-    "on-hold",
-    "release-candidate"
-  ],
+  "vocab": ["code-freeze", "on-hold", "release-candidate"],
   "xp": 25,
   "start": "start",
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Release day! v3.0 goes out at 4 p.m. Code freeze at noon. Quick round. And nobody say \"just one more small change\". Last time someone said that, we released at midnight.",
-      "npcLine_vi": "Ngày release! v3.0 phát hành lúc 4 giờ chiều. Code freeze lúc 12 giờ trưa. Một vòng nhanh. Và không ai được nói \"chỉ thêm một thay đổi nhỏ nữa thôi\". Lần trước có người nói câu đó, chúng ta release lúc nửa đêm.",
-      "guide_vi": "Code freeze = ngừng đưa code mới vào. On hold = tạm hoãn. Ngày release: chỉ sửa bug cần thiết, mọi tính năng mới tạm hoãn.",
+      "npcLine": "🚀 #web-standup: release day, so no meeting room. Everyone is heads-down. Updates in this thread before 9:30, please. Code freeze at noon, v3.0 at 4 p.m. And nobody type \"just one more small change\" 🙏",
+      "npcLine_vi": "🚀 #web-standup: ngày release, nên không họp ở phòng. Ai cũng đang tập trung làm. Mọi người viết cập nhật vào thread này trước 9 rưỡi nhé. Code freeze lúc 12 giờ, v3.0 phát hành lúc 4 giờ chiều. Và cấm ai gõ \"chỉ thêm một thay đổi nhỏ nữa thôi\" 🙏",
+      "guide_vi": "Code freeze = ngừng đưa code mới vào. On hold = tạm hoãn. Ngày release: chỉ sửa bug cần thiết, mọi tính năng mới tạm hoãn. Cập nhật async vẫn đủ ba phần: hôm qua, hôm nay, vướng mắc.",
       "choices": [
         {
-          "text": "My last PR is in: the bigger logo. Today I'll put the Excel export on hold and help with testing. No blockers.",
+          "text": "Yesterday: merged the bigger logo. Today: the Excel export goes on hold, and I'll help test the release. No blockers.",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
+          "rep": { "team": 2 },
           "explain_vi": "Xong việc trước giờ freeze, chủ động tạm hoãn tính năng mới, và đề nghị giúp test. Đúng tinh thần ngày release.",
-          "next": "interrupt"
+          "next": "daniel"
         },
         {
-          "text": "I have one small bug left. I'll fix it before the code freeze, then help with testing.",
+          "text": "One small bug left on my side. I'll fix it before the code freeze, then help with testing. No blockers.",
           "score": 22,
-          "explain_vi": "Rõ ràng, có mốc thời gian trước giờ freeze.",
-          "next": "interrupt"
+          "explain_vi": "Rõ ràng, có mốc thời gian là code freeze.",
+          "next": "daniel"
         },
         {
-          "text": "I'm starting the Excel export today! It's a big feature, so I want to get a lot done early, and maybe we can include it in the release.",
-          "score": 8,
-          "explain_vi": "Tính năng mới vào đúng ngày release? Đó chính là \"one more small change\".",
-          "react": "Brave! Like surfing in a storm. I'll go and get my towel.",
-          "react_vi": "Gan đấy! Như lướt sóng giữa bão. Để tôi đi lấy khăn.",
-          "better": "Today I'll put the Excel export on hold and help with testing.",
-          "next": "excel"
-        }
-      ]
-    },
-    {
-      "id": "excel",
-      "npcLine": "Excel? Today? Mate. I love the energy. I don't love the timing. New features go on hold until tomorrow. Today we test, we fix, we pray.",
-      "npcLine_vi": "Excel? Hôm nay? Bạn ơi. Tôi thích năng lượng của bạn. Tôi không thích thời điểm. Tính năng mới tạm hoãn đến mai. Hôm nay chúng ta test, sửa lỗi, và cầu nguyện.",
-      "choices": [
-        {
-          "text": "Got it. I'll put Excel on hold and help with testing instead.",
-          "score": 22,
-          "explain_vi": "Điều chỉnh ngay theo ưu tiên của team.",
-          "next": "interrupt"
-        },
-        {
-          "text": "But it's only a small change. I already know how to do it.",
-          "score": 2,
-          "explain_vi": "J-Hope vừa cấm đúng câu này cách đây ba mươi giây. 😅",
-          "react": "I can already hear Daniel updating his CV. Try again, legend.",
-          "react_vi": "Tôi nghe thấy Daniel đang cập nhật CV rồi. Nói lại đi.",
-          "better": "Got it. I'll put Excel on hold and help with testing instead.",
+          "text": "Starting the Excel export today!! 🚀 It's a big feature, but if I'm fast, maybe we can still squeeze it into the release this afternoon?",
+          "score": 4,
+          "explain_vi": "Bắt đầu tính năng lớn vào đúng ngày release, trước giờ code freeze, là công thức cho một đêm release lúc nửa đêm.",
+          "react": "Love the energy. On release day, though? That's surfing in a storm 🌊 Put Excel on hold?",
+          "react_vi": "Thích năng lượng này. Nhưng vào ngày release á? Như lướt sóng giữa bão 🌊 Tạm hoãn Excel nhé em?",
+          "better": "Today: the Excel export goes on hold, and I'll help with testing.",
           "retry": true
         }
       ]
     },
     {
-      "id": "interrupt",
-      "npcLine": "Daniel opens the door: \"Heads-up. Our hosting provider has maintenance from 4:30 to 6:00. If the release isn't done by 4:30, we wait until tomorrow. No second chance today.\" He closes the door.",
-      "npcLine_vi": "Daniel mở cửa: \"Báo trước. Nhà cung cấp hosting bảo trì từ 4:30 đến 6:00. Nếu release chưa xong trước 4:30, chúng ta phải chờ đến mai. Hôm nay không có cơ hội thứ hai.\" Anh ấy đóng cửa.",
-      "guide_vi": "Bất ngờ: khung giờ release hẹp lại, không còn chỗ cho trễ. Đề xuất cách giảm rủi ro: test sớm hơn, có phương án dự phòng. 💬 \"release candidate\" = bản build ứng viên, sẽ được phát hành nếu qua test.",
+      "id": "daniel",
+      "npcLine": "Daniel just replied in the thread: \"Heads-up: our hosting provider has maintenance from 4:30 to 6:00. If the release isn't done by 4:30, it waits until tomorrow.\" 😬 Ideas?",
+      "npcLine_vi": "Daniel vừa trả lời trong thread: \"Báo trước: nhà cung cấp hosting bảo trì từ 4:30 đến 6:00. Nếu release chưa xong trước 4:30 thì phải chờ đến mai.\" 😬 Em có ý gì không?",
+      "guide_vi": "Release candidate = bản build ứng viên, sẽ được phát hành nếu qua hết test. Khi khung giờ hẹp lại, hãy đề xuất làm sớm hơn, hoặc chốt phương án dự phòng.",
       "choices": [
         {
           "text": "Then we have no buffer. Can we build the release candidate right after the freeze, so testing starts at 12:30, not 2?",
           "score": 25,
-          "rep": {
-            "team": 2
-          },
-          "explain_vi": "Thấy ngay rủi ro (mất thời gian dự phòng) và đề xuất cách lấy lại thời gian. Tư duy của người làm release.",
-          "next": "plan"
+          "rep": { "team": 2 },
+          "explain_vi": "Thấy ngay vấn đề (hết thời gian dự phòng) và đưa ra giải pháp cụ thể có giờ giấc.",
+          "next": "jungkook"
         },
         {
-          "text": "Should we decide now what happens if we miss 4:30? Maybe release tomorrow morning instead?",
+          "text": "Could we agree on a plan B now? If we miss 4:30, we release tomorrow at 9.",
           "score": 22,
-          "explain_vi": "Chuẩn bị phương án dự phòng trước khi cần. Rất chín chắn.",
-          "next": "backup"
+          "explain_vi": "Chốt phương án B sớm là tư duy tốt. Tốt hơn nữa nếu kèm cách để không lỡ 4:30.",
+          "next": "jungkook"
         },
         {
-          "text": "Relax, Daniel. We work best under pressure. Deadlines are basically our cardio, and we never skip leg day.",
+          "text": "relax Daniel 😎 we work best under pressure. deadlines are basically our cardio, and we never skip leg day",
           "score": 3,
-          "explain_vi": "\"Deadline là bài tập cardio\" nghe vui, nhưng không có kế hoạch nào. J-Hope nhắc lại: lần trước release lúc nửa đêm. Đừng chủ quan.",
-          "react": "Our last cardio session ended at midnight with cold pizza.",
-          "react_vi": "Buổi cardio lần trước kết thúc lúc nửa đêm với pizza nguội.",
-          "better": "Then we have no buffer. Can we build the release candidate right after the freeze?",
+          "explain_vi": "Đùa với DevOps vào ngày release khi họ vừa báo rủi ro là mất điểm ngay.",
+          "react": "Our last \"cardio session\" ended at midnight with cold pizza 🍕",
+          "react_vi": "\"Buổi cardio\" lần trước kết thúc lúc nửa đêm với pizza nguội đấy 🍕",
+          "better": "Can we build the release candidate right after the freeze, so testing starts earlier?",
           "retry": true
         }
       ]
     },
     {
-      "id": "backup",
-      "npcLine": "Good thinking. Plan B: if we miss 4:30, we release tomorrow at 9. But Mara's board is Friday, so let's not miss it. Let's start testing earlier.",
-      "npcLine_vi": "Nghĩ hay đấy. Phương án B: nếu lỡ 4:30, chúng ta release lúc 9 giờ sáng mai. Nhưng hội đồng của Mara họp thứ Sáu, nên đừng lỡ. Hãy test sớm hơn.",
+      "id": "jungkook",
+      "npcLine": "11:52. Jungkook: \"can i merge one tiny PR before the freeze? it's just a small change 🥺\" Eight minutes left. You know that code best. What do you reply?",
+      "npcLine_vi": "11:52. Jungkook: \"mình merge một PR bé xíu trước giờ freeze được không? chỉ là thay đổi nhỏ thôi 🥺\" Còn tám phút. Em rành phần code đó nhất. Em trả lời sao?",
+      "guide_vi": "Trước code freeze: chỉ nhận bản sửa lỗi cần cho bản release. Hỏi rõ thay đổi là gì, rồi quyết định. Thứ gì mới thì để \"on hold\".",
       "choices": [
         {
-          "text": "Agreed. Let's build the release candidate right after the freeze and start testing at 12:30.",
-          "score": 22,
-          "explain_vi": "Có phương án B, giờ là cách để không cần dùng nó.",
-          "next": "plan"
-        },
-        {
-          "text": "Okay, we'll see what happens. Maybe nothing will go wrong, and we can decide again at three o'clock.",
-          "score": 8,
-          "explain_vi": "\"Để xem\" không phải kế hoạch. Đề xuất bắt đầu test sớm hơn.",
-          "react": "'We'll see' is how I planned my last holiday. I ended up at the airport in pyjamas.",
-          "react_vi": "'Để xem' là cách tôi lên kế hoạch kỳ nghỉ trước. Cuối cùng tôi đứng ở sân bay trong bộ đồ ngủ.",
-          "better": "Agreed. Let's build the release candidate right after the freeze and test at 12:30.",
-          "next": "plan"
-        }
-      ]
-    },
-    {
-      "id": "plan",
-      "npcLine": "Righto. Release candidate at 12:15, Tomás tests from 12:30, go/no-go at 3:00. Anything else before we break?",
-      "npcLine_vi": "Được rồi. Bản release candidate lúc 12:15, Tomás test từ 12:30, họp go/no-go lúc 3:00. Còn gì nữa trước khi giải tán không?",
-      "guide_vi": "Chốt một quy tắc rõ ràng cho cả team giúp tránh những thay đổi \"nhỏ\" lén lọt vào sau giờ freeze.",
-      "choices": [
-        {
-          "text": "Just one: after noon, every fix goes through you first. I'll post that in #release so nobody forgets.",
+          "text": "If it's a bug fix for v3.0, yes, merge before 12. If it's something new, let's put it on hold until tomorrow.",
           "score": 25,
-          "rep": {
-            "team": 1
-          },
-          "explain_vi": "Một quy tắc rõ ràng, và tự nhận việc thông báo. J-Hope không phải làm gì thêm.",
+          "rep": { "team": 1 },
+          "explain_vi": "Một quy tắc rõ ràng, công bằng, và dùng đúng \"on hold\". Jungkook tự biết phải làm gì.",
           "next": "end"
         },
         {
-          "text": "No, all good. Let's go! I'll stay online during the release in case anyone needs me. Good luck, team.",
-          "score": 20,
-          "explain_vi": "Ổn. Có thể đề xuất thêm quy tắc cho thay đổi sau giờ freeze.",
+          "text": "sure, go for it! small changes never break anything 🤞 and if it does, we can always fix it in the evening after the release",
+          "score": 8,
+          "explain_vi": "\"Thay đổi nhỏ\" sát giờ freeze chính là lý do lần trước release lúc nửa đêm.",
+          "react": "\"Small changes never break anything\" 😅 That sentence is how we released at midnight last time.",
+          "react_vi": "\"Thay đổi nhỏ không bao giờ làm hỏng gì\" 😅 Câu đó chính là lý do lần trước mình release lúc nửa đêm.",
+          "better": "What's in it? If it's a bug fix for v3.0, merge before 12. If not, let's put it on hold.",
           "next": "end"
+        },
+        {
+          "text": "no. nothing. ever. 🙅",
+          "score": 4,
+          "explain_vi": "Quá cứng nhắc. Có thể đó là bản sửa lỗi quan trọng, nên hỏi trước đã.",
+          "react": "A bit harsh! Jungkook just set his status to 🥲. Maybe ask what's in the PR first?",
+          "react_vi": "Hơi gắt đấy! Jungkook vừa đổi trạng thái thành 🥲. Hay hỏi xem PR có gì trước?",
+          "better": "What's in it? If it's a bug fix for v3.0, merge before 12. If not, let's put it on hold.",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Love it. Posting it in #release is the best idea today. Tomás, please test like you hate us. He says he already does. With love.",
-      "npcLine_vi": "Tuyệt. Đăng lên #release là ý tưởng hay nhất hôm nay. Tomás, làm ơn test như thể anh ghét chúng tôi. Anh ấy nói anh ấy vẫn làm vậy mà. Bằng cả tấm lòng.",
-      "guide_vi": "Ngày release: tạm hoãn tính năng mới, phản ứng nhanh khi khung giờ thay đổi, và đặt quy tắc rõ ràng sau giờ code freeze.",
+      "npcLine": "Pinning this thread 📌 Release candidate at 12:15, Tomás tests from 12:30, go/no-go at 3. Anyone who types \"one more small change\" after noon gives Daniel their keyboard. He has a drawer for them.",
+      "npcLine_vi": "Ghim thread này lại 📌 Bản release candidate lúc 12:15, Tomás test từ 12:30, họp go/no-go lúc 3 giờ. Ai gõ \"thêm một thay đổi nhỏ\" sau 12 giờ thì nộp bàn phím cho Daniel. Anh ấy có hẳn một ngăn kéo để đựng.",
       "end": true
     }
   ]
