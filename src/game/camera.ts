@@ -2,8 +2,11 @@
 import { T } from './art';
 import { MAP_H, MAP_W } from './map';
 
-/** Số điểm ảnh thật trên mỗi px CSS (điện thoại 2–3). Canvas vẽ ở độ phân giải thật để pixel art không bị trình duyệt phóng to làm vỡ. */
-export const DPR = typeof window === 'undefined' ? 1 : Math.max(1, Math.min(3, Math.round(window.devicePixelRatio || 1)));
+/** Số điểm ảnh canvas trên mỗi px CSS. Tối đa 2: iPhone 3× vẽ ít hơn 56% điểm ảnh mỗi khung (đỡ nóng máy, đỡ hao pin),
+ *  trình duyệt phóng phần còn lại bằng image-rendering: pixelated nên pixel art vẫn sắc. */
+export const DPR = typeof window === 'undefined' ? 1 : Math.max(1, Math.min(2, Math.round(window.devicePixelRatio || 1)));
+/** Máy cảm ứng (điện thoại, tablet): chạy 30 khung hình/giây thay vì 60–120 để tiết kiệm pin */
+export const MOBILE = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
 export const MAX_ZOOM = 6 * DPR;
 /** Zoom mặc định: số nguyên ≥ 2 để pixel art sắc nét, thấy khoảng 20×13 ô */
 export const baseZoomFor = (w: number, h: number) => Math.max(2 * DPR, Math.floor(Math.min(w / (T * 20), h / (T * 13))));

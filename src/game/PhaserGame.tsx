@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import Phaser from 'phaser';
 import { OfficeScene } from './OfficeScene';
-import { DPR } from './camera';
+import { DPR, MOBILE } from './camera';
+import { useGame } from '../store/gameStore';
 
 export default function PhaserGame() {
   const ref = useRef<HTMLDivElement>(null);
@@ -14,6 +15,9 @@ export default function PhaserGame() {
       pixelArt: true,
       roundPixels: true,
       backgroundColor: '#1b1f3a',
+      // pixel art không cần 60–120 khung hình/giây; trên điện thoại 30 là đủ mượt và mát máy hơn nhiều
+      fps: MOBILE ? { target: 30, limit: 30 } : { target: 60 },
+      render: { powerPreference: 'low-power', antialias: false },
       // vẽ ở độ phân giải thật của màn hình (canvas DPR× lớn hơn, hiển thị bằng zoom 1/DPR)
       scale: { mode: Phaser.Scale.NONE, width: ref.current.clientWidth * DPR, height: ref.current.clientHeight * DPR, zoom: 1 / DPR },
       scene: [OfficeScene],
@@ -26,7 +30,17 @@ export default function PhaserGame() {
       if (w && h) game.scale.resize(w * DPR, h * DPR);
     });
     ro.observe(el);
+    // màn tiêu đề, tạo nhân vật, tổng kết ngày che kín văn phòng: dừng vẽ hẳn cho đỡ nóng máy
+    const idle = (screen: string) => screen !== 'play' && screen !== 'email';
+    const apply = () => {
+      if (!game.isBooted) return;
+      if (idle(useGame.getState().screen)) game.loop.sleep();
+      else game.loop.wake();
+    };
+    game.events.once(Phaser.Core.Events.READY, apply);
+    const unsub = useGame.subscribe((s, prev) => s.screen !== prev.screen && apply());
     return () => {
+      unsub();
       ro.disconnect();
       game.destroy(true);
     };

@@ -268,10 +268,16 @@ export function setAmbience(on: boolean) {
   if (on) {
     ensureCtx();
     if (ctx!.state === 'running') startAll();
+    else void ctx!.resume().then(() => wanted && startAll()).catch(() => {});
     applyLevel(1.2);
   } else {
     applyLevel(0.3);
-    window.setTimeout(() => !wanted && stopAll(), 800);
+    // tắt hẳn bộ xử lý âm thanh khi không dùng, để máy không phải chạy ngầm (đỡ hao pin)
+    window.setTimeout(() => {
+      if (wanted) return;
+      stopAll();
+      void ctx?.suspend();
+    }, 800);
   }
 }
 
@@ -295,7 +301,7 @@ if (typeof window !== 'undefined' && AC) {
   const unlock = () => {
     const c = ensureCtx();
     if (!c) return;
-    void c.resume().then(() => wanted && startAll());
+    if (wanted) void c.resume().then(() => wanted && startAll());
   };
   window.addEventListener('pointerdown', unlock, { passive: true });
   window.addEventListener('keydown', unlock);
