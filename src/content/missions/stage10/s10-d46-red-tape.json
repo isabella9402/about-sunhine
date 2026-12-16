@@ -1,0 +1,180 @@
+{
+  "id": "s10-d46-red-tape",
+  "stage": 10,
+  "day": 46,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Convince the developers the PMO is not red tape",
+  "title_vi": "Thuyết phục dev rằng PMO không phải thủ tục rườm rà",
+  "npc": "jungkook",
+  "location": "open_space",
+  "requires": [
+    "s10-d46-metrics"
+  ],
+  "vocab": [
+    "red-tape",
+    "buy-in",
+    "guardrails"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey quick q 👀 rumour in #dev-chat: new PMO = 14 new jira fields + a weekly status essay. 500 words min. is that true? asking for a friend. the friend is me. and everyone in dev-chat",
+      "npcLine_vi": "hey hỏi nhanh 👀 tin đồn trong #dev-chat: PMO mới = 14 trường jira mới + một bài luận tình trạng hằng tuần. tối thiểu 500 chữ. thật không? hỏi giùm một người bạn. người bạn đó là mình. và cả dev-chat",
+      "guide_vi": "Red tape = thủ tục rườm rà, giấy tờ hành chính làm chậm công việc. Trả lời nhanh, thẳng, và cho dev thấy PMO bảo vệ thời gian của họ.",
+      "choices": [
+        {
+          "text": "no new fields, promise. 5 numbers we already have, pulled automatically. and if a process slows you down without helping a decision, we kill it",
+          "text_vi": "không có trường mới nào, hứa luôn. 5 con số mình vốn đã có, lấy tự động. và nếu quy trình nào làm bạn chậm mà không giúp ra quyết định nào, mình bỏ nó",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Phủ nhận tin đồn bằng chi tiết cụ thể và đưa ra một nguyên tắc dev thích nghe.",
+          "next": "buyin"
+        },
+        {
+          "text": "fair worry! nothing's final yet. want to help design it? I'd rather have dev buy-in than a perfect template",
+          "text_vi": "lo vậy là đúng! chưa có gì chốt cả. bạn muốn cùng thiết kế không? mình thà có sự đồng thuận của dev còn hơn có một mẫu biểu hoàn hảo",
+          "score": 22,
+          "explain_vi": "Mời tham gia thay vì trấn an suông. Tốt.",
+          "next": "buyin"
+        },
+        {
+          "text": "it's standard for a PMO, sorry. every company does it, so everyone has to follow the process, even if it feels like red tape at first. you'll get used to it",
+          "text_vi": "đó là chuẩn của PMO rồi, xin lỗi nhé. công ty nào cũng làm vậy, nên ai cũng phải theo quy trình, kể cả khi lúc đầu thấy rườm rà. rồi bạn sẽ quen",
+          "score": 8,
+          "explain_vi": "\"Công ty nào cũng vậy\" là câu khiến dev mở LinkedIn. Không có lý do, không có lợi ích.",
+          "better": "no new fields, promise. if a process slows you down without helping a decision, we kill it",
+          "better_vi": "không có trường mới nào, hứa luôn. quy trình nào làm bạn chậm mà không giúp ra quyết định nào, mình bỏ nó",
+          "react": "'you'll get used to it' 💀 dev-chat just changed its status to 'updating CVs'",
+          "react_vi": "'rồi bạn sẽ quen' 💀 dev-chat vừa đổi trạng thái thành 'đang cập nhật CV'",
+          "next": "buyin"
+        },
+        {
+          "text": "yes, and timesheets in 15-minute blocks 😈 starting monday",
+          "text_vi": "đúng rồi, thêm bảng chấm công theo từng khung 15 phút nữa 😈 bắt đầu từ thứ hai",
+          "score": 2,
+          "explain_vi": "Đùa kiểu này với một team đang lo lắng thì sẽ thành ảnh chụp màn hình lan khắp công ty. Không ai nhớ đó là đùa.",
+          "better": "no new fields, promise. 5 numbers we already have, pulled automatically",
+          "better_vi": "không có trường mới nào, hứa luôn. 5 con số mình vốn đã có, lấy tự động",
+          "react": "my soul just left my body. pls say ur joking. pls",
+          "react_vi": "hồn mình vừa lìa khỏi xác. làm ơn nói là đùa đi. làm ơn",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "buyin",
+      "npcLine": "ok if ur serious... can devs veto a template? like a big red 'this is useless' button 🔴",
+      "npcLine_vi": "ok nếu bạn nói thật... dev có quyền phủ quyết một mẫu biểu không? kiểu một nút đỏ to đùng 'cái này vô dụng' 🔴",
+      "guide_vi": "Buy-in = sự đồng thuận, ủng hộ thật lòng của những người phải làm theo. Cho team một tiếng nói thật, không phải chỉ một cái form để điền.",
+      "choices": [
+        {
+          "text": "kind of: every new template gets a 30-day trial. if teams say it's useless and nobody uses the data, it's gone. you get a vote, not just a form",
+          "text_vi": "gần như vậy: mọi mẫu biểu mới đều chạy thử 30 ngày. nếu các team thấy vô dụng và không ai dùng dữ liệu đó, mình bỏ. bạn có quyền bỏ phiếu, chứ không chỉ có cái form",
+          "score": 25,
+          "explain_vi": "Cơ chế cụ thể, có thời hạn, cho team quyền quyết thật. Đó là cách có được sự đồng thuận (buy-in).",
+          "next": "guardrails"
+        },
+        {
+          "text": "not a veto, but a quarterly review where dev feedback decides what stays. and you can ping me anytime something feels pointless",
+          "text_vi": "không phải quyền phủ quyết, nhưng có buổi rà soát mỗi quý, ở đó feedback của dev quyết định cái gì được giữ. và cứ nhắn mình bất cứ lúc nào thấy cái gì vô nghĩa",
+          "score": 22,
+          "explain_vi": "Không hứa quá, nhưng vẫn cho team tiếng nói thật.",
+          "next": "guardrails"
+        },
+        {
+          "text": "no, the PMO decides the processes, that's kind of the whole point of having one",
+          "text_vi": "không, PMO quyết định quy trình, đó là lý do người ta lập ra PMO mà",
+          "score": 8,
+          "explain_vi": "Quy trình áp từ trên xuống mà không có đồng thuận thì sẽ bị làm cho có. Dữ liệu sẽ đầy, và sai.",
+          "better": "every new template gets a 30-day trial. if nobody uses the data, it's gone",
+          "better_vi": "mọi mẫu biểu mới đều chạy thử 30 ngày. nếu không ai dùng dữ liệu đó, mình bỏ",
+          "react": "ok. dev-chat is now drafting a template about how much we hate templates",
+          "react_vi": "ok. dev-chat giờ đang soạn một mẫu biểu về việc tụi mình ghét mẫu biểu cỡ nào",
+          "next": "guardrails"
+        }
+      ]
+    },
+    {
+      "id": "guardrails",
+      "npcLine": "ok that's actually fair 👍 last thing. what CAN'T we do then? like what are the real rules. jimin wants to know if 'deploy on friday at 6pm' is still allowed",
+      "npcLine_vi": "ok vậy cũng công bằng 👍 câu cuối. vậy cái gì tụi mình KHÔNG được làm? kiểu luật thật là gì. jimin muốn biết 'deploy lúc 6 giờ chiều thứ sáu' có còn được không",
+      "guide_vi": "Guardrails = rào chắn: vài nguyên tắc bắt buộc tối thiểu, bên trong đó team được tự do. Ít, rõ, dễ nhớ.",
+      "choices": [
+        {
+          "text": "three guardrails: flag a risk within a day, no scope change without the client's PO, and keep tickets up to date. inside those, it's your call. friday 6pm deploys: ask J-Hope 😅",
+          "text_vi": "ba rào chắn (guardrails): báo rủi ro trong vòng một ngày, không đổi phạm vi khi chưa có PO bên khách hàng, và cập nhật ticket. trong phạm vi đó, team tự quyết. deploy 6 giờ chiều thứ sáu: hỏi anh J-Hope nhé 😅",
+          "score": 25,
+          "explain_vi": "Ba nguyên tắc rõ ràng, còn lại trao quyền cho team, và trả câu hỏi kỹ thuật về đúng tech lead.",
+          "next": "twist"
+        },
+        {
+          "text": "just a few: risks flagged early, scope changes go through the PO, tickets stay current. the rest is up to each team",
+          "text_vi": "chỉ vài điều thôi: báo rủi ro sớm, đổi phạm vi phải qua PO, ticket luôn cập nhật. còn lại mỗi team tự quyết",
+          "score": 22,
+          "explain_vi": "Đúng ý, gọn. Chưa đáp câu hỏi của Jimin, nhưng ổn.",
+          "next": "twist"
+        },
+        {
+          "text": "basically whatever the PMO says at the time. it depends on the situation, so just check with me before you do anything big",
+          "text_vi": "về cơ bản là PMO nói gì thì theo nấy. tuỳ tình hình, nên trước khi làm gì lớn thì cứ hỏi mình",
+          "score": 8,
+          "explain_vi": "\"Hỏi tôi trước\" biến Giám đốc thành nút thắt cổ chai, và không ai biết luật thật là gì.",
+          "better": "three guardrails: flag risks within a day, no scope change without the PO, tickets up to date",
+          "better_vi": "ba rào chắn: báo rủi ro trong một ngày, không đổi phạm vi khi chưa có PO, ticket luôn cập nhật",
+          "react": "'check with me first' = 40 devs in ur DMs by lunch. good luck bestie",
+          "react_vi": "'hỏi mình trước' = 40 dev nhắn riêng cho bạn trước giờ trưa. chúc may mắn nha",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "posted ur answer in #dev-chat 📌 reactions: 23 👍. but jimin asks: does the 'kill useless processes' rule apply to the friday status report? the one bank's office sends? nobody has opened it since march 😬",
+      "npcLine_vi": "đã đăng câu trả lời của bạn vào #dev-chat 📌 phản ứng: 23 👍. nhưng jimin hỏi: luật 'bỏ quy trình vô dụng' có áp dụng cho báo cáo tình trạng thứ sáu không? cái mà văn phòng anh bank gửi ấy? từ tháng ba tới giờ chưa ai mở nó 😬",
+      "guide_vi": "Luật phải áp dụng cho cả việc của sếp, nếu không thì mất uy tín. Nhưng hãy nói chuyện với người phụ trách trước, đừng tuyên bố công khai trên Slack.",
+      "choices": [
+        {
+          "text": "good question. yes, it applies to everyone. I'll ask copter what the report is used for first. if nobody acts on it, the dashboard replaces it",
+          "text_vi": "câu hỏi hay. có, luật áp dụng cho tất cả. mình sẽ hỏi anh copter báo cáo đó dùng để làm gì trước đã. nếu không ai hành động dựa trên nó, bảng theo dõi (dashboard) sẽ thay thế",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Nhất quán với luật mình đặt ra, nhưng tôn trọng người làm báo cáo và hỏi trước khi quyết.",
+          "next": "end"
+        },
+        {
+          "text": "probably, yes. let me talk to bank's office before I promise anything in public",
+          "text_vi": "chắc là có. để mình nói chuyện với văn phòng anh bank trước khi hứa gì công khai",
+          "score": 22,
+          "explain_vi": "Thận trọng và đúng trình tự.",
+          "next": "end"
+        },
+        {
+          "text": "lol yes, kill it, nobody reads it anyway. tell jimin it's officially dead as of today 🪦",
+          "text_vi": "lol có, bỏ luôn, đằng nào cũng chẳng ai đọc. bảo jimin là từ hôm nay nó chính thức qua đời 🪦",
+          "score": 8,
+          "explain_vi": "Khai tử báo cáo của văn phòng CEO trên kênh chung, mà chưa hỏi người làm ra nó. Người đó đang đọc kênh này.",
+          "better": "yes, it applies to everyone. I'll ask copter what it's used for first",
+          "better_vi": "có, luật áp dụng cho tất cả. mình sẽ hỏi anh copter nó dùng để làm gì trước",
+          "react": "copter reads it. copter reads everything. he's typing rn 😶",
+          "react_vi": "anh copter đọc nó. anh copter đọc mọi thứ. anh ấy đang gõ phím ngay lúc này 😶",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "update: dev-chat says 'cautiously optimistic' about the PMO. that's the nicest thing dev-chat has ever said about management 🥹 also V filed a bug against the old status report. he named it Kevin's cousin Red Tape",
+      "npcLine_vi": "cập nhật: dev-chat nói là 'lạc quan một cách thận trọng' về PMO. đó là câu dễ nghe nhất dev-chat từng nói về ban quản lý 🥹 còn nữa V vừa tạo bug cho bản báo cáo tình trạng cũ. cậu ấy đặt tên là Thủ Tục Rườm Rà, em họ của Kevin",
+      "end": true
+    }
+  ]
+}

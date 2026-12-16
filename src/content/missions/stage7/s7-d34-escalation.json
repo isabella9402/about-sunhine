@@ -21,7 +21,7 @@
     {
       "id": "start",
       "npcLine": "Daniel, calm, because panic doesn't scale: \"Mara's checkout has been failing for twenty minutes. Roughly one payment in five. Suga's tailing the logs, I've got dashboards, Jungkook's on his way with two coffees. You're the PM. What do you need from me first?\"",
-      "npcLine_vi": "Daniel nói bình tĩnh, vì hoảng loạn không giúp được gì: \"Trang thanh toán của Mara lỗi hai mươi phút rồi. Khoảng một trên năm giao dịch. Suga đang theo dõi log, mình xem dashboard, Jungkook đang tới với hai ly cà phê. Bạn là PM. Bạn cần gì ở mình trước tiên?\"",
+      "npcLine_vi": "Daniel nói bình tĩnh, vì hoảng loạn không giúp được gì: \"Trang thanh toán của Mara lỗi hai mươi phút rồi. Khoảng một trên năm giao dịch. Suga đang theo dõi log, mình xem bảng theo dõi (dashboard), Jungkook đang tới với hai ly cà phê. Bạn là PM. Bạn cần gì ở mình trước tiên?\"",
       "guide_vi": "Ba việc đầu tiên khi có sự cố: blast radius (phạm vi ảnh hưởng), containment (khoanh vùng, chặn thiệt hại), và một kênh liên lạc chung (bridge call). Sửa tận gốc để sau. 💬 \"tailing the logs\" = theo dõi log trực tiếp.",
       "choices": [
         {
@@ -62,7 +62,7 @@
     {
       "id": "scope",
       "npcLine": "Daniel: \"Bridge is open. Suga joined in his pyjama hoodie. Card payments only, mostly mobile. About 400 failed orders. One thing changed: we deployed a config at 9:40, new fraud rules for Mara's security team. Rollback takes five minutes, but they lose the new rules for now.\"",
-      "npcLine_vi": "Daniel: \"Bridge call đã mở. Suga tham gia với cái hoodie ngủ. Chỉ thanh toán thẻ, chủ yếu trên điện thoại. Khoảng 400 đơn lỗi. Có một thay đổi: mình deploy một cấu hình lúc 9:40, quy tắc chống gian lận mới cho team bảo mật của Mara. Rollback mất năm phút, nhưng họ tạm thời mất quy tắc mới.\"",
+      "npcLine_vi": "Daniel: \"Cuộc gọi xử lý sự cố (bridge call) đã mở. Suga tham gia với cái hoodie ngủ. Chỉ thanh toán thẻ, chủ yếu trên điện thoại. Khoảng 400 đơn lỗi. Có một thay đổi: mình deploy một cấu hình lúc 9:40, quy tắc chống gian lận mới cho team bảo mật của Mara. Quay về bản cũ (rollback) mất năm phút, nhưng họ tạm thời mất quy tắc mới.\"",
       "guide_vi": "Containment trước, tò mò sau. Rollback (quay lại phiên bản cũ) là cách khoanh vùng nhanh nhất khi nghi ngờ thay đổi gần nhất.",
       "choices": [
         {
@@ -83,9 +83,9 @@
         {
           "text": "Let's debug it in production first. Rolling back feels like admitting defeat.",
           "score": 8,
-          "explain_vi": "Mỗi phút debug là thêm khoảng hai mươi giao dịch lỗi. Rollback không phải đầu hàng, đó là khoanh vùng.",
+          "explain_vi": "Mỗi phút debug là thêm khoảng hai mươi giao dịch lỗi. Quay về bản cũ (rollback) không phải đầu hàng, đó là khoanh vùng.",
           "react": "Rollback isn't defeat. It's the undo button. Every minute here is twenty failed payments.",
-          "react_vi": "Rollback không phải đầu hàng. Đó là nút undo. Mỗi phút ở đây là hai mươi giao dịch lỗi.",
+          "react_vi": "Quay về bản cũ (rollback) không phải đầu hàng. Đó là nút hoàn tác (undo). Mỗi phút ở đây là hai mươi giao dịch lỗi.",
           "better": "Roll it back. A broken checkout costs more than a few hours on the old rules.",
           "next": "twist"
         }
@@ -118,7 +118,7 @@
           "score": 8,
           "explain_vi": "Checkout vẫn đang lỗi và đó là sản phẩm mình vận hành. Khách hàng không quan tâm lỗi của ai, chỉ quan tâm khi nào chạy lại.",
           "react": "Their firewall, our checkout, their customers. Lunch can wait.",
-          "react_vi": "Tường lửa của họ, checkout của mình, khách hàng của họ. Bữa trưa chờ được.",
+          "react_vi": "Tường lửa của họ, trang thanh toán (checkout) của mình, khách hàng của họ. Bữa trưa chờ được.",
           "better": "Let's get Mara's IT lead on the bridge now and ask them to revert that rule.",
           "next": "comms"
         },
@@ -201,7 +201,7 @@
       "id": "money",
       "npcLine": "Daniel frowns at a new query. \"One more thing. Of the 400 failed orders, about 60 customers were charged but got no order. Their money's in limbo. That's a finance and legal question, not a DevOps one.\" Jungkook, arriving with coffee: \"Am I in trouble? I approved the fraud rules.\"",
       "npcLine_vi": "Daniel nhíu mày nhìn một truy vấn mới. \"Còn một chuyện. Trong 400 đơn lỗi, khoảng 60 khách bị trừ tiền mà không có đơn. Tiền của họ đang lơ lửng. Đó là câu hỏi của kế toán và pháp lý, không phải DevOps.\" Jungkook vừa tới với ly cà phê: \"Mình có gặp rắc rối không? Mình đã duyệt quy tắc chống gian lận.\"",
-      "guide_vi": "Escalate = báo lên cấp có quyền quyết định. Tiền của khách bị treo thì phải báo ngay, kèm đề xuất. Và trấn an đồng đội: postmortem không đổ lỗi.",
+      "guide_vi": "Escalate = báo lên cấp có quyền quyết định. Tiền của khách bị treo thì phải báo ngay, kèm đề xuất. Và trấn an đồng đội: buổi phân tích sự cố (postmortem) không đổ lỗi.",
       "choices": [
         {
           "text": "Nobody's in trouble, Jungkook, your rules weren't the cause. I'll escalate the 60 charges to Bank and Mara's finance lead now, and propose automatic refunds within 24 hours.",

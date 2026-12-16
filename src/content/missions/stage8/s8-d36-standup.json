@@ -1,0 +1,182 @@
+{
+  "id": "s8-d36-standup",
+  "stage": 8,
+  "day": 36,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up: you run it now",
+  "title_vi": "Stand-up: giờ bạn chủ trì",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "juggle",
+    "spread-thin",
+    "double-booked"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "J-Hope slides the marker across the table. \"New rule from today: the Senior PM runs stand-up! I just cheer. 📣 We have two projects now, Lotus phase two and the new one, Nova. So: two boards, one team, fifteen minutes. Go, go, go!\"",
+      "npcLine_vi": "J-Hope đẩy cây bút lông qua bàn. \"Luật mới từ hôm nay: Senior PM chủ trì stand-up! Anh chỉ việc cổ vũ. 📣 Giờ mình có hai dự án: Lotus giai đoạn hai và dự án mới, Nova. Vậy là: hai bảng công việc, một team, mười lăm phút. Lên nào, lên nào!\"",
+      "guide_vi": "Bạn điều phối stand-up. Hai dự án chung một team: tách rõ từng dự án, giữ đúng 15 phút, và gọi tên từng người theo thứ tự. 💬 \"juggle\" = tung hứng, xoay xở nhiều việc cùng lúc.",
+      "choices": [
+        {
+          "text": "Thanks! Lotus first, then Nova, two minutes each. Today I'm juggling both kickoffs, so Hana will help with my calendar. Jungkook, you start with Lotus.",
+          "text_vi": "Cảm ơn anh! Lotus trước, rồi tới Nova, mỗi người hai phút. Hôm nay mình xoay xở (juggle) cả hai buổi khởi động, nên Hana sẽ giúp mình sắp lịch. Jungkook, bạn mở đầu với Lotus nhé.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Có khung rõ ràng (dự án nào trước, mỗi người bao lâu), tự cập nhật ngắn gọn, và gọi tên người nói đầu tiên. Không ai phải đoán.",
+          "next": "hana"
+        },
+        {
+          "text": "Morning! Quick format: Lotus updates, then Nova, then blockers at the end. Anything longer than a minute goes to the parking lot. Who wants to go first?",
+          "text_vi": "Chào buổi sáng! Cách làm nhanh: cập nhật Lotus, rồi Nova, cuối cùng là vướng mắc (blocker). Chuyện gì dài hơn một phút thì để dành bàn sau (parking lot). Ai muốn nói trước nào?",
+          "score": 22,
+          "explain_vi": "Khung rất tốt. Chỉ có điều \"ai muốn nói trước?\" thường dẫn tới mười giây im lặng. Gọi tên một người cụ thể sẽ nhanh hơn.",
+          "next": "hana"
+        },
+        {
+          "text": "Okay, everyone just say whatever you're working on, on either project, in any order. We'll figure out which project it belongs to as we go along, I suppose.",
+          "text_vi": "Ừm, mọi người cứ nói mình đang làm gì, dự án nào cũng được, thứ tự nào cũng được. Chắc là vừa nói vừa tính xem nó thuộc dự án nào.",
+          "score": 8,
+          "explain_vi": "Không có khung thì hai dự án trộn vào nhau, và stand-up 15 phút thành 40 phút.",
+          "better": "Lotus first, then Nova, two minutes each. Jungkook, you start with Lotus.",
+          "better_vi": "Lotus trước, rồi Nova, mỗi người hai phút. Jungkook, bạn bắt đầu với Lotus nhé.",
+          "react": "Any order? I've seen this movie. It ends at 10:40 with Jungkook asleep on the table.",
+          "react_vi": "Thứ tự nào cũng được á? Anh xem bộ phim này rồi. Kết thúc lúc 10 giờ 40 với cảnh Jungkook ngủ gục trên bàn.",
+          "next": "hana"
+        },
+        {
+          "text": "As a Senior PM, I've decided stand-ups are optional now. Just update the board when you feel like it. I trust you all.",
+          "text_vi": "Với tư cách Senior PM, em quyết định từ giờ stand-up là không bắt buộc. Mọi người thích thì cập nhật bảng. Em tin mọi người.",
+          "score": 3,
+          "explain_vi": "Vừa có hai dự án chung một team mà bỏ stand-up là mất luôn chỗ duy nhất mọi người nhìn thấy bức tranh chung.",
+          "better": "Lotus first, then Nova, two minutes each. Jungkook, you start.",
+          "better_vi": "Lotus trước, rồi Nova, mỗi người hai phút. Jungkook bắt đầu nhé.",
+          "react": "Optional stand-ups?! My whole personality is stand-ups! 😱",
+          "react_vi": "Stand-up không bắt buộc?! Cả con người anh là stand-up đấy! 😱",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "hana",
+      "npcLine": "Hana raises a small hand. \"Um, first day as project coordinator! 🫡 I already have a question. Your calendar has the Lotus kickoff with Mara at ten AND a Nova intro call at ten. Are you... double-booked? Or is that a Senior PM skill?\"",
+      "npcLine_vi": "Hana giơ một bàn tay nhỏ. \"Dạ, hôm nay là ngày đầu em làm điều phối dự án! 🫡 Em có câu hỏi luôn rồi ạ. Lịch của anh/chị có buổi khởi động Lotus với chị Mara lúc mười giờ VÀ một cuộc gọi làm quen với Nova cũng lúc mười giờ. Anh/chị bị... trùng lịch ạ? Hay đó là kỹ năng của Senior PM?\"",
+      "guide_vi": "Double-booked = bị xếp hai lịch trùng giờ. Thừa nhận, giao Hana chuẩn bị thông tin, và bàn riêng sau stand-up. Đừng giải quyết cả cuốn lịch ngay giữa stand-up.",
+      "choices": [
+        {
+          "text": "Good catch! Yes, I'm double-booked. Let's take it offline right after stand-up. Could you bring me both invites and the Nova contact's time zone?",
+          "text_vi": "Phát hiện hay đấy! Đúng, mình bị trùng lịch (double-booked). Mình bàn riêng ngay sau stand-up nhé. Em mang cho mình cả hai lời mời họp và múi giờ của người liên hệ bên Nova được không?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Khen Hana, thừa nhận vấn đề, dời sang bàn riêng, và giao một việc nhỏ cụ thể. Stand-up vẫn gọn.",
+          "next": "jungkook"
+        },
+        {
+          "text": "Not a skill, sadly. Could you ask Copter if the Nova call can move to eleven? If not, we'll sort it out together after stand-up.",
+          "text_vi": "Tiếc là không phải kỹ năng đâu. Em hỏi anh Copter xem cuộc gọi với Nova dời sang mười một giờ được không? Nếu không được thì mình cùng xử lý sau stand-up.",
+          "score": 22,
+          "explain_vi": "Hài hước nhẹ và giao việc rõ ràng. Có điều chưa biết ai là người nên được ưu tiên giữ giờ cũ.",
+          "next": "jungkook"
+        },
+        {
+          "text": "I'll just join both calls at once, one on my laptop and one on my phone. Senior PMs can multitask, it's in the job description.",
+          "text_vi": "Mình sẽ vào cả hai cuộc cùng lúc, một trên laptop, một trên điện thoại. Senior PM làm được nhiều việc một lúc mà, có ghi trong mô tả công việc đấy.",
+          "score": 8,
+          "explain_vi": "Vào hai cuộc họp cùng lúc nghĩa là không thật sự có mặt ở cuộc nào. Cả hai khách hàng đều sẽ nhận ra.",
+          "better": "Yes, I'm double-booked. Let's sort it out right after stand-up.",
+          "better_vi": "Đúng, mình bị trùng lịch. Mình xử lý ngay sau stand-up nhé.",
+          "react": "Both at once? Okay... I'll write that down. Under 'risks'.",
+          "react_vi": "Cả hai cùng lúc ạ? Dạ... em sẽ ghi lại. Vào mục 'rủi ro'.",
+          "next": "jungkook"
+        }
+      ]
+    },
+    {
+      "id": "jungkook",
+      "npcLine": "Jungkook, mid-yawn: \"Lotus: the phase two board is ready, and the store map is first. Nova: I know nothing about Nova. Is Nova a person? Also, both projects asked me for 'a quick estimate' this morning. Two DMs, same minute. I'm already spread a bit thin.\"",
+      "npcLine_vi": "Jungkook, đang ngáp dở: \"Lotus: bảng công việc giai đoạn hai xong rồi, bản đồ cửa hàng làm trước. Nova: mình chẳng biết gì về Nova cả. Nova là người à? À, sáng nay cả hai dự án đều xin mình 'một con số ước lượng nhanh'. Hai tin nhắn riêng, cùng một phút. Mình đang bị dàn mỏng lắm rồi.\"",
+      "guide_vi": "Spread (too) thin = bị dàn mỏng, phải chia sức cho quá nhiều việc. PM cần bảo vệ người đang bị kéo về hai phía: một kênh nhận yêu cầu, một người sắp thứ tự ưu tiên.",
+      "choices": [
+        {
+          "text": "Fair point. From today, all estimate requests come through me, not DMs. Lotus first for now. I'll brief you on Nova this afternoon. It's a company, by the way.",
+          "text_vi": "Có lý. Từ hôm nay, mọi yêu cầu ước lượng phải đi qua mình, không nhắn riêng bạn nữa. Trước mắt làm Lotus. Chiều nay mình sẽ giới thiệu Nova cho bạn. Nhân tiện, Nova là một công ty nhé.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Bảo vệ người đang bị dàn mỏng bằng một quy tắc rõ ràng, chọn thứ tự ưu tiên, và trả lời luôn câu đùa. Rất Senior PM.",
+          "next": "copter"
+        },
+        {
+          "text": "Thanks for saying it out loud. Let's protect your focus: Lotus gets your mornings, and Nova gets nothing from you until the contract is signed. Sound fair?",
+          "text_vi": "Cảm ơn bạn đã nói thẳng. Mình bảo vệ sự tập trung của bạn nhé: buổi sáng dành cho Lotus, còn Nova chưa được nhờ gì bạn cho tới khi ký hợp đồng. Thấy ổn không?",
+          "score": 22,
+          "explain_vi": "Lắng nghe và đặt ranh giới rõ. Nhớ thêm một kênh chung để yêu cầu không còn đến qua tin nhắn riêng.",
+          "next": "copter"
+        },
+        {
+          "text": "Just do both estimates quickly, they're only rough numbers. Lotus by lunch, Nova by three, and we'll see how it goes. You're our fastest developer, after all.",
+          "text_vi": "Cứ làm nhanh cả hai con số đi, chỉ là ước lượng sơ bộ thôi mà. Lotus trước giờ trưa, Nova trước ba giờ, rồi tính tiếp. Dù sao bạn cũng là developer nhanh nhất team mà.",
+          "score": 8,
+          "explain_vi": "Khen để giao thêm việc cho người vừa nói mình quá tải là cách nhanh nhất để mất lòng tin của họ.",
+          "better": "From today, estimate requests come through me, not DMs. Lotus first for now.",
+          "better_vi": "Từ hôm nay, yêu cầu ước lượng phải đi qua mình, không nhắn riêng nữa. Trước mắt làm Lotus.",
+          "react": "Fastest developer. Also the most tired developer. Both can be true.",
+          "react_vi": "Developer nhanh nhất. Cũng là developer mệt nhất. Cả hai đều có thể đúng.",
+          "next": "copter"
+        }
+      ]
+    },
+    {
+      "id": "copter",
+      "npcLine": "The door opens a crack. Copter, holding a notebook: \"Sorry to interrupt. P'Bank asks for ten minutes at 10:15, 'about Nova'. I have already noted that 10:15 is during your Lotus kickoff. I have also noted that I noticed.\" J-Hope looks at you. \"Your call, boss!\"",
+      "npcLine_vi": "Cửa hé mở. Copter cầm cuốn sổ: \"Xin lỗi đã cắt ngang. Anh Bank xin mười phút lúc 10 giờ 15, 'về chuyện Nova'. Tôi đã ghi chú rằng 10 giờ 15 đang trong buổi khởi động Lotus của bạn. Tôi cũng đã ghi chú rằng tôi có để ý điều đó.\" J-Hope nhìn bạn. \"Em quyết đi, sếp!\"",
+      "guide_vi": "Thêm một lời mời trùng giờ. Đừng hứa với tất cả. Giữ cam kết đã có với khách hàng, và đề xuất một giờ khác cụ thể cho sếp.",
+      "choices": [
+        {
+          "text": "Thanks, Copter. Lotus is a client meeting, so I'll keep it. Could I see P'Bank at 11:30? I'll bring a one-page calendar for both projects.",
+          "text_vi": "Cảm ơn anh Copter. Lotus là buổi họp với khách hàng nên em giữ nguyên. Em gặp anh Bank lúc 11 giờ 30 được không ạ? Em sẽ mang theo lịch một trang cho cả hai dự án.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Ưu tiên cam kết với khách, đề xuất giờ thay thế cụ thể, và mang theo thứ sếp cần. Không ai bị bỏ rơi.",
+          "next": "end"
+        },
+        {
+          "text": "Could Hana join P'Bank at 10:15 and take notes for me? I'll catch up with him right after the kickoff. Or is it something only I can answer?",
+          "text_vi": "Hana vào gặp anh Bank lúc 10 giờ 15 và ghi chú giúp em được không ạ? Em sẽ gặp anh ấy ngay sau buổi khởi động. Hay đây là chuyện chỉ em mới trả lời được?",
+          "score": 22,
+          "explain_vi": "Giao việc hợp lý và hỏi lại mức độ quan trọng. Chỉ cần cẩn thận: CEO có thể muốn gặp chính bạn.",
+          "next": "end"
+        },
+        {
+          "text": "Tell P'Bank yes, 10:15 is fine. I'll leave the Lotus kickoff for ten minutes. Mara won't mind if I step out quietly, she's very understanding.",
+          "text_vi": "Anh báo anh Bank là được, 10 giờ 15 ổn ạ. Em sẽ rời buổi khởi động Lotus mười phút. Chị Mara sẽ không phiền nếu em lặng lẽ ra ngoài đâu, chị ấy dễ thông cảm lắm.",
+          "score": 8,
+          "explain_vi": "Bỏ dở buổi khởi động với khách hàng cũ ngay ngày đầu giai đoạn hai, đúng lúc họ đang lo bạn có dự án mới.",
+          "better": "Lotus is a client meeting, so I'll keep it. Could I see P'Bank at 11:30?",
+          "better_vi": "Lotus là buổi họp với khách hàng nên em giữ nguyên. Em gặp anh Bank lúc 11 giờ 30 được không ạ?",
+          "react": "I will write 'Mara won't mind'. In pencil. So it can be erased later.",
+          "react_vi": "Tôi sẽ ghi 'Mara sẽ không phiền'. Bằng bút chì. Để sau này còn tẩy được.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "J-Hope: \"Twelve minutes! New record! 🎉 Two projects, one stand-up, zero chaos.\" Copter closes his notebook. \"Eleven minutes and forty seconds. I timed it.\" Hana, whispering: \"Should I minute the stand-ups too?\" Copter, also whispering: \"No. That is my job.\"",
+      "npcLine_vi": "J-Hope: \"Mười hai phút! Kỷ lục mới! 🎉 Hai dự án, một stand-up, không chút hỗn loạn.\" Copter gập sổ. \"Mười một phút bốn mươi giây. Tôi bấm giờ rồi.\" Hana thì thầm: \"Em có nên ghi biên bản stand-up luôn không ạ?\" Copter cũng thì thầm: \"Không. Đó là việc của tôi.\"",
+      "end": true
+    }
+  ]
+}

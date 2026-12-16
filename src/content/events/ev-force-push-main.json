@@ -7,7 +7,7 @@
   "type": "conversation",
   "channel": "slack",
   "title": "Who force-pushed to main?",
-  "title_vi": "Ai force-push lên main?",
+  "title_vi": "Ai ép đè (force-push) lên main?",
   "npc": "daniel",
   "location": "open_space",
   "requires": [],
@@ -22,7 +22,7 @@
     {
       "id": "start",
       "npcLine": "🚨 who force-pushed to main? 3 days of commits are GONE. git log starts at 'initial commit'. i'm not angry. i'm just typing in lowercase",
-      "npcLine_vi": "🚨 ai force-push lên main? 3 ngày commit BIẾN MẤT. git log bắt đầu từ 'initial commit'. mình không giận. mình chỉ đang gõ chữ thường thôi",
+      "npcLine_vi": "🚨 ai ép đè (force-push) lên main? 3 ngày commit BIẾN MẤT. git log bắt đầu từ 'initial commit'. mình không giận. mình chỉ đang gõ chữ thường thôi",
       "guide_vi": "Force push = đẩy code đè lên lịch sử trên server. Lên nhánh main thì rất nguy hiểm.",
       "choices": [
         {
@@ -51,8 +51,8 @@
     {
       "id": "local",
       "npcLine": "good news: my laptop has yesterday's main. and the reflog on the server has the rest. we can restore everything 😮‍💨 this is why i never update my laptop. ...joking. mostly",
-      "npcLine_vi": "tin tốt: laptop mình còn main của hôm qua. và reflog trên server có phần còn lại. mình khôi phục được hết 😮‍💨 đây là lý do mình không bao giờ cập nhật laptop. ...đùa thôi. phần lớn là đùa",
-      "guide_vi": "Reflog = nhật ký của Git, giữ lại các commit kể cả khi bị force push. Sau khi khôi phục, đề xuất cách để không xảy ra lần nữa.",
+      "npcLine_vi": "tin tốt: laptop mình còn main của hôm qua. và nhật ký tham chiếu (reflog) trên server có phần còn lại. mình khôi phục được hết 😮‍💨 đây là lý do mình không bao giờ cập nhật laptop. ...đùa thôi. phần lớn là đùa",
+      "guide_vi": "Reflog = nhật ký của Git, giữ lại các commit kể cả khi bị ép đè (force push). Sau khi khôi phục, đề xuất cách để không xảy ra lần nữa.",
       "choices": [
         {
           "text": "great! after we restore it, can we turn on branch protection so nobody can force-push to main?",
@@ -65,7 +65,7 @@
           "score": 12,
           "explain_vi": "Mới sửa triệu chứng, chưa ngăn lần sau.",
           "react": "lunch, sure. then main gets force-pushed again at 2 a.m. let's lock it first",
-          "react_vi": "đi ăn trưa thì được. rồi 2 giờ sáng main lại bị force-push. khóa nó lại trước đã",
+          "react_vi": "đi ăn trưa thì được. rồi 2 giờ sáng main lại bị ép đè (force-push). khóa nó lại trước đã",
           "better": "after we restore it, can we turn on branch protection so nobody can force-push to main?",
           "next": "end"
         }

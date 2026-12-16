@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "slack",
   "title": "Keep the postmortem blameless",
-  "title_vi": "Giữ buổi postmortem không đổ lỗi",
+  "title_vi": "Giữ buổi phân tích sự cố (postmortem) không đổ lỗi",
   "npc": "v",
   "location": "open_space",
   "requires": [
@@ -23,7 +23,7 @@
     {
       "id": "start",
       "npcLine": "found it 🕵️ the backup was moved to 8:45 by... Suga. on Friday. the commit message says 'stop waking me up at 3am' 😂 I made a meme. should I post it in #general?",
-      "npcLine_vi": "tìm ra rồi 🕵️ người dời backup sang 8:45 là... Suga. vào thứ Sáu. commit message ghi \"đừng đánh thức tôi lúc 3 giờ sáng nữa\" 😂 mình làm cả meme rồi. đăng lên #general nhé?",
+      "npcLine_vi": "tìm ra rồi 🕵️ người dời lịch sao lưu (backup) sang 8:45 là... Suga. vào thứ Sáu. lời nhắn commit (commit message) ghi \"đừng đánh thức tôi lúc 3 giờ sáng nữa\" 😂 mình làm cả meme rồi. đăng lên #general nhé?",
       "guide_vi": "Postmortem blameless = phân tích sự cố không đổ lỗi cho cá nhân, tập trung vào hệ thống và quy trình. Người làm sai thường có lý do, và lý do đó mới là thứ cần sửa.",
       "choices": [
         {
@@ -44,7 +44,7 @@
         {
           "text": "post it! I'll tag Suga and add the sleepy cat sticker 😂 a meme a day keeps the postmortem away",
           "score": 3,
-          "explain_vi": "Đăng meme đổ lỗi công khai lên #general, còn tag cả Suga! Postmortem phải blameless: hỏi \"tại sao\", không hỏi \"ai\". Thêm nữa, Suga giữ mật khẩu Wi-Fi của cả công ty. Hai lý do để không đăng. 📵",
+          "explain_vi": "Đăng meme đổ lỗi công khai lên #general, còn tag cả Suga! Buổi phân tích sự cố (postmortem) phải blameless: hỏi \"tại sao\", không hỏi \"ai\". Thêm nữa, Suga giữ mật khẩu Wi-Fi của cả công ty. Hai lý do để không đăng. 📵",
           "react": "ok the meme is art, honestly. but Suga controls the Wi-Fi.",
           "react_vi": "công nhận cái meme là nghệ thuật. nhưng Suga nắm Wi-Fi đấy.",
           "retry": true
@@ -54,7 +54,7 @@
     {
       "id": "suga",
       "npcLine": "talked to him 😴 every Monday the 3am backup triggered a disk alert that woke him up. so he moved it. schedule changes don't need a review, so nobody noticed. honestly? fair 😅",
-      "npcLine_vi": "đã nói chuyện với anh ấy 😴 mỗi thứ Hai, bản backup lúc 3 giờ sáng làm bật cảnh báo ổ đĩa và đánh thức anh ấy. nên anh ấy dời nó đi. thay đổi lịch chạy không cần review, nên không ai để ý. thật lòng mà nói? cũng hợp lý 😅",
+      "npcLine_vi": "đã nói chuyện với anh ấy 😴 mỗi thứ Hai, bản sao lưu (backup) lúc 3 giờ sáng làm bật cảnh báo ổ đĩa và đánh thức anh ấy. nên anh ấy dời nó đi. thay đổi lịch chạy không cần review, nên không ai để ý. thật lòng mà nói? cũng hợp lý 😅",
       "guide_vi": "Contributing factor = yếu tố góp phần gây ra sự cố. Một sự cố thường có nhiều yếu tố, không chỉ một \"thủ phạm\".",
       "choices": [
         {
@@ -77,7 +77,7 @@
     {
       "id": "factors",
       "npcLine": "writing the postmortem 📝 also Daniel says there was a near-miss last month: same backup ran late, less traffic, nobody noticed. Kevin's little cousin. anything else for the action items?",
-      "npcLine_vi": "đang viết postmortem 📝 Daniel còn nói tháng trước có một lần suýt xảy ra sự cố: cùng bản backup chạy trễ, ít người dùng hơn, không ai để ý. em họ của Kevin. còn gì cần thêm vào danh sách việc cần làm không?",
+      "npcLine_vi": "đang viết bản phân tích sự cố (postmortem) 📝 Daniel còn nói tháng trước có một lần suýt xảy ra sự cố: cùng bản sao lưu (backup) chạy trễ, ít người dùng hơn, không ai để ý. em họ của Kevin. còn gì cần thêm vào danh sách việc cần làm không?",
       "guide_vi": "Near-miss = suýt xảy ra sự cố. Ghi lại near-miss vì nó là lời cảnh báo miễn phí. Runbook = tài liệu hướng dẫn từng bước khi xử lý sự cố.",
       "choices": [
         {
@@ -86,7 +86,7 @@
           "rep": {
             "team": 1
           },
-          "explain_vi": "Ghi lại near-miss và biến bài học thành một bước runbook cụ thể. Lần sau ai trực cũng xử lý được.",
+          "explain_vi": "Ghi lại near-miss và biến bài học thành một bước sổ tay vận hành (runbook) cụ thể. Lần sau ai trực cũng xử lý được.",
           "next": "end"
         },
         {
@@ -94,7 +94,7 @@
           "score": 8,
           "explain_vi": "Near-miss chính là sự cố hôm nay, chỉ là may mắn hơn. Đừng bỏ qua lời cảnh báo miễn phí.",
           "react": "nothing broke last time because we got lucky. luck isn't a runbook step 🍀",
-          "react_vi": "lần trước không hỏng gì là vì mình may thôi. may mắn đâu phải một bước trong runbook 🍀",
+          "react_vi": "lần trước không hỏng gì là vì mình may thôi. may mắn đâu phải một bước trong sổ tay vận hành (runbook) 🍀",
           "better": "add the near-miss, it was a free warning. and a runbook step: 'pause the backup if reports slow down'",
           "next": "end"
         }

@@ -26,7 +26,7 @@
     {
       "id": "start",
       "npcLine": "Hey mate,\nBank just walked past my desk, said 'RFC. Today.' and walked away. Very dramatic. 🎬 He didn't even stop for the snacks.\nCan you send me a short RFC for the export module? Problem, proposal, and what you need from us. I read emails on my phone between meetings, so short.\nCheers,\nJ-Hope",
-      "npcLine_vi": "Chào em,\nBank vừa đi ngang bàn anh, nói \"RFC. Hôm nay.\" rồi đi thẳng. Rất kịch tính. 🎬 Anh ấy còn không dừng lại lấy đồ ăn vặt.\nEm gửi anh một bản RFC ngắn cho module export được không? Vấn đề, đề xuất, và em cần gì từ team. Anh đọc email trên điện thoại giữa các cuộc họp, nên ngắn thôi nhé.\nThân,\nJ-Hope",
+      "npcLine_vi": "Chào em,\nBank vừa đi ngang bàn anh, nói \"RFC. Hôm nay.\" rồi đi thẳng. Rất kịch tính. 🎬 Anh ấy còn không dừng lại lấy đồ ăn vặt.\nEm gửi anh một bản đề xuất kỹ thuật (RFC) ngắn cho module xuất file (export) được không? Vấn đề, đề xuất, và em cần gì từ team. Anh đọc email trên điện thoại giữa các cuộc họp, nên ngắn thôi nhé.\nThân,\nJ-Hope",
       "guide_vi": "RFC (Request for Comments) = tài liệu đề xuất để mọi người góp ý trước khi làm. Cấu trúc ngắn gọn: Problem / Proposal / Ask. Đọc được trên điện thoại = mỗi ý một dòng.",
       "choices": [
         {
@@ -112,7 +112,7 @@
     {
       "id": "jungkook",
       "npcLine": "Hey mate,\nSmart move. Jungkook says the real problem is that big exports slow down the whole app. Microservices were just his first idea after his fourth coffee. ☕ He's now on his fifth and agrees with you.\nSo, in or out?\nJ-Hope",
-      "npcLine_vi": "Chào em,\nNước đi khôn ngoan. Jungkook nói vấn đề thật là các bản export lớn làm chậm cả ứng dụng. Microservices chỉ là ý tưởng đầu tiên sau ly cà phê thứ tư. ☕ Giờ cậu ấy đang ly thứ năm và đồng ý với em.\nVậy, đưa vào hay để ngoài?\nJ-Hope",
+      "npcLine_vi": "Chào em,\nNước đi khôn ngoan. Jungkook nói vấn đề thật là các lần xuất file (export) lớn làm chậm cả ứng dụng. Kiến trúc vi dịch vụ (microservices) chỉ là ý tưởng đầu tiên sau ly cà phê thứ tư. ☕ Giờ cậu ấy đang ly thứ năm và đồng ý với em.\nVậy, đưa vào hay để ngoài?\nJ-Hope",
       "choices": [
         {
           "text": "Hi J-Hope,\nIn, as step three: big exports run on the separate worker queue from Monday's design. Same benefit, no microservices. I'll credit Jungkook in the RFC.\nCheers",
@@ -125,7 +125,7 @@
           "score": 10,
           "explain_vi": "Đơn giản, nhưng vấn đề thật vẫn còn đó và có thể giải quyết dễ dàng.",
           "react": "Simple, sure. But the slow exports are still there, mate. Waiting.",
-          "react_vi": "Đơn giản thật. Nhưng mấy cái export chậm vẫn còn đó. Đang chờ đấy.",
+          "react_vi": "Đơn giản thật. Nhưng mấy lần xuất file (export) chậm vẫn còn đó. Đang chờ đấy.",
           "better": "Hi J-Hope,\nIn, as step three: big exports run on the separate worker queue. Same benefit, no microservices.\nCheers",
           "next": "questions"
         }
@@ -170,7 +170,7 @@
             "team": 1,
             "client": 1
           },
-          "explain_vi": "Có kế hoạch rollback cụ thể (feature flag, canary), và tôn trọng lịch của khách hàng. Daniel viết lại bằng chữ thường. Dấu hiệu bình tĩnh.",
+          "explain_vi": "Có kế hoạch quay về bản cũ (rollback) cụ thể (feature flag, canary), và tôn trọng lịch của khách hàng. Daniel viết lại bằng chữ thường. Dấu hiệu bình tĩnh.",
           "next": "end"
         },
         {
@@ -178,7 +178,7 @@
           "score": 8,
           "explain_vi": "Test kỹ đến đâu cũng cần đường lui. Và bạn quên mất buổi demo của Mara.",
           "react": "'Trust me, it always works' is the first line of every postmortem I've read.",
-          "react_vi": "'Tin em đi, lần nào cũng chạy' là câu mở đầu của mọi bản postmortem anh từng đọc.",
+          "react_vi": "'Tin em đi, lần nào cũng chạy' là câu mở đầu của mọi bản phân tích sự cố (postmortem) anh từng đọc.",
           "better": "Hi J-Hope,\nStep one ships behind a feature flag, to five branches first. And no changes during demo week.\nCheers",
           "next": "end"
         }
@@ -187,7 +187,7 @@
     {
       "id": "end",
       "npcLine": "Mate, that's a proper RFC. Problem, plan, scope, open questions, rollback, and you dodged the demo week. I'm giving it my sign-off. Bank replied with one word: 'Good.' I replied with a 🎉. He replied: 'No emojis.' Classic. 🏆\nCheers,\nJ-Hope",
-      "npcLine_vi": "Em ơi, đó mới là RFC đúng nghĩa. Vấn đề, kế hoạch, phạm vi, câu hỏi mở, rollback, và còn né được tuần demo. Anh ký duyệt. Bank trả lời đúng một chữ: \"Tốt.\" Anh trả lời bằng 🎉. Anh ấy trả lời: \"Không emoji.\" Kinh điển. 🏆\nThân,\nJ-Hope",
+      "npcLine_vi": "Em ơi, đó mới là RFC đúng nghĩa. Vấn đề, kế hoạch, phạm vi, câu hỏi mở, phương án quay về bản cũ (rollback), và còn né được tuần demo. Anh ký duyệt. Bank trả lời đúng một chữ: \"Tốt.\" Anh trả lời bằng 🎉. Anh ấy trả lời: \"Không emoji.\" Kinh điển. 🏆\nThân,\nJ-Hope",
       "end": true
     }
   ]

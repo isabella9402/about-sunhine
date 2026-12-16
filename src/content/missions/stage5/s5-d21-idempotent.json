@@ -6,7 +6,7 @@
   "type": "conversation",
   "channel": "slack",
   "title": "What if a job runs twice?",
-  "title_vi": "Nếu một job chạy hai lần thì sao?",
+  "title_vi": "Nếu một tác vụ (job) chạy hai lần thì sao?",
   "npc": "jungkook",
   "location": "open_space",
   "requires": [
@@ -24,7 +24,7 @@
     {
       "id": "start",
       "npcLine": "yo 👋 coffee #3, reading your design doc. question: a worker crashes halfway, the queue sends the job again. does the manager get the same PDF twice? Mara's managers already complain when they get ONE email 😅",
-      "npcLine_vi": "chào 👋 ly cà phê thứ 3, đang đọc tài liệu thiết kế của bạn. câu hỏi: một worker chết giữa chừng, hàng đợi gửi lại job. vậy quản lý có nhận cùng một file PDF hai lần không? các quản lý của Mara đã kêu ca khi nhận MỘT email rồi 😅",
+      "npcLine_vi": "chào 👋 ly cà phê thứ 3, đang đọc tài liệu thiết kế của bạn. câu hỏi: một tiến trình xử lý (worker) chết giữa chừng, hàng đợi gửi lại tác vụ (job). vậy quản lý có nhận cùng một file PDF hai lần không? các quản lý của Mara đã kêu ca khi nhận MỘT email rồi 😅",
       "guide_vi": "Idempotent = chạy một lần hay nhiều lần thì kết quả vẫn như nhau. Cách làm phổ biến: mỗi job có một ID, trước khi gửi thì kiểm tra ID đó đã xử lý chưa.",
       "choices": [
         {
@@ -86,7 +86,7 @@
     {
       "id": "retry",
       "npcLine": "nice 👍 next one: the email service goes down. how should the worker retry? and don't say 'every second, forever'. last time someone did that, we sent 40,000 requests in ten minutes. Daniel still has nightmares",
-      "npcLine_vi": "hay 👍 câu tiếp: dịch vụ email bị sập. worker nên thử lại thế nào? và đừng nói \"mỗi giây, mãi mãi\". lần trước có người làm vậy, mình gửi 40.000 request trong mười phút. Daniel vẫn còn gặp ác mộng",
+      "npcLine_vi": "hay 👍 câu tiếp: dịch vụ email bị sập. tiến trình xử lý (worker) nên thử lại thế nào? và đừng nói \"mỗi giây, mãi mãi\". lần trước có người làm vậy, mình gửi 40.000 yêu cầu (request) trong mười phút. Daniel vẫn còn gặp ác mộng",
       "guide_vi": "Exponential backoff = thời gian chờ giữa các lần thử lại tăng gấp đôi (1s, 2s, 4s, 8s...). Thêm \"jitter\" (độ trễ ngẫu nhiên) để các worker không thử lại cùng lúc, và giới hạn số lần thử.",
       "choices": [
         {
@@ -103,7 +103,7 @@
           "score": 10,
           "explain_vi": "Đỡ hơn, nhưng vẫn mãi mãi và tất cả worker vẫn thử cùng lúc. Dùng exponential backoff.",
           "react": "gentler, sure. but 40 workers retrying at the same second is still a stampede 🐃",
-          "react_vi": "nhẹ hơn thật. nhưng 40 worker cùng thử lại một giây vẫn là cả đàn trâu lao vào 🐃",
+          "react_vi": "nhẹ hơn thật. nhưng 40 tiến trình (worker) cùng thử lại một giây vẫn là cả đàn trâu lao vào 🐃",
           "better": "exponential backoff with jitter: wait 1s, 2s, 4s, 8s, up to five tries.",
           "next": "twist"
         },
@@ -120,7 +120,7 @@
     {
       "id": "twist",
       "npcLine": "uh oh 😬 just checked the repo. Hana merged the retry logic last night. 'every 1s, forever'. LGTM'd by... me. at 11pm. it's in the release that goes to prod at 4pm today",
-      "npcLine_vi": "toang rồi 😬 vừa xem repo. Hana đã merge phần retry tối qua. \"mỗi 1 giây, mãi mãi\". người duyệt LGTM là... mình. lúc 11 giờ đêm. và nó nằm trong bản phát hành lên production lúc 4 giờ chiều nay",
+      "npcLine_vi": "toang rồi 😬 vừa xem repo. Hana đã merge phần thử lại (retry) tối qua. \"mỗi 1 giây, mãi mãi\". người duyệt LGTM (trông ổn đấy) là... mình. lúc 11 giờ đêm. và nó nằm trong bản phát hành lên môi trường thật (production) lúc 4 giờ chiều nay",
       "guide_vi": "Phát hiện lỗi ngay trước khi phát hành: bình tĩnh, chặn rủi ro trước (hoãn hoặc tách thay đổi ra), rồi sửa. Không đổ lỗi cho người merge hay người duyệt. 💬 \"LGTM\" = looks good to me, đã duyệt.",
       "choices": [
         {
@@ -143,7 +143,7 @@
           "score": 6,
           "explain_vi": "Trông chờ vào may mắn và \"vibe\" thay vì xử lý lỗi. Email service từng sập rồi, Jungkook vừa kể chuyện 40.000 request xong. Phải revert trước giờ release. 😐",
           "react": "manifesting is not a deploy strategy. I tried it in 2023. Daniel still remembers 🙃",
-          "react_vi": "manifest không phải chiến lược deploy. mình thử năm 2023 rồi. Daniel vẫn còn nhớ 🙃",
+          "react_vi": "cầu được ước thấy (manifest) không phải chiến lược deploy. mình thử năm 2023 rồi. Daniel vẫn còn nhớ 🙃",
           "better": "let's revert that commit before 4pm, then fix it properly with Hana tomorrow.",
           "next": "dlq"
         },
@@ -160,7 +160,7 @@
     {
       "id": "dlq",
       "npcLine": "reverted ✅ Hana replied 'sorry!!' + 4 crying emojis, then 'can we pair at 9?' 🥹 last question: after five failed tries, what happens to the job? it just... disappears?",
-      "npcLine_vi": "đã revert ✅ Hana trả lời \"xin lỗi!!\" + 4 emoji khóc, rồi \"mai mình pair lúc 9 giờ được không?\" 🥹 câu cuối: sau năm lần thử thất bại, job đó đi đâu? cứ thế... biến mất à?",
+      "npcLine_vi": "đã hoàn tác (revert) ✅ Hana trả lời \"xin lỗi!!\" + 4 emoji khóc, rồi \"mai mình pair lúc 9 giờ được không?\" 🥹 câu cuối: sau năm lần thử thất bại, tác vụ (job) đó đi đâu? cứ thế... biến mất à?",
       "guide_vi": "Dead-letter queue = \"hàng đợi thư chết\": nơi chứa các job thất bại sau nhiều lần thử, để người kiểm tra và chạy lại sau. Luôn kèm cảnh báo (alert) khi có job rơi vào đó.",
       "choices": [
         {
@@ -186,7 +186,7 @@
     {
       "id": "end",
       "npcLine": "love it. idempotent jobs + backoff + dead-letter queue. adding it to the doc 📝 Daniel reacted with 🙏. he never uses emoji. this is historic. also I'm changing my status to 'no reviews after 10pm'. self-care ☕",
-      "npcLine_vi": "tuyệt. job idempotent + backoff + dead-letter queue. đang thêm vào tài liệu 📝 Daniel thả 🙏. anh ấy không bao giờ dùng emoji. đây là sự kiện lịch sử. với lại mình đổi status thành \"không review sau 10 giờ tối\". chăm sóc bản thân ☕",
+      "npcLine_vi": "tuyệt. tác vụ chạy lại không sinh trùng (idempotent) + giãn thời gian thử lại (backoff) + hàng đợi lỗi (dead-letter queue). đang thêm vào tài liệu 📝 Daniel thả 🙏. anh ấy không bao giờ dùng emoji. đây là sự kiện lịch sử. với lại mình đổi trạng thái thành \"không review sau 10 giờ tối\". chăm sóc bản thân ☕",
       "end": true
     }
   ]

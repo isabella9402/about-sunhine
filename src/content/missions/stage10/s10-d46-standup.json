@@ -1,0 +1,145 @@
+{
+  "id": "s10-d46-standup",
+  "stage": 10,
+  "day": 46,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up: the Director drops in",
+  "title_vi": "Stand-up: Giám đốc ghé qua",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "micromanage",
+    "hands-off"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "J-Hope claps once. \"Everyone, act natural! Our new Director of Delivery is visiting stand-up. Jungkook, stop hiding the energy drinks. Suga, eyes open. One eye is fine.\" He turns to you, grinning. \"Boss of bosses! Do you want to run it today?\"",
+      "npcLine_vi": "J-Hope vỗ tay một cái. \"Mọi người cứ tự nhiên! Giám đốc Triển khai Dự án mới của chúng ta ghé dự stand-up. Jungkook, đừng giấu nước tăng lực nữa. Suga, mở mắt ra. Một mắt cũng được.\" Anh ấy quay sang bạn, cười toe. \"Sếp của các sếp! Hôm nay em muốn điều hành không?\"",
+      "guide_vi": "Lên Giám đốc rồi thì stand-up không còn là sân khấu của bạn. Hands-off = không can thiệp vào việc hằng ngày, để team tự làm chủ. Micromanage = quản lý vi mô, soi từng việc nhỏ của người khác.",
+      "choices": [
+        {
+          "text": "No, it's your stand-up, J-Hope. I'm just here to listen. Put me last, thirty seconds, and pretend I'm a plant.",
+          "text_vi": "Không đâu, stand-up này là của anh mà, anh J-Hope. Em chỉ đến để nghe thôi. Cho em nói cuối, ba mươi giây, và cứ coi em như một chậu cây.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả lại quyền điều hành cho J-Hope, tự giới hạn thời gian của mình, và thêm chút hài hước để team bớt căng. Rất đúng tinh thần không can thiệp (hands-off).",
+          "next": "listen"
+        },
+        {
+          "text": "Thanks, but you run it. I'll stay hands-off today and just take notes, if that's okay with everyone.",
+          "text_vi": "Cảm ơn anh, nhưng anh điều hành nhé. Hôm nay em sẽ không can thiệp, chỉ ghi chép thôi, nếu mọi người thấy ổn.",
+          "score": 22,
+          "explain_vi": "Lịch sự và đúng vai. Thiếu một chút ấm áp, nhưng vẫn tốt.",
+          "next": "listen"
+        },
+        {
+          "text": "Sure, I'll run it! Everyone, I'd like a detailed update from each of you: every ticket, its status, and how many hours you spent on it yesterday.",
+          "text_vi": "Được, em điều hành! Mọi người ơi, mình muốn mỗi người cập nhật chi tiết: từng ticket, trạng thái, và hôm qua mất bao nhiêu giờ cho nó.",
+          "score": 8,
+          "explain_vi": "Giám đốc hỏi số giờ của từng ticket là dấu hiệu điển hình của quản lý vi mô (micromanage). Cả phòng vừa nín thở cùng lúc.",
+          "better": "No, it's your stand-up. I'll go last, thirty seconds.",
+          "better_vi": "Không đâu, stand-up này là của anh. Em nói cuối, ba mươi giây thôi.",
+          "react": "Hours per ticket? Jungkook just went pale. Suga opened both eyes. That's a first.",
+          "react_vi": "Số giờ từng ticket á? Jungkook vừa tái mặt. Suga mở cả hai mắt. Lần đầu tiên luôn đó.",
+          "next": "listen"
+        },
+        {
+          "text": "Can we skip stand-up today? Directors don't really do stand-ups. I'll read the notes later, maybe.",
+          "text_vi": "Hôm nay bỏ stand-up được không? Giám đốc thì đâu cần dự stand-up. Để em đọc ghi chú sau, chắc vậy.",
+          "score": 2,
+          "explain_vi": "Ngày đầu làm Giám đốc mà đã coi thường nghi thức của team. Team sẽ nhớ chuyện này lâu hơn bạn nghĩ.",
+          "better": "It's your stand-up. I'm just here to listen.",
+          "better_vi": "Stand-up này là của anh. Em chỉ đến để nghe thôi.",
+          "react": "Day one as Director and stand-up is already beneath you? The plant would have stayed!",
+          "react_vi": "Ngày đầu làm Giám đốc mà đã thấy stand-up không đáng dự rồi á? Chậu cây còn ở lại cơ mà!",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "npcLine": "Jungkook: \"yesterday, the Nova tracking API. today, still the Nova tracking API. blocker: Priya's team changed the data format overnight. again.\" He glances at you, then at J-Hope, unsure who he's talking to now. The whole room glances with him.",
+      "npcLine_vi": "Jungkook: \"hôm qua, API theo dõi đơn của Nova. hôm nay, vẫn là API theo dõi đơn của Nova. vướng mắc: team của chị Priya đổi định dạng dữ liệu qua đêm. lại nữa.\" Cậu ấy liếc bạn, rồi liếc J-Hope, không chắc giờ mình đang báo cáo cho ai. Cả phòng liếc theo.",
+      "guide_vi": "Mọi ánh mắt đổ về Giám đốc. Đừng nhảy vào giải quyết thay tech lead. Hãy trả quyết định về đúng người và cho biết bạn hỗ trợ ở đâu (ví dụ nói chuyện với khách hàng).",
+      "choices": [
+        {
+          "text": "That's J-Hope's call, not mine. J-Hope, if you need someone to talk to Priya about format changes, ping me and I'll handle it.",
+          "text_vi": "Việc đó anh J-Hope quyết, không phải em. Anh J-Hope, nếu cần người nói chuyện với chị Priya về chuyện đổi định dạng thì cứ nhắn em, em sẽ lo.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả quyết định kỹ thuật cho tech lead, và nhận đúng phần việc của Giám đốc: xử lý với khách hàng.",
+          "next": "update"
+        },
+        {
+          "text": "Sounds like a pattern. J-Hope, could we talk after stand-up about how to stop surprise format changes?",
+          "text_vi": "Nghe như chuyện lặp đi lặp lại rồi. Anh J-Hope, sau stand-up mình bàn cách chặn mấy vụ đổi định dạng bất ngờ này được không?",
+          "score": 22,
+          "explain_vi": "Nhận ra vấn đề hệ thống và chuyển cuộc bàn bạc ra ngoài stand-up. Tốt.",
+          "next": "update"
+        },
+        {
+          "text": "Show me the code, Jungkook. I'll pair with you this afternoon and we'll write the new parser together, line by line, until it works.",
+          "text_vi": "Cho mình xem code đi Jungkook. Chiều nay mình ngồi code cùng bạn, viết lại bộ phân tích dữ liệu từng dòng một cho đến khi chạy được.",
+          "score": 8,
+          "explain_vi": "Giám đốc ngồi viết bộ phân tích dữ liệu thay team: vừa quản lý vi mô (micromanage), vừa bỏ trống việc của chính mình (khách hàng, quy trình).",
+          "better": "That's J-Hope's call. If you need someone to talk to Priya, ping me.",
+          "better_vi": "Việc đó anh J-Hope quyết. Nếu cần người nói chuyện với chị Priya thì cứ nhắn em.",
+          "react": "Pair with the Director? Jungkook is now typing slower than ever. With his elbows.",
+          "react_vi": "Code cặp với Giám đốc á? Jungkook giờ gõ phím chậm chưa từng thấy. Bằng khuỷu tay.",
+          "next": "update"
+        }
+      ]
+    },
+    {
+      "id": "update",
+      "npcLine": "J-Hope: \"Last but not least, our Director! Thirty seconds. Copter would time you, but he's at the town hall rehearsal, timing Bank.\"",
+      "npcLine_vi": "J-Hope: \"Cuối cùng nhưng không kém phần quan trọng, Giám đốc của chúng ta! Ba mươi giây. Đáng lẽ Copter sẽ bấm giờ, nhưng cậu ấy đang ở buổi tập cho buổi họp toàn công ty (town hall), bấm giờ cho anh Bank.\"",
+      "guide_vi": "Cập nhật của Giám đốc nên ngắn: việc chính hôm nay và một lời nhờ cụ thể giúp team bớt việc, không phải thêm việc.",
+      "choices": [
+        {
+          "text": "Today: setting up a small PMO, and the town hall at four. One ask: tell me which status report you hate most. I'd like to kill it.",
+          "text_vi": "Hôm nay: lập một văn phòng quản lý dự án (PMO) nhỏ, và buổi họp toàn công ty lúc bốn giờ. Nhờ mọi người một việc: cho mình biết báo cáo tình trạng nào mọi người ghét nhất. Mình muốn khai tử nó.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ngắn, rõ, và lời nhờ cho thấy PMO sẽ bớt giấy tờ chứ không thêm. Team bắt đầu tin bạn.",
+          "next": "end"
+        },
+        {
+          "text": "PMO setup today, town hall at four. No blockers. If anything's stuck on the client side, I'm your person.",
+          "text_vi": "Hôm nay lập PMO, bốn giờ có buổi họp toàn công ty. Không có vướng mắc. Có gì kẹt phía khách hàng thì cứ tìm mình.",
+          "score": 22,
+          "explain_vi": "Gọn và đề nghị hỗ trợ đúng chỗ.",
+          "next": "end"
+        },
+        {
+          "text": "So, my vision for delivery is a journey. Let me walk you through the five pillars, the three values, and the new governance framework I drafted last night at two a.m.",
+          "text_vi": "Vậy, tầm nhìn của mình về việc giao hàng là một hành trình. Để mình trình bày năm trụ cột, ba giá trị, và khung quản trị mới mà mình soạn lúc hai giờ sáng hôm qua.",
+          "score": 8,
+          "explain_vi": "Ba mươi giây biến thành bài diễn văn. Để dành cho buổi họp toàn công ty (town hall), và tốt nhất là bỏ bớt trụ cột.",
+          "better": "Today: the PMO and the town hall. Tell me which status report you hate most.",
+          "better_vi": "Hôm nay: PMO và buổi họp toàn công ty. Cho mình biết báo cáo tình trạng nào mọi người ghét nhất.",
+          "react": "Five pillars? Suga fell asleep at pillar two. Standing up. Impressive, honestly.",
+          "react_vi": "Năm trụ cột á? Suga ngủ gật từ trụ cột thứ hai. Đứng ngủ luôn. Nói thật là cũng đáng nể.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hands shoot up. Three people name the Friday status report at the same time. J-Hope beams. \"Best stand-up all week!\" Suga, from under his hood: \"town hall mic tested. it works. it also plays Jin's playlist. can't stop it.\"",
+      "npcLine_vi": "Tay giơ lên khắp nơi. Ba người cùng lúc gọi tên bản báo cáo tình trạng thứ Sáu. J-Hope cười rạng rỡ. \"Stand-up hay nhất tuần!\" Suga nói vọng ra từ dưới mũ hoodie: \"micro cho buổi họp toàn công ty test rồi. chạy được. nó còn phát danh sách nhạc của anh Jin. không tắt được.\"",
+      "end": true
+    }
+  ]
+}

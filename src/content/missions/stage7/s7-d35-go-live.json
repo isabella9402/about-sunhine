@@ -46,7 +46,7 @@
           "score": 8,
           "explain_vi": "Quyết định mà không có bằng chứng. Cả phòng nhìn nhau, không ai dám nói gì. Đó chính là vấn đề.",
           "react": "Meeting over? But I brought a checklist! It has colours! And evidence!",
-          "react_vi": "Hết họp rồi á? Nhưng mình mang checklist tới mà! Có màu! Có bằng chứng!",
+          "react_vi": "Hết họp rồi á? Nhưng mình mang danh sách kiểm tra (checklist) tới mà! Có màu! Có bằng chứng!",
           "better": "Let's go through the checklist line by line. Each owner says go or no-go, with evidence.",
           "next": "checklist"
         },
@@ -64,8 +64,8 @@
     {
       "id": "checklist",
       "npcLine": "Tomás: \"QA: 312 tests green, load test passed at 15,000 users, pen test signed.\" Daniel: \"Migration rehearsed this morning from Jungkook's runbook. Clean. Rollback... tested on staging. But not together with the migration.\" Silence. Somebody's chair creaks.",
-      "npcLine_vi": "Tomás: \"QA: 312 test xanh, load test đạt ở 15.000 người dùng, pen test đã ký.\" Daniel: \"Sáng nay đã chạy thử migration theo runbook của Jungkook. Sạch sẽ. Rollback... đã test trên staging. Nhưng chưa test cùng với migration.\" Im lặng. Ghế của ai đó kêu cót két.",
-      "guide_vi": "Một kế hoạch rollback chưa được test đầy đủ không phải là kế hoạch, mà là hy vọng. Lấp lỗ hổng trước giờ ra mắt nếu còn thời gian.",
+      "npcLine_vi": "Tomás: \"QA: 312 test xanh, kiểm thử tải (load test) đạt ở 15.000 người dùng, kiểm thử xâm nhập (pen test) đã ký.\" Daniel: \"Sáng nay đã chạy thử chuyển đổi dữ liệu (migration) theo sổ tay vận hành (runbook) của Jungkook. Sạch sẽ. Quay về bản cũ (rollback)... đã test trên staging. Nhưng chưa test cùng với chuyển đổi dữ liệu.\" Im lặng. Ghế của ai đó kêu cót két.",
+      "guide_vi": "Một kế hoạch quay về bản cũ (rollback) chưa được test đầy đủ không phải là kế hoạch, mà là hy vọng. Lấp lỗ hổng trước giờ ra mắt nếu còn thời gian.",
       "choices": [
         {
           "text": "That's a gap. A rollback we haven't tested with the migration is a hope, not a plan. Can we run it on staging this afternoon, before cutover?",
@@ -85,7 +85,7 @@
         {
           "text": "We probably won't need a rollback anyway. The migration worked fine on staging, and we've tested each piece separately, so let's not waste the afternoon.",
           "score": 8,
-          "explain_vi": "Daniel nhắc: lần trước rollback mất bốn tiếng, trong bóng tối, với pizza nguội. Không ai muốn lặp lại.",
+          "explain_vi": "Daniel nhắc: lần trước quay về bản cũ (rollback) mất bốn tiếng, trong bóng tối, với pizza nguội. Không ai muốn lặp lại.",
           "react": "Tested separately is like testing the car and the wheels, but never together.",
           "react_vi": "Test riêng giống như test xe và test bánh xe, nhưng chưa bao giờ lắp chung.",
           "better": "A rollback we haven't tested with the migration is a hope, not a plan. Can we run it this afternoon?",
@@ -97,7 +97,7 @@
       "id": "rollback",
       "npcLine": "Daniel: \"Ninety minutes on staging. I can start at one.\" He draws a line on the board. \"And let's be clear: after seven tonight, the data has changed too much to roll back. That's our point of no return.\" Tomás writes '7PM ☠️' next to it.",
       "npcLine_vi": "Daniel: \"Chín mươi phút trên staging. Mình bắt đầu lúc một giờ được.\" Anh ấy kẻ một đường trên bảng. \"Và nói rõ nhé: sau bảy giờ tối, dữ liệu đã thay đổi quá nhiều để rollback. Đó là điểm không thể quay lại.\" Tomás viết '7PM ☠️' bên cạnh.",
-      "guide_vi": "Point of no return = điểm không thể quay lại. Trước đó: rollback. Sau đó: fix forward (sửa tiến). Mọi bên liên quan cần biết mốc này.",
+      "guide_vi": "Point of no return = điểm không thể quay lại. Trước đó: quay về bản cũ (rollback). Sau đó: fix forward (sửa tiến). Mọi bên liên quan cần biết mốc này.",
       "choices": [
         {
           "text": "Perfect. Before seven we roll back, after seven we fix forward. Daniel makes the call; nobody waits for permission. I'll brief support and Mara by three.",

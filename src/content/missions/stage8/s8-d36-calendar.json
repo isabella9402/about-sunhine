@@ -1,0 +1,219 @@
+{
+  "id": "s8-d36-calendar",
+  "stage": 8,
+  "day": 36,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Calendar Tetris with Hana",
+  "title_vi": "Xếp lịch kiểu Tetris cùng Hana",
+  "npc": "hana",
+  "location": "open_space",
+  "vocab": [
+    "clash",
+    "placeholder",
+    "decline",
+    "delegate"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hana has printed your calendar. Both weeks. In colour. \"Okay! 🎨 I colour-coded it: Lotus is teal, Nova is orange, and everything that clashes is red. It's... mostly red. You have thirty-one meetings this week. Where do we start?\"",
+      "npcLine_vi": "Hana đã in lịch của anh/chị ra. Cả hai tuần. In màu. \"Dạ! 🎨 Em tô màu rồi ạ: Lotus màu xanh mòng két, Nova màu cam, cái gì trùng giờ thì màu đỏ. Mà nó... đỏ gần hết. Tuần này anh/chị có ba mươi mốt cuộc họp. Mình bắt đầu từ đâu ạ?\"",
+      "guide_vi": "Clash = trùng lịch. Bắt đầu bằng việc phân loại: họp nào bạn PHẢI có mặt, họp nào giao lại được, họp nào không cần bạn. Đừng lao vào xếp lại từng ô một.",
+      "choices": [
+        {
+          "text": "Thanks, Hana, this is gold. Let's sort them first: meetings only I can run, ones someone else can cover, and ones that don't need me at all.",
+          "text_vi": "Cảm ơn em, cái này quý lắm. Mình phân loại trước đã: họp chỉ mình chủ trì được, họp người khác thay được, và họp hoàn toàn không cần mình.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Phân loại trước khi xếp lịch. Ba nhóm đơn giản giúp Hana học được cách nghĩ, không chỉ cách kéo thả ô lịch.",
+          "next": "triage"
+        },
+        {
+          "text": "Red first. For each clash, let's ask three things: who's the client, what's the decision, and could it be an email? Then we move things around.",
+          "text_vi": "Làm màu đỏ trước. Với mỗi chỗ trùng lịch, mình hỏi ba câu: khách hàng là ai, cần quyết định gì, và có thể thay bằng email không? Rồi mới dời lịch.",
+          "score": 22,
+          "explain_vi": "Ba câu hỏi rất thực tế. Phân loại toàn bộ lịch trước thì còn gỡ được cả những buổi chưa trùng nhưng không cần bạn.",
+          "next": "triage"
+        },
+        {
+          "text": "Let's just accept everything and see what happens. Most meetings end early anyway, and I can run between rooms if I have to. It'll be good exercise.",
+          "text_vi": "Cứ nhận hết đi rồi tính. Đằng nào phần lớn các cuộc họp cũng xong sớm, và mình có thể chạy qua lại giữa các phòng nếu cần. Coi như tập thể dục.",
+          "score": 8,
+          "explain_vi": "Ba mươi mốt cuộc họp không tự xếp lại được. Và Hana đang học cách làm việc từ chính bạn.",
+          "better": "Let's sort them first: meetings only I can run, ones someone else can cover, and ones that don't need me.",
+          "better_vi": "Mình phân loại trước: họp chỉ mình chủ trì được, họp người khác thay được, và họp không cần mình.",
+          "react": "Run between rooms? The Nova room is on the fourth floor. And the lift is very slow.",
+          "react_vi": "Chạy giữa các phòng ạ? Phòng của Nova ở tầng bốn. Mà thang máy chậm lắm ạ.",
+          "next": "triage"
+        },
+        {
+          "text": "Delete them all and block the whole week as 'focus time'. If something is important, people will find me eventually.",
+          "text_vi": "Xóa hết đi, chặn cả tuần thành 'thời gian tập trung'. Chuyện gì quan trọng thì kiểu gì người ta cũng tìm ra mình.",
+          "score": 2,
+          "explain_vi": "Xóa cả buổi khởi động với khách hàng lẫn lịch của CEO? Hana sẽ làm theo thật đấy.",
+          "better": "Let's sort them first: only-me, someone else, and not needed.",
+          "better_vi": "Mình phân loại trước: chỉ mình làm được, người khác thay được, và không cần thiết.",
+          "react": "Delete Mr. Hung's meeting too? My hands are shaking just thinking about it 😳",
+          "react_vi": "Xóa cả cuộc họp của anh Hùng ạ? Em mới nghĩ thôi mà tay đã run rồi 😳",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "triage",
+      "npcLine": "Hana: \"Sorted! Only-you: the Lotus kickoff, the Nova intro call, and the contract meeting with Bank. Someone else: the daily Lotus bug triage and the weekly vendor check-in. Not you at all: 'Snack Committee Planning'. That one is Jin's.\" She pauses. \"But the Nova call and Mara's kickoff are both at ten. Both are only-you.\"",
+      "npcLine_vi": "Hana: \"Phân loại xong rồi ạ! Chỉ anh/chị: buổi khởi động Lotus, cuộc gọi làm quen với Nova, và buổi họp hợp đồng với anh Bank. Người khác thay được: buổi phân loại bug Lotus hằng ngày và buổi cập nhật hằng tuần với nhà cung cấp. Không cần anh/chị: 'Họp kế hoạch Ban Đồ ăn vặt'. Cái đó là của anh Jin.\" Cô ấy ngừng lại. \"Nhưng cuộc gọi Nova và buổi khởi động của chị Mara đều lúc mười giờ. Cả hai đều 'chỉ anh/chị'.\"",
+      "guide_vi": "Hai việc chỉ bạn làm được lại trùng giờ. Ưu tiên cam kết đã có, đề xuất giờ mới cho cuộc còn lại, và giữ chỗ (placeholder) trong lịch cho các lựa chọn thay thế.",
+      "choices": [
+        {
+          "text": "Then Mara keeps ten, she booked first. Could you offer Nova two slots this afternoon, with a placeholder in my calendar for each until they pick?",
+          "text_vi": "Vậy chị Mara giữ mười giờ, chị ấy đặt trước. Em đề xuất cho Nova hai khung giờ chiều nay, và giữ chỗ (placeholder) trong lịch của mình cho cả hai tới khi họ chọn nhé?",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Có nguyên tắc (ai đặt trước giữ giờ), có phương án cho khách mới, và dùng placeholder để không ai chen vào hai khung giờ đó.",
+          "next": "delegate"
+        },
+        {
+          "text": "Let's ask the Nova side what suits them this week. New client, first impression: we move for them, but we offer a couple of times, not a blank cheque.",
+          "text_vi": "Mình hỏi phía Nova xem tuần này họ tiện giờ nào. Khách mới, ấn tượng đầu tiên: mình dời lịch vì họ, nhưng đưa ra vài khung giờ, chứ không phải tờ séc khống.",
+          "score": 22,
+          "explain_vi": "Tôn trọng khách mới mà vẫn kiểm soát lịch. Giữ chỗ sẵn trong lịch sẽ giúp phương án này chắc hơn.",
+          "next": "delegate"
+        },
+        {
+          "text": "Move Mara, she's an old client and she'll understand. New clients matter more, and Nova is a bigger company. Mara can have Friday afternoon instead.",
+          "text_vi": "Dời chị Mara đi, khách cũ mà, chị ấy sẽ hiểu. Khách mới quan trọng hơn, Nova lại là công ty lớn hơn. Chị Mara lấy chiều thứ Sáu là được.",
+          "score": 8,
+          "explain_vi": "Khách cũ đang đọc tin bạn có khách mới trên LinkedIn. Dời họ đi ngay ngày khởi động là xác nhận nỗi lo của họ.",
+          "better": "Mara keeps ten, she booked first. Could you offer Nova two slots this afternoon?",
+          "better_vi": "Chị Mara giữ mười giờ vì chị ấy đặt trước. Em đề xuất cho Nova hai khung giờ chiều nay nhé?",
+          "react": "Friday afternoon... Mara once told me Friday afternoons are 'for crying in the car' 😬",
+          "react_vi": "Chiều thứ Sáu... chị Mara từng nói với em chiều thứ Sáu là 'để ngồi khóc trong xe' 😬",
+          "next": "delegate"
+        }
+      ]
+    },
+    {
+      "id": "delegate",
+      "npcLine": "\"Okay! Next: the daily Lotus bug triage. You run it every morning at nine. Jin says Senior PMs must learn to delegate.\" She looks at you, then at her shoes, then back at you. \"...I could try? I've watched you do it twelve times. I took notes. Colour-coded.\"",
+      "npcLine_vi": "\"Dạ! Tiếp theo: buổi phân loại bug Lotus hằng ngày. Anh/chị chủ trì lúc chín giờ mỗi sáng. Anh Jin bảo Senior PM phải học cách giao việc.\" Cô ấy nhìn bạn, rồi nhìn xuống giày, rồi lại nhìn bạn. \"...Em thử được không ạ? Em xem anh/chị làm mười hai lần rồi. Em có ghi chú. Tô màu hẳn hoi.\"",
+      "guide_vi": "Delegate = giao việc (kèm quyền và trách nhiệm). Giao cho người mới cần: kết quả mong đợi rõ ràng, một lưới an toàn, và sự tin tưởng thật.",
+      "choices": [
+        {
+          "text": "I'd love that. You run triage from tomorrow, Daniel backs you up this week, and we review on Friday. You decide; ask me only for a P1.",
+          "text_vi": "Mình rất muốn vậy. Từ mai em chủ trì buổi phân loại, tuần này Daniel hỗ trợ em, và thứ Sáu mình cùng xem lại. Em quyết định; chỉ hỏi mình khi có lỗi P1.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Giao việc đúng nghĩa: giao cả quyền quyết định, có người hỗ trợ, có buổi xem lại, và ranh giới rõ (chỉ P1 mới hỏi).",
+          "next": "twist"
+        },
+        {
+          "text": "Let's try it this week: you run it, I sit in silently on Monday, then I step away. If anything feels unclear, write it down and we'll go through it.",
+          "text_vi": "Tuần này mình thử nhé: em chủ trì, thứ Hai mình ngồi dự mà không nói gì, rồi mình rút ra. Có gì chưa rõ thì em ghi lại, mình cùng xem.",
+          "score": 22,
+          "explain_vi": "Lộ trình giao việc từ từ rất tốt. Nói rõ em được tự quyết tới đâu thì Hana sẽ tự tin hơn.",
+          "next": "twist"
+        },
+        {
+          "text": "Maybe later. Triage is a bit too important to hand over right now, so I'd better keep it myself. I'll just come in at eight-thirty instead.",
+          "text_vi": "Để sau nhé. Buổi phân loại hơi quan trọng để giao lúc này, nên mình giữ thì hơn. Mình đi làm sớm từ tám rưỡi là được.",
+          "score": 8,
+          "explain_vi": "Không chịu giao việc thì Senior PM thành nút thắt cổ chai, và Hana không bao giờ lớn lên được.",
+          "better": "I'd love that. You run triage from tomorrow, Daniel backs you up, and we review on Friday.",
+          "better_vi": "Mình rất muốn vậy. Từ mai em chủ trì buổi phân loại, Daniel hỗ trợ, thứ Sáu mình cùng xem lại.",
+          "react": "Oh. Okay. I'll put my colour-coded notes... back in the drawer 🥲",
+          "react_vi": "Ồ. Dạ. Em cất mấy trang ghi chú tô màu... lại vào ngăn kéo vậy 🥲",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Hana's laptop pings. \"Oh no. Bank just accepted the Nova call... and moved it back to ten. Because 'ten is a good number'. Copter added a note: 'He wants to meet them. I could not stop him. I did not lie to him either.' So now Bank, Nova and Mara's kickoff are all at ten.\"",
+      "npcLine_vi": "Laptop của Hana kêu ting. \"Thôi chết. Anh Bank vừa nhận cuộc gọi Nova... và dời nó về lại mười giờ. Vì 'mười là con số đẹp'. Anh Copter ghi chú thêm: 'Anh ấy muốn gặp họ. Tôi không cản được. Tôi cũng không nói dối anh ấy.' Vậy là giờ anh Bank, Nova và buổi khởi động của chị Mara đều vào mười giờ ạ.\"",
+      "guide_vi": "Sếp tự đổi lịch. Đừng than phiền về sếp trước mặt người mới. Nói chuyện với người có quyền (Copter, Bank) và đưa phương án cụ thể. Decline = từ chối (lời mời họp), nên kèm lý do và giờ khác.",
+      "choices": [
+        {
+          "text": "Okay, no panic. I'll message Copter: Bank opens the Nova call at ten with a warm welcome, and I join at 10:45 after Mara's kickoff. Could you send me both links?",
+          "text_vi": "Được rồi, không hoảng. Mình sẽ nhắn anh Copter: anh Bank mở đầu cuộc gọi Nova lúc mười giờ bằng lời chào đón, còn mình vào lúc 10 giờ 45 sau buổi của chị Mara. Em gửi mình cả hai link nhé?",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Biến thay đổi của sếp thành lợi thế: CEO chào khách mới, bạn vào phần làm việc. Bình tĩnh, cụ thể, không ai mất mặt.",
+          "next": "protect"
+        },
+        {
+          "text": "Could you decline the new invite politely for me, with a short note: 'Clash with a client kickoff, proposing 10:45 instead'? I'll explain it to Bank myself well before ten.",
+          "text_vi": "Em từ chối (decline) lời mời mới giúp mình một cách lịch sự nhé, kèm ghi chú ngắn: 'Trùng với buổi khởi động của khách hàng, xin đề xuất 10 giờ 45'? Mình sẽ tự giải thích với anh Bank từ trước mười giờ.",
+          "score": 22,
+          "explain_vi": "Từ chối có lý do và có giờ thay thế, lại tự mình nói với sếp. Chỉ hơi cứng: Bank muốn gặp khách, sao không để anh ấy mở đầu?",
+          "next": "protect"
+        },
+        {
+          "text": "Classic Bank. He does this every time and nobody ever tells him. Let's just leave it, and I'll skip the first part of the Lotus kickoff.",
+          "text_vi": "Đúng kiểu anh Bank. Lần nào cũng thế mà chẳng ai nói với anh ấy. Thôi kệ đi, mình bỏ phần đầu buổi khởi động Lotus vậy.",
+          "score": 8,
+          "explain_vi": "Than phiền về CEO trước mặt người mới, rồi hy sinh luôn khách hàng cũ. Hai lỗi trong một câu.",
+          "better": "I'll message Copter: Bank opens the Nova call at ten, and I join at 10:45 after Mara's kickoff.",
+          "better_vi": "Mình sẽ nhắn anh Copter: anh Bank mở đầu cuộc gọi Nova lúc mười giờ, mình vào lúc 10 giờ 45 sau buổi của chị Mara.",
+          "react": "Um... Copter is reading this over my shoulder. He's writing something down 😳",
+          "react_vi": "Dạ... anh Copter đang đọc qua vai em. Anh ấy đang ghi gì đó 😳",
+          "next": "protect"
+        }
+      ]
+    },
+    {
+      "id": "protect",
+      "npcLine": "Hana: \"Done! One last thing. Your Thursday has no lunch. And no gaps. It's nine meetings in a row. My mum says people who skip lunch make bad decisions. She's a nurse, so it's science.\"",
+      "npcLine_vi": "Hana: \"Xong rồi ạ! Còn một việc. Thứ Năm của anh/chị không có giờ ăn trưa. Cũng không có khoảng trống nào. Chín cuộc họp liền nhau. Mẹ em bảo người bỏ bữa trưa hay ra quyết định tệ. Mẹ em là y tá, nên đó là khoa học ạ.\"",
+      "guide_vi": "Bảo vệ thời gian của chính mình cũng là kỷ luật của Senior PM. Gộp các buổi họp nhỏ, chừa khoảng trống, và làm gương cho người mới.",
+      "choices": [
+        {
+          "text": "Your mum's right. Let's block twelve to one every day as 'lunch, do not book', and merge three of those Thursday meetings into one check-in.",
+          "text_vi": "Mẹ em nói đúng. Mình chặn từ mười hai giờ tới một giờ mỗi ngày, ghi 'giờ ăn trưa, không đặt lịch', và gộp ba cuộc họp thứ Năm thành một buổi cập nhật chung.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Bảo vệ giờ nghỉ bằng một quy tắc cố định, và giảm số cuộc họp thay vì chỉ dời chúng đi. Hana học được cả hai.",
+          "next": "end"
+        },
+        {
+          "text": "Let's make the weekly vendor check-in an email update instead, and move one Nova session to Friday. That gives me an hour to breathe and eat something.",
+          "text_vi": "Mình đổi buổi cập nhật hằng tuần với nhà cung cấp thành email, và dời một buổi Nova sang thứ Sáu. Vậy mình có một tiếng để thở và ăn chút gì đó.",
+          "score": 22,
+          "explain_vi": "Thực tế và cụ thể. Một quy tắc cố định cho giờ ăn trưa sẽ bảo vệ bạn cả những tuần sau.",
+          "next": "end"
+        },
+        {
+          "text": "Lunch is for juniors. I'll eat a protein bar between meetings, it's fine. Senior PMs run on coffee and calendar invites, that's the job now.",
+          "text_vi": "Ăn trưa là chuyện của nhân viên mới. Mình ăn thanh protein giữa các cuộc họp là được. Senior PM chạy bằng cà phê và lời mời họp, công việc bây giờ là vậy.",
+          "score": 8,
+          "explain_vi": "Người mới học theo những gì bạn làm, không phải những gì bạn nói. Kiệt sức không phải là cấp bậc.",
+          "better": "Let's block twelve to one every day as 'lunch, do not book'.",
+          "better_vi": "Mình chặn từ mười hai giờ tới một giờ mỗi ngày, ghi 'giờ ăn trưa, không đặt lịch'.",
+          "react": "A protein bar... I'm telling my mum. She'll send soup. A big soup 🍲",
+          "react_vi": "Thanh protein... em sẽ mách mẹ. Mẹ em sẽ gửi canh tới. Một nồi canh to 🍲",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hana prints the new calendar. Fewer reds, more teal, and one orange block labelled 'Nova, 10:45'. At noon every day: 'LUNCH. DO NOT BOOK. (Hana's mum says.)' \"I'm pinning this to your monitor,\" she says. \"And one copy for Copter. He asked. He said 'for the minutes'.\"",
+      "npcLine_vi": "Hana in cuốn lịch mới. Ít màu đỏ hơn, nhiều xanh mòng két hơn, và một ô màu cam ghi 'Nova, 10:45'. Mười hai giờ trưa mỗi ngày: 'ĂN TRƯA. KHÔNG ĐẶT LỊCH. (Mẹ Hana dặn.)' \"Em ghim cái này lên màn hình của anh/chị nhé,\" cô ấy nói. \"Và một bản cho anh Copter. Anh ấy xin. Anh ấy bảo 'để lưu biên bản'.\"",
+      "end": true
+    }
+  ]
+}

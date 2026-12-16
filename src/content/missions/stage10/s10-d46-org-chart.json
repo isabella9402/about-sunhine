@@ -1,0 +1,141 @@
+{
+  "id": "s10-d46-org-chart",
+  "stage": 10,
+  "day": 46,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Your nameplate, your org chart, and your skip-levels",
+  "title": "Sort out your nameplate and your new team",
+  "title_vi": "Sửa biển tên và sắp xếp team mới",
+  "npc": "jin",
+  "location": "hr",
+  "vocab": [
+    "org-chart",
+    "direct-report",
+    "skip-level-meeting"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nLovely news: your nameplate has arrived! It says 'Directory of Delivery'. You are now a phone book. I've sent it back. Copter has volunteered to proofread the new one. With a ruler.\nAlso, the new org chart: you have four direct reports, the PMs. Bank would like you to start skip-level meetings with their teams. Thoughts?\nBest regards,\nJin, HR Manager (handsome, and proofreading everything twice now)",
+      "npcLine_vi": "Chào em,\nTin vui đây: biển tên của em tới rồi! Trên đó ghi 'Directory of Delivery'. Giờ em là một cuốn danh bạ điện thoại. Anh đã gửi trả lại. Copter xung phong soát lỗi bản mới. Bằng thước kẻ.\nNgoài ra, sơ đồ tổ chức (org chart) mới: em có bốn người báo cáo trực tiếp, là các PM. Anh Bank muốn em bắt đầu họp vượt cấp với team của họ. Em nghĩ sao?\nThân,\nJin, Trưởng phòng Nhân sự (đẹp trai, và giờ soát lỗi mọi thứ hai lần)",
+      "guide_vi": "Org chart = sơ đồ tổ chức. Direct report = người báo cáo trực tiếp cho bạn. Skip-level meeting = cuộc họp vượt cấp: bạn gặp nhân viên của cấp dưới mình. Gặp quản lý trực tiếp trước, để không ai bị bất ngờ.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nThank you! 'Director', please, not a phone book. Before any skip-level meetings, I'd like a one-to-one with each of my four direct reports this week, so they hear the plan from me first.\nBest regards",
+          "text_vi": "Chào anh Jin,\nCảm ơn anh! Nhờ anh sửa thành 'Director' giúp em, đừng biến em thành danh bạ. Trước khi họp vượt cấp, tuần này em muốn gặp riêng từng người trong bốn người báo cáo trực tiếp, để họ nghe kế hoạch từ em trước.\nThân",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Sửa lỗi nhanh, và tôn trọng các PM: họ phải biết trước khi bạn gặp team của họ.",
+          "next": "skip"
+        },
+        {
+          "text": "Hi Jin,\nHa, thanks for catching it! Could you send me the org chart first? I'd like to check the reporting lines before I plan any meetings.\nBest regards",
+          "text_vi": "Chào anh Jin,\nHa, cảm ơn anh đã phát hiện! Anh gửi em sơ đồ tổ chức trước được không? Em muốn kiểm tra các tuyến báo cáo trước khi lên lịch họp.\nThân",
+          "score": 22,
+          "explain_vi": "Hợp lý: nắm cấu trúc trước rồi mới lên kế hoạch.",
+          "next": "skip"
+        },
+        {
+          "text": "Hi Jin,\nKeep the nameplate, honestly, 'Directory' is funny and people will remember it. And let's start the skip-level meetings tomorrow morning, before the PMs get a chance to prepare their teams.\nBest regards",
+          "text_vi": "Chào anh Jin,\nCứ giữ biển tên đó đi anh, nói thật 'Directory' vui mà mọi người sẽ nhớ. Và mình bắt đầu họp vượt cấp từ sáng mai luôn, trước khi các PM kịp dặn dò team của họ.\nThân",
+          "score": 8,
+          "explain_vi": "Gặp team sau lưng quản lý của họ là cách nhanh nhất để mất lòng tin của các PM ngay tuần đầu.",
+          "better": "Hi Jin,\nBefore any skip-level meetings, I'd like a one-to-one with each of my direct reports, so they hear the plan from me first.\nBest regards",
+          "better_vi": "Chào anh Jin,\nTrước khi họp vượt cấp, em muốn gặp riêng từng người báo cáo trực tiếp, để họ nghe kế hoạch từ em trước.\nThân",
+          "react": "Before the PMs can prepare? Lovely. Now four PMs will think it's an ambush. Let's not.",
+          "react_vi": "Trước khi các PM kịp chuẩn bị á? Hay nhỉ. Giờ bốn PM sẽ nghĩ đó là một cuộc phục kích. Đừng nhé.",
+          "next": "skip"
+        },
+        {
+          "text": "Hi Jin,\nCould you change the nameplate to 'Supreme Director of Everything'? It's more accurate, and it would look great on the door.\nBest regards",
+          "text_vi": "Chào anh Jin,\nAnh đổi biển tên thành 'Giám đốc Tối cao của Mọi thứ' được không? Đúng hơn, mà treo lên cửa trông sẽ rất oách.\nThân",
+          "score": 2,
+          "explain_vi": "Đòi chức danh hoành tráng ngay tuần đầu. Jin sẽ kể chuyện này ở mọi buổi onboarding.",
+          "better": "Hi Jin,\n'Director', please. And I'd like a one-to-one with each direct report first.\nBest regards",
+          "better_vi": "Chào anh Jin,\nNhờ anh sửa thành 'Director'. Và em muốn gặp riêng từng người báo cáo trực tiếp trước.\nThân",
+          "react": "Supreme Director? My own nameplate only says 'HR Manager'. And I am far more handsome.",
+          "react_vi": "Giám đốc Tối cao á? Biển tên của anh còn chỉ ghi 'Trưởng phòng Nhân sự'. Mà anh đẹp trai hơn nhiều.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "skip",
+      "npcLine": "Hi,\nLovely. Bank asks one thing about the skip-level meetings: how often, and what are they for? He worries the PMs will think you're checking up on them. He worries about this while eating an egg tart, so it's a medium worry.\nBest regards,\nJin",
+      "npcLine_vi": "Chào em,\nHay lắm. Anh Bank hỏi một chuyện về các buổi họp vượt cấp: bao lâu một lần, và để làm gì? Anh ấy lo các PM sẽ nghĩ em đang kiểm tra họ. Anh ấy lo chuyện này trong lúc ăn bánh tart trứng, nên là mức lo vừa phải.\nThân,\nJin",
+      "guide_vi": "Họp vượt cấp để lắng nghe, không phải để vượt mặt quản lý. Nói rõ tần suất, mục đích, và việc thông tin sẽ quay về qua quản lý trực tiếp.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nMonthly, small groups, and the PMs see the agenda. They're for listening, not for going around anyone: anything I hear about a team goes back through its PM.\nBest regards",
+          "text_vi": "Chào anh Jin,\nMỗi tháng một lần, nhóm nhỏ, và các PM được xem agenda. Mục đích là lắng nghe, không phải để vượt mặt ai: mọi điều em nghe về một team đều quay lại qua PM của team đó.\nThân",
+          "score": 25,
+          "explain_vi": "Tần suất, hình thức, mục đích, và nguyên tắc minh bạch. Bank có thể ăn tiếp bánh tart mà không lo.",
+          "next": "chart"
+        },
+        {
+          "text": "Hi Jin,\nOnce a quarter at first, with the PMs' blessing. I'd like to hear what's hard for the teams, not to grade their managers.\nBest regards",
+          "text_vi": "Chào anh Jin,\nLúc đầu mỗi quý một lần, có sự đồng ý của các PM. Em muốn nghe các team đang gặp khó gì, chứ không phải để chấm điểm quản lý của họ.\nThân",
+          "score": 22,
+          "explain_vi": "Rõ mục đích và tôn trọng các PM.",
+          "next": "chart"
+        },
+        {
+          "text": "Hi Jin,\nHonestly, it's to find out which managers aren't doing a good job. The teams will tell me more if their PM isn't in the room, so I'll keep the meetings quiet.\nBest regards",
+          "text_vi": "Chào anh Jin,\nNói thật thì mục đích là tìm ra quản lý nào làm chưa tốt. Không có PM trong phòng thì team sẽ kể với em nhiều hơn, nên em sẽ giữ kín các buổi họp này.\nThân",
+          "score": 8,
+          "explain_vi": "Họp kín để soi quản lý: các PM sẽ biết trong vòng một ngày, và họ sẽ bắt đầu cập nhật CV.",
+          "better": "Hi Jin,\nThey're for listening, not for going around anyone: anything I hear goes back through the PM.\nBest regards",
+          "better_vi": "Chào anh Jin,\nMục đích là lắng nghe, không phải vượt mặt ai: mọi điều em nghe đều quay lại qua PM.\nThân",
+          "react": "Lovely. Now every PM will update their CV. Let's word that kindly.",
+          "react_vi": "Hay nhỉ. Giờ PM nào cũng sẽ cập nhật CV. Mình diễn đạt nhẹ nhàng hơn nhé.",
+          "next": "chart"
+        }
+      ]
+    },
+    {
+      "id": "chart",
+      "npcLine": "Hi,\nLast thing, for the org chart on the town hall slide. Where does Copter go? He says he reports to Bank 'and to the truth'. I've tried three boxes. He doesn't fit in any of them.\nBest regards,\nJin",
+      "npcLine_vi": "Chào em,\nViệc cuối, cho sơ đồ tổ chức trên trang trình bày của buổi họp toàn công ty. Copter đặt ở đâu? Cậu ấy nói cậu ấy báo cáo cho anh Bank 'và cho sự thật'. Anh đã thử ba ô. Cậu ấy không vừa ô nào cả.\nThân,\nJin",
+      "guide_vi": "Đường nét đứt (dotted line) trên sơ đồ tổ chức = quan hệ báo cáo phụ, không chính thức. Trả lời vui mà vẫn rõ ràng.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nCopter reports to Bank, with a dotted line to the PMO for meeting minutes. The truth doesn't fit in a box, but it can have a footnote.\nBest regards",
+          "text_vi": "Chào anh Jin,\nAnh Copter báo cáo cho anh Bank, kèm đường nét đứt sang PMO cho phần biên bản họp. Sự thật thì không vừa ô nào, nhưng có thể có một chú thích.\nThân",
+          "score": 25,
+          "explain_vi": "Đúng cấu trúc, ghi nhận vai trò thật của Copter, và đáp lại câu đùa. Jin sẽ in câu này ra.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nUnder Bank, just like today. Maybe add 'Chief Minute Taker' under his name? He'd secretly love it.\nBest regards",
+          "text_vi": "Chào anh Jin,\nDưới anh Bank, như hiện nay. Hay thêm dòng 'Trưởng ban Ghi biên bản' dưới tên anh ấy? Anh ấy sẽ thích thầm cho xem.\nThân",
+          "score": 22,
+          "explain_vi": "Đơn giản, đúng, và vui.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nPut Copter under me. I could really use a PA, and he already minutes everything, so it would save the PMO a lot of time.\nBest regards",
+          "text_vi": "Chào anh Jin,\nĐặt anh Copter dưới em đi. Em đang rất cần một trợ lý, mà anh ấy vốn ghi biên bản mọi thứ rồi, nên sẽ tiết kiệm cho PMO nhiều thời gian.\nThân",
+          "score": 8,
+          "explain_vi": "Tuần đầu làm Giám đốc đã muốn \"mượn\" trợ lý của CEO. Copter đọc được email này trước cả Jin.",
+          "better": "Hi Jin,\nCopter reports to Bank, with a dotted line to the PMO for minutes.\nBest regards",
+          "better_vi": "Chào anh Jin,\nAnh Copter báo cáo cho anh Bank, kèm đường nét đứt sang PMO cho phần biên bản.\nThân",
+          "react": "Copter read that over my shoulder. He has gone very quiet. And very formal.",
+          "react_vi": "Copter đọc qua vai anh rồi. Cậu ấy im lặng hẳn. Và trang trọng hẳn.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nLovely. Nameplate reordered: 'Director of Delivery'. Copter checked it letter by letter, then measured the spacing. He says it's 'acceptable'. That's his highest score.\nBank wants to keep the 'Directory' one 'for the collection'. It goes next to the 'Project Manger' card.\nBest regards,\nJin",
+      "npcLine_vi": "Chào em,\nHay lắm. Đã đặt lại biển tên: 'Director of Delivery'. Copter kiểm tra từng chữ cái, rồi đo cả khoảng cách chữ. Cậu ấy nói là 'chấp nhận được'. Đó là điểm cao nhất của cậu ấy.\nAnh Bank muốn giữ tấm 'Directory' lại 'cho bộ sưu tập'. Nó sẽ nằm cạnh tấm danh thiếp 'Project Manger'.\nThân,\nJin",
+      "end": true
+    }
+  ]
+}

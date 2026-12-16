@@ -81,7 +81,7 @@
           "score": 10,
           "explain_vi": "Dễ hơn, cho tới ngày có người xóa nhầm nhánh của người khác.",
           "react": "easier until someone force-pushes to main at 5pm on a friday",
-          "react_vi": "dễ cho tới khi có người force-push lên main lúc 5 giờ chiều thứ sáu",
+          "react_vi": "dễ cho tới khi có người ép đè (force-push) lên main lúc 5 giờ chiều thứ sáu",
           "better": "write access for the five of us on the project, read access for everyone else",
           "next": "protect"
         }
@@ -90,8 +90,8 @@
     {
       "id": "protect",
       "npcLine": "noted 👍 for main: should i require a pull request with one approval and green tests? Jungkook will complain. he likes pushing straight to main 'when it's small'. his last small change took down login for 40 minutes",
-      "npcLine_vi": "ghi nhận 👍 với nhánh main: có bắt buộc pull request, một người duyệt và test xanh không? Jungkook sẽ kêu đấy. cậu ấy thích đẩy thẳng lên main \"khi thay đổi nhỏ\". lần thay đổi nhỏ gần nhất làm sập đăng nhập 40 phút",
-      "guide_vi": "Branch protection = khóa nhánh chính: phải qua pull request, có người duyệt, test phải pass. 💬 \"Green tests\" = test chạy xanh (thành công). \"Push to main\" = đẩy code thẳng lên nhánh chính, bỏ qua review.",
+      "npcLine_vi": "ghi nhận 👍 với nhánh main: có bắt buộc yêu cầu gộp code (pull request), một người duyệt và test xanh không? Jungkook sẽ kêu đấy. cậu ấy thích đẩy thẳng lên main \"khi thay đổi nhỏ\". lần thay đổi nhỏ gần nhất làm sập đăng nhập 40 phút",
+      "guide_vi": "Branch protection = khóa nhánh chính: phải qua yêu cầu gộp code (pull request), có người duyệt, test phải pass. 💬 \"Green tests\" = test chạy xanh (thành công). \"Push to main\" = đẩy code thẳng lên nhánh chính, bỏ qua review.",
       "choices": [
         {
           "text": "yes please: branch protection with one approval and green tests, no exceptions. i'll talk to Jungkook myself. small changes break things too",
@@ -131,7 +131,7 @@
     {
       "id": "twist",
       "npcLine": "uh. small problem. i just read appendix C of Mara's contract. 'all source code must be stored on the client's own GitLab, behind the client's VPN.' so our repo, our pipeline, our branch rules... not allowed. it's not DNS this time. it's legal",
-      "npcLine_vi": "ờ. có vấn đề nhỏ. mình vừa đọc phụ lục C hợp đồng của Mara. \"toàn bộ mã nguồn phải lưu trên GitLab riêng của khách, sau VPN của khách.\" vậy là repo của mình, pipeline của mình, luật nhánh của mình... không được phép. lần này không phải DNS. là pháp lý",
+      "npcLine_vi": "ờ. có vấn đề nhỏ. mình vừa đọc phụ lục C hợp đồng của Mara. \"toàn bộ mã nguồn phải lưu trên GitLab riêng của khách, sau VPN của khách.\" vậy là repo của mình, quy trình CI (pipeline) của mình, luật nhánh của mình... không được phép. lần này không phải DNS. là pháp lý",
       "guide_vi": "Twist rất thật: yêu cầu bảo mật/pháp lý của khách thay đổi cả hạ tầng. Đừng lách luật. Hỏi lại khách xem có phương án nào (mirror, runner riêng), hoặc xác nhận với người hiểu hợp đồng. 💬 \"It's always DNS\" = câu đùa \"lỗi gì cũng do DNS\".",
       "choices": [
         {
@@ -164,7 +164,7 @@
           "score": 2,
           "explain_vi": "Bạn không xóa được phụ lục hợp đồng bằng Ctrl+Z. Daniel đã thử với đời mình rồi. 🙃",
           "react": "contracts don't have an undo button. i checked the menu. other idea?",
-          "react_vi": "hợp đồng không có nút undo. mình tìm trong menu rồi. ý khác đi?",
+          "react_vi": "hợp đồng không có nút hoàn tác (undo). mình tìm trong menu rồi. ý khác đi?",
           "better": "good catch. could you ask Mara's IT if we can mirror the repo to their GitLab? if not, we move everything to theirs",
           "retry": true
         }
@@ -198,7 +198,7 @@
     {
       "id": "access",
       "npcLine": "Mara's IT says yes to the mirror. 🎉 but: every dev needs a named VPN account on their side, and new accounts take three working days. so today nobody can push anything. Jungkook is typing 'so i can't work?' with a lot of question marks",
-      "npcLine_vi": "Đội IT bên Mara đồng ý cho mirror. 🎉 nhưng: mỗi dev cần một tài khoản VPN đứng tên bên họ, và tạo tài khoản mới mất ba ngày làm việc. nên hôm nay không ai đẩy code được. Jungkook đang gõ \"vậy em không làm được à?\" với rất nhiều dấu hỏi",
+      "npcLine_vi": "Đội IT bên Mara đồng ý cho bản sao (mirror). 🎉 nhưng: mỗi dev cần một tài khoản VPN đứng tên bên họ, và tạo tài khoản mới mất ba ngày làm việc. nên hôm nay không ai đẩy code được. Jungkook đang gõ \"vậy em không làm được à?\" với rất nhiều dấu hỏi",
       "guide_vi": "Thiếu quyền truy cập là twist kinh điển của tuần đầu dự án. Tech Lead giỏi: yêu cầu cấp quyền ngay, và sắp xếp việc không cần quyền đó cho team trong lúc chờ.",
       "choices": [
         {
@@ -233,7 +233,7 @@
     {
       "id": "end",
       "npcLine": "done: accounts requested, mirror approved, branch protection on. Jungkook already tried to push to main on the mirror. it said no. he sent me a 😤. best day of my week. and for the record: it wasn't DNS",
-      "npcLine_vi": "xong: đã xin tài khoản, mirror được duyệt, khóa nhánh đã bật. Jungkook vừa thử đẩy thẳng lên main trên bản mirror. nó từ chối. cậu ấy gửi mình một cái 😤. ngày đẹp nhất tuần của mình. và ghi lại cho rõ: lần này không phải DNS",
+      "npcLine_vi": "xong: đã xin tài khoản, bản sao (mirror) được duyệt, khóa nhánh đã bật. Jungkook vừa thử đẩy thẳng lên main trên bản sao. nó từ chối. cậu ấy gửi mình một cái 😤. ngày đẹp nhất tuần của mình. và ghi lại cho rõ: lần này không phải DNS",
       "end": true
     }
   ]
