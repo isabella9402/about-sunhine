@@ -34,6 +34,7 @@ describe('the couple stays subtle (user rule)', () => {
       ...banter.chats.flat().map((l) => l.en),
       ...Object.values(banter.activities).flat(2).map((l) => (l as { en: string }).en),
       ...banter.npcChats.flatMap((c) => c.lines.map((l) => l.en)),
+      ...banter.npcVisits.flatMap((c) => c.lines.map((l) => l.en)),
       ...Object.values(NPCS).flatMap((n) => [n.lockedLine, n.doneLine]),
     ];
     expect(lines.filter((l) => ROMANCE.test(l))).toEqual([]);

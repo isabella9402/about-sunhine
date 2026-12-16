@@ -73,6 +73,17 @@ export function exitOf(seat: P, face: Dir, g: Grid): P | null {
   return null;
 }
 
+/** Ô đứng dậy của nhân vật chính: như exitOf nhưng được phép ở trong phòng CEO (Bank, Copter) */
+export function npcExit(seat: P, face: Dir, g: Grid): P | null {
+  const back = DELTA[face];
+  const order: P[] = [{ x: -back.x, y: -back.y }, { x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
+  for (const d of order) {
+    const t = { x: seat.x + d.x, y: seat.y + d.y };
+    if (walkable(g, t.x, t.y)) return t;
+  }
+  return null;
+}
+
 export type Plan = { kind: 'poi'; poi: Poi } | { kind: 'visit'; who: number } | { kind: 'stroll'; tile: P };
 
 /**

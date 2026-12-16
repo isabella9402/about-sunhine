@@ -69,3 +69,27 @@ describe('office routine (coworkers walk around)', () => {
     );
   });
 });
+
+// Người dùng: "các nhân vật chính không hề di chuyển, chỉ ở đúng 1 khu vực và hầu như không giao tiếp"
+describe('main characters walk around and visit each other', () => {
+  it('every main character can stand up and reach the office, and every visit skit has a spot to stand', async () => {
+    const { NPC_LAYOUT, PLAYER_START } = await import('../src/game/map');
+    const { npcExit } = await import('../src/game/routineLogic');
+    const { talkSpots } = await import('../src/game/grid');
+    const exits = new Map(NPC_LAYOUT.map((n) => [n.id, npcExit(n, n.dir, g)]));
+    for (const n of NPC_LAYOUT) {
+      const e = exits.get(n.id);
+      expect(e, n.id).not.toBeNull();
+      expect(routeTo(e!, [PLAYER_START], g), n.id).not.toBeNull();
+    }
+    expect(banter.npcVisits.length).toBeGreaterThanOrEqual(20);
+    const visitors = new Set(banter.npcVisits.map((c) => c.a));
+    expect(visitors.size).toBeGreaterThanOrEqual(10);
+    for (const c of banter.npcVisits) {
+      const host = NPC_LAYOUT.find((n) => n.id === c.b)!;
+      const spots = talkSpots(g, host);
+      expect(spots.length, c.b).toBeGreaterThan(0);
+      expect(spots.some((s) => routeTo(exits.get(c.a)!, [s], g) !== null), `${c.a}->${c.b}`).toBe(true);
+    }
+  });
+});

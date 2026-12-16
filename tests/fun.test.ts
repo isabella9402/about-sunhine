@@ -116,7 +116,7 @@ describe('coworkers talking to each other', () => {
   });
 
   it('NPC skits: both NPCs exist on the map, lines alternate speakers and fit a bubble', () => {
-    for (const c of banter.npcChats) {
+    for (const c of [...banter.npcChats, ...banter.npcVisits]) {
       for (const id of [c.a, c.b]) {
         expect(NPCS[id], id).toBeDefined();
         expect(NPC_LAYOUT.some((n) => n.id === id), id).toBe(true);

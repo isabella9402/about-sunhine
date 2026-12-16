@@ -120,6 +120,7 @@ export class OfficeLife {
     const me = this.o.playerTile();
     const now = this.scene.time.now;
     for (const n of this.o.npcs()) {
+      if (this.away.has(n.sprite)) continue;
       const near = dist(n, me) <= 2;
       if (near && !this.facingPlayer.has(n.id) && !this.busy.has(n.sprite)) {
         this.facingPlayer.add(n.id);
@@ -186,7 +187,7 @@ export class OfficeLife {
   private npcIdle(n: LifeNpc) {
     const again = () => this.scene.time.delayedCall(3500 + Math.random() * 5000, () => this.npcIdle(n));
     if (!n.sprite.active) return;
-    if (this.o.blocked() || this.busy.has(n.sprite) || this.facingPlayer.has(n.id)) return again();
+    if (this.o.blocked() || this.busy.has(n.sprite) || this.facingPlayer.has(n.id) || this.away.has(n.sprite)) return again();
     const r = Math.random();
     if (r < 0.35) {
       // nhìn sang trái/phải một chút
@@ -240,7 +241,7 @@ export class OfficeLife {
     const options = pool.filter((c) => {
       const a = npcs.get(c.a);
       const b = npcs.get(c.b);
-      return a && b && this.visible(a.sprite) && !this.busy.has(a.sprite) && !this.busy.has(b.sprite) && !this.facingPlayer.has(c.a) && !this.facingPlayer.has(c.b);
+      return a && b && !this.away.has(a.sprite) && !this.away.has(b.sprite) && this.visible(a.sprite) && !this.busy.has(a.sprite) && !this.busy.has(b.sprite) && !this.facingPlayer.has(c.a) && !this.facingPlayer.has(c.b);
     });
     if (!options.length) return;
     const c = pick(options);

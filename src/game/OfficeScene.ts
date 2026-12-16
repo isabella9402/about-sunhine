@@ -18,6 +18,8 @@ import { bus } from '../bus';
 import { OfficeFun, type Speaker } from './fun';
 import { OfficeLife } from './life';
 import { OfficeRoutine } from './routine';
+import { NpcRoutine } from './npcRoutine';
+import { officePois } from './routineLogic';
 import { extraNames, hashString } from './funLogic';
 import { guideLevelFor } from '../systems/progression';
 
@@ -35,6 +37,12 @@ interface NpcObj {
   sprite: Phaser.GameObjects.Sprite;
   marker: Phaser.GameObjects.Image;
   label: Phaser.GameObjects.Text;
+  look: string;
+  home: P;
+  /** vị trí bảng tên / dấu nhiệm vụ khi ngồi ở chỗ (người sau quầy để bảng tên trên đầu) */
+  labelHome: { y: number; originY: number };
+  markerHomeY: number;
+  bob: { v: number };
 }
 
 const dirBetween = (from: P, to: P): Dir => {
@@ -62,6 +70,8 @@ export class OfficeScene extends Phaser.Scene {
   private moving = false;
   private path: P[] = [];
   private pendingNpc: string | null = null;
+  private pendingTries = 0;
+  private npcRoutine?: NpcRoutine;
   private target!: Phaser.GameObjects.Rectangle;
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private unsub: (() => void)[] = [];
@@ -140,15 +150,38 @@ export class OfficeScene extends Phaser.Scene {
     });
     this.life.start();
     // đồng nghiệp tự đứng dậy đi lấy nước, in tài liệu, ghé bàn nhau… rồi quay về chỗ
-    new OfficeRoutine(this, {
+    const routine = new OfficeRoutine(this, {
       grid: this.grid,
+      others: () => this.npcRoutine?.occupied() ?? [],
       props: PROPS_LAYOUT,
       extras: lifeExtras.map((x, i) => Object.assign(x, { look: this.extraLooks[i] })),
       life: this.life,
       fun: this.fun,
       playerTile: () => this.tile,
       blocked: () => this.isBlocked(),
-    }).start();
+    });
+    routine.start();
+    // nhân vật chính cũng đi lại, ghé bàn nhau nói chuyện
+    this.npcRoutine = new NpcRoutine(this, {
+      grid: this.grid,
+      pois: officePois(PROPS_LAYOUT, this.grid),
+      npcs: [...this.npcs.values()],
+      life: this.life,
+      fun: this.fun,
+      speaker: (id) => this.npcSpeaker(id),
+      free: (id) => {
+        const s = useGame.getState();
+        return npcStatus(id, { day: s.day, completed: s.completed }) === 'idle' && s.idleNpc !== id;
+      },
+      playerTile: () => this.tile,
+      blocked: () => this.isBlocked(),
+      occupied: () => routine.occupied(),
+      moved: (id, from, to) => {
+        if (this.grid.npcAt.get(`${from.x},${from.y}`) === id) this.grid.npcAt.delete(`${from.x},${from.y}`);
+        this.grid.npcAt.set(`${to.x},${to.y}`, id);
+      },
+    });
+    this.npcRoutine.start();
 
     this.target = this.add.rectangle(0, 0, T - 2, T - 2).setStrokeStyle(1, 0xffd166).setOrigin(0, 0).setVisible(false);
     this.tweens.add({ targets: this.target, alpha: 0.3, yoyo: true, repeat: -1, duration: 400 });
@@ -380,6 +413,21 @@ export class OfficeScene extends Phaser.Scene {
     });
   }
 
+  /** Bảng tên và dấu nhiệm vụ đi theo nhân vật chính khi họ rời chỗ */
+  private syncNpcTags() {
+    for (const n of this.npcs.values()) {
+      const atHome = !this.npcRoutine?.isOut(n.id);
+      const x = Math.round(n.sprite.x);
+      if (atHome) {
+        n.label.setOrigin(0.5, n.labelHome.originY).setPosition(x, n.labelHome.y);
+        n.marker.setPosition(x, n.markerHomeY + n.bob.v);
+      } else {
+        n.label.setOrigin(0.5, 0).setPosition(x, Math.round(n.sprite.y + 1));
+        n.marker.setPosition(x, Math.round(n.sprite.y - SPRITE_H - 3 + n.bob.v));
+      }
+    }
+  }
+
   private placeNpcs() {
     for (const n of NPC_LAYOUT) {
       const sprite = this.crewSprite(NPCS[n.id].look, n.dir);
@@ -402,10 +450,14 @@ export class OfficeScene extends Phaser.Scene {
       if (behindCounter) label.setY(headY);
       const markerY = behindCounter ? headY - label.height - 1 : headY - 3;
       const marker = this.add.image(sprite.x, markerY, 'marker-main').setOrigin(0.5, 1).setDepth(5000).setVisible(false);
-      this.tweens.add({ targets: marker, y: marker.y - 3, yoyo: true, repeat: -1, duration: 500, ease: 'Sine.inOut' });
+      const bob = { v: 0 };
+      this.tweens.add({ targets: bob, v: -3, yoyo: true, repeat: -1, duration: 500, ease: 'Sine.inOut' });
       label.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
       document.fonts?.ready.then(() => label.active && label.updateText());
-      this.npcs.set(n.id, { id: n.id, x: n.x, y: n.y, homeDir: n.dir, sprite, marker, label });
+      this.npcs.set(n.id, {
+        id: n.id, x: n.x, y: n.y, homeDir: n.dir, sprite, marker, label, look: NPCS[n.id].look,
+        home: { x: n.x, y: n.y }, labelHome: { y: label.y, originY: behindCounter ? 1 : 0 }, markerHomeY: markerY, bob,
+      });
     }
   }
 
@@ -570,7 +622,8 @@ export class OfficeScene extends Phaser.Scene {
     return null;
   }
 
-  private goTalk(npcId: string) {
+  private goTalk(npcId: string, retry = false) {
+    if (!retry) this.pendingTries = 0;
     const n = this.npcs.get(npcId)!;
     const spots = this.talkSpots(n);
     const path = findPath(this.tile, spots, (x, y) => this.walkable(x, y), MAP_W, MAP_H);
@@ -686,6 +739,7 @@ export class OfficeScene extends Phaser.Scene {
     this.fun?.update();
     this.life?.update();
     this.playerLabel?.setPosition(Math.round(this.player.x), Math.round(this.player.y - SPRITE_H));
+    this.syncNpcTags();
     if (this.isBlocked()) {
       this.path = [];
       this.pendingNpc = null;
@@ -710,6 +764,7 @@ export class OfficeScene extends Phaser.Scene {
       const n = this.npcs.get(this.pendingNpc)!;
       this.pendingNpc = null;
       if (this.canTalkFrom(this.tile, n)) this.talkTo(n);
+      else if (this.pendingTries++ < 6) this.goTalk(n.id, true); // người đó vừa đi chỗ khác: đuổi theo
     } else if (this.pendingExtra !== null) {
       const i = this.pendingExtra;
       this.pendingExtra = null;

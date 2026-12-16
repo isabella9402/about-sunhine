@@ -37,6 +37,8 @@ interface Options {
   life: OfficeLife;
   fun: OfficeFun;
   playerTile: () => P;
+  /** ô người khác (nhân vật chính) đang đứng */
+  others?: () => P[];
   blocked: () => boolean;
 }
 
@@ -68,6 +70,19 @@ export class OfficeRoutine {
     // người không có bàn thì đi luôn, người có bàn thỉnh thoảng mới đứng dậy
     this.mates.forEach((m) => !m.e.seated && this.scene.time.delayedCall(500 + Math.random() * 3000, () => this.goOut(m)));
     this.scene.time.addEvent({ delay: 2200, loop: true, callback: () => this.tick() });
+  }
+
+  /** Ô đồng nghiệp đang đứng hoặc định tới */
+  occupied(): P[] {
+    const out: P[] = [];
+    for (const m of this.mates) {
+      if (m.at) out.push(m.at);
+      if (m.goal) {
+        const [x, y] = m.goal.split(',').map(Number);
+        out.push({ x, y });
+      }
+    }
+    return out;
   }
 
   /** Đang ra khỏi chỗ ngồi */
@@ -126,6 +141,7 @@ export class OfficeRoutine {
     if (goals.some((g) => g.x === from.x && g.y === from.y)) return done();
     const avoid = new Set<string>([key(this.o.playerTile())]);
     for (const x of this.mates) if (x !== m && x.at) avoid.add(key(x.at));
+    for (const p of this.o.others?.() ?? []) avoid.add(key(p));
     const path = routeTo(from, goals, this.o.grid, avoid);
     if (!path || !path.length) {
       // bị chắn hẳn: đợi rồi thử lại, quá lâu thì bỏ cuộc và về chỗ
