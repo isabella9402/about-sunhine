@@ -13,8 +13,16 @@ export const MISSIONS: Record<string, Mission> = Object.fromEntries(
 // Sự kiện bất ngờ: cùng định dạng mission (day 0), bật ra ngẫu nhiên khi đang đi lại trong văn phòng
 const eventModules = import.meta.glob<{ default: Mission }>('./events/*.json', { eager: true });
 export const EVENTS: Record<string, Mission> = Object.fromEntries(Object.values(eventModules).map((m) => [m.default.id, m.default]));
-/** Mission thường hoặc sự kiện */
-export const missionById = (id: string): Mission | undefined => MISSIONS[id] ?? EVENTS[id];
+// Lớp học buổi tối (sau giờ làm): cùng định dạng mission, kind 'evening', track + n = lớp và thứ tự bài
+const eveningModules = import.meta.glob<{ default: Mission }>('./evening/**/*.json', { eager: true });
+export const EVENING: Record<string, Mission> = Object.fromEntries(Object.values(eveningModules).map((m) => [m.default.id, m.default]));
+/** Bài của từng lớp, theo thứ tự */
+export const EVENING_TRACKS: Record<'elite' | 'mc', Mission[]> = {
+  elite: Object.values(EVENING).filter((m) => m.track === 'elite').sort((a, b) => (a.n ?? 0) - (b.n ?? 0)),
+  mc: Object.values(EVENING).filter((m) => m.track === 'mc').sort((a, b) => (a.n ?? 0) - (b.n ?? 0)),
+};
+/** Mission thường, sự kiện, hoặc bài lớp tối */
+export const missionById = (id: string): Mission | undefined => MISSIONS[id] ?? EVENTS[id] ?? EVENING[id];
 export const NPCS: Record<string, Npc> = Object.fromEntries((npcsJson as Npc[]).map((n) => [n.id, n]));
 // Từ vựng: vocab.json + mọi file trong content/vocab/*.json (mỗi stage có thể thêm file riêng)
 const vocabModules = import.meta.glob<{ default: VocabEntry[] }>('./vocab/*.json', { eager: true });
@@ -23,7 +31,7 @@ export const VOCAB: Record<string, VocabEntry> = Object.fromEntries(
 );
 export const STAGES = stagesJson as StageDef[];
 // Mission có `day` nhưng chưa được liệt kê trong days.json thì tự gắn vào cuối ngày đó (stand-up đứng đầu ngày)
-const KIND_ORDER = { main: 0, side: 1, review: 2 } as const;
+const KIND_ORDER = { main: 0, side: 1, review: 2, evening: 3 } as const;
 export const DAYS = (daysJson as DayDef[]).map((d) => {
   const extra = Object.values(MISSIONS)
     .filter((m) => m.day === d.day && !d.missions.includes(m.id))

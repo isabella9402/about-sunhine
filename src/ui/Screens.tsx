@@ -6,6 +6,7 @@ import { levelFromXp } from '../systems/progression';
 import { STAGES, MISSIONS, NPCS } from '../content';
 import { speak, stopSpeaking, ttsAvailable, voiceForSender } from '../speech/tts';
 import { PlayerPortrait } from './Portrait';
+import { EveningCard } from './Evening';
 import { buildRecap } from '../systems/recap';
 import { VIBES } from '../content/extras';
 import type { PlayerProfile } from '../content/types';
@@ -371,6 +372,7 @@ export function EndOfDay() {
             ⭐ Mai là Performance Review: còn thiếu ~{xpShortForTomorrowReview(progressOf(s))} XP. Mai vào 📖 Sổ tay › Luyện thêm được x3 XP mỗi câu đúng, hoặc làm side task.
           </div>
         )}
+        <EveningCard />
         <div className="next-day">
           🔜 {day.next_vi}
           {hasNextDay(s.day) ? '' : ' (sắp ra mắt)'}

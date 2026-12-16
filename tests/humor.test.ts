@@ -1,7 +1,7 @@
 // Nội dung hài: câu đùa nền + quy tắc "cặp đôi Bank–Copter chỉ lộ ra khi có người flirt"
 import { describe, expect, it } from 'vitest';
 import banter from '../src/content/banter.json';
-import { EVENTS, MISSIONS, NPCS } from '../src/content';
+import { EVENING, EVENTS, MISSIONS, NPCS } from '../src/content';
 
 const ROMANCE = /\b(heart|single|boyfriend|husband|couple|dating|in love|love you|kiss|darling|babe|sweetheart)\b/i;
 const FLIRT_BAIT = /single|hot\b|looking|😉|cute|date\b/i;
@@ -43,7 +43,7 @@ describe('the couple stays subtle (user rule)', () => {
   it('in missions, a line about the relationship is only reachable by flirting first', () => {
     const bad: string[] = [];
     let checked = 0;
-    for (const m of [...Object.values(MISSIONS), ...Object.values(EVENTS)]) {
+    for (const m of [...Object.values(MISSIONS), ...Object.values(EVENTS), ...Object.values(EVENING)]) {
       for (const n of m.nodes) {
         if (!ROMANCE.test(n.npcLine)) continue;
         checked++;

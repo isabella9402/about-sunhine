@@ -3,7 +3,7 @@
 import { EXTRAS } from '../src/content/extras';
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
-import { DAYS, EVENTS, MISSIONS, NPCS, STAGES, VOCAB } from '../src/content';
+import { DAYS, EVENING, EVENTS, MISSIONS, NPCS, STAGES, VOCAB } from '../src/content';
 import { NPC_LAYOUT } from '../src/game/map';
 import { channelOf, isMainLike, missionsOfDay } from '../src/systems/missions';
 import manifest from '../src/content/audio-manifest.json';
@@ -12,7 +12,7 @@ import { audioKey, voiceForSender } from '../src/speech/tts';
 
 const missions = Object.values(MISSIONS);
 /** mission thường + sự kiện bất ngờ: cùng luật hội thoại */
-const dialogues = [...missions, ...Object.values(EVENTS)];
+const dialogues = [...missions, ...Object.values(EVENTS), ...Object.values(EVENING)];
 
 describe('mission dialogue graphs', () => {
   for (const m of dialogues) {
@@ -71,7 +71,7 @@ describe('mission dialogue graphs', () => {
       it('references: npc, vocab and the NPC is on the map for talk missions', () => {
         expect(NPCS[m.npc], m.npc).toBeDefined();
         for (const v of m.vocab) expect(VOCAB[v], v).toBeDefined();
-        if (channelOf(m) === 'talk') expect(NPC_LAYOUT.some((p) => p.id === m.npc)).toBe(true);
+        if (channelOf(m) === 'talk' && m.kind !== 'evening') expect(NPC_LAYOUT.some((p) => p.id === m.npc)).toBe(true);
         if (channelOf(m) === 'email') expect(m.subject).toBeTruthy();
       });
 

@@ -9,7 +9,7 @@ import { reviewWriting, type WritingReview } from '../systems/writingCoach';
 import { answerScore, shuffledOrder } from '../systems/answers';
 import { listen, sttAvailable } from '../speech/stt';
 import { channelOf, idleLine, isDayComplete, missionsOfDay, progressOf, xpShortForReview } from '../systems/missions';
-import { PLAYER_VOICE, speak, stopSpeaking, ttsAvailable, voiceForNpc } from '../speech/tts';
+import { PLAYER_VOICE, speak, speakKo, stopSpeaking, ttsAvailable, voiceForNpc } from '../speech/tts';
 import Portrait from './Portrait';
 
 const GRADE_UI = {
@@ -153,6 +153,8 @@ interface Feedback extends Extra {
 function MissionDialogue({ missionId }: { missionId: string }) {
   const mission = missionById(missionId)!;
   const npc = NPCS[mission.npc];
+  // lớp tối: điểm lớp riêng, không phải XP công ty
+  const unit = mission.kind === 'evening' ? 'điểm' : 'XP';
   const nodes = useMemo(() => Object.fromEntries(mission.nodes.map((n) => [n.id, n])), [mission]);
   const guide = useGuide();
 
@@ -226,7 +228,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
     completeMission(mission.id, mission.xp);
     close();
     const s = useGame.getState();
-    if (isDayComplete({ day: s.day, completed: s.completed })) {
+    if (mission.kind !== 'evening' && isDayComplete({ day: s.day, completed: s.completed })) {
       s.toast('🎉 Bạn đã xong mọi task chính! Mở 📋 để Clock out.', 'info');
     }
   }, [finished, completeMission, close, mission]);
@@ -270,10 +272,10 @@ function MissionDialogue({ missionId }: { missionId: string }) {
     <div className="dialog" ref={boxRef}>
       <div className="mission-title">
         <span className="px-font">
-          {mission.kind === 'review' ? 'PERFORMANCE REVIEW' : mission.kind === 'main' ? 'MAIN TASK' : 'SIDE TASK'}
+          {mission.kind === 'review' ? 'PERFORMANCE REVIEW' : mission.kind === 'main' ? 'MAIN TASK' : mission.kind === 'evening' ? `EVENING CLASS · LESSON ${mission.n}` : 'SIDE TASK'}
         </span>{' '}
         {mission.title}
-        <span className="earned">+{earned} XP</span>
+        <span className="earned">+{earned} {unit}</span>
         {mission.kind !== 'review' && (
           <button className="later-btn" onClick={close} title="Để sau, quay lại làm tiếp bất cứ lúc nào">
             ✕ Để sau
@@ -297,6 +299,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
         <p className={`line msg ${channel}`}>{node.npcLine}</p>
       )}
       {showVi && <p className="line-vi">{node.npcLine_vi}</p>}
+      {node.ko && <KoLine ko={node.ko} vi={node.ko_vi} />}
       <SpeechTools
         text={node.npcLine}
         voice={voiceForNpc(npc.id)}
@@ -343,13 +346,13 @@ function MissionDialogue({ missionId }: { missionId: string }) {
                 {GRADE_UI[grade].icon} <b>{GRADE_UI[grade].title}</b>
               </>
             )}
-            {feedback.choice.score > 0 && <span className="fb-xp">+{feedback.choice.score} XP</span>}
+            {feedback.choice.score > 0 && <span className="fb-xp">+{feedback.choice.score} {unit}</span>}
           </div>
           {feedback.said !== undefined && feedback.marks ? (
             <div className="said">
               <div className="said-label">
                 🎤 Phát âm: <b>{Math.round((feedback.accuracy ?? 0) * 100)}%</b>
-                {feedback.bonus ? <span className="fb-xp"> +{feedback.bonus} XP nói tốt</span> : null}
+                {feedback.bonus ? <span className="fb-xp"> +{feedback.bonus} {unit} nói tốt</span> : null}
               </div>
               <p className="fb-choice marks">
                 {feedback.marks.map((m, i) => (
@@ -364,7 +367,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
             <div className="review">
               <div className="said-label">
                 ⌨️ Bạn viết:
-                {feedback.bonus ? <span className="fb-xp"> +{feedback.bonus} XP tự viết</span> : null}
+                {feedback.bonus ? <span className="fb-xp"> +{feedback.bonus} {unit} tự viết</span> : null}
               </div>
               <p className="fb-choice">“{feedback.written}”</p>
               <div className="rv-block pros">
@@ -430,7 +433,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
             ))}
           </div>
           <button className="btn primary wide" onClick={finish}>
-            ✅ Complete task (+{mission.xp} XP bonus) <span className="key-hint">Enter</span>
+            ✅ {mission.kind === 'evening' ? 'Finish lesson' : 'Complete task'} (+{mission.xp} {unit} bonus) <span className="key-hint">Enter</span>
           </button>
         </div>
       ) : (
@@ -450,7 +453,9 @@ function MissionDialogue({ missionId }: { missionId: string }) {
                 <b>{String.fromCharCode(65 + pos)}</b>
                 <span className="choice-txt">
                   {c.text}
+                  {c.ko && <small className="choice-ko" lang="ko">🇰🇷 {c.ko}</small>}
                   {showVi && c.text_vi && <small className="choice-vi">{c.text_vi}</small>}
+                  {showVi && c.ko_vi && <small className="choice-vi">🇰🇷 {c.ko_vi}</small>}
                 </span>
                 <span className="key-hint">{pos + 1}</span>
               </button>
@@ -628,6 +633,23 @@ function WriteMode({ choices, channel, onChoose }: { choices: Choice[]; channel:
         </button>
       </div>
       {msg && <p className="mode-msg">{msg}</p>}
+    </div>
+  );
+}
+
+/** Lớp MC song ngữ: câu tiếng Hàn (chữ Hangul + bản dịch), bấm 🔊 để nghe giọng tiếng Hàn */
+function KoLine({ ko, vi }: { ko: string; vi?: string }) {
+  return (
+    <div className="ko-box">
+      <div className="ko-row">
+        <span className="ko-text" lang="ko">
+          🇰🇷 {ko}
+        </span>
+        <button className="mini" onClick={() => speakKo(ko)} aria-label="Nghe tiếng Hàn">
+          🔊
+        </button>
+      </div>
+      {vi && <div className="ko-vi">{vi}</div>}
     </div>
   );
 }

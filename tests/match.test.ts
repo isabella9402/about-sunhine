@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import { bestMatch, similarity, wordCheck, words } from '../src/systems/answerMatch';
 import { reviewWriting } from '../src/systems/writingCoach';
-import { EVENTS, MISSIONS } from '../src/content';
+import { EVENING, EVENTS, MISSIONS } from '../src/content';
 
 const WORDS = ['i', "I'm", 'the', 'fix', 'is', 'ready', 'thanks', 'laptop', 'badge', 'not', 'yet', 'where', 'can', 'get', 'them', 'RM', 'J-Hope', '12', 'okay', "don't", 'VPN', 'please', 'yesterday', 'set', 'up', 'Friday', 'a', 'error', 'will', 'reading', 'want', 'take'];
 const sentence = fc.array(fc.constantFrom(...WORDS), { minLength: 1, maxLength: 12 }).map((w) => w.join(' '));
@@ -48,7 +48,7 @@ describe('wordCheck (pronunciation)', () => {
 });
 
 // Mọi nút có lựa chọn trong game, để chạy bộ chấm viết trên dữ liệu thật
-const NODES = [...Object.values(MISSIONS), ...Object.values(EVENTS)].flatMap((m) =>
+const NODES = [...Object.values(MISSIONS), ...Object.values(EVENTS), ...Object.values(EVENING)].flatMap((m) =>
   m.nodes.filter((n) => n.choices).map((n) => ({ choices: n.choices!, channel: (m.channel ?? 'talk') as 'talk' | 'slack' | 'email' })),
 );
 const node = fc.constantFrom(...NODES);

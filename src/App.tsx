@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import PhaserGame from './game/PhaserGame';
 import Hud from './ui/Hud';
 import Dialogue from './ui/Dialogue';
+import { EveningScreen } from './ui/Evening';
 import TaskPanel from './ui/TaskPanel';
 import Notebook from './ui/Notebook';
 import Settings from './ui/Settings';
@@ -122,6 +123,7 @@ export default function App() {
       {screen === 'tutorial' && <Tutorial />}
       {screen === 'email' && <MorningEmail />}
       {screen === 'endOfDay' && <EndOfDay />}
+      {screen === 'evening' && <EveningScreen />}
 
       <div className="toasts">
         {screen === 'play' && !ceremonyOpen && toasts.map((t) => (

@@ -2,12 +2,20 @@ import { create } from 'zustand';
 import { rollDay, type SlackState } from '../systems/slack';
 import { persist } from 'zustand/middleware';
 import type { PlayerProfile, RepKind } from '../content/types';
-import { DAYS, EVENTS, MISSIONS, STAGES, missionById } from '../content';
+import { DAYS, EVENING, EVENTS, MISSIONS, STAGES, missionById } from '../content';
 import { SUBLEVELS, migrateXp, xpToReachLevel } from '../systems/progression';
 import { progressOf, reviewCatchUp } from '../systems/missions';
+import { newCert } from '../systems/evening';
 
 export type AnswerMode = 'pick' | 'speak' | 'write';
-export type Screen = 'title' | 'character' | 'tutorial' | 'email' | 'play' | 'endOfDay';
+export type Screen = 'title' | 'character' | 'tutorial' | 'email' | 'play' | 'endOfDay' | 'evening';
+export type Track = 'elite' | 'mc';
+/** Lớp học buổi tối: bài đã học, điểm riêng từng lớp (không tính vào XP thăng chức), tối gần nhất đã đi học */
+export interface EveningState {
+  done: string[];
+  points: Record<Track, number>;
+  night: number;
+}
 export type GuideSetting = 'auto' | 'on' | 'off';
 
 /** Lịch ôn từ vựng kiểu Leitner: box càng cao thì càng lâu mới hỏi lại (tính theo ngày trong game) */
@@ -89,6 +97,7 @@ export interface GameState {
   laptopTab: 'work' | 'slack';
   /** Vừa được thăng chức lên stage này: hiện màn ăn mừng (không lưu) */
   ceremony: number | null;
+  evening: EveningState;
 
   // actions
   setScreen: (s: Screen) => void;
@@ -122,6 +131,8 @@ export interface GameState {
   findGossip: (missionId: string) => void;
   recordBug: () => void;
   closeCeremony: () => void;
+  /** Sau giờ làm: vào lớp học buổi tối với bài id */
+  startEvening: (id: string) => void;
 }
 
 const initial = {
@@ -140,6 +151,7 @@ const initial = {
   /** đã bật bao nhiêu sự kiện bất ngờ trong ngày eventDay */
   eventDay: 0,
   eventsToday: 0,
+  evening: { done: [], points: { elite: 0, mc: 0 }, night: 0 } as EveningState,
 };
 const initialDayStart = (): DayStart => takeDayStart(initial);
 /** Chơi lại ngày: xóa tin Slack hôm nay và câu trả lời đã chọn hôm nay (để ngày chơi lại y như cũ) */
@@ -186,6 +198,12 @@ export const useGame = create<GameState>()(
           const earned = s.dayStats.earned ?? [];
           // câu này đã được điểm hôm nay rồi: không cộng lại (chống "farm" XP bằng cách tải lại trang)
           if (key && earned.includes(key)) return {};
+          // câu trả lời trong lớp tối: cộng điểm lớp tối, không cộng XP công ty / thống kê ngày
+          const lesson = key ? EVENING[key.split(':')[0]] : undefined;
+          if (lesson) {
+            const track = lesson.track ?? 'elite';
+            return { evening: { ...s.evening, points: { ...s.evening.points, [track]: s.evening.points[track] + score } } };
+          }
           const correct = firstTry && score >= 20;
           const newRep = { ...s.rep };
           for (const [k, v] of Object.entries(rep ?? {})) newRep[k as RepKind] += v ?? 0;
@@ -212,6 +230,25 @@ export const useGame = create<GameState>()(
 
       completeMission: (id, bonusXp) => {
         const m = missionById(id)!;
+        if (EVENING[id]) {
+          // lớp tối: điểm riêng của lớp, thêm từ vựng vào sổ, không đổi giờ / XP công ty
+          const ev = get().evening;
+          if (ev.done.includes(id)) return;
+          const track = m.track ?? 'elite';
+          set((s) => {
+            const srs = { ...s.srs };
+            for (const v of m.vocab) if (!srs[v]) srs[v] = { box: 0, due: s.day + 1 };
+            return {
+              evening: { ...s.evening, night: s.day, done: [...s.evening.done, id], points: { ...s.evening.points, [track]: s.evening.points[track] + bonusXp } },
+              vocab: [...new Set([...s.vocab, ...m.vocab])],
+              srs,
+            };
+          });
+          get().toast(`🌙 ${m.title}  +${bonusXp} điểm lớp tối`, 'xp');
+          const cert = newCert(ev, get().evening, track);
+          if (cert) get().toast(`🎓 Chứng chỉ mới: ${cert.name} (${cert.name_vi})`, 'level');
+          return;
+        }
         const isEvent = !!EVENTS[id];
         // đã xong rồi thì không cộng thưởng lần nữa (ví dụ bấm hai lần)
         if (get().completed.includes(id)) return;
@@ -317,6 +354,8 @@ export const useGame = create<GameState>()(
         }),
       recordBug: () => set((s) => ({ dayStats: { ...s.dayStats, bugs: (s.dayStats.bugs ?? 0) + 1 } })),
       closeCeremony: () => set({ ceremony: null }),
+      // tối nay chỉ tính là đã học khi học xong bài (bấm "Để sau" giữa chừng thì vẫn học lại được)
+      startEvening: (id) => set({ screen: 'evening', activeMission: id, idleNpc: null, panel: 'none' }),
       deliverSlack: (id) =>
         set((s) => {
           const cur = rollDay(s.slack, s.day);
@@ -354,7 +393,7 @@ export const useGame = create<GameState>()(
         return p as never;
       },
       partialize: (s) => ({
-        screen: s.screen === 'play' || s.screen === 'endOfDay' ? s.screen : s.screen === 'title' || s.screen === 'character' ? 'title' : 'email',
+        screen: s.screen === 'play' || s.screen === 'endOfDay' ? s.screen : s.screen === 'evening' ? 'endOfDay' : s.screen === 'title' || s.screen === 'character' ? 'title' : 'email',
         day: s.day,
         stage: s.stage,
         srs: s.srs,
@@ -372,6 +411,7 @@ export const useGame = create<GameState>()(
         profile: s.profile,
         slack: s.slack,
         gossip: s.gossip,
+        evening: s.evening,
       }),
     },
   ),

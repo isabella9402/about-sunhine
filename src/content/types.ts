@@ -17,6 +17,9 @@ export interface Choice {
   /** NPC phản ứng tại chỗ (tiếng Anh, đúng tính cách) khi người chơi chọn câu chưa tốt; NPC đọc bằng giọng của mình */
   react?: string;
   react_vi?: string;
+  /** Lớp MC song ngữ: câu tiếng Hàn đi kèm câu trả lời (MC nói tiếng Hàn rồi tiếng Anh) và bản dịch */
+  ko?: string;
+  ko_vi?: string;
   /** Node tiếp theo. Bỏ trống + retry = ở lại node hiện tại để chọn lại */
   next?: string;
   retry?: boolean;
@@ -26,6 +29,9 @@ export interface DialogueNode {
   id: string;
   npcLine: string;
   npcLine_vi: string;
+  /** Lớp MC song ngữ: câu tiếng Hàn hiện riêng (kịch bản MC, lời VIP...) và bản dịch */
+  ko?: string;
+  ko_vi?: string;
   guide_vi?: string;
   choices?: Choice[];
   /** Node kết thúc mission */
@@ -37,7 +43,10 @@ export interface Mission {
   stage: number;
   day: number;
   /** review = Performance Review: hoàn thành sẽ được thăng chức lên stage tiếp theo */
-  kind: 'main' | 'side' | 'review';
+  kind: 'main' | 'side' | 'review' | 'evening';
+  /** Lớp học buổi tối: elite = tiếng Anh thượng lưu & EQ, mc = MC song ngữ Hàn–Anh; n = thứ tự bài (1, 2, ...) */
+  track?: 'elite' | 'mc';
+  n?: number;
   type: 'conversation';
   /** Kênh giao tiếp: nói trực tiếp với NPC trên bản đồ, hoặc tin nhắn trên laptop (mặc định talk) */
   channel?: 'talk' | 'slack' | 'email';

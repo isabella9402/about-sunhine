@@ -3,8 +3,11 @@
 // 2) Nếu câu chưa có file (ví dụ nội dung mới), dùng giọng có sẵn của trình duyệt, chọn giọng chất lượng cao nhất.
 import manifest from '../content/audio-manifest.json';
 import voices from '../content/voices.json';
+import koManifest from '../content/audio-ko-manifest.json';
 
 const available = new Set<string>(manifest as string[]);
+/** Giọng tiếng Hàn thu sẵn (Supertonic 2, scripts/gen_audio_ko.py): public/audio/ko/<key>.mp3, key = audioKey('ko', câu) */
+const availableKo = new Set<string>(koManifest as string[]);
 
 export const PLAYER_VOICE = voices.player;
 export const NARRATOR_VOICE = voices.narrator;
@@ -162,4 +165,39 @@ export function stopSpeaking() {
   afterEnd = null;
   if (audio) audio.pause();
   synth?.cancel();
+}
+
+/** Đọc câu tiếng Hàn (lớp MC song ngữ): file thu sẵn nếu có, không thì giọng tiếng Hàn của máy (iPhone có sẵn) */
+export function speakKo(text: string, opts: { then?: () => void } = {}) {
+  stopSpeaking();
+  afterEnd = opts.then ?? null;
+  speakSeq++;
+  const k = audioKey('ko', text);
+  if (availableKo.has(k) && typeof Audio !== 'undefined') {
+    audio ??= new Audio();
+    hookAudio(audio);
+    audio.src = `./audio/ko/${k}.mp3`;
+    audio.playbackRate = 1;
+    audio.play().catch(() => speakKoSystem(text));
+    return;
+  }
+  speakKoSystem(text);
+}
+
+function speakKoSystem(text: string) {
+  if (!synth) return;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(forSpeech(text));
+  u.lang = 'ko-KR';
+  const ko = sysVoices.filter((v) => v.lang.replace('_', '-').startsWith('ko'));
+  const pick = ko.find((v) => /premium|enhanced|neural|natural|online/i.test(v.name)) ?? ko.find((v) => /yuna|sora|google/i.test(v.name)) ?? ko[0];
+  if (pick) u.voice = pick;
+  u.onstart = () => setSpeaking(true);
+  u.onerror = () => setSpeaking(false);
+  const mine = speakSeq;
+  u.onend = () => {
+    setSpeaking(false);
+    if (mine === speakSeq) ended();
+  };
+  synth.speak(u);
 }

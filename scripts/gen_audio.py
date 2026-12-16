@@ -99,7 +99,7 @@ def collect(only=None):
         if text and text.strip():
             items[key(voice, text)] = (voice, text)
 
-    for p in glob.glob(os.path.join(C, 'missions', '**', '*.json'), recursive=True) + glob.glob(os.path.join(C, 'events', '*.json')):
+    for p in glob.glob(os.path.join(C, 'missions', '**', '*.json'), recursive=True) + glob.glob(os.path.join(C, 'events', '*.json')) + glob.glob(os.path.join(C, 'evening', '**', '*.json'), recursive=True):
         if only and not re.search(only, p):
             continue
         m = json.load(open(p, encoding='utf-8'))
