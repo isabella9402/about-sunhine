@@ -210,6 +210,9 @@ export class OfficeLife {
     this.scene.time.delayedCall(5000 + Math.random() * 9000, () => this.extraIdle(e));
   }
 
+  /** cặp đang nói chuyện trên màn hình nói tới lúc này */
+  private talkUntil = 0;
+
   private visible(s: Phaser.GameObjects.Sprite) {
     return this.scene.cameras.main.worldView.contains(s.x, s.y - CHAR_H / 2);
   }
@@ -260,6 +263,11 @@ export class OfficeLife {
   ) {
     const gap = 2300;
     const total = gap * lines.length + 1800;
+    // trên màn hình chỉ một cặp đang nói chuyện thành lời; cặp khác cùng lúc thì "nói thầm" (chỉ hiện dấu ...)
+    const now = this.scene.time.now;
+    const onScreen = people.some((p) => this.visible(p.who.sprite));
+    const quiet = onScreen && this.talkUntil > now;
+    if (onScreen && !quiet) this.talkUntil = now + total - 1500;
     for (const p of people) {
       p.who.sprite.setFrame(`${faceToward(tileOf(p.who.sprite), tileOf(p.other.sprite))}-0`);
       this.lock(p.who.sprite, total, () => !this.away.has(p.who.sprite) && p.who.sprite.setFrame(`${p.who.homeDir}-0`));
@@ -269,7 +277,8 @@ export class OfficeLife {
         if (this.o.blocked()) return;
         const p = people[l.who === 'a' ? 0 : 1];
         this.hop(p.who.sprite);
-        this.o.fun.bubble(p.sp, l);
+        if (quiet) this.emote(p.who.sprite, 'dots', 0);
+        else this.o.fun.bubble(p.sp, l);
       }),
     );
   }

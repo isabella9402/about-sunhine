@@ -498,6 +498,8 @@ export class OfficeScene extends Phaser.Scene {
       const sprite = this.crewSprite(NPCS[n.id].look, n.dir);
       this.syncSprite(sprite, n);
       // Người ngồi sau quầy (ô ngay dưới là quầy): bảng tên lên trên đầu để không đè lên quầy
+      // ngồi sau quầy: bảng tên đặt trên đầu. Dãy Web quay mặt xuống vẫn để bảng tên trên mặt bàn:
+      // đặt lên đầu thì chen vào lối đi, trùng với bảng tên dãy sau lưng (RM/V) càng khó đọc hơn
       const behindCounter = !!this.grid.counter[n.y + 1]?.[n.x];
       const headY = sprite.y - SPRITE_H;
       const label = this.add
@@ -972,7 +974,7 @@ export class OfficeScene extends Phaser.Scene {
   /** Bảng tên nhỏ trên đầu người chơi (nickname tự đặt) */
   private npcSpeaker(id: string): Speaker {
     const n = this.npcs.get(id)!;
-    return { key: n.id, sprite: n.sprite, lift: (this.grid.counter[n.y + 1]?.[n.x] ? n.label.height + 1 : 0) + (n.marker.visible ? 13 : 0) };
+    return { key: n.id, sprite: n.sprite, lift: (n.labelHome.originY === 1 && !this.npcRoutine?.isOut(n.id) ? n.label.height + 1 : 0) + (n.marker.visible ? 13 : 0) };
   }
 
   private makePlayerLabel() {

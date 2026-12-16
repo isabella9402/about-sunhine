@@ -1,4 +1,5 @@
 import { useGame, type GuideSetting } from '../store/gameStore';
+import { VIBES } from '../content/extras';
 
 export default function Settings() {
   const settings = useGame((s) => s.settings);
@@ -6,6 +7,8 @@ export default function Settings() {
   const setPanel = useGame((s) => s.setPanel);
   const resetDay = useGame((s) => s.resetDay);
   const resetAll = useGame((s) => s.resetAll);
+  const profile = useGame((s) => s.profile);
+  const setProfile = useGame((s) => s.setProfile);
 
   const guideOpts: { v: GuideSetting; label: string; desc: string }[] = [
     { v: 'auto', label: 'Tự động', desc: 'Giảm dần theo cấp bậc (khuyến nghị)' },
@@ -33,6 +36,27 @@ export default function Settings() {
         ))}
       </div>
       <p className="note">Nội dung mission luôn bằng tiếng Anh. Cài đặt này chỉ đổi phần hướng dẫn.</p>
+
+      {profile && (
+        <>
+          <h4>Vibe của bạn</h4>
+          <div className="vibe-grid" role="radiogroup" aria-label="Vibe">
+            {VIBES.map((v) => (
+              <button
+                key={v.id}
+                role="radio"
+                aria-checked={(profile.vibe ?? 'chill') === v.id}
+                className={(profile.vibe ?? 'chill') === v.id ? 'on' : ''}
+                onClick={() => setProfile({ ...profile, vibe: v.id })}
+              >
+                {v.emoji} {v.label}
+                <small>{v.desc_vi}</small>
+              </button>
+            ))}
+          </div>
+          <p className="note">Đổi câu bạn lẩm bẩm khi ngồi vào bàn, màu biển neon và tiêu đề bản tin cuối ngày.</p>
+        </>
+      )}
 
       <h4>Âm thanh</h4>
       <label className="toggle">
