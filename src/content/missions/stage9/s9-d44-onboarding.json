@@ -1,0 +1,139 @@
+{
+  "id": "s9-d44-onboarding",
+  "stage": 9,
+  "day": 44,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Plan a new PM's first 90 days",
+  "title_vi": "Lên kế hoạch 90 ngày đầu cho PM mới",
+  "npc": "hana",
+  "location": "open_space",
+  "requires": [
+    "s9-d44-scorecard"
+  ],
+  "vocab": [
+    "thirty-sixty-ninety",
+    "onboarding-buddy",
+    "ramp-up"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hiii 👋 Jin says if Ana's references come back ok, she could start next month!! he asked me to draft her onboarding plan with you. I made a 30-60-90 day plan!! day 1: read all 400 Confluence pages. day 2: run the Nova steering committee 💪 is that... too much? Jin made a face",
+      "npcLine_vi": "chào anh/chị 👋 anh Jin nói nếu người tham chiếu của chị Ana xác nhận ổn, tháng sau chị ấy có thể bắt đầu!! anh ấy nhờ em soạn kế hoạch hội nhập cho chị ấy cùng anh/chị. em làm kế hoạch 30-60-90 ngày rồi ạ!! ngày 1: đọc hết 400 trang Confluence. ngày 2: chủ trì buổi họp ban chỉ đạo Nova 💪 như vậy có... nhiều quá không ạ? anh Jin nhăn mặt",
+      "guide_vi": "30-60-90 day plan = kế hoạch 30-60-90 ngày: 30 ngày đầu học hỏi, tới ngày 60 bắt đầu đóng góp, tới ngày 90 tự chủ. Góp ý cho người mới: khen nỗ lực, sửa nhẹ nhàng.",
+      "choices": [
+        {
+          "text": "love the energy! 😄 let's ramp up more slowly: first 30 days she learns and listens, by 60 she runs Nova's weekly calls, by 90 she owns Nova. no steering committee on day 2",
+          "text_vi": "thích năng lượng này lắm! 😄 mình làm giai đoạn làm quen (ramp-up) chậm lại nhé: 30 ngày đầu chị ấy học và lắng nghe, tới ngày 60 chị ấy chủ trì các cuộc gọi hằng tuần của Nova, tới ngày 90 chị ấy phụ trách Nova. không họp ban chỉ đạo vào ngày 2 nhé",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Khen nỗ lực, giữ cấu trúc 30-60-90 của Hana, và sửa tốc độ bằng các mốc cụ thể.",
+          "next": "buddy"
+        },
+        {
+          "text": "great start, and the structure is right! it's only the pace. what if the first month is meeting people and shadowing calls, and the 400 pages become 'the ten pages that matter', which you pick? 📚",
+          "text_vi": "khởi đầu tốt lắm, cấu trúc cũng đúng rồi! chỉ có tốc độ thôi. hay tháng đầu chị ấy gặp gỡ mọi người và dự các cuộc gọi để học, còn 400 trang thì rút thành 'mười trang quan trọng nhất', do em chọn? 📚",
+          "score": 22,
+          "explain_vi": "Góp ý tinh tế và giao cho Hana một việc có ý nghĩa. Rất tốt.",
+          "next": "pages"
+        },
+        {
+          "text": "lol yes, way too much. just give her a laptop and let her figure it out, that's how I learned",
+          "text_vi": "haha đúng rồi, nhiều quá luôn. cứ đưa chị ấy cái laptop rồi để tự mò, mình học kiểu đó mà",
+          "score": 8,
+          "explain_vi": "'Tự bơi' là cách nhanh nhất để người mới giỏi nghỉ việc trong ba tháng.",
+          "react": "oh... ok 🥲 that's how I learned too. I cried in the toilet on day 3",
+          "react_vi": "ồ... vâng 🥲 em cũng học kiểu đó. ngày thứ 3 em khóc trong nhà vệ sinh",
+          "better": "let's ramp up more slowly: 30 days learning, by 60 she runs Nova's calls, by 90 she owns Nova",
+          "better_vi": "mình làm giai đoạn làm quen chậm lại nhé: 30 ngày học, tới ngày 60 chủ trì cuộc gọi của Nova, tới ngày 90 phụ trách Nova",
+          "next": "buddy"
+        },
+        {
+          "text": "perfect, send it! sink or swim 🏊",
+          "text_vi": "hoàn hảo, gửi đi! tự bơi hoặc chìm 🏊",
+          "score": 2,
+          "explain_vi": "Họp ban chỉ đạo vào ngày thứ hai? Ana sẽ chìm. Và anh Jin vẫn đang nhăn mặt. 😬",
+          "react": "she's from Lisbon, she can probably swim 🏊 but Jin is making the face again",
+          "react_vi": "chị ấy ở Lisbon, chắc là biết bơi 🏊 nhưng anh Jin lại đang nhăn mặt kìa",
+          "better": "let's ramp up more slowly: learning first, Nova's calls by day 60",
+          "better_vi": "mình làm giai đoạn làm quen chậm lại nhé: học trước, tới ngày 60 mới chủ trì cuộc gọi của Nova",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "npcLine": "ooh, I like that!! 'the ten pages that matter' 📚 but which ten?? there's a page called 'How to Book a Meeting Room (v7)'. it has a flowchart",
+      "npcLine_vi": "ôi em thích ý đó!! 'mười trang quan trọng nhất' 📚 nhưng mười trang nào ạ?? có một trang tên 'Cách đặt phòng họp (v7)'. nó có cả sơ đồ luồng",
+      "guide_vi": "Chọn tài liệu cho người mới: ưu tiên những gì giúp họ làm việc ngay (dự án, con người, cách ra quyết định), bỏ những gì có thể hỏi khi cần.",
+      "choices": [
+        {
+          "text": "pick what helps her work in week one: the program charter, the RACI, Nova's SOW and the risk log. the meeting room flowchart she can ask you about 😄",
+          "text_vi": "chọn những gì giúp chị ấy làm việc ngay tuần đầu: điều lệ chương trình, bảng phân vai RACI, hợp đồng phạm vi công việc (SOW) của Nova và sổ rủi ro. còn sơ đồ đặt phòng họp thì chị ấy hỏi em là được 😄",
+          "score": 25,
+          "explain_vi": "Tiêu chí chọn rõ ràng và ví dụ cụ thể. Hana biết chính xác phải làm gì.",
+          "next": "buddy"
+        },
+        {
+          "text": "just pick ten at random tbh, they're all kind of the same anyway. nobody reads Confluence after week one, so it doesn't really matter which ones 🤷",
+          "text_vi": "nói thật cứ chọn đại mười trang đi, trang nào cũng na ná nhau mà. qua tuần đầu chẳng ai đọc Confluence nữa, nên chọn trang nào cũng vậy thôi 🤷",
+          "score": 8,
+          "explain_vi": "Chọn ngẫu nhiên thì Ana có thể đọc mười trang về cách đặt phòng họp.",
+          "react": "random... so 'How to Book a Meeting Room (v7)' might make it 😅",
+          "react_vi": "chọn đại... vậy là 'Cách đặt phòng họp (v7)' có khi lọt vào luôn 😅",
+          "better": "pick what helps her work in week one: the charter, the RACI, Nova's SOW, the risk log",
+          "better_vi": "chọn những gì giúp chị ấy làm việc ngay tuần đầu: điều lệ, bảng RACI, hợp đồng SOW của Nova, sổ rủi ro",
+          "next": "buddy"
+        }
+      ]
+    },
+    {
+      "id": "buddy",
+      "npcLine": "ok!! rewriting 📝 one more thing: Jin says every new person gets an onboarding buddy. could it be me? 👉👈 I know where the good coffee is AND which printer RM isn't allowed to touch",
+      "npcLine_vi": "dạ!! em viết lại đây 📝 thêm một chuyện: anh Jin nói người mới nào cũng có một người bạn đồng hành hội nhập. em được không ạ? 👉👈 em biết chỗ có cà phê ngon VÀ cái máy in nào anh RM không được đụng vào",
+      "guide_vi": "Onboarding buddy = người bạn đồng hành hội nhập, giúp người mới những việc thực tế hằng ngày. Đây cũng là cơ hội phát triển tốt cho Hana.",
+      "choices": [
+        {
+          "text": "yes, perfect choice 🙌 you'll be her onboarding buddy for the everyday stuff, and I'll be her manager for the work stuff. it's good practice for you too",
+          "text_vi": "được chứ, chọn chuẩn luôn 🙌 em sẽ là người đồng hành hội nhập (onboarding buddy) cho mấy chuyện hằng ngày, còn mình là quản lý của chị ấy cho chuyện công việc. em cũng được luyện tập nữa",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đồng ý ngay, phân vai rõ ràng, và nói ra lợi ích phát triển cho Hana.",
+          "next": "end"
+        },
+        {
+          "text": "I'd love that! as her buddy you'd cover the practical things, coffee, tools, who's who, and I'll cover the projects. let's do a 15-min chat on what a good buddy does, so you feel ready 😊",
+          "text_vi": "mình rất thích ý đó! làm người đồng hành, em lo những việc thực tế, cà phê, công cụ, ai là ai, còn mình lo phần dự án. mình nói chuyện 15 phút về việc một người đồng hành tốt cần làm gì nhé, để em thấy tự tin 😊",
+          "score": 22,
+          "explain_vi": "Đồng ý và còn hướng dẫn Hana trước. Rất chu đáo.",
+          "next": "end"
+        },
+        {
+          "text": "maybe someone more senior? you're still pretty new yourself",
+          "text_vi": "hay để ai đó kỳ cựu hơn? chính em cũng còn khá mới mà",
+          "score": 8,
+          "explain_vi": "Người mới gần đây nhất lại hiểu rõ nhất người mới cần gì. Và Hana vừa chủ động xin việc.",
+          "react": "true 🥲 but I was new most recently. isn't that kind of the point?",
+          "react_vi": "đúng ạ 🥲 nhưng em là người mới gần đây nhất. đó chẳng phải chính là ý nghĩa sao?",
+          "better": "yes, perfect choice! you'll be her onboarding buddy, and I'll be her manager",
+          "better_vi": "được chứ, chọn chuẩn luôn! em sẽ là người đồng hành hội nhập, còn mình là quản lý của chị ấy",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "yay!! 🥹 plan v2 sent to Jin: no steering committee until day 60, ten pages not 400, and a coffee tour on day 1 ☕ Jin replied 'lovely'. he only says lovely when it's actually lovely. I'm screenshotting it",
+      "npcLine_vi": "yay!! 🥹 đã gửi kế hoạch bản 2 cho anh Jin: không họp ban chỉ đạo trước ngày 60, mười trang thay vì 400, và một vòng đi uống cà phê vào ngày đầu tiên ☕ anh Jin trả lời 'tuyệt'. anh ấy chỉ nói tuyệt khi thật sự tuyệt thôi. em chụp màn hình lại đây",
+      "end": true
+    }
+  ]
+}

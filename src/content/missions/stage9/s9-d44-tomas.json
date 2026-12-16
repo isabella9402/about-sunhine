@@ -1,0 +1,256 @@
+{
+  "id": "s9-d44-tomas",
+  "stage": 9,
+  "day": 44,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "A tough conversation with a burnt-out colleague",
+  "title_vi": "Cuộc nói chuyện khó với đồng nghiệp kiệt sức",
+  "npc": "tomas",
+  "location": "open_space",
+  "vocab": [
+    "stretched-thin",
+    "workload",
+    "burnout",
+    "sustainable-pace"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Late afternoon. Tomás is at his desk with two laptops open: Lotus regression on one, Nova on the other. His coffee has a skin on it. When he sees you, he straightens up too fast. \"Hey! All good. All fine. Just finishing something. Did you need a test run?\"",
+      "npcLine_vi": "Cuối buổi chiều. Tomás ngồi ở bàn với hai chiếc laptop đang mở: một máy chạy kiểm thử hồi quy (regression) cho Lotus, máy kia cho Nova. Ly cà phê của anh ấy đã đóng váng. Thấy bạn, anh ấy ngồi thẳng dậy nhanh quá mức. \"Chào! Ổn hết. Mọi thứ đều ổn. Mình đang làm nốt một việc. Bạn cần chạy test à?\"",
+      "guide_vi": "Mở đầu cuộc nói chuyện khó: chọn nơi riêng tư, nói rõ bạn đến vì người đó, không phán xét. Đừng hỏi 'ổn chứ?' rồi chấp nhận câu 'ổn'.",
+      "choices": [
+        {
+          "text": "No test run. I came to check on you, not on the tests. Fancy a walk to the coffee place downstairs? Ten minutes, no laptops.",
+          "text_vi": "Không cần chạy test đâu. Mình tới để hỏi thăm bạn, không phải hỏi về test. Xuống quán cà phê dưới nhà đi dạo chút không? Mười phút, không laptop.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nói rõ mục đích là con người, đưa anh ấy ra khỏi bàn làm việc, và đặt giới hạn thời gian để anh ấy thấy dễ nhận lời.",
+          "next": "open"
+        },
+        {
+          "text": "Nothing urgent at all. I've noticed your stand-up updates have been coming in late at night, and I wanted to see how you're doing. Could we grab the small room for ten minutes, just us, whenever suits you?",
+          "text_vi": "Không có gì gấp cả. Mình để ý cập nhật stand-up của bạn gần đây toàn gửi lúc khuya, nên muốn hỏi thăm xem bạn thế nào. Mình mượn phòng nhỏ mười phút được không, chỉ hai đứa mình, lúc nào bạn tiện?",
+          "score": 22,
+          "explain_vi": "Thẳng thắn và tôn trọng. Một chỗ ngoài văn phòng có thể giúp Tomás thoải mái hơn.",
+          "next": "room"
+        },
+        {
+          "text": "Yes, actually: the Nova regression is running late. Can you have it done by tomorrow?",
+          "text_vi": "À, đúng rồi: phần kiểm thử hồi quy của Nova đang trễ. Mai bạn xong được không?",
+          "score": 8,
+          "explain_vi": "Bạn vừa giao thêm việc cho một người đang kiệt sức, đúng lúc định hỏi thăm anh ấy.",
+          "react": "Tomorrow. Sure. I'll... sure.",
+          "react_vi": "Ngày mai. Được. Mình sẽ... được.",
+          "better": "No test run. I came to check on you. Fancy a walk downstairs? Ten minutes, no laptops.",
+          "better_vi": "Không cần chạy test. Mình tới để hỏi thăm bạn. Xuống nhà đi dạo chút không? Mười phút, không laptop.",
+          "next": "open"
+        },
+        {
+          "text": "Your updates have been terrible lately. We need to talk. My desk, now.",
+          "text_vi": "Dạo này cập nhật của bạn tệ quá. Mình cần nói chuyện. Tới bàn mình, ngay.",
+          "score": 2,
+          "explain_vi": "Mở đầu bằng lời trách móc và mệnh lệnh: Tomás sẽ phòng thủ và không nói thật điều gì. 😟",
+          "react": "Okay. Wow. Okay. Am I being fired? In front of the printer?",
+          "react_vi": "Ừ. Trời. Ừ. Mình bị đuổi việc à? Ngay trước cái máy in?",
+          "better": "I came to check on you, not on the tests. Ten minutes downstairs?",
+          "better_vi": "Mình tới để hỏi thăm bạn, không phải hỏi về test. Xuống nhà mười phút nhé?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "room",
+      "npcLine": "Tomás glances at the small room. Glass walls. Right next to the printer. \"In there? Everyone will see me... being talked to.\" He shrinks a little. \"Can we not make it a whole thing?\"",
+      "npcLine_vi": "Tomás liếc về phía phòng nhỏ. Vách kính. Ngay cạnh máy in. \"Trong đó á? Ai cũng sẽ thấy mình... bị gọi lên nói chuyện.\" Anh ấy thu người lại một chút. \"Mình đừng làm to chuyện được không?\"",
+      "guide_vi": "Tôn trọng cảm giác riêng tư của người kia: đổi địa điểm, giữ cuộc nói chuyện nhẹ nhàng.",
+      "choices": [
+        {
+          "text": "Fair point. Forget the glass box. Let's walk to the coffee place downstairs instead. Just coffee, no big thing.",
+          "text_vi": "Bạn nói đúng. Bỏ cái hộp kính đó đi. Mình đi bộ xuống quán cà phê dưới nhà thay vào đó. Chỉ là cà phê thôi, không có gì to tát.",
+          "score": 25,
+          "explain_vi": "Lắng nghe ngay mối lo của Tomás và đổi cách làm. Anh ấy sẽ thấy an toàn hơn.",
+          "next": "open"
+        },
+        {
+          "text": "It's fine, honestly, nobody's looking. Come on, it'll only take ten minutes, and the room is free right now.",
+          "text_vi": "Không sao đâu, thật mà, có ai nhìn đâu. Đi nào, chỉ mười phút thôi, mà phòng đang trống nữa.",
+          "score": 8,
+          "explain_vi": "Gạt đi mối lo của Tomás. Và RM đang đứng ngay cạnh máy in kia.",
+          "react": "RM is literally standing at the printer. He's waving.",
+          "react_vi": "Anh RM đang đứng ngay máy in kia kìa. Anh ấy còn vẫy tay.",
+          "better": "Fair point. Let's walk to the coffee place downstairs instead.",
+          "better_vi": "Bạn nói đúng. Mình đi bộ xuống quán cà phê dưới nhà thay vào đó nhé.",
+          "next": "open"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "npcLine": "Downstairs. Tomás holds the cup with both hands. \"I'm fine. Really. It's just a busy month.\" A long pause. \"Two months.\" Another pause. \"Since Nova started, I test Lotus in the day and Nova at night. Nobody asked me to. Nobody else knows the regression suite.\"",
+      "npcLine_vi": "Dưới nhà. Tomás cầm ly bằng cả hai tay. \"Mình ổn. Thật đấy. Chỉ là tháng này bận thôi.\" Một khoảng lặng dài. \"Hai tháng.\" Lại lặng. \"Từ khi Nova bắt đầu, ban ngày mình test Lotus, ban đêm test Nova. Không ai bảo mình làm vậy. Nhưng không ai khác biết bộ kiểm thử hồi quy cả.\"",
+      "guide_vi": "Lắng nghe chủ động: phản ánh lại điều bạn nghe được, rồi hỏi câu mở. Stretched thin = bị kéo căng, phải gánh quá nhiều việc cùng lúc.",
+      "choices": [
+        {
+          "text": "That's a lot. You're stretched thin across two projects, mostly alone. How are you actually feeling? Not the work. You.",
+          "text_vi": "Nhiều thật đấy. Bạn đang bị kéo căng (stretched thin) giữa hai dự án, và gần như một mình. Bạn thật sự thấy thế nào? Không phải công việc. Là bạn ấy.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Phản ánh lại đúng điều Tomás nói, rồi hỏi về con người chứ không phải công việc. Lắng nghe chủ động chuẩn.",
+          "next": "burnout"
+        },
+        {
+          "text": "Two months of days and nights. Thank you for telling me; I know that wasn't easy. Before we talk about fixes, can you tell me what a normal day looks like for you right now, from the moment you wake up?",
+          "text_vi": "Hai tháng làm cả ngày lẫn đêm. Cảm ơn bạn đã kể với mình; mình biết điều đó không dễ. Trước khi bàn cách giải quyết, bạn kể mình nghe một ngày bình thường của bạn bây giờ trông thế nào, từ lúc thức dậy nhé?",
+          "score": 22,
+          "explain_vi": "Cảm ơn và hỏi câu mở rất tốt. Chỉ hơi dài với một người đang mệt.",
+          "next": "burnout"
+        },
+        {
+          "text": "Everyone's busy this month, honestly. The budget cut hit us all. Hang in there, it'll calm down soon.",
+          "text_vi": "Thật ra tháng này ai cũng bận. Vụ cắt ngân sách ảnh hưởng tất cả mọi người. Cố lên, sắp dịu rồi.",
+          "score": 8,
+          "explain_vi": "So sánh với người khác làm Tomás thấy mình than vãn vô lý. Anh ấy sẽ im lặng trở lại.",
+          "react": "Right. Everyone's busy. Sorry. I shouldn't have said anything.",
+          "react_vi": "Ừ. Ai cũng bận. Xin lỗi. Lẽ ra mình không nên nói gì.",
+          "better": "You're stretched thin across two projects, mostly alone. How are you actually feeling?",
+          "better_vi": "Bạn đang bị kéo căng giữa hai dự án, gần như một mình. Bạn thật sự thấy thế nào?",
+          "next": "burnout"
+        }
+      ]
+    },
+    {
+      "id": "burnout",
+      "npcLine": "Tomás looks at the cup. \"Tired. All the time. I dream about test cases. Last night I dreamt V named a bug after me. Kevin Tomás.\" He laughs, and it cracks halfway. \"I don't want to let anyone down. If I stop, the releases stop.\"",
+      "npcLine_vi": "Tomás nhìn ly cà phê. \"Mệt. Lúc nào cũng mệt. Mình mơ thấy cả các ca kiểm thử. Đêm qua mình mơ V đặt tên một con bug theo tên mình. Kevin Tomás.\" Anh ấy bật cười, và tiếng cười vỡ ra giữa chừng. \"Mình không muốn làm ai thất vọng. Nếu mình dừng, các bản release cũng dừng.\"",
+      "guide_vi": "Burnout = kiệt sức vì làm việc quá sức kéo dài. Đừng chẩn đoán thay, nhưng gọi tên nhẹ nhàng: đây là vấn đề của khối lượng công việc (workload), không phải lỗi của con người.",
+      "choices": [
+        {
+          "text": "You haven't let anyone down. This is a workload problem, and a bus factor problem, and both are mine to fix, not yours to absorb at 2 a.m.",
+          "text_vi": "Bạn không làm ai thất vọng cả. Đây là vấn đề khối lượng công việc (workload), và vấn đề chỉ một người nắm việc (bus factor), và cả hai là việc của mình phải sửa, không phải để bạn gánh lúc 2 giờ sáng.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Gỡ cảm giác tội lỗi, gọi đúng tên vấn đề hệ thống, và nhận trách nhiệm về mình.",
+          "next": "plan"
+        },
+        {
+          "text": "That fear makes sense, and it shows how much you care. But nobody can run two regression suites alone for months. That sounds like burnout coming, and I'd rather fix the system now than lose you later.",
+          "text_vi": "Nỗi lo đó dễ hiểu, và nó cho thấy bạn tận tâm thế nào. Nhưng không ai có thể một mình chạy hai bộ kiểm thử hồi quy suốt nhiều tháng. Nghe như sắp kiệt sức (burnout) rồi, và mình thà sửa hệ thống bây giờ còn hơn mất bạn sau này.",
+          "score": 22,
+          "explain_vi": "Ấm áp, thẳng thắn, gọi tên nguy cơ kiệt sức một cách nhẹ nhàng.",
+          "next": "plan"
+        },
+        {
+          "text": "Maybe try meditation? There's a great app for it. Or drink less coffee. You'll feel better in a week.",
+          "text_vi": "Hay thử thiền xem? Có một app hay lắm. Hoặc uống ít cà phê lại. Một tuần là bạn thấy khá hơn.",
+          "score": 8,
+          "explain_vi": "Lời khuyên sức khoẻ không sửa được hai bộ kiểm thử trên vai một người.",
+          "react": "An app. Right. Can it run the Nova regression suite too?",
+          "react_vi": "Một cái app. Ừ. Nó chạy luôn bộ kiểm thử hồi quy của Nova được không?",
+          "better": "You haven't let anyone down. This is a workload problem, and it's mine to fix.",
+          "better_vi": "Bạn không làm ai thất vọng cả. Đây là vấn đề khối lượng công việc, và mình sẽ sửa.",
+          "next": "plan"
+        },
+        {
+          "text": "Have you ever wondered whether QA is really the right career for you?",
+          "text_vi": "Bạn đã bao giờ tự hỏi liệu kiểm thử (QA) có thật sự là nghề hợp với bạn chưa?",
+          "score": 2,
+          "explain_vi": "Một người kiệt sức vì quá tận tâm, và bạn hỏi anh ấy có hợp nghề không. 💔",
+          "react": "...Wow. I came down for coffee. Not a career change.",
+          "react_vi": "...Trời. Mình xuống uống cà phê. Không phải để đổi nghề.",
+          "better": "You haven't let anyone down. This is a workload problem, and it's mine to fix.",
+          "better_vi": "Bạn không làm ai thất vọng cả. Đây là vấn đề khối lượng công việc, và mình sẽ sửa.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "Tomás: \"Okay. But what changes? Nova goes live in three weeks. Lotus releases every Friday. The work doesn't disappear because I'm tired.\"",
+      "npcLine_vi": "Tomás: \"Được. Nhưng cái gì sẽ thay đổi? Ba tuần nữa Nova chạy chính thức. Lotus release mỗi thứ Sáu. Công việc đâu có biến mất chỉ vì mình mệt.\"",
+      "guide_vi": "Đưa ra thay đổi cụ thể: phân bổ lại việc, chia sẻ kiến thức, nghỉ ngơi. Sustainable pace = nhịp làm việc bền vững, có thể duy trì lâu dài.",
+      "choices": [
+        {
+          "text": "Three things: V takes over Lotus regression from Monday, you pair with him this week, and the nights stop today. Nova gets your days, at a sustainable pace.",
+          "text_vi": "Ba việc: từ thứ Hai V tiếp quản kiểm thử hồi quy của Lotus, tuần này bạn làm cặp với cậu ấy, và việc làm đêm dừng từ hôm nay. Nova có ban ngày của bạn, với nhịp làm việc bền vững (sustainable pace).",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Ba thay đổi cụ thể, có người, có ngày, và giải quyết luôn chuyện chỉ một người nắm bộ kiểm thử.",
+          "next": "rest"
+        },
+        {
+          "text": "It doesn't disappear, but it can move. Let me talk to J-Hope about V covering Lotus, and to Priya about Nova's test scope. You'll have a written plan from me by Thursday, and in the meantime, no more nights.",
+          "text_vi": "Nó không biến mất, nhưng có thể chuyển đi. Để mình nói với anh J-Hope về việc V lo phần Lotus, và với Priya về phạm vi kiểm thử của Nova. Thứ Năm bạn sẽ có kế hoạch bằng văn bản từ mình, còn từ giờ tới đó, không làm đêm nữa.",
+          "score": 22,
+          "explain_vi": "Thực tế và có hạn chót. Câu số một hành động nhanh hơn.",
+          "next": "rest"
+        },
+        {
+          "text": "Let's push through the next three weeks together, and then you can take a long holiday after Nova goes live.",
+          "text_vi": "Mình cùng cố thêm ba tuần nữa nhé, rồi sau khi Nova chạy chính thức bạn có thể nghỉ một kỳ dài.",
+          "score": 8,
+          "explain_vi": "Thêm ba tuần nữa trong tình trạng này là đánh cược sức khoẻ của Tomás vào một ngày ra mắt.",
+          "react": "Three more weeks of this. Then a holiday. If I make it to the holiday.",
+          "react_vi": "Thêm ba tuần như thế này. Rồi mới được nghỉ. Nếu mình trụ được tới lúc nghỉ.",
+          "better": "V takes over Lotus regression from Monday, and the nights stop today.",
+          "better_vi": "Từ thứ Hai V tiếp quản kiểm thử hồi quy của Lotus, và việc làm đêm dừng từ hôm nay.",
+          "next": "rest"
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "npcLine": "Tomás exhales. For the first time, his shoulders drop. \"V taking Lotus. He'll name every bug after his cousins.\" A small smile. \"Can I... take tomorrow morning off? I haven't slept properly since Tuesday.\"",
+      "npcLine_vi": "Tomás thở ra. Lần đầu tiên, vai anh ấy chùng xuống. \"V lo Lotus. Cậu ấy sẽ đặt tên mọi con bug theo tên mấy đứa em họ.\" Một nụ cười nhỏ. \"Mình... nghỉ sáng mai được không? Từ thứ Ba tới giờ mình chưa ngủ được tử tế.\"",
+      "guide_vi": "Khi người kiệt sức xin nghỉ: đồng ý rõ ràng, không kèm điều kiện, và tự lo phần thủ tục cho họ.",
+      "choices": [
+        {
+          "text": "Take the whole day, not just the morning. I'll sort it with Jin and tell the team you're off. No Slack, no 'quick checks'. That's not a favour, it's the plan.",
+          "text_vi": "Nghỉ cả ngày luôn, không chỉ buổi sáng. Mình sẽ lo với anh Jin và báo team là bạn nghỉ. Không Slack, không 'xem nhanh một chút'. Đó không phải ân huệ, đó là kế hoạch.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cho nhiều hơn điều được xin, tự lo thủ tục, và đặt ranh giới rõ ràng. Tomás sẽ nghỉ thật sự.",
+          "next": "end"
+        },
+        {
+          "text": "Absolutely. Take the morning, or the whole day if you need it. I'll handle the leave form with Jin, and if anyone pings you, they'll get a message from me instead.",
+          "text_vi": "Tất nhiên rồi. Nghỉ buổi sáng, hoặc cả ngày nếu bạn cần. Mình sẽ lo đơn nghỉ với anh Jin, và nếu có ai nhắn bạn, họ sẽ nhận tin nhắn của mình thay vào đó.",
+          "score": 22,
+          "explain_vi": "Đồng ý ngay và che chắn cho Tomás. Rất tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Sure, as long as you finish the Nova smoke test first. Then the morning's all yours.",
+          "text_vi": "Được, miễn là bạn làm xong phần kiểm thử nhanh (smoke test) của Nova trước. Rồi buổi sáng là của bạn.",
+          "score": 8,
+          "explain_vi": "Một ngày nghỉ có điều kiện thì không còn là ngày nghỉ.",
+          "react": "Right. After the smoke test. So, never, basically.",
+          "react_vi": "Ừ. Sau phần kiểm thử nhanh. Tức là, không bao giờ, về cơ bản.",
+          "better": "Take the whole day. I'll sort it with Jin and tell the team you're off.",
+          "better_vi": "Nghỉ cả ngày luôn. Mình sẽ lo với anh Jin và báo team là bạn nghỉ.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Tomás stands up, lighter. \"Thanks. Really. Nobody's asked me how I am since... I don't remember.\" He stops at the door. \"Also, if V names a bug Kevin Tomás, I want it to be a cosmetic one. Low severity. Dignified.\"",
+      "npcLine_vi": "Tomás đứng dậy, nhẹ nhõm hơn. \"Cảm ơn. Thật đấy. Không ai hỏi mình thế nào từ... mình không nhớ nữa.\" Anh ấy dừng ở cửa. \"À, nếu V đặt tên một con bug là Kevin Tomás, mình muốn nó là lỗi giao diện thôi. Mức độ thấp. Có phẩm giá.\"",
+      "end": true
+    }
+  ]
+}

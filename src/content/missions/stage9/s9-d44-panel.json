@@ -1,0 +1,135 @@
+{
+  "id": "s9-d44-panel",
+  "stage": 9,
+  "day": 44,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Keep brain teasers out of interviews",
+  "title_vi": "Bỏ câu đố mẹo khỏi buổi phỏng vấn",
+  "npc": "v",
+  "location": "open_space",
+  "vocab": [
+    "brain-teaser",
+    "leading-question"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "V is waiting at your desk with a sheet titled 'V's Interview Questions (Final) (Final 2)'. \"I heard we're hiring! I want to join the panel. Question one: how many ping-pong balls fit in a Grab bike? Question two: if you were a bug, what would your name be? Correct answer: Kevin.\"",
+      "npcLine_vi": "V đang chờ ở bàn bạn với một tờ giấy tựa đề 'Câu hỏi phỏng vấn của V (Bản cuối) (Bản cuối 2)'. \"Nghe nói mình đang tuyển người! Mình muốn ngồi hội đồng phỏng vấn. Câu một: một chiếc xe Grab chở được bao nhiêu quả bóng bàn? Câu hai: nếu bạn là một con bug, bạn sẽ tên là gì? Đáp án đúng: Kevin.\"",
+      "guide_vi": "Brain teaser = câu đố mẹo. Nghiên cứu cho thấy câu đố mẹo không dự đoán được năng lực làm việc. Từ chối ý tưởng của đồng nghiệp nhẹ nhàng, giữ lại phần hay.",
+      "choices": [
+        {
+          "text": "I love the energy, and I'd love you on a panel. But brain teasers don't predict how someone does the job. Could you ask a real QA scenario instead?",
+          "text_vi": "Mình thích năng lượng này, và rất muốn bạn ngồi hội đồng. Nhưng câu đố mẹo (brain teaser) không dự đoán được người ta làm việc thế nào. Bạn hỏi một tình huống kiểm thử thật thay vào đó được không?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giữ nhiệt huyết của V, giải thích vì sao câu đố mẹo không hiệu quả, và đưa ra hướng thay thế.",
+          "next": "leading"
+        },
+        {
+          "text": "Ha, Kevin is always the answer. Honestly, though, puzzle questions mostly measure how someone handles a puzzle under pressure. What if you asked how they'd test something real, like our checkout?",
+          "text_vi": "Haha, đáp án lúc nào cũng là Kevin. Nhưng thật lòng, câu đố chủ yếu đo xem người ta giải đố dưới áp lực thế nào. Hay bạn hỏi họ sẽ test một thứ thật, như trang thanh toán của mình, ra sao?",
+          "score": 22,
+          "explain_vi": "Vui vẻ, có lý lẽ, có gợi ý cụ thể. Rất tốt.",
+          "next": "leading"
+        },
+        {
+          "text": "Sure, ask anything you like! It's fun, and it shows you how people think.",
+          "text_vi": "Được, cứ hỏi gì bạn thích! Vui mà, lại cho thấy người ta suy nghĩ thế nào.",
+          "score": 8,
+          "explain_vi": "Câu đố mẹo chỉ cho thấy ai giỏi giải đố. Ứng viên giỏi có thể thấy công ty thiếu chuyên nghiệp.",
+          "react": "Yay! Jin just walked past and made a sound like a deflating balloon.",
+          "react_vi": "Yay! Anh Jin vừa đi ngang qua và phát ra âm thanh như quả bóng bay xì hơi.",
+          "better": "I'd love you on a panel, but brain teasers don't predict the job. Ask a real QA scenario.",
+          "better_vi": "Mình rất muốn bạn ngồi hội đồng, nhưng câu đố mẹo không dự đoán được công việc. Hỏi một tình huống kiểm thử thật nhé.",
+          "next": "leading"
+        },
+        {
+          "text": "Absolutely not. Interviews are serious business. No jokes, ever.",
+          "text_vi": "Tuyệt đối không. Phỏng vấn là chuyện nghiêm túc. Không bao giờ đùa.",
+          "score": 2,
+          "explain_vi": "Dập tắt V hoàn toàn. Bạn mất một người phỏng vấn nhiệt tình, chỉ vì không muốn giải thích. 🥲",
+          "react": "No jokes ever? I'm a QA engineer. Jokes are how I survive regression.",
+          "react_vi": "Không bao giờ đùa? Mình là kỹ sư kiểm thử. Đùa là cách mình sống sót qua kiểm thử hồi quy đấy.",
+          "better": "I'd love you on a panel. Could you ask a real QA scenario instead?",
+          "better_vi": "Mình rất muốn bạn ngồi hội đồng. Bạn hỏi một tình huống kiểm thử thật thay vào đó nhé?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "leading",
+      "npcLine": "V: \"Okay, a real QA scenario! Draft: 'You love testing edge cases, don't you? And don't you agree that QA is the most important team?'\" He looks extremely proud.",
+      "npcLine_vi": "V: \"Được, một tình huống kiểm thử thật! Bản nháp: 'Bạn rất thích test các trường hợp biên, đúng không? Và bạn đồng ý rằng QA là team quan trọng nhất, đúng không?'\" Cậu ấy trông cực kỳ tự hào.",
+      "guide_vi": "Leading question = câu hỏi dẫn dắt, gợi sẵn câu trả lời mong muốn. Ứng viên sẽ chỉ nói điều bạn muốn nghe. Hãy dùng câu hỏi mở, trung lập.",
+      "choices": [
+        {
+          "text": "Closer! But those are leading questions; they hint at the answer you want. Try: 'Tell me about a bug you found that others missed. How did you find it?'",
+          "text_vi": "Gần đúng rồi! Nhưng đó là câu hỏi dẫn dắt (leading question); chúng gợi ý sẵn câu trả lời bạn muốn. Thử thế này: 'Kể cho tôi nghe về một con bug bạn tìm ra mà người khác bỏ sót. Bạn tìm ra nó bằng cách nào?'",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Khen sự tiến bộ, gọi tên lỗi, và đưa ngay một câu hỏi mở thay thế.",
+          "next": "scoring"
+        },
+        {
+          "text": "Any candidate will say yes to both, so we learn nothing. A neutral version: 'Here's our login page. Walk me through how you'd test it, and what you'd test first.' Then just listen.",
+          "text_vi": "Ứng viên nào cũng sẽ nói có với cả hai câu, nên mình chẳng biết thêm gì. Một phiên bản trung lập: 'Đây là trang đăng nhập của chúng tôi. Hãy nói tôi nghe bạn sẽ test nó thế nào, và test gì trước.' Rồi chỉ việc lắng nghe.",
+          "score": 22,
+          "explain_vi": "Giải thích rõ vì sao câu hỏi dẫn dắt vô dụng, kèm một câu thay thế thực tế.",
+          "next": "scoring"
+        },
+        {
+          "text": "Perfect, ship it! Those are great questions.",
+          "text_vi": "Hoàn hảo, dùng luôn! Câu hỏi hay lắm.",
+          "score": 8,
+          "explain_vi": "Cả hai câu đều gợi sẵn đáp án. Ứng viên nào cũng sẽ trả lời 'có'.",
+          "react": "Really? Even I know they'll just say 'yes, V'. Everyone says 'yes, V'.",
+          "react_vi": "Thật á? Đến mình còn biết họ sẽ chỉ nói 'vâng, V'. Ai cũng nói 'vâng, V'.",
+          "better": "Those are leading questions. Try: 'Tell me about a bug you found that others missed.'",
+          "better_vi": "Đó là câu hỏi dẫn dắt. Thử: 'Kể về một con bug bạn tìm ra mà người khác bỏ sót.'",
+          "next": "scoring"
+        }
+      ]
+    },
+    {
+      "id": "scoring",
+      "npcLine": "V scribbles the new question down. \"Got it. And how do I score the answers? I usually give stars. Up to seven. Seven is Kevin level.\"",
+      "npcLine_vi": "V ghi vội câu hỏi mới. \"Hiểu rồi. Thế mình chấm câu trả lời kiểu gì? Mình hay cho sao. Tối đa bảy sao. Bảy sao là đẳng cấp Kevin.\"",
+      "guide_vi": "Chấm điểm phỏng vấn công bằng: mọi người trong hội đồng dùng cùng một bảng tiêu chí, cùng thang điểm, có bằng chứng.",
+      "choices": [
+        {
+          "text": "Same scorecard as the rest of the panel: criteria agreed beforehand, 1 to 4, one line of evidence for each score. No Kevin level, sorry.",
+          "text_vi": "Dùng cùng bảng chấm điểm với cả hội đồng: tiêu chí thống nhất từ trước, thang 1 tới 4, mỗi điểm một dòng bằng chứng. Không có đẳng cấp Kevin đâu, xin lỗi nhé.",
+          "score": 25,
+          "explain_vi": "Một chuẩn chung cho cả hội đồng, và vẫn giữ được chút hài hước với V.",
+          "next": "end"
+        },
+        {
+          "text": "However you like! Everyone on the panel has their own style, and the stars sound fun. We can work out what seven stars means afterwards.",
+          "text_vi": "Chấm kiểu gì bạn thích! Mỗi người trong hội đồng một phong cách, mà chấm sao nghe cũng vui. Bảy sao nghĩa là gì thì mình tính sau.",
+          "score": 8,
+          "explain_vi": "Mỗi người một thang điểm thì không thể so sánh các ứng viên với nhau.",
+          "react": "Yay! Jin just gave my scoring system zero stars. Out of seven.",
+          "react_vi": "Yay! Anh Jin vừa chấm hệ thống chấm điểm của mình không sao. Trên bảy.",
+          "better": "Same scorecard as the panel: agreed criteria, 1 to 4, evidence for each score.",
+          "better_vi": "Dùng cùng bảng chấm điểm với hội đồng: tiêu chí thống nhất, thang 1 tới 4, có bằng chứng cho từng điểm.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "V crosses out both questions and writes a new one in big letters: 'Tell me about a bug nobody else found.' \"Ooh. I'd hire me.\" He pauses. \"Can I keep the Kevin question as a secret bonus? Off the record?\" He walks off before you can answer. \"I'll take that as a yes.\"",
+      "npcLine_vi": "V gạch cả hai câu và viết một câu mới thật to: 'Kể về một con bug không ai khác tìm ra.' \"Ồ. Mình sẽ tuyển chính mình.\" Cậu ấy ngừng lại. \"Mình giữ câu hỏi về Kevin làm câu thưởng bí mật được không? Không ghi biên bản?\" Cậu ấy bỏ đi trước khi bạn kịp trả lời. \"Mình coi như là có nhé.\"",
+      "end": true
+    }
+  ]
+}

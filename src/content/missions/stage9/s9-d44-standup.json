@@ -1,0 +1,157 @@
+{
+  "id": "s9-d44-standup",
+  "stage": 9,
+  "day": 44,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Async stand-up: reading between the lines",
+  "title_vi": "Stand-up async: đọc ý ngoài lời",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "read-between-the-lines",
+    "check-in",
+    "blocker"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "📌 #platform-standup: async today! I'm at the dentist 🦷 They said 'open wide', I said 'like our backlog!', and nobody laughed. Thread below. PM first, then everyone. Keep it short, I can't type well with numb lips.",
+      "npcLine_vi": "📌 #platform-standup: hôm nay stand-up async nhé! Anh đang ở nha sĩ 🦷 Họ bảo 'há to ra', anh bảo 'to như backlog của bọn anh!', và không ai cười. Luồng tin nhắn (thread) ở dưới. PM trước, rồi tới mọi người. Viết ngắn thôi, môi anh tê nên gõ khó lắm.",
+      "guide_vi": "Stand-up async trên Slack: hôm qua, hôm nay, vướng mắc (blocker). Ngắn gọn, có kết quả cụ thể, có giờ.",
+      "choices": [
+        {
+          "text": "Yesterday: budget plan approved, and the Stratus deal saved us 15%. Today: PM interview at 10 with Jin, scorecard after. No blockers 🙏",
+          "text_vi": "Hôm qua: kế hoạch ngân sách được duyệt, và thoả thuận với Stratus tiết kiệm được 15%. Hôm nay: 10 giờ phỏng vấn ứng viên PM cùng anh Jin, sau đó làm bảng chấm điểm. Không có vướng mắc 🙏",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đủ ba phần, có con số và giờ giấc. Đúng chuẩn stand-up async.",
+          "next": "thread"
+        },
+        {
+          "text": "The budget cut has landed: design system trimmed to its core, Nova reports moved to phase two, Stratus renewed for less. Today I'm interviewing a PM candidate at 10, then writing up the scorecard with Jin. Nothing blocking me.",
+          "text_vi": "Vụ cắt ngân sách đã xong: hệ thống thiết kế thu về phần lõi, báo cáo của Nova dời sang giai đoạn hai, Stratus gia hạn với giá thấp hơn. Hôm nay 10 giờ em phỏng vấn một ứng viên PM, rồi viết bảng chấm điểm cùng anh Jin. Không có gì chặn em cả.",
+          "score": 22,
+          "explain_vi": "Đầy đủ và rõ, chỉ hơi dài với một người đang tê môi.",
+          "next": "thread"
+        },
+        {
+          "text": "yesterday: budget stuff. today: people stuff. blockers: none, I think?",
+          "text_vi": "hôm qua: chuyện ngân sách. hôm nay: chuyện con người. vướng mắc: không có, chắc vậy?",
+          "score": 8,
+          "explain_vi": "'Chuyện này, chuyện kia' không cho team biết gì. Và 'chắc vậy?' làm người đọc lo hơn.",
+          "react": "'Stuff' and 'stuff'? My dentist gives more detail, and his hands are in my mouth 😂",
+          "react_vi": "'Chuyện' với 'chuyện'? Nha sĩ của anh còn nói chi tiết hơn, mà tay ông ấy đang trong miệng anh đấy 😂",
+          "better": "Yesterday: budget plan approved. Today: PM interview at 10, scorecard after. No blockers.",
+          "better_vi": "Hôm qua: kế hoạch ngân sách được duyệt. Hôm nay: 10 giờ phỏng vấn PM, sau đó làm bảng chấm điểm. Không có vướng mắc.",
+          "next": "thread"
+        },
+        {
+          "text": "Today I'm hiring someone to do my stand-ups for me 😎",
+          "text_vi": "Hôm nay em tuyển một người để làm stand-up thay em 😎",
+          "score": 2,
+          "explain_vi": "Câu đùa vui, nhưng ngân sách cho vị trí đó vừa bị chính bạn cắt hôm qua. 😅",
+          "react": "Haha! The budget for that was cut yesterday. By you.",
+          "react_vi": "Haha! Ngân sách cho vụ đó bị cắt hôm qua rồi. Bởi chính em.",
+          "better": "Today: PM interview at 10, scorecard after. No blockers.",
+          "better_vi": "Hôm nay: 10 giờ phỏng vấn PM, sau đó làm bảng chấm điểm. Không có vướng mắc.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "thread",
+      "npcLine": "The thread fills up. Jimin: 'Lotus: checkout redesign merged ✅'. Jungkook: 'nova: route API 80% done, sprint replanned, i'm one person again 🙏'. Linh: 'Core buttons done! One tiny animation 🤫'. Then, posted at 1:47 a.m., Tomás: 'same as yesterday'. It's the third day in a row he's written exactly that.",
+      "npcLine_vi": "Luồng tin nhắn dần đầy lên. Jimin: 'Lotus: thiết kế lại trang thanh toán đã được gộp vào ✅'. Jungkook: 'nova: API lộ trình xong 80%, sprint đã lên lại kế hoạch, mình lại là một người rồi 🙏'. Linh: 'Xong nút bấm lõi! Một hiệu ứng tí xíu 🤫'. Rồi, gửi lúc 1 giờ 47 sáng, Tomás: 'giống hôm qua'. Đây là ngày thứ ba liên tiếp anh ấy viết đúng câu đó.",
+      "guide_vi": "Read between the lines = đọc ý ngoài lời, nhận ra điều người ta không nói thẳng. Cập nhật lặp lại, gửi lúc nửa đêm, là tín hiệu cần quan tâm. Đừng nêu ra trước cả nhóm.",
+      "choices": [
+        {
+          "text": "DM to J-Hope: 'Tomás posted the same line at 1 a.m., three days running. Reading between the lines, he's struggling. I'll check in with him privately today.'",
+          "text_vi": "Nhắn riêng cho anh J-Hope: 'Tomás đăng cùng một câu lúc 1 giờ sáng, ba ngày liền. Đọc ý ngoài lời (reading between the lines) thì anh ấy đang gặp khó khăn. Hôm nay em sẽ nói chuyện riêng với anh ấy.'",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận ra tín hiệu, báo riêng cho người quản lý trực tiếp của Tomás, và không bêu ra trước cả kênh.",
+          "next": "jhope"
+        },
+        {
+          "text": "In the thread, keeping it light: 'Thanks, Tomás! Coffee with me at three? My treat ☕' Low-key, friendly, and nobody else in the channel needs to know why I'm asking.",
+          "text_vi": "Trong luồng tin nhắn, nhẹ nhàng thôi: 'Cảm ơn Tomás! Ba giờ đi cà phê với mình nhé? Mình mời ☕' Kín đáo, thân thiện, và không ai khác trong kênh cần biết vì sao mình rủ.",
+          "score": 22,
+          "explain_vi": "Khéo léo và ấm áp. Báo thêm cho J-Hope sẽ giúp nhìn rõ khối lượng việc của Tomás.",
+          "next": "jhope"
+        },
+        {
+          "text": "In the thread: '@Tomás three days of \"same as yesterday\"? We need real updates, please 🙂'",
+          "text_vi": "Trong luồng tin nhắn: '@Tomás ba ngày liền \"giống hôm qua\"? Bọn mình cần cập nhật thật nhé 🙂'",
+          "score": 8,
+          "explain_vi": "Nhắc nhở công khai một người đang làm việc lúc 2 giờ sáng. Biểu tượng mặt cười không làm nó nhẹ đi.",
+          "react": "Oof. Public, with a smiley. That smiley is doing a lot of damage 😬",
+          "react_vi": "Ui. Công khai, kèm mặt cười. Cái mặt cười đó gây sát thương ghê lắm 😬",
+          "better": "DM to J-Hope: 'Tomás has posted the same line at 1 a.m. three days running. I'll check in privately.'",
+          "better_vi": "Nhắn riêng cho anh J-Hope: 'Tomás đăng cùng một câu lúc 1 giờ sáng ba ngày liền. Em sẽ nói chuyện riêng với anh ấy.'",
+          "next": "jhope"
+        },
+        {
+          "text": "In the thread: 'Tomás, why are you online at 2 a.m.? Are you okay?? 😱 everyone, please check on Tomás!'",
+          "text_vi": "Trong luồng tin nhắn: 'Tomás, sao bạn online lúc 2 giờ sáng? Bạn ổn không?? 😱 mọi người ơi, hỏi thăm Tomás giùm với!'",
+          "score": 2,
+          "explain_vi": "Quan tâm thật, nhưng giờ bốn mươi người đang nhìn Tomás. Chuyện riêng tư cần nói riêng. 🙈",
+          "react": "Whoa, whoa! Now forty people are staring at Tomás. In one thread.",
+          "react_vi": "Khoan, khoan! Giờ bốn mươi người đang nhìn chằm chằm Tomás. Trong cùng một luồng tin nhắn.",
+          "better": "DM to J-Hope: something's off with Tomás. I'll check in with him privately.",
+          "better_vi": "Nhắn riêng cho anh J-Hope: có gì đó không ổn với Tomás. Em sẽ nói chuyện riêng với anh ấy.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "jhope",
+      "npcLine": "J-Hope (DM, from the dentist's chair): 'good eye. he's been doing nights to cover Nova regression AND Lotus phase 2. I asked him last week, he said fine. he always says fine 😟 what's your plan?'",
+      "npcLine_vi": "J-Hope (nhắn riêng, từ ghế nha sĩ): 'tinh mắt đấy. cậu ấy làm đêm để lo kiểm thử hồi quy (regression) cho Nova VÀ giai đoạn 2 của Lotus. tuần trước anh hỏi, cậu ấy bảo ổn. cậu ấy lúc nào cũng bảo ổn 😟 em định làm gì?'",
+      "guide_vi": "Check-in = buổi hỏi han ngắn về tình hình. Lên kế hoạch: riêng tư, đúng lúc, không biến thành buổi đánh giá hiệu suất.",
+      "choices": [
+        {
+          "text": "A private check-in today, somewhere quiet, not a glass meeting room. I'll listen first. If it's workload, we fix the workload, not Tomás.",
+          "text_vi": "Một buổi nói chuyện riêng (check-in) hôm nay, ở chỗ yên tĩnh, không phải phòng họp vách kính. Em sẽ nghe trước. Nếu là do khối lượng việc, mình sửa khối lượng việc, không phải sửa Tomás.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Riêng tư, lắng nghe trước, và đặt vấn đề đúng chỗ: hệ thống công việc, không phải con người.",
+          "next": "end"
+        },
+        {
+          "text": "Coffee at three, outside the office. No agenda, no laptop. I'll ask open questions and mostly listen; if he needs time off or a lighter sprint, I'll come to you with options.",
+          "text_vi": "Cà phê lúc ba giờ, bên ngoài văn phòng. Không chương trình họp, không laptop. Em sẽ hỏi câu hỏi mở và chủ yếu là nghe; nếu anh ấy cần nghỉ hoặc một sprint nhẹ hơn, em sẽ mang phương án tới anh.",
+          "score": 22,
+          "explain_vi": "Kế hoạch cụ thể và tinh tế. Rất tốt.",
+          "next": "end"
+        },
+        {
+          "text": "I'll put a performance review in his calendar. If his updates are this weak, that's a blocker for the whole program.",
+          "text_vi": "Em sẽ đặt một buổi đánh giá hiệu suất vào lịch của anh ấy. Nếu cập nhật yếu thế này thì đó là vướng mắc cho cả chương trình.",
+          "score": 8,
+          "explain_vi": "Tomás kiệt sức, không phải làm việc kém. Buổi đánh giá hiệu suất sẽ khiến anh ấy càng im lặng.",
+          "react": "A performance review?? He's exhausted, not underperforming! Different thing, different talk 😬",
+          "react_vi": "Đánh giá hiệu suất á?? Cậu ấy kiệt sức, chứ không phải làm kém! Khác chuyện, khác cách nói 😬",
+          "better": "A private check-in today. I'll listen first, and if it's workload, we fix the workload.",
+          "better_vi": "Một buổi nói chuyện riêng hôm nay. Em sẽ nghe trước, và nếu là do khối lượng việc thì mình sửa khối lượng việc.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "J-Hope: 'perfect. I owe you one. my dentist says I owe HIM four hundred thousand dong 🦷💸' A minute later: 'also, thank you for noticing. I should have.'",
+      "npcLine_vi": "J-Hope: 'tuyệt. anh nợ em một lần. nha sĩ bảo anh nợ ÔNG ẤY bốn trăm nghìn đồng 🦷💸' Một phút sau: 'mà, cảm ơn em đã để ý. lẽ ra anh phải là người thấy trước.'",
+      "end": true
+    }
+  ]
+}

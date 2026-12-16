@@ -1,0 +1,292 @@
+{
+  "id": "s9-d44-interview",
+  "stage": 9,
+  "day": 44,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Interview a PM candidate by video",
+  "title_vi": "Phỏng vấn ứng viên PM qua video",
+  "npc": "jin",
+  "location": "hr",
+  "vocab": [
+    "star-method",
+    "behavioral-question",
+    "probe",
+    "red-flag"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "The HR corner. Jin has a ring light, a plant moved into the camera frame and his best blazer. Only the top half of him is formal. On screen: Ana Ferreira, PM candidate, calling from Lisbon. Jin whispers: \"You lead, I observe. And smile. The camera loves a smile.\" Ana waves. \"Hi! Thanks for having me.\"",
+      "npcLine_vi": "Góc HR. Anh Jin có một chiếc đèn vòng, một chậu cây được kéo vào khung hình và chiếc áo blazer đẹp nhất. Chỉ nửa trên của anh ấy là trang trọng. Trên màn hình: Ana Ferreira, ứng viên PM, gọi từ Lisbon. Anh Jin thì thầm: \"Em dẫn dắt, anh quan sát. Và cười lên. Máy quay thích nụ cười.\" Ana vẫy tay. \"Xin chào! Cảm ơn đã mời tôi.\"",
+      "guide_vi": "Mở đầu phỏng vấn: chào hỏi, giới thiệu mình và cách buổi phỏng vấn diễn ra (bao lâu, phần nào trước, khi nào ứng viên được hỏi lại). Giúp ứng viên thoải mái.",
+      "choices": [
+        {
+          "text": "Hi Ana, thanks for joining! I'm the Program Manager. We have forty-five minutes: questions about your experience first, then your questions for us. Shall we start?",
+          "text_vi": "Chào chị Ana, cảm ơn chị đã tham gia! Tôi là Program Manager. Chúng ta có bốn mươi lăm phút: đầu tiên là các câu hỏi về kinh nghiệm của chị, sau đó là câu hỏi của chị dành cho chúng tôi. Mình bắt đầu nhé?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giới thiệu bản thân, thời lượng và cấu trúc buổi phỏng vấn. Ứng viên biết điều gì sắp diễn ra.",
+          "next": "behavioral"
+        },
+        {
+          "text": "Welcome, Ana! Before we start, how's your connection? Lisbon to Saigon can be shaky. If the call drops, I'll ring you straight back. And please treat this as a conversation; there are no trick questions.",
+          "text_vi": "Chào mừng chị Ana! Trước khi bắt đầu, đường truyền của chị ổn chứ? Từ Lisbon tới Sài Gòn có thể chập chờn. Nếu cuộc gọi bị rớt, tôi sẽ gọi lại ngay. Và chị cứ coi đây là một cuộc trò chuyện nhé; không có câu hỏi đánh đố nào đâu.",
+          "score": 22,
+          "explain_vi": "Chu đáo và làm ứng viên thoải mái. Nói thêm thời lượng và cấu trúc thì càng tốt.",
+          "next": "connection"
+        },
+        {
+          "text": "Hi. Let's get straight into it. First question: why should we hire you over all the other candidates?",
+          "text_vi": "Chào. Vào thẳng vấn đề nhé. Câu hỏi đầu tiên: vì sao chúng tôi nên tuyển chị thay vì tất cả các ứng viên khác?",
+          "score": 8,
+          "explain_vi": "Lạnh lùng và áp lực ngay từ giây đầu. Ứng viên căng thẳng sẽ không thể hiện được năng lực thật.",
+          "react": "Lovely energy, wrong order. She hasn't even finished waving!",
+          "react_vi": "Năng lượng đẹp đấy, nhưng sai thứ tự rồi. Cô ấy còn chưa vẫy tay xong!",
+          "better": "Hi Ana, thanks for joining! We have forty-five minutes: your experience first, then your questions.",
+          "better_vi": "Chào chị Ana, cảm ơn chị đã tham gia! Chúng ta có bốn mươi lăm phút: kinh nghiệm của chị trước, rồi tới câu hỏi của chị.",
+          "next": "behavioral"
+        },
+        {
+          "text": "Hi Ana! Before anything else: do you like my colleague's blazer? Be honest, he's very sensitive.",
+          "text_vi": "Chào chị Ana! Trước khi làm gì khác: chị có thích chiếc blazer của đồng nghiệp tôi không? Nói thật nhé, anh ấy nhạy cảm lắm.",
+          "score": 2,
+          "explain_vi": "Anh Jin sẽ rất vui. Nhưng Ana tới để phỏng vấn, không phải để chấm điểm thời trang. 👔",
+          "react": "I mean... it IS a great blazer. But she's here for a job, not a fashion verdict.",
+          "react_vi": "Thì... đúng là blazer đẹp thật. Nhưng cô ấy tới để xin việc, không phải để phán xét thời trang.",
+          "better": "Hi Ana, thanks for joining! I'm the Program Manager. Shall we start?",
+          "better_vi": "Chào chị Ana, cảm ơn chị đã tham gia! Tôi là Program Manager. Mình bắt đầu nhé?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "npcLine": "Ana laughs. \"Connection's fine! I'm in my kitchen, so if a grey cat walks across the keyboard, that's Pixel. She's not part of the interview.\" Jin, whispering: \"I want to hire the cat.\" Ana waits for you to set the scene.",
+      "npcLine_vi": "Ana bật cười. \"Đường truyền ổn! Tôi đang ở trong bếp, nên nếu có một con mèo xám đi qua bàn phím thì đó là Pixel. Nó không tham gia phỏng vấn đâu.\" Anh Jin thì thầm: \"Anh muốn tuyển con mèo.\" Ana chờ bạn giới thiệu buổi phỏng vấn.",
+      "guide_vi": "Sau phần làm quen, nói rõ cấu trúc buổi phỏng vấn: thời lượng, thứ tự, và khi nào ứng viên được đặt câu hỏi.",
+      "choices": [
+        {
+          "text": "Pixel is very welcome. We have forty-five minutes: questions about your experience first, then your questions for us. Shall we start?",
+          "text_vi": "Pixel được chào đón nhiệt liệt. Chúng ta có bốn mươi lăm phút: đầu tiên là câu hỏi về kinh nghiệm của chị, sau đó là câu hỏi của chị cho chúng tôi. Mình bắt đầu nhé?",
+          "score": 25,
+          "explain_vi": "Đáp lại câu đùa nhẹ nhàng rồi đưa ra cấu trúc rõ ràng.",
+          "next": "behavioral"
+        },
+        {
+          "text": "Ha, cute. Okay, let's just jump in and see where the conversation goes. No fixed plan, no structure, just vibes, like a chat over coffee.",
+          "text_vi": "Haha, dễ thương ghê. Được rồi, mình cứ vào luôn xem cuộc nói chuyện đi tới đâu. Không kế hoạch, không cấu trúc, cứ theo cảm hứng, như ngồi cà phê tán gẫu.",
+          "score": 8,
+          "explain_vi": "Phỏng vấn không có cấu trúc thì mỗi ứng viên được hỏi một kiểu, và rất khó so sánh công bằng.",
+          "react": "'See where it goes'? Then every candidate gets a different interview. Structure, please.",
+          "react_vi": "'Xem đi tới đâu' á? Vậy mỗi ứng viên sẽ có một buổi phỏng vấn khác nhau. Có cấu trúc đi em.",
+          "better": "We have forty-five minutes: your experience first, then your questions for us.",
+          "better_vi": "Chúng ta có bốn mươi lăm phút: kinh nghiệm của chị trước, rồi tới câu hỏi của chị.",
+          "next": "behavioral"
+        }
+      ]
+    },
+    {
+      "id": "behavioral",
+      "npcLine": "Jin, whispering: \"Lovely. Now a behavioral question. Ask about the past, not the future. Past behaviour predicts future behaviour. I read that on a mug.\"",
+      "npcLine_vi": "Anh Jin thì thầm: \"Tuyệt. Giờ tới câu hỏi hành vi. Hỏi về quá khứ, không phải tương lai. Hành vi trong quá khứ dự đoán hành vi tương lai. Anh đọc câu đó trên một cái cốc.\"",
+      "guide_vi": "Behavioral question = câu hỏi hành vi: hỏi ứng viên ĐÃ làm gì trong tình huống thật, không hỏi 'bạn SẼ làm gì'. Thường bắt đầu bằng 'Tell me about a time when...'.",
+      "choices": [
+        {
+          "text": "Tell me about a time a project you managed was going off track. What did you do, and what happened?",
+          "text_vi": "Chị kể cho tôi nghe về một lần dự án chị quản lý bị chệch hướng. Chị đã làm gì, và kết quả ra sao?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Câu hỏi hành vi chuẩn: tình huống thật trong quá khứ, hỏi cả hành động lẫn kết quả.",
+          "next": "we"
+        },
+        {
+          "text": "Could you walk me through the hardest stakeholder situation you've handled in the last two years? I'm interested in what you actually did, step by step, and how it turned out in the end.",
+          "text_vi": "Chị có thể kể chi tiết về tình huống khó nhất với các bên liên quan mà chị từng xử lý trong hai năm qua không? Tôi muốn biết chị thực sự đã làm gì, từng bước một, và cuối cùng kết quả ra sao.",
+          "score": 22,
+          "explain_vi": "Cũng là câu hỏi hành vi tốt, hơi dài nhưng rõ ràng.",
+          "next": "we"
+        },
+        {
+          "text": "What would you do if a project you were managing started going off track?",
+          "text_vi": "Chị sẽ làm gì nếu một dự án chị đang quản lý bắt đầu bị chệch hướng?",
+          "score": 8,
+          "explain_vi": "Đây là câu hỏi giả định. Ứng viên sẽ trả lời như sách giáo khoa, không phải điều họ thật sự đã làm.",
+          "react": "'What would you do' gets you a textbook. 'What did you do' gets you a story. We want the story.",
+          "react_vi": "'Chị sẽ làm gì' cho mình một cuốn sách giáo khoa. 'Chị đã làm gì' cho mình một câu chuyện. Mình cần câu chuyện.",
+          "better": "Tell me about a time a project you managed was going off track. What did you do?",
+          "better_vi": "Chị kể về một lần dự án chị quản lý bị chệch hướng. Chị đã làm gì?",
+          "next": "we"
+        }
+      ]
+    },
+    {
+      "id": "we",
+      "npcLine": "Ana: \"Sure. Last year, our payments project was three weeks behind. We reorganised the backlog, we renegotiated the date with the bank, and we delivered in the end. The team was amazing. We really pulled together.\" She smiles. Jin writes WE in big letters and circles it.",
+      "npcLine_vi": "Ana: \"Vâng. Năm ngoái, dự án thanh toán của chúng tôi trễ ba tuần. Chúng tôi sắp xếp lại backlog, đàm phán lại ngày với ngân hàng, và cuối cùng đã bàn giao được. Team tuyệt vời lắm. Chúng tôi thật sự đồng lòng.\" Cô ấy mỉm cười. Anh Jin viết chữ CHÚNG TÔI thật to và khoanh tròn.",
+      "guide_vi": "Probe = hỏi sâu thêm. Khi ứng viên toàn nói 'we' (chúng tôi), hãy hỏi lại phần 'I' (tôi): chính họ đã làm gì, quyết định gì.",
+      "choices": [
+        {
+          "text": "That sounds like a strong team. I'd like to probe your part: what did you personally do? Which decision was yours?",
+          "text_vi": "Nghe có vẻ là một team mạnh. Tôi muốn hỏi sâu (probe) về phần của chị: cá nhân chị đã làm gì? Quyết định nào là của chị?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ghi nhận câu trả lời rồi hỏi thẳng vào vai trò cá nhân. Đúng kỹ thuật hỏi sâu.",
+          "next": "result"
+        },
+        {
+          "text": "Thanks. Let's slow down on the renegotiation, because that's the hardest part. Who was in the room, what did you propose, and what did you have to give up to get the new date?",
+          "text_vi": "Cảm ơn chị. Mình đi chậm lại ở phần đàm phán lại nhé, vì đó là phần khó nhất. Ai có mặt trong phòng, chị đã đề xuất gì, và chị phải nhượng bộ điều gì để có được ngày mới?",
+          "score": 22,
+          "explain_vi": "Hỏi sâu vào đúng phần khó nhất. Rất sắc.",
+          "next": "result"
+        },
+        {
+          "text": "Great, it sounds like you're a real team player. Let's move on to the next question.",
+          "text_vi": "Tuyệt, có vẻ chị là người rất có tinh thần đồng đội. Mình chuyển sang câu hỏi tiếp theo nhé.",
+          "score": 8,
+          "explain_vi": "Mình vẫn chưa biết Ana đã làm gì. Câu trả lời toàn 'chúng tôi' cần được hỏi sâu.",
+          "react": "She said 'we' four times. For all we know, she ordered the pizza.",
+          "react_vi": "Cô ấy nói 'chúng tôi' bốn lần. Biết đâu cô ấy chỉ là người gọi pizza.",
+          "better": "I'd like to probe your part: what did you personally do?",
+          "better_vi": "Tôi muốn hỏi sâu về phần của chị: cá nhân chị đã làm gì?",
+          "next": "result"
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "npcLine": "Ana: \"Fair. I was the one who spotted the slip, two weeks before anyone else. I proposed cutting two features, and I presented the trade-off to the bank's CFO myself. Result: we launched three weeks late, not three months, and the client renewed.\" Jin underlines something. Twice.",
+      "npcLine_vi": "Ana: \"Hợp lý. Chính tôi là người phát hiện ra sự chậm trễ, trước mọi người hai tuần. Tôi đề xuất cắt hai tính năng, và tự mình trình bày sự đánh đổi với giám đốc tài chính (CFO) của ngân hàng. Kết quả: chúng tôi ra mắt trễ ba tuần, không phải ba tháng, và khách hàng gia hạn hợp đồng.\" Anh Jin gạch chân một thứ gì đó. Hai lần.",
+      "guide_vi": "STAR method: Situation (bối cảnh), Task (nhiệm vụ), Action (hành động), Result (kết quả). Câu trả lời giờ đã đủ cả bốn phần. Chuyển sang câu hỏi tiếp theo một cách tự nhiên.",
+      "choices": [
+        {
+          "text": "That's a complete STAR answer, thank you. Next question: why are you looking to leave your current role?",
+          "text_vi": "Đó là một câu trả lời đủ cả bốn phần theo phương pháp STAR (STAR method), cảm ơn chị. Câu hỏi tiếp theo: vì sao chị muốn rời vị trí hiện tại?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ghi nhận ngắn gọn rồi chuyển sang câu hỏi quan trọng tiếp theo. Giữ nhịp tốt.",
+          "next": "redflag"
+        },
+        {
+          "text": "Really clear, thanks. One detail: you said you presented to the CFO yourself. How did your own manager react to that? Some managers love it; others feel bypassed.",
+          "text_vi": "Rất rõ ràng, cảm ơn chị. Một chi tiết: chị nói chị tự trình bày với giám đốc tài chính. Quản lý trực tiếp của chị phản ứng thế nào? Có người rất thích, có người lại thấy bị qua mặt.",
+          "score": 22,
+          "explain_vi": "Một câu hỏi sâu tinh tế, chạm đúng vào mối quan hệ với cấp trên.",
+          "next": "redflag"
+        },
+        {
+          "text": "Amazing, you're clearly the one we're looking for! When can you start?",
+          "text_vi": "Tuyệt vời, rõ ràng chị chính là người chúng tôi đang tìm! Khi nào chị có thể bắt đầu?",
+          "score": 8,
+          "explain_vi": "Một câu trả lời hay chưa đủ để quyết định. Còn câu hỏi khác, còn ứng viên khác, và còn bảng chấm điểm.",
+          "react": "Amazing! But we have two more candidates, a scorecard and a legal department. Breathe.",
+          "react_vi": "Tuyệt vời! Nhưng mình còn hai ứng viên nữa, một bảng chấm điểm và một phòng pháp chế. Thở đi em.",
+          "better": "That's a complete STAR answer, thank you. Why are you looking to leave your current role?",
+          "better_vi": "Đó là câu trả lời đủ bốn phần STAR, cảm ơn chị. Vì sao chị muốn rời vị trí hiện tại?",
+          "next": "redflag"
+        }
+      ]
+    },
+    {
+      "id": "redflag",
+      "npcLine": "Ana hesitates. \"Honestly? My manager takes credit for everything. Last month he presented my roadmap to the board as his own. I'm done.\" A pause. Jin's pen stops. He glances at you: is that a red flag, or a reason?",
+      "npcLine_vi": "Ana ngập ngừng. \"Thật lòng à? Quản lý của tôi nhận công mọi thứ. Tháng trước anh ta trình bày lộ trình của tôi trước hội đồng quản trị như thể của anh ta. Tôi chịu đủ rồi.\" Một khoảng lặng. Bút của anh Jin dừng lại. Anh ấy liếc bạn: đó là dấu hiệu đáng lo, hay là một lý do chính đáng?",
+      "guide_vi": "Red flag = dấu hiệu đáng lo. Ứng viên chê sếp cũ có thể là dấu hiệu xấu, hoặc chỉ là sự thật. Đừng kết luận vội: hỏi thêm xem họ đã xử lý thế nào.",
+      "choices": [
+        {
+          "text": "That sounds frustrating. How did you handle it with him? I'm curious about what you did, not just how it felt.",
+          "text_vi": "Nghe thật bực bội. Chị đã xử lý chuyện đó với anh ấy thế nào? Tôi muốn biết chị đã làm gì, chứ không chỉ cảm giác của chị.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đồng cảm, không phán xét, rồi chuyển về hành động: cách tốt nhất để phân biệt dấu hiệu xấu với một lý do chính đáng.",
+          "next": "close"
+        },
+        {
+          "text": "I appreciate the honesty. Was there a moment you raised it with him directly, or with HR? It helps me understand how you handle conflict with someone more senior, which happens a lot here.",
+          "text_vi": "Tôi trân trọng sự thẳng thắn của chị. Có lúc nào chị nêu chuyện đó trực tiếp với anh ấy, hoặc với HR không? Điều đó giúp tôi hiểu cách chị xử lý mâu thuẫn với người cấp cao hơn, chuyện khá thường gặp ở đây.",
+          "score": 22,
+          "explain_vi": "Hỏi sâu khéo léo và giải thích lý do hỏi. Rất tốt.",
+          "next": "close"
+        },
+        {
+          "text": "Oh, that's a red flag. Okay, next question.",
+          "text_vi": "Ồ, đó là dấu hiệu đáng lo (red flag) đấy. Được rồi, câu tiếp theo.",
+          "score": 8,
+          "explain_vi": "Bạn vừa nói to kết luận trước mặt ứng viên, mà chưa hỏi thêm câu nào.",
+          "react": "Did you just say 'red flag' out loud? On camera? She heard. The plant heard.",
+          "react_vi": "Em vừa nói to 'red flag' đấy à? Trước máy quay? Cô ấy nghe thấy rồi. Cả cái cây cũng nghe thấy.",
+          "better": "That sounds frustrating. How did you handle it with him?",
+          "better_vi": "Nghe thật bực bội. Chị đã xử lý chuyện đó với anh ấy thế nào?",
+          "next": "close"
+        },
+        {
+          "text": "Wow, what a terrible boss. What's his name? I'll look him up on LinkedIn right now.",
+          "text_vi": "Trời, sếp gì mà tệ thế. Anh ta tên gì? Tôi tra LinkedIn ngay bây giờ.",
+          "score": 2,
+          "explain_vi": "Buổi phỏng vấn không phải buổi điều tra sếp cũ. Ana sẽ lo bạn cũng làm thế với cô ấy. 🕵️",
+          "react": "We do not stalk anyone during an interview. Even I don't. Well. Not during.",
+          "react_vi": "Mình không soi ai trong lúc phỏng vấn. Đến anh còn không làm. À thì. Không làm trong lúc phỏng vấn.",
+          "better": "That sounds frustrating. How did you handle it?",
+          "better_vi": "Nghe thật bực bội. Chị đã xử lý thế nào?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "npcLine": "Ana: \"I raised it with him once, privately, with examples. He apologised, then did it again. So I started sending my roadmaps to the board myself, copying him. Then I started looking.\" Jin nods slowly. Time is nearly up. Ana: \"Can I ask you something? What's the hardest thing about working here?\"",
+      "npcLine_vi": "Ana: \"Tôi đã nói với anh ấy một lần, riêng tư, có dẫn chứng. Anh ấy xin lỗi, rồi lại làm y như cũ. Nên tôi bắt đầu tự gửi lộ trình cho hội đồng quản trị, có đồng gửi cho anh ấy. Rồi tôi bắt đầu tìm việc mới.\" Anh Jin gật đầu chậm rãi. Sắp hết giờ. Ana: \"Tôi hỏi một câu được không? Điều khó nhất khi làm việc ở đây là gì?\"",
+      "guide_vi": "Câu hỏi của ứng viên cũng là bài kiểm tra cho công ty. Trả lời thật lòng và cân bằng: khó khăn thật, và cách team đang xử lý.",
+      "choices": [
+        {
+          "text": "Honestly, this month: we've just had a fifteen percent budget cut. We cut scope, not people, and we told the team the same day. You'd join at a lean but honest moment.",
+          "text_vi": "Thật lòng thì, tháng này: chúng tôi vừa bị cắt mười lăm phần trăm ngân sách. Chúng tôi cắt phạm vi công việc, không cắt người, và báo cho team ngay trong ngày. Chị sẽ đến vào một giai đoạn tinh gọn nhưng minh bạch.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thật thà về khó khăn, kèm cách công ty xử lý. Một ứng viên giỏi sẽ tin công ty này hơn.",
+          "next": "end"
+        },
+        {
+          "text": "Juggling three projects that depend on each other. When the infra migration slipped last week, it hit two teams at once. We're getting better at it, and that's partly why we're hiring for this role.",
+          "text_vi": "Xoay xở ba dự án phụ thuộc lẫn nhau. Khi đợt chuyển hạ tầng bị trễ tuần trước, nó ảnh hưởng hai team cùng lúc. Chúng tôi đang làm tốt dần lên, và đó cũng là một phần lý do chúng tôi tuyển vị trí này.",
+          "score": 22,
+          "explain_vi": "Một khó khăn thật, liên hệ khéo với vị trí đang tuyển.",
+          "next": "end"
+        },
+        {
+          "text": "Nothing really! We're like a family here. And there are free egg tarts on Fridays.",
+          "text_vi": "Chẳng có gì khó cả! Ở đây chúng tôi như một gia đình. Mà thứ Sáu còn có bánh tart trứng miễn phí.",
+          "score": 8,
+          "explain_vi": "'Như một gia đình' là câu khiến ứng viên giỏi cảnh giác nhất. Và Ana vừa thật lòng với bạn.",
+          "react": "'Like a family'? Every candidate on Earth has learned to run from that sentence.",
+          "react_vi": "'Như một gia đình' á? Ứng viên nào trên Trái Đất cũng đã học cách bỏ chạy khi nghe câu đó.",
+          "better": "Honestly, this month: a fifteen percent budget cut. We cut scope, not people, and told the team the same day.",
+          "better_vi": "Thật lòng thì, tháng này: cắt mười lăm phần trăm ngân sách. Chúng tôi cắt phạm vi, không cắt người, và báo team ngay trong ngày.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Ana leaves the call. Jin switches off the ring light with a sigh. \"Lovely candidate. Honest, structured, a little spicy.\" He picks up his pen. \"Now the scorecard, before our memories get creative. And before I get too attached to her Lisbon bookshelf.\"",
+      "npcLine_vi": "Ana rời cuộc gọi. Anh Jin tắt đèn vòng, thở dài. \"Ứng viên tuyệt vời. Thành thật, mạch lạc, hơi cay một chút.\" Anh ấy cầm bút lên. \"Giờ làm bảng chấm điểm, trước khi trí nhớ của mình bắt đầu sáng tạo. Và trước khi anh quá mê cái giá sách ở Lisbon của cô ấy.\"",
+      "end": true
+    }
+  ]
+}

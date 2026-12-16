@@ -1,0 +1,176 @@
+{
+  "id": "s9-d44-scorecard",
+  "stage": 9,
+  "day": 44,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Ana's scorecard (please be fair, I was dazzled)",
+  "title": "Write a fair interview scorecard",
+  "title_vi": "Viết bảng chấm điểm phỏng vấn công bằng",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [
+    "s9-d44-interview"
+  ],
+  "vocab": [
+    "scorecard",
+    "halo-effect",
+    "culture-add",
+    "unconscious-bias"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nScorecard time! Same four criteria for every candidate: delivery, stakeholders, communication, team leadership. Score 1 to 4, with one line of evidence for each score.\nJimin also watched the recording. His feedback, in full: 'great vibes, would get coffee with her, 4/4 everything ✨'.\nI adore Jimin. This is not a scorecard.\nWarm regards,\nJin",
+      "npcLine_vi": "Chào em,\nTới giờ làm bảng chấm điểm rồi! Bốn tiêu chí giống nhau cho mọi ứng viên: bàn giao dự án, làm việc với các bên liên quan, giao tiếp, lãnh đạo team. Chấm từ 1 tới 4, mỗi điểm kèm một dòng bằng chứng.\nJimin cũng đã xem bản ghi. Nhận xét của cậu ấy, nguyên văn: 'năng lượng tuyệt vời, muốn đi cà phê với chị ấy, 4/4 mọi mục ✨'.\nAnh quý Jimin lắm. Nhưng đây không phải bảng chấm điểm.\nThân mến,\nJin",
+      "guide_vi": "Scorecard = bảng chấm điểm theo tiêu chí cố định, giống nhau cho mọi ứng viên. Mỗi điểm phải có bằng chứng từ buổi phỏng vấn, không dựa vào cảm giác.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nDelivery 4: spotted the slip two weeks early and cut scope. Stakeholders 4: presented to the CFO. Communication 3: clear, but all 'we' at first. Leadership 2: little evidence yet.\nBest regards",
+          "text_vi": "Chào anh Jin,\nBàn giao 4: phát hiện chậm trễ sớm hai tuần và cắt phạm vi. Các bên liên quan 4: trình bày với giám đốc tài chính. Giao tiếp 3: rõ ràng, nhưng lúc đầu toàn 'chúng tôi'. Lãnh đạo 2: chưa có nhiều bằng chứng.\nThân,",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đủ bốn tiêu chí, mỗi điểm một bằng chứng cụ thể, và dám chấm thấp nơi thiếu bằng chứng. Một bảng chấm điểm (scorecard) thật sự.",
+          "next": "halo"
+        },
+        {
+          "text": "Hi Jin,\nAgreed, let's anchor every score in evidence. I'll fill in all four criteria tonight, before reading anyone else's scores, so I'm not influenced, and then we compare at tomorrow's debrief.\nBest regards",
+          "text_vi": "Chào anh Jin,\nĐồng ý, mình neo mọi điểm số vào bằng chứng. Tối nay em sẽ điền đủ bốn tiêu chí, trước khi đọc điểm của người khác để không bị ảnh hưởng, rồi mình so sánh ở buổi trao đổi ngày mai.\nThân,",
+          "score": 22,
+          "explain_vi": "Quy trình đúng: chấm độc lập trước khi so sánh. Chỉ là chưa có điểm số nào.",
+          "next": "halo"
+        },
+        {
+          "text": "Hi Jin,\nI agree with Jimin, honestly. She was great: 4 out of 4 everywhere. Let's not overthink it.\nBest regards",
+          "text_vi": "Chào anh Jin,\nThật lòng em đồng ý với Jimin. Chị ấy tuyệt lắm: 4 trên 4 mọi mục. Mình đừng nghĩ nhiều quá.\nThân,",
+          "score": 8,
+          "explain_vi": "Bốn điểm cho cả phần lãnh đạo, phần mà buổi phỏng vấn gần như không có bằng chứng.",
+          "react": "Four out of four everywhere. Even leadership, which we barely asked about. Lovely. Unusable.",
+          "react_vi": "Bốn trên bốn mọi mục. Kể cả lãnh đạo, phần mình gần như không hỏi tới. Dễ thương. Nhưng vô dụng.",
+          "better": "Hi Jin,\nDelivery 4, stakeholders 4, communication 3, leadership 2, each with one line of evidence.\nBest regards",
+          "better_vi": "Chào anh Jin,\nBàn giao 4, các bên liên quan 4, giao tiếp 3, lãnh đạo 2, mỗi điểm một dòng bằng chứng.\nThân,",
+          "next": "halo"
+        }
+      ]
+    },
+    {
+      "id": "halo",
+      "npcLine": "Hi,\nLovely evidence. But I need to confess something. She presented to a CFO, and from that moment, everything she said sounded brilliant to me. Even her answer about her commute. I gave her a 4 for leadership in my head.\nIs that a thing?\nJin",
+      "npcLine_vi": "Chào em,\nBằng chứng rất tốt. Nhưng anh phải thú nhận một chuyện. Cô ấy từng trình bày với một giám đốc tài chính, và từ lúc đó, mọi điều cô ấy nói đều nghe xuất sắc với anh. Kể cả câu trả lời về quãng đường đi làm. Trong đầu anh đã cho cô ấy 4 điểm lãnh đạo rồi.\nChuyện đó có tên gọi không em?\nJin",
+      "guide_vi": "Halo effect = hiệu ứng hào quang: một điểm rất tốt khiến ta đánh giá cao mọi thứ khác. Cách chống: chấm từng tiêu chí riêng, chỉ dựa vào bằng chứng của đúng tiêu chí đó.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nIt has a name: the halo effect. One impressive answer makes everything else shine. Let's score leadership only on leadership evidence, and right now there's very little.\nBest regards",
+          "text_vi": "Chào anh Jin,\nChuyện đó có tên: hiệu ứng hào quang (halo effect). Một câu trả lời ấn tượng làm mọi thứ khác sáng lên. Mình chỉ chấm phần lãnh đạo dựa trên bằng chứng về lãnh đạo, mà hiện giờ thì rất ít.\nThân,",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Gọi đúng tên hiện tượng, giải thích ngắn, và đưa ra cách sửa ngay. Anh Jin sẽ thích câu trả lời này.",
+          "next": "fit"
+        },
+        {
+          "text": "Hi Jin,\nVery much a thing, and it happens to all of us. A fix that works for me: score each criterion separately, write the evidence first, and only then pick the number. If the evidence line is empty, the score can't be a 4.\nBest regards",
+          "text_vi": "Chào anh Jin,\nCó thật đấy anh, và ai cũng bị. Một cách sửa hiệu quả với em: chấm từng tiêu chí riêng, viết bằng chứng trước, rồi mới chọn số điểm. Nếu dòng bằng chứng còn trống, điểm không thể là 4.\nThân,",
+          "score": 22,
+          "explain_vi": "Một mẹo thực tế, dễ áp dụng. Rất tốt.",
+          "next": "fit"
+        },
+        {
+          "text": "Hi Jin,\nTrust your gut! First impressions are usually right, and yours are always excellent.\nBest regards",
+          "text_vi": "Chào anh Jin,\nCứ tin trực giác của anh đi! Ấn tượng đầu tiên thường đúng, mà ấn tượng của anh lúc nào cũng tuyệt.\nThân,",
+          "score": 8,
+          "explain_vi": "Khen sếp HR không sửa được thiên kiến. Trực giác chính là thứ hiệu ứng hào quang lợi dụng.",
+          "react": "My gut also told me to buy a ring light at 2 a.m. My gut is not HR policy.",
+          "react_vi": "Trực giác của anh cũng bảo anh mua đèn vòng lúc 2 giờ sáng. Trực giác của anh không phải chính sách HR.",
+          "better": "Hi Jin,\nThat's the halo effect. Let's score leadership only on leadership evidence.\nBest regards",
+          "better_vi": "Chào anh Jin,\nĐó là hiệu ứng hào quang. Mình chỉ chấm lãnh đạo dựa trên bằng chứng về lãnh đạo thôi.\nThân,",
+          "next": "fit"
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "npcLine": "Hi,\nNext. Jimin sent a second message: 'Also, she'd fit right in! She likes K-pop and bubble tea, like us.' Copter asked me whether 'fits in' is a criterion. Copter can't lie, so he also asked whether HE fits in. He doesn't like K-pop.\nJin",
+      "npcLine_vi": "Chào em,\nTiếp nhé. Jimin gửi thêm tin nhắn thứ hai: 'Còn nữa, chị ấy sẽ hoà nhập ngay! Chị ấy thích K-pop và trà sữa, giống bọn mình.' Copter hỏi anh 'hoà nhập' có phải là một tiêu chí không. Copter không biết nói dối, nên cậu ấy hỏi luôn là CẬU ẤY có hoà nhập không. Cậu ấy không thích K-pop.\nJin",
+      "guide_vi": "Culture fit (hợp văn hoá) dễ biến thành 'giống chúng ta', một dạng thiên kiến vô thức (unconscious bias). Culture add = người mang thêm góc nhìn mới cho văn hoá của team.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nHobbies aren't evidence. 'Fits in' often means 'is like us', which is unconscious bias. Better question: would she be a culture add? She'd bring the fintech discipline we lack.\nBest regards",
+          "text_vi": "Chào anh Jin,\nSở thích không phải là bằng chứng. 'Hoà nhập' thường có nghĩa là 'giống mình', và đó là thiên kiến vô thức (unconscious bias). Câu hỏi tốt hơn: chị ấy có mang thêm điều mới cho văn hoá team (culture add) không? Chị ấy sẽ mang tới sự kỷ luật kiểu fintech mà mình còn thiếu.\nThân,",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Chỉ ra thiên kiến bằng tên gọi, và thay bằng một câu hỏi tốt hơn có bằng chứng cụ thể.",
+          "next": "final"
+        },
+        {
+          "text": "Hi Jin,\nLet's keep K-pop and bubble tea out of the scorecard. Liking the same things isn't a job skill, and it quietly filters out people who aren't like us. And please tell Copter he fits in perfectly.\nBest regards",
+          "text_vi": "Chào anh Jin,\nMình để K-pop và trà sữa ra ngoài bảng chấm điểm nhé. Thích cùng những thứ không phải là kỹ năng công việc, và nó âm thầm loại bỏ những người không giống mình. Và anh nhắn Copter là anh ấy hoà nhập hoàn hảo nhé.\nThân,",
+          "score": 22,
+          "explain_vi": "Lập luận đúng, và còn an ủi Copter. Rất tốt.",
+          "next": "final"
+        },
+        {
+          "text": "Hi Jin,\nGood point from Jimin! Team chemistry matters a lot, so shared interests are a real plus for her.\nBest regards",
+          "text_vi": "Chào anh Jin,\nJimin nói đúng đấy! Sự ăn ý trong team rất quan trọng, nên sở thích chung là một điểm cộng thật sự cho chị ấy.\nThân,",
+          "score": 8,
+          "explain_vi": "Theo logic này, Copter trượt bài kiểm tra văn hoá chỉ vì không thích K-pop.",
+          "react": "So Copter fails our culture test because of K-pop? He's been here longer than the coffee machine.",
+          "react_vi": "Vậy Copter trượt bài kiểm tra văn hoá vì K-pop à? Cậu ấy ở đây còn lâu hơn cả cái máy pha cà phê.",
+          "better": "Hi Jin,\nHobbies aren't evidence. Would she be a culture add? She'd bring fintech discipline.\nBest regards",
+          "better_vi": "Chào anh Jin,\nSở thích không phải bằng chứng. Chị ấy có mang thêm điều mới cho văn hoá team không? Chị ấy sẽ mang tới sự kỷ luật kiểu fintech.\nThân,",
+          "next": "final"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "npcLine": "Hi,\nPerfect. Final scores: delivery 4, stakeholders 4, communication 3, leadership 2. Overall: strong, with one gap.\nBank will ask exactly one question: 'Hire or not?' He likes one-word answers. Sometimes half a word.\nJin",
+      "npcLine_vi": "Chào em,\nHoàn hảo. Điểm cuối cùng: bàn giao 4, các bên liên quan 4, giao tiếp 3, lãnh đạo 2. Tổng thể: mạnh, có một điểm thiếu.\nAnh Bank sẽ hỏi đúng một câu: 'Tuyển hay không?' Anh ấy thích câu trả lời một chữ. Có khi nửa chữ.\nJin",
+      "guide_vi": "Đề xuất tuyển dụng: kết luận rõ ràng, kèm rủi ro và cách giảm rủi ro.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nMy recommendation: hire. Strong on delivery and stakeholders. The leadership gap is real, so let's check it with references and pair her with J-Hope at first.\nBest regards",
+          "text_vi": "Chào anh Jin,\nĐề xuất của em: tuyển. Mạnh về bàn giao và làm việc với các bên liên quan. Điểm thiếu về lãnh đạo là có thật, nên mình kiểm tra qua người tham chiếu và cho chị ấy làm cặp với anh J-Hope lúc đầu.\nThân,",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Kết luận trước, lý do ngắn, rủi ro rõ, và cách giảm rủi ro cụ thể. Anh Bank đọc trong mười giây.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nYes, with one condition: a short follow-up call about leading people, since we have almost no evidence there. If that goes well, we make an offer this week, before another company does.\nBest regards",
+          "text_vi": "Chào anh Jin,\nCó, với một điều kiện: một cuộc gọi ngắn bổ sung về khả năng lãnh đạo, vì phần đó mình gần như chưa có bằng chứng. Nếu ổn, mình đưa thư mời trong tuần này, trước khi công ty khác làm vậy.\nThân,",
+          "score": 22,
+          "explain_vi": "Thận trọng hợp lý và có tính tới thời gian. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nMaybe? She's good, but someone better might be out there. Let's keep looking for a few more months.\nBest regards",
+          "text_vi": "Chào anh Jin,\nCó lẽ? Chị ấy tốt, nhưng biết đâu ngoài kia có người giỏi hơn. Mình tìm thêm vài tháng nữa nhé.\nThân,",
+          "score": 8,
+          "explain_vi": "'Có lẽ' không phải là đề xuất. Và trong vài tháng, ứng viên giỏi đã nhận việc ở nơi khác.",
+          "react": "A few months? The freeze exception expires in three weeks. And Lisbon has other companies.",
+          "react_vi": "Vài tháng á? Ngoại lệ của lệnh ngừng tuyển dụng hết hạn sau ba tuần. Mà Lisbon cũng có công ty khác đấy.",
+          "better": "Hi Jin,\nHire. Strong on delivery and stakeholders; let's check leadership with references.\nBest regards",
+          "better_vi": "Chào anh Jin,\nTuyển. Mạnh về bàn giao và các bên liên quan; mình kiểm tra phần lãnh đạo qua người tham chiếu.\nThân,",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nBank read it in forty seconds and replied 'Yes.' A whole word!\nReferences are booked. Jimin has been told, kindly, that 'great vibes' is not a criterion. He replied with a sad emoji, then a thumbs-up, then '4/4 for the scorecard tho'.\nWarm regards,\nJin",
+      "npcLine_vi": "Chào em,\nAnh Bank đọc trong bốn mươi giây và trả lời 'Có.' Trọn một chữ!\nĐã hẹn lịch với người tham chiếu. Jimin đã được nhắc, nhẹ nhàng, rằng 'năng lượng tuyệt vời' không phải là tiêu chí. Cậu ấy trả lời bằng một biểu tượng buồn, rồi một biểu tượng giơ ngón cái, rồi 'nhưng bảng chấm điểm thì 4/4 nha'.\nThân mến,\nJin",
+      "end": true
+    }
+  ]
+}
