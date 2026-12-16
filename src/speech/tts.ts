@@ -27,6 +27,12 @@ export function audioKey(voice: string, text: string) {
   return h.toString(16).padStart(8, '0');
 }
 
+/** Đường dẫn file giọng thu sẵn của câu, hoặc null nếu chưa có */
+export const clipUrl = (voice: string, text: string) => {
+  const k = audioKey(voice, text);
+  return available.has(k) ? `./audio/${k}.mp3` : null;
+};
+
 let audio: HTMLAudioElement | null = null;
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
 let sysVoices: SpeechSynthesisVoice[] = [];

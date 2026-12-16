@@ -1,0 +1,314 @@
+// Luyện nói: nghe giọng mẫu, nói lại, xem đường ngữ điệu của mình chồng lên mẫu,
+// và chữ nào máy nghe chưa rõ (kèm mẹo phát âm cho người Việt).
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { MISSIONS } from '../content';
+import type { Choice } from '../content/types';
+import { practiceXpOf, useGame } from '../store/gameStore';
+import { clarity, compareProsody, contour, displayWords, pronunciationTips, analyze, type Contour, type WordMark } from '../speech/prosody';
+import { loadClip, playRecording, record, recorderAvailable, stopRecordingPlayback, type Recording } from '../speech/recorder';
+import { listen, sttAvailable } from '../speech/stt';
+import { PLAYER_VOICE, clipUrl, speak, stopSpeaking } from '../speech/tts';
+
+interface Line {
+  en: string;
+  vi?: string;
+  url: string;
+}
+
+/** Câu trả lời hay nhất ở các task đã làm (có giọng mẫu, 5–24 chữ); chưa làm task nào thì lấy task ngày 1 */
+export function practiceLines(completed: string[]): Line[] {
+  const done = new Set(completed);
+  const pick = (ok: (id: string, day: number) => boolean) => {
+    const seen = new Set<string>();
+    const out: Line[] = [];
+    for (const m of Object.values(MISSIONS)) {
+      if (!ok(m.id, m.day)) continue;
+      for (const n of m.nodes) {
+        if (!n.choices?.length) continue;
+        const best = n.choices.reduce((b: Choice, c: Choice) => (c.score > b.score ? c : b));
+        const en = best.text;
+        const wc = displayWords(en).length;
+        if (en.includes('\n') || wc < 5 || wc > 24 || seen.has(en)) continue;
+        const url = clipUrl(PLAYER_VOICE, en);
+        if (!url) continue;
+        seen.add(en);
+        out.push({ en, vi: best.text_vi, url });
+      }
+    }
+    return out;
+  };
+  const mine = pick((id) => done.has(id));
+  return mine.length >= 3 ? mine : pick((_, day) => day === 1);
+}
+
+type Phase = 'idle' | 'recording' | 'analyzing' | 'result';
+
+interface Result {
+  intonation: number;
+  rhythm: number;
+  clear: number | null;
+  words: WordMark[] | null;
+  tips: string[];
+  me: Contour;
+  total: number;
+  xp: number;
+}
+
+export default function Speaking() {
+  const completed = useGame((s) => s.completed);
+  const slow = useGame((s) => s.settings.slowSpeech);
+  const practiceWord = useGame((s) => s.practiceWord);
+  const pxp = useGame(practiceXpOf);
+  const lines = useMemo(() => practiceLines(completed), [completed]);
+  const [order] = useState(() => [...lines.keys()].sort(() => Math.random() - 0.5));
+  const [pos, setPos] = useState(0);
+  const line = lines[order[pos % Math.max(1, order.length)] ?? 0];
+  const [ref, setRef] = useState<Contour | null>(null);
+  const [phase, setPhase] = useState<Phase>('idle');
+  const [level, setLevel] = useState(0);
+  const [err, setErr] = useState('');
+  const [res, setRes] = useState<Result | null>(null);
+  const rec = useRef<Recording | null>(null);
+  const stopRef = useRef<(() => void) | null>(null);
+  const rewarded = useRef(new Set<string>());
+
+  // tải giọng mẫu, tính sẵn đường ngữ điệu mẫu để người chơi nhìn trước
+  useEffect(() => {
+    setRef(null);
+    setRes(null);
+    setPhase('idle');
+    setErr('');
+    if (!line) return;
+    let live = true;
+    loadClip(line.url)
+      .then((r) => live && setRef(contour(analyze(r.samples, r.sampleRate))))
+      .catch(() => live && setErr('Không tải được giọng mẫu.'));
+    return () => {
+      live = false;
+    };
+  }, [line]);
+
+  useEffect(
+    () => () => {
+      stopRef.current?.();
+      stopRecordingPlayback();
+      stopSpeaking();
+    },
+    [],
+  );
+
+  if (!recorderAvailable()) return <p className="vi">Trình duyệt này chưa cho ghi âm. Hãy mở game bằng Safari (iPhone) hoặc Chrome.</p>;
+  if (!line) return <p className="vi">Hoàn thành vài task để có câu luyện nói nhé!</p>;
+
+  const start = async () => {
+    stopSpeaking();
+    stopRecordingPlayback();
+    setErr('');
+    setRes(null);
+    const heard: string[] = [];
+    let sttDone: Promise<void> = Promise.resolve();
+    let stopStt = () => {};
+    try {
+      const refDur = ref?.dur ?? 3;
+      const r = await record({ maxSeconds: Math.min(30, refDur * 2.5 + 3), onLevel: setLevel });
+      stopRef.current = r.stop;
+      setPhase('recording');
+      if (sttAvailable()) {
+        sttDone = new Promise<void>((resolve) => {
+          stopStt = listen({
+            onFinal: (alts) => heard.push(...alts),
+            onError: () => resolve(),
+            onEnd: () => resolve(),
+          });
+        });
+      }
+      const got = await r.done;
+      stopRef.current = null;
+      stopStt();
+      setLevel(0);
+      setPhase('analyzing');
+      // đợi kết quả nhận diện chữ thêm tối đa 2 giây
+      await Promise.race([sttDone, new Promise((ok) => setTimeout(ok, 2000))]);
+      rec.current = got;
+      const me = contour(analyze(got.samples, got.sampleRate));
+      if (me.dur < 0.4 || !ref) {
+        setErr('Chưa nghe thấy gì. Bấm 🎙️ rồi đọc to câu trên nhé.');
+        setPhase('idle');
+        return;
+      }
+      const p = compareProsody(ref, me);
+      const c = sttAvailable() && heard.length ? clarity(line.en, heard) : null;
+      const missed = c ? c.words.filter((w) => !w.ok).map((w) => w.text) : [];
+      const scores = [p.intonation, p.rhythm, ...(c ? [c.score] : [])];
+      const total = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+      let xp = 0;
+      if (total >= 70 && !rewarded.current.has(line.en)) {
+        rewarded.current.add(line.en);
+        practiceWord(true);
+        xp = pxp;
+      }
+      setRes({
+        intonation: p.intonation,
+        rhythm: p.rhythm,
+        clear: c?.score ?? null,
+        words: c?.words ?? null,
+        tips: [...pronunciationTips(missed), ...p.tips].slice(0, 4),
+        me,
+        total,
+        xp,
+      });
+      setPhase('result');
+    } catch (e) {
+      stopStt();
+      setLevel(0);
+      setPhase('idle');
+      const name = (e as Error).name;
+      setErr(name === 'NotAllowedError' ? 'Bạn chưa cho phép dùng micro. Bật quyền micro cho trang này trong Cài đặt trình duyệt.' : 'Không mở được micro.');
+    }
+  };
+
+  const listenRef = () => speak(line.en, { voice: PLAYER_VOICE, slow });
+  const compare = () => {
+    stopRecordingPlayback();
+    speak(line.en, { voice: PLAYER_VOICE, then: () => rec.current && setTimeout(() => playRecording(rec.current!), 350) });
+  };
+  const next = () => setPos((p) => p + 1);
+
+  return (
+    <div className="speak">
+      <p className="vi hint-small">Nghe mẫu 🔊, rồi bấm 🎙️ và đọc to theo đúng giai điệu. Đường tím là ngữ điệu mẫu, đường cam là của bạn.</p>
+      <div className="speak-card">
+        <div className="speak-en">
+          {res?.words
+            ? res.words.map((w, i) => (
+                <span key={i} className={w.ok ? 'w-ok' : 'w-miss'}>
+                  {w.text}{' '}
+                </span>
+              ))
+            : line.en}
+        </div>
+        {line.vi && <div className="vi speak-vi">{line.vi}</div>}
+      </div>
+      <PitchChart ref_={ref} me={res?.me ?? null} />
+      <div className="row-btns speak-btns">
+        <button className="btn" onClick={listenRef} disabled={phase === 'recording'}>
+          🔊 Nghe mẫu
+        </button>
+        {phase === 'recording' ? (
+          <button className="btn rec-on" onClick={() => stopRef.current?.()}>
+            ⏹ Dừng <span className="meter" style={{ width: `${Math.round(level * 100)}%` }} />
+          </button>
+        ) : (
+          <button className="btn primary" onClick={start} disabled={phase === 'analyzing' || !ref}>
+            {phase === 'analyzing' ? '⏳ Đang chấm…' : res ? '🎙️ Nói lại' : '🎙️ Nói'}
+          </button>
+        )}
+      </div>
+      {err && <p className="vi speak-err">{err}</p>}
+      {res && (
+        <div className="speak-res">
+          <div className="speak-scores">
+            <Score label="Ngữ điệu" v={res.intonation} />
+            <Score label="Nhịp & tốc độ" v={res.rhythm} />
+            {res.clear !== null ? <Score label="Rõ chữ" v={res.clear} /> : <div className="score na">Rõ chữ: trình duyệt chưa hỗ trợ</div>}
+          </div>
+          <p className="speak-total">
+            {res.total >= 85 ? '🌟 Nghe như người bản xứ!' : res.total >= 70 ? '👍 Tốt lắm!' : res.total >= 50 ? '🙂 Khá rồi, thử lại nhé' : '💪 Nghe mẫu thêm vài lần rồi thử lại'}{' '}
+            <b>{res.total}/100</b>
+            {res.xp > 0 && <span className="xp-pill">+{res.xp} XP</span>}
+          </p>
+          {res.words && res.words.some((w) => !w.ok) && <p className="vi hint-small">Chữ màu đỏ: máy chưa nghe ra, đọc rõ hơn ở các chữ đó.</p>}
+          {res.tips.length > 0 && (
+            <ul className="speak-tips">
+              {res.tips.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          )}
+          <div className="row-btns">
+            <button className="btn" onClick={() => rec.current && playRecording(rec.current)}>
+              ▶ Nghe lại mình
+            </button>
+            <button className="btn" onClick={compare}>
+              🔁 Mẫu rồi mình
+            </button>
+          </div>
+        </div>
+      )}
+      <button className="link-btn" onClick={next} disabled={phase === 'recording' || phase === 'analyzing'}>
+        Câu khác ›
+      </button>
+    </div>
+  );
+}
+
+function Score({ label, v }: { label: string; v: number }) {
+  return (
+    <div className="score">
+      <span>{label}</span>
+      <div className="bar">
+        <i style={{ width: `${v}%`, background: v >= 70 ? '#4ad991' : v >= 50 ? '#ffcf4a' : '#ff7a7a' }} />
+      </div>
+      <b>{v}</b>
+    </div>
+  );
+}
+
+/** Vẽ đường ngữ điệu mẫu (tím) và của người chơi (cam); cột mờ là độ nhấn (to/nhỏ) của giọng mẫu */
+function PitchChart({ ref_, me }: { ref_: Contour | null; me: Contour | null }) {
+  const cv = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = cv.current;
+    if (!c) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = c.clientWidth || 300, h = c.clientHeight || 110;
+    c.width = w * dpr;
+    c.height = h * dpr;
+    const g = c.getContext('2d');
+    if (!g) return;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(255,255,255,.12)';
+    g.beginPath();
+    g.moveTo(0, h / 2);
+    g.lineTo(w, h / 2);
+    g.stroke();
+    if (!ref_) {
+      g.fillStyle = 'rgba(255,255,255,.5)';
+      g.font = '12px sans-serif';
+      g.fillText('Đang tải giọng mẫu…', 10, h / 2 - 6);
+      return;
+    }
+    const n = ref_.pitch.length;
+    const x = (i: number) => (i / (n - 1)) * (w - 8) + 4;
+    const y = (st: number) => h / 2 - Math.max(-9, Math.min(9, st)) * (h / 20);
+    g.fillStyle = 'rgba(167,139,250,.16)';
+    ref_.energy.forEach((e, i) => {
+      const bh = e * h * 0.9;
+      g.fillRect(x(i) - (w / n) / 2, h - bh, w / n, bh);
+    });
+    const draw = (c2: Contour, color: string, width: number) => {
+      g.strokeStyle = color;
+      g.lineWidth = width;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      g.beginPath();
+      let pen = false;
+      // nối liền các khoảng ngắt rất ngắn (phụ âm vô thanh giữa hai âm) cho đường nhìn liền mạch
+      const on = c2.voiced.map((v, i) => v || (c2.voiced.slice(Math.max(0, i - 3), i).some(Boolean) && c2.voiced.slice(i + 1, i + 4).some(Boolean)));
+      c2.pitch.forEach((st, i) => {
+        if (!on[i]) {
+          pen = false;
+          return;
+        }
+        if (pen) g.lineTo(x(i), y(st));
+        else g.moveTo(x(i), y(st));
+        pen = true;
+      });
+      g.stroke();
+    };
+    draw(ref_, '#a78bfa', 4);
+    if (me) draw(me, '#ff9a4a', 2.5);
+  }, [ref_, me]);
+  return <canvas ref={cv} className="pitch-chart" aria-label="Đường ngữ điệu" />;
+}

@@ -19,6 +19,7 @@ let running = false;
 let wanted = false;
 let room = 1;
 let ducked = false;
+let muted = false;
 const timers: number[] = [];
 
 /** âm lượng 100% trong Cài đặt; có bộ nén ở cuối nên to mà không vỡ tiếng */
@@ -58,7 +59,14 @@ function ensureCtx() {
   return ctx;
 }
 
-const level = () => (wanted ? MASTER * volume * room * (ducked ? DUCK : 1) : 0);
+const level = () => (wanted && !muted ? MASTER * volume * room * (ducked ? DUCK : 1) : 0);
+
+/** Tắt tiếng nền tạm thời (khi ghi âm luyện nói, để micro không thu tiếng văn phòng) */
+export function muteAmbience(on: boolean) {
+  if (muted === on) return;
+  muted = on;
+  applyLevel(on ? 0.05 : 0.8);
+}
 function applyLevel(t = 0.4) {
   if (!ctx || !master) return;
   master.gain.cancelScheduledValues(ctx.currentTime);

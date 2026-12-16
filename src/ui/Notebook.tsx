@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { VOCAB } from '../content';
 import { practiceXpOf, useGame } from '../store/gameStore';
 import { speak, ttsAvailable } from '../speech/tts';
+import Speaking from './Speaking';
 
 const shuffle = <T,>(a: T[]) => {
   const b = [...a];
@@ -20,7 +21,7 @@ export default function Notebook() {
   const setPanel = useGame((s) => s.setPanel);
   const due = vocab.filter((v) => (srs[v]?.due ?? day) <= day);
   const boost = useGame((s) => practiceXpOf(s) > 3);
-  const [tab, setTab] = useState<'list' | 'review' | 'practice'>(due.length ? 'review' : 'list');
+  const [tab, setTab] = useState<'list' | 'review' | 'practice' | 'speak'>(due.length ? 'review' : 'list');
 
   return (
     <div className="panel">
@@ -40,8 +41,11 @@ export default function Notebook() {
         <button className={tab === 'practice' ? 'on' : ''} onClick={() => setTab('practice')}>
           💪 Luyện thêm{boost && ' ×3'}
         </button>
+        <button className={tab === 'speak' ? 'on' : ''} onClick={() => setTab('speak')}>
+          🎙️ Luyện nói
+        </button>
       </div>
-      {tab === 'list' ? <WordList /> : tab === 'review' ? <Review dueIds={due} /> : <Review key="practice" dueIds={vocab} practice />}
+      {tab === 'list' ? <WordList /> : tab === 'review' ? <Review dueIds={due} /> : tab === 'speak' ? <Speaking /> : <Review key="practice" dueIds={vocab} practice />}
     </div>
   );
 }
