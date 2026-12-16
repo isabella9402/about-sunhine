@@ -215,3 +215,40 @@ describe('running gags have a third beat and a finale', () => {
     expect(new Set(days).size).toBe(days.length);
   });
 });
+
+describe('stages 8-10 integrity', () => {
+  it('no vocab id is defined in two files (the loader would silently keep only one)', async () => {
+    const { readFileSync, readdirSync } = await import('node:fs');
+    const files = ['src/content/vocab.json', ...readdirSync('src/content/vocab').map((f) => `src/content/vocab/${f}`)];
+    const seen = new Map<string, string>();
+    const dup: string[] = [];
+    for (const f of files)
+      for (const v of JSON.parse(readFileSync(f, 'utf8')) as { id: string }[]) {
+        if (seen.has(v.id)) dup.push(`${v.id}: ${seen.get(v.id)} + ${f}`);
+        seen.set(v.id, f);
+      }
+    expect(dup).toEqual([]);
+  });
+  it('the game runs to day 50 and the last stage ends with a finale, not a promotion', () => {
+    expect(Math.max(...DAYS.map((d) => d.day))).toBe(50);
+    expect(STAGES.length).toBe(10);
+    const finalReview = reviews.find((m) => m.stage === 10)!;
+    expect(finalReview).toBeTruthy();
+    useGame.getState().resetAll();
+    useGame.setState({ stage: 10, day: finalReview.day, completed: DAYS.find((d) => d.day === finalReview.day)!.missions.filter((id) => id !== finalReview.id) });
+    useGame.getState().completeMission(finalReview.id, 0);
+    expect(useGame.getState().stage).toBe(10);
+    expect(useGame.getState().ceremony).toBe(11);
+    expect(EXTRAS.ending.lines.length).toBeGreaterThanOrEqual(5);
+  });
+  it('every choice in every mission has a Vietnamese translation', () => {
+    const missing: string[] = [];
+    for (const m of [...Object.values(MISSIONS)])
+      for (const n of m.nodes)
+        for (const c of n.choices ?? []) {
+          if (!c.text_vi) missing.push(`${m.id}/${n.id}`);
+          if (c.better && !c.better_vi) missing.push(`${m.id}/${n.id} better`);
+        }
+    expect(missing).toEqual([]);
+  });
+});
