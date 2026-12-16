@@ -28,6 +28,7 @@ export function TitleScreen() {
           QUEST
         </div>
         <p className="subtitle">Học tiếng Anh IT: từ Thực tập sinh đến Giám đốc dự án</p>
+        <p className="tagline-fun">“Survive until Director. Or at least until lunch.”</p>
         <ol className="ladder">
           {STAGES.map((s) => (
             <li key={s.stage}>

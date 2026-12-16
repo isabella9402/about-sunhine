@@ -1,6 +1,6 @@
 import { VocabChip } from './WordCard';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { NPCS, missionById } from '../content';
+import { MISSIONS, NPCS, missionById } from '../content';
 import type { Choice } from '../content/types';
 import { useGame, type AnswerMode } from '../store/gameStore';
 import { gradeOf, guideLevelFor, levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL, STAGES_LABEL, resolveAnswerMode } from '../systems/progression';
@@ -17,6 +17,10 @@ const GRADE_UI = {
   ok: { icon: '⚠️', title: 'Not bad, but…' },
   wrong: { icon: '❌', title: 'Not quite.' },
 } as const;
+
+/** Câu "thả thính" (😉) dẫn sang nhánh bí mật Bank–Copter: không chấm sai, mà là "phát hiện chuyện hóng" */
+const isGossip = (c: { text: string; next?: string }) => c.next === 'flirt' || c.text.startsWith('😉');
+const GOSSIP_TOTAL = Object.values(MISSIONS).filter((m) => m.nodes.some((n) => n.id === 'flirt')).length;
 
 /** Hộp thoại: mission hội thoại phân nhánh, hoặc câu thoại "idle" khi NPC không có mission */
 export default function Dialogue() {
@@ -181,6 +185,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
       const score = answerScore(choice, firstTry);
       const bonus = score > 0 ? (extra.bonus ?? 0) : 0;
       recordAnswer(score + bonus, firstTry, choice.rep, `${missionId}:${nodeId}`);
+      if (isGossip(choice)) useGame.getState().findGossip(missionId);
       setEarned((e) => e + score + bonus);
       // Đọc to câu trả lời vừa chọn để luyện nghe
       if (useGame.getState().settings.sound && !extra.said) speak(choice.text, { voice: PLAYER_VOICE, slow: useGame.getState().settings.slowSpeech });
@@ -231,6 +236,8 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   }, [feedback, node, order, proceed, finish, choose, answerMode]);
 
   const grade = feedback ? gradeOf(feedback.choice.score) : null;
+  const gossip = !!feedback && isGossip(feedback.choice);
+  const gossipFound = useGame((s) => s.gossip?.length ?? 0);
 
   return (
     <div className="dialog">
@@ -284,9 +291,20 @@ function MissionDialogue({ missionId }: { missionId: string }) {
       )}
 
       {feedback && grade ? (
-        <div className={`feedback ${grade}`}>
+        <div className={`feedback ${gossip ? 'gossip' : grade}`}>
           <div className="fb-head">
-            {GRADE_UI[grade].icon} <b>{GRADE_UI[grade].title}</b>
+            {gossip ? (
+              <>
+                🍪 <b>Gossip unlocked!</b>
+                <span className="fb-xp">
+                  {gossipFound}/{GOSSIP_TOTAL}
+                </span>
+              </>
+            ) : (
+              <>
+                {GRADE_UI[grade].icon} <b>{GRADE_UI[grade].title}</b>
+              </>
+            )}
             {feedback.choice.score > 0 && <span className="fb-xp">+{feedback.choice.score} XP</span>}
           </div>
           {feedback.said !== undefined && feedback.marks ? (
@@ -337,7 +355,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
             <p className="fb-choice">“{feedback.choice.text}”</p>
           )}
           {guide !== 'vocab-only' && !feedback.review && <p className="vi">{feedback.choice.explain_vi}</p>}
-          {!feedback.review && feedback.model && feedback.model !== feedback.choice.text && (
+          {!gossip && !feedback.review && feedback.model && feedback.model !== feedback.choice.text && (
             <p className="better">
               📝 Câu mẫu: “{feedback.model}”{' '}
               {ttsAvailable() && (

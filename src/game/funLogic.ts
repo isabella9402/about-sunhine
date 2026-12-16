@@ -70,7 +70,7 @@ export function faceToward(a: P, b: P): 'left' | 'right' | 'up' | 'down' {
 }
 
 export const EXTRA_NAMES = [
-  'Linh', 'Minh', 'Trang', 'Huy', 'Thảo', 'Nam', 'Vy', 'Khoa', 'Mai Anh', 'Tuấn', 'Hà', 'Phúc', 'Quân', 'Ngọc', 'Dũng', 'Lan',
+  'Nhi', 'Minh', 'Trang', 'Huy', 'Thảo', 'Nam', 'Vy', 'Khoa', 'Mai Anh', 'Tuấn', 'Hà', 'Phúc', 'Quân', 'Ngọc', 'Dũng', 'Lan',
   'Tom', 'Emma', 'Kenji', 'Priya', 'Somchai', 'Nok', 'Lucas', 'Sofia', 'Arjun', 'Yuna', 'Daniel', 'Mei',
 ];
 export const EXTRA_ROLES = ['Dev', 'QA', 'Designer', 'BA', 'PM', 'DevOps', 'Data', 'Mobile Dev'];

@@ -65,6 +65,8 @@ export interface GameState {
   eventsToday: number;
   /** Slack tám chuyện (undefined ở save cũ) */
   slack?: SlackState;
+  /** các nhánh bí mật Bank–Copter đã phát hiện (id mission) */
+  gossip?: string[];
 
   // trạng thái tạm (không lưu)
   activeMission: string | null;
@@ -105,6 +107,7 @@ export interface GameState {
   deliverSlack: (id: string) => void;
   readSlack: (id: string) => void;
   replySlack: (id: string, choice: number) => void;
+  findGossip: (missionId: string) => void;
 }
 
 const initial = {
@@ -273,8 +276,9 @@ export const useGame = create<GameState>()(
             incoming: null,
           };
         }),
-      resetAll: () => set({ ...initial, slack: undefined, incoming: null, dayStart: initialDayStart(), settings: get().settings, profile: get().profile, activeMission: null, idleNpc: null, panel: 'none' }),
+      resetAll: () => set({ ...initial, slack: undefined, gossip: undefined, incoming: null, dayStart: initialDayStart(), settings: get().settings, profile: get().profile, activeMission: null, idleNpc: null, panel: 'none' }),
       setLaptopTab: (laptopTab) => set({ laptopTab }),
+      findGossip: (id) => set((s) => (s.gossip?.includes(id) ? {} : { gossip: [...(s.gossip ?? []), id] })),
       deliverSlack: (id) =>
         set((s) => {
           const cur = rollDay(s.slack, s.day);
@@ -326,6 +330,7 @@ export const useGame = create<GameState>()(
         dayStart: s.dayStart,
         profile: s.profile,
         slack: s.slack,
+        gossip: s.gossip,
       }),
     },
   ),

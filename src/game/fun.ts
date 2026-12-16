@@ -35,6 +35,8 @@ interface FunOptions {
 const FONT = '"Be Vietnam Pro", system-ui, sans-serif';
 
 export class OfficeFun {
+  private lastAmbient = -1e9;
+  private recent: string[] = [];
   private bags = new Map<string, ShuffleBag<Line>>();
   private squashBag = new ShuffleBag(banter.squash);
   private bubbles: Phaser.GameObjects.Container[] = [];
@@ -80,12 +82,19 @@ export class OfficeFun {
     const near = this.o.speakers().filter((s) => s.sprite.active && view.contains(s.sprite.x, s.sprite.y - CHAR_H / 2));
     if (!near.length) return;
     const s = near[Math.floor(Math.random() * near.length)];
-    this.bubble(s, this.lineFor(s.key));
+    this.bubble(s, this.lineFor(s.key), { ambient: true });
   }
 
   /** Bong bóng nói. `ambient`: câu nói vu vơ, bỏ qua nếu đang có nhiều bong bóng để màn hình không rối */
   bubble(s: Speaker, line: Line, opts: { ambient?: boolean } = {}) {
-    if (opts.ambient && this.bubbles.length >= 3) return;
+    if (opts.ambient) {
+      // câu vu vơ: tối đa ~1 câu mỗi 2,5 giây và không lặp lại câu vừa nói gần đây (đỡ "Got a sec?" ×4)
+      const now = this.scene.time.now;
+      if (this.bubbles.length >= 3 || now - this.lastAmbient < 2500 || this.recent.includes(line.en)) return;
+      this.lastAmbient = now;
+      this.recent.push(line.en);
+      if (this.recent.length > 40) this.recent.shift();
+    }
     // mỗi người chỉ một bong bóng: câu mới thay câu cũ
     for (const b of [...this.bubbles]) if (this.meta.get(b)?.sprite === s.sprite) this.dropBubble(b);
     const wrap = { width: 86, useAdvancedWrap: true };
