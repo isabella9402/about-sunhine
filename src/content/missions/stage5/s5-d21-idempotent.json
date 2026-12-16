@@ -29,6 +29,7 @@
       "choices": [
         {
           "text": "good catch. we make the job idempotent: each job has an ID, and the worker checks if it's already marked as sent before emailing",
+          "text_vi": "hỏi hay đó. mình làm cho job có tính lũy đẳng (idempotent): mỗi job có một ID, worker kiểm tra xem nó đã được đánh dấu là gửi chưa rồi mới gửi email",
           "score": 25,
           "rep": {
             "team": 1
@@ -38,21 +39,25 @@
         },
         {
           "text": "hmm, honestly not sure. what does the queue guarantee: at-least-once or exactly-once delivery? i'd like to read the docs before i design anything",
+          "text_vi": "hmm, nói thật là mình chưa chắc. hàng đợi đảm bảo kiểu gì: gửi ít nhất một lần (at-least-once) hay đúng một lần (exactly-once)? mình muốn đọc tài liệu trước khi thiết kế gì đó",
           "score": 20,
           "explain_vi": "Hỏi đúng câu hỏi kỹ thuật cốt lõi. Hiểu hàng đợi đảm bảo gì thì mới thiết kế đúng.",
           "next": "atleast"
         },
         {
           "text": "crashes are rare, it's fine. we've had maybe one in three months, and a duplicate email is not the end of the world",
+          "text_vi": "sập hiếm lắm, không sao đâu. ba tháng chắc có một lần, mà trùng một email thì cũng đâu phải tận thế",
           "score": 8,
           "explain_vi": "\"Hiếm\" nhân với 40 chi nhánh và mỗi tuần = xảy ra thường xuyên. Hãy thiết kế cho nó.",
           "react": "rare x 40 branches x every Monday = not rare. maths ruins everything 😅",
           "react_vi": "hiếm x 40 chi nhánh x mỗi thứ Hai = hết hiếm. toán học phá hỏng mọi thứ 😅",
           "better": "we make the job idempotent: each job has an ID, and the worker checks it before emailing.",
+          "better_vi": "mình làm cho job có tính lũy đẳng (idempotent): mỗi job có một ID, và worker kiểm tra ID đó trước khi gửi email.",
           "next": "atleast"
         },
         {
           "text": "two PDFs = double value 💪 managers can keep one and forward the other to their team, that's free marketing for us",
+          "text_vi": "hai PDF = gấp đôi giá trị 💪 quản lý giữ một bản, chuyển bản kia cho team, quảng cáo miễn phí cho mình luôn",
           "score": 2,
           "explain_vi": "Mara sẽ không thấy \"giá trị gấp đôi\". Mara sẽ thấy một email than phiền gấp đôi. 📧📧",
           "react": "lol. Mara will forward both. to our CEO.",
@@ -68,17 +73,20 @@
       "choices": [
         {
           "text": "then the job must be idempotent: each job gets an ID, the worker checks it before emailing. run twice, one email",
+          "text_vi": "vậy thì job phải có tính lũy đẳng (idempotent): mỗi job có một ID, worker kiểm tra ID trước khi gửi email. chạy hai lần, vẫn một email",
           "score": 25,
           "explain_vi": "Từ \"ít nhất một lần\" suy ra ngay giải pháp idempotent. Logic gọn gàng.",
           "next": "retry"
         },
         {
           "text": "maybe we add a note in every email: 'if you receive this report twice, please ignore the duplicate. sorry for the inconvenience'",
+          "text_vi": "hay mình thêm một dòng vào mỗi email: 'nếu bạn nhận được báo cáo này hai lần, vui lòng bỏ qua bản trùng. xin lỗi vì sự bất tiện'",
           "score": 8,
           "explain_vi": "Bắt người dùng xử lý lỗi của hệ thống. Không ổn.",
           "react": "so the fix is... an apology template? bold strategy 🫠",
           "react_vi": "vậy cách sửa là... một mẫu thư xin lỗi? chiến lược táo bạo đấy 🫠",
           "better": "each job gets an ID, and the worker checks if it's already sent before emailing.",
+          "better_vi": "mỗi job có một ID, và worker kiểm tra xem nó đã được gửi chưa rồi mới gửi email.",
           "next": "retry"
         }
       ]
@@ -91,6 +99,7 @@
       "choices": [
         {
           "text": "exponential backoff with jitter: 1s, 2s, 4s, 8s, then stop after five tries, so we don't make the outage worse",
+          "text_vi": "lùi thời gian theo cấp số nhân (exponential backoff) có thêm độ ngẫu nhiên (jitter): 1 giây, 2 giây, 4 giây, 8 giây, rồi dừng sau năm lần thử, để không làm sự cố tệ thêm",
           "score": 25,
           "rep": {
             "team": 1
@@ -100,15 +109,18 @@
         },
         {
           "text": "retry every minute instead of every second? that's way gentler on the email service, and we keep trying until it comes back",
+          "text_vi": "thử lại mỗi phút thay vì mỗi giây? vậy nhẹ nhàng hơn nhiều với dịch vụ email, mà mình cứ thử tiếp cho đến khi nó chạy lại",
           "score": 10,
           "explain_vi": "Đỡ hơn, nhưng vẫn mãi mãi và tất cả worker vẫn thử cùng lúc. Dùng exponential backoff.",
           "react": "gentler, sure. but 40 workers retrying at the same second is still a stampede 🐃",
           "react_vi": "nhẹ hơn thật. nhưng 40 tiến trình (worker) cùng thử lại một giây vẫn là cả đàn trâu lao vào 🐃",
           "better": "exponential backoff with jitter: wait 1s, 2s, 4s, 8s, up to five tries.",
+          "better_vi": "lùi thời gian theo cấp số nhân (exponential backoff) có thêm độ ngẫu nhiên (jitter): đợi 1 giây, 2 giây, 4 giây, 8 giây, tối đa năm lần thử.",
           "next": "twist"
         },
         {
           "text": "every second, forever. persistence is a virtue, and the report must be delivered no matter what, even at 3am",
+          "text_vi": "mỗi giây, mãi mãi. kiên trì là một đức tính, báo cáo phải được gửi bằng mọi giá, kể cả lúc 3 giờ sáng",
           "score": 2,
           "explain_vi": "Daniel vừa đọc được tin này. Daniel đang tiến về phía bàn bạn. Nhanh. 🏃",
           "react": "Daniel just stood up. he's holding his serious mug. pick again, fast 🏃",
@@ -125,6 +137,7 @@
       "choices": [
         {
           "text": "no blame, 11pm reviews happen 😅 let's revert that commit before 4pm, then I'll pair with Hana on a proper backoff PR tomorrow",
+          "text_vi": "không đổ lỗi ai cả, review lúc 11 giờ đêm thì ai cũng có lúc vậy 😅 mình revert commit đó trước 4 giờ đi, rồi mai mình ngồi code cặp (pair) với Hana làm một PR backoff đàng hoàng",
           "score": 25,
           "rep": {
             "team": 2
@@ -134,21 +147,25 @@
         },
         {
           "text": "can we ask Daniel to delay the release until it's fixed? maybe just a day or two, so we can do a proper backoff and test it. daniel will understand, he hates surprises",
+          "text_vi": "mình nhờ Daniel lùi release lại cho tới khi sửa xong được không? chắc chỉ một hai ngày thôi, để làm backoff cho đàng hoàng rồi test. daniel sẽ hiểu mà, bạn ấy ghét bất ngờ lắm",
           "score": 20,
           "explain_vi": "Hợp lý, nhưng hoãn cả bản phát hành ảnh hưởng nhiều người. Revert một commit thường nhẹ nhàng hơn.",
           "next": "dlq"
         },
         {
           "text": "it's probably fine. the email service has had good vibes all week, and I'm manifesting a calm Monday ✨",
+          "text_vi": "chắc không sao đâu. cả tuần nay dịch vụ email vibe tốt lắm, mình đang cầu nguyện cho một ngày thứ Hai bình yên ✨",
           "score": 6,
           "explain_vi": "Trông chờ vào may mắn và \"vibe\" thay vì xử lý lỗi. Email service từng sập rồi, Jungkook vừa kể chuyện 40.000 request xong. Phải revert trước giờ release. 😐",
           "react": "manifesting is not a deploy strategy. I tried it in 2023. Daniel still remembers 🙃",
           "react_vi": "cầu được ước thấy (manifest) không phải chiến lược deploy. mình thử năm 2023 rồi. Daniel vẫn còn nhớ 🙃",
           "better": "let's revert that commit before 4pm, then fix it properly with Hana tomorrow.",
+          "better_vi": "mình revert commit đó trước 4 giờ đi, rồi mai sửa cho đàng hoàng cùng Hana.",
           "next": "dlq"
         },
         {
           "text": "Hana again? 🙄 posting this in #general so everyone can learn from it. and maybe we should check Hana's other PRs too",
+          "text_vi": "lại là Hana à? 🙄 mình đăng vụ này lên #general cho mọi người cùng rút kinh nghiệm. mà chắc mình nên kiểm tra luôn mấy PR khác của Hana",
           "score": 1,
           "explain_vi": "Đổ lỗi công khai cho thực tập sinh, trong khi chính Jungkook đã duyệt. Văn hóa blameless khóc thét. 😢",
           "react": "bro. I approved it. at 11pm. if we post that, my name goes first 😬",
@@ -165,6 +182,7 @@
       "choices": [
         {
           "text": "never disappears. it goes to a dead-letter queue, we get an alert, and once the email service is back, we replay it",
+          "text_vi": "không bao giờ biến mất. nó vào hàng đợi thư chết (dead-letter queue), mình nhận cảnh báo, và khi dịch vụ email chạy lại thì mình chạy lại (replay) job đó",
           "score": 25,
           "rep": {
             "team": 1
@@ -174,11 +192,13 @@
         },
         {
           "text": "we log an error, and someone checks the logs every morning to see if any reports failed. simple, no extra tools needed",
+          "text_vi": "mình ghi log lỗi, rồi sáng nào cũng có người xem log xem có báo cáo nào bị lỗi không. đơn giản, khỏi cần thêm công cụ",
           "score": 10,
           "explain_vi": "\"Ai đó\" sẽ không bao giờ kiểm tra log. Cần một nơi lưu job và một cảnh báo.",
           "react": "'someone checks the logs every morning' is the most beautiful lie in tech 🥲",
           "react_vi": "'sáng nào cũng có người xem log' là lời nói dối đẹp nhất ngành IT 🥲",
           "better": "it goes to a dead-letter queue, we get an alert, and we replay it later.",
+          "better_vi": "nó vào hàng đợi thư chết (dead-letter queue), mình nhận cảnh báo, rồi chạy lại (replay) sau.",
           "next": "end"
         }
       ]
