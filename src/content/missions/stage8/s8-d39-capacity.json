@@ -1,0 +1,146 @@
+{
+  "id": "s8-d39-capacity",
+  "stage": 8,
+  "day": 39,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Understand Jungkook's real capacity",
+  "title_vi": "Nắm năng lực thực tế của Jungkook",
+  "npc": "jungkook",
+  "location": "open_space",
+  "vocab": [
+    "allocation",
+    "context-switching",
+    "spread-thin"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hey. So. Lotus phase 2 wants me for the new points API. Nova wants me for the warehouse scanner integration. Both say 'it's only a couple of days'. Both are lying. Nicely, but lying. Please decide something. I've had three coffees and zero decisions.",
+      "npcLine_vi": "Chào. Thế này. Lotus giai đoạn 2 muốn mình làm API tích điểm mới. Nova muốn mình làm tích hợp máy quét trong kho. Bên nào cũng nói 'chỉ vài ngày thôi'. Cả hai đều nói dối. Nói dối dễ thương, nhưng vẫn là nói dối. Làm ơn quyết giúp mình cái gì đó. Mình uống ba ly cà phê rồi mà chưa có quyết định nào.",
+      "guide_vi": "Allocation = phân bổ người và thời gian cho các việc. Trước khi quyết định, hỏi số liệu thật: việc cần bao nhiêu ngày, và người đó còn bao nhiêu ngày trống.",
+      "choices": [
+        {
+          "text": "I will, today. First, real numbers: how many days does each piece need, honestly? And how many days do you actually have next sprint, after support and meetings?",
+          "text_vi": "Mình sẽ quyết, ngay hôm nay. Trước tiên, số liệu thật: mỗi phần cần bao nhiêu ngày, nói thật nhé? Và sprint tới bạn thật sự còn bao nhiêu ngày, sau khi trừ hỗ trợ và họp hành?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Hứa quyết định, nhưng đòi số liệu trước. Đúng thứ tự.",
+          "next": "numbers"
+        },
+        {
+          "text": "Thanks for being straight with me. Let's write both requests on the whiteboard, with your best estimate for each, and then look at your calendar together.",
+          "text_vi": "Cảm ơn bạn đã nói thẳng. Mình viết cả hai yêu cầu lên bảng trắng, kèm ước lượng tốt nhất của bạn cho từng cái, rồi cùng xem lịch của bạn nhé.",
+          "score": 22,
+          "explain_vi": "Trực quan và cùng nhau làm. Tốt.",
+          "next": "numbers"
+        },
+        {
+          "text": "Let's do a 50/50 allocation. Mornings Lotus, afternoons Nova. Simple, fair, and everybody's happy.",
+          "text_vi": "Mình chia đôi 50/50 nhé. Sáng làm Lotus, chiều làm Nova. Đơn giản, công bằng, ai cũng vui.",
+          "score": 8,
+          "explain_vi": "Chia đôi khi chưa có số liệu, và bỏ qua chi phí chuyển đổi qua lại. Không ai vui cả.",
+          "react": "Mornings Lotus, afternoons Nova, evenings crying. Nobody's happy, I promise.",
+          "react_vi": "Sáng Lotus, chiều Nova, tối khóc. Không ai vui đâu, mình hứa.",
+          "better": "First, real numbers: how many days does each piece need, and how many do you have?",
+          "better_vi": "Trước tiên, số liệu thật: mỗi phần cần bao nhiêu ngày, và bạn còn bao nhiêu ngày?",
+          "next": "numbers"
+        },
+        {
+          "text": "Easy: work weekends for a month. You're young, you'll recover.",
+          "text_vi": "Dễ mà: làm cuối tuần một tháng thôi. Bạn còn trẻ, sẽ hồi phục nhanh.",
+          "score": 2,
+          "explain_vi": "Giải quyết tranh chấp nguồn lực bằng sức khoẻ của đồng nghiệp. Jin sẽ muốn nói chuyện với bạn. Rất lâu.",
+          "react": "Weekends? My cat already thinks I'm a ghost. Hard no.",
+          "react_vi": "Cuối tuần á? Con mèo của mình đã nghĩ mình là ma rồi. Không đời nào.",
+          "better": "First, real numbers: how many days does each piece need?",
+          "better_vi": "Trước tiên, số liệu thật: mỗi phần cần bao nhiêu ngày?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "npcLine": "Okay. Honest numbers. Points API: eight days. Scanner integration: seven days, if Nova's vendor sends the test environment on time. Which they won't. I have eight real days next sprint. So... one project, not two. Unless I clone myself. I've looked into it. It's not ready.",
+      "npcLine_vi": "Được. Số liệu thật. API tích điểm: tám ngày. Tích hợp máy quét: bảy ngày, nếu nhà cung cấp của Nova gửi môi trường test đúng hạn. Mà họ sẽ không gửi đúng hạn đâu. Sprint tới mình có tám ngày thật. Vậy là... một dự án, không phải hai. Trừ khi mình tự nhân bản. Mình tìm hiểu rồi. Công nghệ chưa sẵn sàng.",
+      "guide_vi": "Context switching = chuyển đổi qua lại giữa nhiều việc, gây mất thời gian và sự tập trung. Nêu rõ chi phí này khi ai đó đề xuất chia đôi một người.",
+      "choices": [
+        {
+          "text": "So fifteen days of work and eight days of you. Splitting you would add context switching and make both late. I'll take that to J-Hope and Bank, with options.",
+          "text_vi": "Vậy là mười lăm ngày việc và tám ngày của bạn. Chia đôi bạn sẽ tốn thêm thời gian chuyển đổi qua lại và làm cả hai trễ. Mình sẽ đưa chuyện này lên anh J-Hope và anh Bank, kèm các phương án.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tóm tắt bằng con số, nêu chi phí chuyển đổi, và có bước tiếp theo rõ ràng.",
+          "next": "spread"
+        },
+        {
+          "text": "That's really helpful. So one project gets you fully, and the other one needs a plan B. Who else could start the points API, even partly, while you're on Nova?",
+          "text_vi": "Rất hữu ích. Vậy một dự án có bạn trọn vẹn, dự án còn lại cần phương án dự phòng. Ai khác có thể bắt đầu API tích điểm, dù chỉ một phần, trong lúc bạn làm Nova?",
+          "score": 22,
+          "explain_vi": "Chấp nhận thực tế và tìm phương án dự phòng. Tốt.",
+          "next": "spread"
+        },
+        {
+          "text": "Eight days for the API sounds padded. Can you do it in five? Then you'd have three days left over for Nova.",
+          "text_vi": "Tám ngày cho API nghe như được độn thêm. Bạn làm năm ngày được không? Vậy là còn dư ba ngày cho Nova.",
+          "score": 8,
+          "explain_vi": "Ép ước lượng xuống để vừa kế hoạch là mơ tưởng, không phải lập kế hoạch.",
+          "react": "Five days? Sure. If the API writes itself. It won't. I asked it.",
+          "react_vi": "Năm ngày á? Được thôi. Nếu API tự viết chính nó. Nó không chịu đâu. Mình hỏi rồi.",
+          "better": "So fifteen days of work, eight days of you. Splitting you would make both late.",
+          "better_vi": "Vậy là mười lăm ngày việc, tám ngày của bạn. Chia đôi bạn thì cả hai đều trễ.",
+          "next": "spread"
+        }
+      ]
+    },
+    {
+      "id": "spread",
+      "npcLine": "Also, honest thing. When I'm spread thin, I get quiet. Then I get slow. Then I get very quiet. Last time I was on two projects, I didn't sleep, and I named a variable 'help_me'. V found it. V named a bug after it. Kevin's cousin Helpme.",
+      "npcLine_vi": "Còn chuyện này, nói thật nhé. Khi bị dàn trải quá mỏng, mình trở nên im lặng. Rồi chậm đi. Rồi rất im lặng. Lần trước làm hai dự án cùng lúc, mình mất ngủ, và đặt tên một biến là 'help_me'. V phát hiện ra. V đặt tên một con bug theo nó. Anh họ của Kevin tên Helpme.",
+      "guide_vi": "Spread thin = bị dàn trải quá mỏng, làm quá nhiều việc cùng lúc. Một PM giỏi bảo vệ người trong team khỏi điều này, và cảm ơn họ vì đã nói thật.",
+      "choices": [
+        {
+          "text": "Thank you for telling me. I'd rather know now than find 'help_me' in production. Whatever we decide, you won't be spread thin across both. Protecting that is my job.",
+          "text_vi": "Cảm ơn bạn đã kể. Mình thà biết bây giờ còn hơn thấy 'help_me' trên môi trường chạy thật. Dù quyết thế nào, bạn sẽ không bị dàn trải giữa hai dự án. Bảo vệ điều đó là việc của mình.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn sự thành thật và cam kết bảo vệ người trong team. PM nhìn thấy cả con người.",
+          "next": "end"
+        },
+        {
+          "text": "That's useful to know. Let's agree a signal: if you start getting quiet, I'll check in, and you tell me honestly whether it's too much. No judgment either way.",
+          "text_vi": "Biết vậy rất có ích. Mình thống nhất một tín hiệu nhé: nếu bạn bắt đầu im lặng, mình sẽ hỏi thăm, và bạn nói thật với mình là có quá sức không. Không phán xét gì cả.",
+          "score": 22,
+          "explain_vi": "Tạo tín hiệu cảnh báo sớm. Thực tế và tôn trọng.",
+          "next": "end"
+        },
+        {
+          "text": "Haha, Kevin's cousin Helpme! Classic. Anyway, I'm sure you'll manage, you always do.",
+          "text_vi": "Haha, anh họ Helpme của Kevin! Đỉnh thật. Mà thôi, mình chắc bạn xoay xở được, lần nào bạn cũng làm được mà.",
+          "score": 8,
+          "explain_vi": "Cười câu đùa và bỏ qua lời cảnh báo thật. \"Bạn sẽ ổn thôi\" là câu nói ngay trước khi ai đó kiệt sức.",
+          "react": "I always manage. That's the problem. Nobody notices until 'help_me' ships.",
+          "react_vi": "Lần nào mình cũng xoay xở được. Vấn đề là ở đó. Không ai để ý cho tới khi 'help_me' được phát hành.",
+          "better": "Thank you for telling me. Whatever we decide, you won't be spread thin across both.",
+          "better_vi": "Cảm ơn bạn đã kể. Dù quyết thế nào, bạn sẽ không bị dàn trải giữa hai dự án.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Jungkook exhales. \"Okay. That's the first time a PM said that before a sprint, not after.\" He writes his numbers on a sticky note and hands it to you: 'API 8, scanner 7, me 8, help_me 0.' Then he puts his headphones on, and for the first time today, he looks almost relaxed.",
+      "npcLine_vi": "Jungkook thở ra. \"Được. Lần đầu tiên có PM nói câu đó trước sprint, chứ không phải sau.\" Cậu ấy viết các con số lên giấy nhớ và đưa bạn: 'API 8, máy quét 7, mình 8, help_me 0.' Rồi đeo tai nghe lên, và lần đầu tiên trong ngày, trông cậu ấy gần như thư thái.",
+      "end": true
+    }
+  ]
+}

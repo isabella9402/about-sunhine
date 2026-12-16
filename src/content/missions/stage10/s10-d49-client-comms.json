@@ -1,0 +1,103 @@
+{
+  "id": "s10-d49-client-comms",
+  "stage": 10,
+  "day": 49,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Is this you or the cloud?",
+  "title": "Reply to the client: you or the cloud?",
+  "title_vi": "Trả lời khách: lỗi của bạn hay của đám mây?",
+  "npc": "mara",
+  "location": "open_space",
+  "requires": [
+    "s10-d49-command"
+  ],
+  "vocab": [
+    "outside-our-control",
+    "service-credit",
+    "update-cadence"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nOur checkout was down for 25 minutes this morning. It's back now, thank you. My VP is asking two questions: was this you or your cloud provider? And will it happen again?\nAlso, Priya from Nova (we met at a conference) just messaged me to ask if I'm affected too. Small world. Big outage.\nMara",
+      "npcLine_vi": "Chào bạn,\nSáng nay trang thanh toán của chúng tôi bị sập 25 phút. Giờ đã chạy lại, cảm ơn bạn. Phó chủ tịch của tôi hỏi hai câu: đây là lỗi của bên bạn hay của nhà cung cấp đám mây? Và liệu nó có xảy ra nữa không?\nCòn nữa, chị Priya bên Nova (chúng tôi gặp nhau ở một hội thảo) vừa nhắn hỏi tôi có bị ảnh hưởng không. Thế giới nhỏ thật. Sự cố thì to.\nMara",
+      "guide_vi": "Outside our control = nằm ngoài tầm kiểm soát. Nói đúng sự thật là được, nhưng đừng dùng nó để phủi trách nhiệm với khách hàng.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nThe trigger was our cloud provider's outage, but your uptime is our responsibility. We moved Lotus to our backup region within 25 minutes. Full report by Friday.\nBest regards",
+          "text_vi": "Chào chị Mara,\nNguyên nhân trực tiếp là sự cố của nhà cung cấp đám mây, nhưng thời gian hoạt động liên tục của hệ thống chị là trách nhiệm của chúng tôi. Chúng tôi đã chuyển Lotus sang vùng dự phòng trong vòng 25 phút. Báo cáo đầy đủ trước thứ Sáu.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Nói rõ nguyên nhân mà không đổ lỗi, nhận trách nhiệm, nêu hành động đã làm và hẹn báo cáo.",
+          "next": "credit"
+        },
+        {
+          "text": "Hi Mara,\nShort version: a regional cloud outage, and we failed over to a second region. It worked as designed. Next update at 2 p.m., with a timeline and improvements.\nBest regards",
+          "text_vi": "Chào chị Mara,\nTóm tắt: sự cố đám mây theo vùng, và chúng tôi đã chuyển sang vùng thứ hai. Mọi thứ hoạt động đúng thiết kế. Cập nhật tiếp theo lúc 2 giờ chiều, kèm dòng thời gian và các cải tiến.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Ngắn gọn, đúng sự thật, có giờ cập nhật tiếp theo.",
+          "next": "credit"
+        },
+        {
+          "text": "Hi Mara,\nGood news: it wasn't us! It was entirely our cloud provider, which is outside our control, so there wasn't really anything we could have done. Their status page has details.\nBest regards",
+          "text_vi": "Chào chị Mara,\nTin vui: không phải lỗi của chúng tôi! Hoàn toàn do nhà cung cấp đám mây, nằm ngoài tầm kiểm soát của chúng tôi, nên thật ra chúng tôi chẳng làm gì được. Trang trạng thái của họ có chi tiết.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Khách hàng ký hợp đồng với bạn, không phải với nhà cung cấp đám mây. \"Không phải lỗi của chúng tôi\" nghe như phủi tay.",
+          "react": "'It wasn't us' plus a link to someone else's status page. My VP will frame that. Not kindly.",
+          "react_vi": "'Không phải lỗi của chúng tôi' kèm link trang trạng thái của người khác. Phó chủ tịch sẽ đóng khung email này. Không phải để khen.",
+          "better": "Hi Mara,\nThe trigger was our cloud provider's outage, but your uptime is our responsibility.\nBest regards",
+          "better_vi": "Chào chị Mara,\nNguyên nhân trực tiếp là sự cố của nhà cung cấp đám mây, nhưng thời gian hoạt động của hệ thống chị là trách nhiệm của chúng tôi.\nTrân trọng",
+          "next": "credit"
+        }
+      ]
+    },
+    {
+      "id": "credit",
+      "npcLine": "Hi,\nThank you, that's clear. My VP read our contract during lunch, which is a sentence I never wanted to write. He's asking about a \"service credit\". Do we get one? He'd also like updates \"regularly\". I don't know what regularly means to him. Hourly? Minutely?\nMara",
+      "npcLine_vi": "Chào bạn,\nCảm ơn, vậy là rõ. Phó chủ tịch của tôi đã đọc hợp đồng trong giờ ăn trưa, một câu tôi chưa bao giờ muốn viết ra. Ông ấy hỏi về \"khoản bồi hoàn dịch vụ\". Chúng tôi có được không? Ông ấy cũng muốn được cập nhật \"thường xuyên\". Tôi không biết thường xuyên với ông ấy là bao lâu. Mỗi giờ? Mỗi phút?\nMara",
+      "guide_vi": "Service credit = khoản bồi hoàn (giảm phí) khi nhà cung cấp không đạt cam kết chất lượng dịch vụ. Update cadence = nhịp cập nhật đều đặn.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nYes: 25 minutes puts us below our 99.9% target this month, so a service credit applies. I'll confirm the amount on Friday. Today, our update cadence is every two hours.\nBest regards",
+          "text_vi": "Chào chị Mara,\nCó ạ: 25 phút khiến chúng tôi không đạt mục tiêu 99,9% của tháng này, nên khoản bồi hoàn dịch vụ được áp dụng. Thứ Sáu tôi sẽ xác nhận số tiền. Hôm nay, nhịp cập nhật của chúng tôi là hai giờ một lần.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Trả lời thẳng \"có\", nêu căn cứ, hẹn ngày xác nhận, và biến chữ \"thường xuyên\" thành một nhịp cập nhật cụ thể.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nI'll check the contract and confirm any service credit in writing by Friday. Updates: every two hours today, then daily until the report is out.\nBest regards",
+          "text_vi": "Chào chị Mara,\nTôi sẽ kiểm tra hợp đồng và xác nhận bằng văn bản về khoản bồi hoàn trước thứ Sáu. Cập nhật: hôm nay hai giờ một lần, sau đó mỗi ngày một lần cho tới khi có báo cáo.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Cẩn thận và rõ ràng về nhịp cập nhật.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nThe outage was outside our control, so technically no credit applies, I believe. As for updates, I'll let you know whenever there's news on our side, if anything changes.\nBest regards",
+          "text_vi": "Chào chị Mara,\nSự cố nằm ngoài tầm kiểm soát của chúng tôi, nên về mặt kỹ thuật thì tôi nghĩ không có khoản bồi hoàn nào. Còn cập nhật thì khi nào bên tôi có tin, nếu có gì thay đổi, tôi sẽ báo chị.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "\"Về mặt kỹ thuật\" và \"khi nào có tin\": khách hàng nghe thấy sự né tránh và không có cam kết nào.",
+          "react": "'Technically' is not a word my VP enjoys. Neither is 'whenever'.",
+          "react_vi": "'Về mặt kỹ thuật' không phải từ mà phó chủ tịch của tôi thích. 'Khi nào có tin' cũng vậy.",
+          "better": "Hi Mara,\nYes, a service credit applies. I'll confirm the amount on Friday. Updates every two hours today.\nBest regards",
+          "better_vi": "Chào chị Mara,\nCó, khoản bồi hoàn dịch vụ được áp dụng. Thứ Sáu tôi xác nhận số tiền. Hôm nay cập nhật hai giờ một lần.\nTrân trọng",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nPerfect. My VP said, and I quote: \"They didn't blame anyone. Strange. Keep them.\"\nPriya says you called her before she called you. She's impressed. She's never impressed.\nMara\nP.S. Is it true your CEO phoned her himself? She said he was very calm and ate something crunchy the whole time.",
+      "npcLine_vi": "Chào bạn,\nHoàn hảo. Phó chủ tịch của tôi nói, nguyên văn: \"Họ không đổ lỗi cho ai cả. Lạ thật. Giữ họ lại.\"\nChị Priya nói bạn gọi cho chị ấy trước khi chị ấy kịp gọi. Chị ấy ấn tượng lắm. Chị ấy chưa bao giờ ấn tượng.\nMara\nT.B. Có thật là CEO của bạn tự gọi cho chị ấy không? Chị ấy nói ông ấy rất bình tĩnh và ăn gì đó giòn giòn suốt cuộc gọi.",
+      "end": true
+    }
+  ]
+}

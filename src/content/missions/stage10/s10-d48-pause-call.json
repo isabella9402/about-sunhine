@@ -1,0 +1,181 @@
+{
+  "id": "s10-d48-pause-call",
+  "stage": 10,
+  "day": 48,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Make the call: pause Lotus phase 2?",
+  "title_vi": "Ra quyết định: tạm dừng Lotus giai đoạn 2?",
+  "npc": "bank",
+  "location": "ceo_office",
+  "vocab": [
+    "sunk-cost-fallacy",
+    "opportunity-cost",
+    "put-on-ice"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Bank's office. A box of egg tarts, unopened. Copter, notebook open. Bank: \"Mr. Hung's POS upgrade has slipped three months. Phase 2 needs it. Jimin, Linh and Tomás are building against a mock that may change.\" He slides a pen across the desk. \"Options. You decide. I back you.\"",
+      "npcLine_vi": "Văn phòng anh Bank. Một hộp bánh tart trứng chưa mở. Copter mở sẵn sổ ghi chép. Anh Bank: \"Việc nâng cấp hệ thống bán hàng (POS) của ông Hưng đã trễ ba tháng. Giai đoạn 2 cần nó. Jimin, Linh và Tomás đang xây trên một bản giả lập (mock) có thể sẽ thay đổi.\" Anh ấy đẩy cây bút qua bàn. \"Các phương án. Em quyết. Anh đứng sau em.\"",
+      "guide_vi": "Put on ice = tạm gác lại, đóng băng (không hủy). Với CEO: nói quyết định trước, lý do sau, càng ngắn càng tốt.",
+      "choices": [
+        {
+          "text": "Pause phase 2 for one quarter. The live app keeps full support. Three months on a mock is expensive guessing, and Nova needs those people now.",
+          "text_vi": "Tạm dừng giai đoạn 2 trong một quý. App đang chạy vẫn được hỗ trợ đầy đủ. Ba tháng xây trên bản giả lập là đoán mò tốn kém, trong khi Nova đang cần đúng những người đó.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Quyết định trước, lý do sau, gọn trong ba câu. Đây là cách nói với CEO ở cấp Giám đốc.",
+          "next": "sunk"
+        },
+        {
+          "text": "Two options: keep building on mocks, or put phase 2 on ice until the POS is ready. I recommend the pause, and I can show you what each one costs.",
+          "text_vi": "Có hai phương án: tiếp tục xây trên bản giả lập, hoặc tạm gác giai đoạn 2 cho tới khi hệ thống POS sẵn sàng. Em đề xuất tạm dừng, và em có thể trình bày chi phí của từng phương án.",
+          "score": 22,
+          "explain_vi": "Đưa phương án kèm đề xuất rõ ràng. Hơi dài hơn mức anh Bank thích, nhưng rất chắc chắn.",
+          "next": "sunk"
+        },
+        {
+          "text": "Let's keep building and hope the vendor catches up. We've invested too much to stop now, and the team would be upset if we changed course this late.",
+          "text_vi": "Cứ tiếp tục xây và hy vọng nhà cung cấp theo kịp. Mình đã đầu tư quá nhiều để dừng lại bây giờ, và team sẽ buồn nếu đổi hướng muộn thế này.",
+          "score": 8,
+          "explain_vi": "\"Đầu tư quá nhiều nên không thể dừng\" chính là ngụy biện chi phí chìm. Hy vọng không phải là kế hoạch.",
+          "react": "'Invested too much to stop.' Copter, write that down. It's a classic.",
+          "react_vi": "'Đầu tư quá nhiều để dừng lại.' Copter, ghi lại câu đó. Kinh điển đấy.",
+          "better": "Pause phase 2 for one quarter. Three months on a mock is expensive guessing.",
+          "better_vi": "Tạm dừng giai đoạn 2 trong một quý. Ba tháng xây trên bản giả lập là đoán mò tốn kém.",
+          "next": "sunk"
+        },
+        {
+          "text": "Can we flip a coin? Heads we pause, tails we pause. I'm decisive.",
+          "text_vi": "Mình tung đồng xu được không anh? Ngửa thì tạm dừng, sấp thì cũng tạm dừng. Em quyết đoán mà.",
+          "score": 2,
+          "explain_vi": "Đáp án đúng, cách trình bày sai. Một quyết định lớn cần lý do, không phải đồng xu.",
+          "react": "Both sides say pause. Efficient. I still need reasons, not a coin.",
+          "react_vi": "Cả hai mặt đều là tạm dừng. Hiệu quả đấy. Nhưng anh vẫn cần lý do, không cần đồng xu.",
+          "better": "Pause phase 2 for one quarter, because three months on a mock is expensive guessing.",
+          "better_vi": "Tạm dừng giai đoạn 2 trong một quý, vì ba tháng xây trên bản giả lập là đoán mò tốn kém.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "sunk",
+      "npcLine": "Bank: \"We've already spent four hundred million dong on phase 2. If we pause, that money is wasted.\" Copter, without looking up: \"That is the sunk cost fallacy. I looked it up last night. For no reason.\"",
+      "npcLine_vi": "Anh Bank: \"Mình đã chi bốn trăm triệu đồng cho giai đoạn 2 rồi. Nếu tạm dừng, số tiền đó coi như mất.\" Copter nói mà không ngẩng lên: \"Đó là ngụy biện chi phí chìm (sunk cost fallacy). Tối qua tôi đã tra cứu. Chẳng vì lý do gì cả.\"",
+      "guide_vi": "Sunk cost fallacy = ngụy biện chi phí chìm: tiếp tục chỉ vì đã lỡ bỏ tiền. Opportunity cost = chi phí cơ hội: giá trị của lựa chọn tốt nhất mà bạn bỏ qua.",
+      "choices": [
+        {
+          "text": "The money's spent either way. What matters is what the next three months buy: rework on mocks, or Priya's milestone on Nova. That's the opportunity cost.",
+          "text_vi": "Tiền đó đằng nào cũng đã chi rồi. Điều quan trọng là ba tháng tới mua được gì: làm lại trên bản giả lập, hay mốc bàn giao (milestone) của chị Priya bên Nova. Đó là chi phí cơ hội (opportunity cost).",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Tách quá khứ (tiền đã chi) khỏi tương lai (ba tháng tới), rồi gọi đúng tên chi phí cơ hội. Lập luận sắc bén.",
+          "next": "criteria"
+        },
+        {
+          "text": "It isn't wasted: the designs and API work stay on a branch. Pausing protects that work from being rebuilt twice when the real POS arrives.",
+          "text_vi": "Nó không mất đâu anh: thiết kế và phần API vẫn nằm trên một nhánh. Tạm dừng còn giúp phần việc đó khỏi bị làm lại hai lần khi hệ thống POS thật về.",
+          "score": 22,
+          "explain_vi": "Trấn an đúng nỗi lo của CEO: công sức không mất đi mà được giữ lại.",
+          "next": "criteria"
+        },
+        {
+          "text": "You're right, that's a lot of money. Maybe we should continue for one more month and then see how we feel about it, just to be safe. It's a lot to walk away from.",
+          "text_vi": "Anh nói đúng, số tiền đó lớn thật. Có lẽ mình nên làm tiếp thêm một tháng rồi xem cảm thấy thế nào, cho chắc ăn. Bỏ ngang thì tiếc lắm.",
+          "score": 8,
+          "explain_vi": "Lùi lại vì chi phí chìm, và \"xem cảm thấy thế nào\" không phải là tiêu chí ra quyết định.",
+          "react": "'See how we feel.' Feelings are not a line in the budget.",
+          "react_vi": "'Xem cảm thấy thế nào.' Cảm xúc không phải là một dòng trong ngân sách.",
+          "better": "The money's spent either way. The real question is what the next three months buy us.",
+          "better_vi": "Tiền đó đằng nào cũng đã chi rồi. Câu hỏi thật là ba tháng tới mua được gì cho mình.",
+          "next": "criteria"
+        }
+      ]
+    },
+    {
+      "id": "criteria",
+      "npcLine": "Bank nods slowly. \"Fine. A pause. Not a cancellation. How will we know when to restart?\" Copter's pen hovers above the page.",
+      "npcLine_vi": "Anh Bank gật đầu chậm rãi. \"Được. Tạm dừng. Không phải hủy bỏ. Làm sao mình biết khi nào thì khởi động lại?\" Cây bút của Copter lơ lửng trên trang giấy.",
+      "choices": [
+        {
+          "text": "Three restart triggers: the new POS passes testing, Mara confirms the budget, and we get two weeks' notice to bring the team back. I'll review it monthly.",
+          "text_vi": "Ba điều kiện khởi động lại: hệ thống POS mới qua kiểm thử, Mara xác nhận ngân sách, và mình có hai tuần báo trước để gọi team quay lại. Em sẽ rà soát hằng tháng.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Tiêu chí khởi động lại cụ thể, đo được, có lịch rà soát. Một quyết định tạm dừng chuyên nghiệp.",
+          "next": "own"
+        },
+        {
+          "text": "When Mr. Hung's vendor gives us a stable test environment. I'll check in with Mara every month and send you a one-line update.",
+          "text_vi": "Khi nhà cung cấp của ông Hưng cho mình một môi trường kiểm thử ổn định. Em sẽ hỏi thăm Mara hằng tháng và gửi anh một dòng cập nhật.",
+          "score": 22,
+          "explain_vi": "Một tiêu chí rõ và nhịp báo cáo hợp với anh Bank. Có thể thêm điều kiện về ngân sách.",
+          "next": "own"
+        },
+        {
+          "text": "We'll just restart when it feels right. Probably. Everyone will know when it's time, so there's no need to write down any formal criteria or dates for it right now.",
+          "text_vi": "Mình cứ khởi động lại khi thấy đúng thời điểm thôi. Chắc vậy. Tới lúc thì ai cũng biết, nên giờ khỏi cần viết ra tiêu chí hay ngày tháng chính thức nào.",
+          "score": 8,
+          "explain_vi": "Không có tiêu chí thì \"tạm dừng\" rất dễ biến thành \"hủy bỏ trong im lặng\".",
+          "react": "'When it feels right' is how I bought Gerald.",
+          "react_vi": "'Khi thấy đúng thời điểm' chính là cách anh đã mua Gerald.",
+          "better": "Three restart triggers: the new POS passes testing, Mara confirms budget, and two weeks' notice.",
+          "better_vi": "Ba điều kiện khởi động lại: hệ thống POS mới qua kiểm thử, Mara xác nhận ngân sách, và hai tuần báo trước.",
+          "next": "own"
+        }
+      ]
+    },
+    {
+      "id": "own",
+      "npcLine": "Bank: \"Good. One more thing. Who tells the team? I can. I'm the CEO. It would be easier for you.\" He means it kindly.",
+      "npcLine_vi": "Anh Bank: \"Tốt. Còn một việc. Ai sẽ báo cho team? Anh làm được. Anh là CEO. Như thế sẽ nhẹ nhàng hơn cho em.\" Anh ấy nói vậy vì tốt bụng.",
+      "choices": [
+        {
+          "text": "Thank you, but I should. It's my call, so I should own it in front of the team. I'd love you to be there, though. Quietly.",
+          "text_vi": "Em cảm ơn anh, nhưng em nên làm việc này. Đây là quyết định của em, nên em phải tự đứng ra chịu trách nhiệm trước team. Nhưng em rất muốn anh có mặt. Lặng lẽ thôi.",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "team": 1
+          },
+          "explain_vi": "Nhận trách nhiệm về quyết định của mình, và vẫn mời CEO hỗ trợ đúng cách.",
+          "next": "end"
+        },
+        {
+          "text": "I'll tell them at two, in person. Could you join Mara's call afterwards? Her VP will want to hear it from a CEO.",
+          "text_vi": "Em sẽ báo trực tiếp với họ lúc hai giờ. Sau đó anh tham gia cuộc gọi với Mara được không? Phó chủ tịch bên chị ấy sẽ muốn nghe điều này từ một CEO.",
+          "score": 22,
+          "explain_vi": "Tự báo tin cho team, và dùng CEO đúng chỗ: với cấp lãnh đạo phía khách hàng.",
+          "next": "end"
+        },
+        {
+          "text": "Yes, please, that would be much easier. They'll take it better from you, and honestly I don't want to be the bad guy this week.",
+          "text_vi": "Dạ vâng, như thế dễ hơn nhiều ạ. Nghe từ anh thì họ sẽ dễ chấp nhận hơn, và nói thật em không muốn làm người xấu trong tuần này.",
+          "score": 8,
+          "explain_vi": "Đẩy phần khó nhất cho sếp. Team sẽ nhận ra người ra quyết định đã trốn đi đâu.",
+          "react": "Not the bad guy. The Director. Sometimes it's the same chair.",
+          "react_vi": "Không phải người xấu. Là Giám đốc. Đôi khi đó là cùng một chiếc ghế.",
+          "better": "Thank you, but I should. It's my call, so I should own it in front of the team.",
+          "better_vi": "Em cảm ơn anh, nhưng em nên làm. Đây là quyết định của em, nên em phải tự đứng ra trước team.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Bank signs the decision log: \"Lotus phase 2: put on ice until Q2.\" He pushes the egg tarts towards you. \"One. For courage.\" Copter, writing: \"Minuted, 10:41. The Director took one tart. P'Bank took two.\" Bank: \"Don't minute the tarts.\" Copter: \"I minute everything.\"",
+      "npcLine_vi": "Anh Bank ký vào sổ quyết định: \"Lotus giai đoạn 2: tạm gác đến quý 2.\" Anh ấy đẩy hộp bánh về phía bạn. \"Một cái. Lấy can đảm.\" Copter vừa viết vừa nói: \"Đã ghi biên bản, 10 giờ 41. Giám đốc lấy một bánh. Anh Bank lấy hai.\" Anh Bank: \"Đừng ghi biên bản vụ bánh.\" Copter: \"Tôi ghi biên bản mọi thứ.\"",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "s8-d40-recovery-call",
+  "stage": 8,
+  "day": 40,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Run the recovery call with Priya",
+  "title_vi": "Chủ trì cuộc gọi khắc phục với Priya",
+  "npc": "hana",
+  "location": "meeting_room",
+  "requires": [
+    "s8-d40-escalation"
+  ],
+  "vocab": [
+    "recovery-plan",
+    "re-baseline",
+    "commercial-gesture",
+    "root-cause"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Two o'clock. Priya is on the big screen, in the warehouse again. Hana sits next to you with Jungkook's numbers and three pens. Copter sits in the corner, minuting. Priya doesn't smile. \"I've got twenty minutes. Tell me what happened, and why I heard it from my warehouse manager.\"",
+      "npcLine_vi": "Hai giờ. Chị Priya hiện trên màn hình lớn, lại đang ở trong kho. Hana ngồi cạnh bạn với số liệu của Jungkook và ba cây bút. Copter ngồi ở góc, ghi biên bản. Chị Priya không cười. \"Tôi có hai mươi phút. Nói cho tôi biết chuyện gì đã xảy ra, và vì sao tôi phải nghe tin từ quản lý kho của mình.\"",
+      "guide_vi": "Mở đầu cuộc gọi khắc phục: thừa nhận trực tiếp, không giải thích dài dòng, rồi đi vào sự thật. Khách đang giận cần cảm thấy được lắng nghe trước.",
+      "choices": [
+        {
+          "text": "Thank you for making time. First, the communication: we flagged the risk in a report, but we should have called you. That's on me. Then I'll take you through the facts and the plan.",
+          "text_vi": "Cảm ơn chị đã dành thời gian. Trước tiên là chuyện thông tin: chúng tôi có ghi rủi ro trong báo cáo, nhưng lẽ ra phải gọi cho chị. Đó là lỗi của tôi. Sau đó tôi sẽ trình bày dữ kiện và kế hoạch.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Cảm ơn, nhận đúng điều làm khách giận nhất, và báo trước cấu trúc cuộc gọi.",
+          "next": "cause"
+        },
+        {
+          "text": "You deserve a straight answer. The short version: the test environment arrived late, we saw the risk coming, and we didn't tell you clearly enough. Here's what we've done since this morning.",
+          "text_vi": "Chị xứng đáng có một câu trả lời thẳng thắn. Tóm tắt: môi trường test tới trễ, chúng tôi đã thấy rủi ro, và đã không báo chị đủ rõ. Đây là những gì chúng tôi đã làm từ sáng tới giờ.",
+          "score": 22,
+          "explain_vi": "Thẳng thắn, tóm tắt đủ ý, rồi chuyển sang hành động.",
+          "next": "cause"
+        },
+        {
+          "text": "Before we start, I'd like to clarify that the delay was caused by your vendor, not by us.",
+          "text_vi": "Trước khi bắt đầu, tôi muốn làm rõ rằng sự chậm trễ là do nhà cung cấp của chị, không phải do chúng tôi.",
+          "score": 8,
+          "explain_vi": "Câu đầu tiên đã đổ lỗi cho nhà cung cấp của khách. Priya khoanh tay lại.",
+          "react": "She just crossed her arms. That's the opposite of what we practised.",
+          "react_vi": "Chị ấy vừa khoanh tay rồi ạ. Ngược hẳn với những gì mình đã tập.",
+          "better": "First, the communication: we should have called you. That's on me. Then the facts and the plan.",
+          "better_vi": "Trước tiên là chuyện thông tin: lẽ ra chúng tôi phải gọi cho chị. Đó là lỗi của tôi. Sau đó là dữ kiện và kế hoạch.",
+          "next": "cause"
+        },
+        {
+          "text": "Can we keep this positive? I feel like 'unacceptable' set a negative tone.",
+          "text_vi": "Mình giữ không khí tích cực được không? Tôi thấy chữ 'không thể chấp nhận' tạo cảm giác tiêu cực.",
+          "score": 2,
+          "explain_vi": "Phê bình giọng điệu của một khách hàng đang giận. Cuộc gọi sẽ kết thúc sớm hơn hai mươi phút.",
+          "react": "She's reaching for the 'leave call' button. Please, anything else.",
+          "react_vi": "Chị ấy đang với tới nút 'rời cuộc gọi'. Làm ơn, nói gì khác đi ạ.",
+          "better": "Thank you for making time. We should have called you. That's on me.",
+          "better_vi": "Cảm ơn chị đã dành thời gian. Lẽ ra chúng tôi phải gọi cho chị. Đó là lỗi của tôi.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "cause",
+      "npcLine": "Priya, a little calmer: \"Okay. Root cause?\" Behind her, a forklift beeps, reversing slowly, like the conversation.",
+      "npcLine_vi": "Chị Priya, dịu đi một chút: \"Được. Nguyên nhân gốc là gì?\" Phía sau chị, một chiếc xe nâng kêu bíp bíp, chậm rãi lùi lại, giống như cuộc nói chuyện.",
+      "guide_vi": "Root cause = nguyên nhân gốc. Nói nguyên nhân gốc thật, gồm cả phần của bạn, ngắn gọn, không kể lể kỹ thuật.",
+      "choices": [
+        {
+          "text": "Two causes. The vendor's test environment came four days late, and our escalation was too quiet: amber in a report, but no phone call. The second one is the root cause we can fix.",
+          "text_vi": "Có hai nguyên nhân. Môi trường test của nhà cung cấp tới trễ bốn ngày, và cách chúng tôi báo lên quá lặng lẽ: chỉ ghi vàng trong báo cáo, không có cuộc gọi nào. Nguyên nhân thứ hai là nguyên nhân gốc mà chúng tôi sửa được.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Nêu cả hai nguyên nhân, nhận phần của mình là gốc rễ, không đổ lỗi.",
+          "next": "plan"
+        },
+        {
+          "text": "Technically, the late test environment. But the real root cause is our process: we had no rule for when a risk becomes a phone call to the client. We do now, as of this morning.",
+          "text_vi": "Về kỹ thuật là môi trường test tới trễ. Nhưng nguyên nhân gốc thật sự là quy trình của chúng tôi: chưa có quy tắc khi nào một rủi ro phải thành một cuộc gọi cho khách. Từ sáng nay thì đã có.",
+          "score": 22,
+          "explain_vi": "Đi thẳng vào lỗ hổng quy trình và cho thấy đã sửa. Rất thuyết phục.",
+          "next": "plan"
+        },
+        {
+          "text": "It's quite technical. The scanner SDK needed a token refresh flow, which depended on the sandbox certificates, which depended on the vendor's SSO setup, which...",
+          "text_vi": "Chuyện này khá kỹ thuật. Bộ công cụ phát triển (SDK) của máy quét cần luồng làm mới mã truy cập, cái đó phụ thuộc vào chứng chỉ của môi trường thử, cái đó lại phụ thuộc vào cấu hình đăng nhập một lần (SSO) của nhà cung cấp, mà cái đó...",
+          "score": 8,
+          "explain_vi": "Priya là Trưởng phòng Vận hành, không phải kỹ sư. Một tràng thuật ngữ nghe như đang né câu hỏi.",
+          "react": "She just said 'in English, please'. In a very calm voice. The scary calm.",
+          "react_vi": "Chị ấy vừa nói 'nói dễ hiểu giùm'. Bằng giọng rất bình tĩnh. Kiểu bình tĩnh đáng sợ.",
+          "better": "Two causes: the environment came four days late, and our escalation was too quiet.",
+          "better_vi": "Hai nguyên nhân: môi trường test tới trễ bốn ngày, và cách chúng tôi báo lên quá lặng lẽ.",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "Priya: \"Fine. So when does it work? My 40 people need a date. A real one, not a hope.\"",
+      "npcLine_vi": "Chị Priya: \"Được. Vậy khi nào nó chạy được? 40 người của tôi cần một ngày cụ thể. Một ngày thật, không phải một niềm hy vọng.\"",
+      "guide_vi": "Recovery plan = kế hoạch khắc phục. Re-baseline = lập lại mốc kế hoạch chính thức. Đưa ngày mới có căn cứ, mức độ tin cậy, và điều bạn cần từ phía khách.",
+      "choices": [
+        {
+          "text": "Recovery plan: Jungkook is now full-time on Nova. We re-baseline the pilot to next Thursday, with high confidence, if your vendor confirms access by Monday. I'll send it in writing today.",
+          "text_vi": "Kế hoạch khắc phục: Jungkook giờ làm toàn thời gian cho Nova. Chúng tôi lập lại mốc cho đợt thử nghiệm vào thứ Năm tới, với độ tin cậy cao, nếu nhà cung cấp của chị xác nhận quyền truy cập trước thứ Hai. Hôm nay tôi sẽ gửi bằng văn bản.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Có người, có ngày, có độ tin cậy, có điều kiện từ phía khách, và có văn bản. Đủ năm yếu tố.",
+          "next": "money"
+        },
+        {
+          "text": "Next Thursday. That date has buffer in it, and Jungkook is dedicated to it. I'll also send you a daily two-line update until then, so you never hear news second-hand again.",
+          "text_vi": "Thứ Năm tới. Ngày đó đã có thời gian dự phòng, và Jungkook dành trọn cho việc này. Tôi cũng sẽ gửi chị bản cập nhật hai dòng mỗi ngày cho tới lúc đó, để chị không bao giờ phải nghe tin qua người khác nữa.",
+          "score": 22,
+          "explain_vi": "Ngày cụ thể, có dự phòng, và sửa luôn lỗ hổng thông tin. Tốt.",
+          "next": "money"
+        },
+        {
+          "text": "Hopefully by Monday! The team will work the weekend, and we'll push really hard.",
+          "text_vi": "Hy vọng là trước thứ Hai! Team sẽ làm cả cuối tuần, và chúng tôi sẽ cố hết sức.",
+          "score": 8,
+          "explain_vi": "\"Hy vọng\" chính là từ Priya vừa nói không muốn nghe. Hứa làm cuối tuần là dấu hiệu kế hoạch không có thật.",
+          "react": "She said 'a real one, not a hope', and you said 'hopefully'. She wrote it down.",
+          "react_vi": "Chị ấy nói 'một ngày thật, không phải hy vọng', và anh/chị nói 'hy vọng'. Chị ấy ghi lại rồi.",
+          "better": "We re-baseline the pilot to next Thursday, with high confidence. In writing today.",
+          "better_vi": "Chúng tôi lập lại mốc thử nghiệm vào thứ Năm tới, với độ tin cậy cao. Có văn bản trong hôm nay.",
+          "next": "money"
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "npcLine": "Priya: \"Thursday. Okay.\" A pause. \"My CFO will ask what we get for this. I trained 40 people for nothing this week. Is there a discount on Milestone 1?\" Hana looks at you. Hana looks at the door. Hana looks at you again.",
+      "npcLine_vi": "Chị Priya: \"Thứ Năm. Được.\" Ngừng một chút. \"Giám đốc tài chính của tôi sẽ hỏi chúng tôi được gì từ chuyện này. Tuần này tôi đào tạo 40 người mà chẳng để làm gì. Cột mốc 1 có được giảm giá không?\" Hana nhìn bạn. Hana nhìn ra cửa. Hana lại nhìn bạn.",
+      "guide_vi": "Commercial gesture = cử chỉ thương mại (giảm giá, hỗ trợ thêm) để bù đắp cho khách. Đừng hứa tiền trên cuộc gọi khi chưa có thẩm quyền; ghi nhận và hẹn thời điểm trả lời.",
+      "choices": [
+        {
+          "text": "That's a fair question. I can't agree money on this call, but I'll take a commercial gesture to Bank today and come back to you by noon tomorrow. Either way, the retraining is on us.",
+          "text_vi": "Câu hỏi hợp lý. Tôi không thể chốt chuyện tiền trên cuộc gọi này, nhưng hôm nay tôi sẽ đề xuất một khoản bù đắp thương mại với anh Bank và phản hồi chị trước trưa mai. Dù thế nào, buổi đào tạo lại sẽ do chúng tôi chịu.",
+          "score": 25,
+          "rep": {
+            "client": 1,
+            "boss": 1
+          },
+          "explain_vi": "Công nhận yêu cầu, không vượt thẩm quyền, có hạn trả lời, và tặng ngay một điều trong tầm tay.",
+          "next": "end"
+        },
+        {
+          "text": "I understand. I'll raise it with Bank this afternoon. To make the proposal useful, what would help your team most: a discount, or extra support during the rollout?",
+          "text_vi": "Tôi hiểu. Chiều nay tôi sẽ nêu với anh Bank. Để đề xuất thật sự có ích, điều gì giúp đội của chị nhất: giảm giá, hay hỗ trợ thêm trong lúc triển khai?",
+          "score": 22,
+          "explain_vi": "Không hứa vượt thẩm quyền và hỏi nhu cầu thật của khách. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Sure, let's say twenty percent off. I'm sure Bank will be fine with it.",
+          "text_vi": "Được, giảm hai mươi phần trăm nhé. Tôi chắc anh Bank sẽ không sao đâu.",
+          "score": 8,
+          "explain_vi": "Hứa giảm giá thay CEO ngay trên cuộc gọi. Copter đang ghi biên bản, chính xác con số hai mươi phần trăm.",
+          "react": "Twenty percent? Copter is minuting this. Copter writes numbers in bold.",
+          "react_vi": "Hai mươi phần trăm ạ? Anh Copter đang ghi biên bản đấy. Anh ấy ghi số bằng chữ in đậm.",
+          "better": "I can't agree money on this call, but I'll take a commercial gesture to Bank today.",
+          "better_vi": "Tôi không thể chốt chuyện tiền trên cuộc gọi này, nhưng hôm nay tôi sẽ đề xuất một khoản bù đắp với anh Bank.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Priya nods slowly. \"Okay. That's the first call this week where someone simply told me the truth. Thursday. Daily updates. I'll hold you to it.\" The screen goes dark. Hana breathes out for the first time in twenty minutes. \"You said sorry once. Exactly once. And then you just... fixed things.\" She writes it on a sticky note.",
+      "npcLine_vi": "Chị Priya gật đầu chậm rãi. \"Được. Đây là cuộc gọi đầu tiên trong tuần mà có người chỉ đơn giản nói thật với tôi. Thứ Năm. Cập nhật hằng ngày. Tôi sẽ bắt các bạn giữ lời.\" Màn hình tắt. Hana thở ra lần đầu tiên sau hai mươi phút. \"Anh/chị xin lỗi một lần. Đúng một lần. Rồi cứ thế... sửa mọi thứ.\" Em ấy viết điều đó lên giấy nhớ.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "s8-d39-portfolio-status",
+  "stage": 8,
+  "day": 39,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "title": "Write the portfolio status report",
+  "title_vi": "Viết báo cáo trạng thái danh mục dự án",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [
+    "s8-d39-capacity"
+  ],
+  "vocab": [
+    "portfolio",
+    "rag-status",
+    "report-by-exception"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nP'Bank would like a portfolio status before tomorrow's planning: Lotus phase 2 and Nova, on one page. He asked for 'the colours and the problem'. Those were his exact words. I wrote them down.\nAlso, he reads the first two lines only. I am not supposed to say that, but I cannot say anything else, because it is true.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nP'Bank muốn có báo cáo trạng thái danh mục dự án trước buổi lập kế hoạch ngày mai: Lotus giai đoạn 2 và Nova, trong một trang. Anh ấy yêu cầu 'các màu và vấn đề'. Đó là nguyên văn. Tôi đã ghi lại.\nNgoài ra, anh ấy chỉ đọc hai dòng đầu. Tôi không nên nói điều này, nhưng tôi không thể nói điều gì khác, vì nó là sự thật.\nTrân trọng,\nCopter",
+      "guide_vi": "Portfolio = danh mục các dự án bạn quản lý. Báo cáo danh mục cho lãnh đạo: màu trạng thái RAG (đỏ, vàng, xanh) của từng dự án và vấn đề cần họ quyết, nằm trong hai dòng đầu.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nTop line: Lotus phase 2 amber, Nova amber. One shared problem: both need Jungkook next sprint, and he can only do one. I'll bring three options to P'Bank today.\nBest regards",
+          "text_vi": "Chào anh Copter,\nDòng đầu: Lotus giai đoạn 2 màu vàng, Nova màu vàng. Một vấn đề chung: sprint tới cả hai đều cần Jungkook, mà cậu ấy chỉ làm được một. Hôm nay em sẽ mang ba phương án tới P'Bank.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Màu và vấn đề ngay hai dòng đầu, kèm hành động tiếp theo. Viết cho đúng cách Bank đọc.",
+          "next": "colour"
+        },
+        {
+          "text": "Hi Copter,\nThanks. Summary first: both projects are amber because of one resource conflict, and I need a decision by tomorrow's planning. Details below, colours in bold.\nBest regards",
+          "text_vi": "Chào anh Copter,\nCảm ơn anh. Tóm tắt trước: cả hai dự án đều màu vàng vì cùng một xung đột nguồn lực, và em cần quyết định trước buổi lập kế hoạch ngày mai. Chi tiết bên dưới, màu in đậm.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Tóm tắt đúng chỗ, có hạn chót quyết định. Tốt.",
+          "next": "colour"
+        },
+        {
+          "text": "Hi Copter,\nLotus phase 2: kickoff went well, design is ongoing, Mara is happy, Linh is drawing. Nova: Hana's first call went well, Priya was pleased, a forklift waved. Resource details are further down.\nBest regards",
+          "text_vi": "Chào anh Copter,\nLotus giai đoạn 2: buổi khởi động suôn sẻ, thiết kế đang làm, chị Mara vui, Linh đang vẽ. Nova: cuộc gọi đầu tiên của Hana tốt đẹp, chị Priya hài lòng, một chiếc xe nâng vẫy tay. Chi tiết nguồn lực ở bên dưới.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Bank chỉ đọc hai dòng đầu, và hai dòng đầu toàn tin vui. Vấn đề thật nằm ở tận dưới.",
+          "react": "P'Bank stopped reading at 'Linh is drawing'. He now believes everything is fine. It is not.",
+          "react_vi": "P'Bank dừng đọc ở chỗ 'Linh đang vẽ'. Giờ anh ấy tin là mọi thứ đều ổn. Không phải vậy.",
+          "better": "Hi Copter,\nLotus amber, Nova amber. One shared problem: both need Jungkook next sprint.\nBest regards",
+          "better_vi": "Chào anh Copter,\nLotus vàng, Nova vàng. Một vấn đề chung: sprint tới cả hai đều cần Jungkook.\nTrân trọng",
+          "next": "colour"
+        },
+        {
+          "text": "Hi Copter,\nEverything is green! 💚 Let's not worry P'Bank this week.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMọi thứ đều xanh! 💚 Tuần này mình đừng làm P'Bank lo nhé.\nTrân trọng",
+          "score": 2,
+          "explain_vi": "Copter không biết nói dối, nên sẽ không gửi. Và đây là kiểu dự án dưa hấu: xanh bên ngoài, đỏ bên trong.",
+          "react": "I cannot send this. It is not true. I would have to add 'this is not true' at the bottom.",
+          "react_vi": "Tôi không thể gửi cái này. Nó không đúng. Tôi sẽ phải thêm dòng 'điều này không đúng' ở cuối.",
+          "better": "Hi Copter,\nBoth projects are amber. One shared problem: Jungkook.\nBest regards",
+          "better_vi": "Chào anh Copter,\nCả hai dự án đều màu vàng. Một vấn đề chung: Jungkook.\nTrân trọng",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "colour",
+      "npcLine": "Hi,\nThank you. P'Bank read the two lines. He said 'good'. Then he asked a question, which is rare: 'Why amber, not red?' He is holding an egg tart, so the question is serious.\nCopter",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn. P'Bank đã đọc hai dòng. Anh ấy nói 'tốt'. Rồi anh ấy đặt một câu hỏi, điều hiếm thấy: 'Sao lại vàng mà không đỏ?' Anh ấy đang cầm một cái bánh tart trứng, nên câu hỏi này nghiêm túc.\nCopter",
+      "guide_vi": "Giải thích vì sao chọn màu bằng tiêu chí. Vàng = có vấn đề nhưng còn đường khắc phục; đỏ = không đạt được cột mốc nếu không có quyết định hoặc hỗ trợ.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nAmber because there's a path to green: if we decide by tomorrow, one project keeps its date. It turns red if we don't decide, because then both milestones slip.\nBest regards",
+          "text_vi": "Chào anh Copter,\nVàng vì vẫn còn đường quay về xanh: nếu quyết trước ngày mai, một dự án giữ được ngày. Nó sẽ thành đỏ nếu không quyết, vì khi đó cả hai cột mốc đều trễ.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Tiêu chí rõ ràng: khi nào vàng, khi nào thành đỏ, và điều gì đưa nó về xanh.",
+          "next": "exception"
+        },
+        {
+          "text": "Hi Copter,\nBecause nothing has slipped yet. Red would mean a milestone is already lost. Today it's a risk with options; tomorrow, without a decision, it becomes red.\nBest regards",
+          "text_vi": "Chào anh Copter,\nVì chưa có gì bị trễ cả. Đỏ nghĩa là một cột mốc đã mất. Hôm nay nó là rủi ro có phương án; ngày mai, nếu không có quyết định, nó sẽ thành đỏ.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Phân biệt rủi ro và sự việc đã xảy ra. Rõ ràng.",
+          "next": "exception"
+        },
+        {
+          "text": "Hi Copter,\nRed felt too dramatic. I didn't want to scare anyone before the planning meeting.\nBest regards",
+          "text_vi": "Chào anh Copter,\nĐỏ nghe kịch tính quá. Em không muốn làm ai hoảng trước buổi lập kế hoạch.\nTrân trọng",
+          "score": 10,
+          "explain_vi": "Màu trạng thái dựa trên tiêu chí, không dựa trên cảm giác.",
+          "react": "P'Bank says colours are not feelings. He has put the egg tart down. That is a bad sign.",
+          "react_vi": "P'Bank nói màu sắc không phải là cảm xúc. Anh ấy đã đặt cái bánh tart xuống. Đó là dấu hiệu xấu.",
+          "better": "Hi Copter,\nAmber because there's a path to green if we decide by tomorrow.\nBest regards",
+          "better_vi": "Chào anh Copter,\nVàng vì vẫn còn đường quay về xanh nếu quyết trước ngày mai.\nTrân trọng",
+          "next": "exception"
+        }
+      ]
+    },
+    {
+      "id": "exception",
+      "npcLine": "Hi,\nP'Bank has one more request. He would like this report every Friday from now on, for all your projects. He also said, and I quote, 'shorter'. I said it was already short. He said 'shorter'. I am now worried about the word 'shorter'.\nCopter",
+      "npcLine_vi": "Chào bạn,\nP'Bank có thêm một yêu cầu. Từ giờ anh ấy muốn nhận báo cáo này mỗi thứ Sáu, cho tất cả các dự án của bạn. Anh ấy còn nói, nguyên văn, 'ngắn hơn'. Tôi nói nó đã ngắn rồi. Anh ấy nói 'ngắn hơn'. Giờ tôi thấy lo về chữ 'ngắn hơn'.\nCopter",
+      "guide_vi": "Report by exception = báo cáo theo ngoại lệ: chỉ nêu chi tiết những gì lệch kế hoạch hoặc cần quyết định; phần còn lại chỉ một dòng \"đúng tiến độ\".",
+      "choices": [
+        {
+          "text": "Hi Copter,\nDeal. I'll report by exception: one line per project with its colour, and details only where something is off track or needs his decision.\nBest regards",
+          "text_vi": "Chào anh Copter,\nĐồng ý. Em sẽ báo cáo theo ngoại lệ: mỗi dự án một dòng kèm màu, và chỉ ghi chi tiết ở chỗ nào lệch kế hoạch hoặc cần anh ấy quyết định.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Ngắn hơn nhưng không giấu gì: đúng nguyên tắc báo cáo theo ngoại lệ.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nHappy to. A fixed template every Friday: colour, trend arrow, top risk and decision needed. If a project is green and stable, it gets exactly one line.\nBest regards",
+          "text_vi": "Chào anh Copter,\nEm sẵn lòng. Một mẫu cố định mỗi thứ Sáu: màu, mũi tên xu hướng, rủi ro lớn nhất và quyết định cần đưa ra. Dự án nào xanh và ổn định thì đúng một dòng.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Mẫu cố định, dễ đọc, có xu hướng. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nSure. I'll send a full report on every project every Friday, with all the details, so P'Bank never misses anything.\nBest regards",
+          "text_vi": "Chào anh Copter,\nĐược ạ. Mỗi thứ Sáu em sẽ gửi báo cáo đầy đủ cho từng dự án, với mọi chi tiết, để P'Bank không bỏ sót gì.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Bank vừa xin \"ngắn hơn\". Bạn vừa hứa \"mọi chi tiết\".",
+          "react": "He said 'shorter'. You said 'all the details'. I will not be forwarding this one.",
+          "react_vi": "Anh ấy nói 'ngắn hơn'. Bạn nói 'mọi chi tiết'. Tôi sẽ không chuyển tiếp email này.",
+          "better": "Hi Copter,\nI'll report by exception: one line per project, details only where a decision is needed.\nBest regards",
+          "better_vi": "Chào anh Copter,\nEm sẽ báo cáo theo ngoại lệ: mỗi dự án một dòng, chỉ ghi chi tiết ở chỗ cần quyết định.\nTrân trọng",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nP'Bank approved the format. He said 'yes, this'. Two words. A record for a report that does not exist yet.\nHe will see you at three, with J-Hope. He asked for options, not problems. He also asked me to order egg tarts for four. I ordered six. I will not explain why.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nP'Bank đã duyệt mẫu báo cáo. Anh ấy nói 'đúng, cái này'. Hai chữ. Kỷ lục cho một bản báo cáo còn chưa tồn tại.\nAnh ấy sẽ gặp bạn lúc ba giờ, cùng J-Hope. Anh ấy muốn phương án, không muốn vấn đề. Anh ấy cũng nhờ tôi đặt bánh tart trứng cho bốn người. Tôi đặt sáu cái. Tôi sẽ không giải thích lý do.\nTrân trọng,\nCopter",
+      "end": true
+    }
+  ]
+}

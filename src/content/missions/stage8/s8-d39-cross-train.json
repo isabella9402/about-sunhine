@@ -1,0 +1,99 @@
+{
+  "id": "s8-d39-cross-train",
+  "stage": 8,
+  "day": 39,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "V's plan to need less of one Jungkook",
+  "title_vi": "Kế hoạch của V để bớt phụ thuộc vào một Jungkook",
+  "npc": "v",
+  "location": "open_space",
+  "vocab": [
+    "cross-train",
+    "bus-factor",
+    "knowledge-transfer"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Psst. I found a new Kevin. Kevin's cousin Kaito: 'only Jungkook understands the points engine'. That's a bug in the team, not in the code. Our bus factor is one. One Jungkook. Very fragile. Like a croissant.",
+      "npcLine_vi": "Suỵt. Mình tìm ra một Kevin mới. Anh họ của Kevin tên Kaito: 'chỉ có Jungkook hiểu bộ máy tính điểm'. Đó là bug của team, không phải của code. Hệ số xe buýt của tụi mình là một. Một Jungkook. Rất mong manh. Như cái bánh sừng bò.",
+      "guide_vi": "Bus factor = hệ số xe buýt: số người mà nếu vắng mặt thì dự án đình trệ. Hệ số bằng 1 là rủi ro lớn với một PM quản lý nhiều dự án.",
+      "choices": [
+        {
+          "text": "You're right, and today proved it. What if we cross-train someone on the points engine? Even one backup would make the next conflict much easier.",
+          "text_vi": "Bạn nói đúng, và hôm nay đã chứng minh điều đó. Hay mình đào tạo chéo một người về bộ máy tính điểm? Chỉ cần một người dự phòng là lần xung đột tới dễ hơn nhiều.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đồng ý, nối với chuyện hôm nay, và đề xuất giải pháp cụ thể.",
+          "next": "who"
+        },
+        {
+          "text": "That's a real risk, not just a Kevin. Could you add it to the risk log? Then we'll pick a fix together at the next retro, with everyone in the room.",
+          "text_vi": "Đó là rủi ro thật, không chỉ là một Kevin. Bạn ghi nó vào sổ rủi ro được không? Rồi mình cùng chọn cách xử lý ở buổi retro tới, có đủ mọi người.",
+          "score": 22,
+          "explain_vi": "Ghi nhận đúng quy trình. Hơi chậm, nhưng chắc.",
+          "next": "who"
+        },
+        {
+          "text": "It's fine, Jungkook isn't going anywhere. He's very loyal. And he never takes holidays.",
+          "text_vi": "Không sao đâu, Jungkook không đi đâu cả. Cậu ấy trung thành lắm. Mà cậu ấy cũng chẳng bao giờ nghỉ phép.",
+          "score": 8,
+          "explain_vi": "Không bao giờ nghỉ phép chính là dấu hiệu nguy hiểm, không phải điều đáng tự hào.",
+          "react": "Never taking holidays isn't a feature. It's Kevin's other cousin, Burnout.",
+          "react_vi": "Không bao giờ nghỉ phép đâu phải tính năng. Đó là một anh họ khác của Kevin: Kiệt Sức (Burnout).",
+          "better": "You're right. What if we cross-train someone on the points engine?",
+          "better_vi": "Bạn nói đúng. Hay mình đào tạo chéo một người về bộ máy tính điểm?",
+          "next": "who"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "npcLine": "I volunteer Jimin! Kidding. Jimin volunteers Jimin, he just doesn't know it yet. Seriously: Jimin pairs with Jungkook two hours a week, I write test notes, Hana documents it. Knowledge transfer, but with snacks.",
+      "npcLine_vi": "Mình đề cử Jimin! Đùa thôi. Jimin tự đề cử Jimin, chỉ là cậu ấy chưa biết thôi. Nói nghiêm túc: Jimin làm cặp với Jungkook hai tiếng mỗi tuần, mình viết ghi chú test, Hana ghi lại tài liệu. Chuyển giao kiến thức, nhưng có đồ ăn vặt.",
+      "guide_vi": "Knowledge transfer = chuyển giao kiến thức. Kế hoạch tốt cần thời gian thật trong lịch và có người phụ trách, không phải \"khi nào rảnh\".",
+      "choices": [
+        {
+          "text": "Love it. Two hours a week, protected in the sprint plan, starting after Nova's milestone so Jungkook isn't overloaded. And I'll ask Jimin properly, not by surprise.",
+          "text_vi": "Thích lắm. Hai tiếng mỗi tuần, giữ cố định trong kế hoạch sprint, bắt đầu sau cột mốc của Nova để Jungkook không bị quá tải. Và mình sẽ hỏi Jimin đàng hoàng, không bắt ngờ cậu ấy.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Có thời gian thật, có thời điểm hợp lý, và tôn trọng người được giao.",
+          "next": "end"
+        },
+        {
+          "text": "Great plan. Let's ask Jimin and Jungkook first, then add the pairing time to the plan so it doesn't get squeezed out by something urgent.",
+          "text_vi": "Kế hoạch hay. Mình hỏi Jimin và Jungkook trước, rồi thêm giờ làm cặp vào kế hoạch để nó không bị việc gấp chen mất.",
+          "score": 22,
+          "explain_vi": "Hỏi ý người liên quan và giữ chỗ trong kế hoạch. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Sounds good. They can do it in their free time, whenever there's a quiet moment.",
+          "text_vi": "Nghe được đó. Họ làm lúc rảnh là được, khi nào có lúc yên tĩnh.",
+          "score": 8,
+          "explain_vi": "\"Lúc rảnh\" trong một team đang chạy hai dự án nghĩa là không bao giờ.",
+          "react": "A quiet moment? I've worked here two years. I've seen one. It was a power cut.",
+          "react_vi": "Lúc yên tĩnh á? Mình làm ở đây hai năm. Mới thấy một lần. Là lúc cúp điện.",
+          "better": "Two hours a week, protected in the sprint plan.",
+          "better_vi": "Hai tiếng mỗi tuần, giữ cố định trong kế hoạch sprint.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "V salutes. \"Excellent. Our bus factor goes from one to two. A croissant and a backup croissant.\" He opens the bug tracker and closes Kevin's cousin Kaito: 'Fixed by pairing.' Then he opens a new one: 'Kevin's cousin Kenji: Jimin doesn't know yet.'",
+      "npcLine_vi": "V giơ tay chào. \"Tuyệt vời. Hệ số xe buýt của tụi mình tăng từ một lên hai. Một cái bánh sừng bò và một cái dự phòng.\" Cậu ấy mở hệ thống theo dõi bug và đóng anh họ Kaito của Kevin: 'Đã sửa bằng làm cặp.' Rồi mở một con mới: 'Anh họ Kenji của Kevin: Jimin vẫn chưa biết.'",
+      "end": true
+    }
+  ]
+}

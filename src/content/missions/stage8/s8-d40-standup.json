@@ -1,0 +1,109 @@
+{
+  "id": "s8-d40-standup",
+  "stage": 8,
+  "day": 40,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Stand-up: one sentence each",
+  "title_vi": "Stand-up: mỗi người một câu",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "heads-up",
+    "all-hands-on-deck"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "New format! 🌞 One sentence each, no exceptions. Jimin, I'm looking at you. But first, Hana has a heads-up. Hana: \"Priya emailed at seven. Bank is in CC. The subject is 'Missed milestone: unacceptable'.\" The room goes quiet. Even the coffee machine stops. \"...Senior PM? One sentence.\"",
+      "npcLine_vi": "Thể thức mới! 🌞 Mỗi người một câu, không ngoại lệ. Jimin, anh đang nhìn em đấy. Nhưng trước tiên, Hana có tin cần báo trước. Hana: \"Chị Priya gửi email lúc bảy giờ. Anh Bank ở trong phần đồng gửi (CC). Tiêu đề là 'Trễ cột mốc: không thể chấp nhận'.\" Cả phòng im bặt. Cả máy pha cà phê cũng ngừng. \"...Senior PM? Một câu thôi.\"",
+      "guide_vi": "Heads-up = báo trước, cảnh báo sớm. Một câu duy nhất khi có tin xấu: thừa nhận, nói bạn sẽ làm gì, và khi nào team biết thêm. Không hoảng, không đổ lỗi.",
+      "choices": [
+        {
+          "text": "I've seen it: I'll reply to Priya within the hour, set up a call today, and update you all by noon.",
+          "text_vi": "Em đọc rồi: trong vòng một tiếng em sẽ trả lời chị Priya, hẹn một cuộc gọi trong hôm nay, và cập nhật cho mọi người trước trưa.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Một câu, ba hành động, có mốc thời gian. Bình tĩnh và rõ ràng.",
+          "next": "ask"
+        },
+        {
+          "text": "Bad news, but manageable: I'll own the client side, and I'll need Jungkook and Daniel for twenty minutes right after this.",
+          "text_vi": "Tin xấu, nhưng xử lý được: em nhận phần làm việc với khách, và em cần Jungkook với Daniel hai mươi phút ngay sau buổi này.",
+          "score": 22,
+          "explain_vi": "Nhận trách nhiệm và gọi đúng người. Tốt.",
+          "next": "ask"
+        },
+        {
+          "text": "Well, technically the vendor's test environment was late, so it's not really our fault, is it?",
+          "text_vi": "Ờ thì, về mặt kỹ thuật là môi trường test của nhà cung cấp tới trễ, nên đâu hẳn là lỗi của mình, đúng không?",
+          "score": 8,
+          "explain_vi": "Có thể đúng một phần, nhưng câu đầu tiên mà là đổ lỗi thì team học được rằng chuyện này là để đẩy đi.",
+          "react": "Maybe true. But 'not our fault' is a terrible first sentence on a day like this.",
+          "react_vi": "Có thể đúng. Nhưng 'không phải lỗi mình' là câu mở đầu tệ nhất vào một ngày như hôm nay.",
+          "better": "I've seen it: I'll reply within the hour and set up a call today.",
+          "better_vi": "Em đọc rồi: em sẽ trả lời trong vòng một tiếng và hẹn một cuộc gọi trong hôm nay.",
+          "next": "ask"
+        },
+        {
+          "text": "My one sentence is: I'm working from home today. Suddenly. For unrelated reasons.",
+          "text_vi": "Câu duy nhất của em là: hôm nay em làm việc ở nhà. Đột xuất. Vì lý do không liên quan.",
+          "score": 2,
+          "explain_vi": "Bỏ chạy đúng ngày khách hàng khiếu nại. Bank đang ở trong phần đồng gửi. Bank cũng biết nhà bạn ở đâu.",
+          "react": "Nice escape plan! Bank is in CC. Bank knows where you sit.",
+          "react_vi": "Kế hoạch tẩu thoát hay đấy! Anh Bank đang ở trong CC. Anh Bank biết em ngồi ở đâu.",
+          "better": "I've seen it: I'll reply to Priya within the hour and set up a call today.",
+          "better_vi": "Em đọc rồi: em sẽ trả lời chị Priya trong vòng một tiếng và hẹn một cuộc gọi trong hôm nay.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "npcLine": "J-Hope: \"Okay. Do we need all hands on deck? Jimin is about to cancel his dentist. Again. Linh is putting her headphones away. Tell us who you actually need, before the whole office volunteers.\"",
+      "npcLine_vi": "J-Hope: \"Được. Mình có cần huy động tất cả mọi người không? Jimin sắp huỷ lịch nha sĩ. Lần nữa. Linh đang cất tai nghe. Nói xem em thật sự cần ai, trước khi cả văn phòng xung phong.\"",
+      "guide_vi": "All hands on deck = huy động mọi người. Khi có sự cố, chỉ kéo đúng người cần thiết; những người còn lại tiếp tục công việc để không sinh thêm sự cố mới.",
+      "choices": [
+        {
+          "text": "Not all hands on deck. Jungkook and Daniel for the facts, Hana with me on the call. Everyone else, carry on, and Jimin, keep your dentist.",
+          "text_vi": "Không cần huy động tất cả. Jungkook và Daniel lo phần dữ kiện, Hana vào cuộc gọi cùng em. Mọi người khác cứ làm tiếp, còn Jimin, giữ lịch nha sĩ nhé.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Chọn đúng người, giữ nhịp cho phần còn lại của team. Bình tĩnh lan toả.",
+          "next": "end"
+        },
+        {
+          "text": "Just Jungkook and Hana for now. If the call turns technical, I'll pull Daniel in. Lotus work continues as normal, nobody changes their plans for this.",
+          "text_vi": "Tạm thời chỉ cần Jungkook và Hana. Nếu cuộc gọi đi vào kỹ thuật, em sẽ kéo Daniel vào. Việc Lotus vẫn chạy bình thường, không ai phải đổi kế hoạch vì chuyện này.",
+          "score": 22,
+          "explain_vi": "Ít người, có phương án mở rộng, bảo vệ Lotus. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Yes, everyone! Drop everything, this is a client emergency. Lotus can wait a day.",
+          "text_vi": "Có, tất cả mọi người! Bỏ hết mọi việc, đây là tình huống khẩn cấp với khách hàng. Lotus đợi một ngày cũng được.",
+          "score": 8,
+          "explain_vi": "Kéo cả công ty vào thì Lotus trễ, và ngày mai bạn có thêm khiếu nại thứ hai từ Mara.",
+          "react": "Drop Lotus too? Then tomorrow Mara emails 'unacceptable'. Two in one week!",
+          "react_vi": "Bỏ cả Lotus á? Vậy mai Mara sẽ gửi email 'không thể chấp nhận'. Hai lần trong một tuần!",
+          "better": "Not all hands on deck. Jungkook and Daniel for the facts, Hana with me.",
+          "better_vi": "Không cần huy động tất cả. Jungkook và Daniel lo dữ kiện, Hana đi cùng em.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "J-Hope claps once. \"Calm, short and specific. Stand-up done in four minutes!\" Jimin keeps his dentist. Jungkook is already pulling the logs. Hana whispers: \"How are you so calm?\" You're not. But the coffee machine starts again, and that helps.",
+      "npcLine_vi": "J-Hope vỗ tay một cái. \"Bình tĩnh, ngắn gọn, cụ thể. Stand-up xong trong bốn phút!\" Jimin giữ được lịch nha sĩ. Jungkook đã bắt đầu kéo log. Hana thì thầm: \"Sao anh/chị bình tĩnh được vậy?\" Bạn đâu có bình tĩnh. Nhưng máy pha cà phê chạy lại, và điều đó giúp được phần nào.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "id": "s9-d43-vendor",
+  "stage": 9,
+  "day": 43,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Monitoring renewal: they want 20% more 🙃",
+  "title": "Renegotiate a vendor contract",
+  "title_vi": "Đàm phán lại hợp đồng với nhà cung cấp",
+  "npc": "daniel",
+  "location": "open_space",
+  "requires": [
+    "s9-d43-budget-cut"
+  ],
+  "vocab": [
+    "leverage",
+    "walk-away-point",
+    "volume-discount",
+    "renewal"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nPerfect timing. Our monitoring vendor, Stratus, just sent the renewal: plus twenty percent from next month, 'due to new AI features'. We don't use the AI features. I have never seen the AI features.\nTheir account manager, Kyle, wants a call. Can you handle it? You're better at polite than I am. I'm better at DNS.\nCheers,\nDaniel",
+      "npcLine_vi": "Chào bạn,\nĐúng lúc ghê. Nhà cung cấp dịch vụ giám sát của mình, Stratus, vừa gửi bản gia hạn: tăng hai mươi phần trăm từ tháng sau, 'do có các tính năng AI mới'. Mình không dùng tính năng AI. Mình còn chưa từng thấy tính năng AI nào.\nNgười quản lý tài khoản của họ, Kyle, muốn gọi điện. Bạn lo vụ này được không? Bạn lịch sự giỏi hơn mình. Mình thì giỏi DNS hơn.\nThân,\nDaniel",
+      "guide_vi": "Renewal = gia hạn hợp đồng. Trước khi đàm phán, hãy thu thập dữ kiện: mình thật sự dùng bao nhiêu, đối thủ giá bao nhiêu, chuyển đi mất bao lâu.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nThanks! Before I reply to Kyle, could you send me three things: our actual usage, prices from two alternatives, and how long a switch would take?\nBest regards",
+          "text_vi": "Chào Daniel,\nCảm ơn bạn! Trước khi trả lời Kyle, bạn gửi mình ba thứ được không: mức sử dụng thực tế, giá của hai nhà cung cấp khác, và chuyển sang bên khác mất bao lâu?\nThân,",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Chuẩn bị dữ kiện trước khi đàm phán: mức dùng, giá thị trường, chi phí chuyển đổi. Ba câu hỏi, đúng ba thứ cần biết.",
+          "next": "leverage"
+        },
+        {
+          "text": "Hi Daniel,\nLet's not accept anything yet. I'll reply to Kyle today and ask for a call next week, which gives us a few days to check our usage and look at one or two alternatives properly, so we go in prepared.\nBest regards",
+          "text_vi": "Chào Daniel,\nMình đừng chấp nhận gì vội. Hôm nay mình sẽ trả lời Kyle và hẹn gọi vào tuần sau, như vậy mình có vài ngày để kiểm tra mức sử dụng và xem kỹ một hai nhà cung cấp khác, để vào cuộc có chuẩn bị.\nThân,",
+          "score": 22,
+          "explain_vi": "Mua thêm thời gian để chuẩn bị. Tốt, chỉ là chưa nói rõ cần những dữ kiện nào.",
+          "next": "nextweek"
+        },
+        {
+          "text": "Hi Daniel,\nTwenty percent is annoying, but switching tools is a lot of work. Let's just sign and move on; we have bigger problems this week.\nBest regards",
+          "text_vi": "Chào Daniel,\nHai mươi phần trăm thì khó chịu thật, nhưng đổi công cụ tốn công lắm. Cứ ký rồi cho qua đi; tuần này mình có chuyện lớn hơn.\nThân,",
+          "score": 8,
+          "explain_vi": "Ngân sách vừa bị cắt mười lăm phần trăm, và bạn định trả thêm hai mươi phần trăm mà không hỏi một câu?",
+          "react": "We just lost fifteen percent, and you want to give Kyle twenty more? Brave.",
+          "react_vi": "Mình vừa mất mười lăm phần trăm, mà bạn muốn đưa Kyle thêm hai mươi nữa? Dũng cảm ghê.",
+          "better": "Hi Daniel,\nBefore I reply to Kyle, could you send me our actual usage and two alternative prices?\nBest regards",
+          "better_vi": "Chào Daniel,\nTrước khi trả lời Kyle, bạn gửi mình mức sử dụng thực tế và giá của hai bên khác nhé?\nThân,",
+          "next": "leverage"
+        }
+      ]
+    },
+    {
+      "id": "nextweek",
+      "npcLine": "Hi,\nA call next week works. Kyle will 'circle back' every day until then, but fine. What do you need from me before the call?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nGọi vào tuần sau cũng được. Từ giờ tới lúc đó ngày nào Kyle cũng sẽ 'nhắc lại' thôi, nhưng không sao. Trước cuộc gọi bạn cần mình chuẩn bị gì?\nDaniel",
+      "guide_vi": "Trước khi đàm phán, xác định dữ kiện cần có: mức sử dụng thật, giá thị trường, chi phí chuyển đổi.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nThree things: our actual usage, prices from two alternatives, and how long a switch would take. Then we'll know our position.\nBest regards",
+          "text_vi": "Chào Daniel,\nBa thứ: mức sử dụng thực tế, giá của hai nhà cung cấp khác, và chuyển đổi mất bao lâu. Lúc đó mình sẽ biết vị thế của mình.\nThân,",
+          "score": 25,
+          "explain_vi": "Đúng ba dữ kiện tạo nên lợi thế đàm phán.",
+          "next": "leverage"
+        },
+        {
+          "text": "Hi Daniel,\nNothing really, I'll just be friendly with Kyle and see if he gives us a better price out of goodwill.\nBest regards",
+          "text_vi": "Chào Daniel,\nKhông cần gì đâu, mình cứ thân thiện với Kyle rồi xem anh ta có giảm giá vì thiện chí không.\nThân,",
+          "score": 8,
+          "explain_vi": "Thân thiện là tốt, nhưng không có dữ kiện thì bạn chẳng có gì để đàm phán.",
+          "react": "Goodwill. Kyle's goodwill comes with a twenty percent increase. I've met it.",
+          "react_vi": "Thiện chí. Thiện chí của Kyle đi kèm mức tăng hai mươi phần trăm. Mình gặp rồi.",
+          "better": "Hi Daniel,\nCould you send our actual usage, two alternative prices, and the switch time?\nBest regards",
+          "better_vi": "Chào Daniel,\nBạn gửi mình mức sử dụng thực tế, giá của hai bên khác và thời gian chuyển đổi nhé?\nThân,",
+          "next": "leverage"
+        }
+      ]
+    },
+    {
+      "id": "leverage",
+      "npcLine": "Hi,\nUsage: we pay for 200 hosts and use 120. Alternatives: two competitors quote about 30% less. A switch: three weeks of my time, if nothing catches fire.\nAlso, Stratus wants Nova on their platform too. That's 80 more hosts. Kyle has mentioned it 'just casually' four times.\nDaniel",
+      "npcLine_vi": "Chào bạn,\nMức dùng: mình trả tiền cho 200 máy chủ và dùng 120. Bên khác: hai đối thủ báo giá rẻ hơn khoảng 30%. Chuyển đổi: mất ba tuần của mình, nếu không có gì cháy.\nCòn nữa, Stratus cũng muốn Nova dùng nền tảng của họ. Thêm 80 máy chủ. Kyle đã nhắc chuyện đó 'tiện thể thôi' bốn lần rồi.\nDaniel",
+      "guide_vi": "Leverage = lợi thế đàm phán. Ở đây bạn có ba lợi thế: trả cho 200 máy nhưng chỉ dùng 120, đối thủ rẻ hơn, và Stratus muốn có thêm Nova.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nGreat, that's real leverage: we pay for 80 hosts we don't use, competitors are cheaper, and Kyle wants Nova. I'll lead with usage, not threats.\nBest regards",
+          "text_vi": "Chào Daniel,\nTuyệt, đó là lợi thế đàm phán (leverage) thật sự: mình trả tiền cho 80 máy chủ không dùng, đối thủ rẻ hơn, và Kyle muốn có Nova. Mình sẽ mở đầu bằng mức sử dụng, không phải bằng đe doạ.\nThân,",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Liệt kê đủ ba lợi thế và chọn cách mở đầu bằng dữ kiện, không gây căng thẳng. Đàm phán trưởng thành.",
+          "next": "walkaway"
+        },
+        {
+          "text": "Hi Daniel,\nThe Nova hosts are our strongest card, so let's not give them away early. I'll open with right-sizing to 120 hosts, then mention Nova only if Kyle offers a much better rate for the whole platform.\nBest regards",
+          "text_vi": "Chào Daniel,\nSố máy chủ của Nova là quân bài mạnh nhất của mình, nên đừng lật sớm. Mình sẽ mở đầu bằng việc thu gọn về đúng 120 máy chủ, rồi chỉ nhắc tới Nova nếu Kyle đưa ra mức giá tốt hơn hẳn cho cả nền tảng.\nThân,",
+          "score": 22,
+          "explain_vi": "Chiến thuật khéo: giữ quân bài mạnh nhất cho sau. Rất tốt.",
+          "next": "walkaway"
+        },
+        {
+          "text": "Hi Daniel,\nLet's tell Kyle we're leaving tomorrow unless he cuts the price in half. Bluffing works.\nBest regards",
+          "text_vi": "Chào Daniel,\nMình bảo Kyle là mai mình bỏ đi luôn nếu anh ta không giảm giá một nửa. Doạ suông là hiệu quả.\nThân,",
+          "score": 8,
+          "explain_vi": "Doạ suông chỉ hiệu quả tới khi đối phương nói 'được, tạm biệt'. Và người phải chuyển hệ thống trong ba tuần là Daniel.",
+          "react": "Bluffing works until Kyle says 'okay, bye'. Then I lose three weeks to a migration.",
+          "react_vi": "Doạ suông hiệu quả cho tới khi Kyle nói 'được, tạm biệt'. Rồi mình mất ba tuần cho một đợt chuyển hệ thống.",
+          "better": "Hi Daniel,\nThat's real leverage: 80 unused hosts, cheaper competitors, and Kyle wants Nova.\nBest regards",
+          "better_vi": "Chào Daniel,\nĐó là lợi thế thật: 80 máy chủ không dùng, đối thủ rẻ hơn, và Kyle muốn có Nova.\nThân,",
+          "next": "walkaway"
+        }
+      ]
+    },
+    {
+      "id": "walkaway",
+      "npcLine": "Hi,\nBefore you write to Kyle: what's our limit? If he won't move, at what price do we actually switch? I need to know whether to start testing a competitor this week.\nDaniel",
+      "npcLine_vi": "Chào bạn,\nTrước khi bạn viết cho Kyle: giới hạn của mình là bao nhiêu? Nếu anh ta không nhượng bộ, tới mức giá nào thì mình thật sự chuyển đi? Mình cần biết có nên bắt đầu thử một đối thủ ngay tuần này không.\nDaniel",
+      "guide_vi": "Walk-away point = điểm dừng: mức mà nếu vượt quá, bạn sẽ thật sự rời bàn đàm phán. Phải xác định trước, và phải là thật.",
+      "choices": [
+        {
+          "text": "Hi Daniel,\nOur walk-away point is today's price. If Stratus charges more than we pay now, we switch. Please test one competitor this week, so that option is real.\nBest regards",
+          "text_vi": "Chào Daniel,\nĐiểm dừng (walk-away point) của mình là giá hiện tại. Nếu Stratus đòi cao hơn mức mình đang trả, mình chuyển. Bạn thử một đối thủ ngay tuần này nhé, để phương án đó là thật.\nThân,",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Một điểm dừng rõ ràng, và biến nó thành thật bằng việc thử đối thủ. Không cần doạ: lựa chọn thay thế tự nói lên điều đó.",
+          "next": "kyle"
+        },
+        {
+          "text": "Hi Daniel,\nIf the new price is more than ten percent above the cheapest competitor, we switch, because that covers your three weeks of migration within a year. Please start a small trial now, so our alternative is real, not a bluff.\nBest regards",
+          "text_vi": "Chào Daniel,\nNếu giá mới cao hơn đối thủ rẻ nhất quá mười phần trăm, mình chuyển, vì như vậy trong vòng một năm là bù được ba tuần chuyển hệ thống của bạn. Bạn bắt đầu dùng thử một bản nhỏ ngay nhé, để phương án thay thế là thật, không phải doạ suông.\nThân,",
+          "score": 22,
+          "explain_vi": "Điểm dừng có tính toán chi phí chuyển đổi. Rất chặt chẽ, chỉ hơi dài.",
+          "next": "kyle"
+        },
+        {
+          "text": "Hi Daniel,\nNo limit. Let's just see what he offers and decide then. I'm sure we'll know a good deal when we see it.\nBest regards",
+          "text_vi": "Chào Daniel,\nKhông có giới hạn. Cứ xem anh ta đề nghị gì rồi quyết định. Mình chắc là gặp giá tốt thì sẽ nhận ra thôi.\nThân,",
+          "score": 8,
+          "explain_vi": "Không có điểm dừng thì người bán quyết định thay bạn. Kyle sẽ rất vui.",
+          "react": "No limit. Kyle loves customers with no limit. He'll send us a fruit basket.",
+          "react_vi": "Không giới hạn. Kyle mê khách hàng không giới hạn. Anh ta sẽ gửi mình một giỏ trái cây.",
+          "better": "Hi Daniel,\nOur walk-away point is today's price. Please test one competitor this week.\nBest regards",
+          "better_vi": "Chào Daniel,\nĐiểm dừng của mình là giá hiện tại. Bạn thử một đối thủ trong tuần này nhé.\nThân,",
+          "next": "kyle"
+        }
+      ]
+    },
+    {
+      "id": "kyle",
+      "npcLine": "Daniel forwarded Kyle's reply:\n'Thanks for your note! We can't change the list price, but I could offer a volume discount: 15% off if you move Nova onto Stratus as well, on a three-year contract. Can we sign this week? 🙂'\nDaniel added one line: 'Three years. With Kyle. Every quarter. 😐'",
+      "npcLine_vi": "Daniel chuyển tiếp thư trả lời của Kyle:\n'Cảm ơn thư của bạn! Chúng tôi không đổi được giá niêm yết, nhưng tôi có thể đề xuất giảm giá theo số lượng: giảm 15% nếu các bạn chuyển cả Nova sang Stratus, với hợp đồng ba năm. Mình ký trong tuần này nhé? 🙂'\nDaniel thêm một dòng: 'Ba năm. Với Kyle. Mỗi quý. 😐'",
+      "guide_vi": "Volume discount = giảm giá theo số lượng. Đừng để ưu đãi làm bạn quên mục tiêu: trả ít hơn hiện tại, và không bị khoá hợp đồng quá dài.",
+      "choices": [
+        {
+          "text": "Hi Kyle,\nThanks for the offer. We're happy to bring Nova over, on these terms: 200 hosts in total including Nova, the volume discount on all of them, and one year, not three.\nBest regards",
+          "text_vi": "Chào anh Kyle,\nCảm ơn đề nghị của anh. Chúng tôi sẵn sàng chuyển Nova sang, với các điều kiện sau: tổng cộng 200 máy chủ kể cả Nova, giảm giá theo số lượng (volume discount) cho toàn bộ, và một năm, không phải ba năm.\nTrân trọng,",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nhận phần có lợi của đề nghị, đổi các điều kiện bất lợi: dùng hết số máy đang trả tiền, và không khoá ba năm.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Kyle,\nThe volume discount is interesting, but three years is too long for us during a budget review. Could you price one year, with an option to extend, and right-size our current plan to the 120 hosts we actually use?\nBest regards",
+          "text_vi": "Chào anh Kyle,\nMức giảm giá theo số lượng rất đáng cân nhắc, nhưng ba năm là quá dài với chúng tôi trong lúc đang rà soát ngân sách. Anh báo giá cho một năm, có tuỳ chọn gia hạn, và thu gọn gói hiện tại về đúng 120 máy chủ chúng tôi thật sự dùng được không?\nTrân trọng,",
+          "score": 22,
+          "explain_vi": "Lịch sự và chặt chẽ. Hơi dè dặt: bạn có thể đưa luôn điều kiện của mình.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Kyle,\nDeal! Fifteen percent off sounds great. Please send the three-year contract and we'll sign it this week.\nBest regards",
+          "text_vi": "Chào anh Kyle,\nChốt! Giảm mười lăm phần trăm nghe tuyệt quá. Anh gửi hợp đồng ba năm đi, tuần này chúng tôi ký.\nTrân trọng,",
+          "score": 8,
+          "explain_vi": "Giảm 15% trên một mức giá vừa tăng 20%, khoá ba năm. Bạn vẫn trả nhiều hơn hiện tại.",
+          "react": "Fifteen off a price that went up twenty. For three years. Kyle is framing this email.",
+          "react_vi": "Giảm mười lăm trên một mức giá vừa tăng hai mươi. Trong ba năm. Kyle sẽ đóng khung email này.",
+          "better": "Hi Kyle,\nWe'll bring Nova over: 200 hosts in total, the discount on all of them, and one year.\nBest regards",
+          "better_vi": "Chào anh Kyle,\nChúng tôi sẽ chuyển Nova sang: tổng 200 máy chủ, giảm giá cho toàn bộ, và một năm.\nTrân trọng,",
+          "next": "end"
+        },
+        {
+          "text": "Hi Kyle,\nYour AI features are useless and your prices are a joke. Fix both.\nBest regards",
+          "text_vi": "Chào anh Kyle,\nTính năng AI của anh vô dụng và giá của anh là trò cười. Sửa cả hai đi.\nTrân trọng,",
+          "score": 2,
+          "explain_vi": "Thô lỗ bằng văn bản, gửi cho người bạn còn phải làm việc cùng ít nhất một năm nữa. 📸",
+          "react": "Kyle has screenshotted this for his manager. And probably for LinkedIn.",
+          "react_vi": "Kyle đã chụp màn hình email này gửi sếp anh ta. Và chắc là cả lên LinkedIn.",
+          "better": "Hi Kyle,\nThanks for the offer. Could we discuss one year instead of three?\nBest regards",
+          "better_vi": "Chào anh Kyle,\nCảm ơn đề nghị của anh. Mình bàn về một năm thay vì ba năm được không?\nTrân trọng,",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nKyle came back in forty minutes. One year, 200 hosts in total including Nova, 15% off everything. We now pay less than today and cover a whole extra project.\nHe also said, and I quote, 'you drive a hard bargain'. I've never heard anyone say that unironically.\nDaniel\nPS: I'm still testing the competitor. Just in case. Old habits.",
+      "npcLine_vi": "Chào bạn,\nBốn mươi phút sau Kyle trả lời. Một năm, tổng 200 máy chủ kể cả Nova, giảm 15% cho tất cả. Giờ mình trả ít hơn hiện tại mà còn gánh thêm được cả một dự án.\nAnh ta còn nói, nguyên văn, 'bạn mặc cả cứng thật đấy'. Mình chưa từng nghe ai nói câu đó một cách nghiêm túc.\nDaniel\nTB: Mình vẫn đang thử đối thủ. Phòng khi thôi. Thói quen cũ.",
+      "end": true
+    }
+  ]
+}

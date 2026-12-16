@@ -28,6 +28,7 @@
       "choices": [
         {
           "text": "No deploy from me, but I turned on the PDF preview feature flag at 10:00 for Mara. Should I turn it off to rule it out?",
+          "text_vi": "Mình không deploy gì, nhưng lúc 10:00 mình có bật cờ tính năng (feature flag) xem trước PDF cho Mara. Mình tắt nó đi để loại trừ khả năng đó nhé?",
           "score": 25,
           "rep": {
             "team": 2
@@ -37,17 +38,20 @@
         },
         {
           "text": "Let me check. Can you share the CPU graph? I'll compare it with the deploy log and feature flag changes.",
+          "text_vi": "Để mình kiểm tra. Bạn chia sẻ biểu đồ CPU được không? Mình sẽ so với log deploy và các thay đổi feature flag.",
           "score": 22,
           "explain_vi": "Làm việc dựa trên dữ liệu: so biểu đồ với lịch sử thay đổi.",
           "next": "graph"
         },
         {
           "text": "Not me 🙅 I'm just a little junior. I don't touch prod. I don't even look at it directly.",
+          "text_vi": "Không phải mình 🙅 Mình chỉ là junior bé nhỏ thôi. Mình không động vào prod. Còn chẳng dám nhìn thẳng vào nó.",
           "score": 3,
           "explain_vi": "Bạn vừa bật một cờ tính năng (feature flag) trên môi trường thật (production) lúc 10:00. Bật flag cũng là chạm vào production. Đóng vai \"junior bé nhỏ\" để né không giúp Daniel tìm ra lỗi. 😬",
           "react": "The audit log says you looked at it very directly at 10:00.",
           "react_vi": "Nhật ký kiểm tra (audit log) ghi là bạn nhìn rất thẳng vào nó lúc 10:00 đấy.",
           "better": "No deploy from me, but I turned on the PDF preview feature flag at 10:00. Should I turn it off?",
+          "better_vi": "Mình không deploy gì, nhưng lúc 10:00 mình có bật feature flag xem trước PDF. Mình tắt nó đi nhé?",
           "retry": true
         }
       ]
@@ -59,17 +63,20 @@
       "choices": [
         {
           "text": "Yes, I turned on the PDF preview flag at 10:00. Let's turn it off and watch the CPU for five minutes.",
+          "text_vi": "Có, lúc 10:00 mình bật cờ xem trước PDF. Mình tắt nó đi rồi theo dõi CPU năm phút nhé.",
           "score": 22,
           "explain_vi": "Tìm ra điểm trùng khớp và đề xuất cách kiểm chứng.",
           "next": "flagoff"
         },
         {
           "text": "Hmm, not that I remember. Maybe it's a problem with the server itself? I only did small things this morning.",
+          "text_vi": "Hmm, mình không nhớ có gì. Hay là do chính server có vấn đề? Sáng nay mình chỉ làm mấy việc nhỏ thôi.",
           "score": 3,
           "explain_vi": "Bạn bật flag lúc 10:00. Hãy kể ra, kể cả khi nghĩ nó không liên quan.",
           "react": "'Small things' is how every incident report starts. What happened at 10:00?",
           "react_vi": "'Mấy việc nhỏ' là câu mở đầu của mọi báo cáo sự cố. 10:00 có chuyện gì?",
           "better": "Yes, I turned on the PDF preview flag at 10:00. Let's turn it off and watch the CPU.",
+          "better_vi": "Có, lúc 10:00 mình bật cờ xem trước PDF. Mình tắt nó đi rồi theo dõi CPU nhé.",
           "retry": true
         }
       ]
@@ -82,6 +89,7 @@
       "choices": [
         {
           "text": "Good, that rules out the flag. What else runs at 10:00? Maybe a scheduled job, like the nightly report?",
+          "text_vi": "Tốt, vậy loại trừ được cái cờ. Còn gì chạy lúc 10:00 nữa? Có khi là một tác vụ định kỳ (scheduled job), như báo cáo hằng đêm?",
           "score": 25,
           "rep": {
             "team": 2
@@ -91,17 +99,20 @@
         },
         {
           "text": "Could it be a memory leak? Is memory going up too, or only CPU?",
+          "text_vi": "Có khi nào bị rò rỉ bộ nhớ (memory leak) không? Bộ nhớ có tăng theo không, hay chỉ CPU?",
           "score": 22,
           "explain_vi": "Câu hỏi kỹ thuật hợp lý: rò rỉ bộ nhớ cũng làm CPU tăng.",
           "next": "memory"
         },
         {
           "text": "Not my flag, not my problem 💅 I'll manifest a lower CPU from my desk. Good luck with that one!",
+          "text_vi": "Không phải cờ của mình, không phải việc của mình 💅 Mình sẽ ngồi bàn \"manifest\" cho CPU giảm. Chúc bạn may mắn nhé!",
           "score": 3,
           "explain_vi": "\"Không phải flag của mình thì không phải việc của mình\" là sai: sự cố môi trường thật (production) là việc của cả team. \"Manifest\" cho CPU giảm không giúp gì Daniel. Hãy đề xuất hướng kiểm tra tiếp.",
           "react": "I tried manifesting once. The server stayed at 95%. Got a real idea?",
           "react_vi": "Mình từng thử 'manifest' rồi. Server vẫn 95%. Có ý tưởng thật không?",
           "better": "Good, that rules out the flag. What else runs at 10:00? Maybe a scheduled job?",
+          "better_vi": "Tốt, vậy loại trừ được cái cờ. Còn gì chạy lúc 10:00 nữa? Có khi là một scheduled job?",
           "retry": true
         }
       ]
@@ -113,17 +124,20 @@
       "choices": [
         {
           "text": "Maybe it's scheduled in UTC? 3 a.m. UTC is 10 a.m. here.",
+          "text_vi": "Có khi nó được hẹn giờ theo UTC? 3 giờ sáng UTC là 10 giờ sáng ở đây.",
           "score": 22,
           "explain_vi": "Đoán đúng: lệch múi giờ. Việt Nam nhanh hơn UTC 7 tiếng.",
           "next": "cron"
         },
         {
           "text": "Maybe it likes mornings. Or maybe the job is just really big and slow.",
+          "text_vi": "Chắc nó thích buổi sáng. Hoặc chắc job đó to và chậm thôi.",
           "score": 3,
           "explain_vi": "Job không có sở thích. Hãy nghĩ về múi giờ.",
           "react": "Jobs don't have feelings. Unlike me, right now. Think about the clock.",
           "react_vi": "Tác vụ (job) không có cảm xúc. Không giống mình lúc này. Nghĩ về đồng hồ xem.",
           "better": "Maybe it's scheduled in UTC? 3 a.m. UTC is 10 a.m. here.",
+          "better_vi": "Có khi nó được hẹn giờ theo UTC? 3 giờ sáng UTC là 10 giờ sáng ở đây.",
           "retry": true
         }
       ]
@@ -136,6 +150,7 @@
       "choices": [
         {
           "text": "So the nightly job runs at coffee time 😅 Move it to 20:00 UTC, which is 3 a.m. here? I can write the ticket.",
+          "text_vi": "Vậy là job \"hằng đêm\" chạy đúng giờ uống cà phê 😅 Dời nó sang 20:00 UTC, tức 3 giờ sáng ở đây nhé? Mình viết ticket cho.",
           "score": 25,
           "rep": {
             "team": 1
@@ -145,6 +160,7 @@
         },
         {
           "text": "Time zones are hard. Can we change it to Vietnam time? I'm not sure which hour, but anything at night should be fine.",
+          "text_vi": "Múi giờ khó thật. Mình đổi sang giờ Việt Nam được không? Mình không chắc giờ nào, nhưng cứ ban đêm là ổn.",
           "score": 20,
           "explain_vi": "Đúng hướng, nhưng chưa nêu giờ cụ thể nên dễ nhầm lần nữa. Hãy nói rõ giờ UTC mới.",
           "next": "fix"
@@ -159,6 +175,7 @@
       "choices": [
         {
           "text": "Heads-up: the 10:00 CPU spike in prod was the nightly report job running on UTC time. Daniel is moving it to 3 a.m. our time. No user impact.",
+          "text_vi": "Thông báo (heads-up): đợt CPU tăng vọt lúc 10:00 trên prod là do job báo cáo hằng đêm chạy theo giờ UTC. Daniel đang dời nó sang 3 giờ sáng giờ mình. Không ảnh hưởng người dùng.",
           "score": 25,
           "rep": {
             "team": 1
@@ -168,11 +185,13 @@
         },
         {
           "text": "lol prod had a lil CPU moment at 10 🫠 all good now ngl. some cron thing, Daniel's on it. pls stop pinging him, he's very busy rn 🙏",
+          "text_vi": "lol prod vừa có tí \"khoảnh khắc CPU\" lúc 10h 🫠 giờ ổn hết rồi nói thật. chuyện cron gì đó, Daniel đang lo. đừng ping anh ấy nữa nha, đang bận lắm 🙏",
           "score": 8,
           "explain_vi": "Đây là thông báo sự cố môi trường thật (production), dù đăng trong #dev. \"lol\", \"ngl\", 🫠 hợp khi tám với đồng nghiệp, nhưng khi báo sự cố, mọi người cần biết chuyện gì, nguyên nhân, có ảnh hưởng người dùng không. Giọng quá xuề xòa còn làm sự cố nghe như trò đùa. Giọng điệu phụ thuộc vào người đọc và tình huống.",
           "react": "'A lil moment, lol.' Now Hana will ask me to define 'moment'. With a numbered list.",
           "react_vi": "'Một khoảnh khắc nhỏ, lol.' Giờ Hana sẽ hỏi mình 'khoảnh khắc' là gì. Kèm danh sách đánh số.",
           "better": "Heads-up: the CPU spike was the nightly report job running on UTC time. Daniel is moving it. No user impact.",
+          "better_vi": "Thông báo: CPU tăng vọt là do job báo cáo hằng đêm chạy theo giờ UTC. Daniel đang dời nó. Không ảnh hưởng người dùng.",
           "next": "end"
         }
       ]

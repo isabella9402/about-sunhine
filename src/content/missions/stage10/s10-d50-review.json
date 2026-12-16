@@ -1,0 +1,184 @@
+{
+  "id": "s10-d50-review",
+  "stage": 10,
+  "day": 50,
+  "kind": "review",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Year-End Review: Director of Delivery",
+  "title_vi": "Đánh giá cuối năm: Giám đốc Triển khai",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [
+    "s10-d50-minutes",
+    "s10-d50-printer"
+  ],
+  "vocab": [
+    "next-chapter",
+    "leave-a-legacy",
+    "standing-ovation"
+  ],
+  "xp": 70,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "The HR corner. Jin is adjusting his hair in front of his mirror, Clarity. Bank sits with a box of egg tarts and, for some reason, Gerald II in a pot on his lap. Copter sits beside him with four binders and one page. Jin turns around. \"Welcome to your year-end review! 🌟 Clarity and I have prepared. First, the classic: looking back on the whole year, what are you proudest of?\"",
+      "npcLine_vi": "Góc HR. Anh Jin đang chỉnh tóc trước chiếc gương Clarity của mình. Anh Bank ngồi với một hộp bánh tart trứng và, chẳng hiểu vì sao, chậu Gerald Đệ Nhị đặt trên đùi. Copter ngồi cạnh với bốn tập hồ sơ và một trang giấy. Anh Jin quay lại. \"Chào mừng em tới buổi đánh giá cuối năm! 🌟 Anh và Clarity đã chuẩn bị kỹ. Đầu tiên, câu kinh điển: nhìn lại cả năm, em tự hào nhất điều gì?\"",
+      "guide_vi": "Buổi đánh giá cuối cùng: trả lời bằng kết quả cụ thể, rồi tới điều thể hiện sự trưởng thành của bạn như một người lãnh đạo.",
+      "choices": [
+        {
+          "text": "Lotus live, Nova delivered, and a pause I'd make again. But mostly that the team trusts me with bad news. I didn't have that on day one.",
+          "text_vi": "Lotus ra mắt, Nova bàn giao, và một lần tạm dừng mà em vẫn sẽ chọn lại. Nhưng nhất là việc team tin tưởng chia sẻ tin xấu với em. Ngày đầu tiên em chưa có điều đó.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Kết quả cụ thể, rồi tới điều khó đo nhất mà quan trọng nhất: niềm tin của team.",
+          "next": "hard"
+        },
+        {
+          "text": "Yesterday's outage. Nobody was blamed, the clients heard from us first, and Jungkook went home without feeling guilty. That's the job.",
+          "text_vi": "Vụ sập hôm qua. Không ai bị đổ lỗi, khách hàng nghe tin từ bên mình trước, và Jungkook về nhà mà không thấy có lỗi. Đó chính là công việc này.",
+          "score": 22,
+          "explain_vi": "Một khoảnh khắc cụ thể, kể bằng chi tiết thật, cho thấy rõ giá trị của bạn.",
+          "next": "hard"
+        },
+        {
+          "text": "That I went from intern to Director in fifty days. That's a record, I think, and it shows I'm the fastest learner this company has ever hired.",
+          "text_vi": "Rằng em đi từ thực tập sinh lên Giám đốc trong năm mươi ngày. Em nghĩ đó là kỷ lục, và nó cho thấy em là người học nhanh nhất công ty từng tuyển.",
+          "score": 8,
+          "explain_vi": "Tốc độ không phải là thành tựu. Buổi đánh giá cần biết bạn đã tạo ra điều gì.",
+          "react": "A record, yes. Bank asked about pride, not speed. Clarity is frowning, and she never frowns.",
+          "react_vi": "Kỷ lục thật. Nhưng anh Bank hỏi về niềm tự hào, không phải tốc độ. Clarity đang nhíu mày kìa, mà cô ấy chưa bao giờ nhíu mày.",
+          "better": "Lotus live, Nova delivered, and a pause I'd make again. Mostly, that the team trusts me with bad news.",
+          "better_vi": "Lotus ra mắt, Nova bàn giao, và một lần tạm dừng em vẫn sẽ chọn lại. Nhất là việc team tin tưởng chia sẻ tin xấu với em.",
+          "next": "hard"
+        },
+        {
+          "text": "My skincare routine. Inspired by you, Jin.",
+          "text_vi": "Quy trình chăm sóc da của em. Lấy cảm hứng từ anh đấy, anh Jin.",
+          "score": 2,
+          "explain_vi": "Nịnh Jin luôn có tác dụng. Nhưng không phải trong biểu mẫu đánh giá. 💅",
+          "react": "Flattery! It's working. Sadly, it's not on the review form.",
+          "react_vi": "Nịnh khéo đấy! Có tác dụng. Tiếc là nó không có trong biểu mẫu đánh giá.",
+          "better": "Lotus live, Nova delivered, and a team that trusts me with bad news.",
+          "better_vi": "Lotus ra mắt, Nova bàn giao, và một team tin tưởng chia sẻ tin xấu với em.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "hard",
+      "npcLine": "Jin turns a page. \"Lovely. Bank's question, written on a napkin: 'Hardest call this year?' He underlined 'hardest'. Twice.\"",
+      "npcLine_vi": "Anh Jin lật trang. \"Tuyệt. Câu hỏi của anh Bank, viết trên khăn ăn: 'Quyết định khó nhất năm nay?' Anh ấy gạch chân chữ 'khó nhất'. Hai lần.\"",
+      "choices": [
+        {
+          "text": "Pausing Lotus phase 2. Jimin's designs went into a drawer, and I had to tell him myself. It was right, but it wasn't painless.",
+          "text_vi": "Tạm dừng Lotus giai đoạn 2. Bản thiết kế của Jimin phải cất vào ngăn kéo, và em phải tự mình nói với cậu ấy. Đó là quyết định đúng, nhưng không hề dễ chịu.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Thành thật về cái giá con người của một quyết định đúng. Đó là sự trưởng thành.",
+          "next": "growth"
+        },
+        {
+          "text": "Saying no to Bank in the steering committee. The watermelon report. I was terrified, but trust was worth more than a green slide.",
+          "text_vi": "Nói không với anh Bank trong buổi họp ban chỉ đạo. Vụ báo cáo \"dưa hấu\" (ngoài xanh trong đỏ). Lúc đó em sợ lắm, nhưng niềm tin đáng giá hơn một slide màu xanh.",
+          "score": 22,
+          "explain_vi": "Một lựa chọn can đảm, nói thẳng trước mặt chính người trong câu chuyện.",
+          "next": "growth"
+        },
+        {
+          "text": "Honestly, none of them were that hard. I trust my gut and move on quickly, and I try not to overthink decisions once they've been made.",
+          "text_vi": "Nói thật thì chẳng quyết định nào khó lắm. Em tin vào trực giác, quyết nhanh rồi đi tiếp, và cố không nghĩ ngợi nhiều sau khi đã quyết.",
+          "score": 8,
+          "explain_vi": "Một năm có tạm dừng dự án và sự cố diện rộng mà không có quyết định khó nào? Không ai tin, kể cả bạn.",
+          "react": "None were hard? Copter has a binder that disagrees. Page 340.",
+          "react_vi": "Không có cái nào khó à? Copter có một tập hồ sơ không đồng ý đâu. Trang 340.",
+          "better": "Pausing Lotus phase 2. I had to tell Jimin myself. It was right, but it wasn't painless.",
+          "better_vi": "Tạm dừng Lotus giai đoạn 2. Em phải tự mình nói với Jimin. Đúng, nhưng không hề dễ chịu.",
+          "next": "growth"
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "npcLine": "Jin glances at Bank. Bank says one word: \"Growth.\" Jin translates: \"He means: what would you still like to get better at? Yes, even directors have a growth area. I'm still working on mine. It's humility. It's going very slowly.\"",
+      "npcLine_vi": "Anh Jin liếc sang anh Bank. Anh Bank nói đúng một chữ: \"Phát triển.\" Anh Jin dịch lại: \"Ý anh ấy là: em còn muốn giỏi hơn ở điều gì? Đúng vậy, giám đốc cũng có điểm cần phát triển. Anh vẫn đang luyện điểm của anh. Đó là sự khiêm tốn. Tiến triển rất chậm.\"",
+      "guide_vi": "Leave a legacy = để lại di sản, điều có giá trị lâu dài sau khi mình rời đi. Growth area = điểm cần phát triển.",
+      "choices": [
+        {
+          "text": "Letting go. I still jump into details when I should trust the team. Next year, I want to leave a legacy of PMs who don't need me.",
+          "text_vi": "Biết buông. Em vẫn hay lao vào chi tiết trong khi nên tin team. Năm tới, em muốn để lại một thế hệ quản lý dự án không cần tới em nữa.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Điểm yếu thật, có ví dụ, và một mục tiêu đầy tầm nhìn cho người lãnh đạo.",
+          "next": "coffee"
+        },
+        {
+          "text": "Long-term strategy. I'm good in a crisis, but I want to spend more time on where delivery should be in three years, not three days.",
+          "text_vi": "Chiến lược dài hạn. Em xử lý khủng hoảng tốt, nhưng em muốn dành nhiều thời gian hơn cho việc mảng triển khai sẽ ở đâu sau ba năm, chứ không phải ba ngày.",
+          "score": 22,
+          "explain_vi": "Tự nhận thức rõ và hướng tới đúng tầm của một Giám đốc.",
+          "next": "coffee"
+        },
+        {
+          "text": "I can't really think of anything. I've covered most areas by now, and I think the team would say I'm already quite well-rounded, to be honest.",
+          "text_vi": "Em thật sự chưa nghĩ ra điều gì. Giờ em đã bao quát gần hết các mảng, và nói thật, em nghĩ team sẽ bảo em khá toàn diện rồi.",
+          "score": 8,
+          "explain_vi": "Người lãnh đạo không thấy điểm cần phát triển là người đáng lo nhất.",
+          "react": "Nothing? Even Clarity has a growth area. She's slightly dusty.",
+          "react_vi": "Không có gì à? Đến Clarity còn có điểm cần phát triển. Cô ấy hơi bám bụi.",
+          "better": "Letting go. I still jump into details when I should trust the team.",
+          "better_vi": "Biết buông. Em vẫn hay lao vào chi tiết trong khi nên tin team.",
+          "next": "coffee"
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "npcLine": "Bank leans forward. For the first time this year, he speaks first. \"One question. Coffee or tea?\" A pause. \"Choose carefully.\" Copter, very quietly: \"He asked you this on day one.\"",
+      "npcLine_vi": "Anh Bank nghiêng người về phía trước. Lần đầu tiên trong năm, anh ấy là người lên tiếng trước. \"Một câu hỏi. Cà phê hay trà?\" Ngừng một chút. \"Chọn cẩn thận.\" Copter nói thật khẽ: \"Anh ấy đã hỏi bạn câu này vào ngày đầu tiên.\"",
+      "choices": [
+        {
+          "text": "Coffee, please. And I'm still not worried about the 'carefully' part. Well, only a little.",
+          "text_vi": "Cà phê ạ. Và em vẫn không lo về chữ 'cẩn thận' đâu. À, chỉ một chút thôi.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Trả lời đúng như ngày đầu, nhưng với sự tự tin của năm mươi ngày sau. Anh Bank sẽ nhận ra.",
+          "next": "end"
+        },
+        {
+          "text": "Tea, this time. It's been fifty days of coffee. I think I've earned a change.",
+          "text_vi": "Lần này là trà ạ. Năm mươi ngày cà phê rồi. Em nghĩ mình xứng đáng được đổi món.",
+          "score": 22,
+          "explain_vi": "Một câu trả lời nhẹ nhàng, có chút trưởng thành và tinh nghịch.",
+          "next": "end"
+        },
+        {
+          "text": "Is this a trick question? Is there a right answer? Is my rating linked to the drink? I can do either, honestly, whatever you'd prefer, Bank.",
+          "text_vi": "Đây là câu hỏi mẹo ạ? Có đáp án đúng không? Xếp loại của em có phụ thuộc vào đồ uống không? Nói thật em uống gì cũng được, tùy anh thích ạ.",
+          "score": 8,
+          "explain_vi": "Năm mươi ngày rồi mà vẫn hoảng trước câu hỏi của anh Bank. Anh ấy sẽ rất vui.",
+          "react": "There's no wrong answer. I just like to watch people panic. Still works.",
+          "react_vi": "Không có đáp án sai. Anh chỉ thích nhìn người ta hoảng thôi. Vẫn hiệu quả.",
+          "better": "Coffee, please. And I'm still not worried about the 'carefully' part.",
+          "better_vi": "Cà phê ạ. Và em vẫn không lo về chữ 'cẩn thận' đâu.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Bank almost smiles. \"There's no wrong answer. There never was.\" He stands. \"Year-end rating: exceeds. Next year is the next chapter. We write it together.\" Then he starts clapping. Copter stands. Jin stands. Through the door, the whole team stands: RM, J-Hope, Suga (awake), V, Jungkook, Jimin, Hana, Linh, Daniel, Tomás. A standing ovation. Jin cries into the big box of tissues. \"Clarity, are you seeing this?\" Copter writes the last line in binder four: \"Day 50. Standing ovation. Minuted.\"",
+      "npcLine_vi": "Anh Bank gần như mỉm cười. \"Không có đáp án sai. Chưa bao giờ có.\" Anh ấy đứng dậy. \"Xếp loại cuối năm: vượt kỳ vọng. Năm tới là một chương mới. Chúng ta cùng viết.\" Rồi anh ấy bắt đầu vỗ tay. Copter đứng lên. Anh Jin đứng lên. Ngoài cửa, cả team cùng đứng: RM, J-Hope, Suga (đang thức), V, Jungkook, Jimin, Hana, Linh, Daniel, Tomás. Một tràng vỗ tay đứng. Anh Jin khóc vào hộp khăn giấy to. \"Clarity, em có thấy không?\" Copter viết dòng cuối cùng vào tập hồ sơ thứ tư: \"Ngày 50. Vỗ tay đứng. Đã ghi biên bản.\"",
+      "end": true
+    }
+  ]
+}

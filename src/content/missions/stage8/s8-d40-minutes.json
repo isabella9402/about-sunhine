@@ -1,0 +1,99 @@
+{
+  "id": "s8-d40-minutes",
+  "stage": 8,
+  "day": 40,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "title": "Approve Copter's minutes",
+  "title_vi": "Duyệt biên bản của Copter",
+  "npc": "copter",
+  "location": "ceo_office",
+  "vocab": [
+    "verbatim",
+    "for-the-record",
+    "action-item"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nI attended the Nova call silently, as P'Bank asked. I have prepared the minutes, verbatim. All 20 minutes. Including the forklift. The forklift beeped 31 times.\nThe word 'unacceptable' is in bold, because Priya said it in bold. May I send this to Priya and P'Bank?\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nTôi đã dự cuộc gọi với Nova trong im lặng, như P'Bank yêu cầu. Tôi đã soạn biên bản, nguyên văn. Đủ 20 phút. Kể cả chiếc xe nâng. Chiếc xe nâng kêu bíp 31 lần.\nChữ 'không thể chấp nhận' được in đậm, vì Priya đã nói nó một cách in đậm. Tôi gửi cho Priya và P'Bank được không?\nTrân trọng,\nCopter",
+      "guide_vi": "Verbatim = nguyên văn từng chữ. Biên bản họp gửi khách nên tóm tắt quyết định và việc cần làm (action item), không ghi lại từng câu.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nThank you, that's thorough. For Priya, let's send a summary instead of a verbatim record: decisions, the new date, and action items with owners. Forklift optional.\nBest regards",
+          "text_vi": "Chào anh Copter,\nCảm ơn anh, rất kỹ lưỡng. Với chị Priya, mình gửi bản tóm tắt thay vì biên bản nguyên văn nhé: các quyết định, ngày mới, và các việc cần làm kèm người phụ trách. Xe nâng thì tùy anh.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Cảm ơn công sức của Copter, rồi chỉ rõ biên bản cho khách cần gì.",
+          "next": "record"
+        },
+        {
+          "text": "Hi Copter,\nAmazing detail! Could we keep the full version internally, and send Priya just one page: what we agreed, who does what, and by when?\nBest regards",
+          "text_vi": "Chào anh Copter,\nChi tiết tuyệt vời! Mình giữ bản đầy đủ trong nội bộ, và chỉ gửi chị Priya một trang: đã thống nhất gì, ai làm gì, và hạn khi nào, được không ạ?\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Giữ bản đầy đủ cho nội bộ, gửi khách bản gọn. Tốt.",
+          "next": "record"
+        },
+        {
+          "text": "Hi Copter,\nPerfect, send it as it is. Priya will appreciate the honesty, and the forklift adds atmosphere.\nBest regards",
+          "text_vi": "Chào anh Copter,\nHoàn hảo, cứ gửi nguyên như vậy. Chị Priya sẽ trân trọng sự thành thật, mà chiếc xe nâng còn tạo thêm không khí.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Gửi khách nguyên văn hai mươi phút, kèm ba mươi mốt tiếng còi xe nâng. Priya sẽ không đọc tới phần kế hoạch.",
+          "react": "Very well. Thirty-one beeps, transcribed. Priya will need forty minutes to read twenty minutes.",
+          "react_vi": "Được thôi. Ba mươi mốt tiếng bíp, đã chép lại. Priya sẽ cần bốn mươi phút để đọc hai mươi phút.",
+          "better": "Hi Copter,\nLet's send a summary: decisions, the new date, and action items with owners.\nBest regards",
+          "better_vi": "Chào anh Copter,\nMình gửi bản tóm tắt nhé: các quyết định, ngày mới, và việc cần làm kèm người phụ trách.\nTrân trọng",
+          "next": "record"
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "npcLine": "Hi,\nUnderstood. One problem. In the summary I was going to write 'The vendor delay caused the slip.' But that is only half true. You also said 'our escalation was too quiet'. I cannot leave out half of the truth. It makes my pen feel strange.\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐã hiểu. Có một vấn đề. Trong bản tóm tắt, tôi định viết 'Nhà cung cấp chậm trễ đã gây ra việc trễ hạn.' Nhưng điều đó chỉ đúng một nửa. Bạn còn nói 'cách chúng tôi báo lên quá lặng lẽ'. Tôi không thể bỏ đi một nửa sự thật. Nó làm cây bút của tôi thấy kỳ lạ.\nCopter",
+      "guide_vi": "For the record = để ghi nhận chính thức. Biên bản phải trung thực và cân bằng, kể cả phần trách nhiệm của bạn.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nYou're right, please keep both. For the record: the vendor environment was late, and our escalation was too quiet. Honest minutes help us more than flattering ones.\nBest regards",
+          "text_vi": "Chào anh Copter,\nAnh nói đúng, giữ cả hai nhé. Để ghi nhận chính thức: môi trường của nhà cung cấp tới trễ, và cách chúng ta báo lên quá lặng lẽ. Biên bản trung thực giúp mình nhiều hơn biên bản tô vẽ.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Giữ trọn sự thật, và giải thích vì sao điều đó có lợi cho chính mình.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nGood catch. Write both causes, neutrally, one sentence each. Priya heard me say it on the call anyway, so the minutes should match what I said.\nBest regards",
+          "text_vi": "Chào anh Copter,\nAnh tinh ý thật. Ghi cả hai nguyên nhân, trung lập, mỗi cái một câu. Đằng nào chị Priya cũng đã nghe em nói trên cuộc gọi, nên biên bản phải khớp với lời em nói.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Trung lập và nhất quán giữa lời nói và văn bản. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nJust leave our part out. Priya already knows, so there's no need to put it in writing.\nBest regards",
+          "text_vi": "Chào anh Copter,\nCứ bỏ phần của mình đi. Chị Priya biết rồi, nên không cần ghi ra giấy.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Nhờ Copter bỏ bớt sự thật. Copter không làm được. Và biên bản khác lời nói trên cuộc gọi sẽ làm mất lòng tin vừa lấy lại.",
+          "react": "I cannot. My pen has stopped working. I believe it is protesting.",
+          "react_vi": "Tôi không thể. Cây bút của tôi ngừng chạy rồi. Tôi tin là nó đang phản đối.",
+          "better": "Hi Copter,\nPlease keep both causes. For the record, honest minutes help us more.\nBest regards",
+          "better_vi": "Chào anh Copter,\nAnh giữ cả hai nguyên nhân nhé. Để ghi nhận chính thức, biên bản trung thực giúp mình nhiều hơn.\nTrân trọng",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nSent. One page. Both causes. Five action items, all with owners and dates. The forklift has been removed. I kept one beep in my private archive.\nPriya replied: 'Thank you, this is the clearest summary I have had from a vendor.' P'Bank forwarded it to me with one word: 'Framed?' I have framed it. It is next to his stapler.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐã gửi. Một trang. Cả hai nguyên nhân. Năm việc cần làm, đều có người phụ trách và hạn. Chiếc xe nâng đã được xoá. Tôi giữ lại một tiếng bíp trong kho lưu trữ riêng.\nPriya trả lời: 'Cảm ơn, đây là bản tóm tắt rõ ràng nhất tôi từng nhận từ một nhà cung cấp.' P'Bank chuyển tiếp cho tôi kèm một chữ: 'Đóng khung?' Tôi đã đóng khung. Nó nằm cạnh cái dập ghim của anh ấy.\nTrân trọng,\nCopter",
+      "end": true
+    }
+  ]
+}

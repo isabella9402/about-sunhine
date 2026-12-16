@@ -1,0 +1,129 @@
+{
+  "id": "s8-d36-org-chart",
+  "stage": 8,
+  "day": 36,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Put Hana on the org chart",
+  "title_vi": "Đưa Hana lên sơ đồ tổ chức",
+  "npc": "jin",
+  "location": "hr",
+  "vocab": [
+    "org-chart",
+    "dotted-line",
+    "job-title"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Jin is updating a giant org chart on the wall. His own photo is noticeably larger than everyone else's. \"Lovely, you're here! 🌟 Hana's new job title is 'Project Coordinator'. Where does she go on the org chart? Under me, under you, or... somewhere with better lighting?\"",
+      "npcLine_vi": "Jin đang cập nhật một sơ đồ tổ chức khổng lồ trên tường. Ảnh của chính anh ấy to hơn hẳn ảnh mọi người. \"Tuyệt, em tới rồi! 🌟 Chức danh mới của Hana là 'Điều phối dự án'. Em ấy nằm ở đâu trên sơ đồ tổ chức? Dưới anh, dưới em, hay... chỗ nào có ánh sáng đẹp hơn?\"",
+      "guide_vi": "Org chart = sơ đồ tổ chức. Job title = chức danh. Hana vẫn thuộc HR về hành chính nhưng làm việc hằng ngày cho bạn: đó là quan hệ báo cáo \"nét đứt\" (dotted line).",
+      "choices": [
+        {
+          "text": "She stays under you for HR, with a dotted line to me for project work. Her day-to-day is clear, and you still own her growth.",
+          "text_vi": "Em ấy vẫn nằm dưới anh về mặt nhân sự, có một đường nét đứt (dotted line) nối tới em cho công việc dự án. Việc hằng ngày của em ấy rõ ràng, còn anh vẫn lo chuyện phát triển của em ấy.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đúng mô hình báo cáo hai tuyến ngoài đời thật: tuyến chính lo hành chính và phát triển, tuyến nét đứt lo công việc hằng ngày.",
+          "next": "dotted"
+        },
+        {
+          "text": "Good question. Who approves her leave and her review? That's her solid line. I just need her for the projects, so a dotted line to me works.",
+          "text_vi": "Câu hỏi hay. Ai duyệt nghỉ phép và đánh giá của em ấy? Đó là tuyến báo cáo chính. Em chỉ cần em ấy cho dự án, nên một đường nét đứt tới em là được.",
+          "score": 22,
+          "explain_vi": "Lập luận rất rõ: tách quyền hành chính và quyền giao việc. Tốt.",
+          "next": "dotted"
+        },
+        {
+          "text": "Put her under me. Fully. I'm a Senior PM now, so it makes sense that she reports to me directly. HR can just keep a copy of the paperwork.",
+          "text_vi": "Cho em ấy nằm dưới em. Hoàn toàn. Giờ em là Senior PM, nên em ấy báo cáo trực tiếp cho em là hợp lý. HR giữ một bản giấy tờ là được.",
+          "score": 8,
+          "explain_vi": "Lên chức chưa được một tuần đã đòi kéo người về dưới mình, và coi HR như chỗ lưu giấy tờ. Jin sẽ nhớ.",
+          "better": "She stays under you for HR, with a dotted line to me for project work.",
+          "better_vi": "Em ấy vẫn nằm dưới anh về nhân sự, với một đường nét đứt tới em cho công việc dự án.",
+          "react": "Fully under you? Then who approves her leave? You? You can't even approve your own lunch.",
+          "react_vi": "Hoàn toàn dưới em? Vậy ai duyệt nghỉ phép cho em ấy? Em à? Em còn chưa tự duyệt được giờ ăn trưa của mình.",
+          "next": "dotted"
+        }
+      ]
+    },
+    {
+      "id": "dotted",
+      "npcLine": "Jin draws a dotted line with great care. \"A dotted line. How elegant. Very fashion.\" He steps back to admire it. \"Now, Hana asked me what a dotted line means in practice. I said 'vibes'. Was that wrong?\"",
+      "npcLine_vi": "Jin cẩn thận vẽ một đường nét đứt. \"Một đường nét đứt. Thanh lịch làm sao. Rất thời trang.\" Anh ấy lùi lại ngắm nghía. \"Giờ thì Hana hỏi anh đường nét đứt trên thực tế nghĩa là gì. Anh bảo là 'cảm nhận'. Vậy có sai không?\"",
+      "guide_vi": "Giải thích ngắn quan hệ nét đứt bằng ba câu hỏi: ai giao việc hằng ngày, ai duyệt nghỉ phép, ai đánh giá năng lực.",
+      "choices": [
+        {
+          "text": "Slightly! In practice: I set her project priorities day to day, you handle her leave and reviews, and we both give her feedback. Could we tell her together?",
+          "text_vi": "Hơi sai ạ! Trên thực tế: em sắp xếp ưu tiên dự án hằng ngày cho em ấy, anh lo nghỉ phép và đánh giá, còn cả hai mình đều góp feedback. Mình cùng nói với em ấy được không anh?",
+          "score": 25,
+          "explain_vi": "Giải thích rõ ba phần việc, và đề nghị cùng nói với Hana để em ấy không phải đoán.",
+          "next": "photo"
+        },
+        {
+          "text": "Not wrong, just incomplete. Could we write three lines for her: who gives her tasks, who approves her leave, who does her review? Then the vibes have rules.",
+          "text_vi": "Không sai, chỉ chưa đủ thôi ạ. Mình viết cho em ấy ba dòng nhé: ai giao việc, ai duyệt nghỉ phép, ai đánh giá? Vậy là 'cảm nhận' cũng có luật.",
+          "score": 22,
+          "explain_vi": "Thực tế và vui. Viết ra giấy giúp người mới yên tâm hơn nhiều.",
+          "next": "photo"
+        },
+        {
+          "text": "Vibes is fine. She's smart, she'll work it out. Nobody really understands dotted lines anyway, including most managers I know.",
+          "text_vi": "'Cảm nhận' là ổn rồi anh. Em ấy thông minh, tự hiểu được. Đằng nào cũng chẳng ai thật sự hiểu đường nét đứt, kể cả phần lớn quản lý em biết.",
+          "score": 8,
+          "explain_vi": "Người mới cần biết ai giao việc cho mình. \"Tự hiểu\" thường có nghĩa là \"tự đoán, rồi đoán sai\".",
+          "better": "In practice: I set her project priorities, you handle her leave and reviews.",
+          "better_vi": "Trên thực tế: em sắp xếp ưu tiên dự án cho em ấy, anh lo nghỉ phép và đánh giá.",
+          "react": "Hana has written 'vibes' in her notebook. Underlined. Twice.",
+          "react_vi": "Hana đã ghi chữ 'cảm nhận' vào sổ rồi. Gạch chân. Hai lần.",
+          "next": "photo"
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "npcLine": "Jin taps your empty frame. \"Last thing! Your photo for the 'Senior Project Manager' box. We still have your intern photo from day one. You were wearing a hoodie and holding a banh mi.\" He pauses. \"Or I could take a new one. I have a ring light. And opinions.\"",
+      "npcLine_vi": "Jin gõ nhẹ vào khung ảnh trống của bạn. \"Việc cuối! Ảnh của em cho ô 'Senior Project Manager'. Mình vẫn còn ảnh thực tập sinh của em từ ngày đầu tiên. Em mặc áo hoodie và cầm ổ bánh mì.\" Anh ấy ngừng lại. \"Hoặc anh chụp cho em tấm mới. Anh có đèn vòng. Và có quan điểm.\"",
+      "guide_vi": "Tình huống vui, nhưng cũng là chuyện hình ảnh chuyên nghiệp. Nhận lời khéo, và đừng làm Jin buồn.",
+      "choices": [
+        {
+          "text": "A new one, please! Your ring light, your opinions. But could we keep the banh mi photo somewhere? It reminds me where I started.",
+          "text_vi": "Chụp tấm mới đi anh! Đèn vòng của anh, quan điểm của anh. Nhưng mình giữ tấm ảnh bánh mì ở đâu đó được không? Nó nhắc em nhớ mình bắt đầu từ đâu.",
+          "score": 25,
+          "explain_vi": "Nhận lời vui vẻ, khen đúng chỗ Jin thích, và giữ lại một kỷ niệm. Rất ấm áp.",
+          "next": "end"
+        },
+        {
+          "text": "Let's do a new photo, but a quick one, five minutes. I have the Nova kick-off to prepare. Just tell me which side is my good side.",
+          "text_vi": "Chụp tấm mới nhé anh, nhưng nhanh thôi, năm phút. Em còn phải chuẩn bị buổi khởi động Nova. Anh chỉ cần bảo em góc nào là góc đẹp.",
+          "score": 22,
+          "explain_vi": "Nhận lời và đặt giới hạn thời gian rõ ràng. Jin sẽ hơi tiếc vì chỉ có năm phút, nhưng chấp nhận.",
+          "next": "end"
+        },
+        {
+          "text": "Keep the intern photo. Nobody looks at the org chart anyway, and I'd rather not waste time on photos when I have two projects to run.",
+          "text_vi": "Cứ để ảnh thực tập sinh đi anh. Đằng nào cũng chẳng ai nhìn sơ đồ tổ chức, và em không muốn phí thời gian chụp ảnh khi đang chạy hai dự án.",
+          "score": 8,
+          "explain_vi": "Bạn vừa bảo người làm sơ đồ tổ chức rằng không ai nhìn nó. Ngay trước mặt sơ đồ.",
+          "better": "A new one, please! But could we keep the banh mi photo somewhere?",
+          "better_vi": "Chụp tấm mới đi anh! Nhưng mình giữ tấm ảnh bánh mì ở đâu đó được không?",
+          "react": "Nobody looks at the org chart? I look at it. Daily. Mostly at my own photo.",
+          "react_vi": "Không ai nhìn sơ đồ tổ chức? Anh nhìn đấy. Hằng ngày. Chủ yếu là nhìn ảnh của anh.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Jin takes eleven photos and approves one. \"Gorgeous. Senior energy.\" The new photo goes up, with a dotted line to Hana. In the corner of the chart, Jin adds a tiny banh mi sticker. \"For history,\" he says. His own photo is still the biggest. \"Also for history.\"",
+      "npcLine_vi": "Jin chụp mười một tấm và duyệt đúng một tấm. \"Tuyệt đẹp. Đậm chất senior.\" Tấm ảnh mới được treo lên, có đường nét đứt nối tới Hana. Ở góc sơ đồ, Jin dán thêm một miếng dán hình bánh mì bé xíu. \"Để lưu lại lịch sử,\" anh ấy nói. Ảnh của anh ấy vẫn to nhất. \"Cũng để lưu lại lịch sử.\"",
+      "end": true
+    }
+  ]
+}

@@ -27,6 +27,7 @@
       "choices": [
         {
           "text": "Nice catch. Before we decide: how severe is it? Is it a regression, and how many reports are longer than ten pages?",
+          "text_vi": "Bắt bug hay đấy. Trước khi quyết: mức độ nghiêm trọng thế nào? Đây có phải lỗi hồi quy (regression) không, và bao nhiêu báo cáo dài hơn mười trang?",
           "score": 25,
           "rep": {
             "team": 2
@@ -36,26 +37,31 @@
         },
         {
           "text": "Let's look at severity first. Do users lose data, or just see it wrong? And is there a workaround?",
+          "text_vi": "Xem mức độ nghiêm trọng trước đã. Người dùng bị mất dữ liệu, hay chỉ thấy sai? Có cách xử lý tạm (workaround) không?",
           "score": 22,
           "explain_vi": "Phân biệt \"mất dữ liệu\" và \"hiển thị sai\": đúng cách đánh giá mức độ nghiêm trọng.",
           "next": "severity"
         },
         {
           "text": "It's only one row. Ship it. The release is today, and I'm sure the clients won't care about one row. We can fix it next week.",
+          "text_vi": "Chỉ một dòng thôi. Cứ phát hành. Hôm nay là ngày release, mình chắc khách hàng không để ý một dòng đâu. Tuần sau sửa.",
           "score": 8,
           "explain_vi": "Một dòng nào? Hãy hỏi trước khi quyết.",
           "react": "One row! My favourite kind of bug. Small, quiet and very expensive.",
           "react_vi": "Một dòng thôi! Loại bug mình thích nhất. Nhỏ, im lặng và rất đắt.",
           "better": "Before we decide: how severe is it? Is it a regression, and how many reports are affected?",
+          "better_vi": "Trước khi quyết: mức độ nghiêm trọng thế nào? Có phải lỗi hồi quy không, và bao nhiêu báo cáo bị ảnh hưởng?",
           "next": "total"
         },
         {
           "text": "Can you un-find it until tomorrow? We have a release at 4, and I don't want any bad news today.",
+          "text_vi": "Bạn \"quên\" là đã tìm ra nó đến mai được không? 4 giờ là release rồi, hôm nay mình không muốn nghe tin xấu.",
           "score": 2,
           "explain_vi": "Tomás không \"bỏ tìm thấy\" bug bao giờ. Đó là nghề của anh ấy. Bằng cả tấm lòng.",
           "react": "Un-find it? I can't forget Kevin, and I can't forget this one.",
           "react_vi": "Bỏ tìm thấy à? Mình còn không quên được Kevin, huống gì con này.",
           "better": "Nice catch. How severe is it, and how many reports are affected?",
+          "better_vi": "Bắt bug hay đấy. Mức độ nghiêm trọng thế nào, và bao nhiêu báo cáo bị ảnh hưởng?",
           "retry": true
         }
       ]
@@ -67,17 +73,20 @@
       "choices": [
         {
           "text": "Ah, that changes things. How many reports are longer than ten pages?",
+          "text_vi": "À, vậy là khác rồi. Có bao nhiêu báo cáo dài hơn mười trang?",
           "score": 22,
           "explain_vi": "Nhận ra mình vội và quay lại phân tích. Biết đổi ý là tốt.",
           "next": "twist"
         },
         {
           "text": "Users can add it up themselves. Calculators exist. Let's call it gamification!",
+          "text_vi": "Người dùng tự cộng được mà. Máy tính bỏ túi có đầy. Gọi đây là \"game hóa\" đi!",
           "score": 2,
           "explain_vi": "Bắt kế toán tự cộng mười hai trang số rồi gọi là \"game hóa\"? Thiếu dòng tổng là thiếu con số quan trọng nhất. Họ sẽ không dùng app nữa.",
           "react": "Twelve pages of mental maths? The accountants will gamify our contract away.",
           "react_vi": "Mười hai trang tính nhẩm? Kế toán sẽ \"game hóa\" luôn cái hợp đồng.",
           "better": "Ah, that changes things. How many reports are longer than ten pages?",
+          "better_vi": "À, vậy là khác rồi. Có bao nhiêu báo cáo dài hơn mười trang?",
           "retry": true
         }
       ]
@@ -90,6 +99,7 @@
       "choices": [
         {
           "text": "Agreed, medium. Then it's a go, with a known issue in the release notes and a hotfix tomorrow.",
+          "text_vi": "Đồng ý, mức trung bình. Vậy là phát hành (go), ghi lỗi đã biết (known issue) vào ghi chú phát hành và sửa nóng vào ngày mai.",
           "score": 25,
           "rep": {
             "team": 1
@@ -99,6 +109,7 @@
         },
         {
           "text": "Medium sounds right. Do we know if any big client uses long reports? I'd like to be sure before we decide.",
+          "text_vi": "Mức trung bình nghe hợp lý. Mình có biết khách hàng lớn nào dùng báo cáo dài không? Mình muốn chắc chắn trước khi quyết.",
           "score": 22,
           "explain_vi": "Hỏi thêm một câu rất đúng: \"ít người\" nhưng là ai?",
           "next": "twist"
@@ -113,6 +124,7 @@
       "choices": [
         {
           "text": "Then it's high severity for our main client. Can we fix it before 4? If not, it's a judgment call for J-Hope and us.",
+          "text_vi": "Vậy là mức nghiêm trọng cao với khách hàng chính của mình. Mình sửa kịp trước 4 giờ được không? Nếu không, đây là quyết định cân nhắc (judgment call) của anh J-Hope và tụi mình.",
           "score": 25,
           "rep": {
             "team": 1,
@@ -123,6 +135,7 @@
         },
         {
           "text": "Could we release v3.0 but turn off PDF export for reports over ten pages, with the feature flag, until the hotfix?",
+          "text_vi": "Mình phát hành v3.0 nhưng dùng feature flag tắt xuất PDF cho báo cáo trên mười trang, cho đến khi có bản sửa nóng, được không?",
           "score": 22,
           "rep": {
             "team": 1
@@ -132,11 +145,13 @@
         },
         {
           "text": "Let's cancel the whole release. If one report is broken, I don't trust the other features either. We'll try again next month.",
+          "text_vi": "Hủy cả đợt phát hành đi. Một báo cáo hỏng thì mình cũng không tin mấy tính năng khác. Tháng sau thử lại.",
           "score": 10,
           "explain_vi": "Quá tay: các tính năng khác vẫn tốt. Hãy tìm cách sửa nhanh hoặc tắt riêng phần lỗi.",
           "react": "Cancel everything? I found one bug, not the end of the world. Calm down. Lovingly.",
           "react_vi": "Hủy hết á? Mình tìm ra một bug, không phải tận thế. Bình tĩnh nào. Một cách yêu thương.",
           "better": "Then it's high severity for our main client. Can we fix it before 4?",
+          "better_vi": "Vậy là mức nghiêm trọng cao với khách hàng chính của mình. Mình sửa kịp trước 4 giờ được không?",
           "next": "fix"
         }
       ]
@@ -149,6 +164,7 @@
       "choices": [
         {
           "text": "One character, with a test, reviewed by J-Hope: that's a fair exception. If the test fails, we use the feature flag and hotfix tomorrow.",
+          "text_vi": "Một ký tự, có test, anh J-Hope review: đó là ngoại lệ hợp lý. Nếu test hỏng, mình dùng feature flag và sửa nóng vào ngày mai.",
           "score": 25,
           "rep": {
             "team": 2
@@ -158,11 +174,13 @@
         },
         {
           "text": "Let's fix it fast and skip the test. It's only one character, so what could go wrong? We can test it after the release.",
+          "text_vi": "Sửa nhanh và bỏ qua test đi. Chỉ một ký tự thôi, thì sai được gì? Phát hành xong test sau.",
           "score": 8,
           "explain_vi": "\"Chỉ một ký tự\" chính là thứ đã gây ra bug này. Luôn có test.",
           "react": "'What could go wrong?' Never say that to a tester. We take it as a challenge.",
           "react_vi": "'Có gì sai được chứ?' Đừng bao giờ nói câu đó với tester. Tụi mình coi đó là lời thách đấu.",
           "better": "One character, with a test, reviewed by J-Hope. If the test fails, we use the feature flag.",
+          "better_vi": "Một ký tự, có test, anh J-Hope review. Nếu test hỏng, mình dùng feature flag.",
           "next": "decision"
         }
       ]
@@ -174,17 +192,20 @@
       "choices": [
         {
           "text": "I'll write the fix and a test tonight. We hotfix tomorrow morning, before Mara's Friday meeting.",
+          "text_vi": "Tối nay mình sẽ viết bản sửa và một test. Sáng mai mình sửa nóng, trước buổi họp thứ Sáu của Mara.",
           "score": 22,
           "explain_vi": "Mốc thời gian rõ ràng, trước thời điểm khách cần.",
           "next": "decision"
         },
         {
           "text": "Next week, when Mercury is out of retrograde. Hotfixes and planets really don't mix.",
+          "text_vi": "Tuần sau, khi sao Thủy hết nghịch hành. Sửa nóng với các hành tinh thật sự không hợp nhau.",
           "score": 3,
           "explain_vi": "Đổ cho \"sao Thủy nghịch hành\" để hẹn tuần sau? Buổi họp của Mara là thứ Sáu. \"Tuần sau\" là quá muộn.",
           "react": "Mercury doesn't attend board meetings. Mr. Hung does. On Friday.",
           "react_vi": "Sao Thủy không dự họp hội đồng quản trị. Ông Hùng thì có. Vào thứ Sáu.",
           "better": "I'll write the fix and a test tonight. We hotfix tomorrow morning.",
+          "better_vi": "Tối nay mình sẽ viết bản sửa và một test. Sáng mai mình sửa nóng.",
           "retry": true
         }
       ]
@@ -197,6 +218,7 @@
       "choices": [
         {
           "text": "It's a go. Ship it! I'll watch the logs and the error rate for the first hour.",
+          "text_vi": "Phát hành (it's a go). Cho lên thôi! Mình sẽ theo dõi log và tỷ lệ lỗi trong giờ đầu tiên.",
           "score": 25,
           "rep": {
             "team": 2
@@ -206,11 +228,13 @@
         },
         {
           "text": "Um... can someone else press it? I'm still new, and I'm a bit scared.",
+          "text_vi": "Ừm... ai khác bấm được không? Mình vẫn còn mới, hơi sợ.",
           "score": 8,
           "explain_vi": "Cả team đã đồng ý. Đây là lúc tự tin nhận trách nhiệm.",
           "react": "I can press it. But I press things to break them. Your call.",
           "react_vi": "Mình bấm cũng được. Nhưng mình bấm là để làm hỏng đấy. Bạn chọn đi.",
           "better": "It's a go. Ship it! I'll watch the logs for the first hour.",
+          "better_vi": "Phát hành. Cho lên thôi! Mình sẽ theo dõi log trong giờ đầu tiên.",
           "next": "end"
         }
       ]

@@ -1,0 +1,149 @@
+{
+  "id": "s9-d43-tell-linh",
+  "stage": 9,
+  "day": 43,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Tell Linh what got cut",
+  "title_vi": "Báo cho Linh phần việc bị cắt",
+  "npc": "linh",
+  "location": "open_space",
+  "requires": [
+    "s9-d43-budget-cut"
+  ],
+  "vocab": [
+    "deprioritize",
+    "silver-lining",
+    "break-the-news"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Linh has her headphones on and a Figma file open: 'Design System v1: charts, animations, dark mode ✨'. She sees your face and slowly takes the headphones off. \"Oh no. That's your 'break the news' face. I know that face. I've made that face at clients.\"",
+      "npcLine_vi": "Linh đang đeo tai nghe, mở một file Figma: 'Hệ thống thiết kế v1: biểu đồ, hiệu ứng, chế độ tối ✨'. Thấy mặt bạn, cô ấy từ từ tháo tai nghe ra. \"Ôi không. Đó là khuôn mặt 'báo tin xấu' của bạn. Mình biết khuôn mặt đó. Mình từng làm khuôn mặt đó với khách hàng.\"",
+      "guide_vi": "Break the news = báo tin (thường là tin xấu). Nói thẳng điều gì bị cắt và vì sao, trước khi an ủi. Đừng vòng vo, đừng đổ lỗi cho sếp.",
+      "choices": [
+        {
+          "text": "It is, sorry. The program budget was cut by fifteen percent. The design system stays, but only the core: buttons, forms, colours. Charts, animations and dark mode are deprioritized.",
+          "text_vi": "Đúng vậy, xin lỗi bạn. Ngân sách chương trình bị cắt mười lăm phần trăm. Hệ thống thiết kế vẫn còn, nhưng chỉ phần lõi: nút bấm, biểu mẫu, màu sắc. Biểu đồ, hiệu ứng và chế độ tối bị hạ ưu tiên (deprioritized).",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nói thẳng, đủ thông tin: chuyện gì, còn gì, mất gì. Tôn trọng Linh bằng sự rõ ràng.",
+          "next": "why"
+        },
+        {
+          "text": "Yes, and I wanted you to hear it from me first, not from the rumour mill. The design system survives, but smaller. Can we sit down for ten minutes? I'll walk you through what's in, what's out, and why.",
+          "text_vi": "Ừ, và mình muốn bạn nghe từ mình trước, chứ không phải từ tin đồn. Hệ thống thiết kế vẫn sống, nhưng nhỏ lại. Mình ngồi xuống mười phút được không? Mình sẽ nói rõ cái gì còn, cái gì bỏ, và vì sao.",
+          "score": 22,
+          "explain_vi": "Ấm áp và chu đáo. Chỉ là Linh phải chờ thêm mới biết chính xác điều gì bị cắt.",
+          "next": "why"
+        },
+        {
+          "text": "Bank made me do it. I fought for you, but he wouldn't listen. Dark mode is gone.",
+          "text_vi": "Anh Bank bắt mình làm thế. Mình đã đấu tranh cho bạn, nhưng anh ấy không nghe. Chế độ tối mất rồi.",
+          "score": 8,
+          "explain_vi": "Không đúng sự thật: chính bạn đề xuất thu hệ thống thiết kế về phần lõi. Và biên bản của Copter ghi đầy đủ.",
+          "react": "Bank made you? Funny. Copter's minutes say you proposed it. And Copter can't lie.",
+          "react_vi": "Anh Bank bắt bạn á? Lạ nhỉ. Biên bản của Copter ghi là bạn đề xuất. Mà Copter thì không biết nói dối.",
+          "better": "The budget was cut by fifteen percent. The design system keeps its core; dark mode is deprioritized.",
+          "better_vi": "Ngân sách bị cắt mười lăm phần trăm. Hệ thống thiết kế giữ phần lõi; chế độ tối bị hạ ưu tiên.",
+          "next": "why"
+        },
+        {
+          "text": "Good news! You're going to have so much more free time now.",
+          "text_vi": "Tin vui nè! Từ giờ bạn sẽ có nhiều thời gian rảnh hơn hẳn.",
+          "score": 2,
+          "explain_vi": "Gói tin xấu trong giấy tin vui là cách nhanh nhất để mất lòng tin của đồng nghiệp. 🎁",
+          "react": "Free time. That's what you call my dark mode dying? Wow.",
+          "react_vi": "Thời gian rảnh. Bạn gọi chuyện chế độ tối của mình chết là thế à? Ghê thật.",
+          "better": "Sorry, it is bad news. The budget was cut, and the design system keeps only its core.",
+          "better_vi": "Xin lỗi, đúng là tin xấu. Ngân sách bị cắt, và hệ thống thiết kế chỉ giữ phần lõi.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "npcLine": "Linh: \"Dark mode. Users asked for dark mode in every survey. Forty-two percent of Lotus users open the app after 10 p.m.\" She stares at the screen. \"Why us? Why not cut something on Nova?\"",
+      "npcLine_vi": "Linh: \"Chế độ tối. Người dùng đòi chế độ tối trong mọi khảo sát. Bốn mươi hai phần trăm người dùng Lotus mở app sau mười giờ tối.\" Cô ấy nhìn chằm chằm vào màn hình. \"Sao lại là bọn mình? Sao không cắt thứ gì đó bên Nova?\"",
+      "guide_vi": "Deprioritize = hạ mức ưu tiên (chưa làm bây giờ), khác với huỷ hẳn. Giải thích tiêu chí cắt, và thừa nhận giá trị công việc của người kia.",
+      "choices": [
+        {
+          "text": "Nova did lose its reporting extras. The rest is contracted, so we can't drop it. Dark mode isn't cancelled, it's deprioritized, and your survey data is exactly what will bring it back.",
+          "text_vi": "Nova cũng mất phần báo cáo bổ sung rồi. Phần còn lại đã ghi trong hợp đồng, nên mình không bỏ được. Chế độ tối không bị huỷ, chỉ bị hạ ưu tiên, và chính dữ liệu khảo sát của bạn sẽ đưa nó quay lại.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả lời đúng câu 'sao không cắt Nova', phân biệt hạ ưu tiên với huỷ, và biến dữ liệu của Linh thành vũ khí.",
+          "next": "silver"
+        },
+        {
+          "text": "Nova lost its reporting extras too, so it's not only you. Your survey numbers are strong, though. Could we use them to put dark mode first in line for phase two, with your data in the business case?",
+          "text_vi": "Nova cũng mất phần báo cáo bổ sung, nên không chỉ có bạn đâu. Nhưng số liệu khảo sát của bạn rất thuyết phục. Mình dùng chúng để đưa chế độ tối lên đầu hàng chờ của giai đoạn hai được không, với dữ liệu của bạn trong bản đề xuất kinh doanh?",
+          "score": 22,
+          "explain_vi": "Công bằng và có hướng đi tiếp. Rất tốt.",
+          "next": "silver"
+        },
+        {
+          "text": "It's just how it is. Decisions are made above our level, and there's nothing either of us can do about it.",
+          "text_vi": "Chuyện là vậy thôi. Quyết định được đưa ra ở cấp cao hơn mình, và cả hai đứa mình đều chẳng làm gì được.",
+          "score": 8,
+          "explain_vi": "Bạn là Program Manager: quyết định này chính là ở cấp của bạn. Né tránh làm Linh mất lòng tin.",
+          "react": "'Above our level'? You're the Program Manager. The level is you.",
+          "react_vi": "'Cấp cao hơn mình' á? Bạn là Program Manager mà. Cái cấp đó chính là bạn.",
+          "better": "Nova's remaining work is contracted. Dark mode is deprioritized, not cancelled.",
+          "better_vi": "Phần việc còn lại của Nova đã ghi trong hợp đồng. Chế độ tối chỉ bị hạ ưu tiên, không bị huỷ.",
+          "next": "silver"
+        }
+      ]
+    },
+    {
+      "id": "silver",
+      "npcLine": "Linh exhales. \"Okay. Smaller. Fine.\" A pause. \"Is there any silver lining, or do I just eat chocolate now?\"",
+      "npcLine_vi": "Linh thở ra. \"Được rồi. Nhỏ lại. Thôi được.\" Ngừng một chút. \"Có điểm sáng nào không, hay giờ mình chỉ việc ăn sô-cô-la?\"",
+      "guide_vi": "Silver lining = điểm sáng trong chuyện không vui. Tìm một điểm sáng thật (không giả tạo) và đưa ra bước tiếp theo cụ thể.",
+      "choices": [
+        {
+          "text": "A real one: with a smaller scope, your core components ship in three weeks, not three months. Both apps use them by June, and dark mode has a data-backed case.",
+          "text_vi": "Có một điểm sáng thật: phạm vi nhỏ hơn thì các thành phần lõi của bạn ra mắt trong ba tuần, không phải ba tháng. Tới tháng Sáu cả hai app đều dùng, và chế độ tối có một lập luận dựa trên dữ liệu.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Một điểm sáng (silver lining) có thật và có con số, không phải lời an ủi suông.",
+          "next": "end"
+        },
+        {
+          "text": "Both. Chocolate first, then the silver lining: a smaller system means you can finish it properly, with documentation, which is what makes teams actually adopt it. I'll bring the good chocolate.",
+          "text_vi": "Cả hai. Sô-cô-la trước, rồi tới điểm sáng: hệ thống nhỏ hơn nghĩa là bạn có thể làm nó hoàn chỉnh, có tài liệu đầy đủ, và đó chính là thứ khiến các team thật sự dùng nó. Mình sẽ mang loại sô-cô-la ngon tới.",
+          "score": 22,
+          "explain_vi": "Đáp lại câu đùa của Linh, rồi đưa một điểm sáng thật. Ấm áp.",
+          "next": "end"
+        },
+        {
+          "text": "Chocolate. Definitely chocolate. There's no silver lining in a budget cut, let's be honest.",
+          "text_vi": "Sô-cô-la. Chắc chắn là sô-cô-la. Thành thật mà nói, cắt ngân sách thì chẳng có điểm sáng nào cả.",
+          "score": 8,
+          "explain_vi": "Thành thật, nhưng bỏ mặc Linh trong chuyện buồn. Một Program Manager cần chỉ ra hướng đi tiếp.",
+          "react": "Thanks. That's somehow worse than the budget cut.",
+          "react_vi": "Cảm ơn. Không hiểu sao nghe còn tệ hơn cả chuyện cắt ngân sách.",
+          "better": "A real silver lining: the core components ship in three weeks, and dark mode has a data-backed case.",
+          "better_vi": "Một điểm sáng thật: các thành phần lõi ra mắt trong ba tuần, và chế độ tối có lập luận dựa trên dữ liệu.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Linh drags the dark mode frame into a folder named 'Phase 2 (soon) (really)'. \"Okay. Core components, three weeks. But I'm keeping one animation. A tiny one. On the success toast. Non-negotiable.\" She looks at you. \"And thanks for telling me before the all-hands. That matters.\"",
+      "npcLine_vi": "Linh kéo khung thiết kế chế độ tối vào một thư mục tên 'Giai đoạn 2 (sắp tới) (thật đấy)'. \"Được rồi. Thành phần lõi, ba tuần. Nhưng mình giữ lại một hiệu ứng. Một cái tí xíu. Trên thông báo thành công. Không thương lượng.\" Cô ấy nhìn bạn. \"Và cảm ơn vì đã nói với mình trước buổi họp toàn công ty. Điều đó quan trọng lắm.\"",
+      "end": true
+    }
+  ]
+}

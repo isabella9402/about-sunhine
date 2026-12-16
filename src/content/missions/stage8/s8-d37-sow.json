@@ -1,0 +1,181 @@
+{
+  "id": "s8-d37-sow",
+  "stage": 8,
+  "day": 37,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Tighten the statement of work",
+  "title_vi": "Siết chặt bản mô tả công việc",
+  "npc": "jhope",
+  "location": "open_space",
+  "requires": [
+    "s8-d37-pricing"
+  ],
+  "vocab": [
+    "statement-of-work",
+    "exclusion",
+    "assumption",
+    "open-to-interpretation"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "🚨 ok I'm reading the Nova statement of work draft. section 3: 'Sunshine will integrate with all Nova systems.' ALL?! 😱 they have 14 systems! one of them is a fax machine! a FAX MACHINE, PM!",
+      "npcLine_vi": "🚨 ok anh đang đọc bản nháp mô tả công việc của Nova. mục 3: 'Sunshine sẽ tích hợp với tất cả các hệ thống của Nova.' TẤT CẢ?! 😱 họ có 14 hệ thống! một trong số đó là máy fax! MÁY FAX đó, PM!",
+      "guide_vi": "Statement of work (SOW) = bản mô tả công việc, nêu rõ làm gì, giao gì, khi nào. Những chữ như \"all\" (tất cả), \"any\" (bất kỳ), \"as needed\" (khi cần) mở toang phạm vi. Thay bằng danh sách cụ thể.",
+      "choices": [
+        {
+          "text": "good catch! 'all' has to go. let's name the exact systems instead: the warehouse server and the driver app, nothing else. could you list the 14 for me?",
+          "text_vi": "phát hiện hay đó anh! chữ 'tất cả' phải bỏ. mình ghi đích danh từng hệ thống thay vào: server kho và app tài xế, ngoài ra không có gì khác. anh liệt kê giúp em 14 hệ thống được không?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Xóa chữ nguy hiểm, thay bằng danh sách đích danh, và nhờ đúng người liệt kê. Bản mô tả công việc (statement of work) chặt hẳn.",
+          "next": "exclusions"
+        },
+        {
+          "text": "ouch. 'all Nova systems' is wide open to interpretation. which ones do we actually need for phase one, two systems? three? let's write only those down, by name",
+          "text_vi": "ui. 'tất cả các hệ thống của Nova' thì ai muốn hiểu sao cũng được (open to interpretation). giai đoạn một mình thật sự cần những hệ thống nào, hai? ba? mình chỉ ghi đích danh những cái đó thôi",
+          "score": 22,
+          "explain_vi": "Đúng vấn đề và đúng hướng sửa. Chốt luôn tên hệ thống thì nhanh hơn một vòng hỏi đáp.",
+          "next": "exclusions"
+        },
+        {
+          "text": "it's just a standard phrase, they don't really mean ALL. let's leave it, nobody reads section 3 that closely anyway",
+          "text_vi": "chỉ là câu mẫu thôi anh, họ không thật sự có ý là TẤT CẢ đâu. cứ để vậy đi, đằng nào cũng chẳng ai đọc kỹ mục 3",
+          "score": 8,
+          "explain_vi": "Trong hợp đồng, \"tất cả\" nghĩa đúng là tất cả, kể cả máy fax. Luật sư bên kia đọc rất kỹ.",
+          "better": "'all' has to go. let's name the exact systems: the warehouse server and the driver app",
+          "better_vi": "chữ 'tất cả' phải bỏ. mình ghi đích danh hệ thống: server kho và app tài xế",
+          "react": "nobody reads section 3? their lawyer wrote section 3. with a highlighter 🖍️",
+          "react_vi": "chẳng ai đọc mục 3? luật sư của họ viết mục 3 đấy. bằng bút dạ quang 🖍️",
+          "next": "exclusions"
+        },
+        {
+          "text": "fax machines are retro now. Gen Z loves them. let's integrate it and call it a feature 📠",
+          "text_vi": "máy fax giờ là đồ cổ điển rồi. Gen Z mê lắm. tích hợp luôn rồi gọi là tính năng đi anh 📠",
+          "score": 3,
+          "explain_vi": "Vui, nhưng bạn vừa đồng ý tích hợp 14 hệ thống, trong đó có một cái từ năm 1998.",
+          "better": "'all' has to go. let's name the exact systems instead",
+          "better_vi": "chữ 'tất cả' phải bỏ. mình ghi đích danh từng hệ thống thay vào",
+          "react": "I love the energy! 😂 the fax machine does not. it's from 1998",
+          "react_vi": "anh mê năng lượng này! 😂 nhưng cái máy fax thì không. nó từ năm 1998",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "exclusions",
+      "npcLine": "ok listing: warehouse server ✅ driver app ✅ the other 12 ❌ including the fax. but if we don't say they're out, Priya will assume they're in. clients always do 😅",
+      "npcLine_vi": "ok liệt kê nè: server kho ✅ app tài xế ✅ 12 cái còn lại ❌ kể cả máy fax. nhưng nếu mình không ghi rõ chúng nằm ngoài, chị Priya sẽ nghĩ là có. khách hàng lúc nào cũng vậy 😅",
+      "guide_vi": "Exclusion = mục loại trừ, ghi rõ những gì KHÔNG nằm trong hợp đồng. Viết thành danh sách, đừng để khách tự đoán.",
+      "choices": [
+        {
+          "text": "then we add an exclusions section: the other 12 systems, hardware, data clean-up, training. anything not listed is a change request",
+          "text_vi": "vậy mình thêm một mục loại trừ (exclusions): 12 hệ thống còn lại, phần cứng, làm sạch dữ liệu, đào tạo. cái gì không có trong danh sách thì là yêu cầu thay đổi",
+          "score": 25,
+          "explain_vi": "Liệt kê cả những thứ khách hay mặc định là có (phần cứng, dữ liệu, đào tạo), và nối với quy trình thay đổi.",
+          "next": "assumptions"
+        },
+        {
+          "text": "let's write it both ways: 'in scope' lists the two systems, 'out of scope' lists the rest by name. the fax gets its own line, for fun",
+          "text_vi": "mình viết cả hai chiều: 'trong phạm vi' ghi hai hệ thống, 'ngoài phạm vi' ghi đích danh phần còn lại. máy fax được hẳn một dòng riêng, cho vui",
+          "score": 22,
+          "explain_vi": "Rõ ràng hai chiều, rất tốt. Đừng quên những thứ không phải hệ thống: dữ liệu, phần cứng, đào tạo.",
+          "next": "assumptions"
+        },
+        {
+          "text": "let's not list exclusions, it looks negative in a sales document. we can explain what's out of scope verbally on the call",
+          "text_vi": "đừng liệt kê mục loại trừ, trong tài liệu bán hàng trông tiêu cực lắm. mình giải thích bằng lời trong cuộc gọi cái gì nằm ngoài phạm vi là được",
+          "score": 8,
+          "explain_vi": "Lời nói trong cuộc gọi không có giá trị bằng một dòng trong hợp đồng. Ba tháng nữa không ai nhớ ai đã nói gì.",
+          "better": "let's add an exclusions section: the other 12 systems, hardware, data clean-up, training",
+          "better_vi": "mình thêm một mục loại trừ: 12 hệ thống còn lại, phần cứng, làm sạch dữ liệu, đào tạo",
+          "react": "verbally? Copter will minute it, sure, but a contract beats a minute 📜",
+          "react_vi": "bằng lời á? Copter sẽ ghi biên bản, chắc chắn rồi, nhưng hợp đồng vẫn hơn biên bản 📜",
+          "next": "assumptions"
+        }
+      ]
+    },
+    {
+      "id": "assumptions",
+      "npcLine": "nice!! next: our estimate says 'the warehouse server has a working API'. what if it doesn't? Priya called it 'the haunted server' 👻 nobody's checked if it has an API, a ghost, or both",
+      "npcLine_vi": "hay!! tiếp: bản ước lượng của mình ghi 'server kho có API hoạt động được'. lỡ không có thì sao? chị Priya gọi nó là 'cái server ma ám' 👻 chưa ai kiểm tra nó có API, có ma, hay có cả hai",
+      "guide_vi": "Assumption = giả định. Ghi giả định vào bản mô tả công việc, kèm điều gì xảy ra nếu giả định sai: đó là tấm khiên của bên làm.",
+      "choices": [
+        {
+          "text": "let's write it as an assumption: 'Nova provides a working API and docs.' if that's false, the integration moves to time and materials",
+          "text_vi": "mình ghi nó thành một giả định (assumption): 'Nova cung cấp API hoạt động được và tài liệu đi kèm.' nếu điều đó sai, phần tích hợp chuyển sang tính theo công và vật tư",
+          "score": 25,
+          "explain_vi": "Giả định được viết ra, có hệ quả rõ ràng nếu sai. Đúng mô hình đã thống nhất với Bank sáng nay.",
+          "next": "acceptance"
+        },
+        {
+          "text": "can we check before we sign? a one-day look at the server would turn a guess into a fact. I'll ask Priya for access this week",
+          "text_vi": "mình kiểm tra trước khi ký được không anh? xem server một ngày là biến phỏng đoán thành sự thật. em sẽ xin chị Priya quyền truy cập trong tuần này",
+          "score": 22,
+          "explain_vi": "Kiểm tra sớm là cách giảm rủi ro tốt nhất. Vẫn nên ghi giả định vào hợp đồng phòng khi chưa kịp kiểm tra.",
+          "next": "acceptance"
+        },
+        {
+          "text": "let's just assume it has an API and not mention it. if it doesn't, we'll deal with it later, probably with overtime 🙃",
+          "text_vi": "cứ coi như nó có API và đừng nhắc tới. nếu không có thì tính sau, chắc là làm thêm giờ 🙃",
+          "score": 8,
+          "explain_vi": "Giả định không được viết ra thì không bảo vệ được ai. \"Làm thêm giờ\" không phải kế hoạch quản lý rủi ro.",
+          "better": "let's write it as an assumption: 'Nova provides a working API and docs.'",
+          "better_vi": "mình ghi nó thành một giả định: 'Nova cung cấp API hoạt động được và tài liệu đi kèm.'",
+          "react": "'deal with it later' is how the fax machine got into section 3 in the first place 📠",
+          "react_vi": "'tính sau' chính là lý do cái máy fax lọt được vào mục 3 ngay từ đầu đó 📠",
+          "next": "acceptance"
+        }
+      ]
+    },
+    {
+      "id": "acceptance",
+      "npcLine": "last one, and it's sneaky 🕵️ section 7: 'The project is complete when Nova is satisfied.' satisfied?! my mum isn't satisfied with my haircut and that was 2019",
+      "npcLine_vi": "cái cuối, mà nó lén lút lắm 🕵️ mục 7: 'Dự án hoàn thành khi Nova hài lòng.' hài lòng?! mẹ anh còn chưa hài lòng với kiểu tóc của anh mà đó là năm 2019",
+      "guide_vi": "Tiêu chí nghiệm thu (acceptance criteria) phải đo lường được. \"Khi khách hài lòng\" là mơ hồ, ai muốn hiểu sao cũng được (open to interpretation).",
+      "choices": [
+        {
+          "text": "'satisfied' is too open to interpretation. let's use acceptance criteria: 300 trucks tracked live, 99% uptime for a month, sign-off within 10 days",
+          "text_vi": "'hài lòng' thì ai muốn hiểu sao cũng được. mình dùng tiêu chí nghiệm thu (acceptance criteria): 300 xe được theo dõi trực tiếp, hệ thống chạy ổn định 99% trong một tháng, khách ký nghiệm thu trong 10 ngày",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "client": 1
+          },
+          "explain_vi": "Thay chữ mơ hồ bằng con số đo được, cộng thời hạn ký nghiệm thu. Dự án có điểm kết thúc thật.",
+          "next": "end"
+        },
+        {
+          "text": "let's replace it with a sign-off step: we demo each milestone, Nova has five working days to accept or list defects. silence means accepted",
+          "text_vi": "mình thay bằng một bước ký nghiệm thu: mỗi mốc mình demo, Nova có năm ngày làm việc để chấp nhận hoặc liệt kê lỗi. im lặng nghĩa là chấp nhận",
+          "score": 22,
+          "explain_vi": "Quy trình nghiệm thu rõ và có hạn. Thêm tiêu chí đo được cho từng mốc thì hoàn hảo.",
+          "next": "end"
+        },
+        {
+          "text": "it's fine, we'll make sure they're satisfied. we always deliver great work, so it won't be a problem with Priya",
+          "text_vi": "ổn mà anh, mình sẽ làm cho họ hài lòng. mình lúc nào cũng làm tốt, nên với chị Priya sẽ không có vấn đề gì đâu",
+          "score": 8,
+          "explain_vi": "Tự tin không thay được tiêu chí nghiệm thu. Không có điểm kết thúc đo được, dự án có thể kéo dài mãi.",
+          "better": "'satisfied' is too open to interpretation. let's use measurable acceptance criteria",
+          "better_vi": "'hài lòng' thì ai muốn hiểu sao cũng được. mình dùng tiêu chí nghiệm thu đo lường được",
+          "react": "Priya's 'good' is a standing ovation. her 'satisfied' might take 3 years 😅",
+          "react_vi": "chữ 'tốt' của chị Priya là cả khán phòng vỗ tay. chữ 'hài lòng' của chị ấy chắc mất 3 năm 😅",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "SOW v2 sent to Bank ✅ 'all' deleted, exclusions added, assumptions written, the fax machine officially out of scope 📠❌ I printed a copy for the wall. RM tried to print one too. guess what happened 🖨️",
+      "npcLine_vi": "bản mô tả công việc v2 đã gửi anh Bank ✅ chữ 'tất cả' đã xóa, mục loại trừ đã thêm, giả định đã ghi, máy fax chính thức nằm ngoài phạm vi 📠❌ anh in một bản để dán tường. RM cũng thử in một bản. đoán xem chuyện gì xảy ra 🖨️",
+      "end": true
+    }
+  ]
+}

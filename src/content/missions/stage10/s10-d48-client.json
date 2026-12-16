@@ -1,0 +1,146 @@
+{
+  "id": "s10-d48-client",
+  "stage": 10,
+  "day": 48,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Tell the client: phase 2 is paused",
+  "title_vi": "Báo khách hàng: giai đoạn 2 tạm dừng",
+  "npc": "mara",
+  "location": "meeting_room",
+  "vocab": [
+    "silver-lining",
+    "re-baseline",
+    "goodwill"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Mara arrives with her laptop and a coffee she clearly needs. \"I've heard 'we need to talk about phase 2' from three people today. Mr. Hung is very upset with his vendor. So am I. What are you proposing?\"",
+      "npcLine_vi": "Mara bước vào với laptop và một ly cà phê mà rõ ràng chị ấy đang rất cần. \"Hôm nay tôi đã nghe câu 'mình cần nói chuyện về giai đoạn 2' từ ba người rồi. Ông Hưng đang rất bực nhà cung cấp của ông ấy. Tôi cũng vậy. Bạn đề xuất gì?\"",
+      "guide_vi": "Báo tin xấu cho khách: đề xuất rõ ràng, nói ngay điều gì vẫn được giữ nguyên, không đổ lỗi dù lỗi không ở phía bạn.",
+      "choices": [
+        {
+          "text": "A one-quarter pause on phase 2, until your POS upgrade is tested. The live app keeps full support, and nothing you've paid for is lost.",
+          "text_vi": "Tạm dừng giai đoạn 2 trong một quý, cho tới khi bản nâng cấp POS bên chị được kiểm thử xong. App đang chạy vẫn được hỗ trợ đầy đủ, và không khoản nào chị đã trả bị mất.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Đề xuất rõ, rồi trấn an ngay hai nỗi lo lớn nhất của khách: app đang chạy và tiền đã trả.",
+          "next": "money"
+        },
+        {
+          "text": "Honestly? Building against a moving POS would cost you twice. I'd like to pause phase 2, keep the live app fully supported, and restart once the POS is stable.",
+          "text_vi": "Nói thật nhé? Xây trên một hệ thống POS còn đang thay đổi sẽ khiến chị tốn gấp đôi. Tôi muốn tạm dừng giai đoạn 2, vẫn hỗ trợ đầy đủ app đang chạy, và khởi động lại khi hệ thống POS ổn định.",
+          "score": 22,
+          "explain_vi": "Giải thích bằng lợi ích của chính khách hàng. Rất thuyết phục.",
+          "next": "money"
+        },
+        {
+          "text": "Well, the delay is on your side, really. Your vendor slipped, so we can't continue, and I'm afraid that's not something we can fix for you.",
+          "text_vi": "Thật ra thì sự chậm trễ là ở phía chị. Nhà cung cấp của chị bị trễ, nên bên tôi không thể làm tiếp, và e là chuyện đó chúng tôi không sửa giúp chị được.",
+          "score": 8,
+          "explain_vi": "Đúng sự thật, nhưng đổ lỗi cho khách là cách nhanh nhất để mất thiện chí. Hãy nói về giải pháp.",
+          "react": "'On your side.' Accurate. Also the fastest way to lose my VP.",
+          "react_vi": "'Ở phía chị.' Chính xác. Cũng là cách nhanh nhất để mất lòng phó chủ tịch của tôi.",
+          "better": "A one-quarter pause on phase 2, until your POS upgrade is tested. The live app keeps full support.",
+          "better_vi": "Tạm dừng giai đoạn 2 trong một quý, cho tới khi bản nâng cấp POS bên chị được kiểm thử. App đang chạy vẫn được hỗ trợ đầy đủ.",
+          "next": "money"
+        },
+        {
+          "text": "We're pausing phase 2. Unrelated question: do you like egg tarts?",
+          "text_vi": "Bên tôi tạm dừng giai đoạn 2. Hỏi chuyện không liên quan: chị có thích bánh tart trứng không?",
+          "score": 2,
+          "explain_vi": "Đánh trống lảng bằng bánh ngọt không làm tin xấu nhẹ đi.",
+          "react": "I like a plan more than pastry. Today, anyway.",
+          "react_vi": "Tôi thích một kế hoạch hơn là bánh ngọt. Ít nhất là hôm nay.",
+          "better": "A one-quarter pause on phase 2, until your POS upgrade is tested.",
+          "better_vi": "Tạm dừng giai đoạn 2 trong một quý, cho tới khi bản nâng cấp POS bên chị được kiểm thử.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "npcLine": "Mara: \"My VP will ask one thing: what about the money? We've paid the first phase 2 milestone. And will we lose your team? I don't want strangers when we restart.\"",
+      "npcLine_vi": "Mara: \"Phó chủ tịch của tôi sẽ hỏi một điều: tiền thì sao? Chúng tôi đã trả mốc thanh toán đầu tiên của giai đoạn 2. Và chúng tôi có mất team của bạn không? Tôi không muốn làm việc với người lạ khi khởi động lại.\"",
+      "guide_vi": "Re-baseline = lập lại kế hoạch gốc (mốc thời gian, chi phí) để làm chuẩn so sánh mới.",
+      "choices": [
+        {
+          "text": "Your milestone payment carries over to the restart, in writing. And two people who know Lotus stay on call for you, so the restart team won't be strangers.",
+          "text_vi": "Khoản thanh toán của chị được chuyển sang lúc khởi động lại, có văn bản xác nhận. Và hai người hiểu Lotus vẫn sẵn sàng hỗ trợ chị, nên team khởi động lại sẽ không phải người lạ.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Trả lời cả hai câu hỏi bằng cam kết cụ thể, có văn bản.",
+          "next": "plan"
+        },
+        {
+          "text": "Nothing is billed during the pause. We'll re-baseline the plan together in April, with the same core team wherever possible.",
+          "text_vi": "Trong thời gian tạm dừng không phát sinh chi phí nào. Tháng Tư mình sẽ cùng lập lại kế hoạch gốc, giữ nguyên nhóm nòng cốt ở mức tối đa có thể.",
+          "score": 22,
+          "explain_vi": "Rõ ràng về tiền và hứa hẹn hợp lý về con người.",
+          "next": "plan"
+        },
+        {
+          "text": "We'll see what we can do about the money later. Teams change all the time, though, so I really can't promise you anyone specific when we restart, I'm sorry.",
+          "text_vi": "Chuyện tiền thì để sau tôi xem làm được gì. Còn team thì thay đổi suốt, nên thật sự tôi không hứa được với chị người cụ thể nào khi khởi động lại, tôi xin lỗi.",
+          "score": 8,
+          "explain_vi": "\"Để sau\" và \"không hứa được\": khách sẽ nghe thành hai lần \"không\".",
+          "react": "'Later' and 'can't promise'. My VP will hear 'no' and 'no'.",
+          "react_vi": "'Để sau' và 'không hứa được'. Phó chủ tịch của tôi sẽ nghe thành 'không' và 'không'.",
+          "better": "Your milestone payment carries over to the restart, in writing, and two people who know Lotus stay on call.",
+          "better_vi": "Khoản thanh toán của chị được chuyển sang lúc khởi động lại, có văn bản, và hai người hiểu Lotus vẫn sẵn sàng hỗ trợ.",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "Mara sighs, then almost laughs. \"You know what's annoying? This is the right call. I just hate it. Is there anything good I can take upstairs?\"",
+      "npcLine_vi": "Mara thở dài, rồi gần như bật cười. \"Bạn biết điều gì khó chịu không? Đây là quyết định đúng. Tôi chỉ ghét nó thôi. Có điều gì tích cực để tôi báo cáo lên trên không?\"",
+      "guide_vi": "Silver lining = điểm sáng, mặt tích cực trong một tình huống xấu (\"trong cái rủi có cái may\").",
+      "choices": [
+        {
+          "text": "One silver lining: the pause gives your team time to clean up the store data. Phase 2 will launch faster, and with fewer surprises.",
+          "text_vi": "Có một điểm sáng: thời gian tạm dừng giúp team chị có thời gian làm sạch dữ liệu cửa hàng. Giai đoạn 2 sẽ ra mắt nhanh hơn, và ít bất ngờ hơn.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Một điểm tích cực có thật, gắn với lợi ích của khách. Mara có câu để nói với sếp.",
+          "next": "end"
+        },
+        {
+          "text": "Yes: in April we re-baseline with real POS data, not guesses. And I'll write you a one-page summary for your VP tonight.",
+          "text_vi": "Có chứ: tháng Tư mình lập lại kế hoạch bằng dữ liệu POS thật, không phải phỏng đoán. Và tối nay tôi sẽ viết cho chị một bản tóm tắt một trang để gửi phó chủ tịch.",
+          "score": 22,
+          "explain_vi": "Lợi ích rõ ràng, cộng một hành động giúp Mara ngay tối nay.",
+          "next": "end"
+        },
+        {
+          "text": "Not really, sorry. It's bad news, and there's no way to make it sound good, so I'd just tell your VP the truth and hope for the best.",
+          "text_vi": "Không hẳn, xin lỗi chị. Đây là tin xấu, không cách nào làm nó nghe hay hơn được, nên chị cứ nói thật với phó chủ tịch rồi cầu mong mọi chuyện ổn.",
+          "score": 8,
+          "explain_vi": "Thành thật nhưng bỏ mặc Mara một mình trước sếp của chị ấy. Đối tác tốt sẽ giúp khách có câu chuyện để kể.",
+          "react": "Honest. Not helpful. I need something for the elevator ride.",
+          "react_vi": "Thành thật. Nhưng không giúp được gì. Tôi cần một câu để nói trong lúc đi thang máy.",
+          "better": "One silver lining: the pause gives your team time to clean up the store data.",
+          "better_vi": "Có một điểm sáng: thời gian tạm dừng giúp team chị làm sạch dữ liệu cửa hàng.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Mara closes her laptop. \"Send me the one-pager. I'll handle Mr. Hung.\" At the door, she turns. \"You told me before I heard it in the corridor. That's goodwill. I'll remember it.\" Through the glass, Copter writes something down. Bank nods once.",
+      "npcLine_vi": "Mara gập laptop. \"Gửi tôi bản tóm tắt một trang nhé. Ông Hưng để tôi lo.\" Tới cửa, chị ấy quay lại. \"Bạn nói với tôi trước khi tôi nghe được ngoài hành lang. Đó là thiện chí. Tôi sẽ nhớ.\" Qua vách kính, Copter ghi gì đó vào sổ. Anh Bank gật đầu một cái.",
+      "end": true
+    }
+  ]
+}

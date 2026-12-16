@@ -1,0 +1,134 @@
+{
+  "id": "s9-d42-standup",
+  "stage": 9,
+  "day": 42,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Hana's async stand-up: who's waiting on whom?",
+  "title_vi": "Stand-up không đồng bộ (async) của Hana: ai đang chờ ai?",
+  "npc": "hana",
+  "location": "open_space",
+  "vocab": [
+    "upstream",
+    "downstream"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "good morning!! 🌈 async program stand-up, thread below. NEW FORMAT (I made it): green = fine, amber = waiting on someone, red = waiting on someone AND sad. Daniel already posted 🔴 with one word: \"migration\". you go first? no pressure!! (some pressure)",
+      "npcLine_vi": "chào buổi sáng ạ!! 🌈 stand-up không đồng bộ của chương trình, thread ở dưới. HÌNH THỨC MỚI (em tự nghĩ ra): xanh = ổn, vàng = đang chờ ai đó, đỏ = đang chờ ai đó VÀ buồn. Anh Daniel đã đăng 🔴 với đúng một chữ: \"migration\" (chuyển đổi hạ tầng). Anh/chị đăng trước nhé? không áp lực ạ!! (hơi áp lực)",
+      "guide_vi": "Upstream = phía thượng nguồn: việc mà mình phải chờ. Downstream = phía hạ nguồn: việc đang chờ mình. Trong stand-up của chương trình, nói rõ mình đang chờ ai và ai đang chờ mình.",
+      "choices": [
+        {
+          "text": "🟡 Yesterday: program kickoff, governance agreed. Today: mapping everything downstream of Daniel's migration. Blocker: I need everyone's \"waiting on\" list by eleven.",
+          "text_vi": "🟡 Hôm qua: khởi động chương trình, đã chốt cơ chế quản trị. Hôm nay: vẽ ra mọi việc phía hạ nguồn (downstream) của đợt chuyển đổi của Daniel. Vướng mắc: mình cần danh sách \"đang chờ ai\" của mọi người trước mười một giờ.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đủ ba phần, đúng màu, dùng đúng \"downstream\", và nhờ việc cụ thể có hạn chót.",
+          "next": "replies"
+        },
+        {
+          "text": "🟡 amber for me, since I'm waiting on the migration like everyone else. Today I'm with Daniel to work out who's affected and how badly. More by lunch!",
+          "text_vi": "🟡 vàng nhé, vì mình cũng đang chờ đợt chuyển đổi như mọi người. Hôm nay mình ngồi với Daniel để xem ai bị ảnh hưởng và nặng tới mức nào. Trước giờ trưa sẽ cập nhật thêm!",
+          "score": 22,
+          "explain_vi": "Trung thực về trạng thái và có kế hoạch rõ. Có thể nhờ mọi người chuẩn bị thông tin luôn.",
+          "next": "replies"
+        },
+        {
+          "text": "🟢 all good on my side! Daniel's migration is an infra thing, so it's really his problem to solve. I'll stay focused on the program level and check back with him next week.",
+          "text_vi": "🟢 bên mình ổn hết! Đợt chuyển đổi của Daniel là chuyện hạ tầng, nên đó là vấn đề của anh ấy. Mình sẽ tập trung vào cấp chương trình và hỏi lại anh ấy tuần sau.",
+          "score": 8,
+          "explain_vi": "Một việc chặn hai dự án chính là chuyện của cấp chương trình. Đẩy nó sang \"vấn đề của Daniel\" là bỏ đúng việc của mình.",
+          "react": "oh. but the program level is... also the migration?? 🥺 Lotus and Nova are both waiting on it",
+          "react_vi": "ơ. nhưng cấp chương trình thì... cũng là đợt chuyển đổi mà ạ?? 🥺 cả Lotus và Nova đều đang chờ nó",
+          "better": "🟡 Today I'm mapping what's downstream of Daniel's migration. I need everyone's \"waiting on\" list by eleven.",
+          "better_vi": "🟡 Hôm nay mình vẽ ra những việc phía hạ nguồn của đợt chuyển đổi của Daniel. Mình cần danh sách \"đang chờ ai\" của mọi người trước mười một giờ.",
+          "next": "replies"
+        }
+      ]
+    },
+    {
+      "id": "replies",
+      "npcLine": "thank you!! replies so far: J-Hope 🟡 \"Lotus payments can't go live without the new cluster\". Jungkook 🟡 \"nova tracking api: same. also i'm upstream of jimin, so he's waiting on me waiting on daniel 🫠\". Linh 🟢 \"the design system doesn't care about servers ✨\". is this... a chain??",
+      "npcLine_vi": "cảm ơn anh/chị!! các trả lời tới giờ: anh J-Hope 🟡 \"phần thanh toán của Lotus không chạy thật được nếu chưa có cụm máy chủ (cluster) mới\". Jungkook 🟡 \"API theo dõi đơn của nova: y vậy. mà mình còn ở phía thượng nguồn (upstream) của jimin, nên cậu ấy đang chờ mình đang chờ daniel 🫠\". chị Linh 🟢 \"hệ thống thiết kế chẳng quan tâm server ✨\". đây là... một chuỗi ạ??",
+      "guide_vi": "Khi một việc phía thượng nguồn trễ, mọi việc phía hạ nguồn trễ theo. Giúp người mới nhìn ra chuỗi phụ thuộc, và giao cho em ấy một việc cụ thể.",
+      "choices": [
+        {
+          "text": "Yes, a chain! Daniel is upstream of Jungkook and J-Hope, and Jimin is downstream of Jungkook. Could you draw it as one picture for my session with Daniel at ten?",
+          "text_vi": "Đúng, một chuỗi đấy! Daniel ở phía thượng nguồn của Jungkook và anh J-Hope, còn Jimin ở phía hạ nguồn của Jungkook. Em vẽ nó thành một hình giúp mình cho buổi làm việc với Daniel lúc mười giờ nhé?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Xác nhận, giải thích bằng đúng hai từ mới, và giao cho Hana một việc thật có hạn chót.",
+          "next": "tomas"
+        },
+        {
+          "text": "Exactly, well spotted. One delay at the top moves everything downstream. Can you list each team's \"waiting on\" with a date, so I can see the longest chain?",
+          "text_vi": "Chính xác, em tinh lắm. Một việc trễ ở trên cùng kéo theo mọi thứ phía dưới. Em liệt kê giúp mình mỗi team \"đang chờ ai\", kèm ngày, để mình thấy chuỗi dài nhất nhé?",
+          "score": 22,
+          "explain_vi": "Khen đúng chỗ và giao việc có ích. Rất tốt.",
+          "next": "tomas"
+        },
+        {
+          "text": "it's not a chain, it's a vibe. everyone's just waiting on everyone, that's office life 🤷",
+          "text_vi": "đâu phải chuỗi, chỉ là cái không khí thôi. ai cũng đang chờ ai đó, đời văn phòng mà 🤷",
+          "score": 3,
+          "explain_vi": "Hana vừa tự phát hiện ra chuỗi phụ thuộc, đúng điều quan trọng nhất hôm nay. Gạt đi là mất cả bài học lẫn thông tin.",
+          "react": "a vibe?? i can't colour-code a vibe 😭 i tried. it came out beige",
+          "react_vi": "cái không khí á?? em không tô màu được không khí đâu 😭 em thử rồi. nó ra màu be",
+          "better": "Yes, a chain! Daniel is upstream of Jungkook and J-Hope, and Jimin is downstream of Jungkook.",
+          "better_vi": "Đúng, một chuỗi đấy! Daniel ở phía thượng nguồn của Jungkook và anh J-Hope, còn Jimin ở phía hạ nguồn của Jungkook.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "tomas",
+      "npcLine": "one more 😬 Tomás replied at 1:14 a.m.: \"🟢 fine. pre-testing Lotus payments on staging tonight, in case the new cluster arrives early. it won't. but in case.\" is 1:14 a.m. a normal stand-up time?? asking for me. i'm also awake a lot",
+      "npcLine_vi": "thêm một cái nữa 😬 anh Tomás trả lời lúc 1 giờ 14 sáng: \"🟢 ổn. tối nay test trước phần thanh toán của Lotus trên môi trường thử (staging), phòng khi cụm máy chủ mới tới sớm. nó sẽ không tới sớm đâu. nhưng phòng khi.\" 1 giờ 14 sáng có phải giờ stand-up bình thường không ạ?? em hỏi cho em. em cũng hay thức khuya",
+      "guide_vi": "Một dấu hiệu nhỏ của làm việc quá sức. Người quản lý giỏi không khen chuyện thức khuya: họ cảm ơn công sức, rồi nói chuyện riêng một cách nhẹ nhàng.",
+      "choices": [
+        {
+          "text": "No, it's not, and thanks for flagging it. I'll message Tomás privately: grateful for the effort, but nobody tests at one a.m. for a cluster that's two weeks away.",
+          "text_vi": "Không phải đâu, và cảm ơn em đã báo. Mình sẽ nhắn riêng cho Tomás: rất biết ơn công sức của bạn ấy, nhưng không ai cần test lúc một giờ sáng cho một cụm máy chủ còn hai tuần nữa mới có.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả lời thẳng câu hỏi, cảm ơn người báo, và xử lý riêng tư. Không biến chuyện thức khuya thành tấm gương.",
+          "next": "end"
+        },
+        {
+          "text": "Good instinct to ask. I'll check in with Tomás one-to-one today. And Hana, same rule for you, please. The chain will still be there in the morning.",
+          "text_vi": "Em hỏi vậy là đúng đấy. Hôm nay mình sẽ nói chuyện riêng với Tomás. Còn Hana, luật đó áp dụng cho em luôn nhé. Sáng mai cái chuỗi vẫn còn đó mà.",
+          "score": 22,
+          "explain_vi": "Quan tâm cả Tomás lẫn Hana. Rất con người.",
+          "next": "end"
+        },
+        {
+          "text": "That's real commitment! Tomás is a legend 🏆 Let's give him a shout-out in the thread, so everyone sees what going the extra mile looks like on this program.",
+          "text_vi": "Đó mới là tận tâm thật sự! Tomás đúng là huyền thoại 🏆 Mình khen anh ấy công khai trong thread đi, để ai cũng thấy nỗ lực vượt mức trong chương trình này trông như thế nào.",
+          "score": 8,
+          "explain_vi": "Khen công khai chuyện làm lúc một giờ sáng là đang dạy cả team rằng thức khuya mới được ghi nhận.",
+          "react": "oh no. if he gets a trophy for 1 a.m., everyone will start posting at 1 a.m. 😳",
+          "react_vi": "thôi chết. nếu anh ấy được cúp vì 1 giờ sáng, mọi người sẽ bắt đầu đăng bài lúc 1 giờ sáng mất 😳",
+          "better": "Thanks for flagging it. I'll message Tomás privately: grateful for the effort, but nobody tests at one a.m.",
+          "better_vi": "Cảm ơn em đã báo. Mình sẽ nhắn riêng cho Tomás: rất biết ơn công sức, nhưng không ai cần test lúc một giờ sáng.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "chain picture coming at 9:55!! 🌈 I used arrows. so many arrows. Daniel saw the draft and said \"that's my diagram, but prettier\". also I'm going to bed at ten tonight. Jin says that's \"lovely\". it feels illegal",
+      "npcLine_vi": "hình chuỗi sẽ có lúc 9 giờ 55 ạ!! 🌈 em dùng mũi tên. rất nhiều mũi tên. anh Daniel xem bản nháp và nói \"đó là sơ đồ của anh, nhưng đẹp hơn\". à tối nay em đi ngủ lúc mười giờ. anh Jin bảo vậy là \"tuyệt vời\". cảm giác như phạm luật vậy",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "s9-d41-rm-coffee",
+  "stage": 9,
+  "day": 41,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Coffee with RM: from projects to a program",
+  "title_vi": "Cà phê với RM: từ dự án đến chương trình",
+  "npc": "rm",
+  "location": "open_space",
+  "vocab": [
+    "imposter-syndrome",
+    "helicopter-view",
+    "grow-into"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "RM is by the printer, holding two coffees and a jammed page that says SUNSHINE PLATFORM, PROGRAM CHARTER, DRA- . \"Copter printed this. The printer ate it. Copter says it's my fault. I wasn't even here.\" He hands you a coffee. \"Program Manager, huh? My old intern. How are you feeling? Honestly.\"",
+      "npcLine_vi": "RM đứng cạnh máy in, cầm hai ly cà phê và một trang giấy bị kẹt ghi SUNSHINE PLATFORM, ĐIỀU LỆ CHƯƠNG TRÌNH, BẢN NHÁ- . \"Copter in cái này. Máy in nuốt mất. Copter bảo là lỗi của anh. Anh còn chẳng có mặt ở đây.\" Anh ấy đưa bạn một ly cà phê. \"Quản lý chương trình hả? Thực tập sinh ngày xưa của anh. Em thấy thế nào? Nói thật đi.\"",
+      "guide_vi": "Imposter syndrome = hội chứng kẻ mạo danh: cảm giác mình không xứng với vị trí, dù có năng lực thật. Với người hướng dẫn, nói thật cảm xúc của mình là một kỹ năng, không phải điểm yếu.",
+      "choices": [
+        {
+          "text": "Honestly? A bit of imposter syndrome. Last month I ran one project. Now it's three, plus a design system. I keep waiting for someone to notice I'm still learning.",
+          "text_vi": "Nói thật ạ? Em hơi bị hội chứng kẻ mạo danh (imposter syndrome). Tháng trước em chạy một dự án. Giờ là ba, thêm cả hệ thống thiết kế. Em cứ chờ ai đó phát hiện ra là em vẫn đang học.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thành thật, cụ thể, và dùng đúng thuật ngữ. RM hỏi thật thì trả lời thật.",
+          "next": "advice"
+        },
+        {
+          "text": "Excited, and slightly terrified. I know how to run a project. I'm not sure yet what a Program Manager actually does all day, apart from meetings.",
+          "text_vi": "Hào hứng, và hơi sợ một chút. Em biết chạy một dự án. Nhưng em chưa chắc Quản lý chương trình cả ngày thật sự làm gì, ngoài họp.",
+          "score": 22,
+          "explain_vi": "Chân thành và có chút hài hước. Mở ra đúng câu hỏi để RM chỉ bảo.",
+          "next": "advice"
+        },
+        {
+          "text": "Totally fine, no problem at all. It's basically the same job as before, just with more projects, more people and more meetings. I'm sure I'll figure it out as I go along.",
+          "text_vi": "Hoàn toàn ổn, không vấn đề gì. Về cơ bản là cùng một việc như trước, chỉ thêm dự án, thêm người và thêm họp. Em chắc là vừa làm vừa hiểu thôi.",
+          "score": 8,
+          "explain_vi": "Quản lý chương trình không chỉ là \"nhiều dự án hơn\". Và giả vờ ổn với người hướng dẫn thì mất cơ hội được giúp.",
+          "react": "\"Basically the same job.\" That's what I said about my first team. Then I cried in the server room.",
+          "react_vi": "\"Về cơ bản là cùng một việc.\" Anh cũng nói vậy về team đầu tiên của anh. Rồi anh khóc trong phòng server.",
+          "better": "Honestly? A bit of imposter syndrome. Last month I ran one project. Now it's three.",
+          "better_vi": "Nói thật ạ? Em hơi bị hội chứng kẻ mạo danh. Tháng trước em chạy một dự án. Giờ là ba.",
+          "next": "advice"
+        }
+      ]
+    },
+    {
+      "id": "advice",
+      "npcLine": "RM laughs. \"Good. The people who feel nothing worry me.\" He points his cup at the window. \"As a PM, you were down in the details. Now you need the helicopter view: which projects affect each other, where the money goes, what breaks if one slips.\" Copter walks past. RM: \"Not that helicopter.\" Copter: \"I heard my name.\"",
+      "npcLine_vi": "RM bật cười. \"Tốt. Người chẳng cảm thấy gì mới làm anh lo.\" Anh ấy chỉ cốc cà phê ra cửa sổ. \"Làm quản lý dự án, em ở dưới đất với từng chi tiết. Giờ em cần góc nhìn từ trên cao (helicopter view): dự án nào ảnh hưởng dự án nào, tiền đi đâu, cái gì vỡ nếu một dự án trễ.\" Copter đi ngang qua. RM: \"Không phải cái trực thăng đó.\" Copter: \"Tôi nghe thấy tên mình.\"",
+      "guide_vi": "Helicopter view = góc nhìn tổng thể từ trên cao, thấy toàn cảnh thay vì từng chi tiết. Quản lý chương trình cần thấy mối liên hệ giữa các dự án.",
+      "choices": [
+        {
+          "text": "That makes sense. So less \"is this ticket done?\", more \"which dependency could sink two projects at once?\" I should probably stop reading every pull request.",
+          "text_vi": "Hợp lý ạ. Vậy là bớt hỏi \"ticket này xong chưa?\", mà hỏi nhiều hơn \"phụ thuộc nào có thể nhấn chìm hai dự án cùng lúc?\" Chắc em nên thôi đọc từng PR một.",
+          "score": 25,
+          "explain_vi": "Tự rút ra ý nghĩa thực tế của góc nhìn từ trên cao, và tự thấy thói quen cần bỏ.",
+          "next": "grow"
+        },
+        {
+          "text": "Got it. Could you tell me one habit you had to drop when you moved up? I suspect mine is checking every Jira ticket before bed.",
+          "text_vi": "Em hiểu rồi. Anh kể em nghe một thói quen anh phải bỏ khi lên vị trí cao hơn được không? Em đoán của em là kiểm tra từng ticket Jira trước khi ngủ.",
+          "score": 22,
+          "explain_vi": "Hỏi kinh nghiệm thật của người hướng dẫn. Câu hỏi hay.",
+          "next": "grow"
+        },
+        {
+          "text": "Helicopter view? Say less. I'll ask Copter to fly me around the office.",
+          "text_vi": "Góc nhìn trực thăng á? Khỏi nói. Em sẽ nhờ Copter chở em bay một vòng văn phòng.",
+          "score": 3,
+          "explain_vi": "Chơi chữ với tên Copter thì vui, nhưng bỏ qua lời khuyên quan trọng nhất của buổi cà phê. 🚁",
+          "react": "Copter can't fly. I asked once. He wrote it down as a \"feature request\".",
+          "react_vi": "Copter không bay được. Anh hỏi rồi. Cậu ấy ghi lại thành một \"yêu cầu tính năng\".",
+          "better": "So less \"is this ticket done?\", more \"which dependency could sink two projects at once?\"",
+          "better_vi": "Vậy là bớt hỏi \"ticket này xong chưa?\", mà hỏi nhiều hơn \"phụ thuộc nào có thể nhấn chìm hai dự án cùng lúc?\"",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "grow",
+      "npcLine": "\"One more thing.\" RM finally gets the page out of the printer. \"Nobody's ready on day one. You grow into a role by doing it badly, then less badly. What would help you most this month?\" The printer beeps. Somewhere, Copter writes \"RM, printer, again\".",
+      "npcLine_vi": "\"Thêm một chuyện.\" Cuối cùng RM cũng kéo được trang giấy ra khỏi máy in. \"Chẳng ai sẵn sàng từ ngày đầu. Mình lớn dần lên cho vừa vai trò (grow into a role) bằng cách làm nó dở, rồi bớt dở dần. Tháng này điều gì giúp em nhiều nhất?\" Máy in kêu bíp. Đâu đó, Copter ghi \"RM, máy in, lại nữa\".",
+      "guide_vi": "Grow into a role = trưởng thành dần để vừa với vai trò mới. Khi được hỏi cần hỗ trợ gì, hãy xin một điều cụ thể, có thời gian rõ ràng.",
+      "choices": [
+        {
+          "text": "Could we keep a fifteen-minute coffee every Friday? I'd bring one real problem from the week, and you tell me what you'd do. Coffee's on me.",
+          "text_vi": "Mình giữ một buổi cà phê mười lăm phút mỗi thứ Sáu được không anh? Em mang theo một vấn đề thật trong tuần, và anh nói em nghe anh sẽ làm gì. Cà phê em mời.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Một yêu cầu cụ thể, đều đặn, ít tốn thời gian của người hướng dẫn. Và còn mời cà phê.",
+          "next": "end"
+        },
+        {
+          "text": "Honest feedback. If you see me drowning in details again, please tell me, even in front of the team. I'd rather hear it from you than from Bank.",
+          "text_vi": "Nhận xét thẳng thắn ạ. Nếu anh thấy em lại chìm vào chi tiết, cứ nói với em, kể cả trước mặt team. Em thà nghe từ anh còn hơn nghe từ anh Bank.",
+          "score": 22,
+          "explain_vi": "Xin góp ý thẳng thắn đúng điểm yếu của mình. Rất trưởng thành.",
+          "next": "end"
+        },
+        {
+          "text": "Nothing really, I think I'm fine. Maybe just cover for me if Bank asks a question I can't answer in the steering committee, and pretend it was your idea all along.",
+          "text_vi": "Không cần gì đâu, chắc em ổn. Có lẽ chỉ cần anh đỡ cho em nếu anh Bank hỏi câu em không trả lời được ở ban chỉ đạo, rồi giả vờ đó là ý của anh từ đầu.",
+          "score": 8,
+          "explain_vi": "Từ chối sự giúp đỡ thật, rồi lại xin một kiểu giúp đỡ không nên xin. RM không thể và không nên che cho bạn.",
+          "react": "Cover for you with Bank? I can't even cover for myself with the printer.",
+          "react_vi": "Đỡ cho em trước anh Bank á? Anh còn không tự đỡ nổi cho mình trước cái máy in.",
+          "better": "Could we keep a fifteen-minute coffee every Friday? I'd bring one real problem from the week.",
+          "better_vi": "Mình giữ một buổi cà phê mười lăm phút mỗi thứ Sáu được không anh? Em mang theo một vấn đề thật trong tuần.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "RM raises his cup. \"Fridays, then. Bring a problem, I'll bring the advice. You're buying.\" He looks at the printer. \"And if anyone asks, the printer was fine when I left it.\" The printer, as if on cue, jams again.",
+      "npcLine_vi": "RM nâng cốc. \"Vậy thì thứ Sáu. Em mang vấn đề, anh mang lời khuyên. Em trả tiền.\" Anh ấy nhìn cái máy in. \"Mà nếu có ai hỏi, lúc anh đi máy in vẫn ổn nhé.\" Cái máy in, như được nhắc bài, lại kẹt giấy.",
+      "end": true
+    }
+  ]
+}

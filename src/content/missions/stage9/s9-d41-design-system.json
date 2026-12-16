@@ -1,0 +1,138 @@
+{
+  "id": "s9-d41-design-system",
+  "stage": 9,
+  "day": 41,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Give the design system a real owner",
+  "title_vi": "Tìm người chịu trách nhiệm thật sự cho hệ thống thiết kế",
+  "npc": "linh",
+  "location": "open_space",
+  "requires": [
+    "s9-d41-program-charter"
+  ],
+  "vocab": [
+    "work-in-silos",
+    "shared-ownership",
+    "buy-in"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "quick vent, then a real question 🎨 Jimin just forked my button component \"for Lotus only\". Nova wants their own version in orange. So in one morning, our design system has three buttons. It was supposed to have one. We all work in silos, then act surprised. Everyone says they love the design system. Nobody's actually on it except me, on Fridays.",
+      "npcLine_vi": "xả một chút, rồi hỏi thật nhé 🎨 Jimin vừa tách nhánh (fork) thành phần nút (button component) của mình \"chỉ cho Lotus\". Nova muốn bản riêng màu cam. Vậy là chỉ trong một buổi sáng, hệ thống thiết kế của mình có ba cái nút. Đáng lẽ chỉ có một. Ai cũng làm việc cô lập (work in silos), rồi lại tỏ ra ngạc nhiên. Ai cũng nói yêu hệ thống thiết kế. Nhưng thật ra chẳng ai làm nó ngoài mình, vào các ngày thứ Sáu.",
+      "guide_vi": "Shared ownership = sở hữu chung. Nghe hay, nhưng nếu không có một người chịu trách nhiệm chính, \"của chung\" thường thành \"không của ai\". Work in silos = mỗi nhóm làm riêng, không phối hợp. Công nhận vấn đề trước, rồi mới bàn giải pháp.",
+      "choices": [
+        {
+          "text": "Three buttons by lunch is a classic silo problem 😅 Shared ownership only works if someone owns it. Could you be the official owner, with real time, not just Fridays?",
+          "text_vi": "Ba cái nút trước giờ trưa đúng là bệnh làm việc cô lập kinh điển 😅 Sở hữu chung (shared ownership) chỉ chạy được khi có một người thật sự chịu trách nhiệm. Bạn làm người chịu trách nhiệm chính thức nhé, có thời gian thật, chứ không chỉ thứ Sáu?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Gọi đúng tên vấn đề và đưa ra giải pháp cốt lõi: một chủ sở hữu có thời gian thật.",
+          "next": "owner"
+        },
+        {
+          "text": "That sounds frustrating, sorry. Before I fix anything: what would you need to stop the forks? Time, a rule, or someone to say no for you?",
+          "text_vi": "Nghe bực thật, xin lỗi bạn. Trước khi mình sửa gì: bạn cần gì để chặn mấy cái nhánh tách ra? Thời gian, một luật, hay một người nói \"không\" thay bạn?",
+          "score": 22,
+          "explain_vi": "Đồng cảm trước, rồi hỏi Linh cần gì. Rất tôn trọng chuyên môn của đồng nghiệp.",
+          "next": "owner"
+        },
+        {
+          "text": "Three buttons isn't so bad! Choice is good, and each team knows its own users best. Let them keep their versions for now, and we can merge everything at the end of the year.",
+          "text_vi": "Ba cái nút cũng đâu tệ lắm! Có lựa chọn là tốt mà, và team nào cũng hiểu người dùng của mình nhất. Cứ để họ giữ bản riêng đã, cuối năm mình gộp lại hết.",
+          "score": 8,
+          "explain_vi": "\"Cuối năm gộp lại\" thì tới lúc đó có mười hai cái nút. Hệ thống thiết kế tồn tại chính là để có một phiên bản duy nhất.",
+          "react": "Merge at the end of the year? By then we'll have twelve buttons and a button civil war 🙃",
+          "react_vi": "Gộp vào cuối năm á? Tới lúc đó mình sẽ có mười hai cái nút và một cuộc nội chiến nút 🙃",
+          "better": "Shared ownership only works if someone owns it. Could you be the official owner, with real time?",
+          "better_vi": "Sở hữu chung chỉ chạy được khi có một người chịu trách nhiệm. Bạn làm người chịu trách nhiệm chính thức nhé, có thời gian thật?",
+          "next": "owner"
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "npcLine": "owner, yes please. real time, also yes. But Jimin will say I'm slowing Lotus down, and Priya's team will say I don't understand logistics. If they don't buy in, I'm just the button police 👮‍♀️ And nobody invites the button police to lunch.",
+      "npcLine_vi": "làm người chịu trách nhiệm, có, làm ơn. có thời gian thật, cũng có luôn. Nhưng Jimin sẽ nói mình làm chậm Lotus, còn team của Priya sẽ nói mình không hiểu ngành vận tải (logistics). Nếu họ không đồng thuận (buy in), mình chỉ là cảnh sát nút 👮‍♀️ Mà chẳng ai rủ cảnh sát nút đi ăn trưa.",
+      "guide_vi": "Buy-in = sự đồng thuận, ủng hộ thật lòng từ những người bị ảnh hưởng. Muốn có buy-in, hãy để họ tham gia đặt luật, thay vì chỉ thông báo luật cho họ.",
+      "choices": [
+        {
+          "text": "Then let's get their buy-in first: a thirty-minute session with Jimin and Hana, where they help write the contribution rules. People don't fight rules they wrote 🙂",
+          "text_vi": "Vậy mình lấy sự đồng thuận (buy-in) của họ trước: một buổi ba mươi phút với Jimin và Hana, để họ cùng viết luật đóng góp. Người ta không chống lại luật do chính mình viết đâu 🙂",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đưa những người có thể phản đối vào quá trình đặt luật. Cách lấy buy-in hiệu quả nhất.",
+          "next": "jimin"
+        },
+        {
+          "text": "Fair worry. What if each project names one design system champion? Jimin for Lotus, Hana for Nova. They bring requests to you, so you're not alone.",
+          "text_vi": "Lo vậy là đúng. Hay mỗi dự án cử một người đại diện cho hệ thống thiết kế? Jimin cho Lotus, Hana cho Nova. Họ mang yêu cầu tới bạn, vậy là bạn không đơn độc.",
+          "score": 22,
+          "explain_vi": "Tạo người đại diện ở từng dự án: Linh có đồng minh thay vì đối thủ.",
+          "next": "jimin"
+        },
+        {
+          "text": "Easy: I'll send an email saying anyone who forks a component loses their parking space.",
+          "text_vi": "Dễ thôi: mình gửi email thông báo ai tách nhánh thành phần nào thì mất chỗ đậu xe.",
+          "score": 3,
+          "explain_vi": "Đe doạ không tạo ra đồng thuận, chỉ tạo ra những nhánh tách ra lén lút hơn. 🚗",
+          "react": "We don't have parking spaces. We have one bike rack. And Suga sleeps next to it.",
+          "react_vi": "Mình làm gì có chỗ đậu xe. Mình có đúng một giá để xe đạp. Mà Suga ngủ ngay cạnh nó.",
+          "better": "Let's get their buy-in first: a short session where Jimin and Hana help write the rules.",
+          "better_vi": "Mình lấy sự đồng thuận của họ trước: một buổi ngắn để Jimin và Hana cùng viết luật.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "jimin",
+      "npcLine": "ok, I invited them. Jimin already replied: \"fine, but if Lotus needs a new button by Friday and the design system can't do it, what then? we can't wait for a committee 🙄\" He has a point. He's also very dramatic about buttons. We both are, to be fair.",
+      "npcLine_vi": "ok, mình mời họ rồi. Jimin trả lời luôn: \"được, nhưng nếu thứ Sáu Lotus cần một cái nút mới mà hệ thống thiết kế không làm kịp thì sao? bọn mình không thể chờ một hội đồng được 🙄\" Cậu ấy nói cũng có lý. Cậu ấy cũng rất làm quá về chuyện nút. Công bằng mà nói, cả hai đứa mình đều vậy.",
+      "guide_vi": "Một quy trình tốt luôn có lối thoát cho việc gấp, nhưng có điều kiện: làm tạm, ghi lại, rồi đưa về hệ thống chung.",
+      "choices": [
+        {
+          "text": "Fair, so let's put it in the rules: if it's urgent, Lotus builds a local version, logs it, and it moves into the design system within two sprints. Fast now, one button later.",
+          "text_vi": "Hợp lý, vậy mình đưa vào luật luôn: nếu gấp, Lotus làm một bản tạm riêng, ghi lại, và nó được đưa vào hệ thống thiết kế trong vòng hai sprint. Bây giờ thì nhanh, sau này vẫn chỉ một cái nút.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Công nhận lo lắng của Jimin và biến nó thành một luật có điều kiện. Không ai phải lách luật.",
+          "next": "end"
+        },
+        {
+          "text": "Tell Jimin he's right that Friday matters. Let's agree a forty-eight-hour answer from you on any request, so nobody has to wait for a committee or work around you.",
+          "text_vi": "Nói với Jimin là cậu ấy đúng, thứ Sáu quan trọng thật. Mình thống nhất là bạn trả lời mọi yêu cầu trong vòng bốn mươi tám giờ, để không ai phải chờ hội đồng hay phải lách qua bạn.",
+          "score": 22,
+          "explain_vi": "Cam kết thời gian phản hồi giúp quy trình không trở thành nút thắt.",
+          "next": "end"
+        },
+        {
+          "text": "Tell Jimin the rules are the rules. If the design system can't do it by Friday, Lotus just waits. Consistency is more important than one client's deadline, and he'll get used to it eventually.",
+          "text_vi": "Nói với Jimin luật là luật. Nếu hệ thống thiết kế không làm kịp thứ Sáu thì Lotus cứ chờ. Sự nhất quán quan trọng hơn deadline của một khách hàng, rồi cậu ấy sẽ quen thôi.",
+          "score": 8,
+          "explain_vi": "Luật không có lối thoát cho việc gấp thì sẽ bị lách. Và Linh vừa thành đúng \"cảnh sát nút\" mà cô ấy sợ.",
+          "react": "Jimin just changed his Slack status to \"waiting for a committee\" 🙄 Rules with no exit get worked around.",
+          "react_vi": "Jimin vừa đổi trạng thái Slack thành \"đang chờ hội đồng\" 🙄 Luật không có lối thoát thì sẽ bị lách thôi.",
+          "better": "If it's urgent, Lotus builds a local version, logs it, and it moves into the design system within two sprints.",
+          "better_vi": "Nếu gấp, Lotus làm một bản tạm riêng, ghi lại, và nó được đưa vào hệ thống thiết kế trong vòng hai sprint.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "session booked, rules draft started, and Jimin has offered to merge his fork back \"as a gesture of goodwill\". He wants a thank-you GIF. I've sent him three. One button, one owner, zero button police 🎨✨ Also, I'm keeping Fridays. Fridays are for fonts.",
+      "npcLine_vi": "đã đặt lịch họp, đã bắt đầu soạn luật, và Jimin đề nghị gộp nhánh của cậu ấy lại \"như một cử chỉ thiện chí\". Cậu ấy muốn một ảnh động cảm ơn. Mình gửi ba cái rồi. Một cái nút, một người chịu trách nhiệm, không có cảnh sát nút nào 🎨✨ À, mình vẫn giữ các ngày thứ Sáu. Thứ Sáu là ngày dành cho phông chữ.",
+      "end": true
+    }
+  ]
+}

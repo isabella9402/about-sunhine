@@ -1,0 +1,168 @@
+{
+  "id": "s9-d42-client-heads-up",
+  "stage": 9,
+  "day": 42,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Re: Phase 2 payments, any news?",
+  "title": "Give Mara advance notice of the payments delay",
+  "title_vi": "Báo trước cho Mara về việc tính năng thanh toán bị trễ",
+  "npc": "mara",
+  "location": "open_space",
+  "requires": [
+    "s9-d42-integrated-roadmap"
+  ],
+  "vocab": [
+    "advance-notice",
+    "contingent-on",
+    "fallback"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nQuick one! My VP is visiting your office on Thursday. He wants to see the payments demo, and he wants to tell the stores the launch date. On posters. Again.\nEverything still on track? Please say yes. Or say yes kindly.\nBest,\nMara",
+      "npcLine_vi": "Chào bạn,\nHỏi nhanh thôi! VP của tôi sẽ ghé văn phòng các bạn vào thứ Năm. Anh ấy muốn xem demo phần thanh toán, và muốn thông báo ngày ra mắt cho các cửa hàng. Bằng áp phích (poster). Lại nữa.\nMọi thứ vẫn đúng tiến độ chứ? Làm ơn nói có. Hoặc nói có một cách nhẹ nhàng.\nThân,\nMara",
+      "guide_vi": "Advance notice = báo trước, cho người nhận thời gian chuẩn bị. Tin xấu càng báo sớm càng ít tốn kém. Mở đầu bằng điều quan trọng nhất, rồi tới lý do và kế hoạch.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nI wanted to give you advance notice before Thursday: payments will be up to two weeks late. Our new servers slipped, and payments depend on them. The rest of phase two is on track.\nCould we talk tomorrow at ten?\nBest regards",
+          "text_vi": "Chào chị Mara,\nTôi muốn báo trước (advance notice) để chị có thời gian chuẩn bị trước thứ Năm: phần thanh toán sẽ trễ tới hai tuần. Hệ thống máy chủ mới của chúng tôi bị chậm, và phần thanh toán phụ thuộc vào nó. Phần còn lại của giai đoạn hai vẫn đúng tiến độ.\nMình nói chuyện lúc mười giờ sáng mai được không chị?\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Tin chính ở câu đầu, lý do một câu, phần tốt một câu, và một hành động tiếp theo. Mẫu báo tin xấu chuẩn.",
+          "next": "plan"
+        },
+        {
+          "text": "Hi Mara,\nThanks for asking. Honest answer: not quite. Payments are at risk by up to two weeks because of an infrastructure delay on our side. We have a plan, and I'd rather walk you through it than put it all in an email.\nCould we talk tomorrow, before your VP's visit?\nBest regards",
+          "text_vi": "Chào chị Mara,\nCảm ơn chị đã hỏi. Trả lời thật: chưa hẳn. Phần thanh toán có nguy cơ trễ tới hai tuần vì hạ tầng bên chúng tôi bị chậm. Chúng tôi có kế hoạch, và tôi muốn trình bày trực tiếp hơn là viết hết vào email.\nMình nói chuyện ngày mai, trước chuyến thăm của VP chị, được không?\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Trung thực, nhận trách nhiệm, và hẹn nói chuyện trực tiếp. Rất tốt.",
+          "next": "plan"
+        },
+        {
+          "text": "Hi Mara,\nYes, everything is on track! See you on Thursday. We're really looking forward to showing your VP the demo, and I'm sure the stores will love the posters.\nBest regards",
+          "text_vi": "Chào chị Mara,\nCó ạ, mọi thứ đúng tiến độ! Hẹn gặp chị thứ Năm. Chúng tôi rất mong được cho VP của chị xem demo, và tôi chắc các cửa hàng sẽ thích áp phích lắm.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Bạn vừa nói sai sự thật với khách hàng, đúng lúc họ sắp in áp phích cho bốn trăm cửa hàng.",
+          "react": "Wonderful! I've forwarded this to my VP. He's ordering the posters now. ...This is a real yes, isn't it?",
+          "react_vi": "Tuyệt vời! Tôi đã chuyển email này cho VP. Anh ấy đang đặt in áp phích rồi. ...Đây là \"có\" thật đúng không?",
+          "better": "I wanted to give you advance notice before Thursday: payments will be up to two weeks late.",
+          "better_vi": "Tôi muốn báo trước để chị chuẩn bị trước thứ Năm: phần thanh toán sẽ trễ tới hai tuần.",
+          "next": "posters"
+        }
+      ]
+    },
+    {
+      "id": "posters",
+      "npcLine": "Hi,\nWonderful! I've forwarded your email to my VP. He has ordered the posters. Four hundred stores. He said \"finally, a team that says yes\".\nThe printer needs the final date by six tonight.\nMara",
+      "npcLine_vi": "Chào bạn,\nTuyệt vời! Tôi đã chuyển email của bạn cho VP. Anh ấy đã đặt in áp phích (poster). Bốn trăm cửa hàng. Anh ấy nói \"cuối cùng cũng có một team biết nói có\".\nNhà in cần ngày chính thức trước sáu giờ tối nay.\nMara",
+      "guide_vi": "Bạn vừa báo sai cho khách hàng. Cách duy nhất là sửa ngay, xin lỗi ngắn gọn, và đưa thông tin đúng trước khi áp phích được in.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nPlease hold the posters, and I'm sorry: my last email was wrong. Payments are at risk by up to two weeks because of a server delay on our side. I should have said so. Can we talk in the next hour?\nBest regards",
+          "text_vi": "Chào chị Mara,\nChị làm ơn tạm dừng in áp phích (poster), và tôi xin lỗi: email trước của tôi sai. Phần thanh toán có nguy cơ trễ tới hai tuần vì máy chủ bên chúng tôi bị chậm. Lẽ ra tôi phải nói ngay. Mình nói chuyện trong vòng một giờ tới được không chị?\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Dừng thiệt hại trước, nhận lỗi rõ ràng, rồi nói sự thật. Khó, nhưng đúng.",
+          "next": "plan"
+        },
+        {
+          "text": "Hi Mara,\nGreat news about the posters! Just one small thing: maybe print the date in pencil, if that's possible? Only as a precaution, of course. Nothing to worry about at all.\nBest regards",
+          "text_vi": "Chào chị Mara,\nTin vui về áp phích quá! Chỉ một chuyện nhỏ: chị in ngày bằng bút chì được không ạ? Chỉ để phòng xa thôi, tất nhiên rồi. Không có gì phải lo cả.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Nói vòng vo chỉ làm khách hàng nghi ngờ hơn, và áp phích vẫn sẽ được in sai.",
+          "react": "In pencil? On a poster? ...What aren't you telling me?",
+          "react_vi": "Bằng bút chì? Trên áp phích? ...Bạn đang giấu tôi chuyện gì?",
+          "better": "Please hold the posters, and I'm sorry: my last email was wrong. Payments are at risk by up to two weeks.",
+          "better_vi": "Chị làm ơn tạm dừng in áp phích (poster), và tôi xin lỗi: email trước của tôi sai. Phần thanh toán có nguy cơ trễ tới hai tuần.",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "Hi,\nThank you for telling me now, and not on Thursday in front of him. I mean that.\nTwo questions before tomorrow: is the new date firm, or does it depend on something else? And if it slips again, what's plan B? My VP will ask both. In that order. Loudly.\nMara",
+      "npcLine_vi": "Chào bạn,\nCảm ơn vì đã nói với tôi ngay bây giờ, chứ không phải vào thứ Năm trước mặt anh ấy. Tôi nói thật lòng đấy.\nHai câu hỏi trước buổi gọi ngày mai: ngày mới có chắc chắn không, hay còn phụ thuộc vào điều gì khác? Và nếu nó lại trễ, phương án B là gì? VP của tôi sẽ hỏi cả hai. Theo đúng thứ tự đó. Rất to.\nMara",
+      "guide_vi": "Contingent on = phụ thuộc vào, có điều kiện. Fallback = phương án dự phòng. Nói rõ ngày mới phụ thuộc vào điều gì thì khách hàng tin hơn là một lời hứa chắc nịch.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nHonest answer: the new date is contingent on one thing, our server move finishing in two weeks. We'll confirm on Monday. Fallback: if it slips, the rest of phase two launches on time, and payments follow in a small release.\nBest regards",
+          "text_vi": "Chào chị Mara,\nTrả lời thật: ngày mới phụ thuộc vào (contingent on) một điều, là việc chuyển máy chủ của chúng tôi xong trong hai tuần. Chúng tôi sẽ xác nhận vào thứ Hai. Phương án dự phòng (fallback): nếu nó trễ, phần còn lại của giai đoạn hai vẫn ra mắt đúng hạn, và phần thanh toán theo sau trong một bản release nhỏ.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Nói rõ điều kiện, ngày xác nhận, và phương án dự phòng. Trả lời đúng cả hai câu, đúng thứ tự.",
+          "next": "thursday"
+        },
+        {
+          "text": "Hi Mara,\nGood questions, and your VP is right to ask them. The date depends on our migration, which we'll confirm by Monday. If it slips, the fallback is a separate payments release, so the posters can still go out for everything else.\nBest regards",
+          "text_vi": "Chào chị Mara,\nCâu hỏi rất hay, và VP của chị hỏi vậy là đúng. Ngày này phụ thuộc vào đợt chuyển đổi của chúng tôi, sẽ được xác nhận trước thứ Hai. Nếu nó trễ, phương án dự phòng là một bản release riêng cho phần thanh toán, để áp phích vẫn có thể ra cho mọi thứ khác.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Đầy đủ và tôn trọng người hỏi. Tốt.",
+          "next": "thursday"
+        },
+        {
+          "text": "Hi Mara,\nThe date is one hundred percent firm. I promise. Nothing can go wrong this time.\nBest regards",
+          "text_vi": "Chào chị Mara,\nNgày này chắc chắn một trăm phần trăm. Tôi hứa. Lần này không gì có thể sai được.\nTrân trọng",
+          "score": 3,
+          "explain_vi": "Ngày mới vẫn phụ thuộc vào đợt chuyển đổi. Hứa \"một trăm phần trăm\" là lặp lại đúng lỗi vừa xảy ra. 🤞",
+          "react": "One hundred percent? You said that about the last date. I kept the email.",
+          "react_vi": "Một trăm phần trăm? Bạn đã nói vậy về cái ngày trước. Tôi còn giữ email đấy.",
+          "better": "The new date is contingent on our server move finishing in two weeks. We'll confirm on Monday.",
+          "better_vi": "Ngày mới phụ thuộc vào việc chuyển máy chủ của chúng tôi xong trong hai tuần. Chúng tôi sẽ xác nhận vào thứ Hai.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "thursday",
+      "npcLine": "Hi,\nThat's clear, thank you. Last thing: Thursday. My VP still wants a demo. Should I cancel his visit, or is there something worth showing him?\nMara",
+      "npcLine_vi": "Chào bạn,\nRõ rồi, cảm ơn bạn. Chuyện cuối: thứ Năm. VP của tôi vẫn muốn xem demo. Tôi có nên huỷ chuyến thăm của anh ấy không, hay vẫn có gì đáng cho anh ấy xem?\nMara",
+      "guide_vi": "Đừng né cuộc gặp. Cho khách xem những gì đã xong, rồi tự mình trình bày kế hoạch cho phần bị trễ. Gặp trực tiếp giúp lấy lại niềm tin nhanh hơn email.",
+      "choices": [
+        {
+          "text": "Hi Mara,\nPlease don't cancel. Let's show him what's ready: referrals and the new rewards screen, live. Then I'll walk him through the payments plan myself. Better he hears it from us in person.\nBest regards",
+          "text_vi": "Chào chị Mara,\nChị đừng huỷ nhé. Mình cho anh ấy xem những gì đã sẵn sàng: tính năng giới thiệu bạn bè và màn hình đổi thưởng mới, chạy thật. Rồi tôi sẽ tự trình bày kế hoạch cho phần thanh toán. Anh ấy nghe trực tiếp từ chúng tôi thì tốt hơn.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Biến chuyến thăm thành cơ hội: khoe phần đã xong, tự mình nói phần bị trễ.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nKeep the visit, but let's change the agenda: a short demo of what's working, then fifteen minutes on the payments plan, with Daniel there to answer server questions.\nBest regards",
+          "text_vi": "Chào chị Mara,\nCứ giữ chuyến thăm, nhưng mình đổi chương trình họp nhé: một demo ngắn những gì đang chạy, rồi mười lăm phút về kế hoạch phần thanh toán, có Daniel ở đó để trả lời câu hỏi về máy chủ.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Giữ cuộc gặp và chuẩn bị đúng người trả lời. Rất chuyên nghiệp.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Mara,\nMaybe cancel it? Tell him we're too busy this week. If he doesn't come, he can't ask about payments, and that buys us another week before anyone has to explain anything.\nBest regards",
+          "text_vi": "Chào chị Mara,\nHay chị huỷ đi? Cứ nói với anh ấy là tuần này chúng tôi bận quá. Anh ấy không tới thì không hỏi về phần thanh toán được, và mình có thêm một tuần trước khi phải giải thích gì đó.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Vừa xin lỗi vì báo tin trễ, giờ lại muốn né khách hàng. Mara sẽ thấy ngay.",
+          "react": "Cancel my VP? Nobody cancels my VP. Even his dentist reschedules around him.",
+          "react_vi": "Huỷ VP của tôi á? Không ai huỷ được VP của tôi. Đến nha sĩ của anh ấy còn phải dời lịch theo anh ấy.",
+          "better": "Please don't cancel. Let's show him what's ready, then I'll walk him through the payments plan myself.",
+          "better_vi": "Chị đừng huỷ nhé. Mình cho anh ấy xem những gì đã sẵn sàng, rồi tôi sẽ tự trình bày kế hoạch phần thanh toán.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nThank you. Truly. I've told my VP: the date is contingent on your server move, we'll know on Monday, and there's a fallback. He said \"hm\". In his language, \"hm\" is very positive.\nThe posters are on hold. The print shop is upset. I've sent the print shop cookies.\nSee you at ten,\nMara",
+      "npcLine_vi": "Chào bạn,\nCảm ơn bạn. Thật lòng. Tôi đã nói với VP: ngày ra mắt phụ thuộc vào việc chuyển máy chủ bên bạn, thứ Hai sẽ biết, và có phương án dự phòng. Anh ấy nói \"hừm\". Trong ngôn ngữ của anh ấy, \"hừm\" là rất tích cực.\nÁp phích đã tạm dừng. Nhà in đang bực. Tôi đã gửi bánh quy cho nhà in.\nHẹn gặp lúc mười giờ,\nMara",
+      "end": true
+    }
+  ]
+}

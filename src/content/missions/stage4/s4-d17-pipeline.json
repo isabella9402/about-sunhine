@@ -28,6 +28,7 @@
       "choices": [
         {
           "text": "They do, yes, which is strange. Can we read the log together? I want to see the exact error.",
+          "text_vi": "Đúng vậy, lạ thật. Mình cùng đọc log được không? Mình muốn xem chính xác lỗi là gì.",
           "score": 25,
           "rep": {
             "team": 1
@@ -37,17 +38,20 @@
         },
         {
           "text": "They pass locally, so something is different in CI. Maybe the Node version? What does the stack trace say?",
+          "text_vi": "Ở máy mình thì qua, vậy là có gì đó khác trên CI. Có khi do phiên bản Node? Dấu vết ngăn xếp (stack trace) báo gì?",
           "score": 22,
           "explain_vi": "Suy luận đúng hướng: môi trường khác nhau. Và hỏi đúng thứ cần xem.",
           "next": "logs"
         },
         {
           "text": "Yes! So the pipeline is wrong, not my code. Can you restart the pipeline? I think it's just having a bad day.",
+          "text_vi": "Đúng! Vậy là pipeline sai, không phải code của mình. Bạn chạy lại pipeline được không? Chắc nó đang có một ngày tệ thôi.",
           "score": 3,
           "explain_vi": "Quy trình CI (pipeline) hiếm khi sai. Và Daniel đang đứng ngay đây. 😐",
           "react": "Pipelines don't have bad days. I do. Today is becoming one.",
           "react_vi": "Quy trình CI (pipeline) không có ngày tồi tệ. Mình thì có. Hôm nay đang thành một ngày như vậy.",
           "better": "They pass locally, so something is different in CI. Can we read the log together?",
+          "better_vi": "Ở máy mình thì qua, vậy là có gì đó khác trên CI. Mình cùng đọc log được không?",
           "retry": true
         }
       ]
@@ -60,6 +64,7 @@
       "choices": [
         {
           "text": "It's a time zone bug! My code uses the server's local time: UTC+7 on my laptop, UTC in CI. That's why it only passes locally.",
+          "text_vi": "Là bug múi giờ! Code của mình dùng giờ địa phương của server: trên laptop mình là UTC+7, trên CI là UTC. Vì vậy nó chỉ qua ở máy mình.",
           "score": 25,
           "rep": {
             "team": 1
@@ -69,17 +74,20 @@
         },
         {
           "text": "Seven hours... is the CI server in a different time zone from my laptop? Or maybe the test data is different in CI?",
+          "text_vi": "Bảy tiếng... có phải server CI ở múi giờ khác với laptop mình không? Hay dữ liệu test trên CI khác?",
           "score": 20,
           "explain_vi": "Đúng hướng, dù còn đang hỏi. Daniel gật đầu.",
           "next": "flaky"
         },
         {
           "text": "Can I just re-run it? Sometimes the pipeline is just slow or unlucky, and it goes green the second time.",
+          "text_vi": "Mình chạy lại được không? Đôi khi pipeline chỉ chậm hay xui thôi, lần thứ hai là xanh.",
           "score": 4,
           "explain_vi": "Chạy lại không sửa được lỗi múi giờ. Nó sẽ đỏ lại, đúng 7 tiếng một lần. 😅",
           "react": "Sure. And I'll re-roll my salary until it's bigger.",
           "react_vi": "Được thôi. Rồi mình cũng quay lại lương cho tới khi nó to hơn.",
           "better": "It's a time zone bug! My code uses local time. On my laptop that's UTC+7, in CI it's UTC.",
+          "better_vi": "Là bug múi giờ! Code của mình dùng giờ địa phương. Trên laptop mình là UTC+7, trên CI là UTC.",
           "retry": true
         }
       ]
@@ -92,6 +100,7 @@
       "choices": [
         {
           "text": "I'll store times in UTC and convert to each user's time zone. In the test, I'll use a fake clock, so it never depends on real time.",
+          "text_vi": "Mình sẽ lưu thời gian theo UTC rồi chuyển sang múi giờ của từng người dùng. Trong test, mình dùng đồng hồ giả (fake clock), để nó không bao giờ phụ thuộc vào giờ thật.",
           "score": 25,
           "rep": {
             "team": 1
@@ -101,17 +110,20 @@
         },
         {
           "text": "I'll pass the time zone in explicitly and freeze the clock in the test. No more re-runs, and I'll add a test for London and Hanoi.",
+          "text_vi": "Mình sẽ truyền múi giờ vào một cách tường minh và cố định đồng hồ trong test. Không phải chạy lại nữa, và mình sẽ thêm test cho London và Hà Nội.",
           "score": 22,
           "explain_vi": "Giải pháp đúng, nói ngắn gọn.",
           "next": "twist"
         },
         {
           "text": "Let's skip that test for now and fix it later. It fails randomly anyway, so it's only slowing everyone down.",
+          "text_vi": "Tạm bỏ qua test đó rồi sửa sau đi. Đằng nào nó cũng hỏng ngẫu nhiên, chỉ làm mọi người chậm lại thôi.",
           "score": 8,
           "explain_vi": "\"Later\" trong phần mềm thường có nghĩa là \"không bao giờ\".",
           "react": "'Later.' My favourite word. It's where tickets go to retire.",
           "react_vi": "'Để sau.' Từ mình thích nhất. Đó là nơi ticket về hưu.",
           "better": "I'll store times in UTC and convert to each user's time zone, and use a fake clock in the test.",
+          "better_vi": "Mình sẽ lưu thời gian theo UTC rồi chuyển sang múi giờ của từng người dùng, và dùng fake clock trong test.",
           "next": "skip"
         }
       ]
@@ -124,17 +136,20 @@
       "choices": [
         {
           "text": "Fair point. I'll fix the time zone handling properly and use a fake clock in the test.",
+          "text_vi": "Có lý. Mình sẽ xử lý múi giờ cho đàng hoàng và dùng đồng hồ giả (fake clock) trong test.",
           "score": 25,
           "explain_vi": "Nhận góp ý nhanh, chọn cách sửa đúng.",
           "next": "twist"
         },
         {
           "text": "120 managers is basically nobody. My TikTok videos get more views than that.",
+          "text_vi": "120 quản lý thì coi như chẳng có ai. Video TikTok của mình còn nhiều lượt xem hơn.",
           "score": 2,
           "explain_vi": "So sánh 120 quản lý của khách hàng với lượt xem TikTok? Mỗi người trong số đó đều nhận báo cáo sai giờ. Và họ có email của Bank. 😬",
           "react": "Your TikTok viewers don't sign our contract. Those 120 do.",
           "react_vi": "Người xem TikTok của bạn không ký hợp đồng với mình. 120 người kia thì có.",
           "better": "Fair point. I'll fix the time zone handling properly and use a fake clock in the test.",
+          "better_vi": "Có lý. Mình sẽ xử lý múi giờ cho đàng hoàng và dùng fake clock trong test.",
           "retry": true
         }
       ]
@@ -147,6 +162,7 @@
       "choices": [
         {
           "text": "I don't think so, but let me check. ...My diff only touches the scheduler and its tests. Could it be the deploy key?",
+          "text_vi": "Mình nghĩ là không, nhưng để mình kiểm tra. ...Diff của mình chỉ động vào bộ lập lịch và test của nó. Có khi nào do khóa deploy (deploy key) không?",
           "score": 25,
           "rep": {
             "team": 1
@@ -156,17 +172,20 @@
         },
         {
           "text": "No, I only changed the scheduler, so it can't be mine. Did any credentials or permissions expire last night? That happens a lot.",
+          "text_vi": "Không, mình chỉ sửa bộ lập lịch, nên không thể là của mình. Tối qua có thông tin đăng nhập hay quyền nào hết hạn không? Chuyện đó hay xảy ra lắm.",
           "score": 22,
           "explain_vi": "Tự tin và hỏi đúng hướng.",
           "next": "key"
         },
         {
           "text": "Oh no. Sorry! I'll revert everything right now and we can try again from the old version, just to be safe.",
+          "text_vi": "Ôi không. Xin lỗi! Mình hoàn tác hết ngay bây giờ rồi thử lại từ phiên bản cũ, cho an toàn.",
           "score": 5,
           "explain_vi": "Hoảng loạn revert khi chưa biết nguyên nhân. Kiểm tra diff trước đã.",
           "react": "Revert everything? Slow down. Panic is not a debugging tool. Check first?",
           "react_vi": "Hoàn tác (revert) hết à? Chậm lại. Hoảng loạn không phải công cụ debug. Kiểm tra trước đã?",
           "better": "I don't think so, but let me check. My diff only touches the scheduler. Could it be the deploy key?",
+          "better_vi": "Mình nghĩ là không, nhưng để mình kiểm tra. Diff của mình chỉ động vào bộ lập lịch. Có khi nào do deploy key không?",
           "retry": true
         }
       ]
@@ -179,6 +198,7 @@
       "choices": [
         {
           "text": "Green tests in CI first. Then staging, and test reports for London and Hanoi: both should arrive at 8 a.m. their time.",
+          "text_vi": "Trước tiên test trên CI phải xanh. Sau đó lên staging, rồi test báo cáo cho London và Hà Nội: cả hai phải đến lúc 8 giờ sáng theo giờ địa phương.",
           "score": 25,
           "rep": {
             "team": 1
@@ -188,17 +208,20 @@
         },
         {
           "text": "Green pipeline, deploy to staging, then check the logs and one real report. And I'll set a reminder for the next key.",
+          "text_vi": "Pipeline xanh, deploy lên staging, rồi kiểm tra log và một báo cáo thật. Và mình sẽ đặt lời nhắc cho lần đổi khóa tới.",
           "score": 20,
           "explain_vi": "Đủ các bước cơ bản.",
           "next": "end"
         },
         {
           "text": "It's fixed now, so let's deploy straight to production. Staging already failed twice, and we're wasting time.",
+          "text_vi": "Giờ sửa xong rồi, deploy thẳng lên production đi. Staging đã hỏng hai lần rồi, mình đang phí thời gian.",
           "score": 3,
           "explain_vi": "Bỏ qua staging sau hai lần đỏ liên tiếp? Daniel vừa già thêm một tuổi. 😐",
           "react": "Skip staging after two red runs? My blood pressure has a dashboard too.",
           "react_vi": "Bỏ qua staging sau hai lần đỏ? Huyết áp của mình cũng có bảng theo dõi (dashboard) đấy.",
           "better": "Green tests in CI, then deploy to staging and check a test report arrives at 8 a.m.",
+          "better_vi": "Test trên CI xanh, rồi deploy lên staging và kiểm tra một báo cáo thử đến lúc 8 giờ sáng.",
           "retry": true
         }
       ]

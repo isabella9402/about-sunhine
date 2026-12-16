@@ -1,0 +1,146 @@
+{
+  "id": "s8-d40-escalation",
+  "stage": 8,
+  "day": 40,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Reply to Priya's escalation",
+  "title_vi": "Trả lời email khiếu nại của Priya",
+  "npc": "hana",
+  "location": "open_space",
+  "vocab": [
+    "missed-milestone",
+    "get-defensive",
+    "holding-statement"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "forwarding Priya's email 😰\n> \"The scanner pilot was due yesterday. I found out it's late from my warehouse manager, not from you. I have 40 staff trained for a system that doesn't work yet. A missed milestone in week three. Unacceptable. Priya\"\nBank replied-all with one word: 'Noted.' 😬 what do we say??",
+      "npcLine_vi": "em chuyển tiếp email của chị Priya 😰\n> \"Đợt thử nghiệm máy quét lẽ ra xong từ hôm qua. Tôi biết nó bị trễ qua quản lý kho của tôi, chứ không phải từ các bạn. Tôi có 40 nhân viên đã được đào tạo cho một hệ thống chưa chạy được. Trễ cột mốc ngay tuần thứ ba. Không thể chấp nhận. Priya\"\nanh Bank trả lời tất cả đúng một chữ: 'Đã ghi nhận.' 😬 mình nói gì bây giờ ạ??",
+      "guide_vi": "Missed milestone = trễ cột mốc. Khi khách khiếu nại, trả lời nhanh: ghi nhận sự việc, nhận phần của mình, hẹn một cuộc gọi. Câu trả lời đầy đủ có thể đến sau.",
+      "choices": [
+        {
+          "text": "first, a fast holding statement, not the full answer. we acknowledge, we own the fact that she heard it from someone else, and we offer a call today. I'll draft it now",
+          "text_vi": "trước tiên là một thư trả lời tạm thật nhanh, chưa phải câu trả lời đầy đủ. mình ghi nhận, nhận lỗi vì chị ấy phải nghe tin từ người khác, và đề nghị một cuộc gọi hôm nay. mình soạn ngay đây",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ưu tiên tốc độ và sự thừa nhận, để phần giải thích cho cuộc gọi.",
+          "next": "facts"
+        },
+        {
+          "text": "we reply within the hour, and the hardest part goes first: she found out from her own team, and that's on us. then a call, today, with the facts and a plan",
+          "text_vi": "mình trả lời trong vòng một tiếng, và phần khó nhất nói trước: chị ấy biết tin từ chính người của mình, và đó là lỗi của bên mình. sau đó là một cuộc gọi, ngay hôm nay, có dữ kiện và kế hoạch",
+          "score": 22,
+          "explain_vi": "Đúng thứ tự: nhận lỗi trước, kế hoạch sau.",
+          "next": "facts"
+        },
+        {
+          "text": "let's wait until we have the full root cause. no point replying until we know everything",
+          "text_vi": "mình đợi tới khi có đủ nguyên nhân gốc đã. trả lời khi chưa biết hết thì cũng chẳng để làm gì",
+          "score": 8,
+          "explain_vi": "Im lặng thêm vài tiếng sau khi khách đã biết tin từ người khác: cơn giận sẽ tăng gấp đôi.",
+          "react": "she's refreshing her inbox. I can feel it from here 😰",
+          "react_vi": "chị ấy đang làm mới hộp thư liên tục. em cảm nhận được từ đây luôn 😰",
+          "better": "first, a fast holding statement: acknowledge, own it, and offer a call today",
+          "better_vi": "trước tiên là thư trả lời tạm thật nhanh: ghi nhận, nhận lỗi, và đề nghị một cuộc gọi hôm nay",
+          "next": "facts"
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "npcLine": "ok here's what Jungkook just told me: the vendor sent the test environment 4 days late. we wrote 'amber' in the weekly status. but nobody actually called Priya. so... it's kind of the vendor's fault? can we say that? like, a lot?",
+      "npcLine_vi": "ok đây là điều anh Jungkook vừa nói với em: nhà cung cấp gửi môi trường test trễ 4 ngày. bên mình ghi 'vàng' trong báo cáo tuần. nhưng không ai thật sự gọi cho chị Priya. vậy là... cũng tại nhà cung cấp mà? mình nói vậy được không ạ? kiểu, nói thật nhiều?",
+      "guide_vi": "Get defensive = phản ứng phòng thủ, vội chống chế và đổ lỗi. Nêu sự thật một cách trung lập, nhận phần của mình (đã không báo đủ rõ), và đừng mở đầu bằng lời bào chữa.",
+      "choices": [
+        {
+          "text": "we'll mention the vendor delay as a fact, not an excuse. our part is real: we flagged it in a report, not to her face. if we get defensive now, she stops listening",
+          "text_vi": "mình sẽ nêu việc nhà cung cấp trễ như một dữ kiện, không phải lời bào chữa. phần lỗi của mình là có thật: mình chỉ ghi vào báo cáo, không nói trực tiếp với chị ấy. giờ mà phản ứng phòng thủ thì chị ấy sẽ không nghe nữa",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Phân biệt dữ kiện và lời bào chữa, nhận đúng phần của mình, và giải thích cho Hana lý do.",
+          "next": "send"
+        },
+        {
+          "text": "facts yes, blame no. one line on the vendor delay, then what we're doing about it. she cares about her 40 staff a lot more than whose fault it was",
+          "text_vi": "dữ kiện thì được, đổ lỗi thì không. một dòng về việc nhà cung cấp trễ, rồi tới việc mình đang làm gì. chị ấy quan tâm tới 40 nhân viên của mình hơn nhiều so với chuyện lỗi của ai",
+          "score": 22,
+          "explain_vi": "Ngắn gọn, đặt mình vào vị trí khách. Tốt.",
+          "next": "send"
+        },
+        {
+          "text": "yes, put the vendor in the first line, in bold. it's true, and it shows it wasn't us",
+          "text_vi": "ừ, đưa nhà cung cấp lên dòng đầu, in đậm. đúng sự thật mà, và nó cho thấy không phải tại mình",
+          "score": 8,
+          "explain_vi": "Đúng sự thật, nhưng đặt ở dòng đầu thì nghe như né trách nhiệm. Priya sẽ hỏi: vậy sao các bạn không báo tôi?",
+          "react": "Priya will ask 'then why didn't you tell me?' and I don't have a good answer 🫠",
+          "react_vi": "chị Priya sẽ hỏi 'vậy sao các bạn không báo tôi?' và em không có câu trả lời nào hay cả 🫠",
+          "better": "we'll mention the vendor delay as a fact, not an excuse. our part: we never called her",
+          "better_vi": "mình nêu việc nhà cung cấp trễ như dữ kiện, không phải lời bào chữa. phần của mình: mình đã không gọi cho chị ấy",
+          "next": "send"
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "npcLine": "ok I think I get it. can you write the actual reply? I'll learn by watching 👀 to Priya, Bank in CC.",
+      "npcLine_vi": "ok em nghĩ là em hiểu rồi. anh/chị viết thư trả lời thật được không ạ? em sẽ học bằng cách xem 👀 gửi chị Priya, đồng gửi anh Bank.",
+      "guide_vi": "Holding statement = thư hoặc thông báo tạm, ngắn: ghi nhận, nhận trách nhiệm, bước tiếp theo và thời gian. Chưa cần giải thích hết.",
+      "choices": [
+        {
+          "text": "\"Hi Priya, you're right: you should have heard this from us first, and I'm sorry you didn't. The pilot is late. I'd like to walk you through the facts and a recovery plan on a call today. Are you free at 2?\"",
+          "text_vi": "\"Chào chị Priya, chị nói đúng: lẽ ra chị phải được nghe tin này từ chúng tôi trước, và tôi xin lỗi vì điều đó đã không xảy ra. Đợt thử nghiệm bị trễ. Tôi muốn trình bày dữ kiện và kế hoạch khắc phục trong một cuộc gọi hôm nay. Chị có rảnh lúc 2 giờ không?\"",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Thừa nhận điều làm khách đau nhất, xin lỗi đúng một lần, nêu sự thật, hẹn giờ cụ thể.",
+          "next": "end"
+        },
+        {
+          "text": "\"Hi Priya, thank you for raising this, and I'm sorry. We missed the milestone, and we didn't tell you early enough. I'll call you today with the facts, a new date, and what we're changing.\"",
+          "text_vi": "\"Chào chị Priya, cảm ơn chị đã lên tiếng, và tôi xin lỗi. Chúng tôi đã trễ cột mốc, và đã không báo chị đủ sớm. Hôm nay tôi sẽ gọi cho chị với các dữ kiện, ngày mới, và những gì chúng tôi sẽ thay đổi.\"",
+          "score": 22,
+          "explain_vi": "Nhận lỗi rõ ràng và hứa nội dung cuộc gọi. Thiếu giờ cụ thể, nhưng vẫn tốt.",
+          "next": "end"
+        },
+        {
+          "text": "\"Hi Priya, as per our weekly status of the 12th, the pilot was flagged as amber due to vendor delays outside our control. Please refer to page 3.\"",
+          "text_vi": "\"Chào chị Priya, theo báo cáo tuần ngày 12 của chúng tôi, đợt thử nghiệm đã được đánh dấu vàng do nhà cung cấp trễ, ngoài tầm kiểm soát của chúng tôi. Vui lòng xem trang 3.\"",
+          "score": 8,
+          "explain_vi": "Đọc như một văn bản pháp lý: \"theo báo cáo ngày 12\", \"ngoài tầm kiểm soát\". Đây chính là phản ứng phòng thủ.",
+          "react": "'Please refer to page 3.' Priya is going to print this and circle it 😬",
+          "react_vi": "'Vui lòng xem trang 3.' Chị Priya sẽ in cái này ra và khoanh tròn mất 😬",
+          "better": "\"Hi Priya, you're right: you should have heard this from us first. Call today at 2?\"",
+          "better_vi": "\"Chào chị Priya, chị nói đúng: lẽ ra chị phải nghe tin này từ chúng tôi trước. Gọi lúc 2 giờ hôm nay được không?\"",
+          "next": "end"
+        },
+        {
+          "text": "\"Hi Priya, 'unacceptable' is a strong word 🙂 let's stay positive! Everything will be fine.\"",
+          "text_vi": "\"Chào chị Priya, 'không thể chấp nhận' là từ hơi nặng đấy 🙂 mình cùng tích cực lên nhé! Mọi chuyện sẽ ổn thôi.\"",
+          "score": 2,
+          "explain_vi": "Sửa từ ngữ của một khách hàng đang giận, kèm mặt cười. Bank đang ở trong phần đồng gửi.",
+          "react": "Bank is in CC. I think he just stood up. 😱",
+          "react_vi": "anh Bank đang ở trong CC. em nghĩ anh ấy vừa đứng bật dậy. 😱",
+          "better": "\"Hi Priya, you're right, and I'm sorry. Can we talk today at 2?\"",
+          "better_vi": "\"Chào chị Priya, chị nói đúng, và tôi xin lỗi. Hôm nay mình nói chuyện lúc 2 giờ được không?\"",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "sent!! 📨 Priya replied in six minutes: 'Two o'clock. Bring the plan.' Bank replied-all again: 'Good.' that's one word better than 'Noted'!! and Copter liked the email. Copter has never liked an email before. Copter doesn't know how to unlike it 😅",
+      "npcLine_vi": "gửi rồi!! 📨 chị Priya trả lời sau sáu phút: 'Hai giờ. Mang theo kế hoạch.' anh Bank lại trả lời tất cả: 'Tốt.' hơn chữ 'Đã ghi nhận' một bậc rồi!! và anh Copter thả thích email. anh Copter chưa bao giờ thả thích email nào. anh ấy không biết cách bỏ thích 😅",
+      "end": true
+    }
+  ]
+}

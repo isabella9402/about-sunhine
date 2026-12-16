@@ -1,0 +1,173 @@
+{
+  "id": "s9-d42-dependency-map",
+  "stage": 9,
+  "day": 42,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Find the critical path with Daniel",
+  "title_vi": "Tìm đường găng cùng Daniel",
+  "npc": "daniel",
+  "location": "it_helpdesk",
+  "vocab": [
+    "hard-dependency",
+    "float",
+    "critical-path",
+    "long-pole"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Daniel has a diagram taped to the server cabinet. It has a lot of arrows. \"Right. The new cluster slips two weeks, maybe three. Lotus payments sit on it. Nova's live tracking sits on it. The design system sits on nothing, which is why Linh is humming.\" He taps the middle box. \"Where do you want to start?\"",
+      "npcLine_vi": "Daniel dán một sơ đồ lên tủ máy chủ. Nó có rất nhiều mũi tên. \"Được rồi. Cụm máy chủ (cluster) mới trễ hai tuần, có khi ba. Phần thanh toán của Lotus nằm trên nó. Tính năng theo dõi trực tiếp của Nova nằm trên nó. Hệ thống thiết kế chẳng nằm trên gì cả, nên Linh đang ngân nga hát.\" Anh ấy gõ vào ô ở giữa. \"Bạn muốn bắt đầu từ đâu?\"",
+      "guide_vi": "Hard dependency = phụ thuộc cứng: việc B không thể làm hoặc hoàn thành nếu việc A chưa xong. Soft dependency = phụ thuộc mềm: có cách làm tạm khác. Phân loại trước, rồi mới tính tác động.",
+      "choices": [
+        {
+          "text": "Let's sort hard from soft dependencies first. Which work truly can't move without the new cluster, and which could run somewhere else for a while?",
+          "text_vi": "Mình tách phụ thuộc cứng và phụ thuộc mềm trước nhé. Việc nào thật sự không thể chạy nếu thiếu cụm máy chủ mới, và việc nào có thể tạm chạy ở chỗ khác một thời gian?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Phân loại trước khi hoảng. Đây là bước đầu tiên khi phân tích phụ thuộc.",
+          "next": "sort"
+        },
+        {
+          "text": "With dates. If the cluster lands three weeks late, what's the first deadline we actually miss, and for which client?",
+          "text_vi": "Bắt đầu bằng ngày tháng. Nếu cụm máy chủ trễ ba tuần, deadline đầu tiên mình thật sự lỡ là cái nào, và của khách hàng nào?",
+          "score": 22,
+          "explain_vi": "Đi thẳng vào tác động với khách hàng. Thực tế và sắc bén.",
+          "next": "sort"
+        },
+        {
+          "text": "Can't we just push everything back three weeks across all three projects? Same delay for everyone keeps it simple and fair, and nobody feels singled out by the plan.",
+          "text_vi": "Mình dời hết mọi thứ của cả ba dự án lại ba tuần không được à? Ai cũng trễ như nhau thì đơn giản và công bằng, không ai thấy mình bị nhắm tới trong kế hoạch.",
+          "score": 8,
+          "explain_vi": "Dời cả những việc không bị ảnh hưởng là tự làm chậm cả chương trình. Phải biết việc nào thật sự phụ thuộc.",
+          "react": "Push the design system back too? It doesn't even need the cluster. Linh would stop humming.",
+          "react_vi": "Dời cả hệ thống thiết kế á? Nó còn chẳng cần cụm máy chủ. Linh sẽ thôi ngân nga mất.",
+          "better": "Let's sort hard from soft dependencies first: what truly can't move without the new cluster?",
+          "better_vi": "Mình tách phụ thuộc cứng và mềm trước: việc nào thật sự không chạy được nếu thiếu cụm máy chủ mới?",
+          "next": "sort"
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "npcLine": "Daniel picks up two markers. \"Hard dependency: Lotus payments. The payment provider only accepts traffic from the new cluster's addresses. No cluster, no payments. Soft: Nova tracking. It could run on the old servers for a month. Ugly, but it would run.\" He caps the marker. \"Ugly is my middle name. My actual middle name is Min-jun.\"",
+      "npcLine_vi": "Daniel cầm hai cây bút dạ. \"Phụ thuộc cứng (hard dependency): thanh toán của Lotus. Nhà cung cấp thanh toán chỉ nhận lưu lượng từ địa chỉ của cụm máy chủ mới. Không có cụm, không có thanh toán. Mềm: theo dõi đơn của Nova. Nó có thể chạy trên server cũ một tháng. Xấu, nhưng chạy được.\" Anh ấy đậy nắp bút. \"Xấu là tên đệm của mình. Tên đệm thật của mình là Min-jun.\"",
+      "guide_vi": "Float = thời gian dự trữ: một việc có thể trễ bao lâu mà không làm trễ ngày kết thúc. Critical path = đường găng: chuỗi việc dài nhất, không có thời gian dự trữ. Hỏi về float để biết việc nào thật sự gấp.",
+      "choices": [
+        {
+          "text": "Then how much float does Lotus payments have? If its launch date is fixed, a three-week slip could put your migration on the critical path for the whole program.",
+          "text_vi": "Vậy phần thanh toán của Lotus còn bao nhiêu thời gian dự trữ (float)? Nếu ngày ra mắt đã cố định, trễ ba tuần có thể đưa đợt chuyển đổi của bạn lên đường găng (critical path) của cả chương trình.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Hỏi đúng câu: còn bao nhiêu dự trữ, và việc này có nằm trên đường găng không.",
+          "next": "longpole"
+        },
+        {
+          "text": "Good. So Nova has a workaround and Lotus doesn't. Let's check Lotus's dates first: is there any slack before Mara's payments launch?",
+          "text_vi": "Tốt. Vậy Nova có cách làm tạm còn Lotus thì không. Mình kiểm tra lịch của Lotus trước: trước ngày ra mắt thanh toán của Mara còn khoảng trống nào không?",
+          "score": 22,
+          "explain_vi": "Tập trung đúng vào chỗ không có lối thoát. Rất tốt.",
+          "next": "longpole"
+        },
+        {
+          "text": "Great, so Nova's fine. Let's leave Nova on the old servers permanently, then. If it runs, it runs, and nobody will remember it's there in a year.",
+          "text_vi": "Tuyệt, vậy Nova ổn. Thế thì cứ để Nova trên server cũ luôn đi. Chạy được là được, một năm nữa chẳng ai nhớ nó nằm đó đâu.",
+          "score": 8,
+          "explain_vi": "Giải pháp tạm mà không có ngày kết thúc sẽ thành nợ kỹ thuật vĩnh viễn.",
+          "react": "\"Nobody will remember.\" That's how every scary old server in this building was born.",
+          "react_vi": "\"Chẳng ai nhớ đâu.\" Mọi con server cũ đáng sợ trong toà nhà này đều ra đời như vậy đấy.",
+          "better": "Then how much float does Lotus payments have? The migration might be on the critical path.",
+          "better_vi": "Vậy phần thanh toán của Lotus còn bao nhiêu thời gian dự trữ? Đợt chuyển đổi có thể nằm trên đường găng.",
+          "next": "longpole"
+        }
+      ]
+    },
+    {
+      "id": "longpole",
+      "npcLine": "Daniel counts on the diagram. \"Lotus payments launch in five weeks. Integration testing needs two weeks after the cluster is ready. The cluster needs three more weeks, maybe four. So: zero float. Maybe minus one.\" He sighs. \"Congratulations. My migration is the long pole in the tent.\"",
+      "npcLine_vi": "Daniel đếm trên sơ đồ. \"Thanh toán của Lotus ra mắt sau năm tuần. Kiểm thử tích hợp cần hai tuần sau khi cụm máy chủ sẵn sàng. Cụm máy chủ cần thêm ba tuần, có khi bốn. Vậy là: không có thời gian dự trữ. Có khi âm một tuần.\" Anh ấy thở dài. \"Chúc mừng. Đợt chuyển đổi của mình là cây cột dài nhất trong lều (long pole in the tent).\"",
+      "guide_vi": "Long pole (in the tent) = việc tốn thời gian nhất, quyết định ngày hoàn thành của cả kế hoạch. Đã biết nó thì dồn sức rút ngắn nó, hoặc tách những việc khác ra khỏi nó.",
+      "choices": [
+        {
+          "text": "Then the migration is our critical path, and everything goes into shortening it. What would get you to three weeks for sure: more people, less scope, or a smaller first cut?",
+          "text_vi": "Vậy đợt chuyển đổi là đường găng của mình, và mọi nỗ lực dồn vào rút ngắn nó. Cần gì để chắc chắn xong trong ba tuần: thêm người, bớt phạm vi, hay làm một phần nhỏ trước?",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Gọi tên đường găng, rồi hỏi người làm cần gì để rút ngắn, kèm sẵn các lựa chọn.",
+          "next": "ask"
+        },
+        {
+          "text": "Okay, zero float means we decide today, not next week. Could you give me two options: the fastest safe migration, and a minimal version just for payments?",
+          "text_vi": "Được, không có dự trữ nghĩa là phải quyết hôm nay, không phải tuần sau. Bạn đưa mình hai phương án được không: cách chuyển đổi nhanh nhất mà an toàn, và một bản tối thiểu chỉ cho phần thanh toán?",
+          "score": 22,
+          "explain_vi": "Hiểu đúng mức độ gấp và xin phương án thay vì tự đoán.",
+          "next": "ask"
+        },
+        {
+          "text": "Long pole in the tent? Daniel, this is not the time for camping stories.",
+          "text_vi": "Cây cột trong lều á? Daniel, giờ không phải lúc kể chuyện cắm trại đâu.",
+          "score": 3,
+          "explain_vi": "\"Long pole in the tent\" là thuật ngữ thật trong quản lý tiến độ, không phải chuyện cắm trại. ⛺",
+          "react": "It's not camping. It's project management. Although I'd rather be camping right now.",
+          "react_vi": "Không phải cắm trại. Là quản lý dự án đấy. Dù giờ mình thà đi cắm trại còn hơn.",
+          "better": "Then the migration is our critical path. What would get you to three weeks for sure?",
+          "better_vi": "Vậy đợt chuyển đổi là đường găng của mình. Cần gì để chắc chắn xong trong ba tuần?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "npcLine": "Daniel thinks. \"Honestly? Split it. Payments only need the network and one database moved. Everything else can follow later. That's two weeks, if Suga helps on the weekend and nobody touches production.\" He looks at you. \"That last part is your job.\"",
+      "npcLine_vi": "Daniel suy nghĩ. \"Nói thật nhé? Tách nó ra. Phần thanh toán chỉ cần chuyển mạng và một cơ sở dữ liệu. Mọi thứ khác làm sau cũng được. Vậy là hai tuần, nếu Suga giúp vào cuối tuần và không ai đụng vào môi trường thật (production).\" Anh ấy nhìn bạn. \"Phần cuối đó là việc của bạn.\"",
+      "guide_vi": "Chấp nhận phương án có điều kiện, và nhận phần việc của mình: bảo vệ thời gian cho người làm, và nói chuyện với những người bị ảnh hưởng.",
+      "choices": [
+        {
+          "text": "Deal. Payments first, the rest later. I'll protect your two weeks: no new requests to you, I'll ask Suga about the weekend, and I'll tell Bank and Mara today.",
+          "text_vi": "Chốt. Thanh toán trước, phần còn lại sau. Mình sẽ bảo vệ hai tuần của bạn: không ai gửi yêu cầu mới cho bạn, mình sẽ hỏi Suga về cuối tuần, và báo anh Bank với Mara trong hôm nay.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận đúng phần việc Daniel giao: chặn yêu cầu mới, lo người, và báo lên trên. Đây là việc của Quản lý chương trình.",
+          "next": "end"
+        },
+        {
+          "text": "Let's do it. I'll put the split on the integrated roadmap and run it past Bank at two, so the decision is official before anyone starts the weekend work.",
+          "text_vi": "Làm vậy đi. Mình sẽ đưa phương án tách này vào lộ trình tích hợp và trình anh Bank lúc hai giờ, để quyết định được chính thức trước khi ai bắt tay vào việc cuối tuần.",
+          "score": 22,
+          "explain_vi": "Biến phương án thành quyết định chính thức. Tốt, chỉ thiếu phần bảo vệ thời gian cho Daniel.",
+          "next": "end"
+        },
+        {
+          "text": "Sounds good, two weeks it is then. Could you also try to squeeze in the rest of the migration during those two weeks, if there's any spare time at the end?",
+          "text_vi": "Nghe ổn đấy, vậy chốt hai tuần. Bạn thử nhét luôn phần còn lại của đợt chuyển đổi vào hai tuần đó được không, nếu cuối cùng còn dư thời gian?",
+          "score": 8,
+          "explain_vi": "Vừa chốt tách phạm vi để kịp, lại nhét phạm vi vào lại. Không có thời gian dư trong một đợt chuyển đổi không có dự trữ.",
+          "react": "Spare time in a migration? I've heard of it. Like unicorns. And quiet on-call nights.",
+          "react_vi": "Thời gian dư trong một đợt chuyển đổi á? Mình có nghe nói. Giống kỳ lân vậy. Và những đêm trực yên bình.",
+          "better": "Deal. Payments first, the rest later. I'll protect your two weeks and tell Bank and Mara today.",
+          "better_vi": "Chốt. Thanh toán trước, phần còn lại sau. Mình sẽ bảo vệ hai tuần của bạn và báo anh Bank với Mara trong hôm nay.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Daniel writes PHASE 1: PAYMENTS ONLY across the diagram in red and steps back. \"First time anyone has asked me how to make it shorter, instead of when it'll be done.\" He tapes a second sheet next to it. \"This one's for DNS. Just in case. It's never DNS. But just in case.\"",
+      "npcLine_vi": "Daniel viết GIAI ĐOẠN 1: CHỈ THANH TOÁN bằng mực đỏ ngang qua sơ đồ rồi lùi lại. \"Lần đầu tiên có người hỏi mình làm sao cho ngắn lại, thay vì hỏi bao giờ xong.\" Anh ấy dán thêm một tờ bên cạnh. \"Tờ này cho DNS. Phòng khi. Không bao giờ là do DNS. Nhưng phòng khi.\"",
+      "end": true
+    }
+  ]
+}

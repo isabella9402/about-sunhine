@@ -1,0 +1,99 @@
+{
+  "id": "s8-d38-one-on-one",
+  "stage": 8,
+  "day": 38,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "title": "Set up one-on-ones with Hana",
+  "title_vi": "Lên lịch gặp riêng hằng tuần với Hana",
+  "npc": "jin",
+  "location": "hr",
+  "vocab": [
+    "one-on-one",
+    "development-plan",
+    "growth-area"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nLovely news: Hana has officially asked for you as her mentor. She filled in the form twice, in case the first one got lost. 🌸\nCould you set up a weekly one-on-one with her and draft a simple development plan by Friday? Three goals is plenty. Please don't make it a spreadsheet with forty tabs. Someone really sent me one once. It had macros.\nJin",
+      "npcLine_vi": "Chào em,\nTin vui đây: Hana chính thức xin em làm người hướng dẫn. Em ấy điền biểu mẫu hai lần, phòng khi lần đầu bị thất lạc. 🌸\nEm có thể lên lịch gặp riêng hằng tuần với Hana và soạn một kế hoạch phát triển đơn giản trước thứ Sáu không? Ba mục tiêu là đủ. Đừng làm thành bảng tính bốn mươi trang nhé. Từng có người gửi anh như thế thật. Còn có cả lệnh tự động (macro).\nJin",
+      "guide_vi": "One-on-one = buổi gặp riêng định kỳ giữa quản lý (hoặc người hướng dẫn) và nhân viên. Development plan = kế hoạch phát triển cá nhân: mục tiêu, cách làm, mốc thời gian.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nHappy to. I'll book 30 minutes every Thursday. Draft plan: run two client calls alone, give feedback using SBI, and own Nova's risk log. One page, no macros.\nBest regards",
+          "text_vi": "Chào anh Jin,\nEm rất sẵn lòng. Em sẽ đặt lịch 30 phút mỗi thứ Năm. Kế hoạch nháp: tự chủ trì hai cuộc gọi khách hàng, góp ý theo SBI, và phụ trách sổ rủi ro của Nova. Một trang, không có lệnh tự động.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Lịch cụ thể, ba mục tiêu đo được, và đáp lại đúng giọng hài hước của Jin.",
+          "next": "agenda"
+        },
+        {
+          "text": "Hi Jin,\nOf course, I'm honoured she asked. I'll set up a weekly one-on-one and ask Hana what she wants to grow in before I write anything. Draft by Friday.\nBest regards",
+          "text_vi": "Chào anh Jin,\nTất nhiên rồi ạ, em rất vinh dự khi Hana nhờ. Em sẽ lên lịch gặp riêng hằng tuần và hỏi Hana muốn phát triển điều gì trước khi viết bất cứ thứ gì. Bản nháp có trước thứ Sáu.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Hỏi Hana trước khi viết kế hoạch. Rất tôn trọng người được kèm.",
+          "next": "agenda"
+        },
+        {
+          "text": "Hi Jin,\nSure. Can we make it monthly instead? My calendar is full of Nova and Lotus, and Hana can always message me on Slack if she has questions.\nBest regards",
+          "text_vi": "Chào anh Jin,\nĐược ạ. Nhưng mình làm mỗi tháng một lần được không? Lịch của em kín Nova với Lotus rồi, mà Hana có thắc mắc gì thì cứ nhắn Slack cho em.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Gặp người mới mỗi tháng một lần là quá ít. \"Cứ nhắn Slack\" nghĩa là chỉ khi có chuyện gấp.",
+          "react": "Monthly? By then Hana will have written forty sticky notes full of questions.",
+          "react_vi": "Mỗi tháng á? Tới lúc đó Hana đã viết bốn mươi tờ giấy nhớ toàn câu hỏi rồi.",
+          "better": "Hi Jin,\nHappy to. I'll book 30 minutes every Thursday and draft three goals by Friday.\nBest regards",
+          "better_vi": "Chào anh Jin,\nEm rất sẵn lòng. Em sẽ đặt lịch 30 phút mỗi thứ Năm và soạn ba mục tiêu trước thứ Sáu.\nTrân trọng",
+          "next": "agenda"
+        }
+      ]
+    },
+    {
+      "id": "agenda",
+      "npcLine": "Hi,\nPerfect. One question from HR: what should the first one-on-one actually cover? Hana asked me if she should prepare slides. I said no. She's preparing slides.\nJin",
+      "npcLine_vi": "Chào em,\nTuyệt. Một câu hỏi từ HR: buổi gặp riêng đầu tiên nên nói về điều gì? Hana hỏi anh có nên chuẩn bị slide không. Anh bảo không. Em ấy đang chuẩn bị slide.\nJin",
+      "guide_vi": "Buổi gặp riêng là thời gian của nhân viên, không phải buổi báo cáo tiến độ. Hỏi về khó khăn, mục tiêu, và điều họ cần từ bạn.",
+      "choices": [
+        {
+          "text": "Hi Jin,\nIt's her time, not a status meeting. We'll talk about how the first client call felt, one growth area she picks, and what she needs from me. No slides needed.\nBest regards",
+          "text_vi": "Chào anh Jin,\nĐó là thời gian của Hana, không phải buổi báo cáo tiến độ. Bọn em sẽ nói về cảm nhận sau cuộc gọi khách hàng đầu tiên, một điểm cần phát triển do em ấy tự chọn, và em ấy cần gì từ em. Không cần slide.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đúng tinh thần gặp riêng: lấy người được kèm làm trung tâm, có điểm cần phát triển (growth area) do chính Hana chọn.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nMostly listening. I'll ask what's going well, what's hard, and where she'd like to grow. I'll tell her the slides are optional. She'll make them anyway, and I'll pretend to be surprised.\nBest regards",
+          "text_vi": "Chào anh Jin,\nChủ yếu là lắng nghe. Em sẽ hỏi điều gì đang ổn, điều gì khó, và em ấy muốn phát triển ở đâu. Em sẽ bảo slide là không bắt buộc. Đằng nào em ấy cũng làm, và em sẽ giả vờ ngạc nhiên.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Lắng nghe là chính. Tốt, và hiểu tính Hana.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Jin,\nMainly her task list. I'll go through every ticket she owns and check the status of each one, so nothing slips.\nBest regards",
+          "text_vi": "Chào anh Jin,\nChủ yếu là danh sách việc. Em sẽ rà từng ticket em ấy phụ trách và kiểm tra tình trạng từng cái, để không có gì bị trễ.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Kiểm tra từng ticket là việc của stand-up. Biến buổi gặp riêng thành buổi kiểm tra thì Hana sẽ không bao giờ nói thật về khó khăn.",
+          "react": "Every ticket? That's an audit, not a one-on-one. Hana will bring a lawyer.",
+          "react_vi": "Từng ticket á? Đó là kiểm toán, không phải gặp riêng. Hana sẽ dẫn theo luật sư mất.",
+          "better": "Hi Jin,\nIt's her time: how the call felt, one growth area, and what she needs from me.\nBest regards",
+          "better_vi": "Chào anh Jin,\nĐó là thời gian của Hana: cảm nhận sau cuộc gọi, một điểm cần phát triển, và em ấy cần gì từ em.\nTrân trọng",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nLovely. That is exactly what a one-on-one should be. I'm saving your email as a template for every new manager.\nHana has already put Thursday in her calendar, in three colours. And she's still making slides. Slide one says 'My Growth Area'. Slide two is a picture of a plant.\nJin 🌱",
+      "npcLine_vi": "Chào em,\nTuyệt vời. Buổi gặp riêng đúng là phải như vậy. Anh lưu email của em làm mẫu cho mọi quản lý mới.\nHana đã ghi thứ Năm vào lịch, bằng ba màu. Và em ấy vẫn đang làm slide. Slide một ghi 'Điểm cần phát triển của em'. Slide hai là hình một cái cây.\nJin 🌱",
+      "end": true
+    }
+  ]
+}

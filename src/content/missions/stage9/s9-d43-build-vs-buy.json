@@ -1,0 +1,209 @@
+{
+  "id": "s9-d43-build-vs-buy",
+  "stage": 9,
+  "day": 43,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Build or buy the data grid",
+  "title_vi": "Tự làm hay mua bảng dữ liệu",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "build-vs-buy",
+    "off-the-shelf",
+    "opportunity-cost",
+    "total-cost-of-ownership"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "J-Hope has drawn a giant table on the whiteboard. It has sparkles. \"Nova needs a data grid: fifty thousand shipments, sorting, filters, export. My plan: we build it ourselves, inside the design system! Three engineers, six weeks. It'll be gorgeous!\" Daniel, quietly: \"Or we buy one. There's a licensed grid for two thousand dollars a year.\" J-Hope: \"Daniel. Where is your sense of adventure?\"",
+      "npcLine_vi": "J-Hope vẽ một cái bảng khổng lồ lên bảng trắng. Có cả hình lấp lánh. \"Nova cần một bảng dữ liệu (data grid): năm mươi nghìn đơn vận chuyển, sắp xếp, bộ lọc, xuất file. Kế hoạch của anh: mình tự làm, ngay trong hệ thống thiết kế! Ba kỹ sư, sáu tuần. Sẽ đẹp lộng lẫy!\" Daniel nói khẽ: \"Hoặc mình mua. Có một bảng dữ liệu bản quyền giá hai nghìn đô một năm.\" J-Hope: \"Daniel. Tinh thần phiêu lưu của cậu đâu rồi?\"",
+      "guide_vi": "Build vs buy = tự xây hay mua giải pháp có sẵn. So sánh chi phí thật, thời gian, và những việc team không làm được vì bận xây.",
+      "choices": [
+        {
+          "text": "Let's compare properly: six weeks of three engineers against two thousand a year. Unless the grid is what makes Nova special, buying looks cheaper.",
+          "text_vi": "Mình so sánh cho đàng hoàng nhé: sáu tuần của ba kỹ sư so với hai nghìn đô một năm. Trừ khi bảng dữ liệu là thứ làm Nova khác biệt, mua có vẻ rẻ hơn.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Đặt hai phương án cạnh nhau bằng con số, và nêu đúng câu hỏi then chốt của build vs buy: đây có phải thế mạnh cốt lõi không?",
+          "next": "cost"
+        },
+        {
+          "text": "I love the adventure, but we've just lost fifteen percent. Can we put both options side by side, with real costs, before anyone writes code or signs anything? I'll back whichever one wins on the numbers.",
+          "text_vi": "Em thích tinh thần phiêu lưu, nhưng mình vừa mất mười lăm phần trăm. Mình đặt hai phương án cạnh nhau, với chi phí thật, trước khi ai viết code hay ký gì được không anh? Phương án nào thắng về số liệu thì em ủng hộ.",
+          "score": 22,
+          "explain_vi": "Công bằng với cả hai bên và dựa vào số liệu. Hơi dài, nhưng J-Hope sẽ không thấy bị gạt đi.",
+          "next": "columns"
+        },
+        {
+          "text": "Build it! Engineers are happier when they build things, and happy engineers are productive engineers.",
+          "text_vi": "Tự làm đi anh! Kỹ sư vui hơn khi được xây thứ gì đó, và kỹ sư vui là kỹ sư năng suất.",
+          "score": 8,
+          "explain_vi": "Ngân sách vừa bị cắt mười lăm phần trăm. 'Kỹ sư vui' không phải là lý do để tốn sáu tuần.",
+          "react": "I agree! But Bank won't. He'll ask for numbers, and all I have is sparkles.",
+          "react_vi": "Anh đồng ý! Nhưng anh Bank thì không. Anh ấy sẽ hỏi con số, mà anh chỉ có hình lấp lánh.",
+          "better": "Let's compare six weeks of three engineers against two thousand a year.",
+          "better_vi": "Mình so sánh sáu tuần của ba kỹ sư với hai nghìn đô một năm nhé.",
+          "next": "cost"
+        },
+        {
+          "text": "Let's build it and then sell it to other companies. Sunshine Grid. We'll be rich.",
+          "text_vi": "Mình tự làm rồi bán cho các công ty khác. Sunshine Grid. Mình sẽ giàu to.",
+          "score": 2,
+          "explain_vi": "Một sản phẩm mới cần đội bán hàng, hỗ trợ khách hàng, và nhiều hơn sáu tuần rất nhiều. 💸",
+          "react": "Sunshine Grid! I love it. Our sales team is zero people, though.",
+          "react_vi": "Sunshine Grid! Anh mê luôn. Nhưng đội bán hàng của mình có đúng không người.",
+          "better": "Let's compare both options with real costs before we decide.",
+          "better_vi": "Mình so sánh hai phương án với chi phí thật trước khi quyết định nhé.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "columns",
+      "npcLine": "J-Hope, a little wounded but game, draws a line down the whiteboard. BUILD on one side, BUY on the other. \"Fine! Side by side. What goes in the columns? And no, 'sparkles' doesn't count as a row.\"",
+      "npcLine_vi": "J-Hope, hơi tự ái nhưng vẫn chơi đẹp, kẻ một đường dọc bảng trắng. TỰ LÀM một bên, MUA một bên. \"Được! Đặt cạnh nhau. Trong các cột ghi gì? Và không, 'lấp lánh' không được tính là một dòng.\"",
+      "guide_vi": "So sánh build vs buy bằng cùng một bộ tiêu chí cho cả hai bên: chi phí, thời gian, bảo trì, rủi ro.",
+      "choices": [
+        {
+          "text": "Same rows for both: cost in year one, time to launch, who maintains it, and what we can't build meanwhile.",
+          "text_vi": "Cùng các dòng cho cả hai bên: chi phí năm đầu, thời gian ra mắt, ai bảo trì, và những gì mình không làm được trong lúc đó.",
+          "score": 25,
+          "explain_vi": "Bốn tiêu chí đúng, kể cả chi phí cơ hội ở dòng cuối. So sánh công bằng.",
+          "next": "cost"
+        },
+        {
+          "text": "Just the price. Two thousand dollars versus nothing, because our engineers are already on the payroll anyway.",
+          "text_vi": "Chỉ cần giá thôi. Hai nghìn đô so với không đồng, vì dù sao kỹ sư của mình cũng đã nhận lương rồi.",
+          "score": 8,
+          "explain_vi": "Lương kỹ sư không phải 'không đồng': sáu tuần của ba người là chi phí thật.",
+          "react": "Nothing? Then I'll stop paying Jungkook. He'll be thrilled.",
+          "react_vi": "Không đồng á? Vậy anh ngừng trả lương cho Jungkook nhé. Cậu ấy sẽ sướng rơn.",
+          "better": "Same rows for both: cost, time to launch, maintenance, and what we can't build meanwhile.",
+          "better_vi": "Cùng các dòng cho cả hai: chi phí, thời gian ra mắt, bảo trì, và những gì không làm được trong lúc đó.",
+          "next": "cost"
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "npcLine": "J-Hope: \"Fine, numbers. But buying isn't free! Licence fees forever, someone has to learn it, and if they raise prices, we're stuck.\" He crosses his arms. \"Building is free after we build it.\"",
+      "npcLine_vi": "J-Hope: \"Được, con số. Nhưng mua đâu có miễn phí! Phí bản quyền mãi mãi, phải có người học cách dùng, và nếu họ tăng giá thì mình bị kẹt.\" Anh ấy khoanh tay. \"Tự làm thì sau khi làm xong là miễn phí.\"",
+      "guide_vi": "Total cost of ownership = tổng chi phí sở hữu: không chỉ giá mua, mà cả bảo trì, đào tạo, nâng cấp. Phần mềm tự xây cũng không 'miễn phí sau khi xây'.",
+      "choices": [
+        {
+          "text": "Fair points, so let's count the total cost of ownership on both sides. A grid we build also needs fixes, upgrades and an owner. It's never free after launch.",
+          "text_vi": "Những điểm anh nêu đều hợp lý, vậy mình tính tổng chi phí sở hữu (total cost of ownership) cho cả hai bên. Bảng tự làm cũng cần sửa lỗi, nâng cấp và một người phụ trách. Sau khi ra mắt nó không bao giờ miễn phí.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đồng ý với điểm đúng của J-Hope, rồi áp cùng một thước đo cho cả hai phương án. Công bằng và sắc.",
+          "next": "opportunity"
+        },
+        {
+          "text": "True. Then let's limit the risk: a one-year licence, our data in our own format, and a wrapper component so we could swap the grid later if prices jump. Lock-in is manageable if we plan for it.",
+          "text_vi": "Đúng vậy. Thế thì mình giới hạn rủi ro: bản quyền một năm, dữ liệu giữ ở định dạng của mình, và một lớp bọc (wrapper component) để sau này có thể thay bảng khác nếu giá tăng vọt. Bị khoá vào nhà cung cấp vẫn kiểm soát được nếu có kế hoạch.",
+          "score": 22,
+          "explain_vi": "Giải quyết đúng nỗi lo bị khoá vào nhà cung cấp. Thực tế, dù chưa nói tới chi phí của phương án tự làm.",
+          "next": "opportunity"
+        },
+        {
+          "text": "Good point, building is free afterwards. Let's go with building, then.",
+          "text_vi": "Ý hay, tự làm thì sau đó miễn phí. Vậy mình chọn tự làm.",
+          "score": 8,
+          "explain_vi": "Phần mềm tự làm cần sửa lỗi và bảo trì mãi mãi. Không có gì 'miễn phí sau đó'.",
+          "react": "Did I just win? Even I don't believe that argument. V will name the first grid bug Kevin by Friday.",
+          "react_vi": "Anh vừa thắng à? Đến anh còn không tin lý lẽ đó. Trước thứ Sáu V sẽ đặt tên con bug đầu tiên của bảng là Kevin.",
+          "better": "Let's count the total cost of ownership on both sides. Nothing is free after launch.",
+          "better_vi": "Mình tính tổng chi phí sở hữu cho cả hai bên. Sau khi ra mắt không có gì miễn phí.",
+          "next": "opportunity"
+        }
+      ]
+    },
+    {
+      "id": "opportunity",
+      "npcLine": "Daniel: \"Also, if three engineers build a grid for six weeks, who builds Nova's route planner? That's the thing Priya actually pays for.\" J-Hope goes quiet. He adds a small sad face to the whiteboard.",
+      "npcLine_vi": "Daniel: \"Còn nữa, nếu ba kỹ sư làm bảng dữ liệu trong sáu tuần, thì ai làm công cụ lập lộ trình của Nova? Đó mới là thứ Priya thật sự trả tiền.\" J-Hope im lặng. Anh ấy vẽ thêm một khuôn mặt buồn nhỏ lên bảng trắng.",
+      "guide_vi": "Opportunity cost = chi phí cơ hội: giá trị của việc bạn KHÔNG làm được vì đã chọn việc khác.",
+      "choices": [
+        {
+          "text": "That's the real price: the opportunity cost of six weeks not spent on the route planner. Our engineers should build what makes Nova special.",
+          "text_vi": "Đó mới là cái giá thật: chi phí cơ hội (opportunity cost) của sáu tuần không dành cho công cụ lập lộ trình. Kỹ sư của mình nên xây thứ làm nên sự khác biệt của Nova.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Gọi đúng tên khái niệm và rút ra nguyên tắc: tự xây thứ tạo khác biệt, mua thứ phổ thông.",
+          "next": "offshelf"
+        },
+        {
+          "text": "Good catch, Daniel. Priya pays for routes, not tables. If the grid isn't something users choose Nova for, our time is better spent on the planner, and the grid can simply be bought.",
+          "text_vi": "Phát hiện hay đấy, Daniel. Priya trả tiền cho lộ trình, không phải cho bảng. Nếu bảng dữ liệu không phải lý do người dùng chọn Nova, thì thời gian của mình nên dành cho công cụ lập lộ trình, còn bảng thì cứ mua.",
+          "score": 22,
+          "explain_vi": "Ghi nhận Daniel và lập luận đúng. Câu số một gọi tên khái niệm gọn hơn.",
+          "next": "offshelf"
+        },
+        {
+          "text": "They can do both if they work a bit faster. It's only six weeks, and the team is good.",
+          "text_vi": "Họ làm được cả hai nếu làm nhanh hơn một chút. Chỉ sáu tuần thôi mà, team giỏi lắm.",
+          "score": 8,
+          "explain_vi": "'Làm nhanh hơn một chút' là cách sinh ra bug, không phải kế hoạch.",
+          "react": "A bit faster? That's how we got Kevin, Kevin Junior and Kevin the Third.",
+          "react_vi": "Nhanh hơn một chút á? Đó là cách mình có Kevin, Kevin Con và Kevin Đệ Tam.",
+          "better": "That's the opportunity cost: six weeks not spent on the route planner.",
+          "better_vi": "Đó là chi phí cơ hội: sáu tuần không dành cho công cụ lập lộ trình.",
+          "next": "offshelf"
+        }
+      ]
+    },
+    {
+      "id": "offshelf",
+      "npcLine": "J-Hope sighs, then brightens. \"Okay. We buy. But! An off-the-shelf grid will look like every other grid. Generic. Grey. Linh will cry. I'll cry.\"",
+      "npcLine_vi": "J-Hope thở dài, rồi tươi tỉnh lại. \"Được rồi. Mình mua. Nhưng! Một bảng mua sẵn sẽ trông giống mọi cái bảng khác. Chung chung. Xám xịt. Linh sẽ khóc. Anh sẽ khóc.\"",
+      "guide_vi": "Off-the-shelf = mua sẵn, dùng được ngay. Cách kết hợp hay: mua phần lõi, tự làm phần tạo khác biệt (giao diện theo hệ thống thiết kế).",
+      "choices": [
+        {
+          "text": "Then we buy the engine and style it ourselves. The off-the-shelf grid does the heavy lifting; our design system makes it look like Sunshine.",
+          "text_vi": "Vậy mình mua phần lõi và tự tạo giao diện. Bảng mua sẵn (off-the-shelf) lo phần việc nặng; hệ thống thiết kế của mình làm nó trông đúng chất Sunshine.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải pháp kết hợp: mua phần phổ thông, giữ bản sắc. Cả J-Hope lẫn Linh đều không phải khóc.",
+          "next": "end"
+        },
+        {
+          "text": "Let's ask Linh to theme it with our design tokens. Most licensed grids support custom styles, so it'll look like ours, and it costs days, not six weeks. Nobody cries, and the sparkles live on.",
+          "text_vi": "Mình nhờ Linh tạo giao diện cho nó bằng bộ thông số thiết kế (design tokens) của mình. Phần lớn bảng bản quyền đều cho tuỳ chỉnh giao diện, nên nó sẽ trông như của mình, và chỉ tốn vài ngày chứ không phải sáu tuần. Không ai khóc, và hình lấp lánh vẫn sống.",
+          "score": 22,
+          "explain_vi": "Cụ thể và thực tế, có cả chi phí. Rất tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Users don't care about looks. Grey is fine, honestly, as long as it loads.",
+          "text_vi": "Người dùng không quan tâm vẻ ngoài đâu. Thật ra màu xám cũng được, miễn là nó tải được.",
+          "score": 8,
+          "explain_vi": "Nhất quán giao diện là lý do hệ thống thiết kế tồn tại. Và Linh ngồi cách đó ba bàn.",
+          "react": "Grey is fine? Linh heard that from three desks away. She's typing.",
+          "react_vi": "Màu xám cũng được á? Linh nghe thấy từ cách ba bàn. Cô ấy đang gõ phím.",
+          "better": "We buy the engine and style it ourselves with our design system.",
+          "better_vi": "Mình mua phần lõi và tự tạo giao diện bằng hệ thống thiết kế của mình.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "J-Hope erases the sparkles, slowly, with dignity. \"Decision: we buy the grid, theme it, and three engineers stay on the route planner. I'll write it up as an ADR.\" Daniel: \"Two thousand a year instead of eighteen engineer-weeks.\" J-Hope: \"Don't say it like that. The sparkles were free.\"",
+      "npcLine_vi": "J-Hope xoá những hình lấp lánh, chậm rãi, đầy phẩm giá. \"Quyết định: mua bảng dữ liệu, tạo giao diện riêng, và ba kỹ sư ở lại với công cụ lập lộ trình. Anh sẽ ghi lại thành bản ghi quyết định kiến trúc (ADR).\" Daniel: \"Hai nghìn đô một năm thay vì mười tám tuần công kỹ sư.\" J-Hope: \"Đừng nói kiểu đó. Hình lấp lánh là miễn phí mà.\"",
+      "end": true
+    }
+  ]
+}

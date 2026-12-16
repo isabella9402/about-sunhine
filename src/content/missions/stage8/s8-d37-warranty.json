@@ -1,0 +1,132 @@
+{
+  "id": "s8-d37-warranty",
+  "stage": 8,
+  "day": 37,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "V reads the SOW for fun",
+  "title_vi": "V đọc bản mô tả công việc cho vui",
+  "npc": "v",
+  "location": "open_space",
+  "vocab": [
+    "warranty-period",
+    "defect",
+    "known-issue"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hi!! reading the nova SOW for fun (yes, for fun). question: if we find a bug a month after go-live, who pays to fix it? 🐛 asking for Kevin. and his cousins. there are many cousins now",
+      "npcLine_vi": "chào!! mình đang đọc bản mô tả công việc của nova cho vui (ừ, cho vui). câu hỏi: nếu một tháng sau khi chạy chính thức mình phát hiện bug, ai trả tiền sửa? 🐛 hỏi giùm Kevin. và mấy đứa em họ của nó. giờ nó có nhiều em họ lắm",
+      "guide_vi": "Warranty period = thời gian bảo hành sau khi bàn giao: lỗi do bên làm gây ra sẽ được sửa miễn phí trong khoảng này.",
+      "choices": [
+        {
+          "text": "great question! we add a warranty period: for 90 days after go-live, we fix our own bugs for free. after that, it's under the support contract",
+          "text_vi": "câu hỏi hay! mình thêm thời gian bảo hành (warranty period): trong 90 ngày sau khi chạy chính thức, bug do mình gây ra thì mình sửa miễn phí. sau đó thì tính vào hợp đồng hỗ trợ",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả lời rõ, có con số, và nối với hợp đồng hỗ trợ 12 tháng vừa đàm phán.",
+          "next": "defect"
+        },
+        {
+          "text": "good catch, the draft doesn't say. what do you think is fair for both sides: 30, 60 or 90 days? you've seen how long Kevin usually takes to show up 😄",
+          "text_vi": "phát hiện hay đó, bản nháp không ghi. bạn thấy bao nhiêu là hợp lý cho cả hai bên: 30, 60 hay 90 ngày? bạn biết Kevin thường mất bao lâu mới xuất hiện mà 😄",
+          "score": 22,
+          "explain_vi": "Hỏi ý kiến người làm kiểm thử là rất khôn: V biết lỗi thường xuất hiện sau bao lâu.",
+          "next": "defect"
+        },
+        {
+          "text": "we'll fix them for free forever, it's good for the relationship. happy client, happy life 🌈",
+          "text_vi": "mình sửa miễn phí mãi mãi luôn, tốt cho mối quan hệ. khách vui thì đời vui 🌈",
+          "score": 8,
+          "explain_vi": "\"Mãi mãi\" không phải là một điều khoản. Đó là một khoản lỗ không có điểm dừng.",
+          "better": "we add a warranty period: 90 days after go-live, we fix our own bugs for free",
+          "better_vi": "mình thêm thời gian bảo hành: 90 ngày sau khi chạy chính thức, mình sửa miễn phí bug do mình gây ra",
+          "react": "forever? Kevin has a lot of cousins. forever is a long time 😅",
+          "react_vi": "mãi mãi á? Kevin có nhiều em họ lắm. mãi mãi là lâu lắm đó 😅",
+          "next": "defect"
+        }
+      ]
+    },
+    {
+      "id": "defect",
+      "npcLine": "90 days, ok 📝 but what counts as a bug? if Priya says 'the button should be blue', is that a bug? because she will say that. I've met people",
+      "npcLine_vi": "90 ngày, ok 📝 nhưng thế nào mới tính là bug? nếu chị Priya bảo 'cái nút phải màu xanh', vậy có phải bug không? vì chị ấy sẽ nói vậy đó. mình gặp nhiều người rồi",
+      "guide_vi": "Defect = lỗi, tức là sản phẩm không chạy đúng như đặc tả. Yêu cầu mới (như đổi màu nút) không phải lỗi, mà là yêu cầu thay đổi.",
+      "choices": [
+        {
+          "text": "a defect is when it doesn't work as specified. 'make it blue' isn't a defect, it's a change request. let's put that definition in the SOW",
+          "text_vi": "lỗi (defect) là khi sản phẩm không chạy đúng như đặc tả. 'làm nó màu xanh' không phải lỗi, mà là yêu cầu thay đổi. mình ghi định nghĩa đó vào bản mô tả công việc luôn",
+          "score": 25,
+          "explain_vi": "Định nghĩa rõ ràng, có ví dụ, và đưa vào hợp đồng để sau này không phải cãi nhau.",
+          "next": "kevin"
+        },
+        {
+          "text": "we compare it against the acceptance criteria: if it fails one, it's a defect. if it's a new wish, it goes into the change process",
+          "text_vi": "mình so với tiêu chí nghiệm thu: không đạt một tiêu chí thì là lỗi. còn nếu là mong muốn mới thì đi theo quy trình thay đổi",
+          "score": 22,
+          "explain_vi": "Dùng đúng thước đo (tiêu chí nghiệm thu). Ghi định nghĩa vào hợp đồng sẽ chắc chắn hơn.",
+          "next": "kevin"
+        },
+        {
+          "text": "if Priya calls it a bug, it's a bug. the client is always right, and arguing about definitions is a bad look",
+          "text_vi": "chị Priya gọi là bug thì nó là bug. khách hàng luôn đúng, mà cãi nhau về định nghĩa thì trông kỳ lắm",
+          "score": 8,
+          "explain_vi": "Không có định nghĩa thì mọi yêu cầu mới đều thành \"lỗi\" được sửa miễn phí trong thời gian bảo hành.",
+          "better": "a defect is when it doesn't work as specified. 'make it blue' is a change request",
+          "better_vi": "lỗi là khi sản phẩm không chạy đúng như đặc tả. 'làm nó màu xanh' là yêu cầu thay đổi",
+          "react": "then Kevin's cousin 'Make It Blue' gets free fixes forever 💙",
+          "react_vi": "vậy thì em họ của Kevin tên 'Làm Nó Màu Xanh' được sửa miễn phí mãi mãi 💙",
+          "next": "kevin"
+        }
+      ]
+    },
+    {
+      "id": "kevin",
+      "npcLine": "perfect!! last q: we already know the haunted server times out sometimes. I named it Kevin the Contractor 👷 do we list him in the SOW or keep him quiet?",
+      "npcLine_vi": "hoàn hảo!! câu cuối: mình biết sẵn là cái server ma ám thỉnh thoảng bị quá thời gian chờ. mình đặt tên nó là Kevin Nhà Thầu 👷 mình ghi nó vào bản mô tả công việc hay giấu nó đi?",
+      "guide_vi": "Known issue = lỗi đã biết. Liệt kê minh bạch các lỗi đã biết trong hợp đồng để không ai bất ngờ, và để chúng không bị tính vào bảo hành.",
+      "choices": [
+        {
+          "text": "list him as a known issue, in plain words. better Priya reads it in the SOW than discovers it in October 👷",
+          "text_vi": "ghi nó là một lỗi đã biết (known issue), bằng lời dễ hiểu. thà chị Priya đọc thấy trong hợp đồng còn hơn tự phát hiện vào tháng Mười 👷",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Minh bạch đúng lúc: khách biết trước, không bất ngờ vào mùa cao điểm, và lòng tin được giữ.",
+          "next": "end"
+        },
+        {
+          "text": "write it up as a known issue on their side, and add an assumption: timeouts on Nova's own server aren't covered by our warranty",
+          "text_vi": "ghi nó là một lỗi đã biết thuộc phía họ, và thêm một giả định: lỗi quá thời gian chờ trên server của chính Nova không nằm trong phạm vi bảo hành của mình",
+          "score": 22,
+          "explain_vi": "Chặt chẽ về mặt hợp đồng. Nói bằng lời dễ hiểu với khách sẽ giúp họ không thấy bị \"gài\".",
+          "next": "end"
+        },
+        {
+          "text": "keep him quiet. no need to scare the client before the contract is signed, we'll mention it later if it comes up",
+          "text_vi": "giấu nó đi. không cần làm khách sợ trước khi ký hợp đồng, nếu có chuyện thì nhắc sau",
+          "score": 8,
+          "explain_vi": "Giấu lỗi đã biết trước khi ký là cách chắc chắn nhất để mất lòng tin, đúng vào tháng Mười.",
+          "better": "list him as a known issue, in plain words, so nobody is surprised in October",
+          "better_vi": "ghi nó là một lỗi đã biết, bằng lời dễ hiểu, để tháng Mười không ai bất ngờ",
+          "react": "keep Kevin quiet? Kevin has never been quiet. not once 👷",
+          "react_vi": "giấu Kevin đi á? Kevin chưa bao giờ im lặng. chưa một lần nào 👷",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "added ✅ warranty: 90 days. defect: defined. Kevin the Contractor: officially a known issue, page 9. first time a Kevin made it into a legal document. I'm framing page 9 🖼️",
+      "npcLine_vi": "đã thêm ✅ bảo hành: 90 ngày. lỗi: đã có định nghĩa. Kevin Nhà Thầu: chính thức là lỗi đã biết, trang 9. lần đầu tiên một Kevin lọt vào văn bản pháp lý. mình sẽ đóng khung trang 9 🖼️",
+      "end": true
+    }
+  ]
+}

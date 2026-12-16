@@ -1,0 +1,97 @@
+{
+  "id": "s10-d48-shelve",
+  "stage": 10,
+  "day": 48,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Help Linh shelve her designs",
+  "title_vi": "Giúp Linh cất gọn bản thiết kế",
+  "npc": "linh",
+  "location": "open_space",
+  "vocab": [
+    "shelve",
+    "redeploy"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "hey 🙂 quick one. I'm moving my Lotus phase 2 designs into an archive folder. it feels like packing up a room. any tips on how to shelve work so we can actually restart it in April?",
+      "npcLine_vi": "chào bạn 🙂 hỏi nhanh chút. mình đang chuyển bản thiết kế Lotus giai đoạn 2 vào thư mục lưu trữ. cảm giác như đang dọn đồ khỏi một căn phòng. có mẹo gì để cất gọn công việc sao cho tháng Tư thật sự làm tiếp được không?",
+      "guide_vi": "Shelve = gác lại, cất lên kệ (tạm dừng một dự án hay kế hoạch).",
+      "choices": [
+        {
+          "text": "good call 🙂 add a one-page 'state of play': what's done, what's open, and why. future-you will thank you, even if future-you is someone else",
+          "text_vi": "ý hay đó 🙂 thêm một trang 'hiện trạng': cái gì xong, cái gì còn dở, và vì sao. bạn của tương lai sẽ cảm ơn bạn, kể cả khi bạn của tương lai là một người khác",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Một trang hiện trạng là cách cất công việc để người sau (hoặc chính mình) tiếp tục được.",
+          "next": "nervous"
+        },
+        {
+          "text": "yes: record a 5-minute walkthrough of the flows and link it in the Figma file. faster than writing, and people actually watch it",
+          "text_vi": "có nè: quay một video 5 phút hướng dẫn các luồng màn hình và gắn link vào file Figma. nhanh hơn viết, mà người ta còn chịu xem",
+          "score": 22,
+          "explain_vi": "Cách lưu giữ ngữ cảnh rất thực tế.",
+          "next": "nervous"
+        },
+        {
+          "text": "just zip it and put it on the shared drive somewhere. nobody will look at it for months anyway, and you'll probably remember where you put it",
+          "text_vi": "cứ nén lại rồi để đâu đó trên ổ chung là được. đằng nào mấy tháng tới cũng chẳng ai xem, chắc bạn vẫn nhớ mình để nó ở đâu thôi",
+          "score": 8,
+          "explain_vi": "\"Đâu đó\" là nơi các bản thiết kế bị lãng quên. Tháng Tư sẽ không ai tìm thấy.",
+          "react": "'somewhere' is where designs go to die 😅",
+          "react_vi": "'đâu đó' là nơi các bản thiết kế về với đất 😅",
+          "better": "add a one-page 'state of play': what's done, what's open, and why",
+          "better_vi": "thêm một trang 'hiện trạng': cái gì xong, cái gì còn dở, và vì sao",
+          "next": "nervous"
+        }
+      ]
+    },
+    {
+      "id": "nervous",
+      "npcLine": "done ✅ second thing. the design system team is lovely, but I'm the only one from Lotus. I'm a bit nervous. it's like changing schools mid-year",
+      "npcLine_vi": "xong ✅ chuyện thứ hai. team hệ thống thiết kế dễ thương lắm, nhưng mình là người duy nhất từ Lotus qua. mình hơi lo. giống như chuyển trường giữa năm vậy",
+      "choices": [
+        {
+          "text": "totally normal. you're not starting over, you're bringing everything you learned on Lotus. want me to introduce you at their stand-up tomorrow?",
+          "text_vi": "bình thường mà. bạn đâu có bắt đầu lại, bạn mang theo mọi thứ đã học ở Lotus. mai mình giới thiệu bạn ở buổi stand-up của họ nhé?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đồng cảm, nhìn nhận lại tình huống tích cực, và đề nghị một hành động cụ thể.",
+          "next": "end"
+        },
+        {
+          "text": "I get that. I'll check in with you on Friday, and if it's not working, we talk. being redeployed shouldn't feel like being dropped",
+          "text_vi": "mình hiểu mà. thứ Sáu mình sẽ hỏi thăm bạn, nếu không ổn thì mình nói chuyện. được điều chuyển không nên có cảm giác như bị bỏ rơi",
+          "score": 22,
+          "explain_vi": "Hẹn lịch hỏi thăm cụ thể và một câu nói rất ấm áp.",
+          "next": "end"
+        },
+        {
+          "text": "you'll be fine, honestly, it's just another team. design is design, and the people there are all nice. you won't even notice the difference after a week",
+          "text_vi": "bạn sẽ ổn thôi, thật đó, chỉ là một team khác thôi mà. thiết kế thì ở đâu cũng là thiết kế, người bên đó cũng dễ thương hết. qua một tuần là bạn còn chẳng thấy khác gì đâu",
+          "score": 8,
+          "explain_vi": "Gạt đi cảm xúc của Linh bằng câu \"sẽ ổn thôi\". Cô ấy cần được lắng nghe, không cần được bảo là đừng lo.",
+          "react": "'you won't notice' 🙃 I will, but thanks",
+          "react_vi": "'chẳng thấy khác gì' 🙃 mình sẽ thấy đó, nhưng cảm ơn nha",
+          "better": "totally normal. you're bringing everything you learned on Lotus. want me to introduce you tomorrow?",
+          "better_vi": "bình thường mà. bạn mang theo mọi thứ đã học ở Lotus. mai mình giới thiệu bạn nhé?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "ok, that helps 🫶 the folder is called 'LOTUS P2: DO NOT DELETE (RESTART IN APRIL)'. Copter has added a reminder to P'Bank's calendar. and to his own. same time, same colour 👀",
+      "npcLine_vi": "ok, vậy đỡ hơn nhiều 🫶 thư mục tên là 'LOTUS P2: KHÔNG ĐƯỢC XÓA (KHỞI ĐỘNG LẠI THÁNG TƯ)'. Copter đã thêm lời nhắc vào lịch của anh Bank. và vào lịch của chính anh ấy. cùng giờ, cùng màu 👀",
+      "end": true
+    }
+  ]
+}

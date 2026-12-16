@@ -1,0 +1,128 @@
+{
+  "id": "s10-d47-chart-bug",
+  "stage": 10,
+  "day": 47,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Fix a misleading chart before the board sees it",
+  "title_vi": "Sửa biểu đồ gây hiểu lầm trước khi hội đồng nhìn thấy",
+  "npc": "v",
+  "location": "open_space",
+  "vocab": [
+    "misleading",
+    "truncated-axis"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "🐛 found a bug in the board deck. slide 4, the on-time chart. the y-axis starts at 50%, so 55 → 70 looks like a rocket launch 🚀 I've named it Kevin's cousin Klaus. Klaus is very precise, and he lies with axes.",
+      "npcLine_vi": "🐛 tìm thấy một bug trong bộ trình chiếu cho hội đồng. trang 4, biểu đồ giao đúng hạn. trục tung bắt đầu từ 50%, nên 55 → 70 trông như tên lửa phóng 🚀 mình đặt tên nó là Klaus, em họ của Kevin. Klaus rất chính xác, và nó nói dối bằng trục biểu đồ.",
+      "guide_vi": "Truncated axis = trục bị cắt, không bắt đầu từ 0, khiến thay đổi trông lớn hơn thật. Biểu đồ đúng số liệu vẫn có thể gây hiểu lầm (misleading).",
+      "choices": [
+        {
+          "text": "great catch, V! start the axis at zero and label the numbers. 55 to 70 is good news on its own, and a truncated axis makes it look misleading",
+          "text_vi": "phát hiện hay lắm V! cho trục bắt đầu từ 0 và ghi số lên. 55 lên 70 tự nó đã là tin tốt rồi, còn trục bị cắt (truncated axis) làm nó trông gây hiểu lầm",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Cảm ơn, sửa đúng cách, và giải thích vì sao: con số thật đã đủ tốt. Klaus bị bắt.",
+          "next": "name"
+        },
+        {
+          "text": "thanks! can you show me both versions side by side? if the zero-based one still tells the story, we use that",
+          "text_vi": "cảm ơn nhé! bạn cho mình xem hai phiên bản cạnh nhau được không? nếu bản bắt đầu từ 0 vẫn kể được câu chuyện, mình dùng bản đó",
+          "score": 22,
+          "explain_vi": "So sánh trước khi quyết. Cẩn thận và hợp lý.",
+          "next": "name"
+        },
+        {
+          "text": "leave it, honestly, it looks more exciting this way. investors like charts that go up, and the numbers on it are technically correct, so it's not really a bug",
+          "text_vi": "để vậy đi, nói thật trông thế này hấp dẫn hơn. nhà đầu tư thích biểu đồ đi lên, mà số trên đó về mặt kỹ thuật vẫn đúng, nên đâu hẳn là bug",
+          "score": 8,
+          "explain_vi": "Đúng số nhưng sai cảm nhận vẫn là đánh lừa người xem. Và nhà đầu tư này đọc trục biểu đồ cho vui.",
+          "better": "start the axis at zero and label the numbers. 55 to 70 is good news on its own",
+          "better_vi": "cho trục bắt đầu từ 0 và ghi số lên. 55 lên 70 tự nó đã là tin tốt rồi",
+          "react": "exciting is for movie trailers. Mr. Albrecht reads axes for fun. on weekends.",
+          "react_vi": "hấp dẫn là dành cho đoạn giới thiệu phim. ông Albrecht đọc trục biểu đồ để giải trí. vào cuối tuần.",
+          "next": "name"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "npcLine": "fixed ✅ Klaus is closed. also, fun fact: Mr. Albrecht is from Frankfurt, and Klaus is a German name. should I rename the bug before the board? I'm asking as a professional. a professional who names bugs.",
+      "npcLine_vi": "sửa xong ✅ Klaus đã đóng. còn nữa, sự thật thú vị: ông Albrecht đến từ Frankfurt, và Klaus là tên tiếng Đức. mình có nên đổi tên bug trước buổi họp hội đồng không? mình hỏi với tư cách người chuyên nghiệp. một người chuyên nghiệp chuyên đặt tên cho bug.",
+      "guide_vi": "Đùa nội bộ thì vui, nhưng đừng để nó có cơ hội làm khách quan trọng phật lòng. Trả lời nhẹ nhàng, giữ tinh thần vui của V.",
+      "choices": [
+        {
+          "text": "yes, let's rename him for today, just in case. Kevin's cousin Kyle? Kyle has no passport and no opinions",
+          "text_vi": "có, hôm nay đổi tên cho chắc ăn. Kyle, em họ của Kevin, được không? Kyle không có hộ chiếu và cũng chẳng có quan điểm gì",
+          "score": 25,
+          "explain_vi": "Nhạy bén mà vẫn giữ câu đùa của V. Running gag sống tiếp, không ai bị phật lòng.",
+          "next": "pie"
+        },
+        {
+          "text": "good thinking. maybe keep bug names out of anything the board can see, just to be safe",
+          "text_vi": "nghĩ hay đấy. có lẽ đừng để tên bug xuất hiện ở bất cứ chỗ nào hội đồng có thể thấy, cho an toàn",
+          "score": 22,
+          "explain_vi": "Nguyên tắc đúng, chỉ hơi nghiêm túc so với câu đùa.",
+          "next": "pie"
+        },
+        {
+          "text": "keep Klaus! Mr. Albrecht will find it funny, Germans love a good joke about themselves, everyone knows that",
+          "text_vi": "giữ Klaus đi! ông Albrecht sẽ thấy vui thôi, người Đức thích đùa về chính mình lắm, ai cũng biết mà",
+          "score": 8,
+          "explain_vi": "Một câu khái quát về cả một dân tộc, ngay trước buổi họp với nhà đầu tư người Đức. Rủi ro không đáng.",
+          "better": "let's rename him for today, just in case. Kevin's cousin Kyle?",
+          "better_vi": "hôm nay đổi tên cho chắc ăn. Kyle, em họ của Kevin, được không?",
+          "react": "bold. he found a typo on page 63 once. he will find Klaus.",
+          "react_vi": "liều đấy. có lần ông ấy tìm ra lỗi chính tả ở trang 63. ông ấy sẽ tìm ra Klaus.",
+          "next": "pie"
+        }
+      ]
+    },
+    {
+      "id": "pie",
+      "npcLine": "Kyle it is 🫡 last one: slide 7 has a pie chart that adds up to 104%. is that a bug, or is it 'optimism'?",
+      "npcLine_vi": "vậy là Kyle 🫡 cái cuối: trang 7 có một biểu đồ tròn cộng lại thành 104%. đó là bug, hay là 'sự lạc quan'?",
+      "guide_vi": "Số liệu cộng không khớp là lỗi nhỏ nhưng làm mất lòng tin vào cả bộ trình chiếu. Sửa và ghi chú rõ cách làm tròn.",
+      "choices": [
+        {
+          "text": "bug 😄 rounding, probably. let's fix the numbers and add 'figures rounded' in a footnote. optimism goes in the speech, not the chart",
+          "text_vi": "bug 😄 chắc do làm tròn. mình sửa lại số và thêm chú thích 'số liệu đã làm tròn'. lạc quan thì để trong bài nói, không phải trong biểu đồ",
+          "score": 25,
+          "explain_vi": "Xác định nguyên nhân, sửa, và minh bạch bằng chú thích. Câu kết đúng chất Giám đốc.",
+          "next": "end"
+        },
+        {
+          "text": "bug. could you check which slice is wrong with Finance? I'd rather fix the data than just squeeze the chart",
+          "text_vi": "bug. bạn kiểm tra với phòng Tài chính xem phần nào sai được không? mình muốn sửa dữ liệu hơn là chỉ nắn lại biểu đồ",
+          "score": 22,
+          "explain_vi": "Sửa tận gốc ở dữ liệu. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "nobody adds up pie charts, it's fine. people just look at the colours and the biggest slice, so let's not waste time on it today",
+          "text_vi": "chẳng ai đi cộng biểu đồ tròn đâu, không sao. người ta chỉ nhìn màu và phần to nhất, nên hôm nay đừng tốn thời gian vào nó",
+          "score": 8,
+          "explain_vi": "Có một người luôn cộng biểu đồ tròn. Người đó đang ngồi trong văn phòng CEO.",
+          "better": "bug. let's fix the numbers and add 'figures rounded' in a footnote",
+          "better_vi": "bug. mình sửa lại số và thêm chú thích 'số liệu đã làm tròn'",
+          "react": "Copter does. with a calculator. he's adding it right now. he looks upset 😬",
+          "react_vi": "Copter có cộng đấy. bằng máy tính. anh ấy đang cộng ngay lúc này. trông anh ấy không vui 😬",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "done ✅ Kyle closed, pie at exactly 100%. Copter checked it and sent me a 👍. Copter has never sent an emoji before. I'm framing the screenshot 🖼️",
+      "npcLine_vi": "xong ✅ Kyle đã đóng, biểu đồ tròn đúng 100%. Copter kiểm tra rồi gửi cho mình một 👍. Copter chưa từng gửi emoji bao giờ. mình sẽ đóng khung ảnh chụp màn hình này 🖼️",
+      "end": true
+    }
+  ]
+}

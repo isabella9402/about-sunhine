@@ -1,0 +1,132 @@
+{
+  "id": "s8-d37-standup",
+  "stage": 8,
+  "day": 37,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Async stand-up: contract day",
+  "title_vi": "Stand-up qua Slack: ngày hợp đồng",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "heads-down",
+    "redline",
+    "turnaround"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "📜 #web-standup: async again! Contract day for Nova, so our Senior PM is heads-down with Bank and Copter all morning. Everyone else, thread below. PM, a top line for the team first!",
+      "npcLine_vi": "📜 #web-standup: lại stand-up qua Slack nhé! Hôm nay là ngày hợp đồng Nova, nên Senior PM của chúng ta cắm cúi làm việc với anh Bank và Copter cả buổi sáng. Mọi người còn lại, luồng tin nhắn ở dưới. PM ơi, cho team một dòng tóm tắt trước nào!",
+      "guide_vi": "Heads-down = cắm cúi tập trung, không muốn bị làm phiền. Báo team bạn bận tới khi nào, và ai xử lý thay khi có việc gấp.",
+      "choices": [
+        {
+          "text": "Morning! I'm heads-down on the Nova contract until two. Lotus questions go to Hana, real fires to J-Hope. Nova kick-off is booked for Thursday.",
+          "text_vi": "Chào buổi sáng! Em cắm cúi (heads-down) với hợp đồng Nova tới hai giờ chiều. Câu hỏi về Lotus thì hỏi Hana, sự cố thật thì gọi anh J-Hope. Buổi khởi động Nova đã chốt vào thứ Năm.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nói rõ bận tới mấy giờ, ai thay mình cho từng loại việc, và một cập nhật đáng chú ý. Không ai phải đoán.",
+          "next": "legal"
+        },
+        {
+          "text": "Contract day 📜 I'll check Slack at 12 and at 4. If something can't wait, call me. Lotus phase two is on track, and Nova starts Thursday if we sign.",
+          "text_vi": "Ngày hợp đồng 📜 Em sẽ xem Slack lúc 12 giờ và 4 giờ. Việc gì không đợi được thì gọi em. Lotus giai đoạn hai đúng tiến độ, Nova bắt đầu thứ Năm nếu mình ký được.",
+          "score": 22,
+          "explain_vi": "Rõ giờ, rõ trạng thái. Chỉ định người thay cho việc gấp thì bạn đỡ bị gọi giữa buổi đàm phán.",
+          "next": "legal"
+        },
+        {
+          "text": "busy with contract stuff all day, don't disturb me unless it's really important pls",
+          "text_vi": "bận vụ hợp đồng cả ngày, đừng làm phiền em trừ khi thật sự quan trọng nhé",
+          "score": 8,
+          "explain_vi": "Không nói bận tới khi nào, không có ai thay. \"Thật sự quan trọng\" mỗi người hiểu một kiểu.",
+          "better": "I'm heads-down on the Nova contract until two. Lotus questions go to Hana, real fires to J-Hope.",
+          "better_vi": "Em cắm cúi với hợp đồng Nova tới hai giờ. Câu hỏi Lotus thì hỏi Hana, sự cố thật thì gọi anh J-Hope.",
+          "react": "'Really important' to Jungkook means the coffee machine. Who covers for you?",
+          "react_vi": "'Thật sự quan trọng' với Jungkook nghĩa là cái máy pha cà phê. Ai thay em?",
+          "next": "legal"
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "npcLine": "Copter, in the thread: \"Good morning. Nova's lawyers have returned our draft. It has 47 redlines. I counted twice. One of them changes our company name to 'Sunshine Softwear'.\" J-Hope: \"47?! 😱 PM, what's our turnaround?\"",
+      "npcLine_vi": "Copter, trong luồng tin nhắn: \"Chào buổi sáng. Luật sư của Nova đã gửi lại bản nháp của chúng ta. Có 47 chỗ sửa đỏ. Tôi đếm hai lần. Một chỗ đổi tên công ty mình thành 'Sunshine Softwear'.\" J-Hope: \"47?! 😱 PM ơi, mình mất bao lâu để phản hồi?\"",
+      "guide_vi": "Redline = chỗ sửa đánh dấu đỏ trong bản hợp đồng. Turnaround = thời gian xử lý, phản hồi. Đừng hoảng: phân loại chỗ sửa, việc nào cần luật sư, việc nào chỉ là lỗi chính tả.",
+      "choices": [
+        {
+          "text": "Thanks, Copter! Let's sort the 47 redlines: typos we accept, legal points go to our lawyer, money points go to Bank. Turnaround: our reply by Friday.",
+          "text_vi": "Cảm ơn anh Copter! Mình phân loại 47 chỗ sửa đỏ (redline): lỗi chính tả thì chấp nhận, điểm pháp lý gửi luật sư, điểm về tiền gửi anh Bank. Thời gian phản hồi (turnaround): trả lời trước thứ Sáu.",
+          "score": 25,
+          "explain_vi": "Chia việc theo loại, đúng người xử lý, và chốt luôn hạn phản hồi. Con số 47 hết đáng sợ.",
+          "next": "hana"
+        },
+        {
+          "text": "47 isn't scary if most of them are small. Copter, could you tag each redline as 'typo', 'legal' or 'money'? Then I'll give Priya a realistic turnaround.",
+          "text_vi": "47 không đáng sợ nếu phần lớn là chuyện nhỏ. Anh Copter gắn nhãn từng chỗ sửa là 'chính tả', 'pháp lý' hay 'tiền' giúp em nhé? Rồi em sẽ báo chị Priya một thời gian phản hồi thực tế.",
+          "score": 22,
+          "explain_vi": "Phân loại trước khi hứa hạn là rất chín chắn. Chỉ là chưa có hạn cụ thể cho team.",
+          "next": "hana"
+        },
+        {
+          "text": "Just accept them all, it'll be faster. Lawyers always add redlines to look busy, and we really want this client signed this week.",
+          "text_vi": "Cứ chấp nhận hết đi, cho nhanh. Luật sư lúc nào cũng thêm chỗ sửa cho có vẻ bận rộn, mà mình thì rất muốn ký với khách này trong tuần.",
+          "score": 8,
+          "explain_vi": "Chấp nhận hết 47 chỗ sửa mà không đọc nghĩa là ký vào những điều bạn chưa biết. Kể cả cái tên mới.",
+          "better": "Let's sort the redlines: typos we accept, legal points go to our lawyer, money points to Bank.",
+          "better_vi": "Mình phân loại các chỗ sửa: lỗi chính tả thì chấp nhận, điểm pháp lý gửi luật sư, điểm về tiền gửi anh Bank.",
+          "react": "Accept all 47? Including 'Sunshine Softwear'? Our hoodies will be very confusing.",
+          "react_vi": "Chấp nhận cả 47? Kể cả 'Sunshine Softwear'? Áo hoodie của công ty sẽ rất khó hiểu đấy.",
+          "next": "hana"
+        }
+      ]
+    },
+    {
+      "id": "hana",
+      "npcLine": "Hana, in the thread: \"I can help!! I'm good at spotting typos. I found three in Jin's email signature. He wasn't happy 🙈\" J-Hope: \"Ha! PM, your call!\"",
+      "npcLine_vi": "Hana, trong luồng tin nhắn: \"Em giúp được ạ!! Em giỏi bắt lỗi chính tả lắm. Em tìm ra ba lỗi trong chữ ký email của anh Jin. Anh ấy không vui lắm 🙈\" J-Hope: \"Ha! PM, em quyết đi!\"",
+      "guide_vi": "Giao việc vừa sức cho người mới, có tiêu chí rõ ràng, và có người kiểm tra lại trước khi gửi khách.",
+      "choices": [
+        {
+          "text": "Yes please, Hana! Take the typo redlines, mark each one 'accept' or 'question', and Copter double-checks before it goes back. Thank you!",
+          "text_vi": "Có chứ, Hana! Em nhận phần chỗ sửa chính tả, đánh dấu từng chỗ là 'chấp nhận' hay 'cần hỏi', rồi anh Copter kiểm tra lại trước khi gửi đi. Cảm ơn em!",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Việc vừa sức, tiêu chí đơn giản, có người kiểm tra lại. Hana học được, hợp đồng vẫn an toàn.",
+          "next": "end"
+        },
+        {
+          "text": "Love it. Start with the first ten redlines and send me your notes by eleven. If one looks like law, not spelling, skip it.",
+          "text_vi": "Tuyệt. Em bắt đầu với mười chỗ sửa đầu tiên và gửi ghi chú cho mình trước mười một giờ. Chỗ nào trông giống luật chứ không phải chính tả thì bỏ qua.",
+          "score": 22,
+          "explain_vi": "Bắt đầu nhỏ, có hạn và có ranh giới rõ. Rất tốt cho người mới.",
+          "next": "end"
+        },
+        {
+          "text": "Thanks, but contracts are too risky for an intern. Better to leave it to the grown-ups this time, okay? Maybe next contract.",
+          "text_vi": "Cảm ơn em, nhưng hợp đồng rủi ro quá với thực tập sinh. Lần này để người lớn lo nhé? Có khi hợp đồng sau.",
+          "score": 8,
+          "explain_vi": "Gọi người vừa được giao vai điều phối là \"thực tập sinh\" và \"không phải người lớn\", ngay trong kênh chung.",
+          "better": "Yes please, Hana! Take the typo redlines, and Copter double-checks before it goes back.",
+          "better_vi": "Có chứ, Hana! Em nhận phần chỗ sửa chính tả, rồi anh Copter kiểm tra lại trước khi gửi đi.",
+          "react": "Ouch. Also, she's a coordinator now. Since yesterday. It's on the org chart. With a dotted line!",
+          "react_vi": "Ui. Mà em ấy là điều phối viên rồi nhé. Từ hôm qua. Có trên sơ đồ tổ chức. Có cả đường nét đứt!",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "J-Hope: \"Async stand-up complete! 🎉 PM heads-down, Hana on typos, Copter on tags. 47 redlines down to... still 47, but organised!\" Copter: \"Correction. 46. Hana fixed 'Softwear'.\"",
+      "npcLine_vi": "J-Hope: \"Stand-up qua Slack xong rồi! 🎉 PM cắm cúi làm việc, Hana lo lỗi chính tả, Copter lo gắn nhãn. 47 chỗ sửa còn lại... vẫn 47, nhưng ngăn nắp rồi!\" Copter: \"Đính chính. 46. Hana đã sửa chữ 'Softwear'.\"",
+      "end": true
+    }
+  ]
+}

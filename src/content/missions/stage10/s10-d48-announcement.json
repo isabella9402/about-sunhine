@@ -1,0 +1,99 @@
+{
+  "id": "s10-d48-announcement",
+  "stage": 10,
+  "day": 48,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Your announcement draft (I have concerns)",
+  "title": "Write the announcement in plain English",
+  "title_vi": "Viết thông báo nội bộ bằng ngôn ngữ dễ hiểu",
+  "npc": "copter",
+  "location": "ceo_office",
+  "vocab": [
+    "euphemism",
+    "corporate-speak",
+    "in-plain-english"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nI have reviewed your draft for #announcements. Sentence one says: \"As part of a strategic realignment, Lotus phase 2 will be optimised for future value.\"\nI cannot post this. It is a euphemism. \"Optimised for future value\" means \"paused\". I checked.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nTôi đã xem bản nháp của bạn cho kênh #announcements. Câu đầu tiên viết: \"Trong khuôn khổ tái định hướng chiến lược, Lotus giai đoạn 2 sẽ được tối ưu hóa cho giá trị tương lai.\"\nTôi không thể đăng câu này. Đó là một uyển ngữ. \"Tối ưu hóa cho giá trị tương lai\" nghĩa là \"tạm dừng\". Tôi đã kiểm tra.\nTrân trọng,\nCopter",
+      "guide_vi": "Euphemism = uyển ngữ, cách nói giảm nói tránh. Corporate-speak = kiểu nói sáo rỗng của doanh nghiệp. Thông báo nội bộ tốt dùng ngôn ngữ dễ hiểu (in plain English).",
+      "choices": [
+        {
+          "text": "Hi Copter,\nYou're right. New first line: \"We are pausing Lotus phase 2 until April, because the client's POS upgrade has slipped.\" Plain and true.\nBest regards",
+          "text_vi": "Chào anh Copter,\nAnh nói đúng. Câu đầu mới: \"Chúng tôi tạm dừng Lotus giai đoạn 2 tới tháng Tư, vì việc nâng cấp hệ thống POS của khách hàng bị trễ.\" Đơn giản và đúng sự thật.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhận góp ý và viết lại ngay: điều gì, đến khi nào, vì sao. Không một chữ né tránh.",
+          "next": "who"
+        },
+        {
+          "text": "Hi Copter,\nFair point, that's corporate-speak. Let me rewrite it in plain English: what's paused, why, and what happens to the team.\nBest regards",
+          "text_vi": "Chào anh Copter,\nGóp ý xác đáng, đó đúng là kiểu nói sáo rỗng của công ty. Em sẽ viết lại bằng ngôn ngữ dễ hiểu: cái gì tạm dừng, vì sao, và team sẽ ra sao.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Gọi đúng tên vấn đề và đưa ra khung viết lại rõ ràng.",
+          "next": "who"
+        },
+        {
+          "text": "Hi Copter,\nI think it's fine, actually. That's how announcements are normally written at big companies, and it sounds more professional and less alarming.\nBest regards",
+          "text_vi": "Chào anh Copter,\nThật ra em thấy ổn mà. Các công ty lớn vẫn viết thông báo kiểu đó, nghe chuyên nghiệp hơn và đỡ gây hoang mang hơn.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Uyển ngữ không làm ai bớt hoang mang. Mọi người sẽ tự dịch ra, và còn nghi ngờ thêm điều bạn đang giấu.",
+          "react": "Normal at big companies. Still not true. My fingers will not paste it.",
+          "react_vi": "Bình thường ở công ty lớn. Nhưng vẫn không đúng sự thật. Ngón tay tôi không chịu dán nó vào.",
+          "better": "Hi Copter,\nYou're right. New first line: \"We are pausing Lotus phase 2 until April.\"\nBest regards",
+          "better_vi": "Chào anh Copter,\nAnh nói đúng. Câu đầu mới: \"Chúng tôi tạm dừng Lotus giai đoạn 2 tới tháng Tư.\"\nTrân trọng",
+          "next": "who"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "npcLine": "Hi,\nBetter. Second question: should the announcement name the people moving to Nova? P'Bank says \"yes, transparency\". Jin says \"ask them first\". I cannot decide. I am not allowed to have opinions before lunch.\nCopter",
+      "npcLine_vi": "Chào bạn,\nTốt hơn rồi. Câu hỏi thứ hai: thông báo có nên nêu tên những người chuyển sang Nova không? Anh Bank nói \"có, minh bạch\". Anh Jin nói \"hỏi họ trước đã\". Tôi không quyết được. Tôi không được phép có ý kiến trước giờ ăn trưa.\nCopter",
+      "choices": [
+        {
+          "text": "Hi Copter,\nJin's right. I'll ask Jimin, Linh and Tomás first, then name the teams, not the people, unless they're happy to be named.\nBest regards",
+          "text_vi": "Chào anh Copter,\nAnh Jin nói đúng. Em sẽ hỏi Jimin, Linh và Tomás trước, rồi chỉ nêu tên các team, không nêu tên người, trừ khi họ đồng ý.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tôn trọng quyền của mỗi người với tin tức của chính họ, mà vẫn minh bạch về tổ chức.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nLet's name the new teams only. People can share their own news in their own words, if they want to.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình chỉ nêu tên các team mới thôi. Ai muốn thì tự chia sẻ tin của mình bằng lời của họ.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Cách làm tôn trọng và gọn gàng.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nName everyone, with their new roles and managers. Transparency is a company value, and P'Bank is the CEO, so his opinion settles it.\nBest regards",
+          "text_vi": "Chào anh Copter,\nNêu tên tất cả mọi người, kèm vai trò và quản lý mới. Minh bạch là giá trị của công ty, và anh Bank là CEO, nên ý anh ấy là chốt.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Minh bạch về quyết định là tốt; công bố chuyện của người khác khi chưa hỏi họ thì không.",
+          "react": "P'Bank's opinion settles most things. Not other people's news, though.",
+          "react_vi": "Ý của anh Bank chốt được hầu hết mọi chuyện. Nhưng không phải tin tức của người khác.",
+          "better": "Hi Copter,\nI'll ask Jimin, Linh and Tomás first, then name the teams, not the people.\nBest regards",
+          "better_vi": "Chào anh Copter,\nEm sẽ hỏi Jimin, Linh và Tomás trước, rồi chỉ nêu tên các team, không nêu tên người.\nTrân trọng",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nPosted at 15:02. Zero euphemisms. One emoji (🙏), approved by Jin.\nP'Bank read it twice and said \"Good. Short.\" Then he asked me if I had eaten lunch. I had not. He had already ordered two.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐã đăng lúc 15 giờ 02. Không có uyển ngữ nào. Một biểu tượng cảm xúc (🙏), anh Jin đã duyệt.\nAnh Bank đọc hai lần và nói \"Tốt. Ngắn.\" Rồi anh ấy hỏi tôi đã ăn trưa chưa. Tôi chưa ăn. Anh ấy đã gọi sẵn hai suất.\nTrân trọng,\nCopter",
+      "end": true
+    }
+  ]
+}

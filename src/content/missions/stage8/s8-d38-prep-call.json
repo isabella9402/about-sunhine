@@ -1,0 +1,211 @@
+{
+  "id": "s8-d38-prep-call",
+  "stage": 8,
+  "day": 38,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Prepare Hana for her first client call",
+  "title_vi": "Chuẩn bị cho cuộc gọi khách hàng đầu tiên của Hana",
+  "npc": "hana",
+  "location": "open_space",
+  "vocab": [
+    "decision-rights",
+    "safe-to-fail",
+    "dry-run"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi! 🥺 Priya's call is at eleven. Weekly status for Nova. I have an agenda, three pens and a backup agenda. My question is... what if she asks something I can't answer? Maybe you should just run the call, and I watch? I wouldn't mind. Really. My hands are only a little shaky.",
+      "npcLine_vi": "Chào anh/chị! 🥺 Cuộc gọi với chị Priya lúc mười một giờ. Họp tình hình hằng tuần của Nova. Em có chương trình họp, ba cây bút và một bản dự phòng. Câu hỏi của em là... nếu chị ấy hỏi điều em không trả lời được thì sao? Hay anh/chị chủ trì luôn, em ngồi xem? Em không phiền đâu. Thật đó. Tay em chỉ run một chút thôi.",
+      "guide_vi": "Giao việc thật sự là giao cả quyền, không chỉ giao việc. Người mới hay xin bạn làm thay: hãy trấn an, nhưng đừng lấy lại việc đã giao.",
+      "choices": [
+        {
+          "text": "You're running it, and I'll be on mute for support. Not knowing an answer is fine: 'Let me check and come back to you by Friday' is a professional answer.",
+          "text_vi": "Em chủ trì, còn mình tắt mic ngồi hỗ trợ. Không biết câu trả lời cũng không sao: 'Để em kiểm tra và phản hồi chị trước thứ Sáu' là một câu trả lời chuyên nghiệp.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giữ nguyên việc đã giao, trấn an, và cho Hana một câu dùng được ngay.",
+          "next": "rights"
+        },
+        {
+          "text": "I could, but you'd learn nothing, and Priya should get to know you. Let's prepare together instead. What are you most worried about?",
+          "text_vi": "Mình làm được, nhưng em sẽ chẳng học được gì, và chị Priya cũng nên làm quen với em. Mình cùng chuẩn bị nhé. Em lo nhất điều gì?",
+          "score": 22,
+          "explain_vi": "Từ chối khéo và hỏi nỗi lo cụ thể. Rất đúng chất người kèm cặp.",
+          "next": "worry"
+        },
+        {
+          "text": "Fine, I'll run it this time, and you can do the next one. Priya is new, the contract is new, and I'd rather not risk anything this early.",
+          "text_vi": "Thôi được, lần này mình chủ trì, lần sau em làm. Chị Priya là khách mới, hợp đồng cũng mới, mình không muốn mạo hiểm sớm vậy.",
+          "score": 8,
+          "explain_vi": "Lần sau sẽ lại có lý do khác. Hana mất cơ hội, và chị Priya sẽ nghĩ Hana chỉ là người ghi chép.",
+          "react": "Oh. Okay. I'll take notes, then. I'm very good at notes. Sadly.",
+          "react_vi": "Ồ. Dạ. Vậy em ghi chép. Em ghi chép giỏi lắm. Buồn thay.",
+          "better": "You're running it, and I'll be on mute for support. 'Let me check and come back to you' is a fine answer.",
+          "better_vi": "Em chủ trì, mình tắt mic hỗ trợ. 'Để em kiểm tra và phản hồi chị sau' là câu trả lời ổn.",
+          "next": "rights"
+        },
+        {
+          "text": "Just wing it! If she asks something hard, pretend the connection dropped. Works every time.",
+          "text_vi": "Cứ ứng biến thôi! Chị ấy hỏi câu khó thì giả vờ rớt mạng. Lần nào cũng hiệu quả.",
+          "score": 2,
+          "explain_vi": "Giả rớt mạng với khách hàng mới. Chị Priya là Trưởng phòng Vận hành, chị ấy biết rớt mạng thật trông thế nào.",
+          "react": "Pretend the Wi-Fi dropped? Priya runs a logistics company. She tracks trucks by GPS.",
+          "react_vi": "Giả rớt wifi á? Chị Priya điều hành một công ty kho vận. Chị ấy theo dõi xe tải bằng GPS đấy ạ.",
+          "better": "You're running it. If you don't know, say 'Let me check and come back to you'.",
+          "better_vi": "Em chủ trì nhé. Không biết thì nói 'Để em kiểm tra và phản hồi chị sau'.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "worry",
+      "npcLine": "Honestly? Scope. Last week Priya asked for 'one tiny report'. Daniel says there's no such thing as a tiny report. What if she asks for something new and I say yes by accident? My mouth says yes before my brain finishes.",
+      "npcLine_vi": "Nói thật ạ? Phạm vi công việc. Tuần trước chị Priya xin 'một cái báo cáo bé xíu'. Anh Daniel bảo không có cái báo cáo nào bé xíu cả. Lỡ chị ấy xin thêm thứ mới và em buột miệng đồng ý thì sao? Miệng em nói có trước khi não em nghĩ xong.",
+      "guide_vi": "Bẫy kinh điển của người mới: đồng ý quá nhanh với yêu cầu ngoài phạm vi. Thay vì cấm tiệt, hãy thống nhất ranh giới rõ ràng.",
+      "choices": [
+        {
+          "text": "Good instinct. Saying yes too fast is the classic trap. Let's agree what you can decide alone, and what comes back to me.",
+          "text_vi": "Em nhạy đấy. Đồng ý quá nhanh là cái bẫy kinh điển. Mình thống nhất xem điều gì em tự quyết được, điều gì chuyển lại cho mình nhé.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Công nhận nỗi lo và chuyển ngay sang giải pháp: ranh giới quyết định.",
+          "next": "rights"
+        },
+        {
+          "text": "Just never say yes to anything. Say no to everything, and we'll sort it out later, after the call, when I'm there to help you.",
+          "text_vi": "Cứ đừng bao giờ đồng ý gì cả. Từ chối hết, rồi tính sau, sau cuộc gọi, khi có mình ở đó giúp em.",
+          "score": 10,
+          "explain_vi": "Từ chối mọi thứ cũng là một cái bẫy: khách sẽ thấy Hana không có quyền gì cả.",
+          "react": "No to everything? Priya will think I'm a very polite wall.",
+          "react_vi": "Từ chối hết á? Chị Priya sẽ nghĩ em là một bức tường rất lễ phép.",
+          "better": "Let's agree what you can decide alone, and what comes back to me.",
+          "better_vi": "Mình thống nhất điều gì em tự quyết, điều gì chuyển lại cho mình nhé.",
+          "next": "rights"
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "npcLine": "Okay! So what exactly am I allowed to decide on my own? Like, really decide, without checking with you first? I've never decided anything with a client before. I once chose the office cake. It went badly.",
+      "npcLine_vi": "Dạ! Vậy chính xác thì em được tự quyết những gì ạ? Kiểu quyết thật, không cần hỏi anh/chị trước? Em chưa bao giờ quyết gì với khách hàng cả. Có lần em chọn bánh kem cho văn phòng. Kết quả rất tệ.",
+      "guide_vi": "Decision rights = quyền quyết định: ai được quyết điều gì. Nói rõ ranh giới để người mới vừa tự tin, vừa an toàn.",
+      "choices": [
+        {
+          "text": "Clear decision rights: you can agree dates inside the sprint and small priority swaps. Scope, price or anything contractual, you say 'I'll confirm by tomorrow' and ping me.",
+          "text_vi": "Quyền quyết định rõ ràng nhé: em được chốt ngày trong phạm vi sprint và đổi ưu tiên nhỏ. Phạm vi, giá, hay bất cứ gì liên quan hợp đồng, em nói 'Em sẽ xác nhận trước ngày mai' rồi nhắn mình.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ranh giới cụ thể, kèm câu nói dùng được ngay khi chạm ranh giới.",
+          "next": "dryrun"
+        },
+        {
+          "text": "Anything that doesn't change the SOW is yours to decide. If it touches scope, budget or milestone dates, park it politely, and we'll decide together right after the call.",
+          "text_vi": "Cái gì không làm thay đổi bản mô tả công việc (SOW) thì em tự quyết. Nếu chạm tới phạm vi, ngân sách hay ngày cột mốc, em lịch sự gác lại, rồi mình cùng quyết ngay sau cuộc gọi.",
+          "score": 22,
+          "explain_vi": "Ranh giới rõ, dựa trên hợp đồng. Tốt.",
+          "next": "dryrun"
+        },
+        {
+          "text": "Decide whatever feels right. You're smart, trust your gut, and I'll back you up whatever happens.",
+          "text_vi": "Thấy gì đúng thì cứ quyết. Em thông minh mà, tin vào trực giác, chuyện gì xảy ra mình cũng chống lưng cho em.",
+          "score": 8,
+          "explain_vi": "Nghe ấm áp, nhưng không có ranh giới thì Hana không biết đâu là an toàn. Và \"chuyện gì cũng được\" có thể thành một phụ lục hợp đồng mới.",
+          "react": "Whatever feels right? Everything feels right when Priya is talking. She's very convincing.",
+          "react_vi": "Thấy gì đúng á? Khi chị Priya nói thì cái gì cũng thấy đúng hết. Chị ấy thuyết phục lắm.",
+          "better": "You can agree dates inside the sprint. Scope or price, say 'I'll confirm by tomorrow'.",
+          "better_vi": "Em được chốt ngày trong sprint. Phạm vi hay giá thì nói 'Em sẽ xác nhận trước ngày mai'.",
+          "next": "dryrun"
+        }
+      ]
+    },
+    {
+      "id": "dryrun",
+      "npcLine": "Okay. Dates yes, scope no. I wrote it on my hand. 🖊️ Last thing: Jin says good PMs rehearse. Do you... want to be Priya for five minutes? You don't have to do the accent. Please don't do the accent.",
+      "npcLine_vi": "Dạ. Ngày thì được, phạm vi thì không. Em viết lên tay rồi. 🖊️ Việc cuối: anh Jin nói PM giỏi luôn tập trước. Anh/chị có... muốn đóng vai chị Priya năm phút không ạ? Không cần nhại giọng đâu. Làm ơn đừng nhại giọng.",
+      "guide_vi": "Dry run = buổi chạy thử. Safe to fail = sai cũng không sao, an toàn để học. Cho người mới tập trong môi trường an toàn trước khi làm thật.",
+      "choices": [
+        {
+          "text": "Great idea. A five-minute dry run: I'll be Priya and ask one awkward question. If you stumble, good. It's safe to fail in here, not on the call.",
+          "text_vi": "Ý hay. Chạy thử năm phút: mình đóng vai chị Priya và hỏi một câu khó. Em vấp thì càng tốt. Ở đây sai không sao, trên cuộc gọi mới là thật.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Biến buổi tập thành nơi an toàn để sai. Đúng tinh thần để người mới thất bại một cách an toàn.",
+          "next": "priya"
+        },
+        {
+          "text": "Sure, but let's ask Jimin to play Priya, and I'll watch from the side. Then I can give you feedback from the outside, like a real observer would.",
+          "text_vi": "Được, nhưng nhờ Jimin đóng vai chị Priya, còn mình ngồi xem bên cạnh. Như vậy mình góp ý được từ bên ngoài, như một người quan sát thật.",
+          "score": 22,
+          "explain_vi": "Cách hay: bạn quan sát được cả hai phía. Hơi tốn thời gian của Jimin.",
+          "next": "priya"
+        },
+        {
+          "text": "You don't need a dry run, you'll be fine. Rehearsing just makes people more nervous, in my experience.",
+          "text_vi": "Em không cần chạy thử đâu, sẽ ổn thôi. Theo kinh nghiệm của mình, tập trước chỉ làm người ta run hơn.",
+          "score": 8,
+          "explain_vi": "Tập trước giảm lo lắng chứ không tăng. Và bạn vừa bỏ qua một cơ hội kèm cặp miễn phí.",
+          "react": "Fine? My hand says 'dates yes, scope no', and it's already smudged.",
+          "react_vi": "Ổn á? Tay em ghi 'ngày được, phạm vi không', mà chữ đã nhòe rồi.",
+          "better": "Great idea. I'll be Priya for five minutes. It's safe to fail in here.",
+          "better_vi": "Ý hay. Mình đóng vai chị Priya năm phút. Ở đây sai không sao.",
+          "next": "priya"
+        }
+      ]
+    },
+    {
+      "id": "priya",
+      "npcLine": "You play Priya: \"Can we add a driver rating screen? It's small.\" Hana freezes, then says: \"Yes, of course!\" Then she covers her mouth. \"Oh no. I did the thing. The yes thing.\"",
+      "npcLine_vi": "Bạn đóng vai chị Priya: \"Mình thêm màn hình chấm điểm tài xế được không? Nhỏ thôi mà.\" Hana đơ người, rồi nói: \"Dạ, tất nhiên rồi ạ!\" Rồi em ấy bịt miệng. \"Chết rồi. Em lại làm cái đó. Cái vụ nói có.\"",
+      "guide_vi": "Khi người mới mắc lỗi trong buổi tập, đừng chữa giùm ngay. Hỏi câu hỏi mở để họ tự tìm ra cách làm đúng.",
+      "choices": [
+        {
+          "text": "Good, that's why we rehearse. What could you say instead that's polite, but doesn't commit us?",
+          "text_vi": "Tốt, vì vậy mình mới tập. Em có thể nói gì khác, vừa lịch sự, vừa không hứa hẹn gì?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Bình thường hoá lỗi và hỏi mở để Hana tự nghĩ ra câu trả lời. Đúng chất người kèm cặp.",
+          "next": "end"
+        },
+        {
+          "text": "Perfect timing for a mistake! Try this: 'Great idea. Let me check the impact and come back to you tomorrow.' Now you say it, twice.",
+          "text_vi": "Sai đúng lúc quá! Thử câu này: 'Ý hay ạ. Để em kiểm tra tác động và phản hồi chị vào ngày mai.' Giờ em nói lại đi, hai lần.",
+          "score": 22,
+          "explain_vi": "Đưa câu mẫu và cho tập lại ngay. Hiệu quả, dù Hana không tự nghĩ ra.",
+          "next": "end"
+        },
+        {
+          "text": "Hana! That's a scope change. We literally just discussed this. Write it on your other hand, too.",
+          "text_vi": "Hana! Đó là thay đổi phạm vi. Mình vừa mới nói chuyện này xong. Viết lên tay kia luôn đi.",
+          "score": 8,
+          "explain_vi": "Mắng ngay trong buổi tập thì lần sau Hana sẽ sợ tập. Chỗ an toàn phải thật sự an toàn.",
+          "react": "Sorry!! Other hand. Okay. I'm running out of hands.",
+          "react_vi": "Em xin lỗi!! Tay kia. Dạ. Em sắp hết tay để viết rồi.",
+          "better": "Good, that's why we rehearse. What could you say instead?",
+          "better_vi": "Tốt, vì vậy mình mới tập. Em có thể nói gì khác?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hana thinks. \"Great idea, Priya. Let me check the impact on the milestone and come back to you tomorrow.\" She says it twice more, faster each time. Then she prints the agenda. The printer jams. From across the room, someone yells \"RM!\" RM, from the kitchen: \"I'm in the kitchen!\"",
+      "npcLine_vi": "Hana suy nghĩ. \"Ý hay ạ, chị Priya. Để em kiểm tra tác động lên cột mốc và phản hồi chị vào ngày mai.\" Em ấy nói thêm hai lần, mỗi lần nhanh hơn. Rồi in chương trình họp. Máy in kẹt giấy. Từ đầu bên kia phòng, ai đó hét \"RM!\" RM nói vọng ra từ bếp: \"Anh đang ở trong bếp mà!\"",
+      "end": true
+    }
+  ]
+}

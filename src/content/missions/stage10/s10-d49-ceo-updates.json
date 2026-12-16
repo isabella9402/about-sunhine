@@ -1,0 +1,98 @@
+{
+  "id": "s10-d49-ceo-updates",
+  "stage": 10,
+  "day": 49,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Protect the team from the CEO (kindly)",
+  "title_vi": "Bảo vệ team khỏi sự nhiệt tình của CEO",
+  "npc": "copter",
+  "location": "ceo_office",
+  "vocab": [
+    "shield-the-team",
+    "breathing-room"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Copter stands at the door of the CEO's office, holding a phone in each hand. \"P'Bank has asked for updates every five minutes. He has also drafted a LinkedIn post called 'Lessons from an outage, as it happens'. It is still happening. I am worried.\"",
+      "npcLine_vi": "Copter đứng ở cửa văn phòng CEO, mỗi tay cầm một chiếc điện thoại. \"Anh Bank yêu cầu cập nhật năm phút một lần. Anh ấy còn soạn sẵn một bài LinkedIn tên là 'Bài học từ sự cố, tường thuật trực tiếp'. Sự cố vẫn đang diễn ra. Tôi lo lắm.\"",
+      "guide_vi": "Breathing room = khoảng thở, không gian để làm việc không bị gián đoạn. Shield the team = che chắn cho team khỏi áp lực và gián đoạn từ bên ngoài.",
+      "choices": [
+        {
+          "text": "Let's give him one update every thirty minutes, from me, so the engineers get some breathing room. And could the post wait until after the postmortem?",
+          "text_vi": "Mình gửi anh ấy một cập nhật mỗi ba mươi phút, do em gửi, để các kỹ sư có khoảng thở. Còn bài đăng thì đợi sau buổi rà soát sự cố được không anh?",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Một nhịp cập nhật hợp lý, một đầu mối duy nhất, và hoãn bài đăng tới khi có thông tin chắc chắn.",
+          "next": "post"
+        },
+        {
+          "text": "I'll go and see him now. Five-minute updates would pull Daniel off the fix. Today my job is to shield the team, even from good intentions.",
+          "text_vi": "Em sẽ qua gặp anh ấy ngay. Cập nhật năm phút một lần sẽ kéo Daniel ra khỏi việc sửa lỗi. Hôm nay việc của em là che chắn cho team, kể cả khỏi những ý tốt.",
+          "score": 22,
+          "explain_vi": "Tự mình nói chuyện với CEO và hiểu rõ vai trò của Giám đốc trong sự cố.",
+          "next": "post"
+        },
+        {
+          "text": "Just send him whatever Daniel posts in #incident. It's easier, and then everyone knows everything at the same time, including P'Bank.",
+          "text_vi": "Cứ chuyển cho anh ấy mọi thứ Daniel đăng trong #incident. Như vậy dễ hơn, và ai cũng biết mọi chuyện cùng lúc, kể cả anh Bank.",
+          "score": 8,
+          "explain_vi": "Kênh sự cố đầy thông tin thô và phỏng đoán. CEO sẽ đọc hết, rồi hỏi về từng dòng một.",
+          "react": "#incident has 412 messages. 300 are Jungkook saying 'hmm'. P'Bank will read all of them.",
+          "react_vi": "#incident có 412 tin nhắn. 300 tin là Jungkook nói 'hmm'. Anh Bank sẽ đọc hết.",
+          "better": "One update every thirty minutes, from me, so the engineers get some breathing room.",
+          "better_vi": "Một cập nhật mỗi ba mươi phút, do em gửi, để các kỹ sư có khoảng thở.",
+          "next": "post"
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "npcLine": "Copter: \"He agreed to thirty minutes. He asked what to do with his hands. I suggested he call Priya. He did. He was calm. He ate a tart the whole time.\" A pause. \"The LinkedIn post is still in drafts. He has added a photo of himself looking out of a window.\"",
+      "npcLine_vi": "Copter: \"Anh ấy đồng ý ba mươi phút. Anh ấy hỏi nên làm gì với đôi tay của mình. Tôi gợi ý anh ấy gọi cho chị Priya. Anh ấy đã gọi. Rất bình tĩnh. Vừa nói vừa ăn bánh tart suốt cuộc gọi.\" Ngừng một chút. \"Bài LinkedIn vẫn nằm trong bản nháp. Anh ấy vừa thêm một tấm ảnh mình đang nhìn ra cửa sổ.\"",
+      "choices": [
+        {
+          "text": "Thank you, Copter. Keep it in drafts until Friday. If he still wants to post it then, I'll help him write something honest about what we learned.",
+          "text_vi": "Cảm ơn anh Copter. Cứ để nó trong bản nháp tới thứ Sáu. Nếu lúc đó anh ấy vẫn muốn đăng, em sẽ giúp anh ấy viết điều gì đó trung thực về những gì mình học được.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Không cấm, chỉ hoãn tới lúc có sự thật đầy đủ, và đề nghị giúp. Rất khéo.",
+          "next": "end"
+        },
+        {
+          "text": "Maybe suggest he thanks the team publicly once it's over? That would mean more than lessons in real time.",
+          "text_vi": "Hay anh gợi ý anh ấy công khai cảm ơn team khi mọi chuyện xong xuôi? Như thế ý nghĩa hơn là tường thuật bài học trực tiếp.",
+          "score": 22,
+          "explain_vi": "Biến năng lượng của CEO thành điều có ích cho team.",
+          "next": "end"
+        },
+        {
+          "text": "Honestly, let him post it. It's his company, and a CEO looking thoughtful by a window is pretty good for the brand, whatever happens next.",
+          "text_vi": "Nói thật thì cứ để anh ấy đăng. Công ty của anh ấy mà, và một CEO trầm ngâm bên cửa sổ cũng khá tốt cho thương hiệu, dù chuyện gì xảy ra tiếp theo.",
+          "score": 8,
+          "explain_vi": "Khách hàng cũng đọc LinkedIn. Một bài \"bài học\" khi sự cố chưa xong có thể thành bài học về sự vội vàng.",
+          "react": "He is thoughtful by windows. But clients read LinkedIn too. During outages.",
+          "react_vi": "Anh ấy đúng là hay trầm ngâm bên cửa sổ. Nhưng khách hàng cũng đọc LinkedIn. Cả trong lúc sự cố.",
+          "better": "Keep it in drafts until Friday. Then I'll help him write something honest about what we learned.",
+          "better_vi": "Cứ để nó trong bản nháp tới thứ Sáu. Lúc đó em sẽ giúp anh ấy viết điều gì đó trung thực về những gì mình học được.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Copter writes in his notebook: \"11:30. Nova restored. P'Bank's post: still in drafts. The team: undisturbed.\" He looks up. \"I have minuted every day since your first. Today is a good page.\" Through the glass, Bank is watering Gerald II. Carefully.",
+      "npcLine_vi": "Copter viết vào sổ: \"11 giờ 30. Nova đã khôi phục. Bài đăng của anh Bank: vẫn là bản nháp. Team: không bị làm phiền.\" Cậu ấy ngẩng lên. \"Tôi đã ghi biên bản mỗi ngày kể từ ngày đầu tiên của bạn. Hôm nay là một trang đẹp.\" Qua vách kính, anh Bank đang tưới nước cho Gerald Đệ Nhị. Rất cẩn thận.",
+      "end": true
+    }
+  ]
+}

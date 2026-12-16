@@ -1,0 +1,135 @@
+{
+  "id": "s9-d41-standup",
+  "stage": 9,
+  "day": 41,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Chair your first scrum of scrums",
+  "title_vi": "Chủ trì buổi họp điều phối liên nhóm (scrum of scrums) đầu tiên",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "scrum-of-scrums",
+    "workstream",
+    "cross-functional"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "New format today! 🌞 Not the whole team: one lead per workstream. Me for Lotus, Hana for Nova, Linh for the design system. It's called a scrum of scrums, and you're the chair now, Program Manager! Jungkook asked if it's a scrum with extra scrum. Kind of. Open it up!",
+      "npcLine_vi": "Hôm nay có hình thức mới! 🌞 Không phải cả team: mỗi mảng công việc cử một người. Anh lo Lotus, Hana lo Nova, Linh lo hệ thống thiết kế. Nó gọi là họp điều phối liên nhóm (scrum of scrums), và giờ em là người chủ trì, Quản lý chương trình (Program Manager) à! Jungkook hỏi có phải là họp thêm một lớp họp không. Kiểu vậy đó. Em mở màn đi!",
+      "guide_vi": "Scrum of scrums = buổi họp ngắn của đại diện các nhóm, chỉ bàn những việc ảnh hưởng qua lại giữa các nhóm. Workstream = một mảng công việc trong chương trình. Người chủ trì nêu luật chơi ngay từ đầu.",
+      "choices": [
+        {
+          "text": "Morning! Fifteen minutes, one lead per workstream. Skip your own sprint details: only what's done, what's next, and anything that touches another team. J-Hope, Lotus first?",
+          "text_vi": "Chào mọi người! Mười lăm phút, mỗi mảng công việc một người. Bỏ qua chi tiết sprint của từng team: chỉ nói việc đã xong, việc sắp làm, và bất cứ thứ gì đụng tới team khác. Anh J-Hope, Lotus trước nhé?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nêu rõ thời lượng, ai nói, và chỉ bàn chuyện liên nhóm. Đúng tinh thần scrum of scrums.",
+          "next": "lotus"
+        },
+        {
+          "text": "Welcome, everyone. Let's try one question each today: what could block another team this week? We'll keep the details for your own stand-ups and see how it goes.",
+          "text_vi": "Chào mọi người. Hôm nay mình thử mỗi người một câu hỏi: tuần này có gì có thể chặn team khác? Chi tiết thì để dành cho stand-up riêng của từng team, rồi xem thế nào nhé.",
+          "score": 22,
+          "explain_vi": "Một câu hỏi trọng tâm, rất gọn. Chỉ thiếu giới hạn thời gian rõ ràng.",
+          "next": "lotus"
+        },
+        {
+          "text": "Morning! Let's go around and everyone shares everything their team did yesterday, task by task, so we all have the full picture. Then we can discuss each item in detail and see where we are.",
+          "text_vi": "Chào mọi người! Mình đi một vòng, mỗi người kể hết mọi thứ team mình làm hôm qua, từng task một, để ai cũng có bức tranh đầy đủ. Rồi mình bàn chi tiết từng mục và xem đang ở đâu.",
+          "score": 8,
+          "explain_vi": "Ba team kể từng task một thì buổi họp kéo dài cả buổi sáng. Scrum of scrums chỉ bàn những gì ảnh hưởng tới nhóm khác.",
+          "react": "Task by task for three teams? We'll finish by lunch. Tomorrow's lunch! 😅",
+          "react_vi": "Từng task của ba team á? Mình sẽ xong trước bữa trưa. Bữa trưa ngày mai! 😅",
+          "better": "Fifteen minutes, one lead per workstream. Only what's done, what's next, and anything that touches another team.",
+          "better_vi": "Mười lăm phút, mỗi mảng công việc một người. Chỉ nói việc đã xong, việc sắp làm, và những gì đụng tới team khác.",
+          "next": "lotus"
+        }
+      ]
+    },
+    {
+      "id": "lotus",
+      "npcLine": "Lotus phase two! Payments are in progress, referrals are done, and V found three bugs. He's named them already. One thing: payments need Daniel's new cluster, and the migration date is \"soon\". Daniel said \"soon\" in a voice I didn't like.",
+      "npcLine_vi": "Lotus giai đoạn hai! Phần thanh toán đang làm, tính năng giới thiệu bạn bè xong rồi, và V tìm ra ba con bug. Cậu ấy đặt tên cho chúng luôn rồi. Một chuyện: phần thanh toán cần cụm máy chủ (cluster) mới của Daniel, mà ngày chuyển đổi thì là \"sắp rồi\". Daniel nói \"sắp rồi\" bằng một giọng anh không thích lắm.",
+      "guide_vi": "Đây là sự phụ thuộc giữa các nhóm: việc của Lotus chờ việc của Daniel. Phát hiện kiểu này là nhiệm vụ số một của scrum of scrums. Ghi lại, giao người theo dõi, và hẹn ngày xác nhận.",
+      "choices": [
+        {
+          "text": "That's exactly what this meeting is for. I'll log it as a cross-team dependency and get a real date from Daniel today. Does Nova need the new cluster too?",
+          "text_vi": "Đó chính là lý do có buổi họp này. Em sẽ ghi nó là một phụ thuộc liên nhóm và lấy ngày cụ thể từ Daniel trong hôm nay. Nova có cần cụm máy chủ mới không?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ghi nhận, nhận việc, có hạn chót, và hỏi luôn xem còn ai bị ảnh hưởng. Tư duy cấp chương trình.",
+          "next": "hana"
+        },
+        {
+          "text": "Thanks. \"Soon\" isn't a date, so I'll sit down with Daniel after this and turn it into one. Anyone else waiting on the migration?",
+          "text_vi": "Cảm ơn anh. \"Sắp rồi\" không phải là một ngày, nên sau buổi này em sẽ ngồi với Daniel để biến nó thành ngày cụ thể. Còn ai đang chờ việc chuyển đổi không?",
+          "score": 22,
+          "explain_vi": "Ngắn gọn và đúng trọng tâm. \"Soon isn't a date\" là câu rất đáng học.",
+          "next": "hana"
+        },
+        {
+          "text": "Great progress, J-Hope! Daniel always delivers in the end, so let's just trust him on this one and move on to Nova. If the migration slips, we'll find out soon enough and deal with it then.",
+          "text_vi": "Tiến độ tốt lắm, anh J-Hope! Cuối cùng Daniel lúc nào cũng làm xong, nên mình cứ tin cậu ấy và chuyển sang Nova thôi. Nếu việc chuyển đổi trễ, mình sẽ sớm biết và xử lý lúc đó.",
+          "score": 8,
+          "explain_vi": "\"Chờ rồi tính\" là cách để một phụ thuộc biến thành sự cố. Quản lý chương trình phải hỏi ngày cụ thể ngay.",
+          "react": "\"We'll find out soon enough\" is my least favourite project plan! 😬",
+          "react_vi": "\"Rồi mình sẽ sớm biết thôi\" là kế hoạch dự án anh ghét nhất! 😬",
+          "better": "I'll log it as a cross-team dependency and get a real date from Daniel today.",
+          "better_vi": "Em sẽ ghi nó là một phụ thuộc liên nhóm và lấy ngày cụ thể từ Daniel trong hôm nay.",
+          "next": "hana"
+        }
+      ]
+    },
+    {
+      "id": "hana",
+      "npcLine": "Hana, reading from a colour-coded card: \"Nova: the tracking screens are green. But Priya wants the dashboard in Nova's brand colours by Friday, and Linh's team is busy with the design system. Do we wait, or build our own buttons? Sorry, is that a question for here?\" Linh: \"Please don't build your own buttons.\"",
+      "npcLine_vi": "Hana đọc từ tấm thẻ tô màu: \"Nova: các màn hình theo dõi đơn hàng đang xanh ạ. Nhưng chị Priya muốn bảng theo dõi (dashboard) dùng màu thương hiệu của Nova trước thứ Sáu, mà team của chị Linh đang bận làm hệ thống thiết kế. Mình chờ, hay tự làm nút riêng ạ? Xin lỗi, câu này có hỏi ở đây được không ạ?\" Linh: \"Làm ơn đừng tự làm nút riêng.\"",
+      "guide_vi": "Cross-functional = liên chức năng, cần nhiều nhóm hoặc nhiều chuyên môn cùng làm. Khen người mới đã hỏi đúng chỗ, rồi đưa vấn đề sang một buổi riêng với đúng người, thay vì giải quyết hết ngay trong họp.",
+      "choices": [
+        {
+          "text": "Perfect question for this room, Hana. It's cross-functional, so Linh, you and I will take it offline straight after. Nobody builds new buttons until then.",
+          "text_vi": "Câu hỏi rất đúng chỗ, Hana. Đây là việc liên chức năng, nên Linh, em và mình sẽ bàn riêng ngay sau buổi này. Chưa ai làm nút mới cho tới lúc đó.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Khen người mới, gọi đúng tên vấn đề, và hẹn bàn riêng với đúng người. Buổi họp vẫn giữ được mười lăm phút.",
+          "next": "end"
+        },
+        {
+          "text": "Good catch. Linh, could Nova use the design system's early colour tokens this week? If not, let's agree a short-term fix together after this meeting.",
+          "text_vi": "Phát hiện hay đấy. Linh ơi, tuần này Nova có dùng được bộ màu bản đầu của hệ thống thiết kế không? Nếu không, mình cùng thống nhất một cách xử lý tạm sau buổi họp này nhé.",
+          "score": 22,
+          "explain_vi": "Hỏi đúng người và có phương án dự phòng. Tốt, dù hơi đi sâu vào chi tiết trong họp chung.",
+          "next": "end"
+        },
+        {
+          "text": "Buttons? Easy. Copy them from Lotus, change the colour, and rename the file \"final_final_v2\". Nobody will ever know.",
+          "text_vi": "Nút á? Dễ ợt. Chép từ Lotus, đổi màu, rồi đặt tên file là \"final_final_v2\". Không ai biết đâu.",
+          "score": 3,
+          "explain_vi": "Chép rồi đổi tên chính là cách hệ thống thiết kế bị vỡ thành ba phiên bản. Và Linh đang ngồi ngay đó. 😬",
+          "react": "Linh just heard \"final_final_v2\". She's breathing into a paper bag now.",
+          "react_vi": "Linh vừa nghe thấy \"final_final_v2\". Giờ cô ấy đang thở vào túi giấy.",
+          "better": "It's cross-functional, so Linh, Hana and I will take it offline straight after.",
+          "better_vi": "Đây là việc liên chức năng, nên Linh, Hana và mình sẽ bàn riêng ngay sau buổi này.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "J-Hope checks his watch: \"Eleven minutes! A new record. Last time I ran stand-up for three teams, it took forty minutes and Copter brought sandwiches.\" Hana underlines \"take it offline\" twice. Linh is already drawing a button on a napkin. A button with very firm borders.",
+      "npcLine_vi": "J-Hope nhìn đồng hồ: \"Mười một phút! Kỷ lục mới. Lần trước anh chạy stand-up cho ba team, mất bốn mươi phút và Copter phải mang bánh mì kẹp tới.\" Hana gạch chân cụm \"take it offline\" (bàn riêng sau) hai lần. Linh đã vẽ một cái nút lên khăn giấy. Một cái nút có đường viền rất cứng rắn.",
+      "end": true
+    }
+  ]
+}

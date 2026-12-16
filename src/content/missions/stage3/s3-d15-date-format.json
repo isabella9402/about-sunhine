@@ -29,6 +29,7 @@
       "choices": [
         {
           "text": "Let's triage it. What does the spec say about the date format? If it says day first, it's a bug.",
+          "text_vi": "Mình phân loại (triage) nó nhé. Đặc tả (spec) nói gì về định dạng ngày? Nếu nó ghi ngày trước thì đây là bug.",
           "score": 25,
           "rep": {
             "team": 1
@@ -38,17 +39,20 @@
         },
         {
           "text": "Good question. The PDF uses month first, which is the US format. Which format do our users expect?",
+          "text_vi": "Câu hỏi hay. PDF đang dùng tháng trước, tức định dạng Mỹ. Người dùng của mình mong đợi định dạng nào?",
           "score": 22,
           "explain_vi": "Nhận ra ngay nguyên nhân có thể và hỏi về người dùng thật.",
           "next": "spec"
         },
         {
           "text": "By design. It's a feature: users get a free time-travel experience. March or April, they choose.",
+          "text_vi": "Cố ý thiết kế vậy đấy (by design). Đây là tính năng: người dùng được trải nghiệm du hành thời gian miễn phí. Tháng Ba hay tháng Tư, tùy họ chọn.",
           "score": 3,
           "explain_vi": "Gọi lỗi ngày tháng là \"tính năng du hành thời gian\" là đổ lỗi cho người dùng khi chưa kiểm tra yêu cầu (spec). Tomás nhíu mày, rất có tình yêu.",
           "react": "Time travel! Love it. Now let's check the spec before Mr. Hung lands in April.",
           "react_vi": "Du hành thời gian! Thích đấy. Giờ mình xem đặc tả (spec) trước khi ông Hùng hạ cánh xuống tháng Tư nhé.",
           "better": "Let's triage it. What does the spec say about the date format?",
+          "better_vi": "Mình phân loại nó nhé. Đặc tả nói gì về định dạng ngày?",
           "retry": true
         }
       ]
@@ -61,6 +65,7 @@
       "choices": [
         {
           "text": "That's exactly seven hours, so it's a time zone problem: we show UTC, not Vietnam time. Two bugs, one cause: the server.",
+          "text_vi": "Lệch đúng bảy tiếng, vậy là lỗi múi giờ: mình đang hiện giờ UTC, không phải giờ Việt Nam. Hai bug, một nguyên nhân: server.",
           "score": 25,
           "rep": {
             "team": 2
@@ -70,17 +75,20 @@
         },
         {
           "text": "Seven hours off? That sounds like a time zone issue. Is the server using UTC?",
+          "text_vi": "Lệch bảy tiếng à? Nghe giống lỗi múi giờ. Server có đang dùng UTC không?",
           "score": 22,
           "explain_vi": "Đoán đúng hướng và hỏi lại để xác nhận.",
           "next": "utc"
         },
         {
           "text": "Maybe the user's clock is wrong? Their computer might be set to another country, so the time looks strange to them. It happens a lot.",
+          "text_vi": "Có khi đồng hồ của người dùng bị sai? Máy họ có thể đặt theo nước khác, nên giờ nhìn lạ. Chuyện này hay xảy ra lắm.",
           "score": 8,
           "explain_vi": "Lệch đúng 7 tiếng không phải là đồng hồ sai. Đó là múi giờ.",
           "react": "Exactly seven hours wrong? That's not a broken clock. That's a passport.",
           "react_vi": "Lệch đúng bảy tiếng? Đó không phải đồng hồ hỏng. Đó là hộ chiếu.",
           "better": "That's exactly seven hours, so it's a time zone problem: we show UTC, not Vietnam time.",
+          "better_vi": "Lệch đúng bảy tiếng, vậy là lỗi múi giờ: mình đang hiện giờ UTC, không phải giờ Việt Nam.",
           "next": "severity"
         }
       ]
@@ -92,17 +100,20 @@
       "choices": [
         {
           "text": "One cause: the server formats the dates in UTC and in the US style. If we fix the formatting there, both bugs go away.",
+          "text_vi": "Một nguyên nhân: server định dạng ngày theo UTC và theo kiểu Mỹ. Sửa phần định dạng ở đó là cả hai bug đều hết.",
           "score": 22,
           "explain_vi": "Gộp hai lỗi về một gốc: sửa một chỗ, hết cả hai.",
           "next": "severity"
         },
         {
           "text": "Two bugs, two tickets, two weeks. Let's keep them separate, so each one has its own owner and its own test, and Jimin and Jungkook can both work.",
+          "text_vi": "Hai bug, hai ticket, hai tuần. Tách riêng ra, để mỗi cái có người phụ trách và test riêng, Jimin với Jungkook đều có việc.",
           "score": 8,
           "explain_vi": "Cả hai lỗi đều đến từ cùng một chỗ trên server. Tách thành hai việc là làm gấp đôi công mà không cần thiết.",
           "react": "Two tickets for one cause? I love tickets, but even I think that's greedy.",
           "react_vi": "Hai ticket cho cùng một nguyên nhân? Mình mê ticket, mà mình còn thấy vậy là tham.",
           "better": "One cause: the server formats the dates. If we fix it there, both bugs go away.",
+          "better_vi": "Một nguyên nhân: server định dạng ngày. Sửa ở đó là cả hai bug đều hết.",
           "next": "severity"
         }
       ]
@@ -115,6 +126,7 @@
       "choices": [
         {
           "text": "Medium: the data is correct, only the display is wrong. Let's fix both in the next hotfix, with a test using a Vietnamese date.",
+          "text_vi": "Mức trung bình: dữ liệu đúng, chỉ hiển thị sai. Mình sửa cả hai trong bản sửa nóng tới, kèm một test dùng ngày theo kiểu Việt Nam.",
           "score": 25,
           "rep": {
             "team": 1
@@ -124,6 +136,7 @@
         },
         {
           "text": "High, because the client might show wrong dates to their board. Can we hotfix it today, before the Friday meeting?",
+          "text_vi": "Mức cao, vì khách hàng có thể trình bày ngày sai cho hội đồng của họ. Mình sửa nóng ngay hôm nay, trước buổi họp thứ Sáu được không?",
           "score": 22,
           "rep": {
             "client": 1
@@ -133,11 +146,13 @@
         },
         {
           "text": "Low. Dates are a social construct. The numbers are right, just in a different month.",
+          "text_vi": "Mức thấp. Ngày tháng chỉ là một quy ước xã hội. Số liệu vẫn đúng, chỉ khác tháng thôi.",
           "score": 3,
           "explain_vi": "Trong báo cáo cho hội đồng quản trị, ngày tháng không phải \"khái niệm xã hội\". Sai tháng là sai thông tin quan trọng.",
           "react": "Tell Mr. Hung's accountant that. I'll test her reaction from behind a door.",
           "react_vi": "Nói câu đó với kế toán của ông Hùng đi. Mình sẽ đứng sau cửa test phản ứng.",
           "better": "Medium: the data is correct, only the display is wrong. Let's fix both in the next hotfix.",
+          "better_vi": "Mức trung bình: dữ liệu đúng, chỉ hiển thị sai. Mình sửa cả hai trong bản sửa nóng tới.",
           "retry": true
         }
       ]
@@ -150,6 +165,7 @@
       "choices": [
         {
           "text": "I'll take it. The fix is on the server, where we create the PDF. I'll tag Jimin to review the display.",
+          "text_vi": "Để mình nhận. Chỗ cần sửa nằm ở server, nơi tạo PDF. Mình sẽ tag Jimin để review phần hiển thị.",
           "score": 25,
           "rep": {
             "team": 2
@@ -159,11 +175,13 @@
         },
         {
           "text": "Let's ask J-Hope to choose. He's the tech lead, so he can decide who takes it, and I'll wait for his answer.",
+          "text_vi": "Nhờ anh J-Hope chọn đi. Anh ấy là trưởng nhóm kỹ thuật, nên anh ấy quyết ai nhận, mình đợi câu trả lời của anh ấy.",
           "score": 10,
           "explain_vi": "Được, nhưng bạn đã hiểu rõ nguyên nhân rồi. Đây là lúc chủ động nhận việc.",
           "react": "J-Hope will say 'hope is my strategy' and look at you. I've seen it happen.",
           "react_vi": "J-Hope sẽ nói 'hy vọng là chiến lược' rồi nhìn bạn. Mình thấy cảnh đó rồi.",
           "better": "I'll take it. The fix is on the server. I'll tag Jimin to review the display.",
+          "better_vi": "Để mình nhận. Chỗ cần sửa nằm ở server. Mình sẽ tag Jimin để review phần hiển thị.",
           "next": "end"
         }
       ]

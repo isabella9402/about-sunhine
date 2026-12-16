@@ -1,0 +1,178 @@
+{
+  "id": "s8-d36-nova-intro",
+  "stage": 8,
+  "day": 36,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "FW: Nova x Sunshine: introductions (P'Bank asked me to forward)",
+  "title": "Reply to Nova's Head of Ops",
+  "title_vi": "Trả lời Trưởng phòng Vận hành của Nova",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [
+    "s8-d36-calendar"
+  ],
+  "vocab": [
+    "single-point-of-contact",
+    "kick-off",
+    "cadence",
+    "peak-season"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nP'Bank asked me to forward this. He read it twice. He says logistics people are punctual, so we must be punctual. I have set my watch two minutes early.\nFrom Priya Raman, Head of Operations, Nova:\n'Hello. Thank you for the call with Bank. We run 300 trucks, and our tracking is a spreadsheet. Our peak season starts in October. Before we sign anything, I need two answers: who is my single point of contact, and when can we do a kick-off?'\nPlease reply to her. I am in cc. For the minutes.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank nhờ tôi chuyển tiếp thư này. Anh ấy đọc hai lần. Anh ấy bảo dân logistics rất đúng giờ, nên chúng ta phải đúng giờ. Tôi đã chỉnh đồng hồ nhanh hai phút.\nTừ Priya Raman, Trưởng phòng Vận hành, Nova:\n'Xin chào. Cảm ơn cuộc gọi với anh Bank. Chúng tôi vận hành 300 xe tải, và việc theo dõi xe đang nằm trên một bảng tính. Mùa cao điểm của chúng tôi bắt đầu từ tháng Mười. Trước khi ký bất cứ điều gì, tôi cần hai câu trả lời: ai là đầu mối liên lạc duy nhất của tôi, và khi nào mình có thể họp khởi động?'\nBạn trả lời chị ấy nhé. Tôi được cc. Để ghi biên bản.\nTrân trọng,\nCopter",
+      "guide_vi": "Khách mới hỏi hai câu thì trả lời đúng hai câu, trong vài dòng. Single point of contact = đầu mối liên lạc duy nhất. Kick-off = buổi họp khởi động dự án. Peak season = mùa cao điểm.",
+      "choices": [
+        {
+          "text": "Hi Priya,\nThank you for reaching out. I'll be your single point of contact for Nova. For the kick-off, could we meet this Thursday at ten, or Friday at two? Before October, every week counts.\nBest regards",
+          "text_vi": "Chào chị Priya,\nCảm ơn chị đã liên hệ. Tôi sẽ là đầu mối liên lạc duy nhất (single point of contact) của chị cho dự án Nova. Về buổi khởi động (kick-off), mình gặp nhau mười giờ thứ Năm này, hoặc hai giờ thứ Sáu được không? Trước tháng Mười, tuần nào cũng quý.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Trả lời đúng cả hai câu, đưa hai lựa chọn giờ cụ thể, và cho thấy bạn hiểu áp lực mùa cao điểm của khách.",
+          "next": "cadence"
+        },
+        {
+          "text": "Hi Priya,\nGreat to meet you. That would be me: I'm the Senior PM for Nova and your main contact. For the kick-off, could you share who should join from your side? I'll send two time options today.\nBest regards",
+          "text_vi": "Chào chị Priya,\nRất vui được làm quen với chị. Người đó là tôi: tôi là Senior PM của dự án Nova và là đầu mối liên lạc chính của chị. Về buổi khởi động, chị cho tôi biết bên chị những ai sẽ tham gia nhé? Hôm nay tôi sẽ gửi hai lựa chọn thời gian.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Rõ ràng và chuyên nghiệp. Đưa giờ cụ thể ngay trong thư sẽ tiết kiệm một vòng email với một khách hàng rất nhanh.",
+          "next": "cadence"
+        },
+        {
+          "text": "Hi Priya,\nThanks! Contact-wise, it depends on the topic: Bank for money, J-Hope for tech, Copter for meetings, me for the rest. Kick-off: whenever suits you, we're flexible!\nBest regards",
+          "text_vi": "Chào chị Priya,\nCảm ơn chị! Về người liên lạc thì tùy chủ đề: anh Bank lo tiền, J-Hope lo kỹ thuật, Copter lo lịch họp, tôi lo phần còn lại. Buổi khởi động: lúc nào chị tiện cũng được, bên tôi linh hoạt lắm!\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Khách xin MỘT đầu mối, bạn đưa bốn. Còn \"lúc nào cũng được\" thì đẩy việc chọn giờ về phía khách.",
+          "better": "Hi Priya,\nI'll be your single point of contact for Nova. Could we do the kick-off on Thursday at ten?\nBest regards",
+          "better_vi": "Chào chị Priya,\nTôi sẽ là đầu mối liên lạc duy nhất của chị cho dự án Nova. Mình họp khởi động lúc mười giờ thứ Năm được không?\nTrân trọng",
+          "react": "Four contacts for one question. Priya asked for a single point. I counted: that is four points.",
+          "react_vi": "Bốn người liên lạc cho một câu hỏi. Chị Priya xin một đầu mối duy nhất. Tôi đếm rồi: đó là bốn đầu mối.",
+          "next": "slow"
+        },
+        {
+          "text": "Hi Priya,\nWow, 300 trucks on a spreadsheet?? That must be chaos! Don't worry, we'll fix everything before October. Super excited!!\nBest regards",
+          "text_vi": "Chào chị Priya,\nTrời, 300 xe tải trên một bảng tính á?? Chắc loạn lắm! Đừng lo, bên em sẽ sửa hết mọi thứ trước tháng Mười. Háo hức quá trời!!\nTrân trọng",
+          "score": 3,
+          "explain_vi": "Chê hệ thống của khách ngay thư đầu tiên, và hứa \"sửa hết\" khi chưa biết gì. Quá thân mật với một Trưởng phòng Vận hành.",
+          "better": "Hi Priya,\nThank you for reaching out. I'll be your single point of contact. Could we do the kick-off on Thursday?\nBest regards",
+          "better_vi": "Chào chị Priya,\nCảm ơn chị đã liên hệ. Tôi sẽ là đầu mối liên lạc duy nhất của chị. Mình họp khởi động vào thứ Năm được không?\nTrân trọng",
+          "react": "Two exclamation marks and the word 'chaos', about her own company. I cannot send this. I am sorry.",
+          "react_vi": "Hai dấu chấm than và chữ 'loạn', nói về chính công ty của chị ấy. Tôi không gửi thư này được. Tôi xin lỗi.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "slow",
+      "npcLine": "Hi,\nPriya replied in four minutes. Quote: 'I asked for one name. I received four. In logistics, if a parcel has four owners, it is lost.'\nP'Bank read it and laughed. Then he stopped laughing.\nCould you write to her again, with one name?\nCopter",
+      "npcLine_vi": "Chào bạn,\nChị Priya trả lời sau bốn phút. Nguyên văn: 'Tôi xin một cái tên. Tôi nhận được bốn. Trong ngành logistics, một kiện hàng có bốn người chịu trách nhiệm là một kiện hàng thất lạc.'\nAnh Bank đọc xong thì bật cười. Rồi anh ấy thôi cười.\nBạn viết lại cho chị ấy được không, với một cái tên thôi?\nCopter",
+      "guide_vi": "Sửa sai nhanh: xin lỗi ngắn, đưa một cái tên, và vẫn chốt lịch khởi động.",
+      "choices": [
+        {
+          "text": "Hi Priya,\nYou're right, sorry for the confusion. I'm your single point of contact; I'll bring in Bank or J-Hope when needed. Kick-off: Thursday at ten or Friday at two?\nBest regards",
+          "text_vi": "Chào chị Priya,\nChị nói đúng, xin lỗi vì đã gây nhầm lẫn. Tôi là đầu mối liên lạc duy nhất của chị; khi cần tôi sẽ mời anh Bank hoặc J-Hope tham gia. Buổi khởi động: mười giờ thứ Năm hay hai giờ thứ Sáu ạ?\nTrân trọng",
+          "score": 25,
+          "explain_vi": "Nhận sai một câu, sửa ngay, và đưa luôn lịch cụ thể. Khách logistics thích kiểu trả lời này.",
+          "next": "cadence"
+        },
+        {
+          "text": "Hi Priya,\nFair point! Maybe Bank is the best contact then, since he's the CEO and he knows everything. I'll ask him to reply to you directly from now on.\nBest regards",
+          "text_vi": "Chào chị Priya,\nChị nói phải! Vậy có lẽ anh Bank là người liên lạc tốt nhất, vì anh ấy là CEO và biết mọi thứ. Tôi sẽ nhờ anh ấy trả lời chị trực tiếp từ giờ.\nTrân trọng",
+          "score": 10,
+          "explain_vi": "Đẩy việc hằng ngày lên CEO. Bank không có thời gian, và Priya cần người làm dự án, không cần người ký hợp đồng.",
+          "better": "Hi Priya,\nSorry for the confusion. I'm your single point of contact. Kick-off on Thursday at ten?\nBest regards",
+          "better_vi": "Chào chị Priya,\nXin lỗi vì sự nhầm lẫn. Tôi là đầu mối liên lạc duy nhất của chị. Họp khởi động mười giờ thứ Năm nhé?\nTrân trọng",
+          "react": "P'Bank has eleven direct reports and one calendar. The calendar is mine. Please do not.",
+          "react_vi": "Anh Bank có mười một người báo cáo trực tiếp và một cuốn lịch. Cuốn lịch đó là của tôi. Làm ơn đừng.",
+          "next": "cadence"
+        }
+      ]
+    },
+    {
+      "id": "cadence",
+      "npcLine": "Hi,\nPriya chose Thursday at ten. She is very fast. P'Bank said 'I like her' out loud. I wrote it down.\nHer second email: 'Good. What reporting cadence do you propose? Our last vendor sent a status report every day. Forty pages. Nobody read it. I would like something I can read in the lift.'\nCopter",
+      "npcLine_vi": "Chào bạn,\nChị Priya chọn mười giờ thứ Năm. Chị ấy rất nhanh. Anh Bank nói thành tiếng 'anh thích chị ấy'. Tôi đã ghi lại.\nThư thứ hai của chị ấy: 'Tốt. Anh/chị đề xuất nhịp báo cáo thế nào? Nhà cung cấp cũ gửi báo cáo tình trạng mỗi ngày. Bốn mươi trang. Không ai đọc. Tôi muốn thứ gì đó đọc được trong thang máy.'\nCopter",
+      "guide_vi": "Cadence = nhịp độ, tần suất đều đặn (họp, báo cáo). Đề xuất nhịp báo cáo ngắn gọn, đều đặn, cộng một đường dây riêng cho việc gấp.",
+      "choices": [
+        {
+          "text": "Hi Priya,\nHow about a one-page update every Friday: progress, risks, and decisions needed. Plus a 30-minute call every two weeks. Anything urgent, I'll call you the same day.\nBest regards",
+          "text_vi": "Chào chị Priya,\nChị thấy thế này được không: mỗi thứ Sáu một bản cập nhật một trang, gồm tiến độ, rủi ro, và các quyết định cần chị đưa ra. Thêm một cuộc gọi 30 phút mỗi hai tuần. Việc gì gấp, tôi sẽ gọi chị ngay trong ngày.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Một nhịp báo cáo (cadence) rõ ràng, ngắn, có cấu trúc, và có đường dây cho việc gấp. Đọc vừa một chuyến thang máy.",
+          "next": "twist"
+        },
+        {
+          "text": "Hi Priya,\nAgreed, short is better. Could we decide the cadence together at Thursday's kick-off? My suggestion: a weekly one-pager with a traffic-light status, readable in one lift ride.\nBest regards",
+          "text_vi": "Chào chị Priya,\nĐồng ý, ngắn thì tốt hơn. Mình cùng chốt nhịp báo cáo tại buổi khởi động thứ Năm nhé? Đề xuất của tôi: mỗi tuần một trang, có trạng thái theo màu đèn giao thông, đọc vừa một chuyến thang máy.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Có đề xuất cụ thể và mời khách cùng quyết định. Nhớ thêm cách xử lý việc gấp.",
+          "next": "twist"
+        },
+        {
+          "text": "Hi Priya,\nNo problem, we can do a daily report too, but we'll make it more detailed than your last vendor's, so you never miss anything. Fifty pages, maybe.\nBest regards",
+          "text_vi": "Chào chị Priya,\nKhông vấn đề gì, bên tôi cũng làm báo cáo hằng ngày được, mà còn chi tiết hơn nhà cung cấp cũ, để chị không bỏ sót gì. Chắc tầm năm mươi trang.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Khách vừa nói báo cáo dài không ai đọc. Bạn đề xuất dài hơn.",
+          "better": "Hi Priya,\nHow about a one-page update every Friday, plus a call every two weeks?\nBest regards",
+          "better_vi": "Chào chị Priya,\nMỗi thứ Sáu một bản cập nhật một trang, cộng một cuộc gọi mỗi hai tuần, chị thấy sao?\nTrân trọng",
+          "react": "Fifty pages. Her lift has eleven floors. I checked the building.",
+          "react_vi": "Năm mươi trang. Thang máy của chị ấy có mười một tầng. Tôi đã kiểm tra tòa nhà.",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Hi,\nPriya again. She has copied her procurement team. New line: 'Please send your proposed contract by Friday. We prefer fixed price. Our peak season does not move, so neither should your price.'\nP'Bank is now standing behind me. He says: 'Do not promise anything about price today.' He says it very slowly. I am typing it very slowly.\nCopter",
+      "npcLine_vi": "Chào bạn,\nLại là chị Priya. Chị ấy đã cc bộ phận thu mua. Dòng mới: 'Vui lòng gửi đề xuất hợp đồng trước thứ Sáu. Chúng tôi muốn giá trọn gói. Mùa cao điểm của chúng tôi không xê dịch, nên giá của các anh chị cũng vậy.'\nAnh Bank đang đứng sau lưng tôi. Anh ấy nói: 'Hôm nay đừng hứa gì về giá.' Anh ấy nói rất chậm. Tôi đang gõ rất chậm.\nCopter",
+      "guide_vi": "Khách đòi giá trọn gói khi phạm vi còn chưa rõ. Đừng hứa giá qua email. Ghi nhận, nói điều kiện (cần thống nhất phạm vi ở buổi khởi động), và hẹn thời điểm cụ thể.",
+      "choices": [
+        {
+          "text": "Hi Priya,\nUnderstood, and thanks for being clear. We'll send a proposal once we've agreed the scope at Thursday's kick-off. That way, it's a price we can both rely on.\nBest regards",
+          "text_vi": "Chào chị Priya,\nTôi hiểu, và cảm ơn chị đã nói rõ. Bên tôi sẽ gửi đề xuất sau khi hai bên thống nhất phạm vi ở buổi khởi động thứ Năm. Như vậy, đó sẽ là mức giá cả hai bên đều tin cậy được.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "client": 1
+          },
+          "explain_vi": "Không hứa giá, nhưng cũng không né: nói rõ vì sao cần thống nhất phạm vi trước, bằng lợi ích của chính khách hàng.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Priya,\nNoted on fixed price. We'll review the options internally and come back to you by Friday next week, after the kick-off, with a clear list of what's in and out of scope.\nBest regards",
+          "text_vi": "Chào chị Priya,\nĐã ghi nhận về giá trọn gói. Bên tôi sẽ xem xét các phương án nội bộ và phản hồi chị trước thứ Sáu tuần sau, sau buổi khởi động, kèm danh sách rõ ràng những gì nằm trong và ngoài phạm vi.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Cẩn trọng và có mốc thời gian. Giải thích ngắn vì sao cần thêm thời gian sẽ giúp khách dễ chấp nhận hơn.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Priya,\nFixed price is fine! We'll send a number on Friday. Roughly, I'd guess around the same as Lotus, maybe a bit less, since trucks are simpler than apps.\nBest regards",
+          "text_vi": "Chào chị Priya,\nGiá trọn gói thì được ạ! Thứ Sáu bên tôi gửi con số. Ước chừng thì chắc ngang Lotus, có khi thấp hơn chút, vì xe tải đơn giản hơn app.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Vừa hứa giá trọn gói, vừa đưa con số ước chừng, vừa coi nhẹ công việc của khách. CEO đang đứng ngay đó.",
+          "better": "Hi Priya,\nUnderstood. We'll send a proposal once we've agreed the scope at Thursday's kick-off.\nBest regards",
+          "better_vi": "Chào chị Priya,\nTôi hiểu. Bên tôi sẽ gửi đề xuất sau khi thống nhất phạm vi ở buổi khởi động thứ Năm.\nTrân trọng",
+          "react": "P'Bank has sat down. On the floor. He says the floor is 'good for thinking'.",
+          "react_vi": "Anh Bank đã ngồi xuống. Xuống sàn. Anh ấy bảo ngồi sàn 'tốt cho việc suy nghĩ'.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nSent. Priya replied with one word: 'Good.' P'Bank says that, from a Head of Operations, 'good' is a standing ovation.\nKick-off: Thursday, ten o'clock. I have booked the big room and ordered water. Not snacks. P'Bank says snacks are 'for after the contract'.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐã gửi. Chị Priya trả lời đúng một chữ: 'Tốt.' Anh Bank bảo rằng, từ một Trưởng phòng Vận hành, chữ 'tốt' là cả khán phòng đứng dậy vỗ tay.\nBuổi khởi động: mười giờ thứ Năm. Tôi đã đặt phòng lớn và gọi nước uống. Không có đồ ăn vặt. Anh Bank bảo đồ ăn vặt là 'để dành sau khi ký hợp đồng'.\nTrân trọng,\nCopter",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "s8-d38-sbi-feedback",
+  "stage": 8,
+  "day": 38,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Give Hana feedback with the SBI model",
+  "title_vi": "Góp ý cho Hana theo mô hình SBI",
+  "npc": "hana",
+  "location": "meeting_room",
+  "requires": [
+    "s8-d38-shadow-call"
+  ],
+  "vocab": [
+    "sbi-model",
+    "actionable",
+    "feedback-sandwich"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "So... how bad was it? Be honest. Actually, be honest but gentle. Jin said you'd use the SBI model. Situation, Behaviour, Impact. I googled it during lunch. I'm ready. I have a tissue.",
+      "npcLine_vi": "Vậy... tệ tới mức nào ạ? Anh/chị nói thật đi. À không, nói thật nhưng nhẹ nhàng thôi. Anh Jin bảo anh/chị sẽ dùng mô hình SBI. Tình huống, Hành vi, Tác động. Em tra Google lúc ăn trưa rồi. Em sẵn sàng. Em có khăn giấy.",
+      "guide_vi": "SBI model = mô hình góp ý Tình huống, Hành vi, Tác động (Situation, Behaviour, Impact): nói rõ lúc nào, người đó đã làm gì (quan sát được), và tác động ra sao. Bắt đầu bằng điều tốt có thật.",
+      "choices": [
+        {
+          "text": "Not bad at all. Situation: Priya asked for weekend deliveries. Behaviour: you said you'd check the impact first. Impact: no surprise commitment, and she said 'fair enough'.",
+          "text_vi": "Không tệ chút nào. Tình huống: chị Priya xin thêm giao hàng cuối tuần. Hành vi: em nói sẽ kiểm tra tác động trước. Tác động: không có lời hứa bất ngờ nào, và chị ấy nói 'hợp lý'.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đúng chuẩn SBI: tình huống cụ thể, hành vi quan sát được, tác động thật. Hana biết chính xác điều gì nên lặp lại.",
+          "next": "improve"
+        },
+        {
+          "text": "Let's start with what worked. When Priya pushed on scope, you used your line and didn't commit, and that protected the milestone. Did it feel as good as it looked from here?",
+          "text_vi": "Mình bắt đầu từ điều em làm tốt nhé. Khi chị Priya ép về phạm vi, em dùng đúng câu đã tập và không hứa gì, nhờ vậy cột mốc được giữ. Em có thấy tốt như mình thấy từ đây không?",
+          "score": 22,
+          "explain_vi": "SBI tự nhiên, kèm câu hỏi để Hana tự đánh giá.",
+          "next": "improve"
+        },
+        {
+          "text": "It was great! Really, really great. You're a natural. Honestly, nothing to improve, just keep doing what you're doing.",
+          "text_vi": "Tuyệt lắm! Thật sự rất tuyệt. Em có năng khiếu bẩm sinh. Nói thật, không có gì phải cải thiện, cứ tiếp tục như vậy.",
+          "score": 8,
+          "explain_vi": "Khen chung chung thì Hana không biết điều gì là tốt để lặp lại. Và \"không có gì phải cải thiện\" thì không ai tin.",
+          "react": "A natural? Thank you! But... what did I actually do? I'd like to do it again.",
+          "react_vi": "Có năng khiếu ạ? Em cảm ơn! Nhưng... thật ra em đã làm gì ạ? Em muốn làm lại lần nữa.",
+          "better": "Situation: Priya pushed on scope. Behaviour: you said you'd check the impact. Impact: no surprise commitment.",
+          "better_vi": "Tình huống: chị Priya ép về phạm vi. Hành vi: em nói sẽ kiểm tra tác động. Tác động: không có lời hứa bất ngờ.",
+          "next": "improve"
+        },
+        {
+          "text": "On a scale of one to Copter, you were a six. Copter is a ten. Jin is a seven; he checks his hair on camera.",
+          "text_vi": "Trên thang điểm từ một tới Copter, em được sáu. Copter là mười. Anh Jin được bảy; anh ấy hay soi tóc trên camera.",
+          "score": 2,
+          "explain_vi": "Thang điểm Copter rất vui, nhưng không có gì để học. Và Copter sẽ biết. Copter luôn biết.",
+          "react": "Six Copters? Is that good? And I'm definitely not telling Jin about the hair.",
+          "react_vi": "Sáu Copter ạ? Vậy là tốt hả? Và em chắc chắn không kể với anh Jin vụ mái tóc đâu.",
+          "better": "Situation: Priya pushed on scope. Behaviour: you checked the impact first. Impact: no surprise commitment.",
+          "better_vi": "Tình huống: chị Priya ép về phạm vi. Hành vi: em kiểm tra tác động trước. Tác động: không có lời hứa bất ngờ.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "improve",
+      "npcLine": "Okay, that felt good. 😊 Now the scary part. What should I do differently? Daniel already said my 'basically nothing' was 'basically a problem'. He used finger quotes. Twice.",
+      "npcLine_vi": "Dạ, nghe dễ chịu quá. 😊 Giờ tới phần đáng sợ. Em nên làm khác đi điều gì ạ? Anh Daniel đã nói câu 'gần như không có gì' của em là 'gần như có vấn đề'. Anh ấy còn làm dấu ngoặc kép bằng tay. Hai lần.",
+      "guide_vi": "Góp ý cần cải thiện cũng dùng SBI, cộng thêm một gợi ý hành động cụ thể (actionable), để người nghe biết lần sau làm gì.",
+      "choices": [
+        {
+          "text": "One thing. When you called the scanner risk 'basically nothing', it sounded smaller than it is. Actionable tip: next time, give a risk with likelihood, impact and a date.",
+          "text_vi": "Một điều thôi. Khi em gọi rủi ro máy quét là 'gần như không có gì', nó nghe nhỏ hơn thực tế. Gợi ý làm được ngay: lần sau, nêu rủi ro kèm khả năng xảy ra, mức tác động và một mốc ngày.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Hành vi cụ thể, tác động rõ, và một gợi ý làm được ngay. Góp ý có thể hành động được (actionable) đúng nghĩa.",
+          "next": "sandwich"
+        },
+        {
+          "text": "You corrected the risk yourself before the end, which was brave. One actionable tip: write the top risk on your agenda, with Daniel's numbers, so it's right in front of you next time.",
+          "text_vi": "Em tự đính chính rủi ro trước khi kết thúc, vậy là dũng cảm. Một gợi ý làm được ngay: ghi rủi ro lớn nhất lên chương trình họp, kèm số liệu của anh Daniel, để lần sau nó nằm ngay trước mắt em.",
+          "score": 22,
+          "explain_vi": "Ghi nhận việc Hana tự sửa, rồi đưa mẹo cụ thể.",
+          "next": "sandwich"
+        },
+        {
+          "text": "You need to be more confident in general. And a bit more senior. And maybe slower? Or faster. More... presence, you know?",
+          "text_vi": "Nói chung em cần tự tin hơn. Và chín chắn hơn chút. Và có lẽ chậm hơn? Hoặc nhanh hơn. Thêm... phong thái, em hiểu không?",
+          "score": 8,
+          "explain_vi": "Năm lời khuyên mơ hồ, không cái nào làm được. Hana sẽ về nhà và lo lắng về \"phong thái\" cả tối.",
+          "react": "More presence... slower or faster... I'm writing it down, but I don't understand it.",
+          "react_vi": "Thêm phong thái... chậm hơn hay nhanh hơn... em đang ghi lại, nhưng em không hiểu ạ.",
+          "better": "When you called the risk 'basically nothing', it sounded smaller. Next time, give it with numbers.",
+          "better_vi": "Khi em gọi rủi ro là 'gần như không có gì', nó nghe nhỏ đi. Lần sau, nêu nó kèm con số nhé.",
+          "next": "sandwich"
+        }
+      ]
+    },
+    {
+      "id": "sandwich",
+      "npcLine": "That's actually useful! I can do numbers. 🔢 Question: my old manager at the bakery always did praise, then criticism, then praise. A feedback sandwich. Should I use that with Jimin tomorrow? He's my first feedback... person.",
+      "npcLine_vi": "Cái này hữu ích thật! Con số thì em làm được. 🔢 Em hỏi: quản lý cũ của em ở tiệm bánh lúc nào cũng khen, rồi chê, rồi khen. Kiểu góp ý bánh kẹp. Mai em có nên dùng cách đó với anh Jimin không ạ? Anh ấy là... người đầu tiên em góp ý.",
+      "guide_vi": "Feedback sandwich = kiểu góp ý \"khen, chê, khen\". Dễ dùng, nhưng người nghe hay chỉ nhớ phần khen, hoặc thấy lời khen giả.",
+      "choices": [
+        {
+          "text": "Careful with the feedback sandwich. People learn to wait for the 'but', and then the praise feels fake. Use SBI for each point separately, and keep praise real.",
+          "text_vi": "Cẩn thận với kiểu góp ý bánh kẹp (feedback sandwich). Người nghe sẽ quen chờ chữ 'nhưng', rồi lời khen nghe như giả. Dùng SBI cho từng ý riêng, và khen thì khen thật.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải thích vì sao kiểu bánh kẹp phản tác dụng và đưa cách thay thế. Hana học được cả lý do.",
+          "next": "end"
+        },
+        {
+          "text": "It can work, but keep the middle part clear and specific. If the criticism is hidden between two compliments, Jimin may never even notice it was there.",
+          "text_vi": "Có thể dùng được, nhưng phần giữa phải rõ và cụ thể. Nếu lời chê bị giấu giữa hai lời khen, có khi Jimin không nhận ra là có lời chê.",
+          "score": 22,
+          "explain_vi": "Không cấm, nhưng chỉ ra rủi ro chính. Thực tế.",
+          "next": "end"
+        },
+        {
+          "text": "Sandwiches are great. Add extra praise on both sides so he doesn't feel bad. Three compliments, one tiny criticism, three compliments.",
+          "text_vi": "Bánh kẹp hay mà. Thêm lời khen ở cả hai bên cho Jimin khỏi buồn. Ba lời khen, một lời chê bé xíu, ba lời khen.",
+          "score": 8,
+          "explain_vi": "Bảy lớp bánh, một lớp nhân bé tí. Jimin sẽ chỉ nghe thấy lời khen.",
+          "react": "Seven layers? That's not a sandwich, that's a wedding cake. Jimin would love it, though.",
+          "react_vi": "Bảy lớp ạ? Vậy đâu phải bánh kẹp, là bánh cưới rồi. Nhưng anh Jimin chắc sẽ thích lắm.",
+          "better": "Use SBI for each point separately, and keep the praise real.",
+          "better_vi": "Dùng SBI cho từng ý riêng, và khen thì khen thật.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hana writes 'S-B-I' on a sticky note and sticks it on her monitor, next to 'Time-box = superpower'. Her monitor is now mostly sticky notes. \"Thank you. That was the first feedback that didn't make me want to hide in the server room.\" Suga, from the server room: \"It's taken.\"",
+      "npcLine_vi": "Hana viết 'S-B-I' lên giấy nhớ và dán lên màn hình, cạnh tờ 'Giới hạn thời gian = siêu năng lực'. Giờ màn hình của em ấy gần như toàn giấy nhớ. \"Em cảm ơn. Đây là lần đầu được góp ý mà em không muốn trốn vào phòng server.\" Suga nói vọng ra từ phòng server: \"Có người chiếm rồi.\"",
+      "end": true
+    }
+  ]
+}

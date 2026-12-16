@@ -1,0 +1,150 @@
+{
+  "id": "s8-d38-shadow-call",
+  "stage": 8,
+  "day": 38,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Coach Hana during the call, on mute",
+  "title_vi": "Kèm Hana trong cuộc gọi, tắt mic",
+  "npc": "hana",
+  "location": "open_space",
+  "requires": [
+    "s8-d38-prep-call"
+  ],
+  "vocab": [
+    "step-in",
+    "back-channel",
+    "bite-your-tongue"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "omg she's here 😳 call started. Priya has her camera on. she's in a warehouse. there's a forklift behind her. she asked me for 'the headline' first. what's a headline?? do I say the milestone? I'm typing to you while she's talking. is that allowed",
+      "npcLine_vi": "trời ơi chị ấy vào rồi 😳 cuộc gọi bắt đầu. chị Priya bật camera. chị ấy đang ở trong kho. có cái xe nâng phía sau. chị ấy hỏi em 'ý chính' trước. ý chính là gì ạ?? em nói về cột mốc hả? em đang nhắn cho anh/chị trong lúc chị ấy nói. vậy có được không ạ",
+      "guide_vi": "Back channel = kênh trao đổi riêng song song, ví dụ nhắn tin riêng trong lúc họp. Dùng nó để nhắc khẽ, không phải để điều khiển từ xa.",
+      "choices": [
+        {
+          "text": "breathe 🙂 headline = one sentence: are we on track for Milestone 1 or not? then the details. you've got this, I'm only the back channel",
+          "text_vi": "thở đi em 🙂 ý chính = một câu: mình có đúng tiến độ cho Cột mốc 1 hay không? rồi mới tới chi tiết. em làm được mà, mình chỉ là kênh nhắn riêng thôi",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giải thích ngắn, đưa cấu trúc, trấn an. Không làm thay.",
+          "next": "scope"
+        },
+        {
+          "text": "the headline is your status in one line, like 'on track, one risk'. then pause and let her react. and focus on Priya, not on this chat",
+          "text_vi": "ý chính là tình hình trong một dòng, kiểu 'đúng tiến độ, có một rủi ro'. rồi dừng lại cho chị ấy phản hồi. và tập trung vào chị Priya, đừng nhìn khung chat này",
+          "score": 22,
+          "explain_vi": "Tốt, và còn nhắc Hana tập trung vào khách.",
+          "next": "scope"
+        },
+        {
+          "text": "just read out the whole status report, top to bottom. Priya can find the headline herself, it's all in there somewhere",
+          "text_vi": "cứ đọc nguyên bản báo cáo từ trên xuống dưới. chị Priya tự tìm ý chính được, đằng nào nó cũng nằm đâu đó trong đấy",
+          "score": 8,
+          "explain_vi": "Chị Priya hỏi đúng một câu. Đọc nguyên bản báo cáo là cách nhanh nhất để mất sự chú ý của một Trưởng phòng Vận hành.",
+          "react": "she's already looking at the forklift instead of me 😭",
+          "react_vi": "chị ấy đang nhìn cái xe nâng thay vì nhìn em rồi 😭",
+          "better": "headline = one sentence: are we on track for Milestone 1? then the details",
+          "better_vi": "ý chính = một câu: mình có đúng tiến độ cho Cột mốc 1 không? rồi mới tới chi tiết",
+          "next": "scope"
+        },
+        {
+          "text": "give me control of the screen, I'll take it from here 😎",
+          "text_vi": "đưa quyền điều khiển màn hình cho mình, mình lo từ đây 😎",
+          "score": 2,
+          "explain_vi": "Giành lại cuộc gọi sau hai phút: Hana mất mặt trước khách, và bạn mất một PM tương lai.",
+          "react": "take over?? 🥲 she already knows my name. she said 'thanks, Hana' twice",
+          "react_vi": "giành luôn ạ?? 🥲 chị ấy biết tên em rồi. chị ấy nói 'cảm ơn Hana' hai lần rồi",
+          "better": "breathe. headline = are we on track or not? you've got this",
+          "better_vi": "thở đi em. ý chính = mình có đúng tiến độ không? em làm được mà",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "npcLine": "ok I said 'on track, one risk: the scanner API' and she NODDED 🥹 but now she wants weekend deliveries in the driver app. 'it's just a toggle, right?' it's not a toggle. is it a toggle?? you can step in if you want!! please step in",
+      "npcLine_vi": "ok em nói 'đúng tiến độ, một rủi ro: API máy quét' và chị ấy GẬT ĐẦU 🥹 nhưng giờ chị ấy muốn thêm giao hàng cuối tuần vào app tài xế. 'chỉ là một cái công tắc thôi, đúng không?' không phải công tắc đâu. hay là công tắc thật?? anh/chị nhảy vào cũng được!! làm ơn nhảy vào đi",
+      "guide_vi": "Step in = can thiệp, nhảy vào giúp. Người kèm cặp giỏi biết lúc nào nên nhịn, nhất là khi người mới đã tập đúng tình huống này.",
+      "choices": [
+        {
+          "text": "I won't step in, you know this one. it's scope, so: 'great idea, let me check the impact and come back to you tomorrow.' you practised it 💪",
+          "text_vi": "mình không nhảy vào đâu, câu này em biết mà. đây là phạm vi, nên: 'ý hay ạ, để em kiểm tra tác động và phản hồi chị vào ngày mai.' em tập rồi mà 💪",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Nhắc lại đúng câu đã tập, không giành việc. Hana tự xử lý được và tự tin hơn sau đó.",
+          "next": "correct"
+        },
+        {
+          "text": "you already know the answer: dates yes, scope no. look at your hand 🖐️ I'm right here if it really gets stuck, but I don't think it will",
+          "text_vi": "em biết câu trả lời rồi: ngày thì được, phạm vi thì không. nhìn tay em kìa 🖐️ mình ở ngay đây nếu thật sự bí, nhưng mình nghĩ sẽ không bí đâu",
+          "score": 22,
+          "explain_vi": "Nhắc bằng chính quy tắc của Hana. Rất dễ nhớ.",
+          "next": "correct"
+        },
+        {
+          "text": "unmuting now, I'll explain our change process to her myself. it's faster",
+          "text_vi": "mình bật mic đây, để mình tự giải thích quy trình thay đổi cho chị ấy. nhanh hơn",
+          "score": 8,
+          "explain_vi": "Nhanh hơn hôm nay, chậm hơn cả năm sau. Và chị Priya sẽ học được rằng muốn quyết gì thì phải gọi bạn.",
+          "react": "oh. ok. you're unmuting. I'll just... nod. 🙂",
+          "react_vi": "ồ. dạ. anh/chị bật mic rồi. em sẽ chỉ... gật đầu. 🙂",
+          "better": "I won't step in, you know this one: 'let me check the impact and come back to you tomorrow'",
+          "better_vi": "mình không nhảy vào đâu, em biết câu này: 'để em kiểm tra tác động và phản hồi chị vào ngày mai'",
+          "next": "correct"
+        }
+      ]
+    },
+    {
+      "id": "correct",
+      "npcLine": "she said it!! 'let me check the impact and come back to you tomorrow' 🎉 Priya said 'fair enough'. BUT. I also told her the scanner risk is 'basically nothing'. it's not basically nothing. Daniel says it's basically something. should I correct it? the call ends in 3 min",
+      "npcLine_vi": "em nói được rồi!! 'để em kiểm tra tác động và phản hồi chị vào ngày mai' 🎉 chị Priya nói 'hợp lý'. NHƯNG. em cũng lỡ nói với chị ấy rủi ro máy quét 'gần như không có gì'. đâu phải gần như không có gì. anh Daniel bảo nó gần như là có gì đó. em có nên đính chính không ạ? còn 3 phút là hết giờ",
+      "guide_vi": "Để người mới sai một cách an toàn là để họ vấp những lỗi nhỏ. Nhưng thông tin sai cho khách thì cần sửa, và tốt nhất là để chính họ sửa.",
+      "choices": [
+        {
+          "text": "good catch on yourself! before you close, add one line: 'to be precise, the scanner risk is real, and I'll send details today.' your correction, your credibility",
+          "text_vi": "em tự phát hiện, giỏi lắm! trước khi kết thúc, thêm một câu: 'nói cho chính xác thì rủi ro máy quét là có thật, hôm nay em sẽ gửi chi tiết.' em tự sửa thì em giữ được uy tín",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "client": 1
+          },
+          "explain_vi": "Để Hana tự sửa ngay trong cuộc gọi. Khách thấy sự chính xác, Hana giữ được uy tín.",
+          "next": "end"
+        },
+        {
+          "text": "let it go for now and fix it in your follow-up email: one clear sentence on the scanner risk, with Daniel's numbers, sent before lunch",
+          "text_vi": "tạm bỏ qua và sửa trong email tổng kết: một câu rõ ràng về rủi ro máy quét, kèm số liệu của anh Daniel, gửi trước bữa trưa",
+          "score": 22,
+          "explain_vi": "Sửa bằng văn bản sau cuộc gọi. Ổn, dù sửa ngay thì tốt hơn.",
+          "next": "end"
+        },
+        {
+          "text": "it's fine, nobody remembers what's said on calls anyway. we'll mention it if the risk actually happens",
+          "text_vi": "không sao đâu, đằng nào cũng chẳng ai nhớ người ta nói gì trên cuộc gọi. rủi ro xảy ra thật thì mình nói sau",
+          "score": 8,
+          "explain_vi": "Rủi ro mà khách được bảo là \"gần như không có gì\" sẽ biến thành một cuộc khiếu nại khi nó xảy ra.",
+          "react": "Daniel just read this over my shoulder. he made a face. a DNS face 😬",
+          "react_vi": "anh Daniel vừa đọc trộm qua vai em. anh ấy nhăn mặt. kiểu mặt lúc lỗi DNS 😬",
+          "better": "before you close, add one line: the scanner risk is real, and I'll send details today",
+          "better_vi": "trước khi kết thúc, thêm một câu: rủi ro máy quét là có thật, hôm nay em sẽ gửi chi tiết",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "done!!! 41 minutes. Priya said 'thanks, Hana, clear and honest' 🥹 she said 'honest'. the forklift driver waved. I bit my tongue 4 times and only said sorry once. you must have had to bite your tongue like 40 times. you were muted the whole call. that was on purpose wasn't it 👀",
+      "npcLine_vi": "xong rồi!!! 41 phút. chị Priya nói 'cảm ơn Hana, rõ ràng và thành thật' 🥹 chị ấy nói 'thành thật' đó. bác lái xe nâng còn vẫy tay. em cố nhịn không nói 4 lần và chỉ xin lỗi đúng một lần. chắc anh/chị phải cố nhịn tới 40 lần. anh/chị tắt mic suốt cả cuộc gọi. là cố ý đúng không ạ 👀",
+      "end": true
+    }
+  ]
+}

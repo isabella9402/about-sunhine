@@ -1,0 +1,177 @@
+{
+  "id": "s9-d42-integrated-roadmap",
+  "stage": 9,
+  "day": 42,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Present the integrated roadmap and your options to Bank",
+  "title_vi": "Trình bày lộ trình tích hợp và các phương án cho Bank",
+  "npc": "bank",
+  "location": "ceo_office",
+  "requires": [
+    "s9-d42-dependency-map"
+  ],
+  "vocab": [
+    "integrated-roadmap",
+    "fast-track",
+    "decouple",
+    "stopgap"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Bank's office, two o'clock. J-Hope is here, unusually quiet. Copter has drawn a timeline on the whiteboard with three coloured lanes. Bank: \"Daniel's migration is late. Copter says it affects 'everything'. Copter, is that accurate?\" Copter: \"It affects two of three things. I rounded up. I apologise.\" Bank looks at you. \"Show me.\"",
+      "npcLine_vi": "Phòng của Bank, hai giờ chiều. J-Hope có mặt, im lặng một cách khác thường. Copter đã vẽ một đường thời gian lên bảng trắng với ba làn màu. Bank: \"Đợt chuyển đổi của Daniel bị trễ. Copter bảo nó ảnh hưởng 'mọi thứ'. Copter, có chính xác không?\" Copter: \"Nó ảnh hưởng hai trên ba thứ. Tôi đã làm tròn lên. Tôi xin lỗi.\" Bank nhìn bạn. \"Cho anh xem.\"",
+      "guide_vi": "Integrated roadmap = lộ trình tích hợp: một bức tranh chung cho cả chương trình, thể hiện các dự án và mối phụ thuộc giữa chúng. Với CEO, nói kết luận trước, chi tiết sau.",
+      "choices": [
+        {
+          "text": "Here's the integrated roadmap. Bottom line: Lotus payments are at risk by up to three weeks; Nova and the design system are fine. I have three options and a recommendation.",
+          "text_vi": "Đây là lộ trình tích hợp (integrated roadmap). Kết luận: phần thanh toán của Lotus có nguy cơ trễ tới ba tuần; Nova và hệ thống thiết kế vẫn ổn. Em có ba phương án và một đề xuất.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Kết luận trước, phạm vi ảnh hưởng rõ ràng, và báo trước là có phương án. Đúng kiểu báo cáo cho CEO.",
+          "next": "options"
+        },
+        {
+          "text": "Two of three, yes. Lotus payments are the problem: they need the new cluster, and there's no float left. Nova has a workaround. Can I walk you through the options?",
+          "text_vi": "Đúng là hai trên ba ạ. Vấn đề là phần thanh toán của Lotus: nó cần cụm máy chủ mới, và không còn thời gian dự trữ. Nova có cách làm tạm. Em trình bày các phương án nhé?",
+          "score": 22,
+          "explain_vi": "Xác nhận lại con số của Copter và đi thẳng vào vấn đề. Rất tốt.",
+          "next": "options"
+        },
+        {
+          "text": "So, to explain properly, I need to start with how the new cluster works, then the database, then the network rules, then how each project connects to it. It'll take about twenty minutes.",
+          "text_vi": "Dạ, để giải thích cho đầy đủ, em cần bắt đầu từ cách cụm máy chủ mới hoạt động, rồi tới cơ sở dữ liệu, rồi luật mạng, rồi từng dự án kết nối vào đó thế nào. Mất khoảng hai mươi phút ạ.",
+          "score": 8,
+          "explain_vi": "CEO cần kết luận và quyết định, không phải bài giảng về mạng. Chi tiết kỹ thuật để dành khi được hỏi.",
+          "react": "Twenty minutes of networks. Copter, wake me up at the options.",
+          "react_vi": "Hai mươi phút về mạng. Copter, tới phần phương án thì đánh thức anh dậy.",
+          "better": "Bottom line: Lotus payments are at risk by up to three weeks. I have three options and a recommendation.",
+          "better_vi": "Kết luận: phần thanh toán của Lotus có nguy cơ trễ tới ba tuần. Em có ba phương án và một đề xuất.",
+          "next": "options"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "npcLine": "Bank: \"Options. Go.\" J-Hope leans forward, ready to help. Copter's pen hovers over the page. Bank takes one egg tart from the box, then nudges the box slightly towards Copter without looking at him.",
+      "npcLine_vi": "Bank: \"Phương án. Nói đi.\" J-Hope nghiêng người tới, sẵn sàng hỗ trợ. Cây bút của Copter treo lơ lửng trên trang giấy. Bank lấy một chiếc bánh tart trứng trong hộp, rồi khẽ đẩy hộp về phía Copter mà không nhìn cậu ấy.",
+      "guide_vi": "Mỗi phương án nên có cái được và cái mất. Fast-track = rút ngắn tiến độ bằng cách làm song song những việc vốn làm tuần tự (nhanh hơn nhưng rủi ro hơn). Decouple = tách rời, gỡ sự phụ thuộc giữa hai phần.",
+      "choices": [
+        {
+          "text": "One: fast-track, by testing payments in parallel with the migration. Faster, but riskier. Two: decouple payments by moving only what they need. Three: move the launch. I recommend two.",
+          "text_vi": "Một: rút ngắn tiến độ (fast-track) bằng cách test phần thanh toán song song với việc chuyển đổi. Nhanh hơn nhưng rủi ro hơn. Hai: tách rời (decouple) phần thanh toán bằng cách chỉ chuyển những gì nó cần. Ba: dời ngày ra mắt. Em đề xuất phương án hai.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Ba phương án, mỗi cái một dòng, có đánh đổi, và kết thúc bằng đề xuất rõ ràng.",
+          "next": "jhope"
+        },
+        {
+          "text": "I recommend option two: move only what payments need, in two weeks. Daniel and Suga think it's realistic. The alternatives are testing in parallel or moving Mara's date. Want details on either?",
+          "text_vi": "Em đề xuất phương án hai: chỉ chuyển những gì phần thanh toán cần, trong hai tuần. Daniel và Suga thấy khả thi. Các lựa chọn khác là test song song hoặc dời ngày của Mara. Anh có muốn nghe chi tiết phương án nào không?",
+          "score": 22,
+          "explain_vi": "Đề xuất trước, lựa chọn khác sau, có người làm xác nhận. Kiểu nói rất hợp với CEO bận rộn.",
+          "next": "jhope"
+        },
+        {
+          "text": "Honestly, I think there's only one option: we wait for Daniel and move every date in the program by three weeks. It's simple, nobody has to work harder, and Mara will understand eventually.",
+          "text_vi": "Nói thật, em nghĩ chỉ có một phương án: mình chờ Daniel và dời mọi ngày trong chương trình lại ba tuần. Đơn giản, không ai phải làm cực hơn, rồi Mara cũng sẽ hiểu thôi.",
+          "score": 8,
+          "explain_vi": "Một \"phương án\" duy nhất thì không phải lựa chọn, và dời cả những phần không bị ảnh hưởng là lãng phí.",
+          "react": "Mara will understand. Mr. Hung will not. I have met Mr. Hung.",
+          "react_vi": "Mara sẽ hiểu. Anh Hùng thì không. Anh đã gặp anh Hùng rồi.",
+          "better": "One: fast-track by testing in parallel. Two: decouple payments by moving only what they need. Three: move the launch. I recommend two.",
+          "better_vi": "Một: rút ngắn tiến độ bằng cách test song song. Hai: tách rời phần thanh toán, chỉ chuyển những gì nó cần. Ba: dời ngày ra mắt. Em đề xuất phương án hai.",
+          "next": "jhope"
+        }
+      ]
+    },
+    {
+      "id": "jhope",
+      "npcLine": "J-Hope: \"Option two works for my team! But Nova's live tracking still needs a home for a month. Priya's drivers go live on the first.\" Bank: \"And?\" J-Hope: \"And the old servers are... old. Suga calls one of them Grandpa.\"",
+      "npcLine_vi": "J-Hope: \"Phương án hai ổn với team anh! Nhưng tính năng theo dõi trực tiếp của Nova vẫn cần chỗ ở trong một tháng. Tài xế của Priya bắt đầu dùng từ ngày mùng một.\" Bank: \"Rồi sao?\" J-Hope: \"Rồi thì mấy con server cũ thì... cũ. Suga gọi một con là Ông Nội.\"",
+      "guide_vi": "Stopgap = giải pháp tạm thời, dùng trong lúc chờ giải pháp thật. Chấp nhận giải pháp tạm được, miễn là có ngày kết thúc và có người chịu trách nhiệm gỡ nó đi.",
+      "choices": [
+        {
+          "text": "Then Nova runs on the old servers as a stopgap: four weeks maximum, with Suga watching Grandpa closely. It moves to the new cluster in the next migration phase. I'll put the end date in writing.",
+          "text_vi": "Vậy Nova chạy trên server cũ như một giải pháp tạm (stopgap): tối đa bốn tuần, có Suga theo dõi sát Ông Nội. Nó sẽ chuyển sang cụm máy chủ mới ở giai đoạn chuyển đổi tiếp theo. Em sẽ ghi ngày kết thúc thành văn bản.",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "team": 1
+          },
+          "explain_vi": "Giải pháp tạm có thời hạn, có người theo dõi, có điểm kết thúc bằng văn bản. Đúng chuẩn.",
+          "next": "decide"
+        },
+        {
+          "text": "Could we ask Daniel to size the risk first? If Grandpa can handle Priya's traffic for a month with monitoring, it's a reasonable stopgap. If not, Nova goes first in the next phase.",
+          "text_vi": "Mình nhờ Daniel đánh giá mức rủi ro trước được không ạ? Nếu Ông Nội gánh được lưu lượng của Priya trong một tháng, có giám sát, thì đó là giải pháp tạm hợp lý. Nếu không, Nova được ưu tiên ở giai đoạn sau.",
+          "score": 22,
+          "explain_vi": "Kiểm tra rủi ro trước khi chấp nhận giải pháp tạm, và có sẵn phương án nếu không ổn.",
+          "next": "decide"
+        },
+        {
+          "text": "Grandpa has survived worse. Let's just trust him. Respect your elders, J-Hope.",
+          "text_vi": "Ông Nội từng sống sót qua chuyện tệ hơn rồi. Cứ tin ông ấy đi. Phải kính trọng người lớn tuổi chứ anh J-Hope.",
+          "score": 3,
+          "explain_vi": "Đặt một khách hàng mới lên con server già nhất mà không có thời hạn hay giám sát. Câu đùa hay, kế hoạch tệ. 👴",
+          "react": "I respect my elders. I do not put a logistics client on them.",
+          "react_vi": "Anh kính trọng người lớn tuổi. Anh không đặt một khách hàng vận tải lên vai họ.",
+          "better": "Nova runs on the old servers as a stopgap, four weeks maximum, then moves to the new cluster.",
+          "better_vi": "Nova chạy trên server cũ như một giải pháp tạm, tối đa bốn tuần, rồi chuyển sang cụm máy chủ mới.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "npcLine": "Bank finishes his egg tart. \"Option two, with the stopgap. Who tells Mara?\" Copter: \"Mara's VP is in the building on Thursday.\" Bank: \"Then before Thursday.\" He looks at you. \"Preferably before she hears it from Mr. Hung, who will hear it from the payment provider, who hears everything.\"",
+      "npcLine_vi": "Bank ăn xong chiếc bánh tart trứng. \"Phương án hai, kèm giải pháp tạm. Ai báo cho Mara?\" Copter: \"VP của Mara sẽ tới toà nhà vào thứ Năm.\" Bank: \"Vậy thì trước thứ Năm.\" Anh ấy nhìn bạn. \"Tốt nhất là trước khi cô ấy nghe từ anh Hùng, người sẽ nghe từ nhà cung cấp thanh toán, nơi nghe được mọi thứ.\"",
+      "guide_vi": "Tin xấu nên đến từ bạn, sớm, kèm kế hoạch. Đừng để khách hàng nghe từ người khác.",
+      "choices": [
+        {
+          "text": "I will, today. An email this afternoon, then a call tomorrow morning. Mara hears it from us first, with the new date, the reason, and what we're doing about it.",
+          "text_vi": "Em sẽ báo, ngay hôm nay. Một email chiều nay, rồi một cuộc gọi sáng mai. Mara sẽ nghe từ mình trước tiên, kèm ngày mới, lý do, và việc mình đang làm để xử lý.",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "client": 1
+          },
+          "explain_vi": "Nhận việc, có thời điểm, có kênh, và đủ ba ý mà khách hàng cần nghe.",
+          "next": "end"
+        },
+        {
+          "text": "Me, before the end of the day. I'll keep it short: what slipped, why, our plan, and the one thing we need from her side. Could J-Hope join the call for technical questions?",
+          "text_vi": "Em báo, trước cuối ngày. Em sẽ nói ngắn gọn: cái gì trễ, vì sao, kế hoạch của mình, và một điều mình cần từ phía chị ấy. Anh J-Hope tham gia cuộc gọi để trả lời câu hỏi kỹ thuật được không ạ?",
+          "score": 22,
+          "explain_vi": "Cấu trúc tin xấu rất chuẩn, có người hỗ trợ kỹ thuật. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Maybe we wait until the migration is finished? If Daniel pulls it off in two weeks, Mara never needs to know there was a problem in the first place, and we avoid a difficult conversation.",
+          "text_vi": "Hay mình chờ đợt chuyển đổi xong rồi tính? Nếu Daniel làm kịp trong hai tuần, Mara chẳng cần biết là từng có vấn đề, và mình tránh được một cuộc nói chuyện khó.",
+          "score": 8,
+          "explain_vi": "Giấu tin xấu với khách hàng, ngay trước chuyến thăm của VP của họ. Nếu lộ ra, bạn mất cả niềm tin lẫn hợp đồng.",
+          "react": "Mara always finds out. Last time she found out from our receptionist.",
+          "react_vi": "Mara lúc nào cũng biết. Lần trước cô ấy biết từ chị lễ tân của mình.",
+          "better": "I will, today. Mara hears it from us first, with the new date, the reason, and what we're doing about it.",
+          "better_vi": "Em sẽ báo, ngay hôm nay. Mara sẽ nghe từ mình trước tiên, kèm ngày mới, lý do, và việc mình đang làm.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Bank: \"Approved.\" Copter writes \"Approved, 14:22, egg tart in hand\". J-Hope exhales for the first time in twenty minutes. On the whiteboard, the three lanes now have one red box, one dotted line labelled STOPGAP, and a small drawing of an old server with a walking stick. Copter drew that. He denies nothing.",
+      "npcLine_vi": "Bank: \"Duyệt.\" Copter ghi \"Đã duyệt, 14:22, tay cầm bánh tart trứng\". J-Hope thở ra lần đầu tiên sau hai mươi phút. Trên bảng trắng, ba làn màu giờ có một ô đỏ, một đường chấm chấm ghi GIẢI PHÁP TẠM, và một hình vẽ nhỏ con server già chống gậy. Copter vẽ đấy. Cậu ấy không chối điều gì cả.",
+      "end": true
+    }
+  ]
+}

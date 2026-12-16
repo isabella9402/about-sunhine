@@ -1,0 +1,256 @@
+{
+  "id": "s9-d43-budget-cut",
+  "stage": 9,
+  "day": 43,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Cut 15% without breaking the program",
+  "title_vi": "Cắt 15% mà không làm vỡ chương trình",
+  "npc": "bank",
+  "location": "ceo_office",
+  "vocab": [
+    "across-the-board",
+    "moscow-prioritization",
+    "ring-fence",
+    "must-have"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Bank's office. The egg tart box holds seventeen tarts. Usually twenty. Copter counted, and wrote it down. Bank: \"The investors met last night. They want a leaner year. The Sunshine Platform budget is cut by fifteen percent, from next month.\" He pushes the box towards you. \"Take one. They are also fifteen percent fewer.\"",
+      "npcLine_vi": "Văn phòng anh Bank. Hộp bánh tart trứng có mười bảy cái. Bình thường là hai mươi. Copter đã đếm, và ghi lại. Anh Bank: \"Tối qua các nhà đầu tư đã họp. Họ muốn một năm tinh gọn hơn. Ngân sách Sunshine Platform bị cắt mười lăm phần trăm, từ tháng sau.\" Anh ấy đẩy hộp bánh về phía bạn. \"Lấy một cái đi. Bánh cũng ít đi mười lăm phần trăm.\"",
+      "guide_vi": "Tin xấu từ CEO: đừng phản ứng bằng cảm xúc. Hỏi rõ phạm vi (cắt ở đâu, từ bao giờ, có gì không được đụng tới) trước khi đưa ra kế hoạch.",
+      "choices": [
+        {
+          "text": "Understood. Before I plan anything, two questions: is it fifteen percent of the whole program, or of each project? And are our client contracts protected?",
+          "text_vi": "Em hiểu rồi. Trước khi lên kế hoạch, em có hai câu hỏi: là mười lăm phần trăm của cả chương trình, hay của từng dự án? Và các hợp đồng với khách hàng có được bảo vệ không ạ?",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Bình tĩnh nhận tin, rồi hỏi đúng hai câu quyết định cách cắt. Phản ứng của một Program Manager.",
+          "next": "across"
+        },
+        {
+          "text": "That's tough, but workable. Could I have until tomorrow morning to come back with options? I'd like to talk to J-Hope and look at the numbers properly before I commit to anything in this room.",
+          "text_vi": "Khó đấy, nhưng làm được. Em xin tới sáng mai để quay lại với các phương án được không ạ? Em muốn bàn với anh J-Hope và xem kỹ các con số trước khi cam kết bất cứ điều gì trong phòng này.",
+          "score": 22,
+          "explain_vi": "Thận trọng và chuyên nghiệp. Nhưng hỏi rõ phạm vi ngay bây giờ sẽ giúp các phương án sát hơn.",
+          "next": "tomorrow"
+        },
+        {
+          "text": "Fifteen percent? That's impossible. We're already stretched, and the team will be devastated. Can't you push back on the investors?",
+          "text_vi": "Mười lăm phần trăm? Không thể nào. Bọn em đã căng lắm rồi, và team sẽ suy sụp mất. Anh không phản đối các nhà đầu tư được sao?",
+          "score": 8,
+          "explain_vi": "Phản ứng cảm xúc trước CEO, và giả định anh ấy chưa làm gì. Thật ra anh ấy đã phản đối rồi.",
+          "react": "I did push back. This is the result of pushing back. It was twenty-five.",
+          "react_vi": "Anh đã phản đối rồi. Đây là kết quả của việc phản đối. Lúc đầu là hai mươi lăm.",
+          "better": "Understood. Is it fifteen percent of the whole program? And are client contracts protected?",
+          "better_vi": "Em hiểu rồi. Là mười lăm phần trăm của cả chương trình ạ? Và hợp đồng với khách hàng có được bảo vệ không ạ?",
+          "next": "across"
+        },
+        {
+          "text": "Could we cut the egg tarts by a hundred percent instead? I'm happy to make that sacrifice for the team.",
+          "text_vi": "Hay mình cắt bánh tart một trăm phần trăm thay vào đó được không anh? Em sẵn sàng hy sinh vì team.",
+          "score": 2,
+          "explain_vi": "Bánh tart không nằm trong ngân sách chương trình. Và anh Bank rất nghiêm túc về bánh tart. 🥧",
+          "react": "No. The egg tarts are not on the table. They are on the desk.",
+          "react_vi": "Không. Bánh tart không nằm trên bàn đàm phán. Chúng nằm trên bàn làm việc.",
+          "better": "Understood. Is it fifteen percent of the whole program, or of each project?",
+          "better_vi": "Em hiểu rồi. Là mười lăm phần trăm của cả chương trình, hay của từng dự án ạ?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "tomorrow",
+      "npcLine": "Bank: \"Tomorrow, the investors read Copter's minutes of today. Give me the shape now. Numbers by Friday.\" Copter, helpfully: \"The minutes are already three pages, sir.\" Bank: \"Then the shape, please. One question at a time.\"",
+      "npcLine_vi": "Anh Bank: \"Ngày mai các nhà đầu tư đọc biên bản hôm nay của Copter. Cho anh khung kế hoạch ngay bây giờ. Số liệu trước thứ Sáu.\" Copter nhiệt tình bổ sung: \"Biên bản đã dài ba trang rồi, thưa anh.\" Anh Bank: \"Vậy thì khung kế hoạch đi. Từng câu hỏi một.\"",
+      "guide_vi": "Khi sếp cần câu trả lời ngay: đưa ra hướng đi chung bây giờ, số liệu chi tiết sau. Bắt đầu bằng việc làm rõ phạm vi.",
+      "choices": [
+        {
+          "text": "Then two questions first: is it fifteen percent of the whole program, or of each project? And are our client contracts protected?",
+          "text_vi": "Vậy trước tiên em có hai câu hỏi: mười lăm phần trăm của cả chương trình, hay của từng dự án? Và hợp đồng với khách hàng có được bảo vệ không ạ?",
+          "score": 25,
+          "explain_vi": "Chuyển ngay sang câu hỏi then chốt. Không phí thời gian của CEO.",
+          "next": "across"
+        },
+        {
+          "text": "Okay. Roughly: we cut a bit from everything and see what happens. I'll know more after I've slept on it and talked to the team.",
+          "text_vi": "Vâng. Đại khái là: mình cắt một ít ở mọi thứ rồi xem sao. Em sẽ biết rõ hơn sau khi ngủ một đêm và nói chuyện với team.",
+          "score": 8,
+          "explain_vi": "'Cắt một ít ở mọi thứ rồi xem sao' không phải là một khung kế hoạch, và đó chính là kiểu cắt đều nên tránh.",
+          "react": "'See what happens.' I have investors for that. I need a plan.",
+          "react_vi": "'Rồi xem sao.' Anh đã có các nhà đầu tư lo phần đó. Anh cần một kế hoạch.",
+          "better": "Two questions first: is it fifteen percent of the whole program? And are client contracts protected?",
+          "better_vi": "Trước tiên hai câu hỏi: mười lăm phần trăm của cả chương trình ạ? Và hợp đồng với khách hàng có được bảo vệ không ạ?",
+          "next": "across"
+        }
+      ]
+    },
+    {
+      "id": "across",
+      "npcLine": "Bank: \"Whole program. The contracts with Mara and Priya are protected; I won't break a signed contract. The simple way is fifteen percent off every project. Across the board. Fair to everyone. Copter likes simple.\" Copter, without looking up: \"I said I like simple fonts, sir.\"",
+      "npcLine_vi": "Anh Bank: \"Cả chương trình. Hợp đồng với Mara và Priya được bảo vệ; anh không phá một hợp đồng đã ký. Cách đơn giản là cắt mười lăm phần trăm mỗi dự án. Cắt đều tất cả. Công bằng với mọi người. Copter thích đơn giản.\" Copter, không ngẩng lên: \"Em nói em thích phông chữ đơn giản, thưa anh.\"",
+      "guide_vi": "Across-the-board cut = cắt đều mọi nơi. Nghe công bằng, nhưng thường làm mọi dự án cùng yếu đi. Hãy đề xuất ưu tiên hoá thay vì cắt đều.",
+      "choices": [
+        {
+          "text": "An across-the-board cut sounds fair, but it would weaken all three. I'd rather prioritise: protect what clients pay for, and cut deeper where it hurts least.",
+          "text_vi": "Cắt đều tất cả (across the board) nghe công bằng, nhưng sẽ làm cả ba dự án yếu đi. Em muốn ưu tiên hoá hơn: bảo vệ những gì khách hàng trả tiền, và cắt sâu hơn ở chỗ ít đau nhất.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Thừa nhận ưu điểm của ý sếp, chỉ ra tác hại, rồi đưa nguyên tắc thay thế rõ ràng.",
+          "next": "moscow"
+        },
+        {
+          "text": "We could, but fifteen percent off Lotus means missing a contracted milestone, so in practice it isn't fair to Mara at all. May I show you a prioritised version instead, project by project, with the risks?",
+          "text_vi": "Mình có thể làm vậy, nhưng cắt mười lăm phần trăm của Lotus nghĩa là trễ một mốc đã ghi trong hợp đồng, nên thực tế chẳng công bằng gì với Mara cả. Em trình bày một phiên bản có ưu tiên được không ạ, từng dự án một, kèm rủi ro?",
+          "score": 22,
+          "explain_vi": "Lập luận bằng hậu quả cụ thể. Rất thuyết phục, dù hơi dài.",
+          "next": "moscow"
+        },
+        {
+          "text": "Sure, fifteen percent everywhere. It's the easiest one to explain to the team, and nobody can say we played favourites.",
+          "text_vi": "Vâng, mười lăm phần trăm ở mọi nơi. Đó là cách dễ giải thích nhất với team, và không ai có thể nói mình thiên vị.",
+          "score": 8,
+          "explain_vi": "Dễ giải thích, nhưng Lotus sẽ trễ mốc hợp đồng. Hợp đồng được bảo vệ, nhớ không?",
+          "react": "Easy to explain. Hard to deliver. Mara's milestone doesn't do fifteen percent less.",
+          "react_vi": "Dễ giải thích. Khó thực hiện. Mốc của Mara không biết giảm mười lăm phần trăm đâu.",
+          "better": "An across-the-board cut would weaken all three. I'd rather prioritise.",
+          "better_vi": "Cắt đều sẽ làm cả ba dự án yếu đi. Em muốn ưu tiên hoá hơn.",
+          "next": "moscow"
+        }
+      ]
+    },
+    {
+      "id": "moscow",
+      "npcLine": "Bank: \"Prioritise how? Give me a method, not a feeling.\" Copter turns to a fresh page and writes METHOD at the top. Underlines it.",
+      "npcLine_vi": "Anh Bank: \"Ưu tiên kiểu gì? Cho anh một phương pháp, không phải một cảm giác.\" Copter lật sang trang mới và viết PHƯƠNG PHÁP ở đầu trang. Gạch chân.",
+      "guide_vi": "MoSCoW = Must have (bắt buộc), Should have (nên có), Could have (có thì tốt), Won't have (lần này không làm). Phân loại công việc để biết nên cắt ở đâu.",
+      "choices": [
+        {
+          "text": "MoSCoW. Must-haves are the contracted Lotus and Nova milestones. Shoulds are the design system basics both apps use. Coulds and won't-haves are where we cut.",
+          "text_vi": "Phương pháp MoSCoW. Phần bắt buộc (must-have) là các mốc hợp đồng của Lotus và Nova. Phần nên có là những thành phần cơ bản của hệ thống thiết kế mà cả hai app đều dùng. Phần có thì tốt và phần lần này không làm là chỗ mình cắt.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Một phương pháp có tên, áp dụng ngay vào ba dự án thật. Copter có thể gạch chân thêm lần nữa.",
+          "next": "ringfence"
+        },
+        {
+          "text": "Value against cost. I'd score every epic on client value and effort, then cut from the bottom of the list until we save fifteen percent. It takes a day, but it's defensible, and the investors can follow the logic.",
+          "text_vi": "So giá trị với chi phí. Em sẽ chấm điểm từng nhóm tính năng lớn (epic) theo giá trị cho khách và công sức, rồi cắt từ cuối danh sách cho tới khi tiết kiệm đủ mười lăm phần trăm. Mất một ngày, nhưng bảo vệ được, và nhà đầu tư theo kịp logic.",
+          "score": 22,
+          "explain_vi": "Cũng là một phương pháp tốt, có thể bảo vệ trước nhà đầu tư. Chỉ chậm hơn một chút.",
+          "next": "ringfence"
+        },
+        {
+          "text": "Whatever the team feels least excited about. Motivation is everything, and people do their best work on what they enjoy.",
+          "text_vi": "Cái nào team thấy ít hứng thú nhất thì cắt. Động lực là tất cả, và người ta làm tốt nhất những gì họ thích.",
+          "score": 8,
+          "explain_vi": "Anh Bank vừa nói: phương pháp, không phải cảm giác. Và thứ ít thú vị thường lại là thứ khách hàng trả tiền.",
+          "react": "Least exciting? Then we keep the confetti and cut the payments. No.",
+          "react_vi": "Ít thú vị nhất á? Vậy là mình giữ hiệu ứng pháo giấy và cắt phần thanh toán. Không.",
+          "better": "MoSCoW. Must-haves are the contracted milestones. Coulds and won't-haves are where we cut.",
+          "better_vi": "MoSCoW. Phần bắt buộc là các mốc hợp đồng. Phần có thì tốt và phần không làm là chỗ mình cắt.",
+          "next": "ringfence"
+        },
+        {
+          "text": "We ask an AI chatbot to cut it for us. It's very confident about everything.",
+          "text_vi": "Mình nhờ một chatbot AI cắt giúp. Nó rất tự tin về mọi thứ.",
+          "score": 2,
+          "explain_vi": "Tự tin không phải là phương pháp. Và chatbot không biết hợp đồng của Mara. 🤖",
+          "react": "Copter tried. The chatbot told him to cut Copter. He took it personally.",
+          "react_vi": "Copter thử rồi. Chatbot bảo cậu ấy cắt Copter. Cậu ấy để bụng lắm.",
+          "better": "MoSCoW: protect the must-haves, cut the coulds and won't-haves.",
+          "better_vi": "MoSCoW: bảo vệ phần bắt buộc, cắt phần có thì tốt và phần không làm.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "ringfence",
+      "npcLine": "Bank nods slowly. \"Then the design system goes. All of it. It's internal. No client pays for buttons.\"",
+      "npcLine_vi": "Anh Bank gật đầu chậm rãi. \"Vậy thì bỏ hệ thống thiết kế. Toàn bộ. Nó là dự án nội bộ. Không khách hàng nào trả tiền cho mấy cái nút bấm.\"",
+      "guide_vi": "Ring-fence = 'rào lại', bảo vệ một khoản ngân sách hay một phần công việc khỏi bị cắt. Phản biện CEO bằng chi phí và lợi ích, không bằng cảm xúc.",
+      "choices": [
+        {
+          "text": "I'd ring-fence its core. Lotus and Nova both use those components; without them, each team builds the same buttons twice. That costs more than it saves.",
+          "text_vi": "Em đề nghị rào lại (ring-fence) phần lõi của nó. Cả Lotus và Nova đều dùng các thành phần đó; không có chúng, mỗi team sẽ làm cùng một bộ nút bấm hai lần. Như vậy tốn hơn số tiền tiết kiệm được.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Không cãi bằng cảm xúc: chứng minh rằng cắt hết sẽ tốn hơn. Và chỉ bảo vệ phần lõi, không phải tất cả.",
+          "next": "twist"
+        },
+        {
+          "text": "Could we cut it to the core instead of to zero? Buttons, forms and colours only. Linh's team drops the fancy charts and animations, and both apps keep saving time every sprint.",
+          "text_vi": "Mình cắt xuống phần lõi thay vì về không được không ạ? Chỉ nút bấm, biểu mẫu và màu sắc. Team của Linh bỏ phần biểu đồ và hiệu ứng cầu kỳ, còn cả hai app vẫn tiết kiệm thời gian mỗi sprint.",
+          "score": 22,
+          "explain_vi": "Một phương án trung gian cụ thể. Sẽ mạnh hơn nữa nếu nói rõ chi phí khi bỏ hẳn.",
+          "next": "twist"
+        },
+        {
+          "text": "Okay, the design system goes. Linh will understand; it was only an internal project anyway.",
+          "text_vi": "Vâng, bỏ hệ thống thiết kế. Linh sẽ hiểu thôi; dù sao nó cũng chỉ là dự án nội bộ.",
+          "score": 8,
+          "explain_vi": "Bỏ hết nghĩa là Lotus và Nova mỗi bên tự làm lại các thành phần giao diện. Chi phí chỉ chuyển chỗ, không biến mất.",
+          "react": "Linh will understand. Linh will also update her CV. Think again.",
+          "react_vi": "Linh sẽ hiểu. Linh cũng sẽ cập nhật CV. Nghĩ lại đi.",
+          "better": "I'd ring-fence its core. Without it, each team builds the same buttons twice.",
+          "better_vi": "Em đề nghị rào lại phần lõi. Không có nó, mỗi team sẽ làm cùng một bộ nút bấm hai lần.",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Copter clears his throat. \"Sir, for the minutes. Last month you told the board the design system was 'the backbone of the platform'. Your words. I have them in bold.\" Bank closes his eyes. \"Copter.\" \"I can't un-minute it, sir.\" Bank looks at you. \"So. Where does the fifteen percent come from?\"",
+      "npcLine_vi": "Copter hắng giọng. \"Thưa anh, để ghi biên bản. Tháng trước anh nói với hội đồng quản trị rằng hệ thống thiết kế là 'xương sống của nền tảng'. Lời của anh. Em in đậm rồi.\" Anh Bank nhắm mắt. \"Copter.\" \"Em không xoá biên bản được, thưa anh.\" Anh Bank nhìn bạn. \"Vậy. Mười lăm phần trăm lấy từ đâu?\"",
+      "guide_vi": "Chốt kế hoạch: con số cụ thể, nguồn cắt rõ ràng, và một mốc để báo cáo lại.",
+      "choices": [
+        {
+          "text": "Three places: the design system down to its core, Nova's nice-to-have reports moved to phase two, and a better deal from our monitoring vendor. Full numbers by Friday.",
+          "text_vi": "Từ ba chỗ: hệ thống thiết kế thu về phần lõi, các báo cáo 'có thì tốt' của Nova dời sang giai đoạn hai, và một thoả thuận tốt hơn với nhà cung cấp dịch vụ giám sát. Số liệu đầy đủ trước thứ Sáu.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Ba nguồn cắt cụ thể, không đụng tới mốc hợp đồng hay con người, kèm hạn báo cáo. Gọn như một quyết định.",
+          "next": "end"
+        },
+        {
+          "text": "Mostly from scope that clients don't see yet: Nova's reporting extras, design system animations, and vendor costs. I'll bring the numbers by Friday, with what each cut means for the team and the timeline.",
+          "text_vi": "Chủ yếu từ phạm vi mà khách hàng chưa thấy: phần báo cáo bổ sung của Nova, hiệu ứng của hệ thống thiết kế, và chi phí nhà cung cấp. Em sẽ mang số liệu tới trước thứ Sáu, kèm ý nghĩa của từng khoản cắt với team và tiến độ.",
+          "score": 22,
+          "explain_vi": "Đúng hướng và chu đáo với team. Câu trả lời số một gọn hơn một chút.",
+          "next": "end"
+        },
+        {
+          "text": "We cancel the team offsite and the training budget. That alone should cover most of it, and nobody will really notice.",
+          "text_vi": "Mình huỷ chuyến đi chơi của team và ngân sách đào tạo. Riêng khoản đó chắc đủ gần hết rồi, mà cũng chẳng ai để ý đâu.",
+          "score": 8,
+          "explain_vi": "Hai khoản đó nhỏ hơn nhiều so với mười lăm phần trăm. Và team chắc chắn sẽ để ý.",
+          "react": "The offsite is two percent. Training is one. That leaves twelve. Copter is counting.",
+          "react_vi": "Chuyến đi chơi là hai phần trăm. Đào tạo là một. Còn mười hai. Copter đang đếm.",
+          "better": "The design system down to its core, Nova's extras to phase two, and a better vendor deal.",
+          "better_vi": "Hệ thống thiết kế thu về phần lõi, phần bổ sung của Nova sang giai đoạn hai, và thoả thuận tốt hơn với nhà cung cấp.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Bank: \"Approved in principle. Numbers by Friday. And nobody loses their job. We cut work, not people.\" He gives you one egg tart, breaks another in half and, without a word, puts one half in front of Copter. Copter writes nothing down. For the first time today. As you leave, you hear: \"Seventeen minus two, sir.\" \"Don't minute the tarts.\"",
+      "npcLine_vi": "Anh Bank: \"Duyệt về nguyên tắc. Số liệu trước thứ Sáu. Và không ai mất việc. Mình cắt việc, không cắt người.\" Anh ấy đưa bạn một cái bánh tart, bẻ đôi một cái khác và, không nói một lời, đặt một nửa trước mặt Copter. Copter không ghi gì cả. Lần đầu tiên trong ngày. Lúc bạn ra khỏi phòng, bạn nghe thấy: \"Mười bảy trừ hai, thưa anh.\" \"Đừng ghi biên bản chuyện bánh.\"",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "s10-d47-follow-up",
+  "stage": 10,
+  "day": 47,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Follow-up for Mr. Albrecht (he asked twice)",
+  "title": "Send the investor a number you got wrong",
+  "title_vi": "Gửi nhà đầu tư con số mà bạn đã ước tính sai",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [
+    "s10-d47-albrecht"
+  ],
+  "vocab": [
+    "as-promised",
+    "stand-corrected",
+    "for-the-record"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nFinance has finalised the Nova gross margin. It is twenty-six percent. That is below the range you gave Mr. Albrecht.\nHis assistant has already written to ask for the follow-up 'as promised, by Friday'. It is Wednesday. I feel she is testing us.\nShall I draft something? I will not round anything. I am physically unable.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nPhòng Tài chính đã chốt biên lợi nhuận gộp của Nova. Là hai mươi sáu phần trăm. Thấp hơn khoảng ước tính bạn đưa cho ông Albrecht.\nTrợ lý của ông ấy đã viết thư hỏi phần thông tin bổ sung 'như đã hứa (as promised), trước thứ Sáu'. Hôm nay mới thứ Tư. Tôi cảm giác chị ấy đang thử chúng ta.\nTôi soạn thư nhé? Tôi sẽ không làm tròn bất cứ thứ gì. Về mặt thể chất tôi không làm được.\nTrân trọng,\nCopter",
+      "guide_vi": "As promised = như đã hứa. Stand corrected = xin nhận là mình đã sai. Tin xấu nên gửi sớm, không chờ đúng hạn chót. Nói rõ con số mới khác con số cũ thế nào.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nLet's send it today, not Friday. Draft: 'As promised, the final Nova gross margin is 26%. I stand corrected: that's below the 28–32% range I gave you, and here's why.'\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình gửi ngay hôm nay, không đợi thứ Sáu. Bản nháp: 'Như đã hứa, biên lợi nhuận gộp cuối cùng của Nova là 26%. Tôi xin đính chính (stand corrected): con số này thấp hơn khoảng 28–32% tôi đã đưa ra, và đây là lý do.'\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Gửi tin xấu sớm, nhận sai rõ ràng, và hứa giải thích. Nhà đầu tư đánh giá cao người tự đính chính.",
+          "next": "why"
+        },
+        {
+          "text": "Hi Copter,\nThanks. Before we send it, could we find out from Finance why it's 26? I'd like to explain the gap, not just report it. Draft by three?\nBest regards",
+          "text_vi": "Chào anh Copter,\nCảm ơn anh. Trước khi gửi, mình hỏi phòng Tài chính vì sao lại là 26 được không? Em muốn giải thích khoảng chênh lệch, chứ không chỉ báo con số. Ba giờ có bản nháp nhé?\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Muốn giải thích trước khi báo. Hợp lý, miễn là vẫn gửi trong hôm nay.",
+          "next": "why"
+        },
+        {
+          "text": "Hi Copter,\nLet's wait until Friday. Maybe Finance will find something and the number will go back up into the range, and then we won't have to explain anything at all.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình đợi tới thứ Sáu đi. Biết đâu phòng Tài chính tìm ra gì đó và con số lại quay về trong khoảng, thế là mình chẳng phải giải thích gì cả.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Chờ con số tự đẹp lên là hy vọng, không phải kế hoạch. Và trợ lý của ông Albrecht đang đếm ngày.",
+          "better": "Hi Copter,\nLet's send it today: 'As promised, the final margin is 26%. I stand corrected on my range.'\nBest regards",
+          "better_vi": "Chào anh Copter,\nMình gửi ngay hôm nay: 'Như đã hứa, biên lợi nhuận cuối cùng là 26%. Tôi xin đính chính khoảng ước tính của mình.'\nTrân trọng",
+          "react": "Numbers do not improve by waiting. I have tested this with my savings account.",
+          "react_vi": "Con số không tốt lên nhờ chờ đợi. Tôi đã thử điều này với tài khoản tiết kiệm của mình.",
+          "next": "why"
+        },
+        {
+          "text": "Hi Copter,\nJust write 28. It's inside the range, it's close enough, and nobody will check the decimals.\nBest regards",
+          "text_vi": "Chào anh Copter,\nCứ ghi 28 đi anh. Nó nằm trong khoảng, gần đúng rồi, và không ai soi số lẻ đâu.\nTrân trọng",
+          "score": 2,
+          "explain_vi": "Bảo Copter sửa số. Copter. Người không thể nói dối. Gửi cho nhà đầu tư đọc tới trang sáu mươi ba.",
+          "better": "Hi Copter,\nLet's send the real number today: 26%, and say clearly that it's below my range.\nBest regards",
+          "better_vi": "Chào anh Copter,\nMình gửi con số thật ngay hôm nay: 26%, và nói rõ là nó thấp hơn khoảng ước tính của em.\nTrân trọng",
+          "react": "Twenty-eight is not twenty-six. I checked. Twice. With two calculators.",
+          "react_vi": "Hai mươi tám không phải hai mươi sáu. Tôi đã kiểm tra. Hai lần. Bằng hai cái máy tính.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "npcLine": "Hi,\nFinance says the gap comes from two things: longer payment terms in the new contract, and the extra QA days we gave Nova after the missed milestone. Both are one-off.\nMr. Albrecht will ask 'so what?'. He always asks 'so what?'. He once asked it at a wedding.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nPhòng Tài chính nói khoảng chênh lệch đến từ hai thứ: điều khoản thanh toán dài hơn trong hợp đồng mới, và những ngày kiểm thử (QA) thêm mình tặng Nova sau khi trễ một mốc quan trọng. Cả hai đều chỉ xảy ra một lần.\nÔng Albrecht sẽ hỏi 'thì sao?'. Ông ấy luôn hỏi 'thì sao?'. Có lần ông ấy hỏi câu đó ở một đám cưới.\nTrân trọng,\nCopter",
+      "guide_vi": "Trả lời câu \"thì sao?\" trong một dòng: nguyên nhân, có lặp lại không, và con số kỳ vọng tiếp theo.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nThen one line for the 'so what': 'Both causes are one-off recovery costs; from next quarter we expect thirty percent.' Short, honest, with a path.\nBest regards",
+          "text_vi": "Chào anh Copter,\nVậy thì một dòng cho câu 'thì sao': 'Cả hai nguyên nhân đều là chi phí khắc phục chỉ xảy ra một lần; từ quý sau chúng tôi kỳ vọng ba mươi phần trăm.' Ngắn, trung thực, có hướng đi.\nTrân trọng",
+          "score": 25,
+          "explain_vi": "Trả lời trước câu hỏi của nhà đầu tư, phân biệt chi phí một lần với vấn đề lâu dài. Rất chuyên nghiệp.",
+          "next": "minutes"
+        },
+        {
+          "text": "Hi Copter,\nLet's list both causes in one sentence each, then add what we've changed so it doesn't happen again on the next contract.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình nêu mỗi nguyên nhân bằng một câu, rồi thêm những gì đã thay đổi để chuyện này không lặp lại ở hợp đồng sau.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Rõ ràng và có bài học rút ra. Thiếu con số kỳ vọng, nhưng tốt.",
+          "next": "minutes"
+        },
+        {
+          "text": "Hi Copter,\nLet's say the QA team took longer than planned. That's the real reason the margin dropped, and it keeps the focus off the contract we negotiated.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình nói là team kiểm thử (QA) làm lâu hơn kế hoạch. Đó mới là lý do thật khiến biên lợi nhuận giảm, và nó giúp người ta không chú ý tới hợp đồng mình đã đàm phán.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Đổ lỗi cho team kiểm thử (QA), những người làm thêm ngày để cứu một mốc bị trễ. Tomás và V sẽ đọc được, sớm hay muộn.",
+          "better": "Hi Copter,\nOne line: 'Both causes are one-off recovery costs; from next quarter we expect thirty percent.'\nBest regards",
+          "better_vi": "Chào anh Copter,\nMột dòng thôi: 'Cả hai nguyên nhân đều là chi phí khắc phục một lần; từ quý sau chúng tôi kỳ vọng ba mươi phần trăm.'\nTrân trọng",
+          "react": "The QA days were your decision. A good one. I minuted it. With the date.",
+          "react_vi": "Những ngày kiểm thử (QA) đó là quyết định của bạn. Một quyết định tốt. Tôi đã ghi biên bản. Kèm ngày tháng.",
+          "next": "minutes"
+        }
+      ]
+    },
+    {
+      "id": "minutes",
+      "npcLine": "Hi,\nOne more thing. I must confess. In the board minutes, I wrote that you said 'around thirty'. You said 'twenty-eight to thirty-two'. P'Bank asked me to keep the minutes short. I feel terrible. I have not slept well. I dreamed of decimals.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nCòn một chuyện. Tôi phải thú nhận. Trong biên bản họp hội đồng, tôi ghi rằng bạn nói 'khoảng ba mươi'. Bạn đã nói 'hai mươi tám đến ba mươi hai'. P'Bank bảo tôi viết biên bản ngắn thôi. Tôi thấy rất tệ. Tôi ngủ không ngon. Tôi mơ thấy số thập phân.\nTrân trọng,\nCopter",
+      "guide_vi": "For the record = để ghi nhận chính thức. Biên bản là hồ sơ chính thức: sửa cho đúng, dù con số cũ nghe dễ chịu hơn. Và trấn an người đã thú nhận.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nPlease don't feel terrible. Let's just correct it for the record: '28 to 32'. Precise minutes protect all of us, Bank included.\nBest regards",
+          "text_vi": "Chào anh Copter,\nAnh đừng thấy tệ nhé. Mình chỉ cần sửa lại để ghi nhận chính thức (for the record): '28 đến 32'. Biên bản chính xác bảo vệ tất cả chúng ta, kể cả anh Bank.\nTrân trọng",
+          "score": 25,
+          "explain_vi": "Trấn an Copter, sửa hồ sơ, và giải thích vì sao điều đó có lợi cho cả CEO. Copter sẽ ngủ ngon tối nay.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nThanks for telling me. Could you issue a corrected version, with a short note saying what changed? No need to make it a big deal.\nBest regards",
+          "text_vi": "Chào anh Copter,\nCảm ơn anh đã nói với em. Anh phát hành bản đã sửa được không, kèm một ghi chú ngắn về chỗ thay đổi? Không cần làm to chuyện.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Đúng quy trình sửa biên bản, nhẹ nhàng với Copter.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nLeave it. 'Around thirty' actually sounds better now that the real number is twenty-six, and nobody reads old minutes anyway.\nBest regards",
+          "text_vi": "Chào anh Copter,\nCứ để vậy đi anh. Giờ con số thật là hai mươi sáu thì 'khoảng ba mươi' nghe còn dễ chịu hơn, mà đằng nào cũng chẳng ai đọc biên bản cũ.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Biên bản sai có lợi cho mình hôm nay sẽ hại mình ở buổi họp sau. Và ông Albrecht đọc biên bản cũ.",
+          "better": "Hi Copter,\nLet's correct it for the record: '28 to 32'. Precise minutes protect all of us.\nBest regards",
+          "better_vi": "Chào anh Copter,\nMình sửa lại để ghi nhận chính thức: '28 đến 32'. Biên bản chính xác bảo vệ tất cả chúng ta.\nTrân trọng",
+          "react": "It sounds better. It is not true. I cannot tolerate this combination.",
+          "react_vi": "Nghe dễ chịu hơn. Nhưng không đúng. Tôi không chịu nổi sự kết hợp này.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nSent at 4:12 p.m. Mr. Albrecht replied in four minutes: 'Thank you for correcting yourself before I had to. Rare. See you next quarter.'\nP'Bank read it twice. Then he ate an egg tart. Then he read it again.\nMinutes corrected: version 2. I have filed version 1 in a folder called 'Lessons'.\nBest regards,\nCopter",
+      "npcLine_vi": "Chào bạn,\nĐã gửi lúc 4 giờ 12 chiều. Ông Albrecht trả lời sau bốn phút: 'Cảm ơn vì đã tự đính chính trước khi tôi phải nhắc. Hiếm đấy. Hẹn gặp quý sau.'\nP'Bank đọc hai lần. Rồi anh ấy ăn một cái bánh tart trứng. Rồi đọc lại lần nữa.\nBiên bản đã sửa: phiên bản 2. Tôi đã cất phiên bản 1 vào thư mục tên là 'Bài học'.\nTrân trọng,\nCopter",
+      "end": true
+    }
+  ]
+}

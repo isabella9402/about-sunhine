@@ -1,0 +1,207 @@
+{
+  "id": "s10-d48-team-news",
+  "stage": 10,
+  "day": 48,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Tell the team, with empathy",
+  "title_vi": "Báo tin cho team một cách tinh tế",
+  "npc": "jimin",
+  "location": "meeting_room",
+  "vocab": [
+    "break-the-news",
+    "redeploy",
+    "in-limbo",
+    "own-the-decision"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Two o'clock. Jimin, Linh and Tomás sit at the table. Jimin has brought his checkout designs, printed. \"We know it's about phase 2. Just tell us straight. Please don't do the bad-news sandwich.\"",
+      "npcLine_vi": "Hai giờ. Jimin, Linh và Tomás ngồi quanh bàn. Jimin mang theo bản in thiết kế trang thanh toán. \"Bọn mình biết là chuyện giai đoạn 2. Cứ nói thẳng đi. Làm ơn đừng kẹp tin xấu giữa hai lời khen nhé.\"",
+      "guide_vi": "Break the news = báo tin (thường là tin xấu). Người nghe muốn tin chính ngay câu đầu, sau đó mới là lý do và điều gì xảy ra tiếp theo.",
+      "choices": [
+        {
+          "text": "Straight, then. We're pausing Lotus phase 2 for a quarter, because the client's POS upgrade slipped. It was my decision, and it's not a reflection on your work.",
+          "text_vi": "Vậy mình nói thẳng. Bọn mình tạm dừng Lotus giai đoạn 2 trong một quý, vì việc nâng cấp hệ thống POS của khách bị trễ. Đó là quyết định của mình, và nó không phản ánh chất lượng công việc của các bạn.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Tin chính ngay câu đầu, lý do một câu, nhận trách nhiệm, và tách quyết định khỏi năng lực của team.",
+          "next": "feel"
+        },
+        {
+          "text": "I'll break the news first and explain after: phase 2 is paused until at least April. The client's system isn't ready, and building on a mock for months would waste your time.",
+          "text_vi": "Mình báo tin trước rồi giải thích sau: giai đoạn 2 tạm dừng ít nhất tới tháng Tư. Hệ thống của khách chưa sẵn sàng, và xây trên bản giả lập hàng tháng trời sẽ lãng phí thời gian của các bạn.",
+          "score": 22,
+          "explain_vi": "Thẳng thắn và có lý do rõ. Có thể thêm một câu để team biết đây không phải lỗi của họ.",
+          "next": "feel"
+        },
+        {
+          "text": "So, first, you're all amazing, truly. Second, there's a small strategic realignment around phase 2's timing. Nothing dramatic. Third, have I said you're amazing?",
+          "text_vi": "Thứ nhất, các bạn đều tuyệt vời, thật đấy. Thứ hai, có một chút tái cơ cấu chiến lược về tiến độ giai đoạn 2. Không có gì to tát. Thứ ba, mình đã nói các bạn tuyệt vời chưa nhỉ?",
+          "score": 8,
+          "explain_vi": "Đây chính là \"bánh mì kẹp tin xấu\" mà Jimin vừa xin bạn đừng làm, thêm cả cụm từ né tránh \"tái cơ cấu chiến lược\".",
+          "react": "That was the sandwich. I could taste the bread.",
+          "react_vi": "Đó chính là cái bánh mì kẹp. Mình còn nếm được vị bánh mì.",
+          "better": "We're pausing Lotus phase 2 for a quarter. It was my decision, and it's not a reflection on your work.",
+          "better_vi": "Bọn mình tạm dừng Lotus giai đoạn 2 trong một quý. Đó là quyết định của mình, và nó không phản ánh công việc của các bạn.",
+          "next": "feel"
+        },
+        {
+          "text": "Good news! You've all won a surprise holiday from phase 2. Indefinitely.",
+          "text_vi": "Tin vui đây! Các bạn vừa trúng một kỳ nghỉ bất ngờ khỏi giai đoạn 2. Vô thời hạn.",
+          "score": 2,
+          "explain_vi": "Biến tin xấu thành trò đùa khiến người nghe hoảng hơn. Linh đang lo không biết mình còn được trả lương không.",
+          "react": "A surprise holiday? Linh just checked if she's still on payroll.",
+          "react_vi": "Kỳ nghỉ bất ngờ á? Linh vừa kiểm tra xem mình còn trong bảng lương không kìa.",
+          "better": "We're pausing Lotus phase 2 for a quarter, because the client's POS upgrade slipped.",
+          "better_vi": "Bọn mình tạm dừng Lotus giai đoạn 2 trong một quý, vì việc nâng cấp hệ thống POS của khách bị trễ.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "feel",
+      "npcLine": "Silence. Then Jimin: \"Three days on that checkout. Pixel-perfect. And now it goes in a drawer.\" He tries to smile. It doesn't work. Linh looks at the table.",
+      "npcLine_vi": "Im lặng. Rồi Jimin nói: \"Ba ngày cho trang thanh toán đó. Chuẩn từng điểm ảnh. Giờ thì cất vào ngăn kéo.\" Anh ấy cố mỉm cười. Không được. Linh nhìn xuống mặt bàn.",
+      "choices": [
+        {
+          "text": "That's a real loss, and it's fine to be annoyed. But the work isn't wasted: it's reviewed and saved for the restart. I'd be frustrated too.",
+          "text_vi": "Đó là một mất mát thật, và bực mình cũng là bình thường. Nhưng công sức không phí đâu: nó đã được duyệt và lưu lại cho lúc khởi động lại. Là mình thì mình cũng bực.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thừa nhận cảm xúc trước, rồi mới đưa sự thật an ủi. Không phủ nhận nỗi thất vọng.",
+          "next": "plan"
+        },
+        {
+          "text": "I know. I won't pretend that's nothing. Can I hear what worries you most, before I talk about what happens next?",
+          "text_vi": "Mình biết. Mình sẽ không giả vờ như đó là chuyện nhỏ. Trước khi nói chuyện tiếp theo, mình nghe các bạn lo nhất điều gì được không?",
+          "score": 22,
+          "explain_vi": "Lắng nghe trước khi giải thích. Cho team không gian để nói.",
+          "next": "worry"
+        },
+        {
+          "text": "Look on the bright side, at least it's only three days! Some teams lose months of work, so honestly, this is a pretty good outcome for everyone here.",
+          "text_vi": "Nhìn mặt tích cực đi, ít ra cũng chỉ ba ngày thôi! Có team mất cả mấy tháng công sức, nên nói thật, đây là kết quả khá tốt cho mọi người rồi.",
+          "score": 8,
+          "explain_vi": "So sánh với nỗi đau lớn hơn không làm ai bớt buồn. Nó chỉ cho thấy bạn không thật sự lắng nghe.",
+          "react": "Only three days. Sure. I'll tell my pixels.",
+          "react_vi": "Chỉ ba ngày thôi. Ừ. Để mình báo lại với mấy điểm ảnh của mình.",
+          "better": "That's a real loss, and it's fine to be annoyed. The work is saved, ready for the restart.",
+          "better_vi": "Đó là một mất mát thật, và bực mình cũng là bình thường. Công sức đã được lưu lại, sẵn sàng cho lúc khởi động lại.",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "worry",
+      "npcLine": "Jimin: \"Being in limbo. Sitting around for three months, waiting for a POS that might never come.\" Tomás nods. \"Same. I've only just come back from my break. I don't want to drift.\"",
+      "npcLine_vi": "Jimin: \"Bị treo lơ lửng. Ngồi không ba tháng, chờ một hệ thống POS có khi chẳng bao giờ tới.\" Tomás gật đầu. \"Mình cũng vậy. Mình vừa nghỉ xong quay lại. Mình không muốn trôi dạt.\"",
+      "guide_vi": "In limbo = ở trạng thái lơ lửng, chưa rõ ràng. Khi tạm dừng dự án, nỗi sợ lớn nhất thường là không biết mình sẽ làm gì tiếp.",
+      "choices": [
+        {
+          "text": "No limbo. From Monday, Jimin and Tomás move to Nova, where Priya needs a milestone. Linh joins the design system. Nobody waits.",
+          "text_vi": "Không treo lơ lửng gì cả. Từ thứ Hai, Jimin và Tomás chuyển sang Nova, nơi chị Priya đang cần một mốc bàn giao. Linh tham gia hệ thống thiết kế. Không ai phải chờ.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả lời đúng nỗi lo bằng kế hoạch cụ thể: ai, đi đâu, từ khi nào.",
+          "next": "own"
+        },
+        {
+          "text": "Fair. You'll each have a new assignment by Friday, chosen with you, not for you. I'll set up one-on-ones tomorrow to talk it through.",
+          "text_vi": "Hợp lý. Trước thứ Sáu mỗi người sẽ có việc mới, chọn cùng với các bạn chứ không phải chọn thay. Mai mình sẽ hẹn nói chuyện riêng với từng người.",
+          "score": 22,
+          "explain_vi": "Cho team quyền tham gia quyết định về công việc tiếp theo. Rất tôn trọng.",
+          "next": "own"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "Jimin: \"So what happens to us? Do we just... wait?\"",
+      "npcLine_vi": "Jimin: \"Vậy bọn mình thì sao? Cứ thế... ngồi chờ à?\"",
+      "guide_vi": "Redeploy = điều chuyển người sang dự án hoặc vị trí khác.",
+      "choices": [
+        {
+          "text": "No waiting. We'll redeploy you from Monday: Jimin and Tomás to Nova, Linh to the design system. If anyone prefers something else, tell me today.",
+          "text_vi": "Không chờ gì cả. Từ thứ Hai mình sẽ điều chuyển các bạn: Jimin và Tomás sang Nova, Linh sang hệ thống thiết kế. Ai muốn làm việc khác thì cứ nói với mình trong hôm nay.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Kế hoạch điều chuyển rõ ràng, kèm cơ hội để mỗi người lên tiếng.",
+          "next": "own"
+        },
+        {
+          "text": "Nobody will be left in limbo. I'll meet each of you tomorrow to agree your next project, and phase 2 gets a restart review in April.",
+          "text_vi": "Không ai bị bỏ lơ lửng cả. Mai mình sẽ gặp từng người để thống nhất dự án tiếp theo, và tháng Tư sẽ có buổi xem xét khởi động lại giai đoạn 2.",
+          "score": 22,
+          "explain_vi": "Hứa hẹn cụ thể về thời gian và quy trình.",
+          "next": "own"
+        },
+        {
+          "text": "Take it easy for a while! Learn something new, read some articles, and we'll figure out the next project when the dust settles. No rush at all, really.",
+          "text_vi": "Cứ thong thả một thời gian đi! Học cái gì mới, đọc vài bài viết, rồi khi mọi chuyện lắng xuống mình sẽ tính dự án tiếp theo. Không vội gì cả.",
+          "score": 8,
+          "explain_vi": "\"Không vội\" nghe dễ chịu, nhưng với người đang lo bị bỏ rơi thì nó nghĩa là \"không có kế hoạch\".",
+          "react": "No rush is nice. No plan is scary. Which one is this?",
+          "react_vi": "Không vội thì dễ chịu. Không có kế hoạch thì đáng sợ. Đây là cái nào vậy?",
+          "better": "No waiting. We'll redeploy you from Monday: Jimin and Tomás to Nova, Linh to the design system.",
+          "better_vi": "Không chờ gì cả. Từ thứ Hai mình sẽ điều chuyển các bạn: Jimin và Tomás sang Nova, Linh sang hệ thống thiết kế.",
+          "next": "own"
+        }
+      ]
+    },
+    {
+      "id": "own",
+      "npcLine": "Linh speaks for the first time. \"Was this Bank's idea? It sounds like a Bank idea.\" Jimin watches you carefully.",
+      "npcLine_vi": "Linh lần đầu lên tiếng. \"Đây là ý của anh Bank à? Nghe giống ý của anh Bank lắm.\" Jimin nhìn bạn chăm chú.",
+      "guide_vi": "Own the decision = nhận trách nhiệm về quyết định, kể cả khi nó không được lòng mọi người.",
+      "choices": [
+        {
+          "text": "No, it was mine. Bank backed it, but I own the decision. If it turns out to be wrong, that's on me, not on you.",
+          "text_vi": "Không, là ý của mình. Anh Bank ủng hộ, nhưng mình chịu trách nhiệm về quyết định này. Nếu nó sai, đó là lỗi của mình, không phải của các bạn.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận trọn quyết định, không đẩy lên cấp trên. Team tin người dám đứng ra.",
+          "next": "end"
+        },
+        {
+          "text": "We decided together, but the recommendation was mine, and I'll stand behind it. Ask me anything, any time this week.",
+          "text_vi": "Bọn mình quyết định cùng nhau, nhưng đề xuất là của mình, và mình sẽ đứng sau nó. Cả tuần này các bạn cứ hỏi mình bất cứ điều gì, lúc nào cũng được.",
+          "score": 22,
+          "explain_vi": "Thành thật về quá trình và vẫn nhận trách nhiệm. Mở cửa cho câu hỏi.",
+          "next": "end"
+        },
+        {
+          "text": "Honestly, it came from above. I'm just the messenger. If it were up to me, I'd probably have kept going a bit longer, to be fair.",
+          "text_vi": "Nói thật thì lệnh từ trên xuống. Mình chỉ là người đưa tin. Nếu tùy mình thì công bằng mà nói, chắc mình đã làm tiếp thêm một thời gian.",
+          "score": 8,
+          "explain_vi": "Vừa không đúng sự thật, vừa khiến quyết định trở nên \"không ai chịu trách nhiệm\". Team còn hoang mang hơn.",
+          "react": "'From above.' So nobody owns it. Honestly, that feels worse.",
+          "react_vi": "'Từ trên xuống.' Vậy là không ai chịu trách nhiệm. Nói thật, nghe còn tệ hơn.",
+          "better": "No, it was mine. Bank backed it, but I own the decision.",
+          "better_vi": "Không, là ý của mình. Anh Bank ủng hộ, nhưng mình chịu trách nhiệm về quyết định này.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Jimin folds his printed designs carefully and hands them to you. \"Keep these safe. When we restart, I'm doing the checkout. Not someone else.\" Linh: \"Thanks for telling us yourself. And first.\" Tomás, on his way out: \"Nova has better bugs anyway.\" From the corridor, V: \"Did someone say bugs?\"",
+      "npcLine_vi": "Jimin cẩn thận gấp bản in thiết kế và đưa cho bạn. \"Giữ cẩn thận nhé. Khi khởi động lại, mình sẽ làm trang thanh toán. Không phải ai khác.\" Linh: \"Cảm ơn vì đã tự mình nói với bọn mình. Và nói trước tiên.\" Tomás vừa đi ra vừa nói: \"Đằng nào bug bên Nova cũng xịn hơn.\" Từ ngoài hành lang, V vọng vào: \"Ai vừa nói bug đấy?\"",
+      "end": true
+    }
+  ]
+}

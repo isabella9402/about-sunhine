@@ -1,0 +1,97 @@
+{
+  "id": "s10-d50-old-laptop",
+  "stage": 10,
+  "day": 50,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Suga retires your first laptop",
+  "title_vi": "Suga cho chiếc laptop đầu tiên của bạn nghỉ hưu",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "vocab": [
+    "end-of-life",
+    "decommission"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Suga is at the helpdesk. Awake. Fully awake. It's unsettling. \"Year-end IT audit. One laptop on the list is marked 'end-of-life'. Your first one. The clock still says 2009. I need your sign-off to decommission it.\"",
+      "npcLine_vi": "Suga ngồi ở quầy IT. Đang thức. Thức hoàn toàn. Thật đáng lo. \"Kiểm kê thiết bị IT cuối năm. Có một chiếc laptop trong danh sách bị đánh dấu 'hết vòng đời'. Chiếc đầu tiên của em. Đồng hồ vẫn chỉ năm 2009. Anh cần em ký duyệt để cho nó ngừng hoạt động.\"",
+      "guide_vi": "End-of-life = hết vòng đời (thiết bị hoặc phần mềm không còn được hỗ trợ). Decommission = cho ngừng hoạt động, rút khỏi sử dụng một cách chính thức.",
+      "choices": [
+        {
+          "text": "Signed. Thanks, Suga. Please wipe it properly first. Duc's photos might still be on there somewhere.",
+          "text_vi": "Em ký rồi. Cảm ơn anh Suga. Anh xóa sạch dữ liệu trước nhé. Biết đâu ảnh của Duc vẫn còn ở đâu đó trong máy.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ký nhanh, và nhớ tới bảo mật dữ liệu. Đúng bài học từ ngày đầu tiên với Jin.",
+          "next": "memory"
+        },
+        {
+          "text": "Of course. Can I see it one last time before you decommission it? For nostalgia.",
+          "text_vi": "Tất nhiên rồi. Em được nhìn nó lần cuối trước khi anh cho nó nghỉ hưu không? Vì hoài niệm thôi.",
+          "score": 22,
+          "explain_vi": "Một chút hoài niệm dễ thương với chiếc máy của ngày đầu.",
+          "next": "memory"
+        },
+        {
+          "text": "Can't we just give it to Hana? It still works, mostly, and she could use it for spreadsheets. It seems wasteful to throw away a working laptop.",
+          "text_vi": "Hay mình đưa nó cho Hana đi anh? Nó vẫn chạy được, phần lớn là vậy, em ấy dùng làm bảng tính cũng được. Vứt một cái laptop còn chạy thì phí quá.",
+          "score": 8,
+          "explain_vi": "Thiết bị hết vòng đời không còn được cập nhật bảo mật. Và nó vẫn nghĩ đang là năm 2009.",
+          "react": "It thinks it's 2009. Hana would miss every meeting by seventeen years.",
+          "react_vi": "Nó tưởng đang là năm 2009. Hana sẽ trễ mọi cuộc họp mười bảy năm.",
+          "better": "Signed. Thanks, Suga. Please wipe it properly first.",
+          "better_vi": "Em ký rồi. Cảm ơn anh Suga. Anh xóa sạch dữ liệu trước nhé.",
+          "next": "memory"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "npcLine": "Suga holds it for a moment. \"Seventeen years out of date. Two owners. One intern who didn't panic. Well. Who panicked politely.\" He puts it down gently. \"Also. You're the only person who ever sent me a screenshot instead of 'it doesn't work'. I remember that.\"",
+      "npcLine_vi": "Suga cầm nó một lúc. \"Lạc hậu mười bảy năm. Hai đời chủ. Một thực tập sinh không hoảng loạn. À. Hoảng loạn một cách lịch sự.\" Anh ấy nhẹ nhàng đặt nó xuống. \"Còn nữa. Em là người duy nhất từng gửi anh ảnh chụp màn hình thay vì câu 'nó không chạy'. Anh nhớ chuyện đó.\"",
+      "choices": [
+        {
+          "text": "And you're the only person who ever fixed a VPN with his eyes closed. Thank you for everything, Suga. Really.",
+          "text_vi": "Còn anh là người duy nhất từng sửa VPN mà mắt vẫn nhắm. Cảm ơn anh vì tất cả, anh Suga. Thật đấy.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đáp lại bằng một kỷ niệm chung và lời cảm ơn chân thành. Suga sẽ giả vờ không xúc động.",
+          "next": "end"
+        },
+        {
+          "text": "That screenshot was the best habit I picked up on day one. I still tell every new person: always send the screenshot.",
+          "text_vi": "Gửi ảnh chụp màn hình là thói quen tốt nhất em học được từ ngày đầu. Tới giờ em vẫn dặn mọi người mới: luôn gửi ảnh chụp màn hình.",
+          "score": 22,
+          "explain_vi": "Biến kỷ niệm thành bài học truyền lại cho người sau.",
+          "next": "end"
+        },
+        {
+          "text": "Haha, I don't remember that at all. Day one was a blur, to be honest. I've been through so many laptops and tickets since then, you know.",
+          "text_vi": "Haha, em chẳng nhớ gì cả. Nói thật ngày đầu mờ mịt lắm. Từ đó tới giờ em đã qua bao nhiêu laptop với ticket rồi, anh biết mà.",
+          "score": 8,
+          "explain_vi": "Suga vừa nói một câu hiếm hoi đầy tình cảm. Câu trả lời này làm nó rơi xuống đất.",
+          "react": "...You don't remember. Okay. I'll remember for both of us. Zzz.",
+          "react_vi": "...Em không nhớ. Được thôi. Anh sẽ nhớ giùm cả hai. Khò khò.",
+          "better": "And you're the only person who ever fixed a VPN with his eyes closed. Thank you, Suga.",
+          "better_vi": "Còn anh là người duy nhất từng sửa VPN mà mắt vẫn nhắm. Cảm ơn anh, anh Suga.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Suga presses the power button. The old laptop shows its last screen: \"Welcome back, Duc.\" Then black. \"Decommissioned.\" He yawns, for the first time today. \"Okay. I stayed awake for your whole last day of the year. Three alarms. Don't tell anyone.\" He puts his head on the desk. \"Wake me for the party.\"",
+      "npcLine_vi": "Suga nhấn nút nguồn. Chiếc laptop cũ hiện màn hình cuối cùng: \"Chào mừng trở lại, Duc.\" Rồi tắt đen. \"Đã cho ngừng hoạt động.\" Anh ấy ngáp, lần đầu tiên trong ngày. \"Được rồi. Anh đã thức suốt cả ngày cuối năm của em. Ba cái báo thức. Đừng nói với ai.\" Anh ấy gục đầu xuống bàn. \"Tới tiệc thì gọi anh dậy.\"",
+      "end": true
+    }
+  ]
+}

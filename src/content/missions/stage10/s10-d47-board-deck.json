@@ -1,0 +1,179 @@
+{
+  "id": "s10-d47-board-deck",
+  "stage": 10,
+  "day": 47,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Cut the board deck to ten slides",
+  "title_vi": "Rút bộ trình chiếu cho hội đồng quản trị còn mười trang",
+  "npc": "bank",
+  "location": "ceo_office",
+  "vocab": [
+    "board-of-directors",
+    "executive-summary",
+    "appendix"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Bank's screen shows a slide counter: 41. \"Board deck. The board of directors meets at two. I have forty-one slides. Copter says the limit is ten.\" Copter, from the doorway: \"The board's own rules say ten, P'Bank. Page two, paragraph four.\" Bank: \"Copter is never wrong. It is very tiring. Which slides go?\"",
+      "npcLine_vi": "Màn hình của Bank hiện bộ đếm trang: 41. \"Bộ trình chiếu cho hội đồng. Hội đồng quản trị (board of directors) họp lúc hai giờ. Anh có bốn mươi mốt trang. Copter nói giới hạn là mười.\" Copter, đứng ở cửa: \"Quy chế của chính hội đồng ghi là mười, P'Bank. Trang hai, đoạn bốn.\" Bank: \"Copter không bao giờ sai. Mệt lắm. Bỏ trang nào?\"",
+      "guide_vi": "Board of directors = hội đồng quản trị. Executive summary = phần tóm tắt dành cho lãnh đạo, ở đầu tài liệu. Appendix = phụ lục: nơi để chi tiết, cho ai muốn đọc thêm.",
+      "choices": [
+        {
+          "text": "Slide one becomes an executive summary: where we are, the one big risk, and what we need from the board. Anything that doesn't support it moves to the appendix.",
+          "text_vi": "Trang một sẽ là phần tóm tắt cho lãnh đạo (executive summary): mình đang ở đâu, rủi ro lớn nhất, và mình cần gì từ hội đồng. Trang nào không hỗ trợ nó thì chuyển xuống phụ lục (appendix).",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Một nguyên tắc rõ để cắt trang: mọi trang phải phục vụ thông điệp chính. Chi tiết không mất đi, chỉ xuống phụ lục.",
+          "next": "summary"
+        },
+        {
+          "text": "What do you want the board to decide, or remember? Every slide that doesn't serve that goes to the back.",
+          "text_vi": "Anh muốn hội đồng quyết định điều gì, hay nhớ điều gì? Trang nào không phục vụ điều đó thì chuyển ra sau.",
+          "score": 22,
+          "explain_vi": "Câu hỏi đúng để bắt đầu. Bank sẽ phải nghĩ, và đó là điều tốt.",
+          "next": "summary"
+        },
+        {
+          "text": "Let's keep all forty-one and just make the font smaller. Then it fits on ten slides, technically, and the board gets all the information they could possibly want.",
+          "text_vi": "Mình giữ cả bốn mươi mốt trang và chỉ cần thu nhỏ chữ lại. Vậy là về mặt kỹ thuật vừa mười trang, và hội đồng có đủ mọi thông tin họ có thể muốn.",
+          "score": 8,
+          "explain_vi": "Chữ cỡ tám trên màn hình video là cách chắc chắn để không ai đọc được gì. Và Copter sẽ đo cỡ chữ.",
+          "better": "Slide one becomes an executive summary. Anything that doesn't support it moves to the appendix.",
+          "better_vi": "Trang một là phần tóm tắt cho lãnh đạo. Trang nào không hỗ trợ nó thì chuyển xuống phụ lục.",
+          "react": "Smaller font. Copter has taken out a ruler. He is measuring the letters.",
+          "react_vi": "Chữ nhỏ hơn. Copter đã lấy thước ra. Cậu ấy đang đo từng chữ.",
+          "next": "summary"
+        },
+        {
+          "text": "Let's add one more: the team photo from the Vung Tau trip. Investors love a human touch.",
+          "text_vi": "Thêm một trang nữa đi anh: ảnh cả team trong chuyến đi Vũng Tàu. Nhà đầu tư thích chút tình người.",
+          "score": 2,
+          "explain_vi": "Bộ trình chiếu đang thừa ba mươi mốt trang, và bạn đề nghị thêm một trang ảnh đi biển.",
+          "better": "Slide one becomes an executive summary, and the details move to the appendix.",
+          "better_vi": "Trang một là phần tóm tắt cho lãnh đạo, và chi tiết chuyển xuống phụ lục.",
+          "react": "The Vung Tau photo. Where I am wearing the hat. That photo does not leave this company.",
+          "react_vi": "Ảnh Vũng Tàu. Cái ảnh anh đội chiếc mũ đó. Ảnh đó không được rời khỏi công ty này.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "npcLine": "Bank leans back. \"Executive summary. Say it. Out loud. Three lines. Now.\" Copter's pen is already moving.",
+      "npcLine_vi": "Bank ngả người ra sau. \"Phần tóm tắt cho lãnh đạo. Nói đi. Nói to. Ba dòng. Ngay bây giờ.\" Bút của Copter đã bắt đầu chạy.",
+      "guide_vi": "Ba dòng tóm tắt tốt: trạng thái kèm con số, rủi ro lớn nhất, và điều bạn cần hội đồng quyết định.",
+      "choices": [
+        {
+          "text": "One: on-time delivery is up from fifty-five to seventy percent in two months. Two: our biggest risk is Nova's integration. Three: we need the board to approve one extra DevOps hire for Nova.",
+          "text_vi": "Một: tỉ lệ giao đúng hạn tăng từ năm mươi lăm lên bảy mươi phần trăm trong hai tháng. Hai: rủi ro lớn nhất của mình là phần tích hợp của Nova. Ba: mình cần hội đồng duyệt tuyển thêm một kỹ sư DevOps cho Nova.",
+          "score": 25,
+          "explain_vi": "Ba dòng, mỗi dòng một ý: con số, rủi ro, yêu cầu. Bank đếm trên ngón tay. Đủ ba.",
+          "next": "board"
+        },
+        {
+          "text": "Delivery is improving, with numbers to prove it. Nova is the risk we're watching. And we have one decision for the board.",
+          "text_vi": "Việc triển khai đang tốt lên, có số liệu chứng minh. Nova là rủi ro mình đang theo dõi. Và mình có một quyết định cần hội đồng đưa ra.",
+          "score": 22,
+          "explain_vi": "Đúng cấu trúc nhưng thiếu con số cụ thể. Hội đồng sẽ hỏi \"bao nhiêu?\".",
+          "next": "board"
+        },
+        {
+          "text": "Well, it's been an exciting quarter, with lots of learning, some challenges, a few wins, a new PMO, and many opportunities ahead for the whole Sunshine family.",
+          "text_vi": "Ừm, đây là một quý thú vị, có nhiều bài học, vài thử thách, vài thắng lợi, một PMO mới, và nhiều cơ hội phía trước cho cả gia đình Sunshine.",
+          "score": 8,
+          "explain_vi": "Không có con số, không có rủi ro, không có yêu cầu nào. Hội đồng sẽ nghe ba dòng này và không nhớ gì.",
+          "better": "On-time delivery is up from fifty-five to seventy percent. Our biggest risk is Nova. We need one extra DevOps hire.",
+          "better_vi": "Giao đúng hạn tăng từ năm mươi lăm lên bảy mươi phần trăm. Rủi ro lớn nhất là Nova. Mình cần tuyển thêm một kỹ sư DevOps.",
+          "react": "'The Sunshine family.' Mr. Albrecht does not have a family. He has a spreadsheet.",
+          "react_vi": "'Gia đình Sunshine.' Ông Albrecht không có gia đình. Ông ấy có một bảng tính.",
+          "next": "board"
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "npcLine": "Bank nods. \"Good. Mr. Albrecht joins by video from Frankfurt. He reads the appendix. All of it. He once found a typo on page sixty-three of another company's deck, and they lost the round.\" A pause. \"What will he ask?\"",
+      "npcLine_vi": "Bank gật đầu. \"Tốt. Ông Albrecht sẽ họp qua video từ Frankfurt. Ông ấy đọc phụ lục. Đọc hết. Có lần ông ấy tìm ra một lỗi chính tả ở trang sáu mươi ba trong bộ trình chiếu của công ty khác, và họ mất vòng gọi vốn đó.\" Ngừng một chút. \"Ông ấy sẽ hỏi gì?\"",
+      "guide_vi": "Chuẩn bị trước những câu hỏi khó nhất, mỗi câu một câu trả lời một dòng. Đừng cho rằng bộ trình chiếu rõ ràng thì sẽ không ai hỏi.",
+      "choices": [
+        {
+          "text": "Three things: Nova's margin, why two projects were amber last quarter, and rising cloud costs. Let's prepare a one-line answer for each.",
+          "text_vi": "Ba chuyện: biên lợi nhuận của Nova, vì sao quý trước có hai dự án ở mức vàng, và chi phí điện toán đám mây (cloud) đang tăng. Mình chuẩn bị mỗi câu một câu trả lời một dòng nhé.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Dự đoán đúng các câu hỏi khó và có kế hoạch chuẩn bị. Bank lấy ra ba tờ giấy nhớ.",
+          "next": "twist"
+        },
+        {
+          "text": "Probably the money questions first. Could Copter pull last quarter's board minutes? His old questions will tell us his new ones.",
+          "text_vi": "Chắc là câu hỏi về tiền trước. Anh Copter lấy giúp biên bản họp hội đồng quý trước được không? Câu hỏi cũ của ông ấy sẽ cho mình biết câu hỏi mới.",
+          "score": 22,
+          "explain_vi": "Thông minh: dùng biên bản cũ để đoán câu hỏi mới. Copter đã mở tủ hồ sơ.",
+          "next": "twist"
+        },
+        {
+          "text": "He won't need to ask much. The deck is very clear, and if the slides are good enough, the questions answer themselves.",
+          "text_vi": "Ông ấy sẽ không cần hỏi nhiều đâu. Bộ trình chiếu rất rõ ràng, và nếu phần trình bày đủ tốt thì câu hỏi sẽ tự có lời đáp.",
+          "score": 8,
+          "explain_vi": "Nhà đầu tư luôn hỏi. Bộ trình chiếu rõ ràng chỉ khiến họ hỏi những câu khó hơn.",
+          "better": "Nova's margin, the amber projects, and cloud costs. Let's prepare a one-line answer for each.",
+          "better_vi": "Biên lợi nhuận của Nova, các dự án vàng, và chi phí điện toán đám mây (cloud). Mình chuẩn bị mỗi câu một câu trả lời một dòng.",
+          "react": "He asked forty questions last time. About a deck he called 'clear'.",
+          "react_vi": "Lần trước ông ấy hỏi bốn mươi câu. Về một bộ trình chiếu mà ông ấy gọi là 'rõ ràng'.",
+          "next": "twist"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "npcLine": "Copter steps in, holding a printout. \"P'Bank, sorry. The Nova gross margin on slide six is from the old contract. Finance says the new number won't be final until Friday.\" Bank looks at the clock, then at you. \"Two hours. Do we remove the slide?\"",
+      "npcLine_vi": "Copter bước vào, tay cầm bản in. \"P'Bank, xin lỗi. Biên lợi nhuận gộp của Nova ở trang sáu là theo hợp đồng cũ. Phòng Tài chính nói con số mới phải tới thứ Sáu mới chốt.\" Bank nhìn đồng hồ, rồi nhìn bạn. \"Còn hai tiếng. Mình bỏ trang đó đi à?\"",
+      "guide_vi": "Con số chưa chắc chắn: đừng giấu, đừng bịa. Đưa ra khoảng ước tính, ghi rõ khi nào có số cuối cùng.",
+      "choices": [
+        {
+          "text": "Keep it, but label it 'estimate, final by Friday', with a range. If he asks, we tell him exactly that, and when he'll get the real number.",
+          "text_vi": "Giữ lại, nhưng ghi rõ 'ước tính, chốt vào thứ Sáu', kèm một khoảng. Nếu ông ấy hỏi, mình nói đúng như vậy, và khi nào ông ấy có con số thật.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Minh bạch về độ chắc chắn và có cam kết thời gian. Đó là cách nói \"tôi chưa biết\" một cách chuyên nghiệp.",
+          "next": "end"
+        },
+        {
+          "text": "Could Finance give us a range by one o'clock? A range with a date is better than an old number or an empty slide.",
+          "text_vi": "Phòng Tài chính cho mình một khoảng ước tính trước một giờ được không? Một khoảng có ngày chốt tốt hơn một con số cũ hay một trang trống.",
+          "score": 22,
+          "explain_vi": "Chủ động xin dữ liệu tốt hơn. Đúng hướng.",
+          "next": "end"
+        },
+        {
+          "text": "Just remove it. He probably won't notice that one slide is missing, and if he asks about the margin, we can say it's still being calculated.",
+          "text_vi": "Bỏ đi anh. Chắc ông ấy không để ý thiếu một trang đâu, mà nếu ông ấy hỏi về biên lợi nhuận, mình nói là vẫn đang tính.",
+          "score": 8,
+          "explain_vi": "Một người đọc tới trang sáu mươi ba sẽ để ý trang sáu biến mất. Và sự im lặng trông giống che giấu hơn là \"đang tính\".",
+          "better": "Keep it, but label it 'estimate, final by Friday', with a range.",
+          "better_vi": "Giữ lại, nhưng ghi rõ 'ước tính, chốt vào thứ Sáu', kèm một khoảng.",
+          "react": "He reads page sixty-three. He will notice page six. Copter, tell them.",
+          "react_vi": "Ông ấy đọc tới trang sáu mươi ba. Ông ấy sẽ để ý trang sáu. Copter, nói với họ đi.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Bank counts the slides with his pen. \"Ten. One has a range.\" He frowns. \"I dislike ranges. But I dislike surprises more.\" Copter prints two copies: one for Bank's desk, one for Bank's other desk. Bank pushes his gold stapler towards you. \"Staple it. You've earned the stapler. Temporarily.\"",
+      "npcLine_vi": "Bank đếm số trang bằng đầu bút. \"Mười. Một trang có khoảng ước tính.\" Anh ấy nhíu mày. \"Anh không thích khoảng ước tính. Nhưng anh còn ghét bất ngờ hơn.\" Copter in hai bản: một cho bàn của Bank, một cho cái bàn kia của Bank. Bank đẩy cái dập ghim mạ vàng về phía bạn. \"Dập ghim đi. Em xứng đáng với cái dập ghim. Tạm thời thôi.\"",
+      "end": true
+    }
+  ]
+}

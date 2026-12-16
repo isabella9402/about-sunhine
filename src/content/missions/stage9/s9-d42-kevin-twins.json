@@ -1,0 +1,99 @@
+{
+  "id": "s9-d42-kevin-twins",
+  "stage": 9,
+  "day": 42,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Meet Kevin's twin cousins in the build",
+  "title_vi": "Gặp cặp sinh đôi họ hàng của Kevin trong bản build",
+  "npc": "v",
+  "location": "open_space",
+  "vocab": [
+    "circular-dependency",
+    "chicken-and-egg",
+    "deadlock"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "bug report! 🐛🐛 meet Kevin's cousins, the twins: Kevina and Kevino. The design system package needs a Lotus config file to build. The Lotus app needs the design system to build. So neither builds. They're just standing in a doorway saying \"after you\". Forever.",
+      "npcLine_vi": "báo bug! 🐛🐛 xin giới thiệu họ hàng của Kevin, cặp sinh đôi: Kevina và Kevino. Gói hệ thống thiết kế cần một file cấu hình của Lotus mới đóng gói (build) được. App Lotus lại cần hệ thống thiết kế mới đóng gói được. Thế là chẳng cái nào chạy. Hai đứa cứ đứng ở cửa nói \"mời bạn đi trước\". Mãi mãi.",
+      "guide_vi": "Circular dependency = phụ thuộc vòng: A cần B, B lại cần A. Chicken-and-egg = con gà và quả trứng: không biết cái nào phải có trước. Cách sửa thường là cắt bỏ một mũi tên.",
+      "choices": [
+        {
+          "text": "Ha, perfect names. That's a circular dependency, a chicken-and-egg problem. The fix is usually to cut one arrow. Can the design system stop needing anything from Lotus?",
+          "text_vi": "Ha, đặt tên chuẩn ghê. Đó là phụ thuộc vòng (circular dependency), kiểu con gà và quả trứng (chicken-and-egg). Cách sửa thường là cắt một mũi tên. Hệ thống thiết kế có thể thôi cần bất cứ thứ gì từ Lotus không?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Gọi đúng tên vấn đề bằng hai thuật ngữ, và chỉ ra hướng sửa: thư viện dùng chung không được phụ thuộc vào dự án.",
+          "next": "cause"
+        },
+        {
+          "text": "Great find, V. Who added the Lotus config to the design system, and why? If we know what it's for, we can move it somewhere both can read.",
+          "text_vi": "Phát hiện hay lắm V. Ai đã thêm cấu hình Lotus vào hệ thống thiết kế, và để làm gì? Biết nó dùng vào việc gì thì mình có thể chuyển nó tới chỗ cả hai cùng đọc được.",
+          "score": 22,
+          "explain_vi": "Tìm nguyên nhân gốc trước khi sửa. Rất bài bản.",
+          "next": "cause"
+        },
+        {
+          "text": "Can't we just build them both at the same time? If they start together, maybe they'll meet halfway and sort it out between themselves.",
+          "text_vi": "Mình đóng gói cả hai cùng lúc không được à? Bắt đầu cùng nhau thì biết đâu chúng gặp nhau giữa đường rồi tự giải quyết với nhau.",
+          "score": 8,
+          "explain_vi": "Phụ thuộc vòng không tự hết khi chạy song song. Phải cắt một chiều phụ thuộc.",
+          "react": "build them at the same time? i tried. they both waited politely. for 40 minutes 🙃",
+          "react_vi": "đóng gói cùng lúc á? mình thử rồi. cả hai lịch sự chờ nhau. suốt 40 phút 🙃",
+          "better": "That's a circular dependency. The fix is to cut one arrow: the design system shouldn't need Lotus.",
+          "better_vi": "Đó là phụ thuộc vòng. Cách sửa là cắt một mũi tên: hệ thống thiết kế không nên cần Lotus.",
+          "next": "cause"
+        }
+      ]
+    },
+    {
+      "id": "cause",
+      "npcLine": "found it 🔍 Jimin added one Lotus colour file to the design system last week, \"just temporarily\". Now the twins are in a deadlock, and so is Jimin, because Linh found out at the same time I did. He's typing. He's been typing for six minutes.",
+      "npcLine_vi": "tìm ra rồi 🔍 tuần trước Jimin thêm một file màu của Lotus vào hệ thống thiết kế, \"chỉ tạm thời thôi\". Giờ cặp sinh đôi bị bế tắc (deadlock), và Jimin cũng vậy, vì Linh phát hiện ra cùng lúc với mình. Cậu ấy đang gõ. Cậu ấy đã gõ được sáu phút rồi.",
+      "guide_vi": "Deadlock = bế tắc: hai bên chờ nhau, không bên nào chạy được. Khi nguyên nhân do một đồng nghiệp gây ra, tập trung vào cách sửa và cách phòng ngừa, không phải vào việc đổ lỗi.",
+      "choices": [
+        {
+          "text": "No blame, it was a reasonable shortcut. Let's move the colour into the design system as a theme, so it never points back at Lotus. Jimin, could you pair with Linh on it today?",
+          "text_vi": "Không ai có lỗi cả, đó là một lối tắt hợp lý. Mình chuyển màu đó vào hệ thống thiết kế dưới dạng một giao diện màu (theme), để nó không bao giờ trỏ ngược về Lotus. Jimin, hôm nay bạn làm cùng Linh việc này được không?",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Không đổ lỗi, sửa tận gốc, và ghép hai người đang căng thẳng làm cùng nhau. Rất khéo.",
+          "next": "end"
+        },
+        {
+          "text": "Thanks, V. Let's add a check to the build pipeline that fails if the design system ever imports from a project. Then no human has to remember the rule.",
+          "text_vi": "Cảm ơn V. Mình thêm một bước kiểm tra vào quy trình đóng gói tự động (build pipeline), báo lỗi nếu hệ thống thiết kế lấy bất cứ thứ gì từ một dự án. Vậy là không ai phải nhớ luật nữa.",
+          "score": 22,
+          "explain_vi": "Phòng ngừa bằng tự động hoá: lỗi này không thể lặp lại.",
+          "next": "end"
+        },
+        {
+          "text": "Jimin! Classic Jimin. Let's put his photo on the bug report so everyone knows who to thank 📸",
+          "text_vi": "Jimin! Đúng kiểu Jimin. Dán ảnh cậu ấy lên báo cáo bug để ai cũng biết phải cảm ơn ai 📸",
+          "score": 3,
+          "explain_vi": "Bêu tên đồng nghiệp công khai phá hỏng sự an toàn tâm lý của cả team. 😬",
+          "react": "i'm not putting jimin's photo on it. kevin's family has rules. no humans on the family tree 🐛",
+          "react_vi": "mình không dán ảnh jimin đâu. nhà kevin có luật. không có con người nào trong cây gia phả 🐛",
+          "better": "No blame, it was a reasonable shortcut. Let's move the colour into the design system as a theme.",
+          "better_vi": "Không ai có lỗi cả, đó là một lối tắt hợp lý. Mình chuyển màu đó vào hệ thống thiết kế dưới dạng một giao diện màu.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "twins separated 🎉 the design system builds alone, Lotus builds after it, and Jimin sent Linh a cookie emoji with an apology. I'm adding Kevina and Kevino to the family tree. Kevin now has fourteen cousins. The family reunion will need a bigger room. Copter is booking it.",
+      "npcLine_vi": "đã tách cặp sinh đôi 🎉 hệ thống thiết kế tự đóng gói một mình, Lotus đóng gói sau nó, và Jimin gửi Linh một biểu tượng cảm xúc (emoji) bánh quy kèm lời xin lỗi. Mình sẽ thêm Kevina và Kevino vào cây gia phả. Giờ Kevin có mười bốn người họ hàng. Buổi họp mặt gia đình sẽ cần phòng to hơn. Copter đang đặt phòng.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "s9-d41-governance",
+  "stage": 9,
+  "day": 41,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "email",
+  "subject": "Governance (P'Bank used the word himself)",
+  "title": "Set up the program governance with Copter",
+  "title_vi": "Thiết lập cơ chế quản trị chương trình cùng Copter",
+  "npc": "copter",
+  "location": "ceo_office",
+  "requires": [
+    "s9-d41-program-charter"
+  ],
+  "vocab": [
+    "governance",
+    "cadence",
+    "decision-rights",
+    "raci-matrix"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi,\nP'Bank enjoyed the kickoff. Afterwards he said \"governance\" out loud, to nobody, twice. I've been asked to help you set it up: who sits on the steering committee, how often it meets, and who decides what.\nCurrent requests: Mara wants to meet monthly. Priya wants weekly. P'Bank wants to meet \"when it matters\". I asked him when that is. He said \"I'll know\".\nWhat should I tell them?\nCopter\nPA to the CEO (and, apparently, governance)",
+      "npcLine_vi": "Chào bạn,\nAnh Bank rất hài lòng với buổi khởi động. Sau đó anh ấy nói to chữ \"quản trị\" (governance), với không ai cả, hai lần. Tôi được nhờ giúp bạn thiết lập: ai ngồi trong ban chỉ đạo (steering committee), họp bao lâu một lần, và ai quyết định việc gì.\nYêu cầu hiện tại: Mara muốn họp hằng tháng. Priya muốn hằng tuần. Anh Bank muốn họp \"khi nào quan trọng\". Tôi hỏi đó là khi nào. Anh ấy nói \"anh sẽ biết\".\nTôi nên trả lời họ thế nào?\nCopter\nTrợ lý CEO (và, có vẻ như, cả mảng quản trị)",
+      "guide_vi": "Governance = cơ chế quản trị: ai quyết định gì, qua cuộc họp nào, theo nhịp nào. Cadence = nhịp độ đều đặn của các cuộc họp hoặc báo cáo. Một chương trình tốt thường có hai tầng: họp vận hành dày hơn, họp ban chỉ đạo thưa hơn.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nLet's use two layers: a weekly thirty-minute program sync with the leads and me, and a monthly steering committee with P'Bank, Mara and Priya. Urgent issues go to P'Bank directly.\nDoes that cadence work for him?\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình dùng hai tầng nhé: một buổi đồng bộ chương trình ba mươi phút hằng tuần giữa em và các trưởng nhóm, và một buổi ban chỉ đạo hằng tháng với anh Bank, Mara và Priya. Việc gấp thì báo thẳng anh Bank.\nNhịp họp (cadence) như vậy có hợp với anh ấy không ạ?\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Hai tầng họp rõ ràng, có lối đi riêng cho việc gấp. Mỗi người được đúng nhịp mình cần.",
+          "next": "rights"
+        },
+        {
+          "text": "Hi Copter,\nThanks. Before I propose a cadence: does Priya want weekly updates, or weekly decisions? If it's updates, a short written report every Friday could do the job, and the steering committee can stay monthly.\nBest regards",
+          "text_vi": "Chào anh Copter,\nCảm ơn anh. Trước khi đề xuất nhịp họp: Priya muốn cập nhật hằng tuần, hay quyết định hằng tuần ạ? Nếu là cập nhật, một báo cáo viết ngắn mỗi thứ Sáu là đủ, và ban chỉ đạo vẫn họp hằng tháng.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Hỏi nhu cầu thật đằng sau yêu cầu. Thường thì \"họp hằng tuần\" chỉ là \"muốn được biết tin hằng tuần\".",
+          "next": "priya"
+        },
+        {
+          "text": "Hi Copter,\nLet's keep everyone happy: a weekly steering committee for Priya, a monthly one for Mara, and an ad hoc one for P'Bank whenever he knows. That's three meetings, but at least nobody can say they weren't consulted.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình làm mọi người vui hết nhé: một ban chỉ đạo hằng tuần cho Priya, một ban hằng tháng cho Mara, và một ban đột xuất cho anh Bank, khi nào anh ấy \"biết\". Vậy là ba cuộc họp, nhưng ít ra không ai trách là không được hỏi ý kiến.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Ba ban chỉ đạo cho một chương trình nghĩa là không có ban nào thật sự quyết định. Quản trị là chọn một nhịp chung, không phải chiều lòng từng người.",
+          "react": "Three steering committees. I would need a steering committee just to schedule them.",
+          "react_vi": "Ba ban chỉ đạo. Tôi sẽ cần thêm một ban chỉ đạo chỉ để xếp lịch cho chúng.",
+          "better": "A weekly program sync with the leads, and one monthly steering committee with P'Bank, Mara and Priya.",
+          "better_vi": "Một buổi đồng bộ chương trình hằng tuần với các trưởng nhóm, và một ban chỉ đạo hằng tháng với anh Bank, Mara và Priya.",
+          "next": "rights"
+        }
+      ]
+    },
+    {
+      "id": "priya",
+      "npcLine": "Hi,\nI asked. Priya forwarded my email to her team with the subject \"see, they ask good questions\". Then she replied: \"Updates weekly, decisions monthly is fine, as long as a red item doesn't wait four weeks.\"\nI have saved her reply in a folder called \"Reasonable People\". It's a small folder.\nCopter",
+      "npcLine_vi": "Chào bạn,\nTôi đã hỏi. Priya chuyển tiếp email của tôi cho team của cô ấy với tiêu đề \"thấy chưa, họ hỏi câu rất hay\". Rồi cô ấy trả lời: \"Cập nhật hằng tuần, quyết định hằng tháng là được, miễn là một hạng mục đỏ không phải chờ bốn tuần.\"\nTôi đã lưu câu trả lời vào một thư mục tên là \"Những người hợp lý\". Thư mục đó nhỏ thôi.\nCopter",
+      "choices": [
+        {
+          "text": "Hi Copter,\nPerfect. Then: written updates every Friday, a monthly steering committee, and any red item goes to P'Bank within forty-eight hours, without waiting for the meeting. I'll put it on the governance page.\nBest regards",
+          "text_vi": "Chào anh Copter,\nTuyệt quá. Vậy là: cập nhật bằng văn bản mỗi thứ Sáu, ban chỉ đạo hằng tháng, và hạng mục đỏ nào cũng được báo anh Bank trong vòng bốn mươi tám giờ, không chờ tới cuộc họp. Em sẽ ghi vào trang quản trị.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Biến điều kiện của Priya thành một luật cụ thể có thời hạn. Ai đọc cũng hiểu.",
+          "next": "rights"
+        },
+        {
+          "text": "Hi Copter,\nGreat, so monthly it is. If something turns red in between, we'll probably just mention it at the next steering committee, unless it's really serious, of course.\nBest regards",
+          "text_vi": "Chào anh Copter,\nTuyệt, vậy chốt hằng tháng. Nếu giữa chừng có gì chuyển đỏ, chắc mình cứ nhắc ở buổi ban chỉ đạo sau, trừ khi nó thật sự nghiêm trọng, tất nhiên rồi.\nTrân trọng",
+          "score": 10,
+          "explain_vi": "Priya vừa đặt đúng một điều kiện, và câu trả lời bỏ qua chính điều kiện đó. \"Chắc là\" không phải quy trình.",
+          "react": "\"Probably\" and \"unless it's really serious\". Priya used the word \"red\". She meant it.",
+          "react_vi": "\"Chắc là\" và \"trừ khi thật sự nghiêm trọng\". Priya đã dùng chữ \"đỏ\". Cô ấy nói thật đấy.",
+          "better": "Monthly steering committee, Friday updates, and any red item goes to P'Bank within forty-eight hours.",
+          "better_vi": "Ban chỉ đạo hằng tháng, cập nhật thứ Sáu, và hạng mục đỏ nào cũng được báo anh Bank trong vòng bốn mươi tám giờ.",
+          "next": "rights"
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "npcLine": "Hi,\nP'Bank approved the cadence. He wrote \"ok\" and a pie emoji. He says it's an egg tart. I didn't correct him.\nNext question, from Linh: \"Who decides when Lotus and Nova want different things from the design system?\" Mara says Mara. Priya says Priya. Linh says \"please not me, I just make buttons\".\nCopter",
+      "npcLine_vi": "Chào bạn,\nAnh Bank đã duyệt nhịp họp. Anh ấy viết \"ok\" kèm một biểu tượng cảm xúc (emoji) hình cái bánh nướng. Anh ấy bảo đó là bánh tart trứng. Tôi không sửa lại.\nCâu hỏi tiếp theo, từ Linh: \"Ai quyết định khi Lotus và Nova muốn những thứ khác nhau từ hệ thống thiết kế (design system)?\" Mara nói là Mara. Priya nói là Priya. Linh nói \"làm ơn đừng là mình, mình chỉ làm nút thôi\".\nCopter",
+      "guide_vi": "Decision rights = quyền quyết định: ghi rõ ai có tiếng nói cuối cùng cho từng loại quyết định. Khi hai khách hàng cùng muốn một tài nguyên chung, đừng để ai to tiếng hơn thì thắng. Đặt luật trước khi có tranh chấp.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nLet's write the decision rights down. Linh owns the design system and decides what goes in. Clients request through her backlog. If Mara and Priya disagree, the steering committee decides, and I bring options.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình ghi rõ quyền quyết định (decision rights) ra nhé. Linh chịu trách nhiệm hệ thống thiết kế và quyết định cái gì được đưa vào. Khách hàng gửi yêu cầu qua backlog của Linh. Nếu Mara và Priya bất đồng, ban chỉ đạo quyết, và em mang các phương án tới.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "boss": 1,
+            "client": 1
+          },
+          "explain_vi": "Một chủ sở hữu, một kênh yêu cầu, một nơi phân xử. Linh được bảo vệ, khách hàng biết phải đi đường nào.",
+          "next": "raci"
+        },
+        {
+          "text": "Hi Copter,\nCould we add one rule to the governance page? Shared components follow the design system roadmap; client-specific changes stay in that client's project. Anything in between goes to the steering committee, with my recommendation.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình thêm một luật vào trang quản trị được không ạ? Các thành phần dùng chung đi theo lộ trình của hệ thống thiết kế; thay đổi riêng của khách hàng nào thì nằm trong dự án của khách hàng đó. Trường hợp lưng chừng thì đưa lên ban chỉ đạo, kèm đề xuất của em.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Phân biệt rõ cái dùng chung và cái riêng. Thiếu tên người chịu trách nhiệm hệ thống thiết kế.",
+          "next": "raci"
+        },
+        {
+          "text": "Hi Copter,\nWhoever pays more decides. It's the simplest rule, it's easy to explain, and it's very honest. Could you check which contract is bigger?\nBest regards",
+          "text_vi": "Chào anh Copter,\nAi trả nhiều tiền hơn thì người đó quyết. Luật đơn giản nhất, dễ giải thích, lại rất thật thà. Anh kiểm tra giúp em hợp đồng nào lớn hơn được không?\nTrân trọng",
+          "score": 3,
+          "explain_vi": "Khách hàng nhỏ hơn sẽ thấy mình là khách hạng hai, và hệ thống thiết kế sẽ chạy theo hợp đồng thay vì theo nhu cầu chung. 💸",
+          "react": "I checked. I'm not allowed to tell you. I'm also not allowed to lie. So: no comment.",
+          "react_vi": "Tôi đã kiểm tra. Tôi không được phép nói. Tôi cũng không được nói dối. Vậy nên: miễn bình luận.",
+          "better": "Linh owns the design system and decides what goes in. If Mara and Priya disagree, the steering committee decides.",
+          "better_vi": "Linh chịu trách nhiệm hệ thống thiết kế và quyết định cái gì được đưa vào. Nếu Mara và Priya bất đồng, ban chỉ đạo quyết.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "raci",
+      "npcLine": "Hi,\nLast item. P'Bank wants a one-page RACI matrix for the program. Draft roles: you, J-Hope, Hana, Linh, Daniel. Question: who is Accountable for the program status report? Hana has offered. She has also offered to colour-code it.\nAlso: am I still \"Consulted\"? Last time I was \"Consulted\". I liked it.\nCopter",
+      "npcLine_vi": "Chào bạn,\nMục cuối. Anh Bank muốn một bảng phân vai RACI (RACI matrix) một trang cho chương trình. Các vai dự kiến: bạn, J-Hope, Hana, Linh, Daniel. Câu hỏi: ai là người chịu trách nhiệm cuối cùng (Accountable) cho báo cáo tình trạng chương trình? Hana đã xung phong. Cô ấy còn xung phong tô màu nó.\nÀ: tôi vẫn là \"được hỏi ý kiến\" (Consulted) chứ? Lần trước tôi là \"được hỏi ý kiến\". Tôi thích vai đó.\nCopter",
+      "guide_vi": "Trong bảng RACI, mỗi việc chỉ có MỘT người Accountable (chịu trách nhiệm cuối cùng). Có thể giao việc làm (Responsible) cho người khác, nhưng trách nhiệm trả lời trước sếp thì vẫn là của bạn.",
+      "choices": [
+        {
+          "text": "Hi Copter,\nI'm Accountable for the program report: one name, and it's mine. Hana is Responsible for collecting updates, and yes, she can colour-code it. You stay Consulted, for P'Bank's calendar and the minutes.\nBest regards",
+          "text_vi": "Chào anh Copter,\nEm là người chịu trách nhiệm cuối cùng (Accountable) cho báo cáo chương trình: một cái tên, và đó là em. Hana là người thực hiện (Responsible), thu thập cập nhật, và vâng, em ấy được tô màu. Anh vẫn là người được hỏi ý kiến (Consulted), về lịch của anh Bank và biên bản.\nTrân trọng",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giữ trách nhiệm cuối cùng ở mình, giao việc cho Hana để em ấy học, và giữ Copter đúng vai. RACI chuẩn chỉnh.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nHana can be Responsible for preparing it, which is great practice for her. Accountable stays with me, since a status report needs one owner who answers for it. And you're definitely still Consulted.\nBest regards",
+          "text_vi": "Chào anh Copter,\nHana có thể là người thực hiện (Responsible), chuẩn bị báo cáo, rất tốt để em ấy luyện tập. Người chịu trách nhiệm cuối cùng (Accountable) vẫn là em, vì báo cáo tình trạng cần một người đứng ra trả lời. Và anh chắc chắn vẫn là người được hỏi ý kiến.\nTrân trọng",
+          "score": 22,
+          "explain_vi": "Phân vai đúng và có giải thích lý do. Rất tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Hi Copter,\nLet's make Hana Accountable for the report. She volunteered, she's great with spreadsheets, and it frees up my time for more strategic work at program level.\nBest regards",
+          "text_vi": "Chào anh Copter,\nMình để Hana chịu trách nhiệm cuối cùng cho báo cáo nhé. Em ấy xung phong, giỏi bảng tính, và như vậy em có thêm thời gian cho việc chiến lược hơn ở cấp chương trình.\nTrân trọng",
+          "score": 8,
+          "explain_vi": "Giao việc thì được, giao trách nhiệm cuối cùng thì không. Báo cáo chương trình sai, người bị hỏi vẫn là bạn.",
+          "react": "Hana is very keen. But if the report is wrong, P'Bank will not call Hana. He will call you.",
+          "react_vi": "Hana rất nhiệt tình. Nhưng nếu báo cáo sai, anh Bank sẽ không gọi Hana. Anh ấy sẽ gọi bạn.",
+          "better": "I'm Accountable for the program report. Hana is Responsible for collecting updates.",
+          "better_vi": "Em chịu trách nhiệm cuối cùng cho báo cáo chương trình. Hana là người thực hiện, thu thập cập nhật.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Hi,\nGovernance page saved. Cadence: weekly sync, monthly steering committee, red items within forty-eight hours. Decision rights: written down, in a table, with borders.\nP'Bank read it standing up, which means he liked it. He sits down for things he doesn't like.\nI have minuted all of this. I also minuted that P'Bank used an emoji. For history.\nCopter",
+      "npcLine_vi": "Chào bạn,\nTrang quản trị đã lưu. Nhịp họp: đồng bộ hằng tuần, ban chỉ đạo hằng tháng, hạng mục đỏ trong vòng bốn mươi tám giờ. Quyền quyết định: đã ghi rõ, trong một bảng, có kẻ viền.\nAnh Bank đọc nó trong tư thế đứng, nghĩa là anh ấy thích. Anh ấy ngồi xuống khi đọc những thứ anh ấy không thích.\nTôi đã ghi biên bản toàn bộ. Tôi cũng ghi lại việc anh Bank dùng biểu tượng cảm xúc (emoji). Để lưu vào lịch sử.\nCopter",
+      "end": true
+    }
+  ]
+}

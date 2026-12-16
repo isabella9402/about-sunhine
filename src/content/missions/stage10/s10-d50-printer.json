@@ -1,0 +1,183 @@
+{
+  "id": "s10-d50-printer",
+  "stage": 10,
+  "day": 50,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "RM, the printer, and one last favour",
+  "title_vi": "RM, chiếc máy in và lời nhờ cuối cùng",
+  "npc": "rm",
+  "location": "open_space",
+  "vocab": [
+    "turn-it-off-and-on",
+    "come-a-long-way",
+    "words-of-wisdom",
+    "pay-it-forward"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "RM is standing by the printer. It's beeping. Of course it is. \"Hey, Director! Don't look at the printer. Look at me. Error 49. Again. Fifty days, and it still knows when I'm nearby.\" He sighs. \"Fancy fixing it one more time? For old times' sake?\"",
+      "npcLine_vi": "RM đứng cạnh máy in. Nó đang kêu bíp. Tất nhiên rồi. \"Chào Giám đốc! Đừng nhìn máy in. Nhìn anh này. Lỗi 49. Lại nữa. Năm mươi ngày rồi mà nó vẫn biết mỗi khi anh lại gần.\" Anh ấy thở dài. \"Em sửa nó thêm một lần nữa nhé? Vì kỷ niệm xưa?\"",
+      "guide_vi": "Turn it off and on again = tắt đi bật lại, \"bí kíp\" sửa lỗi kinh điển của dân IT, và cũng là câu bạn đã nói ở ngày đầu tiên.",
+      "choices": [
+        {
+          "text": "For old times' sake: have you tried turning it off and on again?",
+          "text_vi": "Vì kỷ niệm xưa: anh đã thử tắt đi bật lại chưa?",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đúng câu thần chú của ngày đầu tiên. Trọn một vòng.",
+          "next": "photo"
+        },
+        {
+          "text": "Let's message Suga. He'll tell us to turn it off and on again, but it'll be nice to hear him say it.",
+          "text_vi": "Mình nhắn anh Suga đi. Anh ấy sẽ bảo tắt đi bật lại thôi, nhưng được nghe anh ấy nói câu đó cũng vui.",
+          "score": 22,
+          "explain_vi": "Nhớ lại đúng câu trả lời của Suga ngày đầu. Dễ thương.",
+          "next": "photo"
+        },
+        {
+          "text": "I'm a Director now, RM. I'll raise a ticket and delegate it to IT with a priority level and an SLA. That's how printers get fixed at my level.",
+          "text_vi": "Giờ em là Giám đốc rồi anh RM. Em sẽ tạo ticket và giao cho IT kèm mức ưu tiên và cam kết thời gian xử lý (SLA). Ở cấp của em, máy in được sửa như vậy.",
+          "score": 8,
+          "explain_vi": "Đúng quy trình, nhưng sai khoảnh khắc. Có những việc chỉ cần một nút bấm và một chút kỷ niệm.",
+          "react": "A ticket? With an SLA? Fifty days ago you just pressed the button. I miss that intern.",
+          "react_vi": "Ticket á? Kèm SLA? Năm mươi ngày trước em chỉ bấm cái nút thôi. Anh nhớ cô cậu thực tập sinh đó quá.",
+          "better": "For old times' sake: have you tried turning it off and on again?",
+          "better_vi": "Vì kỷ niệm xưa: anh đã thử tắt đi bật lại chưa?",
+          "next": "photo"
+        },
+        {
+          "text": "Printers? I've been promoted past printers.",
+          "text_vi": "Máy in á? Em được thăng chức vượt qua cấp máy in rồi.",
+          "score": 2,
+          "explain_vi": "Không ai được thăng chức vượt qua máy in cả. 🖨️",
+          "react": "Nobody gets promoted past printers. Bank tried. It jammed on his own promotion letter.",
+          "react_vi": "Không ai được thăng chức vượt qua máy in đâu. Anh Bank thử rồi. Nó kẹt giấy ngay trên thư thăng chức của anh ấy.",
+          "better": "Have you tried turning it off and on again?",
+          "better_vi": "Anh đã thử tắt đi bật lại chưa?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "npcLine": "Off. On. *Beep.* The printer whirs, thinks, and prints one page. RM reads it and goes quiet. It's a photo from day one: you, on your first morning, holding a laptop that says \"Welcome back, Duc\". \"Suga sent it to the printer as a joke. It printed first time. For him.\" RM looks at you. \"You've come a long way, you know.\"",
+      "npcLine_vi": "Tắt. Bật. *Bíp.* Máy in rì rì, suy nghĩ, rồi in ra một trang. RM đọc và lặng đi. Đó là một tấm ảnh từ ngày đầu: bạn, buổi sáng đầu tiên, cầm chiếc laptop hiện dòng chữ \"Chào mừng trở lại, Duc\". \"Suga gửi lệnh in cho vui. Nó in được ngay lần đầu. Cho Suga.\" RM nhìn bạn. \"Em đã đi một chặng đường dài đấy, biết không.\"",
+      "guide_vi": "Come a long way = đã tiến bộ rất nhiều, đi một chặng đường dài. Đáp lại lời khen: cảm ơn và ghi nhận người đã giúp mình.",
+      "choices": [
+        {
+          "text": "Only because someone patient showed me the ropes. You never once made me feel stupid. Not even about the printer.",
+          "text_vi": "Chỉ vì có người kiên nhẫn chỉ dạy em từ những điều cơ bản. Anh chưa một lần làm em thấy mình ngốc. Kể cả chuyện máy in.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Đón nhận lời khen bằng lòng biết ơn cụ thể. Người hướng dẫn nào cũng muốn nghe câu này.",
+          "next": "wisdom"
+        },
+        {
+          "text": "I have. Most of it with you pointing me in the right direction and pretending I'd found it myself.",
+          "text_vi": "Đúng là vậy. Phần lớn chặng đường là nhờ anh chỉ đúng hướng rồi giả vờ như em tự tìm ra.",
+          "score": 22,
+          "explain_vi": "Khiêm tốn, hài hước và ấm áp.",
+          "next": "wisdom"
+        },
+        {
+          "text": "Not really, I just got lucky with the timing. Anyone could have done what I did if they'd been in the right place at the right time, honestly.",
+          "text_vi": "Không hẳn đâu anh, em chỉ gặp may về thời điểm thôi. Nói thật, ai ở đúng chỗ, đúng lúc cũng làm được như em.",
+          "score": 8,
+          "explain_vi": "Khiêm tốn quá mức thành ra phủ nhận cả công sức của mình và của người đã giúp bạn.",
+          "react": "Lucky? I watched you rewrite one status update five times. That's not luck. That's you.",
+          "react_vi": "May á? Anh từng thấy em viết lại một bản cập nhật trạng thái năm lần. Đó không phải may mắn. Đó là em.",
+          "better": "Only because someone patient showed me the ropes. You never once made me feel stupid.",
+          "better_vi": "Chỉ vì có người kiên nhẫn chỉ dạy em từ những điều cơ bản. Anh chưa một lần làm em thấy mình ngốc.",
+          "next": "wisdom"
+        }
+      ]
+    },
+    {
+      "id": "wisdom",
+      "npcLine": "RM pins the photo to his monitor. \"Okay, last mentor question. Hana starts as a junior PM in January. She asked me what you'd tell her. Any words of wisdom?\"",
+      "npcLine_vi": "RM ghim tấm ảnh lên màn hình. \"Được rồi, câu hỏi cuối của người hướng dẫn. Tháng Một Hana bắt đầu làm quản lý dự án (PM) cấp junior. Em ấy hỏi anh xem em sẽ khuyên em ấy điều gì. Có lời khuyên quý giá nào không?\"",
+      "guide_vi": "Words of wisdom = lời khuyên quý giá, đúc kết từ kinh nghiệm.",
+      "choices": [
+        {
+          "text": "Ask early, write it down, and say 'I don't know yet' without fear. And always check if it's DNS. It usually isn't.",
+          "text_vi": "Hỏi sớm, ghi lại, và dám nói 'em chưa biết' mà không sợ. Và luôn kiểm tra xem có phải do DNS không. Thường thì không phải đâu.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ba lời khuyên thật, đúc kết từ cả hành trình, kèm một câu đùa nội bộ của văn phòng.",
+          "next": "pay"
+        },
+        {
+          "text": "That the best answer is rarely the longest one. And that bad news gets lighter the earlier you share it.",
+          "text_vi": "Rằng câu trả lời hay nhất hiếm khi là câu dài nhất. Và tin xấu càng chia sẻ sớm thì càng nhẹ.",
+          "score": 22,
+          "explain_vi": "Hai bài học sâu sắc, ngắn gọn, dễ nhớ.",
+          "next": "pay"
+        },
+        {
+          "text": "Tell her to work as hard as possible and never say no to anything. That's how you get promoted quickly, and it worked for me, mostly, in the end.",
+          "text_vi": "Bảo em ấy làm việc chăm hết mức và đừng bao giờ từ chối việc gì. Đó là cách được thăng chức nhanh, và cuối cùng thì nó cũng có tác dụng với em, phần lớn là vậy.",
+          "score": 8,
+          "explain_vi": "Đó không phải cách bạn đã làm. Bạn từng nói không với cả CEO, và đó là lúc anh ấy bắt đầu tin bạn.",
+          "react": "Never say no? You said no to Bank in front of Copter. That's the day he started trusting you.",
+          "react_vi": "Đừng bao giờ từ chối á? Em từng nói không với anh Bank trước mặt Copter. Chính hôm đó anh ấy bắt đầu tin em.",
+          "better": "Ask early, write it down, and say 'I don't know yet' without fear.",
+          "better_vi": "Hỏi sớm, ghi lại, và dám nói 'em chưa biết' mà không sợ.",
+          "next": "pay"
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "npcLine": "RM nods. \"Good. Now, the real reason I called you over. Mentoring her. Would you take it on? I mentored you. Now you pay it forward.\"",
+      "npcLine_vi": "RM gật đầu. \"Tốt. Giờ tới lý do thật anh gọi em qua đây. Hướng dẫn Hana. Em nhận nhé? Anh đã hướng dẫn em. Giờ em truyền lại cho người sau.\"",
+      "guide_vi": "Pay it forward = đáp lại điều tốt mình nhận được bằng cách làm điều tốt cho người khác.",
+      "choices": [
+        {
+          "text": "I'd be honoured. And I'll start the way you did: 'Welcome aboard. If you get stuck, come and find me. Unless it's the printer.'",
+          "text_vi": "Em rất vinh dự. Và em sẽ bắt đầu giống như anh: 'Chào mừng em gia nhập. Nếu gặp khó khăn thì cứ tới tìm chị/anh. Trừ khi là chuyện máy in.'",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Nhận lời, và trích lại đúng câu RM đã nói ở ngày đầu. Trọn vẹn một vòng.",
+          "next": "end"
+        },
+        {
+          "text": "Yes, gladly. Can we co-mentor her for the first month? I'll probably learn as much as she does.",
+          "text_vi": "Vâng, rất sẵn lòng. Tháng đầu mình cùng hướng dẫn em ấy được không anh? Chắc em sẽ học được nhiều chẳng kém em ấy.",
+          "score": 22,
+          "explain_vi": "Nhận lời một cách khiêm tốn, và giữ RM ở bên cạnh.",
+          "next": "end"
+        },
+        {
+          "text": "I'd love to, but I'm really busy with director stuff now. Maybe you could keep mentoring her, and I'll check in once a quarter or so?",
+          "text_vi": "Em rất muốn, nhưng giờ em bận việc giám đốc lắm. Hay anh cứ tiếp tục hướng dẫn em ấy, còn em mỗi quý hỏi thăm một lần?",
+          "score": 8,
+          "explain_vi": "Lời nhờ này là món quà, không phải gánh nặng. Một quý một lần thì Hana sẽ phải tự xoay xở.",
+          "react": "Once a quarter? On your first day I checked in every hour. Mostly because of the printer.",
+          "react_vi": "Một quý một lần á? Ngày đầu tiên của em, cứ mỗi tiếng anh lại hỏi thăm một lần. Chủ yếu là vì cái máy in.",
+          "better": "I'd be honoured. I'll start the way you did: 'Welcome aboard. If you get stuck, come and find me.'",
+          "better_vi": "Em rất vinh dự. Em sẽ bắt đầu giống như anh: 'Chào mừng em gia nhập. Nếu gặp khó khăn thì cứ tới tìm chị/anh.'",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "RM grins. \"Deal.\" The printer beeps once, softly, as if it agrees. Then it prints a second page, on its own. It says: \"PC LOAD LETTER\". RM laughs until he has to sit down. \"Some things never change. Go on. Jin's waiting. Bring tissues. He'll have the big box.\"",
+      "npcLine_vi": "RM cười toe. \"Chốt.\" Máy in kêu bíp một tiếng khẽ, như thể đồng ý. Rồi nó tự in thêm trang thứ hai. Trên đó ghi: \"PC LOAD LETTER\". RM cười tới mức phải ngồi xuống. \"Có những thứ không bao giờ thay đổi. Đi đi. Anh Jin đang đợi. Mang theo khăn giấy. Anh ấy sẽ chuẩn bị hộp to.\"",
+      "end": true
+    }
+  ]
+}

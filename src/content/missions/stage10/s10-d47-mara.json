@@ -1,0 +1,128 @@
+{
+  "id": "s10-d47-mara",
+  "stage": 10,
+  "day": 47,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Reassure a client who is losing her PM",
+  "title_vi": "Trấn an khách hàng sắp mất PM quen thuộc",
+  "npc": "mara",
+  "location": "meeting_room",
+  "vocab": [
+    "point-of-contact",
+    "escalation-path"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Mara is waiting in the meeting room with two flat whites. One is for you. \"Congratulations, Director! Genuinely.\" She slides the cup over. \"Bit sad, though. My PM is now everyone's boss. So who do I call at eleven p.m. when the app breaks? Not that it breaks. Often.\"",
+      "npcLine_vi": "Mara đang chờ trong phòng họp với hai ly flat white. Một ly cho bạn. \"Chúc mừng Giám đốc! Thật lòng đấy.\" Chị ấy đẩy ly cà phê qua. \"Có điều hơi buồn. PM của tôi giờ thành sếp của tất cả mọi người. Vậy mười một giờ đêm app hỏng thì tôi gọi ai? Không phải là nó hay hỏng. Thường xuyên.\"",
+      "guide_vi": "Point of contact = đầu mối liên hệ. Escalation path = trình tự báo lên cấp cao hơn khi có vấn đề. Khách hàng cần biết rõ: hằng ngày gọi ai, khẩn cấp gọi ai.",
+      "choices": [
+        {
+          "text": "You'll have a dedicated PM as your day-to-day point of contact. For anything urgent, the escalation path is your PM, then me, then Bank.",
+          "text_vi": "Chị sẽ có một PM riêng làm đầu mối liên hệ hằng ngày. Có gì khẩn cấp thì trình tự báo lên là PM của chị, rồi tới tôi, rồi tới anh Bank.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Rõ người, rõ thứ tự, và Mara vẫn biết bạn ở đó khi cần. Đó là cách bàn giao khách hàng ở cấp Giám đốc.",
+          "next": "trust"
+        },
+        {
+          "text": "You'll still see me at every monthly steering meeting, and I'll introduce your new PM to you personally this week.",
+          "text_vi": "Chị vẫn gặp tôi ở mọi buổi họp ban chỉ đạo hằng tháng, và tuần này tôi sẽ đích thân giới thiệu PM mới với chị.",
+          "score": 22,
+          "explain_vi": "Ấm áp và có cam kết cụ thể. Chưa trả lời câu \"mười một giờ đêm gọi ai\".",
+          "next": "trust"
+        },
+        {
+          "text": "Just call me, anytime. Eleven p.m. is fine, weekends are fine, holidays too. Nothing changes for you, I promise, even with forty other projects on my plate.",
+          "text_vi": "Cứ gọi tôi, bất cứ lúc nào. Mười một giờ đêm cũng được, cuối tuần cũng được, ngày lễ cũng vậy. Với chị thì không có gì thay đổi, tôi hứa, dù tôi đang ôm thêm bốn mươi dự án khác.",
+          "score": 8,
+          "explain_vi": "Một lời hứa không thể giữ, và là cách nhanh nhất để Giám đốc kiệt sức. Mara đã từng thấy điều đó.",
+          "better": "You'll have a dedicated PM as your point of contact, and a clear escalation path: PM, then me, then Bank.",
+          "better_vi": "Chị sẽ có một PM riêng làm đầu mối liên hệ, và trình tự báo lên rõ ràng: PM, rồi tôi, rồi anh Bank.",
+          "react": "That's sweet. It's also how directors burn out by March. I've seen it twice.",
+          "react_vi": "Dễ thương thật. Nhưng đó cũng là cách các giám đốc kiệt sức trước tháng Ba. Tôi đã thấy hai lần rồi.",
+          "next": "trust"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "npcLine": "Mara stirs her coffee. \"Mr. Hung likes faces he knows. A new PM will feel like starting from zero to him. He still calls you 'the one who told us the truth'. He means it as a compliment. I think.\"",
+      "npcLine_vi": "Mara khuấy ly cà phê. \"Anh Hùng thích những gương mặt quen. Với anh ấy, một PM mới sẽ giống như bắt đầu lại từ đầu. Anh ấy vẫn gọi bạn là 'người đã nói thật với chúng tôi'. Anh ấy có ý khen đấy. Tôi nghĩ vậy.\"",
+      "guide_vi": "Bàn giao mối quan hệ, không chỉ bàn giao tài liệu: để người mới đi cùng vài buổi, và bạn có mặt ở buổi đầu với người quan trọng nhất.",
+      "choices": [
+        {
+          "text": "Then let's do a proper handover: the new PM joins our next two calls, and I'll be at the first meeting with Mr. Hung. He keeps the relationship.",
+          "text_vi": "Vậy mình bàn giao đàng hoàng nhé: PM mới sẽ dự hai cuộc gọi tới của chúng ta, và tôi sẽ có mặt ở buổi gặp đầu tiên với anh Hùng. Anh ấy vẫn giữ được mối quan hệ.",
+          "score": 25,
+          "explain_vi": "Kế hoạch bàn giao cụ thể, tôn trọng thói quen của anh Hùng. Mara gật đầu.",
+          "next": "ask"
+        },
+        {
+          "text": "Could I write Mr. Hung a short note myself, introducing the new PM and saying why I chose them?",
+          "text_vi": "Tôi tự viết cho anh Hùng một lời nhắn ngắn được không, giới thiệu PM mới và nói vì sao tôi chọn người đó?",
+          "score": 22,
+          "explain_vi": "Một cử chỉ cá nhân, đúng kiểu anh Hùng thích.",
+          "next": "ask"
+        },
+        {
+          "text": "He'll get used to it. People always do. After a few weeks he won't even remember who the old PM was, so there's really no need to plan anything special for him.",
+          "text_vi": "Rồi anh ấy sẽ quen thôi. Ai cũng vậy mà. Vài tuần nữa anh ấy còn chẳng nhớ PM cũ là ai, nên thật sự không cần chuẩn bị gì đặc biệt cho anh ấy.",
+          "score": 8,
+          "explain_vi": "Coi nhẹ mối quan hệ với lãnh đạo phía khách hàng. Anh Hùng nhớ rất lâu, nhất là những gì làm anh ấy phật lòng.",
+          "better": "Let's do a proper handover: the new PM joins two calls, and I'll be at the first meeting with Mr. Hung.",
+          "better_vi": "Mình bàn giao đàng hoàng nhé: PM mới dự hai cuộc gọi, và tôi sẽ có mặt ở buổi gặp đầu tiên với anh Hùng.",
+          "react": "Mr. Hung still mentions a vendor who forgot his name in 2019. He won't 'get used to it'.",
+          "react_vi": "Anh Hùng vẫn còn nhắc một nhà cung cấp quên tên anh ấy hồi 2019. Anh ấy sẽ không 'quen' đâu.",
+          "next": "ask"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "npcLine": "\"One favour.\" Mara puts her cup down. \"Lotus has a big demo next month. Mr. Hung asked if you'll be there. He asked in capitals.\"",
+      "npcLine_vi": "\"Nhờ một chuyện.\" Mara đặt ly xuống. \"Tháng sau Lotus có một buổi demo lớn. Anh Hùng hỏi bạn có đến không. Anh ấy hỏi bằng chữ in hoa.\"",
+      "guide_vi": "Có mặt để thể hiện sự quan tâm, nhưng để team trình bày. Giám đốc mở màn, team là nhân vật chính.",
+      "choices": [
+        {
+          "text": "Yes, for the first ten minutes. I'll open it and hand over to the team. It's their demo, and Mr. Hung should see who's doing the work.",
+          "text_vi": "Có, tôi sẽ dự mười phút đầu. Tôi mở màn rồi giao lại cho team. Đó là buổi demo của họ, và anh Hùng nên thấy ai là người làm ra sản phẩm.",
+          "score": 25,
+          "explain_vi": "Có mặt vì khách hàng, nhưng trao sân khấu cho team. Cả hai bên đều được tôn trọng.",
+          "next": "end"
+        },
+        {
+          "text": "I'll be there. Could the new PM run it, with me in the room? It's a good way for Mr. Hung to see them in action.",
+          "text_vi": "Tôi sẽ đến. PM mới điều hành buổi đó được không, có tôi ngồi trong phòng? Đó là cách hay để anh Hùng thấy họ làm việc thực tế.",
+          "score": 22,
+          "explain_vi": "Biến buổi demo thành cơ hội cho PM mới. Rất khéo.",
+          "next": "end"
+        },
+        {
+          "text": "Of course! I'll run the whole demo myself, actually. Mr. Hung knows me, and it's safer if I present everything, just like the old days.",
+          "text_vi": "Tất nhiên rồi! Thật ra tôi sẽ tự trình bày cả buổi demo. Anh Hùng biết tôi, và tôi trình bày hết thì an toàn hơn, như ngày xưa.",
+          "score": 8,
+          "explain_vi": "PM mới sẽ học được một điều: ngồi xem sếp làm việc của mình. Và anh Hùng sẽ tiếp tục chỉ gọi cho bạn.",
+          "better": "Yes, for the first ten minutes. I'll open it and hand over to the team.",
+          "better_vi": "Có, tôi dự mười phút đầu. Tôi mở màn rồi giao lại cho team.",
+          "react": "Then your new PM learns to watch you do their job. Interesting plan.",
+          "react_vi": "Vậy PM mới của bạn sẽ học cách ngồi xem bạn làm việc của họ. Kế hoạch thú vị đấy.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Mara smiles. \"Deal. And for the record, you were the first vendor PM who told me bad news before I found it myself.\" She stands, then remembers something. \"Oh. Mr. Hung sent you a mooncake. It's from September. He insists it's still good.\"",
+      "npcLine_vi": "Mara mỉm cười. \"Chốt. Và nói để bạn biết, bạn là PM bên nhà cung cấp đầu tiên báo tin xấu cho tôi trước khi tôi tự phát hiện ra.\" Chị ấy đứng dậy, rồi sực nhớ ra. \"À. Anh Hùng gửi bạn một cái bánh trung thu. Từ hồi tháng Chín. Anh ấy khẳng định là vẫn còn ăn được.\"",
+      "end": true
+    }
+  ]
+}

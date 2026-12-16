@@ -1,0 +1,98 @@
+{
+  "id": "s8-d39-mara-check",
+  "stage": 8,
+  "day": 39,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Mara hears a rumour",
+  "title_vi": "Mara nghe tin đồn",
+  "npc": "mara",
+  "location": "open_space",
+  "vocab": [
+    "continuity",
+    "reassure"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Hi! Quick question, totally casual. 🙂 I heard from someone (Jimin) that Jungkook is 'moving to another client'. Is Lotus phase 2 losing him? Mr. Hung just asked me if we're 'still a priority'. I said yes. Please tell me I said the right thing.",
+      "npcLine_vi": "Chào bạn! Hỏi nhanh thôi, hoàn toàn bình thường. 🙂 Tôi nghe một người (Jimin) nói Jungkook 'chuyển sang khách hàng khác'. Lotus giai đoạn 2 mất cậu ấy à? Anh Hùng vừa hỏi tôi chúng ta có 'còn được ưu tiên' không. Tôi nói có. Làm ơn nói với tôi là tôi nói đúng.",
+      "guide_vi": "Continuity = tính liên tục (người, kiến thức, tiến độ). Trấn an khách hàng bằng sự thật và kế hoạch cụ thể, không bằng lời hứa suông.",
+      "choices": [
+        {
+          "text": "Hi Mara, you said the right thing. Jungkook joins phase 2 in sprint two; sprint one is design with Linh and Jimin, so nothing waits on him. I'll send the plan today.",
+          "text_vi": "Chào chị Mara, chị nói đúng rồi. Jungkook vào giai đoạn 2 từ sprint hai; sprint một là thiết kế với Linh và Jimin, nên không có việc gì phải chờ cậu ấy. Hôm nay tôi sẽ gửi kế hoạch.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Sự thật, kế hoạch cụ thể, và bằng chứng sẽ đến trong ngày.",
+          "next": "other"
+        },
+        {
+          "text": "Hi Mara! Lotus is absolutely still a priority. I was planning to call you today about the sprint plan anyway. Do you have 15 minutes at four? I'll explain the timing properly.",
+          "text_vi": "Chào chị Mara! Lotus chắc chắn vẫn được ưu tiên. Đằng nào hôm nay tôi cũng định gọi chị về kế hoạch sprint. Chị có 15 phút lúc bốn giờ không? Tôi sẽ giải thích kỹ về thời gian.",
+          "score": 22,
+          "explain_vi": "Trấn an và hẹn nói chuyện trực tiếp. Tốt.",
+          "next": "other"
+        },
+        {
+          "text": "Hi Mara, no no, Jimin was joking. Nothing's changing at all, Jungkook is 100% yours.",
+          "text_vi": "Chào chị Mara, không không, Jimin đùa thôi. Không có gì thay đổi cả, Jungkook là 100% của chị.",
+          "score": 8,
+          "explain_vi": "Một lời hứa sai sự thật. Tuần sau Mara sẽ thấy Jungkook không có mặt trong sprint.",
+          "react": "100% mine? Then why is his Slack status 'Nova 🚚'?",
+          "react_vi": "100% của tôi à? Vậy sao trạng thái Slack của cậu ấy là 'Nova 🚚'?",
+          "better": "Jungkook joins phase 2 in sprint two; sprint one is design, so nothing waits on him.",
+          "better_vi": "Jungkook vào giai đoạn 2 từ sprint hai; sprint một là thiết kế, nên không có gì phải chờ cậu ấy.",
+          "next": "other"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "npcLine": "Okay, that's reassuring. Thank you. 😊 Now, purely out of curiosity: who's the other client? Is it a competitor? Mr. Hung will ask. He asks about competitors the way my mum asks about my salary.",
+      "npcLine_vi": "Được, nghe yên tâm rồi. Cảm ơn bạn. 😊 Giờ, chỉ vì tò mò thôi: khách hàng kia là ai? Có phải đối thủ không? Anh Hùng sẽ hỏi. Anh ấy hỏi về đối thủ giống như mẹ tôi hỏi về lương của tôi.",
+      "guide_vi": "Giữ bí mật thông tin của khách hàng khác là nguyên tắc nghề nghiệp. Từ chối lịch sự, và giải thích vì sao điều đó cũng bảo vệ chính khách hàng đang hỏi.",
+      "choices": [
+        {
+          "text": "I can't share another client's details, and I'd do exactly the same for you. What I can say: it's not a loyalty app, and your continuity plan doesn't depend on it.",
+          "text_vi": "Tôi không thể chia sẻ thông tin của khách hàng khác, và tôi cũng sẽ làm y như vậy với chị. Điều tôi có thể nói: đó không phải app khách hàng thân thiết, và kế hoạch liên tục của chị không phụ thuộc vào nó.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Từ chối lịch sự, cho thấy nguyên tắc này bảo vệ chính Mara, và vẫn trấn an được nỗi lo đối thủ.",
+          "next": "end"
+        },
+        {
+          "text": "Sorry, Mara, client names are confidential, in both directions. If Mr. Hung wants reassurance, I'm happy to join your next call with him and walk him through the plan.",
+          "text_vi": "Xin lỗi chị Mara, tên khách hàng là thông tin bảo mật, theo cả hai chiều. Nếu anh Hùng cần yên tâm, tôi sẵn lòng tham gia cuộc gọi tới của chị với anh ấy và trình bày kế hoạch.",
+          "score": 22,
+          "explain_vi": "Giữ nguyên tắc và đưa giải pháp thay thế. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Between us? It's Nova, a logistics company. Their Head of Ops is called Priya, and she's quite demanding.",
+          "text_vi": "Nói riêng nhé? Là Nova, một công ty kho vận. Trưởng phòng Vận hành của họ tên Priya, và chị ấy khá khó tính.",
+          "score": 8,
+          "explain_vi": "Bạn vừa tiết lộ tên khách hàng, tên người liên hệ, và nói xấu họ. Mara sẽ tự hỏi bạn kể gì về cô ấy với Priya.",
+          "react": "Thanks for telling me. Now I'm wondering what you tell Priya about me.",
+          "react_vi": "Cảm ơn bạn đã kể. Giờ tôi đang tự hỏi bạn kể gì về tôi với Priya.",
+          "better": "I can't share another client's details, and I'd do the same for you.",
+          "better_vi": "Tôi không thể chia sẻ thông tin của khách hàng khác, và tôi cũng sẽ làm vậy với chị.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Fair. Honestly, that makes me trust you more. Mr. Hung says thank you. Well, he said 'okay', which is how he says thank you.\nAlso, Jimin has been removed from my list of reliable sources. 🙃",
+      "npcLine_vi": "Hợp lý. Nói thật, điều đó làm tôi tin bạn hơn. Anh Hùng gửi lời cảm ơn. À, anh ấy nói 'được', đó là cách anh ấy cảm ơn.\nNgoài ra, Jimin đã bị gạch khỏi danh sách nguồn tin đáng tin cậy của tôi. 🙃",
+      "end": true
+    }
+  ]
+}

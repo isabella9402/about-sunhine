@@ -1,0 +1,213 @@
+{
+  "id": "s8-d40-review",
+  "stage": 8,
+  "day": 40,
+  "kind": "review",
+  "type": "conversation",
+  "title": "Performance Review: Senior Project Manager",
+  "title_vi": "Đánh giá năng lực: Senior Project Manager",
+  "npc": "jin",
+  "location": "hr",
+  "requires": [
+    "s8-d40-recovery-call"
+  ],
+  "vocab": [
+    "force-multiplier",
+    "zoom-out",
+    "span-of-control"
+  ],
+  "xp": 70,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Jin has turned his mirror to face you, which, for Jin, is a huge gesture. \"Welcome to your Senior PM review! 🌟 Bank heard about Priya's call. Copter called it 'calm and accurate', which is the highest praise Copter has. First question: what changed in you this stage?\"",
+      "npcLine_vi": "Jin đã xoay cái gương về phía bạn, mà với Jin thì đó là một cử chỉ rất lớn. \"Chào mừng em tới buổi đánh giá Senior PM! 🌟 Anh Bank đã nghe về cuộc gọi với Priya. Copter gọi nó là 'bình tĩnh và chính xác', lời khen cao nhất mà Copter có. Câu hỏi đầu tiên: giai đoạn này em đã thay đổi điều gì?\"",
+      "guide_vi": "Câu hỏi \"bạn đã thay đổi thế nào\": nêu sự chuyển đổi trong cách làm việc, kèm ví dụ cụ thể, không chỉ liệt kê việc đã làm.",
+      "choices": [
+        {
+          "text": "I stopped being the person who does everything. I coached Hana through her first client call and stayed on mute. That was harder than any deadline.",
+          "text_vi": "Em thôi làm người ôm hết mọi việc. Em kèm Hana qua cuộc gọi khách hàng đầu tiên và tắt mic suốt buổi. Việc đó còn khó hơn mọi deadline.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nêu sự chuyển đổi cốt lõi của một Senior, kèm ví dụ thật và một câu chốt đáng nhớ.",
+          "next": "miss"
+        },
+        {
+          "text": "I learned to work across projects, not just inside one. When Lotus and Nova both needed Jungkook, I didn't pick a favourite. I brought Bank options, a recommendation, and a rule for next time.",
+          "text_vi": "Em học cách làm việc xuyên các dự án, không chỉ bên trong một dự án. Khi Lotus và Nova cùng cần Jungkook, em không thiên vị bên nào. Em mang tới anh Bank các phương án, một đề xuất, và một quy tắc cho lần sau.",
+          "score": 22,
+          "explain_vi": "Ví dụ cụ thể về tư duy danh mục dự án. Rất thuyết phục.",
+          "next": "miss"
+        },
+        {
+          "text": "I have a lot more meetings now. And a second calendar. I'm thinking about a third calendar, just to manage the other two.",
+          "text_vi": "Giờ em họp nhiều hơn hẳn. Và có cuốn lịch thứ hai. Em đang tính thêm cuốn thứ ba, chỉ để quản lý hai cuốn kia.",
+          "score": 8,
+          "explain_vi": "Vui, nhưng buổi đánh giá cần sự trưởng thành, không phải số cuốn lịch.",
+          "react": "Three calendars! Copter has four. Still not a promotion criterion, I'm afraid.",
+          "react_vi": "Ba cuốn lịch! Copter có bốn cuốn. Tiếc là vẫn không phải tiêu chí thăng chức.",
+          "better": "I stopped doing everything myself. I coached Hana through her first client call.",
+          "better_vi": "Em thôi tự làm mọi thứ. Em đã kèm Hana qua cuộc gọi khách hàng đầu tiên.",
+          "next": "miss"
+        },
+        {
+          "text": "My gold stapler. I've used it twice. Both times on the same document, just to be sure.",
+          "text_vi": "Cái dập ghim mạ vàng của em. Em dùng hai lần rồi. Cả hai lần trên cùng một tài liệu, cho chắc.",
+          "score": 2,
+          "explain_vi": "Cái dập ghim rất đẹp. Nhưng nó không phải thành tích. Jin ghi lại: \"đã dập hai lần\".",
+          "react": "Twice on one document? Copter is going to request a staple audit.",
+          "react_vi": "Hai lần trên một tài liệu á? Copter sẽ đòi kiểm tra ghim cho xem.",
+          "better": "I stopped doing everything myself, and coached Hana through her first client call.",
+          "better_vi": "Em thôi tự làm mọi thứ, và đã kèm Hana qua cuộc gọi khách hàng đầu tiên.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "miss",
+      "npcLine": "Jin flips a page. \"Lovely. Bank's notes, in his own handwriting: 'Option A. Good. Told Mara before she asked. Very good.' Two goods! Then: 'Priya. Hmm.' Just 'hmm'. What happened with Priya, from your side?\"",
+      "npcLine_vi": "Jin lật trang. \"Tuyệt. Ghi chú của anh Bank, chính tay anh ấy viết: 'Phương án A. Tốt. Báo Mara trước khi cô ấy hỏi. Rất tốt.' Hai chữ tốt! Rồi: 'Priya. Hừm.' Chỉ 'hừm' thôi. Chuyện với Priya, nhìn từ phía em, là thế nào?\"",
+      "guide_vi": "Nói về thất bại trong buổi đánh giá: nhận trách nhiệm, nêu bài học, và điều đã thay đổi. Không đổ lỗi, cũng không tự trách quá mức.",
+      "choices": [
+        {
+          "text": "We missed a milestone, and the client heard it from her own team. My mistake was a quiet escalation: amber on paper, no phone call. Now any amber client risk means a call within a day.",
+          "text_vi": "Bọn em trễ một cột mốc, và khách nghe tin từ chính người của họ. Lỗi của em là báo lên quá lặng lẽ: vàng trên giấy, không có cuộc gọi nào. Giờ mọi rủi ro màu vàng với khách đều phải có cuộc gọi trong vòng một ngày.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nhận lỗi đúng chỗ, nêu nguyên nhân gốc, và một quy tắc mới đã áp dụng.",
+          "next": "program"
+        },
+        {
+          "text": "Honestly, it was a miss. The vendor was late, but I should have picked up the phone much earlier. The recovery call went well and Priya agreed a new date, but I'd rather never need one.",
+          "text_vi": "Nói thật, đó là một lần hụt. Nhà cung cấp trễ, nhưng lẽ ra em phải nhấc máy gọi sớm hơn nhiều. Cuộc gọi khắc phục suôn sẻ và Priya đồng ý ngày mới, nhưng em mong không bao giờ phải cần tới nó.",
+          "score": 22,
+          "explain_vi": "Thành thật, cân bằng, có kết quả khắc phục. Tốt.",
+          "next": "program"
+        },
+        {
+          "text": "That wasn't really my fault. The vendor was late, and Priya overreacted a bit, to be honest.",
+          "text_vi": "Chuyện đó đâu hẳn là lỗi của em. Nhà cung cấp trễ, mà nói thật thì Priya cũng hơi phản ứng thái quá.",
+          "score": 8,
+          "explain_vi": "Câu trả lời này chính là lý do Bank viết \"hừm\". Giờ anh ấy sẽ viết thêm một chữ \"hừm\" nữa.",
+          "react": "Bank's 'hmm' just grew another 'm'. Hmmm. That's never good.",
+          "react_vi": "Chữ 'hừm' của anh Bank vừa dài thêm một chữ 'm'. Hừmmm. Không bao giờ là dấu hiệu tốt.",
+          "better": "My mistake was a quiet escalation: amber on paper, no phone call. Now amber means a call.",
+          "better_vi": "Lỗi của em là báo lên quá lặng lẽ: vàng trên giấy, không có cuộc gọi. Giờ vàng nghĩa là phải gọi.",
+          "next": "program"
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "npcLine": "\"Now, the exciting part. Bank wants a new role for you: Program Manager. Lotus, Nova and something new, all under one program. You wouldn't run the projects yourself. You'd lead the people who run them. Hana would be one of them. How do you feel?\"",
+      "npcLine_vi": "\"Giờ tới phần thú vị. Anh Bank muốn giao cho em một vai trò mới: Program Manager. Lotus, Nova và một thứ mới, tất cả trong một chương trình. Em sẽ không tự điều hành từng dự án. Em sẽ dẫn dắt những người điều hành chúng. Hana sẽ là một trong số đó. Em thấy thế nào?\"",
+      "guide_vi": "Span of control = phạm vi quản lý: số người hoặc dự án một quản lý phụ trách trực tiếp. Phạm vi càng lớn, bạn càng phải dẫn dắt qua người khác thay vì tự làm.",
+      "choices": [
+        {
+          "text": "Excited, and honest about the shift. A bigger span of control means I can't be in every detail. I'd need strong PMs under me, and the discipline to let them lead.",
+          "text_vi": "Hào hứng, và em cũng thật lòng nhìn nhận sự thay đổi. Phạm vi quản lý lớn hơn nghĩa là em không thể nhúng tay vào mọi chi tiết. Em cần những PM giỏi bên dưới, và đủ kỷ luật để để họ dẫn dắt.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nhận lời và hiểu ngay bản chất của vai trò mới. Câu trả lời của một Program Manager.",
+          "next": "zoom"
+        },
+        {
+          "text": "Honoured. Before I say yes, what's the 'something new'? I'd like to understand the whole program, not just the two projects I already know.",
+          "text_vi": "Em rất vinh dự. Trước khi nhận lời, cho em hỏi 'thứ mới' là gì ạ? Em muốn hiểu toàn bộ chương trình, không chỉ hai dự án em đã biết.",
+          "score": 22,
+          "explain_vi": "Hỏi bức tranh tổng thể trước khi nhận việc. Rất hợp với vai trò mới.",
+          "next": "platform"
+        },
+        {
+          "text": "Can I still run Nova myself, though? I like the details. The details like me.",
+          "text_vi": "Nhưng em vẫn tự điều hành Nova được không ạ? Em thích chi tiết. Chi tiết cũng thích em.",
+          "score": 8,
+          "explain_vi": "Một người quản lý chương trình mà vẫn ôm từng chi tiết sẽ thành nút thắt cổ chai cho cả chương trình.",
+          "react": "The details like you. But the program needs you up here, not down there.",
+          "react_vi": "Chi tiết thích em thật. Nhưng chương trình cần em ở trên này, không phải dưới đó.",
+          "better": "A bigger span of control means I can't be in every detail. I'd need strong PMs, and to let them lead.",
+          "better_vi": "Phạm vi quản lý lớn hơn nghĩa là em không thể ở trong mọi chi tiết. Em cần PM giỏi, và để họ dẫn dắt.",
+          "next": "zoom"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "npcLine": "Jin smiles. \"Bank won't say yet. He just has one word on his whiteboard: 'Platform'. Underlined twice. Copter has seen the full plan. Copter can't lie, so Copter simply avoids me in the corridor now.\"",
+      "npcLine_vi": "Jin mỉm cười. \"Anh Bank chưa chịu nói. Trên bảng trắng của anh ấy chỉ có một chữ: 'Platform'. Gạch chân hai lần. Copter đã xem toàn bộ kế hoạch. Copter không biết nói dối, nên giờ Copter cứ tránh mặt anh ngoài hành lang.\"",
+      "guide_vi": "Nhận một vai trò lớn khi chưa biết hết chi tiết: thể hiện sự sẵn sàng và cách bạn sẽ tiếp cận, thay vì đòi biết mọi thứ trước.",
+      "choices": [
+        {
+          "text": "Then I'm in. If it's a platform, the job is connecting the pieces, not owning them. I'll go in ready to listen first.",
+          "text_vi": "Vậy em nhận. Nếu là một nền tảng, việc của em là kết nối các mảnh ghép, không phải sở hữu chúng. Em sẽ bắt đầu bằng việc lắng nghe.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nhận lời tự tin và cho thấy đã hiểu vai trò kết nối của Program Manager.",
+          "next": "zoom"
+        },
+        {
+          "text": "Not knowing the plan makes me nervous. Could I wait until Bank explains everything first?",
+          "text_vi": "Không biết kế hoạch làm em lo. Em đợi tới khi anh Bank giải thích hết rồi mới trả lời được không ạ?",
+          "score": 10,
+          "explain_vi": "Thận trọng là tốt, nhưng Bank đã tin bạn. Nhận lời rồi đặt câu hỏi sau cũng được.",
+          "react": "Wait? Bank's whiteboard has a second word now. It's your name.",
+          "react_vi": "Đợi á? Bảng trắng của anh Bank có chữ thứ hai rồi. Là tên em đấy.",
+          "better": "Then I'm in. If it's a platform, the job is connecting the pieces.",
+          "better_vi": "Vậy em nhận. Nếu là một nền tảng, việc của em là kết nối các mảnh ghép.",
+          "next": "zoom"
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "npcLine": "\"Wonderful. One growth area from Bank: 'Zoom out. Still fixes things alone at night.' And Copter added, in pencil: 'Email sent at 11:48 p.m. on Tuesday. I was also awake. For unrelated reasons.' Copter can't lie, so... I'm not asking.\"",
+      "npcLine_vi": "\"Tuyệt vời. Một điểm cần phát triển từ anh Bank: 'Nhìn rộng ra. Vẫn tự sửa mọi thứ một mình vào ban đêm.' Và Copter thêm bằng bút chì: 'Email gửi lúc 11 giờ 48 tối thứ Ba. Tôi cũng đang thức. Vì lý do không liên quan.' Copter không biết nói dối, nên... anh không hỏi đâu.\"",
+      "guide_vi": "Zoom out = nhìn rộng ra, thoát khỏi chi tiết để thấy bức tranh lớn. Force multiplier = người nhân sức mạnh cho cả team: giúp người khác làm tốt hơn thay vì tự làm thay.",
+      "choices": [
+        {
+          "text": "Fair. My job now is to be a force multiplier: if I fix it at night, one thing gets fixed; if I coach someone, ten things do. I'll zoom out, and stop the 11 p.m. emails.",
+          "text_vi": "Hợp lý ạ. Việc của em bây giờ là nhân sức mạnh cho cả team: em tự sửa ban đêm thì được một việc; em kèm một người thì được mười việc. Em sẽ nhìn rộng ra, và thôi gửi email lúc 11 giờ đêm.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nhận góp ý, diễn đạt lại bằng một nguyên tắc rõ ràng, và cam kết thay đổi cụ thể.",
+          "next": "end"
+        },
+        {
+          "text": "Point taken. I'll block one afternoon a week to zoom out and review the whole portfolio, and I'll schedule late emails to go out in the morning instead.",
+          "text_vi": "Em ghi nhận. Em sẽ dành riêng một buổi chiều mỗi tuần để nhìn rộng ra và rà soát toàn bộ danh mục, và hẹn giờ cho email viết khuya gửi vào buổi sáng.",
+          "score": 22,
+          "explain_vi": "Hành động cụ thể, có lịch. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "That's just how I work best. Night is when it's quiet. Nobody asks me about the printer at night.",
+          "text_vi": "Em làm việc hiệu quả nhất như vậy mà. Ban đêm yên tĩnh. Ban đêm không ai hỏi em về cái máy in.",
+          "score": 8,
+          "explain_vi": "Làm việc đêm một mình chính là điều Bank vừa nhắc cần thay đổi. Ở cấp chương trình, cách đó không mở rộng được.",
+          "react": "Nobody asks about the printer at night because RM is asleep. Bank wants you asleep too.",
+          "react_vi": "Ban đêm không ai hỏi về máy in vì RM đang ngủ. Anh Bank cũng muốn em đi ngủ.",
+          "better": "My job now is to be a force multiplier. I'll zoom out and stop the 11 p.m. emails.",
+          "better_vi": "Việc của em bây giờ là nhân sức mạnh cho cả team. Em sẽ nhìn rộng ra và thôi gửi email lúc 11 giờ đêm.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Jin lifts the cloth off a cake: 'Congratulations, Program Manager'. Copter checked the spelling four times, one more than last time. 🎉 Bank's card, in his own handwriting: 'Coached. Chose. Owned the miss. Next: Platform.' Underneath, in pencil, Copter: 'He rewrote it three times.' And by the door, Hana is already holding a sticky note: 'My mentor is a Program Manager.' She's going to need a bigger monitor.",
+      "npcLine_vi": "Jin kéo tấm khăn khỏi chiếc bánh: 'Chúc mừng Program Manager'. Copter đã kiểm tra chính tả bốn lần, hơn lần trước một lần. 🎉 Thiệp của anh Bank, chính tay anh viết: 'Đã kèm người. Đã lựa chọn. Đã nhận lỗi. Tiếp theo: Platform.' Bên dưới, bằng bút chì, Copter viết: 'Anh ấy viết lại ba lần.' Và ở cửa, Hana đã cầm sẵn một tờ giấy nhớ: 'Người hướng dẫn của em là Program Manager.' Em ấy sẽ cần một cái màn hình to hơn.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "id": "s9-d43-standup",
+  "stage": 9,
+  "day": 43,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Program stand-up: the rumour mill",
+  "title_vi": "Stand-up chương trình: tin đồn lan nhanh",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "rumour-mill",
+    "heads-up",
+    "hold-off"
+  ],
+  "xp": 25,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Morning, Sunshine Platform! 🌞 Program stand-up, and today you run it, Program Manager. I'm just a humble tech lead with a whiteboard marker. Heads-up, though: Copter just walked past with a box of egg tarts. A SMALL box. Jungkook has already noticed. Lotus, Nova, design system: one line each. Go!",
+      "npcLine_vi": "Chào buổi sáng, Sunshine Platform! 🌞 Stand-up chương trình, và hôm nay em điều phối nhé, Program Manager. Anh chỉ là một tech lead khiêm tốn cầm bút lông. Nhưng báo trước một chút (heads-up): Copter vừa đi ngang qua với một hộp bánh tart trứng. Hộp NHỎ. Jungkook để ý rồi. Lotus, Nova, hệ thống thiết kế (design system): mỗi bên một dòng. Bắt đầu!",
+      "guide_vi": "Stand-up cấp chương trình: mỗi dự án một dòng, nêu điều quan trọng nhất và rủi ro chung. Heads-up = báo trước để người khác kịp chuẩn bị.",
+      "choices": [
+        {
+          "text": "Lotus: phase 2 is on track. Nova: waiting on Daniel's migration, new date Thursday. Design system: buttons done. One shared risk: I'm seeing Bank at nine.",
+          "text_vi": "Lotus: giai đoạn 2 đúng tiến độ. Nova: đang chờ đợt chuyển hệ thống (migration) của Daniel, ngày mới là thứ Năm. Hệ thống thiết kế: xong phần nút bấm. Một rủi ro chung: chín giờ em gặp anh Bank.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Mỗi dự án một dòng, có ngày cụ thể, và nêu luôn rủi ro chung mà ai cũng đang lo. Gọn và thật.",
+          "next": "rumour"
+        },
+        {
+          "text": "Quick round, owners speak for themselves: Jimin for Lotus, Jungkook for Nova, Linh for the design system. I'll close with the program view and anything that crosses projects, so we don't repeat ourselves.",
+          "text_vi": "Một vòng nhanh, ai phụ trách thì tự nói: Jimin cho Lotus, Jungkook cho Nova, Linh cho hệ thống thiết kế. Em sẽ chốt bằng góc nhìn toàn chương trình và những gì liên quan nhiều dự án, để mình không nói lặp lại.",
+          "score": 22,
+          "explain_vi": "Để người phụ trách tự báo cáo là cách điều phối tốt. Chỉ hơi dài cho một buổi stand-up.",
+          "next": "owners"
+        },
+        {
+          "text": "Everything's green everywhere, no need to go project by project. Let's keep it quick today, I have a meeting with Bank at nine and I'd like a coffee first.",
+          "text_vi": "Mọi thứ đều xanh hết, khỏi cần đi từng dự án. Hôm nay làm nhanh thôi, chín giờ em có cuộc họp với anh Bank và em muốn uống cà phê trước.",
+          "score": 8,
+          "explain_vi": "Nova đang chờ migration, không thể là 'xanh hết'. Stand-up chương trình tồn tại để thấy được rủi ro chéo.",
+          "react": "Green everywhere? Then why is Daniel hiding behind his monitor?",
+          "react_vi": "Xanh hết á? Vậy sao Daniel đang nấp sau màn hình kia?",
+          "better": "Lotus: on track. Nova: waiting on Daniel's migration, new date Thursday. Design system: buttons done.",
+          "better_vi": "Lotus: đúng tiến độ. Nova: đang chờ migration của Daniel, ngày mới là thứ Năm. Hệ thống thiết kế: xong phần nút bấm.",
+          "next": "rumour"
+        },
+        {
+          "text": "First item on the agenda: who ate the other egg tarts? I'm opening an investigation, with Copter as my main witness.",
+          "text_vi": "Mục đầu tiên trong chương trình họp: ai đã ăn chỗ bánh tart còn lại? Em sẽ mở một cuộc điều tra, với Copter là nhân chứng chính.",
+          "score": 2,
+          "explain_vi": "Copter sẽ khai thật hết, vì anh ấy không biết nói dối. Nhưng stand-up không phải phiên toà. 🥧",
+          "react": "Copter can't lie under questioning. That's not fair on Copter!",
+          "react_vi": "Copter không biết nói dối khi bị hỏi. Thế là không công bằng với Copter!",
+          "better": "Lotus: on track. Nova: waiting on the migration. Design system: buttons done.",
+          "better_vi": "Lotus: đúng tiến độ. Nova: đang chờ migration. Hệ thống thiết kế: xong phần nút bấm.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "owners",
+      "npcLine": "Jimin: \"Lotus: phase 2 sprint two on track.\" Jungkook: \"nova: blocked on the migration till thursday.\" Linh: \"Design system: buttons done, date picker next.\" Then everyone looks at you for the program view. J-Hope mouths: one sentence!",
+      "npcLine_vi": "Jimin: \"Lotus: sprint thứ hai của giai đoạn 2 đúng tiến độ.\" Jungkook: \"nova: bị chặn vì đợt chuyển hệ thống tới thứ năm.\" Linh: \"Hệ thống thiết kế: xong nút bấm, tiếp theo là thành phần chọn ngày.\" Rồi mọi người nhìn bạn để nghe góc nhìn toàn chương trình. J-Hope nhép miệng: một câu thôi!",
+      "guide_vi": "Góc nhìn chương trình: không lặp lại từng dự án, chỉ nêu điều liên quan tới nhiều dự án (phụ thuộc chéo, rủi ro chung).",
+      "choices": [
+        {
+          "text": "Program view: one cross-project dependency, the migration on Thursday, and one shared risk: I'm seeing Bank at nine.",
+          "text_vi": "Góc nhìn chương trình: một phụ thuộc chéo giữa các dự án là đợt chuyển hệ thống hôm thứ Năm, và một rủi ro chung: chín giờ em gặp anh Bank.",
+          "score": 25,
+          "explain_vi": "Không lặp lại, chỉ thêm đúng phần chỉ Program Manager thấy được: phụ thuộc chéo và rủi ro chung.",
+          "next": "rumour"
+        },
+        {
+          "text": "Thanks, everyone. So, to sum up: Lotus is on track, Nova is blocked until Thursday, and the design system has finished its buttons and is moving on to the date picker next.",
+          "text_vi": "Cảm ơn mọi người. Vậy tóm lại: Lotus đúng tiến độ, Nova bị chặn tới thứ Năm, còn hệ thống thiết kế đã xong nút bấm và tiếp theo sẽ làm thành phần chọn ngày.",
+          "score": 10,
+          "explain_vi": "Bạn vừa đọc lại y nguyên điều mọi người nói. Góc nhìn chương trình phải thêm được điều mới.",
+          "react": "That's a perfect echo! Now the part only you can see. One sentence!",
+          "react_vi": "Nhắc lại hoàn hảo! Giờ tới phần chỉ em mới thấy được. Một câu thôi!",
+          "better": "Program view: one dependency, the migration on Thursday, and one shared risk: my nine o'clock with Bank.",
+          "better_vi": "Góc nhìn chương trình: một phụ thuộc là đợt chuyển hệ thống hôm thứ Năm, và một rủi ro chung: cuộc gặp anh Bank lúc chín giờ.",
+          "next": "rumour"
+        }
+      ]
+    },
+    {
+      "id": "rumour",
+      "npcLine": "Jungkook, not looking up from his phone: \"small box of egg tarts = budget cut. V says the printer printed a page that said RESTRUCTURE. then it jammed.\" RM, from his desk: \"It wasn't me.\" Everyone turns to look at you.",
+      "npcLine_vi": "Jungkook, không rời mắt khỏi điện thoại: \"hộp bánh nhỏ = cắt ngân sách. V bảo máy in vừa in ra một trang ghi TÁI CƠ CẤU. rồi kẹt giấy.\" Anh RM nói vọng từ bàn: \"Không phải anh.\" Mọi người quay sang nhìn bạn.",
+      "guide_vi": "Rumour mill = 'cối xay tin đồn', nơi tin đồn lan rất nhanh trong công ty. Đừng xác nhận điều bạn chưa biết, cũng đừng phủ nhận chắc nịch. Hứa cập nhật khi có thông tin thật.",
+      "choices": [
+        {
+          "text": "I don't know yet, and I won't guess. I'm seeing Bank at nine. Let's not feed the rumour mill; I'll share what I can by lunch.",
+          "text_vi": "Em chưa biết, và em sẽ không đoán. Chín giờ em gặp anh Bank. Mình đừng tiếp sức cho 'cối xay tin đồn' (rumour mill) nữa; trước giờ trưa em sẽ chia sẻ những gì có thể.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Thành thật về điều chưa biết, không đoán mò, và hẹn giờ cập nhật cụ thể. Tin đồn dừng lại ở đây.",
+          "next": "hold"
+        },
+        {
+          "text": "Fair question. Honestly, I have no information about the budget yet, so anything I said now would be speculation. I'll come back to you all today, as soon as I've spoken to Bank and know what's real.",
+          "text_vi": "Câu hỏi hợp lý. Thật lòng là em chưa có thông tin gì về ngân sách, nên giờ nói gì cũng chỉ là suy đoán. Em sẽ quay lại với mọi người trong hôm nay, ngay sau khi nói chuyện với anh Bank và biết đâu là sự thật.",
+          "score": 22,
+          "explain_vi": "Đúng tinh thần, chỉ dài hơn cần thiết. Một mốc giờ cụ thể sẽ làm team yên tâm hơn.",
+          "next": "hold"
+        },
+        {
+          "text": "Relax, there's definitely no budget cut. Small egg tarts are just part of a new healthy-eating policy.",
+          "text_vi": "Bình tĩnh, chắc chắn không có cắt ngân sách đâu. Bánh tart nhỏ chỉ là một phần của chính sách ăn uống lành mạnh mới thôi.",
+          "score": 8,
+          "explain_vi": "Bạn chưa gặp anh Bank mà đã hứa 'chắc chắn'. Nếu tin đồn đúng, team sẽ mất lòng tin vào bạn.",
+          "react": "'Definitely'? You haven't even seen Bank yet! Careful with promises, PM!",
+          "react_vi": "'Chắc chắn' á? Em còn chưa gặp anh Bank mà! Cẩn thận với lời hứa nhé, PM!",
+          "better": "I don't know yet, and I won't guess. I'll share what I can by lunch.",
+          "better_vi": "Em chưa biết, và em sẽ không đoán. Trước giờ trưa em sẽ chia sẻ những gì có thể.",
+          "next": "hold"
+        },
+        {
+          "text": "Yes, it's a budget cut. Probably a big one. Update your CVs, everyone.",
+          "text_vi": "Đúng rồi, cắt ngân sách đấy. Chắc là cắt mạnh. Mọi người cập nhật CV đi.",
+          "score": 2,
+          "explain_vi": "Bạn vừa biến một tin đồn thành 'tin chính thức' từ miệng Program Manager. Năm người vừa mở LinkedIn. 😱",
+          "react": "Whoa! Jungkook just opened LinkedIn. On the big screen.",
+          "react_vi": "Trời! Jungkook vừa mở LinkedIn. Trên màn hình lớn.",
+          "better": "I don't know yet, and I won't guess. I'm seeing Bank at nine.",
+          "better_vi": "Em chưa biết, và em sẽ không đoán. Chín giờ em gặp anh Bank.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "hold",
+      "npcLine": "Nice. Now, Linh wanted to start the date-picker component today. Three days of work. If the budget really is cut, it might be wasted. Do we start, or wait?",
+      "npcLine_vi": "Hay. Giờ thì, Linh định bắt đầu làm thành phần chọn ngày (date picker) hôm nay. Ba ngày công. Nếu ngân sách thật sự bị cắt, có thể phí công. Mình bắt đầu, hay chờ?",
+      "guide_vi": "Hold off = tạm hoãn, chờ thêm. Khi sắp có quyết định lớn trong vài giờ tới, hoãn việc mới là hợp lý, nhưng đừng để team ngồi không.",
+      "choices": [
+        {
+          "text": "Let's hold off until lunch. Linh, could you finish the form validation in the meantime? We need that whatever happens.",
+          "text_vi": "Mình tạm hoãn (hold off) tới giờ trưa nhé. Linh, trong lúc chờ bạn hoàn thiện phần kiểm tra dữ liệu biểu mẫu được không? Dù thế nào mình cũng cần phần đó.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Hoãn đúng vài giờ, và giao ngay một việc chắc chắn cần. Không phí công, không ngồi không.",
+          "next": "end"
+        },
+        {
+          "text": "Start it, but in small pieces. If the plan changes at lunch, we'll have lost a morning at most, not three days, and nobody sits idle waiting for news.",
+          "text_vi": "Cứ bắt đầu, nhưng chia nhỏ ra. Nếu trưa nay kế hoạch thay đổi, cùng lắm mình mất một buổi sáng chứ không phải ba ngày, và không ai phải ngồi chờ tin.",
+          "score": 22,
+          "explain_vi": "Giới hạn rủi ro bằng cách chia nhỏ. Hợp lý, dù có thể vẫn mất một buổi sáng.",
+          "next": "end"
+        },
+        {
+          "text": "Let's freeze everything until further notice. Nobody starts anything new this week, just to be safe, until the budget is completely clear.",
+          "text_vi": "Mình đóng băng mọi thứ cho tới khi có thông báo mới. Tuần này không ai bắt đầu việc gì mới, cho chắc ăn, tới khi ngân sách hoàn toàn rõ ràng.",
+          "score": 8,
+          "explain_vi": "Đóng băng cả tuần vì một cuộc họp lúc chín giờ? Team sẽ ngồi không, và tin đồn càng lan mạnh.",
+          "react": "Freeze everything? Linh just put her headphones on and stared at the wall.",
+          "react_vi": "Đóng băng mọi thứ? Linh vừa đeo tai nghe lên và nhìn chằm chằm vào tường.",
+          "better": "Let's hold off until lunch. Linh, could you finish the form validation meanwhile?",
+          "better_vi": "Mình tạm hoãn tới giờ trưa nhé. Linh, trong lúc chờ bạn hoàn thiện phần kiểm tra biểu mẫu nhé?",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Ten minutes, three projects, zero panic. Okay, a little panic from Jungkook. Good luck at nine! If Bank offers you an egg tart, count them first. RM, from behind the printer: \"And for the record, it really wasn't me.\"",
+      "npcLine_vi": "Mười phút, ba dự án, không chút hoảng loạn. Thôi được, Jungkook có hoảng một chút. Chúc em may mắn lúc chín giờ! Nếu anh Bank mời bánh tart, đếm số bánh trước nhé. Anh RM nói vọng ra từ sau máy in: \"Và nói cho rõ nhé, thật sự không phải anh.\"",
+      "end": true
+    }
+  ]
+}

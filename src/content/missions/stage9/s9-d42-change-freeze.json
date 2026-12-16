@@ -1,0 +1,138 @@
+{
+  "id": "s9-d42-change-freeze",
+  "stage": 9,
+  "day": 42,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Agree the migration weekend with Suga",
+  "title_vi": "Thống nhất cuối tuần chuyển đổi hạ tầng với Suga",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "requires": [
+    "s9-d42-dependency-map"
+  ],
+  "vocab": [
+    "maintenance-window",
+    "change-freeze",
+    "skeleton-crew"
+  ],
+  "xp": 20,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Suga is at the helpdesk, hood up, eyes half-closed. \"Daniel told me. Migration weekend. Saturday.\" A long pause. \"I need three things. A maintenance window. A change freeze. And a nap before both.\" He doesn't open his eyes. \"Go.\"",
+      "npcLine_vi": "Suga ngồi ở quầy hỗ trợ IT, trùm mũ, mắt lim dim. \"Daniel nói rồi. Cuối tuần chuyển đổi. Thứ Bảy.\" Im lặng một lúc lâu. \"Anh cần ba thứ. Một khung giờ bảo trì. Một đợt đóng băng thay đổi. Và một giấc ngủ trưa trước cả hai.\" Anh ấy không mở mắt. \"Nói đi.\"",
+      "guide_vi": "Maintenance window = khung giờ bảo trì đã báo trước, lúc hệ thống có thể bị gián đoạn. Change freeze = đóng băng thay đổi: không ai được deploy hay sửa hệ thống trong một khoảng thời gian.",
+      "choices": [
+        {
+          "text": "Saturday ten p.m. to Sunday six a.m. as the maintenance window, and a change freeze from Friday noon. I'll announce both today and tell Mara and Priya.",
+          "text_vi": "Khung giờ bảo trì (maintenance window) từ mười giờ tối thứ Bảy tới sáu giờ sáng Chủ nhật, và đóng băng thay đổi (change freeze) từ trưa thứ Sáu. Em sẽ thông báo cả hai trong hôm nay và báo cho Mara với Priya.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Giờ cụ thể, người được báo cụ thể. Suga không phải hỏi thêm câu nào, đúng thứ anh ấy thích.",
+          "next": "crew"
+        },
+        {
+          "text": "Of course. What window do you need, and when should the freeze start? I'll get both announced and cleared with the two clients by the end of the day.",
+          "text_vi": "Dạ được. Anh cần khung giờ nào, và đợt đóng băng nên bắt đầu lúc nào? Em sẽ thông báo và xin xác nhận của cả hai khách hàng trước cuối ngày.",
+          "score": 22,
+          "explain_vi": "Hỏi chuyên gia trước khi quyết, và nhận phần việc với khách hàng.",
+          "next": "crew"
+        },
+        {
+          "text": "Do we really need a freeze? The teams have a lot to ship this week. Maybe everyone just deploys carefully on Friday and Saturday, and we hope nothing clashes.",
+          "text_vi": "Mình có thật sự cần đóng băng không anh? Tuần này các team có nhiều thứ phải ra lắm. Hay mọi người cứ deploy cẩn thận vào thứ Sáu với thứ Bảy, rồi hy vọng không có gì đụng nhau.",
+          "score": 8,
+          "explain_vi": "Deploy trong lúc chuyển đổi hạ tầng là cách nhanh nhất để không biết lỗi do đâu ra.",
+          "react": "Hope. Not a strategy. Also not a deploy tool.",
+          "react_vi": "Hy vọng. Không phải chiến lược. Cũng không phải công cụ deploy.",
+          "better": "A maintenance window on Saturday night, and a change freeze from Friday noon. I'll announce both today.",
+          "better_vi": "Một khung giờ bảo trì vào tối thứ Bảy, và đóng băng thay đổi từ trưa thứ Sáu. Em sẽ thông báo cả hai trong hôm nay.",
+          "next": "crew"
+        }
+      ]
+    },
+    {
+      "id": "crew",
+      "npcLine": "Suga nods, very slightly. An energy-saving nod. \"Fine. Next. Who's on the weekend? Daniel and me. That's it. If the database fights back at 3 a.m., two isn't enough. One of us will be asleep. Probably me.\"",
+      "npcLine_vi": "Suga gật đầu, rất khẽ. Một cái gật đầu tiết kiệm năng lượng. \"Được. Tiếp. Ai trực cuối tuần? Daniel và anh. Hết. Nếu cơ sở dữ liệu chống trả lúc 3 giờ sáng, hai người là không đủ. Một trong hai sẽ ngủ gật. Chắc là anh.\"",
+      "guide_vi": "Skeleton crew = đội tối thiểu, chỉ đủ người để giữ mọi thứ chạy. Với việc rủi ro như chuyển đổi hạ tầng, cần đủ người để thay ca, và cho nghỉ bù sau đó.",
+      "choices": [
+        {
+          "text": "Then let's add Jungkook for the database and keep a skeleton crew on call: two people awake, one resting. And all three of you take Monday off. That's not optional.",
+          "text_vi": "Vậy mình thêm Jungkook cho phần cơ sở dữ liệu, và giữ một đội trực tối thiểu (skeleton crew): hai người thức, một người nghỉ. Và cả ba anh được nghỉ thứ Hai. Không phải tuỳ chọn đâu nhé.",
+          "score": 25,
+          "rep": {
+            "team": 2
+          },
+          "explain_vi": "Thêm đúng chuyên môn, chia ca hợp lý, và bắt buộc nghỉ bù. Quan tâm con người thật sự.",
+          "next": "rollback"
+        },
+        {
+          "text": "Fair. Who else knows the database well enough? I'll ask J-Hope to lend us someone for Saturday night, and you get Monday and Tuesday morning off.",
+          "text_vi": "Hợp lý ạ. Còn ai rành cơ sở dữ liệu nữa không anh? Em sẽ nhờ anh J-Hope cho mượn một người tối thứ Bảy, và anh được nghỉ thứ Hai với sáng thứ Ba.",
+          "score": 22,
+          "explain_vi": "Tìm thêm người và cho nghỉ bù. Tốt.",
+          "next": "rollback"
+        },
+        {
+          "text": "Just drink more coffee. Or energy drinks. A lot of energy drinks. Like, an alarming amount.",
+          "text_vi": "Anh cứ uống thêm cà phê. Hoặc nước tăng lực. Thật nhiều nước tăng lực. Kiểu, nhiều tới mức đáng báo động.",
+          "score": 3,
+          "explain_vi": "Nước tăng lực không phải kế hoạch nhân sự, nhất là cho một người vừa trực đêm. ☕",
+          "react": "My pulse is already a deploy pipeline. No.",
+          "react_vi": "Mạch của anh giờ đã chạy như một quy trình deploy tự động (pipeline) rồi. Không.",
+          "better": "Let's add Jungkook for the database and keep a skeleton crew on call. And you all take Monday off.",
+          "better_vi": "Mình thêm Jungkook cho phần cơ sở dữ liệu và giữ một đội trực tối thiểu. Và cả nhóm được nghỉ thứ Hai.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "rollback",
+      "npcLine": "\"One more.\" Suga finally opens one eye. \"If it fails at 4 a.m., who decides to roll back? Not me. I'll be asleep. Or crying. Quietly.\"",
+      "npcLine_vi": "\"Thêm một chuyện.\" Cuối cùng Suga cũng mở một mắt. \"Nếu nó hỏng lúc 4 giờ sáng, ai quyết định quay về bản cũ? Không phải anh. Anh sẽ đang ngủ. Hoặc đang khóc. Lặng lẽ.\"",
+      "guide_vi": "Quyết định quay lui (rollback) nên được thống nhất từ trước: ai quyết, dựa trên tiêu chí gì, lúc mấy giờ. Đừng để mọi người phải họp lúc 4 giờ sáng.",
+      "choices": [
+        {
+          "text": "Daniel decides, no meeting needed. If payments aren't healthy by four, he rolls back, and I'll take the calls with the clients in the morning.",
+          "text_vi": "Daniel quyết, không cần họp. Nếu tới bốn giờ mà phần thanh toán chưa ổn, anh ấy cho quay về bản cũ, và sáng hôm sau em sẽ nghe điện thoại của khách hàng.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Một người quyết, một mốc giờ, một tiêu chí, và bạn nhận phần khó nhất: nói chuyện với khách hàng.",
+          "next": "end"
+        },
+        {
+          "text": "Let's agree the rule now: if it's not healthy by four a.m., we roll back, no debate. Daniel makes the call and texts me, and I handle Mara and Priya.",
+          "text_vi": "Mình thống nhất luật ngay bây giờ: nếu tới bốn giờ sáng chưa ổn thì quay về bản cũ, không tranh luận. Daniel quyết và nhắn em, còn em lo phần Mara với Priya.",
+          "score": 22,
+          "explain_vi": "Luật rõ ràng được chốt trước. Rất tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Call me and I'll decide. Any time, even at four a.m. I'll probably be awake anyway, refreshing Slack, so it's no trouble at all.",
+          "text_vi": "Cứ gọi em, em sẽ quyết. Giờ nào cũng được, kể cả bốn giờ sáng. Đằng nào em cũng thức, ngồi làm mới Slack, nên không phiền gì đâu.",
+          "score": 8,
+          "explain_vi": "Người quyết nên là người đang nhìn hệ thống, không phải người vừa bị đánh thức. Và thức cả đêm xem Slack là một dấu hiệu đáng lo.",
+          "react": "You'd decide a rollback half asleep? I did that once. We rolled back the coffee machine.",
+          "react_vi": "Em định quyết quay lui khi đang ngái ngủ á? Anh từng làm vậy rồi. Bọn anh quay lui luôn cái máy pha cà phê.",
+          "better": "Daniel decides. If payments aren't healthy by four, he rolls back, and I'll take the client calls.",
+          "better_vi": "Daniel quyết. Nếu tới bốn giờ phần thanh toán chưa ổn, anh ấy cho quay về bản cũ, còn em lo các cuộc gọi với khách hàng.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Suga writes on a sticky note: \"Sat 22:00. Freeze Fri 12:00. JK + snacks. Rollback 04:00. Mon off.\" He sticks it to his monitor, then puts his head on the desk. \"Good plan.\" Muffled. \"Wake me at the freeze.\"",
+      "npcLine_vi": "Suga viết lên một tờ giấy nhớ: \"T7 22:00. Đóng băng T6 12:00. JK + đồ ăn vặt. Quay lui 04:00. T2 nghỉ.\" Anh ấy dán nó lên màn hình, rồi gục đầu xuống bàn. \"Kế hoạch tốt.\" Giọng nghẹt nghẹt. \"Tới giờ đóng băng thì gọi anh dậy.\"",
+      "end": true
+    }
+  ]
+}

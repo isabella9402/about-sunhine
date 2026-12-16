@@ -1,0 +1,94 @@
+{
+  "id": "s10-d49-status-page",
+  "stage": 10,
+  "day": 49,
+  "kind": "side",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Fix the status page before Suga publishes",
+  "title_vi": "Sửa trang trạng thái trước khi Suga đăng",
+  "npc": "suga",
+  "location": "it_helpdesk",
+  "vocab": [
+    "status-page",
+    "speculate"
+  ],
+  "xp": 15,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "status page draft. Copter wrote it. read it before I press publish.\n> 'Nova is down because a data centre in Singapore is on fire, probably. Possibly ants.'\nCopter says it's true that he *thinks* that. that's the problem.",
+      "npcLine_vi": "bản nháp trang trạng thái. Copter viết. em đọc đi trước khi anh bấm đăng.\n> 'Nova bị sập vì một trung tâm dữ liệu ở Singapore đang cháy, có lẽ vậy. Cũng có thể do kiến.'\nCopter nói đúng là cậu ấy *nghĩ* như vậy thật. vấn đề nằm ở đó.",
+      "guide_vi": "Status page = trang trạng thái công khai về tình hình hệ thống. Speculate = suy đoán. Trên trang trạng thái, chỉ viết điều đã xác nhận.",
+      "choices": [
+        {
+          "text": "please don't publish 😅 let's not speculate. try: '09:05 Nova tracking is unavailable due to a cloud provider outage. Next update by 10:00.'",
+          "text_vi": "anh đừng đăng nhé 😅 mình đừng suy đoán. thử thế này: '09:05 Dịch vụ theo dõi của Nova không khả dụng do sự cố của nhà cung cấp đám mây. Cập nhật tiếp theo trước 10:00.'",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Thông báo trạng thái chuẩn: thời gian, cái gì bị ảnh hưởng, nguyên nhân đã xác nhận, giờ cập nhật tiếp theo. Không đoán.",
+          "next": "resolved"
+        },
+        {
+          "text": "can we keep it to facts? what's affected, since when, and when the next update is. no ants, no fire, no guesses",
+          "text_vi": "mình chỉ giữ sự thật được không anh? cái gì bị ảnh hưởng, từ khi nào, và khi nào cập nhật tiếp. không kiến, không cháy, không đoán",
+          "score": 22,
+          "explain_vi": "Đúng khung, chỉ chưa viết lại câu cụ thể.",
+          "next": "resolved"
+        },
+        {
+          "text": "honestly it's kind of funny, and people like a human touch on status pages. maybe just remove the ants part and post the rest as it is?",
+          "text_vi": "nói thật cũng hơi buồn cười, mà người ta thích trang trạng thái có chút tình người. hay bỏ đoạn con kiến đi rồi đăng phần còn lại như cũ?",
+          "score": 8,
+          "explain_vi": "\"Đang cháy, có lẽ vậy\" vẫn là suy đoán, và trang trạng thái là văn bản công khai. Khách hàng và báo chí đều đọc.",
+          "react": "a data centre 'on fire, probably'. the provider's lawyers like a human touch too.",
+          "react_vi": "một trung tâm dữ liệu 'đang cháy, có lẽ vậy'. luật sư của nhà cung cấp cũng thích chút tình người lắm.",
+          "better": "let's not speculate: '09:05 Nova tracking is unavailable due to a cloud provider outage.'",
+          "better_vi": "mình đừng suy đoán: '09:05 Dịch vụ theo dõi của Nova không khả dụng do sự cố của nhà cung cấp đám mây.'",
+          "next": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "resolved",
+      "npcLine": "fine. published, 09:05. next question: Lotus is back. do I mark it 'resolved'? Daniel says 'monitoring'. I say 'resolved', so I can sleep.",
+      "npcLine_vi": "được. đã đăng, 09:05. câu hỏi tiếp: Lotus chạy lại rồi. anh đánh dấu 'đã xử lý xong' nhé? Daniel bảo 'đang theo dõi'. anh bảo 'xong rồi', để anh còn đi ngủ.",
+      "choices": [
+        {
+          "text": "'monitoring' for now: it's running on the backup region. we call it resolved once Singapore is stable. then you sleep. I promise",
+          "text_vi": "tạm thời ghi 'đang theo dõi' nhé anh: nó đang chạy trên vùng dự phòng. khi nào Singapore ổn định thì mới ghi là xong. lúc đó anh ngủ. em hứa",
+          "score": 25,
+          "explain_vi": "Trạng thái trung thực, có điều kiện rõ ràng để chuyển sang \"đã xử lý\", và một lời hứa cho Suga.",
+          "next": "end"
+        },
+        {
+          "text": "let's say 'recovered, monitoring'. honest and clear. and you can nap on the beanbag, I'll cover pings for 20 minutes",
+          "text_vi": "ghi 'đã khôi phục, đang theo dõi' nhé. trung thực và rõ ràng. anh cứ chợp mắt trên ghế lười, em trực tin nhắn giúp anh 20 phút",
+          "score": 22,
+          "explain_vi": "Trung thực, và chăm lo cho người trong team.",
+          "next": "end"
+        },
+        {
+          "text": "mark it resolved, it's working now and nobody reads the details anyway. one less thing to update, and you get to go back to sleep sooner",
+          "text_vi": "đánh dấu xong luôn đi anh, giờ chạy rồi mà đằng nào cũng chẳng ai đọc chi tiết. bớt một thứ phải cập nhật, anh lại được ngủ sớm hơn",
+          "score": 8,
+          "explain_vi": "Nếu nó sập lại, bạn sẽ phải \"mở lại\" sự cố trước mặt khách hàng. Mất uy tín gấp đôi.",
+          "react": "tempting. if it breaks again, we reopen it, and I never sleep again.",
+          "react_vi": "nghe hấp dẫn đấy. nhưng nếu nó hỏng lại, mình phải mở lại sự cố, và anh sẽ không bao giờ được ngủ nữa.",
+          "better": "'monitoring' for now: it's on the backup region. we call it resolved once Singapore is stable",
+          "better_vi": "tạm thời ghi 'đang theo dõi': nó đang chạy trên vùng dự phòng. khi nào Singapore ổn định thì mới ghi là xong",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "status page: honest. timestamps: correct. ants: zero. ...I've been awake for six hours. is this what being a director is like? no thanks. 👍 good call. going to rest my eyes. not sleeping. monitoring. with my eyes closed.",
+      "npcLine_vi": "trang trạng thái: trung thực. mốc thời gian: chính xác. kiến: không con nào. ...anh thức sáu tiếng liền rồi. làm giám đốc là thế này à? thôi khỏi. 👍 quyết định chuẩn. anh đi nghỉ mắt đây. không phải ngủ. là theo dõi. bằng mắt nhắm.",
+      "end": true
+    }
+  ]
+}

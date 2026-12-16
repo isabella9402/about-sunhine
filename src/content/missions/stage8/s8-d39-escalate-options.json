@@ -1,0 +1,185 @@
+{
+  "id": "s8-d39-escalate-options",
+  "stage": 8,
+  "day": 39,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Escalate the conflict with options",
+  "title_vi": "Báo cáo lên kèm các phương án",
+  "npc": "bank",
+  "location": "ceo_office",
+  "requires": [
+    "s8-d39-portfolio-status"
+  ],
+  "vocab": [
+    "opportunity-cost",
+    "tie-breaker",
+    "trade-off"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Sit. J-Hope is here. Egg tarts are here. Copter is taking minutes. Jungkook is one person. Lotus and Nova both want him. You have options. Go.",
+      "npcLine_vi": "Ngồi đi. J-Hope có mặt. Bánh tart trứng có mặt. Copter đang ghi biên bản. Jungkook chỉ có một người. Lotus và Nova đều muốn cậu ấy. Em có phương án. Nói đi.",
+      "guide_vi": "Báo cáo lên kèm phương án: nêu ngắn từng phương án, sự đánh đổi (trade-off) của nó, rồi đưa ra đề xuất của bạn.",
+      "choices": [
+        {
+          "text": "Three options. A: Jungkook on Nova, and Lotus phase 2 starts with design, one sprint later for backend. B: Jungkook on Lotus, and Nova's milestone slips. C: split him, and both slip. I recommend A.",
+          "text_vi": "Ba phương án ạ. A: Jungkook làm Nova, Lotus giai đoạn 2 bắt đầu bằng thiết kế, phần backend lùi một sprint. B: Jungkook làm Lotus, cột mốc của Nova bị trễ. C: chia đôi cậu ấy, và cả hai cùng trễ. Em đề xuất A.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Ba phương án, mỗi cái một hệ quả, và một đề xuất rõ ràng. Đúng cách báo cáo lên.",
+          "next": "why"
+        },
+        {
+          "text": "The trade-off is simple: whichever project gets Jungkook keeps its date, and the other slips by a sprint. Splitting him makes both late. I'd put him on Nova, and here's why.",
+          "text_vi": "Sự đánh đổi rất đơn giản: dự án nào có Jungkook thì giữ được ngày, dự án kia trễ một sprint. Chia đôi cậu ấy thì cả hai cùng trễ. Em sẽ xếp cậu ấy vào Nova, và đây là lý do.",
+          "score": 22,
+          "explain_vi": "Nêu bản chất đánh đổi gọn gàng, rồi đi vào đề xuất. Tốt.",
+          "next": "why"
+        },
+        {
+          "text": "Honestly, I don't know. Both clients are important, so I thought you'd prefer to decide. Whatever you choose, I'll make it work.",
+          "text_vi": "Nói thật là em không biết. Cả hai khách hàng đều quan trọng, nên em nghĩ anh muốn tự quyết. Anh chọn gì em cũng sẽ làm cho được.",
+          "score": 8,
+          "explain_vi": "Bạn mang vấn đề lên mà không mang đề xuất. CEO cần người phân tích, không cần người chuyển tin.",
+          "react": "You brought me a problem and a promise. I asked for options.",
+          "react_vi": "Em mang cho anh một vấn đề và một lời hứa. Anh cần phương án.",
+          "better": "Three options, A, B and C, with the trade-off for each. I recommend A.",
+          "better_vi": "Ba phương án A, B và C, kèm đánh đổi của từng cái. Em đề xuất A.",
+          "next": "why"
+        },
+        {
+          "text": "Option D: we hire three Jungkooks by Monday. I've drafted a job ad. It says 'must be Jungkook'.",
+          "text_vi": "Phương án D: tuyển ba Jungkook trước thứ Hai. Em soạn tin tuyển dụng rồi. Ghi là 'bắt buộc phải là Jungkook'.",
+          "score": 2,
+          "explain_vi": "Tuyển ba Jungkook trước thứ Hai. Jin vừa đánh rơi bút ở phòng bên cạnh.",
+          "react": "Jin will cry. Hiring takes two months. Real options.",
+          "react_vi": "Jin sẽ khóc. Tuyển người mất hai tháng. Phương án thật đi.",
+          "better": "Three options with trade-offs. I recommend putting Jungkook on Nova.",
+          "better_vi": "Ba phương án kèm đánh đổi. Em đề xuất xếp Jungkook vào Nova.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "npcLine": "Bank takes an egg tart but doesn't eat it. \"Why Nova? Mara has been with us a year. Nova is brand new.\" Copter writes: 'Egg tart: held, not eaten.'",
+      "npcLine_vi": "Bank cầm một cái bánh tart trứng nhưng không ăn. \"Sao lại là Nova? Mara đã làm với mình một năm. Nova thì mới toanh.\" Copter ghi: 'Bánh tart: cầm, chưa ăn.'",
+      "guide_vi": "Opportunity cost = chi phí cơ hội: giá trị của phương án bạn phải từ bỏ. Biện luận bằng chi phí và lợi ích của từng bên, không bằng cảm tính.",
+      "choices": [
+        {
+          "text": "Because the opportunity cost is lower. Lotus phase 2 starts with two weeks of design that doesn't need backend. Nova's first milestone is tied to a payment and a brand-new relationship.",
+          "text_vi": "Vì chi phí cơ hội thấp hơn. Lotus giai đoạn 2 bắt đầu bằng hai tuần thiết kế, chưa cần backend. Còn cột mốc đầu tiên của Nova gắn với một khoản thanh toán và một mối quan hệ mới toanh.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Lý lẽ bằng chi phí cơ hội: bên nào mất ít hơn nếu thiếu Jungkook.",
+          "next": "mara"
+        },
+        {
+          "text": "Because Lotus can absorb a sprint. Linh and Jimin can start design, so the slip is small. If Nova misses its first milestone, we lose trust we haven't even built yet.",
+          "text_vi": "Vì Lotus chịu được một sprint. Linh và Jimin có thể bắt đầu thiết kế, nên độ trễ nhỏ. Nếu Nova trễ cột mốc đầu tiên, mình mất lòng tin mà mình còn chưa kịp xây.",
+          "score": 22,
+          "explain_vi": "Lý lẽ cụ thể, có người thay thế. Rất thuyết phục.",
+          "next": "mara"
+        },
+        {
+          "text": "Because Nova pays more. New clients are where the money is, and Mara will understand. She always does.",
+          "text_vi": "Vì Nova trả nhiều tiền hơn. Khách mới mới là chỗ ra tiền, còn chị Mara sẽ hiểu thôi. Chị ấy lúc nào cũng hiểu.",
+          "score": 8,
+          "explain_vi": "\"Chị ấy lúc nào cũng hiểu\" là cách nhanh nhất để mất một khách hàng trung thành.",
+          "react": "'She always does.' That is how you lose a loyal client.",
+          "react_vi": "'Chị ấy lúc nào cũng hiểu.' Đó là cách mất một khách hàng trung thành.",
+          "better": "Because the opportunity cost is lower: Lotus starts with design, and Nova's milestone is tied to a payment.",
+          "better_vi": "Vì chi phí cơ hội thấp hơn: Lotus bắt đầu bằng thiết kế, còn cột mốc của Nova gắn với một khoản thanh toán.",
+          "next": "mara"
+        }
+      ]
+    },
+    {
+      "id": "mara",
+      "npcLine": "J-Hope leans in. \"And if Mara pushes back? She asks for Jungkook by name.\" Bank looks at you. \"Who tells her? And when?\"",
+      "npcLine_vi": "J-Hope nghiêng người tới. \"Còn nếu Mara phản đối thì sao? Cô ấy toàn gọi tên Jungkook.\" Bank nhìn bạn. \"Ai báo cho cô ấy? Và khi nào?\"",
+      "guide_vi": "Khi quyết định gây bất lợi cho một bên, PM chủ động báo tin: sớm, trực tiếp, kèm lý do và điều họ vẫn nhận được.",
+      "choices": [
+        {
+          "text": "I'll tell her myself, today, before she hears it anywhere else. What she gets: design starts on time, Jungkook joins in sprint two, and a firm date for the points API.",
+          "text_vi": "Em sẽ tự báo cho chị ấy, ngay hôm nay, trước khi chị ấy nghe từ đâu khác. Chị ấy vẫn nhận được: thiết kế bắt đầu đúng hạn, Jungkook vào từ sprint hai, và một ngày chắc chắn cho API tích điểm.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Chủ động, sớm, trực tiếp, và nói rõ khách vẫn được gì.",
+          "next": "tiebreak"
+        },
+        {
+          "text": "I'll call Mara this afternoon. I'll be honest that another project has a hard milestone, without sharing its details, and offer her a weekly check-in on phase 2.",
+          "text_vi": "Chiều nay em sẽ gọi cho chị Mara. Em sẽ nói thật là có một dự án khác có cột mốc cứng, không tiết lộ chi tiết, và đề nghị một buổi cập nhật hằng tuần về giai đoạn 2.",
+          "score": 22,
+          "explain_vi": "Thành thật, giữ bí mật cho khách khác, và có cơ chế theo dõi.",
+          "next": "tiebreak"
+        },
+        {
+          "text": "Let's not tell her until she notices. Phase 2 is mostly design for now, so she might not even realise.",
+          "text_vi": "Mình đừng báo cho tới khi chị ấy tự nhận ra. Giai đoạn 2 giờ chủ yếu là thiết kế, có khi chị ấy còn không để ý.",
+          "score": 8,
+          "explain_vi": "Mara luôn nhận ra. Và khi khách tự phát hiện, vấn đề nhỏ thành vấn đề lòng tin.",
+          "react": "She will notice. She notices everything. She noticed my new haircut.",
+          "react_vi": "Cô ấy sẽ nhận ra. Cô ấy nhận ra mọi thứ. Cô ấy còn nhận ra kiểu tóc mới của anh.",
+          "better": "I'll tell her myself, today, with what she still gets and a firm date.",
+          "better_vi": "Em sẽ tự báo cho chị ấy, ngay hôm nay, kèm những gì chị ấy vẫn nhận được và một ngày chắc chắn.",
+          "next": "tiebreak"
+        }
+      ]
+    },
+    {
+      "id": "tiebreak",
+      "npcLine": "\"Good. Decision: option A. J-Hope agrees.\" Bank puts the egg tart down. \"This will happen again. I don't want to be the tie-breaker every time. Propose a rule.\"",
+      "npcLine_vi": "\"Tốt. Quyết định: phương án A. J-Hope đồng ý.\" Bank đặt cái bánh tart xuống. \"Chuyện này sẽ còn lặp lại. Anh không muốn lần nào cũng phải làm người phân xử. Đề xuất một quy tắc đi.\"",
+      "guide_vi": "Tie-breaker = người hoặc quy tắc phân xử khi hai bên ngang nhau. Đề xuất quy tắc ưu tiên rõ ràng để lần sau không phải leo thang lên CEO.",
+      "choices": [
+        {
+          "text": "Rule: contractual milestones beat internal dates, and earlier payments beat later ones. If it still ties, J-Hope and I decide together, and only come to you if we disagree.",
+          "text_vi": "Quy tắc: cột mốc trong hợp đồng ưu tiên hơn ngày nội bộ, khoản thanh toán sớm ưu tiên hơn khoản muộn. Nếu vẫn ngang nhau, anh J-Hope và em cùng quyết, và chỉ lên anh khi hai bên không thống nhất.",
+          "score": 25,
+          "rep": {
+            "boss": 2
+          },
+          "explain_vi": "Quy tắc rõ, có thứ tự, có người phân xử cấp dưới. Giải phóng CEO khỏi việc vặt.",
+          "next": "end"
+        },
+        {
+          "text": "A short weekly portfolio review with J-Hope. We look at both plans side by side, agree priorities in advance, and you get the result in Friday's report.",
+          "text_vi": "Một buổi rà soát danh mục ngắn mỗi tuần với anh J-Hope. Bọn em đặt hai kế hoạch cạnh nhau, thống nhất ưu tiên trước, và anh nhận kết quả trong báo cáo thứ Sáu.",
+          "score": 22,
+          "explain_vi": "Cơ chế định kỳ để phát hiện sớm. Tốt.",
+          "next": "end"
+        },
+        {
+          "text": "Maybe whoever shouts loudest gets him? Mara shouts very politely, but Priya might shout louder.",
+          "text_vi": "Hay là ai hét to nhất thì được cậu ấy? Chị Mara hét rất lịch sự, nhưng chị Priya có khi hét to hơn.",
+          "score": 8,
+          "explain_vi": "Ưu tiên theo người to tiếng thì lần sau ai cũng sẽ hét to hơn.",
+          "react": "Loudest wins? Then every client starts shouting. Even Mara. Politely.",
+          "react_vi": "Ai to nhất thắng á? Vậy là khách nào cũng bắt đầu hét. Kể cả Mara. Một cách lịch sự.",
+          "better": "Contractual milestones beat internal dates. If it still ties, J-Hope and I decide together.",
+          "better_vi": "Cột mốc hợp đồng ưu tiên hơn ngày nội bộ. Nếu vẫn ngang nhau, anh J-Hope và em cùng quyết.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Bank nods once. Then he finally eats the egg tart. Copter writes: 'Decision: option A. Rule agreed. Egg tart: eaten, 3:14 p.m.' J-Hope whispers: \"He ate it. That means yes.\" On the way out, Bank says: \"Options, not problems. Good.\" Four words. From Bank, that's a speech.",
+      "npcLine_vi": "Bank gật đầu một cái. Rồi cuối cùng cũng ăn cái bánh tart. Copter ghi: 'Quyết định: phương án A. Quy tắc đã thống nhất. Bánh tart: đã ăn, 3 giờ 14 chiều.' J-Hope thì thầm: \"Anh ấy ăn rồi. Nghĩa là đồng ý.\" Lúc bạn ra về, Bank nói: \"Phương án, không phải vấn đề. Tốt.\" Bốn chữ. Với Bank, đó là cả một bài diễn văn.",
+      "end": true
+    }
+  ]
+}
