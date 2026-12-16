@@ -254,3 +254,75 @@ describe('QA1 regressions', () => {
     expect(missionById('s1-hr-laptop')!.requires).toContain('s1-meet-mentor');
   });
 });
+
+describe('QA2 regressions', () => {
+  it('bubbles never leave the visible band: above if it fits, else below if it fits, else pinned under the top limit', async () => {
+    const { bubblePlacement } = await import('../src/game/funLogic');
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 0, max: 600 }),
+        fc.integer({ min: 10, max: 40 }),
+        fc.integer({ min: 8, max: 60 }),
+        fc.integer({ min: 0, max: 600 }),
+        fc.integer({ min: 0, max: 600 }),
+        (feet, head, bh, top, room) => {
+          const bottom = top + room;
+          const { y, flip } = bubblePlacement(feet, feet - head, bh, top, bottom);
+          if (flip) {
+            expect(y + bh + 3).toBeLessThanOrEqual(bottom);
+            expect(feet - head - bh - 3).toBeLessThan(top); // chỉ lật khi trên đầu không đủ chỗ
+          } else expect(y - bh - 3).toBeGreaterThanOrEqual(top);
+        },
+      ),
+      { numRuns: 3000 },
+    );
+  });
+
+  it('stacked bubbles never overlap, flipped ones included (bug: two-person chats drawn on top of each other)', async () => {
+    const { stackBox } = await import('../src/game/funLogic');
+    const box = fc.record({
+      x: fc.integer({ min: 0, max: 200 }),
+      y: fc.integer({ min: 0, max: 300 }),
+      bw: fc.integer({ min: 20, max: 90 }),
+      bh: fc.integer({ min: 8, max: 30 }),
+      flip: fc.boolean(),
+    });
+    const span = (b: { y: number; bh: number; flip: boolean }) => (b.flip ? [b.y, b.y + b.bh + 3] : [b.y - b.bh - 3, b.y]);
+    fc.assert(
+      fc.property(fc.array(box, { maxLength: 6 }), (raw) => {
+        const placed: (typeof raw)[number][] = [];
+        for (const b of raw) placed.push({ ...b, y: stackBox(b.x, b.y, b.bw, b.bh, b.flip, placed) });
+        for (let i = 0; i < placed.length; i++)
+          for (let j = 0; j < i; j++) {
+            const a = placed[i], b = placed[j];
+            if (Math.abs(a.x - b.x) >= (a.bw + b.bw) / 2 + 1) continue;
+            const [at, ab] = span(a), [bt, bb] = span(b);
+            expect(ab <= bt - 1 || at >= bb + 1, JSON.stringify([a, b])).toBe(true);
+          }
+      }),
+      { numRuns: 2000 },
+    );
+  });
+
+  it('walkers keep their chosen route and do not step straight back (bug: NPCs dithering A-B-A)', async () => {
+    const { nextStep } = await import('../src/game/routineLogic');
+    const { buildGrid } = await import('../src/game/grid');
+    const g = buildGrid();
+    const memo = {} as Parameters<typeof nextStep>[4];
+    let at = { x: 2, y: 11 };
+    const goal = { x: 30, y: 11 };
+    const seen: string[] = [];
+    for (let i = 0; i < 200 && !(at.x === goal.x && at.y === goal.y); i++) {
+      // đám đông thay đổi mỗi bước, nhưng không ai chắn đúng ô kế tiếp
+      const avoid = new Set<string>([`${at.x + 3},${at.y + 1}`, `${at.x + 5},${at.y - 1}`]);
+      const n = nextStep(at, [goal], g, avoid, memo, 0);
+      expect(n).not.toBe(null);
+      if (n === 'wait' || !n) continue;
+      memo.prev = at;
+      seen.push(`${n.x},${n.y}`);
+      at = n;
+    }
+    expect(at).toEqual(goal);
+    expect(new Set(seen).size).toBe(seen.length); // không đi lại ô cũ
+  });
+});

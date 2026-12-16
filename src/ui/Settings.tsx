@@ -41,7 +41,7 @@ export default function Settings() {
       </label>
       <label className="toggle">
         <input type="checkbox" checked={settings.slowSpeech} onChange={(e) => setSetting('slowSpeech', e.target.checked)} />
-        Đọc chậm (0.75x)
+        Đọc chậm (0.8x)
       </label>
       <label className="toggle">
         <input type="checkbox" checked={settings.ambience !== false} onChange={(e) => setSetting('ambience', e.target.checked)} />

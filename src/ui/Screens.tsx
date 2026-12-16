@@ -356,10 +356,7 @@ export function EndOfDay() {
           🔜 {day.next_vi}
           {hasNextDay(s.day) ? '' : ' (sắp ra mắt)'}
         </div>
-        <div className="row-btns">
-          <button className="btn" onClick={() => s.resetDay()}>
-            ↺ Chơi lại Day {s.day}
-          </button>
+        <div className="row-btns primary-first">
           {hasNextDay(s.day) ? (
             <button className="btn primary" onClick={() => s.startNextDay()}>
               ▶ Bắt đầu Day {s.day + 1}
@@ -369,6 +366,9 @@ export function EndOfDay() {
               Dạo quanh văn phòng
             </button>
           )}
+          <button className="btn" onClick={() => s.resetDay()}>
+            ↺ Chơi lại Day {s.day}
+          </button>
         </div>
       </div>
     </div>

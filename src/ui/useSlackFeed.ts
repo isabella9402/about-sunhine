@@ -37,7 +37,7 @@ export function useSlackFeed() {
       const who = NAMES[first.from] ?? 'Slackbot';
       const text = first.en.length > 60 ? `${first.en.slice(0, 57)}…` : first.en;
       s.toast(`💬 ${channelLabel(t, NAMES)} · ${who}: ${text}`, 'info');
-      if (s.settings.sound) notifyPing();
+      if (s.settings.ambience !== false) notifyPing(); // tiếng "ting" đi theo tiếng nền văn phòng (bật/tắt, âm lượng)
     }, 1000);
     return () => clearInterval(id);
   }, []);

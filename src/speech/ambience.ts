@@ -278,7 +278,7 @@ export function notifyPing() {
     o.frequency.value = f;
     const g = c.createGain();
     g.gain.setValueAtTime(0, t + at);
-    g.gain.linearRampToValueAtTime(0.14, t + at + 0.01);
+    g.gain.linearRampToValueAtTime(0.0001 + 0.28 * volume, t + at + 0.01); // theo thanh âm lượng tiếng nền (50% = như cũ)
     g.gain.exponentialRampToValueAtTime(0.0001, t + at + d);
     o.connect(g).connect(c.destination);
     o.start(t + at);

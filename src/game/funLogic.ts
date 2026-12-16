@@ -109,23 +109,52 @@ export function extraNames(seed: number, n: number): { name: string; role: strin
 
 /**
  * Chỗ đặt bong bóng thoại (toạ độ thế giới). Bình thường bong bóng nằm trên đầu (đáy ở aboveY);
- * nếu đỉnh bong bóng vướng HUD (đáy HUD ở hudBottom) hoặc tràn khỏi bản đồ thì lật xuống dưới chân.
+ * nếu đỉnh bong bóng vướng giới hạn trên (đáy HUD / mép trên màn hình) thì lật xuống dưới chân.
+ * Nếu dưới chân cũng không đủ chỗ (thẻ nhiệm vụ / mép dưới màn hình ở `bottom`) thì giữ ở trên,
+ * kéo xuống vừa sát giới hạn trên: thà che đầu người nói một chút còn hơn bị cắt mất chữ.
  */
-export function bubblePlacement(feetY: number, aboveY: number, bh: number, hudBottom: number): { y: number; flip: boolean } {
-  const flip = aboveY - bh - 3 < Math.max(0, hudBottom);
-  return { y: flip ? feetY + 1 : aboveY, flip };
+export function bubblePlacement(
+  feetY: number,
+  aboveY: number,
+  bh: number,
+  hudBottom: number,
+  bottom = Infinity,
+): { y: number; flip: boolean } {
+  const top = Math.max(0, hudBottom);
+  if (aboveY - bh - 3 >= top) return { y: aboveY, flip: false };
+  if (feetY + 1 + bh + 3 <= bottom) return { y: feetY + 1, flip: true };
+  return { y: top + bh + 3, flip: false };
 }
 
 /** Hộp bong bóng đã đặt: tâm x, đáy (mũi nhọn) y, rộng, cao */
 export interface BubbleBox { x: number; y: number; bw: number; bh: number }
 /** Đẩy bong bóng mới lên trên các bong bóng cũ mà nó đè lên; trả về y (đáy) mới */
 export function stackY(x: number, y: number, bw: number, bh: number, older: readonly BubbleBox[]): number {
+  return stackBox(x, y, bw, bh, false, older.map((b) => ({ ...b, flip: false })));
+}
+
+/**
+ * Xếp chồng bong bóng mới tránh mọi bong bóng cũ (cả bong bóng lật xuống dưới chân):
+ * bong bóng thường đẩy lên trên, bong bóng lật đẩy xuống dưới. Trả về y (mũi nhọn) mới.
+ * Bong bóng thường chiếm [y-bh-3, y]; bong bóng lật chiếm [y, y+bh+3].
+ */
+export function stackBox(
+  x: number,
+  y: number,
+  bw: number,
+  bh: number,
+  flip: boolean,
+  older: readonly (BubbleBox & { flip: boolean })[],
+): number {
+  const span = (b: { y: number; bh: number; flip: boolean }) => (b.flip ? [b.y, b.y + b.bh + 3] : [b.y - b.bh - 3, b.y]);
   for (let pass = 0; pass <= older.length; pass++) {
     let moved = false;
     for (const b of older) {
-      const top = b.y - b.bh - 3;
-      if (Math.abs(b.x - x) < (bw + b.bw) / 2 + 1 && y > top - 1 && y - bh - 3 < b.y + 1) {
-        y = top - 2;
+      if (Math.abs(b.x - x) >= (bw + b.bw) / 2 + 1) continue;
+      const [t, btm] = span(b);
+      const [mt, mb] = span({ y, bh, flip });
+      if (mb > t - 1 && mt < btm + 1) {
+        y = flip ? btm + 2 : t - 2;
         moved = true;
       }
     }

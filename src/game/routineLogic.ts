@@ -119,6 +119,40 @@ export function routeTo(from: P, goals: P[], g: Grid, avoid: Set<string> = new S
   return findPath(from, goals, (x, y) => walkable(g, x, y) && !avoid.has(`${x},${y}`), g.w, g.h);
 }
 
+/** Đường đi đã chọn của một người (để không đổi ý mỗi bước) */
+export interface RouteMemo {
+  route?: P[];
+  for?: string;
+  /** ô vừa rời: không quay đầu bước ngược lại ngay */
+  prev?: P;
+}
+
+/**
+ * Bước tiếp theo khi đi tới goals. Bám theo đường đã chọn chừng nào ô kế tiếp còn trống
+ * (không tính lại đường mỗi bước theo đám đông thay đổi, vốn làm nhân vật đi tới đi lui);
+ * chỉ tìm đường mới khi bị chắn. Đường mới mà bắt quay ngược về ô vừa rời thì đứng chờ
+ * ('wait') vài lần trước đã. null: không có đường.
+ */
+export function nextStep(from: P, goals: P[], g: Grid, avoid: Set<string>, memo: RouteMemo, tries: number): P | 'wait' | null {
+  const gk = goals.map((q) => `${q.x},${q.y}`).join(';');
+  const free = (q: P) => walkable(g, q.x, q.y) && !avoid.has(`${q.x},${q.y}`);
+  if (memo.for === gk && memo.route?.length) {
+    const n = memo.route[0];
+    if (Math.abs(n.x - from.x) + Math.abs(n.y - from.y) === 1 && free(n)) {
+      memo.route = memo.route.slice(1);
+      return n;
+    }
+  }
+  const sameTrip = memo.for === gk;
+  memo.route = undefined;
+  const path = routeTo(from, goals, g, avoid);
+  if (!path || !path.length) return null;
+  if (sameTrip && memo.prev && path[0].x === memo.prev.x && path[0].y === memo.prev.y && tries < 2) return 'wait';
+  memo.route = path.slice(1);
+  memo.for = gk;
+  return path[0];
+}
+
 /** Bank và Copter chỉ có hai người trong dãy phòng CEO: người chơi và mọi người khác đều ở ngoài */
 export const aloneInCeoSuite = (player: P, others: readonly P[]) => !isPrivate(player) && others.every((o) => !isPrivate(o));
 

@@ -40,6 +40,16 @@ export default function App() {
   useSlackFeed();
 
   // Cổng debug cho test tự động (chỉ ở bản dev)
+  // Esc đóng bảng đang mở (task, laptop, sổ tay, cài đặt) trên máy tính
+  useEffect(() => {
+    if (panel === 'none' || dialogueOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') useGame.getState().setPanel(panel);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [panel, dialogueOpen]);
+
   useEffect(() => {
     if (import.meta.env.DEV) Object.assign(window, { __game: useGame, __missions: { missionsOfDay, channelOf } });
   }, []);

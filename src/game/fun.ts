@@ -7,7 +7,7 @@ import { T } from './art';
 import { SPRITE_H as CHAR_H } from './crew';
 import type { Grid } from './grid';
 import type { P } from './pathfinding';
-import { ShuffleBag, bubblePlacement, bugSpawn, bugStep, stackY } from './funLogic';
+import { ShuffleBag, bubblePlacement, bugSpawn, bugStep, stackBox } from './funLogic';
 
 export interface Line {
   en: string;
@@ -139,10 +139,15 @@ export class OfficeFun {
     let flipped: boolean | null = null;
     const place = () => {
       const above = s.sprite.y - CHAR_H - 1 - s.lift;
-      // bong bóng mà vướng HUD (nút góc trên, thanh trạng thái) thì lật xuống dưới chân nhân vật
-      const { y, flip } = bubblePlacement(s.sprite.y, above, bh, hudBottom(this.scene, x - bw / 2, x + bw / 2));
-      c.x = Phaser.Math.Clamp(s.sprite.x, bw / 2 + 2, this.o.grid.w * T - bw / 2 - 2);
-      c.y = flip ? y : this.stackAbove(c, c.x, y, bw, bh);
+      // giữ bong bóng trong khung nhìn của camera (không bị cắt ở mép màn hình) và trong bản đồ
+      const v = this.scene.cameras.main.worldView;
+      const lo = Math.max(bw / 2 + 2, v.x + bw / 2 + 2);
+      const hi = Math.min(this.o.grid.w * T - bw / 2 - 2, v.right - bw / 2 - 2);
+      c.x = lo <= hi ? Phaser.Math.Clamp(s.sprite.x, lo, hi) : (lo + hi) / 2;
+      // vướng HUD trên (nút góc, thanh trạng thái) thì lật xuống chân; dưới chân vướng thẻ nhiệm vụ thì giữ trên
+      const lim = hudLimits(this.scene, c.x - bw / 2, c.x + bw / 2);
+      const { y, flip } = bubblePlacement(s.sprite.y, above, bh, lim.top, lim.bottom);
+      c.y = this.stack(c, c.x, y, bw, bh, flip);
       const m = this.meta.get(c);
       if (m) m.flip = flip;
       if (flip === flipped) return;
@@ -158,13 +163,13 @@ export class OfficeFun {
     this.scene.time.delayedCall(3600 + line.en.length * 25, () => this.dropBubble(c));
   }
 
-  /** Bong bóng mới đè lên bong bóng cũ gần đó thì đẩy lên trên nó (xếp chồng, không che nhau) */
-  private stackAbove(c: Phaser.GameObjects.Container, x: number, y: number, bw: number, bh: number) {
+  /** Bong bóng mới đè lên bong bóng cũ gần đó thì xếp chồng (thường: lên trên; lật: xuống dưới), không che nhau */
+  private stack(c: Phaser.GameObjects.Container, x: number, y: number, bw: number, bh: number, flip: boolean) {
     const older = this.bubbles.slice(0, Math.max(0, this.bubbles.indexOf(c))).flatMap((b) => {
       const m = this.meta.get(b);
-      return m && !m.flip && b.active ? [{ x: b.x, y: b.y, bw: m.bw, bh: m.bh }] : [];
+      return m && b.active ? [{ x: b.x, y: b.y, bw: m.bw, bh: m.bh, flip: m.flip }] : [];
     });
-    return stackY(x, y, bw, bh, older);
+    return stackBox(x, y, bw, bh, flip, older);
   }
 
   private dropBubble(c: Phaser.GameObjects.Container) {
@@ -256,20 +261,28 @@ export class OfficeFun {
   }
 }
 
-/** Mép dưới (toạ độ thế giới) của các khối HUD nằm đè lên khoảng x0..x1 của bản đồ; -Infinity nếu không có */
-function hudBottom(scene: Phaser.Scene, x0: number, x1: number): number {
-  if (typeof document === 'undefined') return -Infinity;
+/**
+ * Giới hạn trên/dưới (toạ độ thế giới) cho bong bóng nằm ở khoảng x0..x1:
+ * top = đáy HUD trên (thẻ người chơi, nút góc) hoặc mép trên màn hình;
+ * bottom = đỉnh thẻ nhiệm vụ / hộp thoại hoặc mép dưới màn hình.
+ */
+function hudLimits(scene: Phaser.Scene, x0: number, x1: number): { top: number; bottom: number } {
   const cam = scene.cameras.main;
-  const canvas = scene.game.canvas.getBoundingClientRect();
   const v = cam.worldView;
-  let bottom = -Infinity;
+  let top = v.y + 1;
+  let bottom = v.bottom - 1;
+  if (typeof document === 'undefined') return { top, bottom };
+  const canvas = scene.game.canvas.getBoundingClientRect();
+  const toX = (px: number) => v.x + ((px - canvas.left) * DPR) / cam.zoom;
+  const toY = (px: number) => v.y + ((px - canvas.top) * DPR) / cam.zoom;
+  const hit = (r: DOMRect) => r.width > 0 && r.height > 0 && toX(r.right) >= x0 && toX(r.left) <= x1;
   document.querySelectorAll('.player-card, .hud-buttons').forEach((el) => {
     const r = el.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    const l = v.x + (r.left - canvas.left) * DPR / cam.zoom;
-    const rr = v.x + (r.right - canvas.left) * DPR / cam.zoom;
-    if (rr < x0 || l > x1) return;
-    bottom = Math.max(bottom, v.y + (r.bottom - canvas.top) * DPR / cam.zoom);
+    if (hit(r)) top = Math.max(top, toY(r.bottom) + 1);
   });
-  return bottom;
+  document.querySelectorAll('.bottom-left .task-card, .talk-btn').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (hit(r)) bottom = Math.min(bottom, toY(r.top) - 1);
+  });
+  return { top, bottom };
 }

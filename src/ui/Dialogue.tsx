@@ -1,5 +1,5 @@
 import { VocabChip } from './WordCard';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MISSIONS, NPCS, missionById } from '../content';
 import type { Choice } from '../content/types';
 import { useGame, type AnswerMode } from '../store/gameStore';
@@ -50,7 +50,7 @@ function SpeechTools({ text, voice, onTranslate, translated }: { text: string; v
       )}
       {ttsAvailable() && (
         <button className={slow ? 'on' : ''} onClick={() => setSetting('slowSpeech', !slow)} title="Slow">
-          🐢 0.75x
+          🐢 0.8x
         </button>
       )}
       <button className={translated ? 'on' : ''} onClick={onTranslate} title="Dịch sang tiếng Việt">
@@ -235,12 +235,21 @@ function MissionDialogue({ missionId }: { missionId: string }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [feedback, node, order, proceed, finish, choose, answerMode]);
 
+  // màn nhỏ: nhận xét + nút Tiếp tục nằm dưới mép hộp thoại, cuộn tới để người chơi thấy ngay
+  const fbRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (feedback) fbRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [feedback]);
+  useEffect(() => {
+    boxRef.current?.scrollTo({ top: 0 });
+  }, [nodeId]);
   const grade = feedback ? gradeOf(feedback.choice.score) : null;
   const gossip = !!feedback && isGossip(feedback.choice);
   const gossipFound = useGame((s) => s.gossip?.length ?? 0);
 
   return (
-    <div className="dialog">
+    <div className="dialog" ref={boxRef}>
       <div className="mission-title">
         <span className="px-font">
           {mission.kind === 'review' ? 'PERFORMANCE REVIEW' : mission.kind === 'main' ? 'MAIN TASK' : 'SIDE TASK'}
@@ -291,7 +300,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
       )}
 
       {feedback && grade ? (
-        <div className={`feedback ${gossip ? 'gossip' : grade}`}>
+        <div ref={fbRef} className={`feedback ${gossip ? 'gossip' : grade}`}>
           <div className="fb-head">
             {gossip ? (
               <>

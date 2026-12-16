@@ -8,7 +8,7 @@ import { talkSpots, type Grid } from './grid';
 import type { Line, OfficeFun, Speaker } from './fun';
 import type { LifeExtra, OfficeLife } from './life';
 import type { P } from './pathfinding';
-import { npcExit, routeTo, type Poi } from './routineLogic';
+import { nextStep, npcExit, type Poi, type RouteMemo } from './routineLogic';
 
 export interface WalkingNpc {
   id: string;
@@ -52,6 +52,8 @@ interface Walker {
   pinned: boolean;
   visiting: Walker | null;
   lastOut: number;
+  /** đường đang đi (bám theo, không đổi ý mỗi bước) */
+  memo: RouteMemo;
 }
 
 const STEP_MS = 340;
@@ -77,7 +79,7 @@ export class NpcRoutine {
     private readonly scene: Phaser.Scene,
     private readonly o: Options,
   ) {
-    this.ws = o.npcs.map((n) => ({ n, home: { x: n.x, y: n.y }, exit: npcExit({ x: n.x, y: n.y }, n.homeDir, o.grid), state: 'home', goal: null, pinned: false, visiting: null, lastOut: -Math.random() * 1e4 }));
+    this.ws = o.npcs.map((n) => ({ n, home: { x: n.x, y: n.y }, exit: npcExit({ x: n.x, y: n.y }, n.homeDir, o.grid), state: 'home', goal: null, pinned: false, visiting: null, lastOut: -Math.random() * 1e4, memo: {} }));
   }
 
   start() {
@@ -239,14 +241,16 @@ export class NpcRoutine {
     }
     const avoid = this.avoid(w);
     avoid.delete(key(goal));
-    const path = routeTo(w.n, [goal], this.o.grid, avoid);
-    if (!path || !path.length) {
+    const from = { x: w.n.x, y: w.n.y };
+    const next = nextStep(from, [goal], this.o.grid, avoid, w.memo, tries);
+    if (!next || next === 'wait') {
       if (tries >= maxTries) return done();
       this.idle(w);
-      this.scene.time.delayedCall(600, () => this.walk(w, goal, maxTries, done, tries + 1));
+      this.scene.time.delayedCall(next ? 450 : 600, () => this.walk(w, goal, maxTries, done, tries + 1));
       return;
     }
-    this.stepTo(w, path[0], () => this.walk(w, goal, maxTries, done, 0));
+    w.memo.prev = from;
+    this.stepTo(w, next, () => this.walk(w, goal, maxTries, done, 0));
   }
 
   private stepTo(w: Walker, to: P, then: () => void) {

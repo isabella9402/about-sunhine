@@ -168,6 +168,7 @@ export class OfficeScene extends Phaser.Scene {
       blocked: () => this.isBlocked(),
     });
     routine.start();
+    this.crowd = () => [...routine.here(), ...(this.npcRoutine?.occupied() ?? [])];
     // nhân vật chính cũng đi lại, ghé bàn nhau nói chuyện
     this.npcRoutine = new NpcRoutine(this, {
       grid: this.grid,
@@ -388,7 +389,7 @@ export class OfficeScene extends Phaser.Scene {
       this.tweens.add({ targets: glow, fillAlpha: 0.28, yoyo: true, repeat: -1, duration: 1100, ease: 'Sine.inOut' });
     }
     {
-      const tag = this.add.image(PLAYER_DESK.x * T + T / 2, PLAYER_DESK.y * T - 6, 'tag-you').setOrigin(0.5, 1).setDepth(5000);
+      const tag = this.add.image(PLAYER_DESK.x * T + T / 2, PLAYER_DESK.y * T + 3, 'tag-you').setOrigin(0.5, 1).setDepth(5000);
       this.tweens.add({ targets: tag, y: tag.y - 3, yoyo: true, repeat: -1, duration: 700, ease: 'Sine.inOut' });
       this.youTag = tag;
       // đang ngồi làm việc: phím RGB lóe sáng theo nhịp gõ
@@ -638,6 +639,14 @@ export class OfficeScene extends Phaser.Scene {
   }
 
   /** Người chơi đi được cả vào ghế của mình (ghế vẫn "cứng" với người khác) */
+  /** Ô có người đang đi lại (đồng nghiệp, nhân vật chính rời chỗ): người chơi không đi xuyên qua */
+  private crowd: () => { x: number; y: number }[] = () => [];
+  private personAt(x: number, y: number) {
+    return this.crowd().some((p) => p.x === x && p.y === y);
+  }
+  /** Lúc bắt đầu đứng chờ người khác đi qua (đang đi theo đường đã tìm) */
+  private waitSince: number | null = null;
+
   private walkable(x: number, y: number) {
     return (x === PLAYER_DESK.x && y === PLAYER_DESK.y) || walkable(this.grid, x, y);
   }
@@ -758,7 +767,7 @@ export class OfficeScene extends Phaser.Scene {
     this.dir = dir;
     const d = DELTA[dir];
     const next = { x: this.tile.x + d.x, y: this.tile.y + d.y };
-    if (!this.walkable(next.x, next.y)) {
+    if (!this.walkable(next.x, next.y) || this.personAt(next.x, next.y)) {
       this.stand();
       return false;
     }
@@ -775,7 +784,24 @@ export class OfficeScene extends Phaser.Scene {
       duration: STEP_MS,
       onComplete: () => {
         this.moving = false;
-        if (!this.heldDir() && !this.path.length) {
+        // đi tiếp ngay trong cùng khung hình (đợi tới update() sau sẽ có một khung đứng khựng ở mỗi ô)
+        const held = this.isBlocked() ? null : this.heldDir();
+        if (held) {
+          this.path = [];
+          this.pendingNpc = null;
+          this.pendingExtra = null;
+          this.showTarget(null);
+          this.step(held);
+          return;
+        }
+        const next = this.path[0];
+        if (next && !this.isBlocked() && !this.personAt(next.x, next.y)) {
+          this.path.shift();
+          if (!this.step(dirBetween(this.tile, next))) this.path = [];
+          if (!this.path.length && !this.pendingNpc) this.showTarget(null);
+          return;
+        }
+        if (!this.path.length) {
           if (this.atDesk()) this.sit();
           else this.stand();
         }
@@ -839,7 +865,22 @@ export class OfficeScene extends Phaser.Scene {
       this.showTarget(null);
       this.step(held);
     } else if (this.path.length) {
-      const next = this.path.shift()!;
+      const next = this.path[0];
+      if (this.personAt(next.x, next.y)) {
+        // có người đi ngang: đứng chờ một chút, lâu quá thì tìm đường vòng
+        if (this.waitSince === null) {
+          this.waitSince = this.time.now;
+          this.stand();
+        }
+        if (this.time.now - this.waitSince < 900) return;
+        this.waitSince = null;
+        const goal = this.path[this.path.length - 1];
+        this.path = findPath(this.tile, [goal], (x, y) => this.walkable(x, y) && !this.personAt(x, y), MAP_W, MAP_H) ?? [];
+        if (!this.path.length && !this.pendingNpc) this.showTarget(null);
+        return;
+      }
+      this.waitSince = null;
+      this.path.shift();
       if (!this.step(dirBetween(this.tile, next))) this.path = [];
       if (!this.path.length && !this.pendingNpc) this.showTarget(null);
     } else if (this.pendingNpc) {
@@ -914,26 +955,40 @@ export class OfficeScene extends Phaser.Scene {
     const mw = MAP_W * T;
     const mh = MAP_H * T;
     // Nếu bản đồ nhỏ hơn màn hình, mở rộng vùng giới hạn để bản đồ nằm giữa.
-    // Phía trên chừa thêm đúng chiều cao HUD: hàng trên cùng (bảng tên, dấu nhiệm vụ của Jin...) không bị HUD che.
+    // Phía trên chừa đúng chiều cao HUD, phía dưới chừa thẻ nhiệm vụ / hộp thoại:
+    // nhân vật ở hàng dưới cùng không bị thẻ nhiệm vụ che (lỗi trên điện thoại).
     const pad = this.hudPad / zoom;
+    const padB = this.hudPadBottom / zoom;
     const bx = mw < vw ? -(vw - mw) / 2 : 0;
-    const by = mh + pad < vh ? -(vh - mh) / 2 : -pad;
-    cam.setBounds(bx, by, Math.max(mw, vw), Math.max(mh + pad, vh));
+    const by = mh + pad + padB < vh ? -(vh - mh) / 2 : -pad;
+    cam.setBounds(bx, by, Math.max(mw, vw), Math.max(mh + pad + padB, vh));
+    // người chơi đứng giữa phần bản đồ còn nhìn thấy (giữa HUD trên và thẻ dưới), không phải giữa màn hình
+    cam.setFollowOffset(0, -(padB - pad) / 2);
   }
 
   /** Chiều cao (px màn hình) phần HUD phía trên đè lên canvas */
   private hudPad = 0;
+  /** Chiều cao (px màn hình) thẻ nhiệm vụ / hộp thoại phía dưới đè lên canvas */
+  private hudPadBottom = 0;
   private measureHud() {
     if (typeof document === 'undefined') return;
-    const top = this.game.canvas.getBoundingClientRect().top;
+    const c = this.game.canvas.getBoundingClientRect();
     let bottom = 0;
     document.querySelectorAll('.player-card, .hud-buttons').forEach((el) => {
       const r = el.getBoundingClientRect();
-      if (r.height) bottom = Math.max(bottom, r.bottom - top);
+      if (r.height) bottom = Math.max(bottom, r.bottom - c.top);
+    });
+    // chỉ tính khối phía dưới che gần hết bề ngang (điện thoại); trên máy tính thẻ nằm gọn một góc
+    let low = 0;
+    document.querySelectorAll('.bottom-left .task-card, .dialog-wrap .dialog').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.height && r.width > c.width * 0.6) low = Math.max(low, c.bottom - r.top);
     });
     const pad = (Math.round(bottom) + 4) * DPR;
-    if (Math.abs(pad - this.hudPad) > 2) {
+    const padB = Math.min(Math.round(low) + 6, c.height * 0.6) * DPR;
+    if (Math.abs(pad - this.hudPad) > 2 || Math.abs(padB - this.hudPadBottom) > 2) {
       this.hudPad = pad;
+      this.hudPadBottom = padB;
       this.applyZoom(this.cameras.main.zoom);
     }
   }

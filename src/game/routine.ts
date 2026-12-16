@@ -6,7 +6,7 @@ import type { Grid } from './grid';
 import type { Line, OfficeFun } from './fun';
 import type { LifeExtra, OfficeLife } from './life';
 import type { P } from './pathfinding';
-import { choosePlan, exitOf, officePois, routeTo, strollTiles, type Plan, type Poi } from './routineLogic';
+import { choosePlan, exitOf, nextStep, officePois, strollTiles, type Plan, type Poi, type RouteMemo } from './routineLogic';
 import type { PropPlacement } from './map';
 
 export interface RoutineExtra extends LifeExtra {
@@ -22,6 +22,8 @@ interface Mate {
   state: 'home' | 'out';
   /** ô hiện tại khi đang đi (để người khác tránh) */
   at: P | null;
+  /** đường đang đi (bám theo, không đổi ý mỗi bước) */
+  memo: RouteMemo;
   /** ô đích đã giữ chỗ */
   goal: string | null;
   /** đang có người ghé bàn: đừng đứng dậy đi chỗ khác */
@@ -62,7 +64,7 @@ export class OfficeRoutine {
     this.strolls = strollTiles(o.grid);
     this.mates = o.extras.map((e) => {
       const home = tileOf(e.sprite);
-      return { e, home, exit: e.seated ? exitOf(home, e.homeDir, o.grid) : home, state: 'home', at: null, goal: null, pinned: false, visiting: null };
+      return { e, home, exit: e.seated ? exitOf(home, e.homeDir, o.grid) : home, state: 'home', at: null, memo: {}, goal: null, pinned: false, visiting: null };
     });
   }
 
@@ -83,6 +85,11 @@ export class OfficeRoutine {
       }
     }
     return out;
+  }
+
+  /** Ô đồng nghiệp đang đứng thật sự lúc này (đang đi ngoài chỗ ngồi), không tính ô định tới */
+  here(): P[] {
+    return this.mates.flatMap((m) => (m.at ? [m.at] : []));
   }
 
   /** Đang ra khỏi chỗ ngồi */
@@ -142,22 +149,22 @@ export class OfficeRoutine {
     const avoid = new Set<string>([key(this.o.playerTile())]);
     for (const x of this.mates) if (x !== m && x.at) avoid.add(key(x.at));
     for (const p of this.o.others?.() ?? []) avoid.add(key(p));
-    const path = routeTo(from, goals, this.o.grid, avoid);
-    if (!path || !path.length) {
-      // bị chắn hẳn: đợi rồi thử lại, quá lâu thì bỏ cuộc và về chỗ
-      if (tries > 8) return done();
-      // đứng chờ thì đứng yên (không "đi tại chỗ" trông như bị giật/lag)
-      this.idle(m);
-      this.scene.time.delayedCall(600, () => this.walk(m, goals, done, tries + 1));
-      return;
-    }
-    const next = path[0];
     if (this.o.life.isBusy(m.e.sprite) || this.o.blocked()) {
       // đang bị người chơi bắt chuyện, hoặc đang mở hộp thoại: đứng yên chờ
       this.idle(m);
       this.scene.time.delayedCall(700, () => this.walk(m, goals, done, tries));
       return;
     }
+    const next = nextStep(from, goals, this.o.grid, avoid, m.memo, tries);
+    if (!next || next === 'wait') {
+      // bị chắn hẳn: đợi rồi thử lại, quá lâu thì bỏ cuộc và về chỗ
+      if (tries > 8) return done();
+      // đứng chờ thì đứng yên (không "đi tại chỗ" trông như bị giật/lag)
+      this.idle(m);
+      this.scene.time.delayedCall(next ? 450 : 600, () => this.walk(m, goals, done, tries + 1));
+      return;
+    }
+    m.memo.prev = from;
     this.stepTo(m, next, () => this.walk(m, goals, done, 0));
   }
 

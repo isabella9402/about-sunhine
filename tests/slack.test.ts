@@ -38,7 +38,7 @@ describe('Slack chit-chat content', () => {
     for (const m of allMsgs) expect(m.vi.length, m.en).toBeGreaterThan(0);
     for (const en of allEn) {
       expect(en.length, en).toBeLessThanOrEqual(140);
-      expect(VI_MARKS.test(en), en).toBe(false);
+      expect(VI_MARKS.test(en.replace(/Tomás/g, '')), en).toBe(false);
     }
   });
 
