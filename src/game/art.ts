@@ -999,14 +999,15 @@ export const PROPS: Record<string, PropArt> = {
   },
   /** Biển neon đứng cạnh bàn người chơi */
   neonVibe: {
-    w: 20, h: 26,
+    // gọn trong một ô: đứng ở khe giữa bàn Jimin và bàn của bạn
+    w: 16, h: 26,
     draw: (c) => {
-      rect(c, 0, 0, 20, 11, '#1e1638');
-      rect(c, 1, 1, 18, 9, '#2a1f4a');
-      pixelText(c, 'VIBE', 3, 3, '#ff5fd2');
-      rect(c, 3, 8, 15, 1, '#7ff5e6');
-      rect(c, 9, 11, 2, 12, '#6a6478');
-      rect(c, 6, 23, 8, 3, '#4a4458');
+      rect(c, 0, 0, 16, 11, '#1e1638');
+      rect(c, 1, 1, 14, 9, '#2a1f4a');
+      pixelText(c, 'VIBE', 1, 3, '#ff5fd2');
+      rect(c, 2, 8, 12, 1, '#7ff5e6');
+      rect(c, 7, 11, 2, 12, '#6a6478');
+      rect(c, 4, 23, 8, 3, '#4a4458');
     },
   },
   deskFace: {

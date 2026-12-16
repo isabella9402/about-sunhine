@@ -408,7 +408,7 @@ export class OfficeScene extends Phaser.Scene {
     }
     for (const o of this.propOrigins('neonVibe')) {
       this.neonO = o;
-      const glow = this.add.rectangle(o.x - 2, o.y - 2, 24, 15, VIBE_COLOR[vibeOf(useGame.getState().profile?.vibe).id], 0.1).setOrigin(0, 0).setDepth(o.y + 40).setBlendMode(Phaser.BlendModes.ADD);
+      const glow = this.add.rectangle(o.x - 2, o.y - 2, 20, 15, VIBE_COLOR[vibeOf(useGame.getState().profile?.vibe).id], 0.1).setOrigin(0, 0).setDepth(o.y + 40).setBlendMode(Phaser.BlendModes.ADD);
       this.tweens.add({ targets: glow, fillAlpha: 0.28, yoyo: true, repeat: -1, duration: 1100, ease: 'Sine.inOut' });
       this.neonGlow = glow;
     }
@@ -634,7 +634,7 @@ export class OfficeScene extends Phaser.Scene {
         !!o && wx >= o.x + x - 2 && wx <= o.x + x + w + 2 && wy >= o.y + y - 2 && wy <= o.y + y + h + 2;
       if (hit(d, 0, 0, 6, 8)) return this.deskThing('capybara');
       if (hit(d, 19, 1, 4, 10)) return this.deskThing('boba');
-      if (hit(this.neonO, 0, 0, 20, 11)) return this.deskThing('neon');
+      if (hit(this.neonO, 0, 0, 16, 11)) return this.deskThing('neon');
       // chạm vào ghế, nửa bàn hoặc nhãn YOU của mình: về chỗ ngồi
       if ((tx === PLAYER_DESK.x && ty >= PLAYER_DESK.y - 1 && ty <= PLAYER_DESK.y + 1) || (tx === PLAYER_DESK.x + 1 && ty === PLAYER_DESK.y + 1)) return this.goSit();
       // chạm vào NPC (hoặc phần đầu nhân vật ở ô phía trên)
