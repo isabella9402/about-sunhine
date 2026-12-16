@@ -14,8 +14,12 @@ export default function Ceremony() {
   const guide = useGame((s) => s.settings.guide);
   const [shown, setShown] = useState(0);
   const lastRef = useRef<HTMLDivElement>(null);
-  const promo = stage ? EXTRAS.promotion[String(stage)] : undefined;
-  const msgs = promo?.slack ?? [];
+  // stage vượt quá stage cuối = màn kết thúc game sau buổi review ngày 50
+  const finale = !!stage && stage > STAGES.length;
+  const promo = stage && !finale ? EXTRAS.promotion[String(stage)] : undefined;
+  const msgs = finale ? EXTRAS.ending.lines : (promo?.slack ?? []);
+  const totals = useGame((s) => s.totals);
+  const vocabCount = useGame((s) => s.vocab.length);
   // tin chúc mừng hiện dần như đang có người gõ
   useEffect(() => {
     setShown(0);
@@ -47,14 +51,14 @@ export default function Ceremony() {
     [stage],
   );
   if (!stage) return null;
-  const def = STAGES[stage - 1];
+  const def = STAGES[Math.min(stage, STAGES.length) - 1];
   return (
     <div className="overlay" onClick={(e) => e.target === e.currentTarget && close()}>
       <div className="modal ceremony">
         {confetti.map((c, i) => (
           <i key={i} className="confetti" style={{ left: `${c.left}%`, background: c.color, animationDelay: `${c.delay}s`, animationDuration: `${c.dur}s` }} />
         ))}
-        <div className="px-font big">PROMOTED!</div>
+        <div className="px-font big">{finale ? 'THE END?' : 'PROMOTED!'}</div>
         <div className="biz-card">
           <div className="co">SUNSHINE SOFTWARE</div>
           <div>
@@ -63,9 +67,16 @@ export default function Ceremony() {
           </div>
           {promo && <div className="tag">{promo.card}</div>}
         </div>
-        <p className="vi">
-          Chúc mừng! Bạn đã lên <b>{def.title}</b> ({def.title_vi}).
-        </p>
+        {finale ? (
+          <p className="vi">
+            Bạn đã đi hết 50 ngày ở Sunshine: từ thực tập sinh hỏi "cà phê ở đâu ạ?" tới <b>{def.title}</b>. {totals.answers} câu trả lời, {vocabCount} từ vựng đã học.
+            Văn phòng vẫn mở cửa: cứ dạo quanh, luyện thêm từ vựng hoặc chơi lại ngày bất kỳ.
+          </p>
+        ) : (
+          <p className="vi">
+            Chúc mừng! Bạn đã lên <b>{def.title}</b> ({def.title_vi}).
+          </p>
+        )}
         {promo && (
           <div className="perk">
             🎁 {promo.perk.en}
@@ -75,7 +86,7 @@ export default function Ceremony() {
         {msgs.length > 0 && (
           <div className="sl-cg" aria-live="polite">
             <small className="px-font" style={{ fontSize: 8, color: 'var(--muted)' }}>
-              # announcements
+              {finale ? '# farewell' : '# announcements'}
             </small>
             {msgs.slice(0, shown).map((m, i) => (
               <div className="row" key={i} ref={i === shown - 1 ? lastRef : undefined}>
@@ -92,7 +103,7 @@ export default function Ceremony() {
         )}
         <div className="modal-foot">
           <button className="btn primary wide" onClick={close}>
-            Nhận chức mới 🎉
+            {finale ? 'Cảm ơn Sunshine 💛' : 'Nhận chức mới 🎉'}
           </button>
         </div>
       </div>

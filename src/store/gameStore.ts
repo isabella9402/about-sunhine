@@ -228,7 +228,8 @@ export const useGame = create<GameState>()(
             dayStats: { ...s.dayStats, xp: s.dayStats.xp + bonusXp },
             clock: Math.min(s.clock + (isEvent ? 20 : 75), 17 * 60),
             stage: promoted ? s.stage + 1 : s.stage,
-            ceremony: promoted ? m.stage + 1 : s.ceremony,
+            // buổi review của stage cuối: không lên chức nữa, mà là màn kết thúc game (ceremony = số stage + 1)
+            ceremony: promoted ? m.stage + 1 : m.kind === 'review' && m.stage === STAGES.length && s.stage === m.stage ? STAGES.length + 1 : s.ceremony,
           };
         });
         get().toast(`✅ ${m.title}  +${bonusXp} XP`, 'xp');

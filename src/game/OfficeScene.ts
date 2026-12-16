@@ -868,9 +868,15 @@ export class OfficeScene extends Phaser.Scene {
       r(20, 19, 2, 2, 0x6a6478);
     }
     if (st >= 6) {
-      // bảng tên LEAD gắn mép trước bàn
-      r(3, 23, 10, 4, 0x2a1f4a);
-      r(4, 24, 8, 2, 0xffd25f);
+      // bảng tên LEAD gắn mép trước bàn; lên Director thì thành bảng DIRECTOR mạ vàng, dài hơn
+      const dir = st >= 10;
+      r(2, 23, dir ? 12 : 10, 4, dir ? 0xb8860b : 0x2a1f4a);
+      r(3, 24, dir ? 10 : 8, 2, dir ? 0xfff2a8 : 0xffd25f);
+    }
+    if (st >= 9) {
+      // khung ảnh cả team treo mép trước bàn
+      r(13, 21, 3, 4, 0x8a5a35);
+      r(14, 22, 1, 2, 0x9fd3ff);
     }
     if (st >= 7) {
       // tủ lạnh mini dưới gầm bàn bên phải

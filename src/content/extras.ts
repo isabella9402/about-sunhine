@@ -27,6 +27,8 @@ export interface Extras {
   promotion: Record<string, Promotion>;
   desk: { capybara: Line[]; boba: Line[]; bobaEmpty: Line[]; neon: Line[] };
   vibes: Vibe[];
+  /** màn kết thúc sau buổi review cuối cùng (ngày 50) */
+  ending: { title: string; lines: (Line & { from: string })[] };
   /** người phụ trách review nói khi người chơi chưa đủ XP */
   reviewWait: Line;
   recap: {
