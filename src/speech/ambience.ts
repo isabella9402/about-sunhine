@@ -38,7 +38,8 @@ function ensureCtx() {
     comp.release.value = 0.2;
     master.connect(comp).connect(ctx.destination);
     murmurGain = ctx.createGain();
-    murmurGain.gain.value = 1;
+    // tiếng xì xào trò chuyện nhỏ hơn hẳn tiếng gõ phím (người chơi thấy "quá ồn")
+    murmurGain.gain.value = 0.35;
     murmurGain.connect(master);
     fxGain = ctx.createGain();
     fxGain.gain.value = 0.9;
