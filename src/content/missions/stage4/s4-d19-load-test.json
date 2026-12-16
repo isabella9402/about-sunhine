@@ -30,6 +30,7 @@
       "choices": [
         {
           "text": "Thanks, Tomás! How many users do we really expect at peak time? That tells us if 5,000 is a real problem.",
+          "text_vi": "Cảm ơn Tomás! Vào giờ cao điểm (peak time) mình thực sự dự kiến bao nhiêu người dùng? Con số đó cho biết 5.000 có phải vấn đề thật không.",
           "score": 25,
           "rep": {
             "team": 1
@@ -39,17 +40,20 @@
         },
         {
           "text": "Interesting. Where does it slow down? Can I see the graphs for CPU, memory and the database? And the slowest endpoints?",
+          "text_vi": "Thú vị đấy. Nó chậm ở đâu? Cho mình xem biểu đồ CPU, bộ nhớ và cơ sở dữ liệu được không? Cả các endpoint chậm nhất nữa?",
           "score": 22,
           "explain_vi": "Muốn xem dữ liệu chi tiết để tìm chỗ nghẽn. Tốt.",
           "next": "graphs"
         },
         {
           "text": "It works most of the time, so it's fine. Only 10% fail at 5,000 users, and nobody uses it with that many people.",
+          "text_vi": "Phần lớn thời gian nó vẫn chạy, nên ổn thôi. Chỉ 10% lỗi khi có 5.000 người dùng, mà làm gì có ai dùng đông đến thế.",
           "score": 8,
           "explain_vi": "\"Hầu hết thời gian\" không phải một tính năng. 10% request lỗi là rất nhiều người dùng.",
           "react": "Only 10%! I love that number. It means I get to write lots of tickets.",
           "react_vi": "Chỉ 10% thôi! Mình mê con số đó. Nghĩa là mình được viết rất nhiều ticket.",
           "better": "Thanks, Tomás! How many users do we really expect at peak time? That tells us if 5,000 is a real problem.",
+          "better_vi": "Cảm ơn Tomás! Vào giờ cao điểm mình thực sự dự kiến bao nhiêu người dùng? Con số đó cho biết 5.000 có phải vấn đề thật không.",
           "next": "notfine"
         }
       ]
@@ -62,17 +66,20 @@
       "choices": [
         {
           "text": "They see an error and get no report. That's 500 angry managers. Okay, how many users do we expect at peak?",
+          "text_vi": "Họ sẽ thấy lỗi và không nhận được báo cáo. Tức là 500 quản lý bực mình. Được rồi, giờ cao điểm mình dự kiến bao nhiêu người dùng?",
           "score": 25,
           "explain_vi": "Hiểu ra hậu quả bằng con số cụ thể và quay lại câu hỏi quan trọng.",
           "next": "peak"
         },
         {
           "text": "They can refresh the page. Most people refresh anyway, and the second try usually works, so it's not a big deal.",
+          "text_vi": "Họ tải lại trang là được. Đằng nào hầu hết mọi người cũng tải lại, lần thứ hai thường chạy, nên chẳng có gì to tát.",
           "score": 3,
           "explain_vi": "Bảo 500 quản lý tự tải lại trang lúc 8 giờ sáng thứ Hai? 😬",
           "react": "500 managers refreshing at 8 a.m.? That's my next load test. Thank you!",
           "react_vi": "500 quản lý cùng tải lại trang lúc 8 giờ sáng? Đó là bài kiểm thử tải (load test) tiếp theo của mình. Cảm ơn nhé!",
           "better": "They see an error and get no report. That's 500 angry managers. How many users do we expect at peak time?",
+          "better_vi": "Họ sẽ thấy lỗi và không nhận được báo cáo. Tức là 500 quản lý bực mình. Giờ cao điểm mình dự kiến bao nhiêu người dùng?",
           "retry": true
         }
       ]
@@ -85,6 +92,7 @@
       "choices": [
         {
           "text": "Then we're already close. Before we scale up, let's see what breaks first. Can I see the graphs?",
+          "text_vi": "Vậy là mình đã sát giới hạn rồi. Trước khi mở rộng (scale up), xem cái gì hỏng trước đã. Cho mình xem biểu đồ được không?",
           "score": 25,
           "rep": {
             "team": 1
@@ -94,11 +102,13 @@
         },
         {
           "text": "Let's just scale up and buy bigger servers. It's the fastest fix, and Bank can approve the budget quickly.",
+          "text_vi": "Cứ scale up và mua server to hơn đi. Đó là cách sửa nhanh nhất, mà anh Bank duyệt ngân sách nhanh lắm.",
           "score": 12,
           "explain_vi": "Có thể giúp, có thể không, và chắc chắn tốn tiền. Xem dữ liệu trước đã.",
           "react": "Bigger servers! Bank's wallet just flinched. Let's look first?",
           "react_vi": "Server to hơn! Ví của Bank vừa giật mình. Xem số liệu trước đã?",
           "better": "Before we scale up, let's find out what breaks first. Can I see the graphs?",
+          "better_vi": "Trước khi scale up, mình tìm xem cái gì hỏng trước đã. Cho mình xem biểu đồ được không?",
           "next": "graphs"
         }
       ]
@@ -111,6 +121,7 @@
       "choices": [
         {
           "text": "The connection pool is the bottleneck. Short term, raise the pool size a bit. Long term, use a background queue instead of one connection per user.",
+          "text_vi": "Nhóm kết nối (connection pool) là điểm nghẽn (bottleneck). Trước mắt, tăng kích thước pool một chút. Lâu dài, dùng hàng đợi chạy nền (background queue) thay vì mỗi người dùng một kết nối.",
           "score": 25,
           "rep": {
             "team": 1
@@ -120,17 +131,20 @@
         },
         {
           "text": "So the connection pool is full. Could we put report generation in a queue and process it with a few workers? I can try it on staging.",
+          "text_vi": "Vậy là connection pool bị đầy. Mình đưa việc tạo báo cáo vào hàng đợi (queue) và xử lý bằng vài worker được không? Mình có thể thử trên staging.",
           "score": 22,
           "explain_vi": "Suy luận đúng, giải pháp hợp lý.",
           "next": "queue"
         },
         {
           "text": "Let's buy a bigger server anyway. More CPU can't hurt, and it's the quickest thing we can do before Monday.",
+          "text_vi": "Cứ mua server to hơn đi. Thêm CPU thì có hại gì, mà đó là việc nhanh nhất mình làm được trước thứ Hai.",
           "score": 3,
           "explain_vi": "Tomás vừa nói CPU chỉ 40%. Máy to hơn vẫn kẹt cùng một chỗ. 😅",
           "react": "CPU is at 40%. A bigger server would just get bored faster.",
           "react_vi": "CPU mới 40%. Server to hơn chỉ chán nhanh hơn thôi.",
           "better": "The connection pool is the bottleneck. Let's generate reports in a background queue.",
+          "better_vi": "Connection pool là điểm nghẽn. Mình tạo báo cáo trong một hàng đợi chạy nền nhé.",
           "retry": true
         }
       ]
@@ -143,6 +157,7 @@
       "choices": [
         {
           "text": "We can start generating at 7:30, so the reports are ready at 8:00. The queue spreads the work, and the emails still go out on time.",
+          "text_vi": "Mình có thể bắt đầu tạo báo cáo từ 7:30, để 8:00 là có sẵn. Hàng đợi chia nhỏ khối lượng việc, mà email vẫn gửi đúng giờ.",
           "score": 25,
           "rep": {
             "team": 1,
@@ -153,17 +168,20 @@
         },
         {
           "text": "Let's generate the reports overnight and only send them at 8. Then the queue has hours, not minutes. But the data may be a day old.",
+          "text_vi": "Mình tạo báo cáo qua đêm và chỉ gửi lúc 8 giờ. Vậy hàng đợi có hàng tiếng chứ không phải vài phút. Nhưng dữ liệu có thể cũ một ngày.",
           "score": 22,
           "explain_vi": "Giải pháp sáng tạo và an toàn về thời gian, nhưng báo cáo tạo từ đêm hôm trước có thể là dữ liệu cũ.",
           "next": "retest"
         },
         {
           "text": "Ten, twenty, what's the difference? Ten more minutes of sleep for everyone. Self-care!",
+          "text_vi": "Mười phút, hai mươi phút, khác gì nhau? Ai cũng được ngủ thêm mười phút. Chăm sóc bản thân mà!",
           "score": 3,
           "explain_vi": "Gọi trễ mười phút là \"chăm sóc bản thân\" cho khách? Hợp đồng ghi mười phút, không phải hai mươi. 😬",
           "react": "Self-care is lovely. Missing the contract is not.",
           "react_vi": "Chăm sóc bản thân thì tốt. Vi phạm hợp đồng thì không.",
           "better": "We can start generating at 7:30, so the reports are ready and sent at 8:00.",
+          "better_vi": "Mình có thể bắt đầu tạo báo cáo từ 7:30, để 8:00 là có sẵn và được gửi đi.",
           "retry": true
         }
       ]
@@ -176,6 +194,7 @@
       "choices": [
         {
           "text": "Throughput, latency for the slowest 5%, error rate, and database connections. And the time the last report is sent: before 8:10.",
+          "text_vi": "Thông lượng (throughput), độ trễ (latency) của 5% request chậm nhất, tỷ lệ lỗi, và số kết nối cơ sở dữ liệu. Cả thời điểm báo cáo cuối cùng được gửi: trước 8:10.",
           "score": 25,
           "rep": {
             "team": 1
@@ -185,17 +204,20 @@
         },
         {
           "text": "The error rate, and how long the slowest reports take. And maybe the average CPU, since the graphs look nicest.",
+          "text_vi": "Tỷ lệ lỗi, và các báo cáo chậm nhất mất bao lâu. Có khi cả CPU trung bình, vì biểu đồ đó nhìn đẹp nhất.",
           "score": 20,
           "explain_vi": "Hai chỉ số quan trọng nhất.",
           "next": "end"
         },
         {
           "text": "Just tell me if it's fast or not. I don't need all the numbers, a green or red result is enough for me.",
+          "text_vi": "Cứ bảo mình nó nhanh hay không thôi. Mình không cần hết các con số, kết quả xanh hay đỏ là đủ.",
           "score": 4,
           "explain_vi": "\"Nhanh hay không\" không phải là chỉ số. 😄",
           "react": "Fast or not? I can also tell you if it's sunny. Same accuracy.",
           "react_vi": "Nhanh hay không á? Mình cũng có thể báo trời có nắng không. Độ chính xác như nhau.",
           "better": "Throughput, latency for the slowest 5%, error rate, and when the last report is sent.",
+          "better_vi": "Thông lượng, độ trễ của 5% request chậm nhất, tỷ lệ lỗi, và thời điểm báo cáo cuối cùng được gửi.",
           "retry": true
         }
       ]

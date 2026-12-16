@@ -27,6 +27,7 @@
       "choices": [
         {
           "text": "not me, I think. our index is planned for tonight, off-peak. can you check which query is running? I'll watch the dashboard",
+          "text_vi": "chắc không phải mình. việc tạo chỉ mục (index) của tụi mình được lên lịch tối nay, ngoài giờ cao điểm (off-peak). bạn kiểm tra xem truy vấn nào đang chạy được không? mình sẽ theo dõi dashboard",
           "score": 25,
           "rep": {
             "team": 1
@@ -36,17 +37,20 @@
         },
         {
           "text": "let me check my terminal history first 👀 ...nothing on prod from me. what does the slow query log say? maybe it's a reporting job",
+          "text_vi": "để mình xem lịch sử terminal trước 👀 ...mình không chạy gì trên prod cả. log truy vấn chậm (slow query log) báo gì? có khi là một job báo cáo",
           "score": 22,
           "explain_vi": "Kiểm tra bản thân trước khi trả lời. Rất đáng tin.",
           "next": "who"
         },
         {
           "text": "not me 🙅 my hands were busy holding an iced coffee at 11:02. solid alibi. ask Jungkook",
+          "text_vi": "không phải mình 🙅 11:02 tay mình đang bận cầm ly cà phê đá. bằng chứng ngoại phạm vững chắc. hỏi Jungkook ấy",
           "score": 2,
           "explain_vi": "Có \"bằng chứng ngoại phạm\" ly cà phê thì đây vẫn là tính năng của bạn. Kể cả khi không phải bạn chạy, hãy cùng tìm nguyên nhân.",
           "react": "nice alibi. still your feature. help me find the query? 🙂",
           "react_vi": "chứng cứ ngoại phạm hay đấy. nhưng vẫn là tính năng của bạn. giúp mình tìm câu truy vấn (query) đi? 🙂",
           "better": "not me, I think. our index is planned for tonight. can you check which query is running?",
+          "better_vi": "chắc không phải mình. việc tạo index của tụi mình được lên lịch tối nay. bạn kiểm tra xem truy vấn nào đang chạy được không?",
           "retry": true
         }
       ]
@@ -59,6 +63,7 @@
       "choices": [
         {
           "text": "let's let it finish. it's 60% done and the page still works. I'll tell Mara's team and watch the dashboard until it's done",
+          "text_vi": "cứ để nó chạy xong. xong 60% rồi mà trang vẫn chạy được. mình sẽ báo team của Mara và theo dõi dashboard đến khi xong",
           "score": 25,
           "rep": {
             "team": 1
@@ -68,17 +73,20 @@
         },
         {
           "text": "let it finish, but if CPU goes over 95%, we cancel it. and I'll ask Jungkook to stay online in case we need to",
+          "text_vi": "để nó chạy xong, nhưng nếu CPU vượt 95% thì mình hủy. và mình sẽ nhờ Jungkook online sẵn phòng khi cần",
           "score": 22,
           "explain_vi": "Quyết định có ngưỡng an toàn rõ ràng. Rất chuyên nghiệp.",
           "next": "done"
         },
         {
           "text": "stop it right now! 🛑 Jungkook shouldn't have run it on prod at all, and we need to teach him a lesson",
+          "text_vi": "dừng ngay! 🛑 Jungkook đáng lẽ không được chạy nó trên prod, phải cho cậu ấy một bài học",
           "score": 8,
           "explain_vi": "Dừng giữa chừng thì phí 60% công sức và có thể phải dọn chỉ mục dở dang. Thêm giọng muốn 'dạy cho Jungkook một bài học' cũng không giúp gì lúc này.",
           "react": "teaching lessons mid-index is expensive. 60% done is 60% paid for.",
           "react_vi": "dạy bài học giữa lúc tạo chỉ mục (index) thì đắt lắm. xong 60% là đã trả tiền cho 60% rồi.",
           "better": "let's let it finish. it's 60% done and the page still works. I'll watch the dashboard",
+          "better_vi": "cứ để nó chạy xong. xong 60% rồi mà trang vẫn chạy được. mình sẽ theo dõi dashboard",
           "next": "stopped"
         }
       ]
@@ -91,6 +99,7 @@
       "choices": [
         {
           "text": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. Nothing was lost, and it's fine now.",
+          "text_vi": "Chào chị Mara! Vâng, xin lỗi chị, một tác vụ cơ sở dữ liệu đã làm trang chậm khoảng 20 phút. Không mất dữ liệu gì, giờ ổn rồi ạ.",
           "score": 25,
           "rep": {
             "client": 1
@@ -100,17 +109,20 @@
         },
         {
           "text": "hi Mara, a short slowdown from some maintenance. all good now 🙏 it won't happen again, we have a new process for it",
+          "text_vi": "chào chị Mara, trang chậm một lúc do bảo trì thôi. giờ ổn hết rồi 🙏 sẽ không xảy ra nữa đâu, tụi tôi có quy trình mới rồi",
           "score": 20,
           "explain_vi": "Ngắn gọn và lịch sự, nhưng chưa nói rõ ảnh hưởng, và 'won't happen again' là hứa khi chưa có quy trình.",
           "next": "rule"
         },
         {
           "text": "hi Mara, Jungkook broke it 🙃 he ran a heavy query on prod. he's new to this, so please be patient with us",
+          "text_vi": "chào chị Mara, Jungkook làm hỏng đấy 🙃 cậu ấy chạy một truy vấn nặng trên prod. cậu ấy còn mới, chị kiên nhẫn với tụi tôi nhé",
           "score": 2,
           "explain_vi": "Đổ lỗi cho đồng nghiệp trong kênh khách hàng. Jungkook sẽ đọc được. 😢",
           "react": "jungkook is in that channel. he just sent a coffee emoji. a sad one.",
           "react_vi": "jungkook cũng ở trong kênh đó. vừa gửi emoji cà phê. loại buồn.",
           "better": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. It's back to normal now.",
+          "better_vi": "Chào chị Mara! Vâng, xin lỗi chị, một tác vụ cơ sở dữ liệu đã làm trang chậm khoảng 20 phút. Giờ đã bình thường lại rồi ạ.",
           "retry": true
         }
       ]
@@ -123,6 +135,7 @@
       "choices": [
         {
           "text": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. Nothing was lost, and it's back to normal.",
+          "text_vi": "Chào chị Mara! Vâng, xin lỗi chị, một tác vụ cơ sở dữ liệu đã làm trang chậm khoảng 20 phút. Không mất dữ liệu gì, giờ đã bình thường lại rồi ạ.",
           "score": 25,
           "rep": {
             "client": 1
@@ -132,17 +145,20 @@
         },
         {
           "text": "hi Mara, a short slowdown from some maintenance. all good now 🙏 we cancelled it, so we'll redo it tonight",
+          "text_vi": "chào chị Mara, trang chậm một lúc do bảo trì thôi. giờ ổn hết rồi 🙏 tụi tôi đã hủy nó, nên tối nay sẽ làm lại",
           "score": 20,
           "explain_vi": "Ngắn gọn và lịch sự.",
           "next": "rule"
         },
         {
           "text": "hi Mara, Jungkook broke it 🙃 he started a big task at the wrong time, we cancelled it and he's cleaning up",
+          "text_vi": "chào chị Mara, Jungkook làm hỏng đấy 🙃 cậu ấy chạy một tác vụ lớn sai thời điểm, tụi tôi đã hủy và cậu ấy đang dọn dẹp",
           "score": 2,
           "explain_vi": "Đổ lỗi cho đồng nghiệp trong kênh khách hàng. Jungkook sẽ đọc được. 😢",
           "react": "now Mara knows Jungkook's name and our weak spot. great combo.",
           "react_vi": "giờ Mara biết tên Jungkook và cả điểm yếu của mình. combo tuyệt vời.",
           "better": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. It's back to normal now.",
+          "better_vi": "Chào chị Mara! Vâng, xin lỗi chị, một tác vụ cơ sở dữ liệu đã làm trang chậm khoảng 20 phút. Giờ đã bình thường lại rồi ạ.",
           "retry": true
         }
       ]
@@ -155,6 +171,7 @@
       "choices": [
         {
           "text": "big database changes run off-peak, after 8 p.m., with a heads-up in #dev and someone on the dashboard",
+          "text_vi": "các thay đổi lớn trên cơ sở dữ liệu chạy ngoài giờ cao điểm (off-peak), sau 8 giờ tối, có báo trước trong #dev và có người theo dõi dashboard",
           "score": 25,
           "rep": {
             "team": 1
@@ -164,17 +181,20 @@
         },
         {
           "text": "big database changes only off-peak, and always tell the team first. and nobody touches prod on Fridays or Mondays",
+          "text_vi": "các thay đổi lớn trên cơ sở dữ liệu chỉ chạy ngoài giờ cao điểm, và luôn báo team trước. và không ai động vào prod vào thứ Sáu hay thứ Hai",
           "score": 20,
           "explain_vi": "Đúng ý, ngắn gọn.",
           "next": "end"
         },
         {
           "text": "Jungkook is not allowed to touch prod. and no more staging access for the new people until they pass a test",
+          "text_vi": "cấm Jungkook động vào prod. và người mới không được truy cập staging cho đến khi qua một bài kiểm tra",
           "score": 3,
           "explain_vi": "Quy tắc nhắm vào người, không sửa được quy trình. Lần sau sẽ là người khác. 😅",
           "react": "a rule with someone's name in it is a grudge, not a rule.",
           "react_vi": "luật có tên người trong đó là thù dai, không phải luật.",
           "better": "big database changes run off-peak, with a heads-up in #dev and someone watching the dashboard",
+          "better_vi": "các thay đổi lớn trên cơ sở dữ liệu chạy ngoài giờ cao điểm, có báo trước trong #dev và có người theo dõi dashboard",
           "retry": true
         }
       ]

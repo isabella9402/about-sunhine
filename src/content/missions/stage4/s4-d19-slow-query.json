@@ -27,6 +27,7 @@
       "choices": [
         {
           "text": "Let's not guess. I'll look at the query plan first and measure each part of the request.",
+          "text_vi": "Đừng đoán. Trước tiên mình sẽ xem kế hoạch thực thi truy vấn (query plan) và đo từng phần của request.",
           "score": 25,
           "rep": {
             "team": 1
@@ -36,17 +37,20 @@
         },
         {
           "text": "Probably the database, but let me check. Can we turn on query logging on staging? I think it's the join in the reports list.",
+          "text_vi": "Chắc là do cơ sở dữ liệu, nhưng để mình kiểm tra. Mình bật ghi log truy vấn trên staging được không? Mình nghĩ là do phép join trong danh sách báo cáo.",
           "score": 22,
           "explain_vi": "Có giả thuyết và cách kiểm chứng. Tốt.",
           "next": "logging"
         },
         {
           "text": "Maybe it's the internet? Mara's office Wi-Fi is always slow, so the problem could be on their side.",
+          "text_vi": "Có khi do mạng? Wi-Fi văn phòng của Mara lúc nào cũng chậm, nên lỗi có thể nằm ở phía họ.",
           "score": 8,
           "explain_vi": "Đoán mò khi chưa đo gì. Jungkook sẽ phản đối.",
           "react": "Mara's Wi-Fi? Bro, I'm testing from my desk. My Wi-Fi is fine.",
           "react_vi": "Wi-Fi của Mara á? Mình đang test ngay tại bàn mà. Wi-Fi mình ổn.",
           "better": "Let's not guess. I'll look at the query plan first and measure each part of the request.",
+          "better_vi": "Đừng đoán. Trước tiên mình sẽ xem query plan và đo từng phần của request.",
           "next": "internet"
         }
       ]
@@ -59,17 +63,20 @@
       "choices": [
         {
           "text": "Fair. Let's look at the query plan and measure each part.",
+          "text_vi": "Công nhận. Mình xem query plan và đo từng phần nhé.",
           "score": 25,
           "explain_vi": "Chuyển sang đo đạc ngay.",
           "next": "plan"
         },
         {
           "text": "Let's buy faster internet. The office connection is shared by 40 people, so a second line should help.",
+          "text_vi": "Mua mạng nhanh hơn đi. Đường truyền văn phòng 40 người dùng chung, thêm đường thứ hai chắc sẽ đỡ.",
           "score": 2,
           "explain_vi": "Vẫn đang đoán. Và tốn tiền. 😅",
           "react": "A second line won't fix one slow query, bro. Let's measure.",
           "react_vi": "Thêm một đường truyền không sửa được một câu truy vấn (query) chậm đâu. Đo đi.",
           "better": "Let's look at the query plan and measure each part of the request.",
+          "better_vi": "Mình xem query plan và đo từng phần của request nhé.",
           "retry": true
         }
       ]
@@ -82,6 +89,7 @@
       "choices": [
         {
           "text": "There's no index on the columns we filter by, so the database reads every row. An index on company_id and created_at should help.",
+          "text_vi": "Các cột mình dùng để lọc không có chỉ mục (index), nên cơ sở dữ liệu phải đọc từng dòng. Một index trên company_id và created_at sẽ giúp được.",
           "score": 25,
           "rep": {
             "team": 1
@@ -91,11 +99,13 @@
         },
         {
           "text": "The database is just slow? Maybe it needs more memory, or we should move to a bigger instance, that usually helps.",
+          "text_vi": "Cơ sở dữ liệu chậm thôi? Có khi nó cần thêm bộ nhớ, hoặc mình chuyển sang máy to hơn, thường là đỡ.",
           "score": 10,
           "explain_vi": "Database không chậm, nó đang làm đúng điều ta bảo: đọc hai triệu dòng. Thiếu chỉ mục.",
           "react": "More memory? Bro, it's not tired. It's reading the whole table like a novel.",
           "react_vi": "Thêm bộ nhớ á? Nó không mệt đâu. Nó đang đọc cả cái bảng như đọc tiểu thuyết.",
           "better": "There's no index on the columns we filter by, so the database reads every row.",
+          "better_vi": "Các cột mình dùng để lọc không có index, nên cơ sở dữ liệu phải đọc từng dòng.",
           "next": "lock"
         }
       ]
@@ -108,6 +118,7 @@
       "choices": [
         {
           "text": "There's no index on company_id and created_at, so the database reads every row. An index on both should fix it.",
+          "text_vi": "Không có chỉ mục (index) trên company_id và created_at, nên cơ sở dữ liệu phải đọc từng dòng. Một index trên cả hai cột sẽ giải quyết được.",
           "score": 25,
           "rep": {
             "team": 1
@@ -117,11 +128,13 @@
         },
         {
           "text": "The database is just slow? Maybe the cloud provider has a problem today, or we have too many connections open.",
+          "text_vi": "Cơ sở dữ liệu chậm thôi? Có khi hôm nay nhà cung cấp cloud gặp sự cố, hoặc mình mở quá nhiều kết nối.",
           "score": 10,
           "explain_vi": "Database không chậm, nó đang làm đúng điều ta bảo: đọc hai triệu dòng. Thiếu chỉ mục.",
           "react": "Blame the cloud? The cloud is fine. Our query is doing push-ups on two million rows.",
           "react_vi": "Đổ cho cloud á? Cloud vẫn ổn. Câu truy vấn (query) của mình đang hít đất trên hai triệu dòng.",
           "better": "There's no index on the columns we filter by, so the database reads every row.",
+          "better_vi": "Các cột mình dùng để lọc không có index, nên cơ sở dữ liệu phải đọc từng dòng.",
           "next": "lock"
         }
       ]
@@ -134,6 +147,7 @@
       "choices": [
         {
           "text": "Good point. Let's create it concurrently, so the table isn't locked, and test on staging first. Then production tonight, off-peak.",
+          "text_vi": "Ý hay đấy. Mình tạo nó ở chế độ đồng thời (concurrently), để bảng không bị khóa, và test trên staging trước. Rồi tối nay chạy trên production, ngoài giờ cao điểm.",
           "score": 25,
           "rep": {
             "team": 1
@@ -143,17 +157,20 @@
         },
         {
           "text": "Let's try it on staging first and see how long it takes. If it's quick, we ask Daniel which night is best for production.",
+          "text_vi": "Mình thử trên staging trước xem mất bao lâu. Nếu nhanh thì hỏi Daniel tối nào tốt nhất để chạy trên production.",
           "score": 22,
           "explain_vi": "Thận trọng, đúng quy trình.",
           "next": "twist"
         },
         {
           "text": "Just add it now. It'll be fast. Two million rows is nothing for a modern database, and we have a backup anyway.",
+          "text_vi": "Cứ thêm luôn đi. Nhanh thôi. Hai triệu dòng chẳng là gì với cơ sở dữ liệu hiện đại, mà đằng nào mình cũng có backup.",
           "score": 3,
           "explain_vi": "\"Sẽ nhanh thôi\" là câu cuối trước nhiều sự cố. 😬",
           "react": "'It'll be fast' is what I said before my last gym injury.",
           "react_vi": "'Sẽ nhanh thôi' là câu mình nói trước lần chấn thương gần nhất ở phòng gym.",
           "better": "Let's create it concurrently, so the table isn't locked, and test it on staging first.",
+          "better_vi": "Mình tạo nó ở chế độ đồng thời (concurrently), để bảng không bị khóa, và test trên staging trước.",
           "retry": true
         }
       ]
@@ -166,6 +183,7 @@
       "choices": [
         {
           "text": "That's an N+1 query! One query per report for the owner's name. Let's load all the owners in one query with a join.",
+          "text_vi": "Đó là truy vấn N+1! Mỗi báo cáo một truy vấn để lấy tên người tạo. Mình lấy hết người tạo trong một truy vấn bằng join nhé.",
           "score": 25,
           "rep": {
             "team": 1
@@ -175,17 +193,20 @@
         },
         {
           "text": "401 queries... one per row? Looks like an N+1 problem. Can we fetch everything in one or two queries? I'll check the ORM settings.",
+          "text_vi": "401 truy vấn... mỗi dòng một cái? Nhìn giống vấn đề N+1. Mình lấy hết trong một hai truy vấn được không? Mình sẽ xem cài đặt ORM.",
           "score": 22,
           "explain_vi": "Suy luận đúng từ con số 401.",
           "next": "test"
         },
         {
           "text": "Three seconds is fine. Ship it. Users can wait three seconds, and we can tune it after the demo, I promise.",
+          "text_vi": "Ba giây là ổn rồi. Cho lên đi. Người dùng đợi ba giây được, demo xong mình tinh chỉnh sau, mình hứa.",
           "score": 3,
           "explain_vi": "Ba giây vẫn là chậm, và nguyên nhân đang nằm ngay trong log. 😅",
           "react": "Three seconds is a whole coffee sip, bro. And the answer's in the log.",
           "react_vi": "Ba giây là một ngụm cà phê đấy. Mà câu trả lời nằm ngay trong log.",
           "better": "That's an N+1 query! Let's load the owners in one query with a join.",
+          "better_vi": "Đó là truy vấn N+1! Mình lấy người tạo trong một truy vấn bằng join nhé.",
           "retry": true
         }
       ]
@@ -198,6 +219,7 @@
       "choices": [
         {
           "text": "Let's compare latency before and after: median and slowest 5% of page loads. And we watch Monday at 8 a.m., our peak.",
+          "text_vi": "Mình so sánh độ trễ (latency) trước và sau: trung vị và 5% lượt tải trang chậm nhất. Và mình theo dõi lúc 8 giờ sáng thứ Hai, giờ cao điểm.",
           "score": 25,
           "rep": {
             "team": 1,
@@ -208,17 +230,20 @@
         },
         {
           "text": "We compare the page load time on the dashboard before and after the release. And we ask two or three users how it feels.",
+          "text_vi": "Mình so thời gian tải trang trên dashboard trước và sau khi phát hành. Và hỏi hai ba người dùng xem cảm giác thế nào.",
           "score": 20,
           "explain_vi": "Có đo đạc, có so sánh. Ổn.",
           "next": "end"
         },
         {
           "text": "If nobody complains, it worked. Complaints come fast on Monday, so silence is a good sign.",
+          "text_vi": "Không ai phàn nàn là thành công. Sáng thứ Hai phàn nàn đến nhanh lắm, nên im lặng là dấu hiệu tốt.",
           "score": 3,
           "explain_vi": "Người dùng thường không phàn nàn. Họ chỉ... rời đi. 😢",
           "react": "Silence on Monday usually means everyone's still waiting for the page.",
           "react_vi": "Thứ Hai mà im lặng thường là vì mọi người vẫn đang chờ trang tải.",
           "better": "Let's measure latency before and after: the median and the slowest 5% of page loads.",
+          "better_vi": "Mình đo độ trễ trước và sau: trung vị và 5% lượt tải trang chậm nhất.",
           "retry": true
         }
       ]
