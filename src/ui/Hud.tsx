@@ -55,10 +55,11 @@ export default function Hud() {
             <button className="icon-btn" onClick={() => bus.emit('map-overview')} aria-label="Map overview" title="Xem toàn cảnh">
               <PixelIcon name="map" />
             </button>
-            <button className={`icon-btn ${panel === 'tasks' ? 'on' : ''}`} onClick={() => setPanel('tasks')} aria-label="Tasks">
+            <button disabled={dialogueOpen} className={`icon-btn ${panel === 'tasks' ? 'on' : ''}`} onClick={() => setPanel('tasks')} aria-label="Tasks">
               <PixelIcon name="tasks" />
             </button>
             <button
+              disabled={dialogueOpen}
               className={`icon-btn ${panel === 'inbox' ? 'on' : ''}`}
               onClick={() => {
                 // chỉ có tin tám chuyện mới: mở thẳng tab Slack
@@ -70,10 +71,10 @@ export default function Hud() {
               <PixelIcon name="laptop" />
               {unread > 0 ? <span className="badge">{unread}</span> : slackUnread > 0 && <span className="badge pink">{slackUnread}</span>}
             </button>
-            <button className={`icon-btn ${panel === 'notebook' ? 'on' : ''}`} onClick={() => setPanel('notebook')} aria-label="Notebook">
+            <button disabled={dialogueOpen} className={`icon-btn ${panel === 'notebook' ? 'on' : ''}`} onClick={() => setPanel('notebook')} aria-label="Notebook">
               <PixelIcon name="book" />{due > 0 && <span className="badge blue">{due}</span>}
             </button>
-            <button className={`icon-btn ${panel === 'settings' ? 'on' : ''}`} onClick={() => setPanel('settings')} aria-label="Settings">
+            <button disabled={dialogueOpen} className={`icon-btn ${panel === 'settings' ? 'on' : ''}`} onClick={() => setPanel('settings')} aria-label="Settings">
               <PixelIcon name="gear" />
             </button>
           </div>

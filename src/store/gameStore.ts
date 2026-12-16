@@ -21,9 +21,11 @@ interface DayStats {
   answers: number;
   firstTry: number;
   translations: number;
+  /** câu hỏi đã được điểm hôm nay ("mission:node"): tải lại trang giữa chừng rồi làm lại không được cộng XP lần nữa */
+  earned?: string[];
 }
 
-const emptyDayStats = (): DayStats => ({ xp: 0, answers: 0, firstTry: 0, translations: 0 });
+const emptyDayStats = (): DayStats => ({ xp: 0, answers: 0, firstTry: 0, translations: 0, earned: [] });
 
 /** Ảnh chụp tiến trình lúc bắt đầu ngày, để "Chơi lại ngày" khôi phục chính xác */
 export interface DayStart {
@@ -82,7 +84,7 @@ export interface GameState {
   setNearNpc: (id: string | null) => void;
   openNpc: (npcId: string, missionId: string | null) => void;
   closeDialogue: () => void;
-  recordAnswer: (score: number, firstTry: boolean, rep?: Partial<Record<RepKind, number>>) => void;
+  recordAnswer: (score: number, firstTry: boolean, rep?: Partial<Record<RepKind, number>>, key?: string) => void;
   recordTranslation: () => void;
   completeMission: (id: string, bonusXp: number) => void;
   endDay: () => void;
@@ -123,6 +125,12 @@ const initial = {
   eventsToday: 0,
 };
 const initialDayStart = (): DayStart => takeDayStart(initial);
+/** Chơi lại ngày: xóa tin Slack hôm nay và câu trả lời đã chọn hôm nay (để ngày chơi lại y như cũ) */
+const slackReset = (sl: SlackState): SlackState => {
+  const replies = { ...sl.replies };
+  for (const id of sl.delivered) delete replies[id];
+  return { ...sl, delivered: [], read: [], replies };
+};
 
 let toastId = 1;
 
@@ -149,8 +157,11 @@ export const useGame = create<GameState>()(
       openNpc: (npcId, missionId) => set(missionId ? { activeMission: missionId, panel: 'none' } : { idleNpc: npcId, panel: 'none' }),
       closeDialogue: () => set({ activeMission: null, idleNpc: null }),
 
-      recordAnswer: (score, firstTry, rep) =>
+      recordAnswer: (score, firstTry, rep, key) =>
         set((s) => {
+          const earned = s.dayStats.earned ?? [];
+          // câu này đã được điểm hôm nay rồi: không cộng lại (chống "farm" XP bằng cách tải lại trang)
+          if (key && earned.includes(key)) return {};
           const correct = firstTry && score >= 20;
           const newRep = { ...s.rep };
           for (const [k, v] of Object.entries(rep ?? {})) newRep[k as RepKind] += v ?? 0;
@@ -163,6 +174,7 @@ export const useGame = create<GameState>()(
               xp: s.dayStats.xp + score,
               answers: s.dayStats.answers + 1,
               firstTry: s.dayStats.firstTry + (correct ? 1 : 0),
+              earned: key && score > 0 ? [...earned, key] : earned,
             },
           };
         }),
@@ -238,7 +250,9 @@ export const useGame = create<GameState>()(
               screen: 'email',
               activeMission: null,
               idleNpc: null,
-              slack: s.slack && { ...s.slack, delivered: [], read: [] },
+              slack: s.slack && slackReset(s.slack),
+              eventsToday: 0,
+              incoming: null,
             };
           }
           // save cũ chưa có mốc đầu ngày: hoàn tác gần đúng như trước
@@ -254,10 +268,12 @@ export const useGame = create<GameState>()(
             screen: 'email',
             activeMission: null,
             idleNpc: null,
-            slack: s.slack && { ...s.slack, delivered: [], read: [] },
+            slack: s.slack && slackReset(s.slack),
+            eventsToday: 0,
+            incoming: null,
           };
         }),
-      resetAll: () => set({ ...initial, slack: undefined, dayStart: initialDayStart(), settings: get().settings, profile: get().profile, activeMission: null, idleNpc: null, panel: 'none' }),
+      resetAll: () => set({ ...initial, slack: undefined, incoming: null, dayStart: initialDayStart(), settings: get().settings, profile: get().profile, activeMission: null, idleNpc: null, panel: 'none' }),
       setLaptopTab: (laptopTab) => set({ laptopTab }),
       deliverSlack: (id) =>
         set((s) => {
@@ -286,6 +302,9 @@ export const useGame = create<GameState>()(
           const cap = p.stage ?? 1;
           if (typeof p.xp === 'number') p.xp = migrateXp(p.xp, cap);
           if (p.dayStart && typeof p.dayStart.xp === 'number') p.dayStart = { ...p.dayStart, xp: migrateXp(p.dayStart.xp, p.dayStart.stage ?? cap) };
+          // save cũ không có mốc đầu ngày: để null (không để mốc "người chơi mới" mặc định ghi đè),
+          // "Chơi lại ngày này" sẽ dùng cách hoàn tác cũ thay vì xóa sạch tiến trình
+          else (p as { dayStart?: unknown }).dayStart = null;
         }
         return p as never;
       },

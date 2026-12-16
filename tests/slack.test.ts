@@ -83,14 +83,17 @@ describe('Slack feed', () => {
     expect(unreadCount(s1, 2)).toBe(0);
   });
 
-  it('the store keeps the reply history but clears today on reset', async () => {
+  // QA: chơi lại ngày phải ra đúng các thread cũ → bỏ câu trả lời của hôm nay, giữ của những ngày trước
+  it('resetDay clears today (incl. today\'s replies) but keeps older reply history', async () => {
     const { useGame } = await import('../src/store/gameStore');
-    const t = SLACK_THREADS[0];
-    useGame.getState().deliverSlack(t.id);
-    useGame.getState().replySlack(t.id, 1);
-    expect(useGame.getState().slack?.delivered).toContain(t.id);
+    const [old, today] = SLACK_THREADS;
+    useGame.getState().replySlack(old.id, 2);
+    useGame.getState().deliverSlack(today.id);
+    useGame.getState().replySlack(today.id, 1);
+    expect(useGame.getState().slack?.delivered).toContain(today.id);
     useGame.getState().resetDay();
     expect(useGame.getState().slack?.delivered).toEqual([]);
-    expect(useGame.getState().slack?.replies[t.id]).toBe(1);
+    expect(useGame.getState().slack?.replies[today.id]).toBeUndefined();
+    expect(useGame.getState().slack?.replies[old.id]).toBe(2);
   });
 });

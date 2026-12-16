@@ -45,6 +45,9 @@ interface NpcObj {
   bob: { v: number };
 }
 
+/** Đang gõ / thao tác trong ô nhập, thanh trượt… của giao diện React */
+const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName));
+
 const dirBetween = (from: P, to: P): Dir => {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
@@ -506,8 +509,18 @@ export class OfficeScene extends Phaser.Scene {
   /* ------------------------------ input ------------------------------ */
   private setupInput() {
     const kb = this.input.keyboard!;
-    this.keys = kb.addKeys('UP,DOWN,LEFT,RIGHT,W,A,S,D,SPACE,E,ENTER') as Record<string, Phaser.Input.Keyboard.Key>;
+    // không "nuốt" phím của cả trang: ô nhập tên, thanh trượt, nút radio vẫn gõ / bấm phím bình thường
+    this.keys = kb.addKeys('UP,DOWN,LEFT,RIGHT,W,A,S,D,SPACE,E,ENTER', false) as Record<string, Phaser.Input.Keyboard.Key>;
+    kb.disableGlobalCapture();
+    // khi đang đi lại trên bản đồ: phím mũi tên / Space không cuộn trang hay "bấm" lại nút vừa chạm
+    const guard = (ev: KeyboardEvent) => {
+      if (isTyping(ev.target) || this.isBlocked()) return;
+      if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(ev.code)) ev.preventDefault();
+    };
+    window.addEventListener('keydown', guard);
+    this.unsub.push(() => window.removeEventListener('keydown', guard));
     kb.on('keydown', (ev: KeyboardEvent) => {
+      if (isTyping(ev.target)) return;
       if (['Space', 'KeyE', 'Enter'].includes(ev.code) && !this.isBlocked()) this.tryTalk();
     });
 
@@ -695,6 +708,9 @@ export class OfficeScene extends Phaser.Scene {
   }
 
   private tryTalk() {
+    // đang nhìn về phía ghế của mình: ngồi xuống (ưu tiên hơn người ngồi cạnh)
+    const f = DELTA[this.dir];
+    if (this.tile.x + f.x === PLAYER_DESK.x && this.tile.y + f.y === PLAYER_DESK.y) return this.goSit();
     const n = this.nearestNpc();
     if (n) return this.talkTo(n);
     // không có NPC: bắt chuyện với đồng nghiệp đứng/ngồi ngay cạnh

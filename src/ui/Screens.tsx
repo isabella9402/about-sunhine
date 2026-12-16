@@ -74,7 +74,13 @@ function Swatches({ label, value, options, onPick }: { label: string; value: str
 }
 export const NAME_MAX = 14;
 /** Nickname hợp lệ: bỏ khoảng trắng thừa, tối đa NAME_MAX ký tự */
-export const cleanName = (n: string) => n.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
+export const cleanName = (n: string) => {
+  // cắt theo ký tự hiển thị (emoji ghép không bị cắt đôi), rồi mới bỏ khoảng trắng hai đầu
+  const t = n.replace(/\s+/g, ' ').trim();
+  const Seg = (Intl as unknown as { Segmenter?: new (l?: string, o?: { granularity: string }) => { segment: (s: string) => Iterable<{ segment: string }> } }).Segmenter;
+  const chars = Seg ? Array.from(new Seg(undefined, { granularity: 'grapheme' }).segment(t), (x) => x.segment) : Array.from(t);
+  return chars.slice(0, NAME_MAX).join('').trim();
+};
 
 export function CharacterScreen() {
   const s = useGame();

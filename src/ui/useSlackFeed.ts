@@ -14,10 +14,13 @@ export function useSlackFeed() {
   const nextAt = useRef(SLACK_FIRST_S);
   const day = useGame((s) => s.day);
 
+  // ngày mới, hoặc "Chơi lại ngày này" (danh sách tin hôm nay bị xóa): đếm lại từ đầu
+  const fresh = useGame((s) => !s.slack || s.slack.day !== s.day || s.slack.delivered.length === 0);
   useEffect(() => {
+    if (!fresh) return;
     played.current = 0;
     nextAt.current = SLACK_FIRST_S;
-  }, [day]);
+  }, [day, fresh]);
 
   useEffect(() => {
     const id = window.setInterval(() => {

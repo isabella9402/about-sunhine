@@ -180,13 +180,13 @@ function MissionDialogue({ missionId }: { missionId: string }) {
       // Đáp án sai (phải chọn lại) không được điểm.
       const score = answerScore(choice, firstTry);
       const bonus = score > 0 ? (extra.bonus ?? 0) : 0;
-      recordAnswer(score + bonus, firstTry, choice.rep);
+      recordAnswer(score + bonus, firstTry, choice.rep, `${missionId}:${nodeId}`);
       setEarned((e) => e + score + bonus);
       // Đọc to câu trả lời vừa chọn để luyện nghe
       if (useGame.getState().settings.sound && !extra.said) speak(choice.text, { voice: PLAYER_VOICE, slow: useGame.getState().settings.slowSpeech });
       setFeedback({ ...extra, bonus, choice: { ...choice, score }, index });
     },
-    [feedback, tried, recordAnswer],
+    [feedback, tried, recordAnswer, missionId, nodeId],
   );
 
   const proceed = useCallback(() => {
@@ -240,6 +240,11 @@ function MissionDialogue({ missionId }: { missionId: string }) {
         </span>{' '}
         {mission.title}
         <span className="earned">+{earned} XP</span>
+        {mission.kind !== 'review' && (
+          <button className="later-btn" onClick={close} title="Để sau, quay lại làm tiếp bất cứ lúc nào">
+            ✕ Để sau
+          </button>
+        )}
       </div>
       {channel !== 'talk' && (
         <div className="channel-bar">

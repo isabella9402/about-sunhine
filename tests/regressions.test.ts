@@ -224,3 +224,33 @@ describe('office ambience', () => {
     }).not.toThrow();
   });
 });
+
+// QA1 (bug report): các lỗi chức năng đã sửa
+describe('QA1 regressions', () => {
+  it('reloading mid-mission and answering again does not farm XP', async () => {
+    const { useGame } = await import('../src/store/gameStore');
+    const xp0 = useGame.getState().xp;
+    useGame.getState().recordAnswer(25, true, undefined, 'm1:n1');
+    useGame.getState().recordAnswer(25, true, undefined, 'm1:n1');
+    expect(useGame.getState().xp).toBe(xp0 + 25);
+    // trả lời sai (0 điểm) rồi chọn lại đúng vẫn được điểm
+    useGame.getState().recordAnswer(0, true, undefined, 'm1:n2');
+    useGame.getState().recordAnswer(12, false, undefined, 'm1:n2');
+    expect(useGame.getState().xp).toBe(xp0 + 37);
+  });
+
+  it('nicknames are cut by visible characters, never in the middle of an emoji, and without trailing spaces', async () => {
+    const { cleanName, NAME_MAX } = await import('../src/ui/Screens');
+    expect(cleanName('abcdefghijklm z')).toBe('abcdefghijklm');
+    const e = cleanName('a😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀');
+    expect(e.endsWith('😀')).toBe(true);
+    expect(Array.from(e).length).toBeLessThanOrEqual(NAME_MAX);
+    expect(cleanName('👩‍💻👩‍💻👩‍💻 dev')).toBe('👩‍💻👩‍💻👩‍💻 dev');
+  });
+
+  it('Day 1 report-back to the mentor only opens after laptop, VPN and GitHub are done', async () => {
+    const { missionById } = await import('../src/content');
+    expect(missionById('s1-report-back')!.requires).toEqual(expect.arrayContaining(['s1-hr-laptop', 's1-it-vpn', 's1-d1-github-username']));
+    expect(missionById('s1-hr-laptop')!.requires).toContain('s1-meet-mentor');
+  });
+});

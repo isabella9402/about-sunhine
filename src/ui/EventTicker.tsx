@@ -16,7 +16,7 @@ export default function EventTicker() {
     const t = setInterval(() => {
       const s = useGame.getState();
       // ngày đầu để người chơi làm quen, chưa có sự kiện
-      if (s.day < 2 || s.screen !== 'play' || s.activeMission || s.idleNpc || s.panel !== 'none' || s.incoming) return;
+      if (document.hidden || s.day < 2 || s.screen !== 'play' || s.activeMission || s.idleNpc || s.panel !== 'none' || s.incoming) return;
       if (!shouldFire({ day: s.day, eventDay: s.eventDay, eventsToday: s.eventsToday, sinceLast: Date.now() - last.current, roll: Math.random() })) return;
       const e = pickEvent(eligibleEvents(s.stage, s.completed), Math.random());
       if (!e) return;
