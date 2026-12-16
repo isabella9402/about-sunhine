@@ -195,3 +195,23 @@ describe('QA round 2 regressions', () => {
         for (const c of n.choices ?? []) if (c.react) expect(c.react, m.id).not.toMatch(/(^|[.!?…,]\s*)(try|choose|pick) (that |it )?again[.?!]*\W*$|[.!?] Again[.?!]+\W*$/i);
   });
 });
+
+describe('running gags have a third beat and a finale', () => {
+  const pinnedDays = (prefix: string) => new Set(SLACK_THREADS.filter((t) => t.id.startsWith(prefix) && t.day !== undefined).map((t) => t.day!));
+  it('printer, mirror and plant gags each have at least 3 pinned days', () => {
+    for (const gag of ['sl-gag-printer-', 'sl-gag-mirror-', 'sl-gag-plant-']) expect(pinnedDays(gag).size, gag).toBeGreaterThanOrEqual(3);
+  });
+  it('day 35 (launch day) has a pinned finale thread that pays off all three gags', () => {
+    const finale = SLACK_THREADS.filter((t) => t.day === 35);
+    expect(finale.length).toBe(1);
+    expect(nextThread(emptySlack(35), 35, 7)?.id).toBe(finale[0].id);
+    const text = finale[0].messages.map((m) => m.en).join(' ');
+    expect(text).toMatch(/printer/i);
+    expect(text).toMatch(/mirror/i);
+    expect(text).toMatch(/Gerald/);
+  });
+  it('no day has more than one pinned thread', () => {
+    const days = SLACK_THREADS.filter((t) => t.day !== undefined).map((t) => t.day);
+    expect(new Set(days).size).toBe(days.length);
+  });
+});
