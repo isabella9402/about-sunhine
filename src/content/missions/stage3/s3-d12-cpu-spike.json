@@ -23,7 +23,7 @@
     {
       "id": "start",
       "npcLine": "Hey. CPU on prod jumped to 95% at 10:00. Did you deploy or change anything this morning? Not blaming. Just asking. (It's not DNS. I checked first. I always check DNS first.)",
-      "npcLine_vi": "Chào. CPU trên production nhảy lên 95% lúc 10:00. Sáng nay bạn có deploy hay thay đổi gì không? Không đổ lỗi. Chỉ hỏi thôi. (Không phải tại DNS. Tôi kiểm tra rồi. Tôi luôn kiểm tra DNS đầu tiên.)",
+      "npcLine_vi": "Chào. CPU trên production nhảy lên 95% lúc 10:00. Sáng nay bạn có deploy hay thay đổi gì không? Không đổ lỗi. Chỉ hỏi thôi. (Không phải tại DNS. Mình kiểm tra rồi. Mình luôn kiểm tra DNS đầu tiên.)",
       "guide_vi": "Khi DevOps hỏi về sự cố: thành thật kể mọi thay đổi của mình, kể cả nhỏ, kèm giờ chính xác. Feature flag = công tắc bật/tắt tính năng mà không cần deploy. Rule out = loại trừ một nguyên nhân. 💬 \"prod\" = production.",
       "choices": [
         {
@@ -77,7 +77,7 @@
     {
       "id": "flagoff",
       "npcLine": "Flag is off. ...Five minutes later: CPU still 95%. So it's not your flag. Interesting. Very interesting. I hate interesting.",
-      "npcLine_vi": "Đã tắt flag. ...Năm phút sau: CPU vẫn 95%. Vậy không phải tại flag của bạn. Thú vị. Rất thú vị. Tôi ghét những thứ thú vị.",
+      "npcLine_vi": "Đã tắt flag. ...Năm phút sau: CPU vẫn 95%. Vậy không phải tại flag của bạn. Thú vị. Rất thú vị. Mình ghét những thứ thú vị.",
       "guide_vi": "Bất ngờ: nguyên nhân rõ ràng nhất đã bị loại trừ. Đừng chỉ thở phào. Tiếp tục giúp tìm nguyên nhân thật: cái gì khác chạy lúc 10:00?",
       "choices": [
         {
@@ -100,7 +100,7 @@
           "score": 3,
           "explain_vi": "\"Không phải flag của mình thì không phải việc của mình\" là sai: sự cố production là việc của cả team. \"Manifest\" cho CPU giảm không giúp gì Daniel. Hãy đề xuất hướng kiểm tra tiếp.",
           "react": "I tried manifesting once. The server stayed at 95%. Got a real idea?",
-          "react_vi": "Tôi từng thử 'manifest' rồi. Server vẫn 95%. Có ý tưởng thật không?",
+          "react_vi": "Mình từng thử 'manifest' rồi. Server vẫn 95%. Có ý tưởng thật không?",
           "better": "Good, that rules out the flag. What else runs at 10:00? Maybe a scheduled job?",
           "retry": true
         }
@@ -109,7 +109,7 @@
     {
       "id": "memory",
       "npcLine": "Memory is flat. So, no leak. But you made me look at the process list. The top process is... report-job. Why is a nightly job running in the morning?",
-      "npcLine_vi": "Bộ nhớ phẳng. Vậy không có rò rỉ. Nhưng nhờ bạn mà tôi xem danh sách tiến trình. Tiến trình đứng đầu là... report-job. Tại sao một job chạy ban đêm lại chạy vào buổi sáng?",
+      "npcLine_vi": "Bộ nhớ phẳng. Vậy không có rò rỉ. Nhưng nhờ bạn mà mình xem danh sách tiến trình. Tiến trình đứng đầu là... report-job. Tại sao một job chạy ban đêm lại chạy vào buổi sáng?",
       "choices": [
         {
           "text": "Maybe it's scheduled in UTC? 3 a.m. UTC is 10 a.m. here.",
@@ -122,7 +122,7 @@
           "score": 3,
           "explain_vi": "Job không có sở thích. Hãy nghĩ về múi giờ.",
           "react": "Jobs don't have feelings. Unlike me, right now. Think about the clock.",
-          "react_vi": "Job không có cảm xúc. Không giống tôi lúc này. Nghĩ về đồng hồ xem.",
+          "react_vi": "Job không có cảm xúc. Không giống mình lúc này. Nghĩ về đồng hồ xem.",
           "better": "Maybe it's scheduled in UTC? 3 a.m. UTC is 10 a.m. here.",
           "retry": true
         }
@@ -154,7 +154,7 @@
     {
       "id": "fix",
       "npcLine": "Moving it now. Can you post a short heads-up in #dev? Three people have already asked me if the server is dying. One of them asked with a numbered list. It was Hana.",
-      "npcLine_vi": "Đang chuyển giờ đây. Bạn đăng một thông báo ngắn trong #dev được không? Đã có ba người hỏi tôi server có sắp chết không. Một người còn hỏi kèm danh sách đánh số. Là Hana.",
+      "npcLine_vi": "Đang chuyển giờ đây. Bạn đăng một thông báo ngắn trong #dev được không? Đã có ba người hỏi mình server có sắp chết không. Một người còn hỏi kèm danh sách đánh số. Là Hana.",
       "guide_vi": "Thông báo sự cố ngắn: chuyện gì, nguyên nhân, đã xử lý thế nào, có ảnh hưởng đến người dùng không.",
       "choices": [
         {
@@ -167,11 +167,11 @@
           "next": "end"
         },
         {
-          "text": "Everything is fine now, don't worry! Daniel fixed something on the server and the CPU is normal again. Please stop asking him about it, he's very busy.",
+          "text": "lol prod had a lil CPU moment at 10 🫠 all good now ngl. some cron thing, Daniel's on it. pls stop pinging him, he's very busy rn 🙏",
           "score": 8,
-          "explain_vi": "Mọi người sẽ hỏi: \"something\" là gì? Hãy nói rõ nguyên nhân và cách xử lý.",
-          "react": "'Stop asking him' means they'll ask me more. I know people. I know Slack.",
-          "react_vi": "Viết 'đừng hỏi anh ấy nữa' thì họ sẽ hỏi tôi nhiều hơn. Tôi hiểu con người. Tôi hiểu Slack.",
+          "explain_vi": "Đây là thông báo sự cố production, dù đăng trong #dev. \"lol\", \"ngl\", 🫠 hợp khi tám với đồng nghiệp, nhưng khi báo sự cố, mọi người cần biết chuyện gì, nguyên nhân, có ảnh hưởng người dùng không. Giọng quá xuề xòa còn làm sự cố nghe như trò đùa. Giọng điệu phụ thuộc vào người đọc và tình huống.",
+          "react": "'A lil moment, lol.' Now Hana will ask me to define 'moment'. With a numbered list.",
+          "react_vi": "'Một khoảnh khắc nhỏ, lol.' Giờ Hana sẽ hỏi mình 'khoảnh khắc' là gì. Kèm danh sách đánh số.",
           "better": "Heads-up: the CPU spike was the nightly report job running on UTC time. Daniel is moving it. No user impact.",
           "next": "end"
         }
@@ -180,7 +180,7 @@
     {
       "id": "end",
       "npcLine": "Perfect. Turn your flag back on, Mara misses her preview. ...Not DNS. Time zones. I'm adding time zones to my list of \"it's never this\". Then it's always this.",
-      "npcLine_vi": "Hoàn hảo. Bật lại flag của bạn đi, Mara nhớ bản xem trước của cô ấy. ...Không phải DNS. Mà là múi giờ. Tôi sẽ thêm múi giờ vào danh sách \"không bao giờ là cái này\". Rồi lúc nào cũng là cái này.",
+      "npcLine_vi": "Hoàn hảo. Bật lại flag của bạn đi, Mara nhớ bản xem trước của cô ấy. ...Không phải DNS. Mà là múi giờ. Mình sẽ thêm múi giờ vào danh sách \"không bao giờ là cái này\". Rồi lúc nào cũng là cái này.",
       "guide_vi": "Khi có sự cố: thành thật kể thay đổi của mình, loại trừ từng nguyên nhân, tiếp tục giúp tìm lỗi thật, rồi thông báo ngắn gọn cho cả team.",
       "end": true
     }
