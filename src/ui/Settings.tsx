@@ -43,6 +43,10 @@ export default function Settings() {
         <input type="checkbox" checked={settings.slowSpeech} onChange={(e) => setSetting('slowSpeech', e.target.checked)} />
         Đọc chậm (0.75x)
       </label>
+      <label className="toggle">
+        <input type="checkbox" checked={settings.ambience !== false} onChange={(e) => setSetting('ambience', e.target.checked)} />
+        Tiếng nền văn phòng (xì xào, gõ phím…)
+      </label>
 
       <h4>Tiến trình</h4>
       <div className="row-btns">

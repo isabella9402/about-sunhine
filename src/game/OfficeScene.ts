@@ -5,6 +5,7 @@ import {
 } from './art';
 import { CHIBI, CHIBI_WALK, chibiFrame, chibiPal, chibiSheet } from './chibi';
 import { CREW_SCALE, CREW, LOOKS, NOT_FOR_EXTRAS, SPRITE_H, crewFrames, crewUrl, walkFrames } from './crew';
+import { setAmbienceRoom } from '../speech/ambience';
 import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
 import { DELTA, buildGrid, canTalkFrom, talkSpots, walkable, type Grid } from './grid';
@@ -22,6 +23,8 @@ import { guideLevelFor } from '../systems/progression';
 
 const STEP_MS = 150;
 /** đồ phẳng / gắn tường không cần bóng */
+/** Độ ồn tiếng nền theo phòng: phòng kín yên tĩnh hơn khu làm việc chung */
+const ROOM_LEVEL: Partial<Record<string, number>> = { ceo: 0.35, hr: 0.5, lib: 0.4, meeting: 0.55, pantry: 0.85, chill: 1, lobby: 0.6 };
 const NO_SHADOW = new Set(['glassH', 'glassV', 'screen', 'screenBoard', 'server']);
 
 interface NpcObj {
@@ -607,6 +610,7 @@ export class OfficeScene extends Phaser.Scene {
     this.player.anims.play(`walk-player-${dir}`, true);
     this.tile = next;
     this.player.setDepth(next.y * T + T);
+    setAmbienceRoom(ROOM_LEVEL[floorAt(next.x, next.y)] ?? 1);
     this.tweens.add({
       targets: this.player,
       x: next.x * T + T / 2,

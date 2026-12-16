@@ -87,12 +87,28 @@ export const forSpeech = (text: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/** Báo khi giọng đọc bắt đầu / dừng (để tiếng nền văn phòng nhỏ lại cho dễ nghe) */
+const speakingListeners = new Set<(on: boolean) => void>();
+export const onSpeakingChange = (cb: (on: boolean) => void) => {
+  speakingListeners.add(cb);
+  return () => speakingListeners.delete(cb);
+};
+const setSpeaking = (on: boolean) => speakingListeners.forEach((cb) => cb(on));
+let audioHooked = false;
+const hookAudio = (a: HTMLAudioElement) => {
+  if (audioHooked) return;
+  audioHooked = true;
+  a.addEventListener('playing', () => a.src !== SILENT && setSpeaking(true));
+  for (const ev of ['ended', 'pause', 'error']) a.addEventListener(ev, () => setSpeaking(false));
+};
+
 export function speak(text: string, opts: SpeakOpts = {}) {
   stopSpeaking();
   const voice = opts.voice ?? NARRATOR_VOICE;
   const k = audioKey(voice, text);
   if (available.has(k) && typeof Audio !== 'undefined') {
     audio ??= new Audio();
+    hookAudio(audio);
     audio.src = `./audio/${k}.mp3`;
     audio.playbackRate = opts.slow ? 0.8 : 1;
     audio.preservesPitch = true;
@@ -111,6 +127,8 @@ function speakSystem(text: string, voice: string, slow?: boolean) {
   const v = pickSystemVoice(lang);
   if (v) u.voice = v;
   u.rate = slow ? 0.8 : 1;
+  u.onstart = () => setSpeaking(true);
+  u.onend = u.onerror = () => setSpeaking(false);
   synth.speak(u);
 }
 

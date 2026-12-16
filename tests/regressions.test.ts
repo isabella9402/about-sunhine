@@ -208,3 +208,17 @@ describe('speech text cleanup', () => {
     expect(forSpeech('Hi,\nCopter')).toBe('Hi, Copter');
   });
 });
+
+// Tiếng nền văn phòng: có file xì xào, và không làm vỡ game ở trình duyệt không có Web Audio
+describe('office ambience', () => {
+  it('ships the murmur loop and is a no-op without AudioContext', async () => {
+    const { existsSync } = await import('node:fs');
+    expect(existsSync('public/audio/ambience/office-murmur.mp3')).toBe(true);
+    const { setAmbience, setAmbienceRoom } = await import('../src/speech/ambience');
+    expect(() => {
+      setAmbience(true);
+      setAmbienceRoom(0.4);
+      setAmbience(false);
+    }).not.toThrow();
+  });
+});

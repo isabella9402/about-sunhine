@@ -1,0 +1,221 @@
+// Tiếng nền văn phòng: xì xào trò chuyện (file thu sẵn từ giọng Kokoro, scripts/gen_ambience.py)
+// + gõ phím, click chuột, chuông tin nhắn, máy in, cốc chạm tạo bằng Web Audio (ngẫu nhiên, không lặp nhàm).
+// Tự nhỏ lại khi giọng đọc đang nói, và nhỏ hơn trong phòng kín.
+import { onSpeakingChange } from './tts';
+
+type Ctx = AudioContext;
+const AC: typeof AudioContext | undefined = typeof window !== 'undefined' ? window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext : undefined;
+
+let ctx: Ctx | null = null;
+let master: GainNode | null = null;
+let murmurGain: GainNode | null = null;
+let fxGain: GainNode | null = null;
+let noise: AudioBuffer | null = null;
+let murmur: AudioBufferSourceNode | null = null;
+let murmurLoading = false;
+let running = false;
+let wanted = false;
+let room = 1;
+let ducked = false;
+const timers: number[] = [];
+
+const MASTER = 0.55;
+const DUCK = 0.3;
+
+function ensureCtx() {
+  if (!AC) return null;
+  if (!ctx) {
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = 0;
+    master.connect(ctx.destination);
+    murmurGain = ctx.createGain();
+    murmurGain.gain.value = 0.9;
+    murmurGain.connect(master);
+    fxGain = ctx.createGain();
+    fxGain.gain.value = 0.5;
+    fxGain.connect(master);
+    noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  return ctx;
+}
+
+const level = () => (wanted ? MASTER * room * (ducked ? DUCK : 1) : 0);
+function applyLevel(t = 0.4) {
+  if (!ctx || !master) return;
+  master.gain.cancelScheduledValues(ctx.currentTime);
+  master.gain.setTargetAtTime(level(), ctx.currentTime, t);
+}
+
+/** Một tiếng "tách" ngắn: nhiễu qua bộ lọc dải, tắt rất nhanh */
+function click(when: number, freq: number, gain: number, len: number, pan: number) {
+  if (!ctx || !noise || !fxGain) return;
+  const src = ctx.createBufferSource();
+  src.buffer = noise;
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.value = freq;
+  bp.Q.value = 2.5;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, when);
+  g.gain.linearRampToValueAtTime(gain, when + 0.002);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + len);
+  const p = ctx.createStereoPanner();
+  p.pan.value = pan;
+  src.connect(bp).connect(g).connect(p).connect(fxGain);
+  src.start(when, Math.random() * 0.9, len + 0.02);
+}
+
+/** Một người gõ phím: vài chục phím liền nhau, thỉnh thoảng phím cách (trầm hơn) */
+function typingBurst(pan: number, base: number) {
+  if (!ctx) return;
+  let t = ctx.currentTime + 0.05;
+  const keys = 6 + Math.floor(Math.random() * 30);
+  for (let i = 0; i < keys; i++) {
+    const space = Math.random() < 0.15;
+    click(t, space ? 900 + Math.random() * 300 : base + Math.random() * 1500, space ? 0.22 : 0.1 + Math.random() * 0.08, space ? 0.06 : 0.025, pan);
+    t += 0.07 + Math.random() * 0.13 + (Math.random() < 0.08 ? 0.4 : 0);
+  }
+  return t - ctx.currentTime;
+}
+
+function tone(when: number, freq: number, gain: number, len: number, pan: number, type: OscillatorType = 'sine') {
+  if (!ctx || !fxGain) return;
+  const o = ctx.createOscillator();
+  o.type = type;
+  o.frequency.value = freq;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, when);
+  g.gain.linearRampToValueAtTime(gain, when + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + len);
+  const p = ctx.createStereoPanner();
+  p.pan.value = pan;
+  o.connect(g).connect(p).connect(fxGain);
+  o.start(when);
+  o.stop(when + len + 0.05);
+}
+
+const SOUNDS: { every: [number, number]; play: () => void }[] = [
+  // chuột
+  { every: [2, 7], play: () => { const t = ctx!.currentTime, pan = Math.random() * 1.6 - 0.8; click(t, 4200, 0.08, 0.012, pan); if (Math.random() < 0.4) click(t + 0.12, 4200, 0.07, 0.012, pan); } },
+  // chuông tin nhắn Slack ở bàn ai đó
+  { every: [35, 80], play: () => { const t = ctx!.currentTime, pan = Math.random() * 1.6 - 0.8; tone(t, 1318, 0.05, 0.5, pan); tone(t + 0.11, 1760, 0.045, 0.7, pan); } },
+  // cốc chạm bàn
+  { every: [40, 90], play: () => { const t = ctx!.currentTime, pan = Math.random() * 1.6 - 0.8; tone(t, 2600, 0.03, 0.25, pan, 'triangle'); tone(t, 4100, 0.015, 0.18, pan); click(t, 700, 0.12, 0.05, pan); } },
+  // máy in chạy vài giây
+  {
+    every: [80, 160],
+    play: () => {
+      if (!ctx || !noise || !fxGain) return;
+      const t = ctx.currentTime;
+      const src = ctx.createBufferSource();
+      src.buffer = noise;
+      src.loop = true;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 500;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, t);
+      for (let k = 0; k < 6; k++) g.gain.linearRampToValueAtTime(k % 2 ? 0.05 : 0.12, t + 0.3 + k * 0.5);
+      g.gain.linearRampToValueAtTime(0, t + 3.6);
+      const p = ctx.createStereoPanner();
+      p.pan.value = 0.6;
+      src.connect(lp).connect(g).connect(p).connect(fxGain);
+      src.start(t);
+      src.stop(t + 3.7);
+    },
+  },
+];
+
+const rand = ([a, b]: [number, number]) => (a + Math.random() * (b - a)) * 1000;
+function loop(fn: () => number | void, every: [number, number]) {
+  const tick = () => {
+    if (!running) return;
+    const busy = fn();
+    timers.push(window.setTimeout(tick, (typeof busy === 'number' ? busy * 1000 : 0) + rand(every)));
+  };
+  timers.push(window.setTimeout(tick, rand([0.5, every[1]])));
+}
+
+async function startMurmur() {
+  if (!ctx || !murmurGain || murmur || murmurLoading) return;
+  murmurLoading = true;
+  try {
+    const buf = await fetch(`${import.meta.env.BASE_URL}audio/ambience/office-murmur.mp3`).then((r) => r.arrayBuffer());
+    const data = await ctx.decodeAudioData(buf);
+    if (!running || murmur) return;
+    murmur = ctx.createBufferSource();
+    murmur.buffer = data;
+    murmur.loop = true;
+    murmur.connect(murmurGain);
+    murmur.start(0, Math.random() * data.duration);
+  } catch {
+    /* không tải được thì chỉ còn tiếng gõ phím */
+  } finally {
+    murmurLoading = false;
+  }
+}
+
+function startAll() {
+  if (running || !ensureCtx()) return;
+  running = true;
+  void startMurmur();
+  // 3 người gõ phím ở các bàn khác nhau
+  for (const [pan, base] of [[-0.6, 2400], [0.1, 3000], [0.7, 2700]] as const) loop(() => typingBurst(pan, base), [1.5, 9]);
+  for (const s of SOUNDS) loop(s.play, s.every);
+  applyLevel(1.2);
+}
+
+function stopAll() {
+  running = false;
+  timers.splice(0).forEach((t) => clearTimeout(t));
+  try {
+    murmur?.stop();
+  } catch {
+    /* đã dừng */
+  }
+  murmur = null;
+}
+
+/** Bật / tắt tiếng nền (gọi khi vào màn chơi, đổi cài đặt) */
+export function setAmbience(on: boolean) {
+  wanted = on;
+  if (!AC) return;
+  if (on) {
+    ensureCtx();
+    if (ctx!.state === 'running') startAll();
+    applyLevel(1.2);
+  } else {
+    applyLevel(0.3);
+    window.setTimeout(() => !wanted && stopAll(), 800);
+  }
+}
+
+/** Độ ồn theo phòng: 1 = khu làm việc chung, nhỏ hơn trong phòng kín */
+export function setAmbienceRoom(level: number) {
+  if (level === room) return;
+  room = level;
+  applyLevel(0.8);
+}
+
+if (typeof window !== 'undefined' && AC) {
+  // trình duyệt chỉ cho phát tiếng sau một lần chạm / bấm phím
+  const unlock = () => {
+    const c = ensureCtx();
+    if (!c) return;
+    void c.resume().then(() => wanted && startAll());
+  };
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('keydown', unlock);
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx) return;
+    if (document.hidden) void ctx.suspend();
+    else if (wanted) void ctx.resume();
+  });
+  onSpeakingChange((on) => {
+    ducked = on;
+    applyLevel(on ? 0.08 : 0.6);
+  });
+}

@@ -53,7 +53,7 @@ export interface GameState {
   rep: Record<RepKind, number>;
   totals: { answers: number; firstTry: number; translations: number };
   dayStats: DayStats;
-  settings: { guide: GuideSetting; slowSpeech: boolean; sound: boolean; answerMode?: AnswerMode };
+  settings: { guide: GuideSetting; slowSpeech: boolean; sound: boolean; answerMode?: AnswerMode; /** tiếng nền văn phòng (undefined ở save cũ = bật) */ ambience?: boolean };
   /** undefined ở save cũ */
   dayStart?: DayStart;
   /** nhân vật người chơi tự tạo; null khi chưa tạo */
@@ -108,7 +108,7 @@ const initial = {
   rep: { team: 0, boss: 0, client: 0 },
   totals: { answers: 0, firstTry: 0, translations: 0 },
   dayStats: emptyDayStats(),
-  settings: { guide: 'auto' as GuideSetting, slowSpeech: false, sound: true },
+  settings: { guide: 'auto' as GuideSetting, slowSpeech: false, sound: true, ambience: true },
   /** đã bật bao nhiêu sự kiện bất ngờ trong ngày eventDay */
   eventDay: 0,
   eventsToday: 0,
