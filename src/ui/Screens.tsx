@@ -1,11 +1,13 @@
 import { VocabChip } from './WordCard';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useGame } from '../store/gameStore';
 import { dayDef, hasNextDay } from '../systems/missions';
 import { levelFromXp } from '../systems/progression';
 import { STAGES, MISSIONS, NPCS } from '../content';
 import { speak, stopSpeaking, ttsAvailable, voiceForSender } from '../speech/tts';
 import { PlayerPortrait } from './Portrait';
+import { buildRecap } from '../systems/recap';
+import { VIBES } from '../content/extras';
 import type { PlayerProfile } from '../content/types';
 
 export function TitleScreen() {
@@ -86,7 +88,7 @@ export const cleanName = (n: string) => {
 export function CharacterScreen() {
   const s = useGame();
   const [p, setP] = useState<PlayerProfile>(
-    s.profile ?? { name: '', gender: 'male', skin: SKINS[1], hair: '#1a1a1a', hairStyle: 'short', shirt: '#5b6ee1', glasses: false },
+    s.profile ?? { name: '', gender: 'male', skin: SKINS[1], hair: '#1a1a1a', hairStyle: 'short', shirt: '#5b6ee1', glasses: false, vibe: 'chill' },
   );
   const set = (patch: Partial<PlayerProfile>) => setP((q) => ({ ...q, ...patch }));
   const name = cleanName(p.name);
@@ -151,6 +153,17 @@ export function CharacterScreen() {
                 {[false, true].map((v) => (
                   <button key={String(v)} role="radio" aria-checked={p.glasses === v} className={p.glasses === v ? 'on' : ''} onClick={() => set({ glasses: v })}>
                     {v ? '👓 Có' : 'Không'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="cc-row vibe-row">
+              <span className="cc-label">Vibe</span>
+              <div className="vibe-grid" role="radiogroup" aria-label="Vibe">
+                {VIBES.map((v) => (
+                  <button key={v.id} role="radio" aria-checked={(p.vibe ?? 'chill') === v.id} className={(p.vibe ?? 'chill') === v.id ? 'on' : ''} onClick={() => set({ vibe: v.id })}>
+                    {v.emoji} {v.label}
+                    <small>{v.desc_vi}</small>
                   </button>
                 ))}
               </div>
@@ -337,6 +350,7 @@ export function EndOfDay() {
             <span>Lần bấm Dịch</span>
           </div>
         </div>
+        <TodayAtSunshine />
         {promoted && <div className="promo">🎉 PROMOTED! Chúc mừng bạn đã lên {STAGES[s.stage - 1].title} ({STAGES[s.stage - 1].title_vi})!</div>}
         <div className="eod-level">
           🎖 <b>{lv.label}</b> · {lv.title_vi}
@@ -371,6 +385,32 @@ export function EndOfDay() {
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Bản tin vui cuối ngày, chọn theo số liệu thật của hôm nay */
+function TodayAtSunshine() {
+  const day = useGame((s) => s.day);
+  const profile = useGame((s) => s.profile);
+  const st = useGame((s) => s.dayStats);
+  const guide = useGame((s) => s.settings.guide);
+  const r = useMemo(() => buildRecap(day, profile?.name ?? 'The intern', profile?.vibe, st), [day, profile, st]);
+  return (
+    <div className="recap">
+      <div className="recap-mast">
+        <span className="px-font">TODAY AT SUNSHINE</span>
+        <small>Day {day} · {r.title}</small>
+      </div>
+      <h4>{r.headline}</h4>
+      <ul>
+        {r.lines.map((l, i) => (
+          <li key={i}>
+            {l.en}
+            {guide !== 'off' && <small>{l.vi}</small>}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

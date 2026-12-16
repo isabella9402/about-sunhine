@@ -1,9 +1,28 @@
 import { DAYS, MISSIONS, NPCS } from '../content';
 import type { Mission } from '../content/types';
+import { SUBLEVELS, levelFromXp, xpToReachLevel } from './progression';
 
 export interface ProgressSnapshot {
   day: number;
   completed: string[];
+  /** Tổng XP và stage hiện tại: có thì Performance Review chỉ mở khi đã đủ XP (lên sub-level III) */
+  xp?: number;
+  stage?: number;
+}
+
+/** Ảnh chụp tiến độ từ store (đủ trường để khóa Performance Review theo XP) */
+export const progressOf = (s: { day: number; completed: string[]; xp: number; stage: number }): ProgressSnapshot => ({
+  day: s.day,
+  completed: s.completed,
+  xp: s.xp,
+  stage: s.stage,
+});
+
+/** XP còn thiếu để được Performance Review (0 = đủ). Không biết XP thì coi như đủ. */
+export function xpShortForReview(p: ProgressSnapshot): number {
+  if (p.xp === undefined || p.stage === undefined) return 0;
+  if (levelFromXp(p.xp, p.stage).needsReview) return 0;
+  return Math.max(1, xpToReachLevel(p.stage * SUBLEVELS - 1) - p.xp);
 }
 
 export const dayDef = (day: number) => DAYS.find((d) => d.day === day) ?? DAYS[DAYS.length - 1];
@@ -16,7 +35,11 @@ const isUnlocked = (m: Mission, completed: string[]) => (m.requires ?? []).every
 export const channelOf = (m: Mission) => m.channel ?? 'talk';
 export const isMainLike = (m: Mission) => m.kind !== 'side';
 
-const available = (m: Mission, p: ProgressSnapshot) => !p.completed.includes(m.id) && isUnlocked(m, p.completed);
+/** Mission Performance Review của hôm nay đang bị khóa vì chưa đủ XP */
+export const reviewLocked = (m: Mission, p: ProgressSnapshot) => m.kind === 'review' && xpShortForReview(p) > 0;
+
+const available = (m: Mission, p: ProgressSnapshot) =>
+  !p.completed.includes(m.id) && isUnlocked(m, p.completed) && !reviewLocked(m, p);
 
 /** Mission nói trực tiếp tiếp theo mà NPC này có thể giao (đã mở khóa, chưa làm) */
 export function availableMissionFor(npcId: string, p: ProgressSnapshot): Mission | null {
@@ -56,7 +79,12 @@ export function isDayComplete(p: ProgressSnapshot): boolean {
 /** Gợi ý tiếng Việt: nên làm gì tiếp theo */
 export function nextHint(p: ProgressSnapshot): string | null {
   const next = missionsOfDay(p.day).find((m) => isMainLike(m) && available(m, p));
-  if (!next) return null;
+  if (!next) {
+    const review = missionsOfDay(p.day).find((m) => m.kind === 'review' && !p.completed.includes(m.id) && isUnlocked(m, p.completed));
+    if (review && reviewLocked(review, p))
+      return `⭐ Cần thêm ${xpShortForReview(p)} XP để được Performance Review. Ôn từ vựng trong 📖 Sổ tay (Luyện thêm) hoặc làm side task để kiếm XP.`;
+    return null;
+  }
   const npc = NPCS[next.npc];
   if (channelOf(next) !== 'talk')
     return `Mở 💻 Laptop: ${channelOf(next) === 'slack' ? 'tin nhắn Slack' : 'email'} từ ${npc.name} (${next.title_vi.toLowerCase()})`;
@@ -64,3 +92,20 @@ export function nextHint(p: ProgressSnapshot): string | null {
 }
 
 export const hasNextDay = (day: number) => DAYS.some((d) => d.day === day + 1);
+
+/** XP tối đa của một mission: điểm câu trả lời tốt nhất trên đường đi chính + thưởng hoàn thành
+ *  (thẻ task trước đây chỉ ghi phần thưởng, nên "+30 XP" mà cả ngày được hơn nghìn XP) */
+export function missionMaxXp(m: Mission): number {
+  const byId = new Map(m.nodes.map((n) => [n.id, n]));
+  let total = m.xp;
+  let node = byId.get(m.start);
+  const seen = new Set<string>();
+  while (node && !seen.has(node.id) && node.choices?.length) {
+    seen.add(node.id);
+    const best = node.choices.filter((c) => !c.retry).sort((a, b) => b.score - a.score)[0];
+    if (!best) break;
+    total += best.score;
+    node = best.next ? byId.get(best.next) : undefined;
+  }
+  return total;
+}

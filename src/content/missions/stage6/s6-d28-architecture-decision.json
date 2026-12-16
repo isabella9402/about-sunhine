@@ -47,6 +47,8 @@
           "text": "sure, sounds fun, go for it. three weekends is a lot of work already, so you've probably got most of it done, right? just keep us posted. no need for approval from anyone",
           "score": 8,
           "explain_vi": "Đồng ý viết lại engine đồng bộ bằng ngôn ngữ mới trong dự án mười tuần. J-Hope sẽ biết. Ngay lập tức.",
+          "react": "wait, really?? i thought you'd say no. now i'm scared 🦀",
+          "react_vi": "khoan, thật á?? em tưởng anh sẽ từ chối. giờ em lại sợ 🦀",
           "better": "love the energy 🦀 but a custom engine in Rust for a ten-week pilot is too risky. let's use boring technology we know",
           "next": "yikes"
         },
@@ -54,6 +56,8 @@
           "text": "Rust? we're a Vietnamese company, we only write pho-script 🍜 plus nobody here can even pronounce the borrow checker",
           "score": 2,
           "explain_vi": "Jungkook gửi một cái 😐. Rồi một con cua 🦀 buồn bã. Đùa thì vui, nhưng chưa trả lời ý của cậu ấy.",
+          "react": "the borrow checker can't pronounce me either 🦀 ok but seriously, yes or no?",
+          "react_vi": "borrow checker cũng chẳng gọi nổi tên em 🦀 nhưng nói thật đi, có hay không?",
           "better": "love the energy 🦀 but a custom engine in Rust for a ten-week pilot is too risky. let's use boring technology we know",
           "retry": true
         }
@@ -77,6 +81,8 @@
           "text": "conflicts don't matter. nobody edits the same order at the same time, and if it happens, the last person just wins. also, it's a pilot, so a few lost edits are not a big deal for anybody",
           "score": 10,
           "explain_vi": "Xung đột dữ liệu luôn quan trọng. Hãy giải thích vì sao lúc này nó hiếm.",
+          "react": "'last person wins' sounds like the shower queue at my gym. Mara won't like it",
+          "react_vi": "'người cuối thắng' nghe như hàng chờ tắm ở phòng gym của em. Mara sẽ không thích đâu",
           "better": "for the pilot, it's one manager per branch, so conflicts should be rare. let's start simple and log every conflict",
           "next": "twist"
         }
@@ -97,6 +103,8 @@
           "text": "it's fine, Jungkook is fast. he did three weekends of work already, so the rewrite will be done before we know it, and he can learn on the job",
           "score": 10,
           "explain_vi": "Nhanh không có nghĩa là không có rủi ro. Công nghệ mới cần thời gian học.",
+          "react": "fast at weekends is not fast at deadlines. J-Hope sent a third 💀",
+          "react_vi": "nhanh vào cuối tuần khác với nhanh khi có deadline. J-Hope vừa gửi cái 💀 thứ ba",
           "better": "i said yes too fast 😅 for a ten-week pilot, let's use boring technology: Postgres and a simple sync table",
           "next": "twist"
         }
@@ -127,13 +135,17 @@
           "text": "ok fine, CRDTs then 🦀 let's do it properly: Jungkook builds the engine in Rust, and we'll move the pilot date to make room for it",
           "score": 8,
           "explain_vi": "Nhảy sang giải pháp phức tạp nhất chỉ vì giả định thay đổi. Hãy xem bản chất của thao tác duyệt.",
+          "react": "YES 🦀🦀 wait. move the pilot date? Bank is going to eat me alive",
+          "react_vi": "YES 🦀🦀 khoan. dời ngày pilot á? Bank sẽ ăn tươi nuốt sống em mất",
           "better": "good catch. but an approval is yes or no, not a text to merge. so the server decides: first approval wins",
           "next": "adr"
         },
         {
-          "text": "tell Mara to remove regional managers",
+          "text": "simple fix: ask Mara to delete the regional managers from her org chart. no managers, no conflicts 🧠",
           "score": 2,
-          "explain_vi": "Bạn vừa đề nghị khách thay đổi sơ đồ tổ chức để vừa với code. Mara sẽ không vui. 🙃",
+          "explain_vi": "Bạn vừa đề nghị khách thay đổi sơ đồ tổ chức để vừa với code. Phần mềm phải phục vụ quy trình của khách, không phải ngược lại. 🙃",
+          "react": "i'm not sending that. i like having a client 💀 try again?",
+          "react_vi": "em không gửi câu đó đâu. em thích còn khách hàng 💀 thử lại nha?",
           "better": "good catch. but an approval is yes or no. so the server decides: first approval wins, the second person sees 'already approved'",
           "retry": true
         }
@@ -158,6 +170,8 @@
           "text": "ok, we'll figure out the details later. the main thing is that Mara agrees with the idea, and Jungkook can start tomorrow morning, and i'll write the ticket after lunch if i remember",
           "score": 10,
           "explain_vi": "Đã có quy tắc rõ ràng, hãy chốt thiết kế luôn.",
+          "react": "'if i remember' 😅 i'll set a reminder for you. and one for me",
+          "react_vi": "'nếu nhớ' 😅 để em đặt nhắc lịch cho anh. và một cái cho em",
           "better": "then the server decides: first approval wins, and the second person sees 'already approved'",
           "next": "adr"
         }
@@ -188,6 +202,8 @@
           "text": "decision: no Rust. the end. J-Hope asked for an ADR, but a one-line decision should be enough for anyone who reads it later",
           "score": 8,
           "explain_vi": "Không có bối cảnh, không có hệ quả. Sáu tháng nữa không ai hiểu vì sao.",
+          "react": "'the end' is not an ADR. that's a movie poster 🎬",
+          "react_vi": "'hết' đâu phải ADR. đó là poster phim 🎬",
           "better": "context: offline approvals, 40 branches, ten weeks. decision: Postgres, server decides, first approval wins. no vendor, no custom engine. consequences: simple and familiar, but offline approvers may get 'already approved'",
           "next": "door"
         },
@@ -195,6 +211,8 @@
           "text": "decision: Jungkook is banned from weekends",
           "score": 2,
           "explain_vi": "Jin (HR) đã thấy tin này. Jin không thích đùa về luật lao động. 😅",
+          "react": "banned from weekends?? i'm telling Jin. pls try again 😭",
+          "react_vi": "cấm em có cuối tuần?? em mách anh Jin đó. thử lại đi 😭",
           "better": "context: offline approvals, 40 branches, ten weeks. decision: Postgres, server decides, first approval wins. no vendor, no custom engine. consequences: simple and familiar, but offline approvers may get 'already approved'",
           "retry": true
         }
@@ -219,6 +237,8 @@
           "text": "yes, forever. sorry. that's how architecture decisions work, especially in a pilot, so the Rust mug is just a nice souvenir now. don't take it personally, it's just how it works",
           "score": 10,
           "explain_vi": "Thật thà nhưng không đúng: quyết định kiến trúc nên có điều kiện xem xét lại.",
+          "react": "forever 🥺 ok. i'll use the mug for pencils. sad pencils",
+          "react_vi": "mãi mãi 🥺 ok. em sẽ dùng cốc cắm bút. những cây bút buồn",
           "better": "not forever. it's a two-way door: if conflicts go above 1% in the pilot, we revisit",
           "next": "end"
         },
@@ -226,6 +246,8 @@
           "text": "only until you forget about it 🙂",
           "score": 2,
           "explain_vi": "Jungkook không bao giờ quên. Cậu ấy có cả cái cốc. 🦀",
+          "react": "i never forget. i still remember my first merge conflict. try again? 🦀",
+          "react_vi": "em không bao giờ quên. em còn nhớ cả merge conflict đầu tiên. thử lại nha? 🦀",
           "better": "not forever. it's a two-way door: if conflicts go above 1% in the pilot, we revisit",
           "retry": true
         }

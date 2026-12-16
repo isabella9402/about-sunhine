@@ -1,3 +1,4 @@
+import Ceremony from './ui/Ceremony';
 import { useEffect, useRef } from 'react';
 import PhaserGame from './game/PhaserGame';
 import Hud from './ui/Hud';
@@ -10,7 +11,7 @@ import EventTicker from './ui/EventTicker';
 import { CharacterScreen, EndOfDay, MorningEmail, TitleScreen, Tutorial } from './ui/Screens';
 import { useGame } from './store/gameStore';
 import { useSlackFeed } from './ui/useSlackFeed';
-import { availableMissionFor, channelOf, missionsOfDay } from './systems/missions';
+import { availableMissionFor, channelOf, missionsOfDay, progressOf } from './systems/missions';
 import { levelFromXp, SPEAK_UNLOCK_LEVEL, WRITE_UNLOCK_LEVEL } from './systems/progression';
 import { bus } from './bus';
 import { setAmbience, setAmbienceVolume } from './speech/ambience';
@@ -26,7 +27,7 @@ export default function App() {
     () =>
       bus.on('interact', (npcId) => {
         const s = useGame.getState();
-        const m = availableMissionFor(npcId as string, { day: s.day, completed: s.completed });
+        const m = availableMissionFor(npcId as string, progressOf(s));
         s.openNpc(npcId as string, m?.id ?? null);
       }),
     [],
@@ -103,6 +104,7 @@ export default function App() {
         </>
       )}
 
+      {screen === 'play' && <Ceremony />}
       {screen === 'title' && <TitleScreen />}
       {screen === 'character' && <CharacterScreen />}
       {screen === 'tutorial' && <Tutorial />}

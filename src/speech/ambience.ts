@@ -178,12 +178,17 @@ function loop(fn: () => number | void, every: [number, number]) {
   timers.push(window.setTimeout(tick, rand([0.5, every[1]])));
 }
 
+let murmurData: AudioBuffer | undefined;
+
 async function startMurmur() {
   if (!ctx || !murmurGain || murmur || murmurLoading) return;
   murmurLoading = true;
   try {
-    const buf = await fetch(`${import.meta.env.BASE_URL}audio/ambience/office-murmur.mp3`).then((r) => r.arrayBuffer());
-    const data = await ctx.decodeAudioData(buf);
+    // giải mã một lần, tắt/bật lại tiếng nền không phải tải và giải mã lại file 640 KB
+    murmurData ??= await fetch(`${import.meta.env.BASE_URL}audio/ambience/office-murmur.mp3`)
+      .then((r) => r.arrayBuffer())
+      .then((b) => ctx!.decodeAudioData(b));
+    const data = murmurData;
     if (!running || murmur) return;
     murmur = ctx.createBufferSource();
     murmur.buffer = data;

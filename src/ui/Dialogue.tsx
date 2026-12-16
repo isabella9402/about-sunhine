@@ -8,7 +8,7 @@ import { bestMatch, wordCheck } from '../systems/answerMatch';
 import { reviewWriting, type WritingReview } from '../systems/writingCoach';
 import { answerScore, shuffledOrder } from '../systems/answers';
 import { listen, sttAvailable } from '../speech/stt';
-import { channelOf, idleLine, isDayComplete } from '../systems/missions';
+import { channelOf, idleLine, isDayComplete, missionsOfDay, progressOf, xpShortForReview } from '../systems/missions';
 import { PLAYER_VOICE, speak, stopSpeaking, ttsAvailable, voiceForNpc } from '../speech/tts';
 import Portrait from './Portrait';
 
@@ -68,6 +68,12 @@ function IdleDialogue({ npcId }: { npcId: string }) {
   const recordTranslation = useGame((s) => s.recordTranslation);
   const guide = useGuide();
   const line = idleLine(npcId, { day, completed });
+  const xp = useGame((s) => s.xp);
+  const stage = useGame((s) => s.stage);
+  // người phụ trách Performance Review hôm nay, mà XP chưa đủ: nói rõ còn thiếu bao nhiêu
+  const reviewShort = missionsOfDay(day).some((m) => m.kind === 'review' && m.npc === npcId && !completed.includes(m.id))
+    ? xpShortForReview(progressOf({ day, completed, xp, stage }))
+    : 0;
   const [showVi, setShowVi] = useState(false);
 
   useEffect(() => {
@@ -98,7 +104,12 @@ function IdleDialogue({ npcId }: { npcId: string }) {
           setShowVi(!showVi);
         }}
       />
-      {guide === 'always' && <div className="tip">💡 Nhân vật này hiện không giao task cho bạn. Hãy xem 📋 để biết việc cần làm tiếp theo.</div>}
+      {reviewShort > 0 && (
+        <div className="tip">
+          ⭐ Performance Review hôm nay cần đủ XP: bạn còn thiếu <b>{reviewShort} XP</b>. Ôn từ vựng trong 📖 Sổ tay (tab Luyện thêm) hoặc làm side task rồi quay lại nhé.
+        </div>
+      )}
+      {guide === 'always' && reviewShort === 0 && <div className="tip">💡 Nhân vật này hiện không giao task cho bạn. Hãy xem 📋 để biết việc cần làm tiếp theo.</div>}
       <button className="btn primary wide" onClick={close}>
         Bye! 👋 <span className="key-hint">Enter</span>
       </button>
@@ -188,10 +199,14 @@ function MissionDialogue({ missionId }: { missionId: string }) {
       if (isGossip(choice)) useGame.getState().findGossip(missionId);
       setEarned((e) => e + score + bonus);
       // Đọc to câu trả lời vừa chọn để luyện nghe
-      if (useGame.getState().settings.sound && !extra.said) speak(choice.text, { voice: PLAYER_VOICE, slow: useGame.getState().settings.slowSpeech });
+      // NPC phản ứng bằng lời (đúng tính cách) sau câu chưa tốt của người chơi
+      const st = useGame.getState().settings;
+      const reactNow = () => choice.react && speak(choice.react, { voice: voiceForNpc(npc.id), slow: st.slowSpeech });
+      if (st.sound && !extra.said) speak(choice.text, { voice: PLAYER_VOICE, slow: st.slowSpeech, then: reactNow });
+      else if (st.sound) reactNow();
       setFeedback({ ...extra, bonus, choice: { ...choice, score }, index });
     },
-    [feedback, tried, recordAnswer, missionId, nodeId],
+    [feedback, tried, recordAnswer, missionId, nodeId, npc.id],
   );
 
   const proceed = useCallback(() => {
@@ -301,6 +316,17 @@ function MissionDialogue({ missionId }: { missionId: string }) {
 
       {feedback && grade ? (
         <div ref={fbRef} className={`feedback ${gossip ? 'gossip' : grade}`}>
+          {feedback.choice.react && !feedback.review && (
+            <div className="react">
+              <b>{npc.name}:</b> “{feedback.choice.react}”{' '}
+              {ttsAvailable() && (
+                <button className="mini" onClick={() => speak(feedback.choice.react!, { voice: voiceForNpc(npc.id), slow })} aria-label="Listen">
+                  🔊
+                </button>
+              )}
+              {guide !== 'vocab-only' && feedback.choice.react_vi && <div className="react-vi">{feedback.choice.react_vi}</div>}
+            </div>
+          )}
           <div className="fb-head">
             {gossip ? (
               <>

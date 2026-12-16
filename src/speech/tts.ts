@@ -74,7 +74,18 @@ export interface SpeakOpts {
   /** Mã giọng Kokoro, ví dụ am_michael (xem src/content/voices.json) */
   voice?: string;
   slow?: boolean;
+  /** Đọc xong trọn câu (không bị dừng giữa chừng) thì gọi tiếp, ví dụ để NPC phản ứng sau câu của người chơi */
+  then?: () => void;
 }
+
+/** Việc chờ làm khi câu đang đọc kết thúc tự nhiên */
+let afterEnd: (() => void) | null = null;
+let speakSeq = 0;
+const ended = () => {
+  const f = afterEnd;
+  afterEnd = null;
+  f?.();
+};
 
 /** Bỏ emoji (trình duyệt sẽ đọc thành "waving hand"...) và xuống dòng không có dấu câu thì coi như hết câu */
 export const forSpeech = (text: string) =>
@@ -100,10 +111,13 @@ const hookAudio = (a: HTMLAudioElement) => {
   audioHooked = true;
   a.addEventListener('playing', () => a.src !== SILENT && setSpeaking(true));
   for (const ev of ['ended', 'pause', 'error']) a.addEventListener(ev, () => setSpeaking(false));
+  a.addEventListener('ended', () => a.src !== SILENT && ended());
 };
 
 export function speak(text: string, opts: SpeakOpts = {}) {
   stopSpeaking();
+  afterEnd = opts.then ?? null;
+  speakSeq++;
   const voice = opts.voice ?? NARRATOR_VOICE;
   const k = audioKey(voice, text);
   if (available.has(k) && typeof Audio !== 'undefined') {
@@ -128,11 +142,18 @@ function speakSystem(text: string, voice: string, slow?: boolean) {
   if (v) u.voice = v;
   u.rate = slow ? 0.8 : 1;
   u.onstart = () => setSpeaking(true);
-  u.onend = u.onerror = () => setSpeaking(false);
+  u.onerror = () => setSpeaking(false);
+  const mine = speakSeq;
+  u.onend = () => {
+    setSpeaking(false);
+    // synth.cancel() của câu sau có thể bắn onend của câu trước: chỉ chạy "then" của đúng câu này
+    if (mine === speakSeq) ended();
+  };
   synth.speak(u);
 }
 
 export function stopSpeaking() {
+  afterEnd = null;
   if (audio) audio.pause();
   synth?.cancel();
 }

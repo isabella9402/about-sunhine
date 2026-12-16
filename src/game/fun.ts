@@ -3,6 +3,7 @@
 import { DPR } from './camera';
 import Phaser from 'phaser';
 import banter from '../content/banter.json';
+import { useGame } from '../store/gameStore';
 import { T } from './art';
 import { SPRITE_H as CHAR_H } from './crew';
 import type { Grid } from './grid';
@@ -243,6 +244,7 @@ export class OfficeFun {
     const bug = this.bug!;
     this.bugAt = null;
     this.squashed++;
+    useGame.getState().recordBug();
     this.scene.tweens.killTweensOf(bug);
     // vệt "splat" xanh + chữ nổi
     for (let k = 0; k < 6; k++) {

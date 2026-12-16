@@ -110,6 +110,8 @@ def collect(only=None):
                 add(voices['player'], c['text'])
                 if c.get('better'):
                     add(voices['player'], c['better'])
+                if c.get('react'):
+                    add(nv, c['react'])
     for n in json.load(open(os.path.join(C, 'npcs.json'), encoding='utf-8')):
         add(npc_voice[n['id']], n['lockedLine'])
         add(npc_voice[n['id']], n['doneLine'])

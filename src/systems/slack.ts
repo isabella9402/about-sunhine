@@ -18,6 +18,8 @@ export interface SlackThread {
   channel: string;
   dm?: string;
   minStage?: number;
+  /** Thread của running gag: chỉ ra đúng ngày này và được ưu tiên gửi trước */
+  day?: number;
   slang?: { term: string; en: string; vi: string };
   messages: SlackMsg[];
   replies: SlackReply[];
@@ -71,8 +73,11 @@ function rng(seed: number) {
  */
 export function nextThread(s: SlackState, day: number, stage: number, pool: SlackThread[] = SLACK_THREADS): SlackThread | null {
   if (s.delivered.length >= SLACK_PER_DAY) return null;
-  const ok = pool.filter((t) => (t.minStage ?? 1) <= stage && !s.delivered.includes(t.id));
+  const ok = pool.filter((t) => (t.minStage ?? 1) <= stage && (t.day === undefined || t.day === day) && !s.delivered.includes(t.id));
   if (!ok.length) return null;
+  // running gag hẹn đúng hôm nay: gửi trước
+  const gag = ok.find((t) => t.day === day);
+  if (gag) return gag;
   const r = rng(day * 7919 + stage);
   const order = ok.map((t) => ({ t, k: r() })).sort((a, b) => a.k - b.k).map((x) => x.t);
   // DM xen kẽ: không để hai DM liền nhau

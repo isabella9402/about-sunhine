@@ -11,6 +11,9 @@ export interface Choice {
   explain_vi: string;
   /** Câu mẫu tốt hơn (tiếng Anh) khi lựa chọn chưa tối ưu */
   better?: string;
+  /** NPC phản ứng tại chỗ (tiếng Anh, đúng tính cách) khi người chơi chọn câu chưa tốt; NPC đọc bằng giọng của mình */
+  react?: string;
+  react_vi?: string;
   /** Node tiếp theo. Bỏ trống + retry = ở lại node hiện tại để chọn lại */
   next?: string;
   retry?: boolean;
@@ -129,4 +132,6 @@ export interface PlayerProfile {
   accessory?: CharacterPalette['accessory'];
   /** ngoại hình office-crew đã chọn */
   look?: string;
+  /** tính cách Gen Z chọn lúc tạo nhân vật: chill | main | chaos | tryhard */
+  vibe?: 'chill' | 'main' | 'chaos' | 'tryhard';
 }

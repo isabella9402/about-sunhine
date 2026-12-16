@@ -178,7 +178,10 @@ export class NpcRoutine {
   }
 
   private atPoi(w: Walker, poi: Poi) {
-    const lines = (banter.activities as unknown as Record<string, Line[]>)[poi.kind] ?? [];
+    // câu riêng của từng nhân vật (RM ở máy in, Suga uống cà phê…) được ưu tiên hơn câu chung
+    const own = ((banter as unknown as { npcActivities?: Record<string, Record<string, Line[]>> }).npcActivities?.[w.n.id]?.[poi.kind]) ?? [];
+    const generic = (banter.activities as unknown as Record<string, Line[]>)[poi.kind] ?? [];
+    const lines = own.length && Math.random() < 0.7 ? own : generic;
     this.scene.time.delayedCall(400, () => {
       if (this.o.blocked() || w.state !== 'out') return;
       this.o.life.emote(w.n.sprite, poi.kind === 'printer' ? 'sweat' : poi.kind === 'rest' ? 'zzz' : poi.kind === 'whiteboard' ? 'idea' : 'note', 0);

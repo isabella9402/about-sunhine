@@ -134,6 +134,7 @@ describe('voice clips', () => {
       for (const c of n.choices ?? []) {
         spoken.push([voices.player, c.text, `${m.id}/${n.id} choice`]);
         if (c.better) spoken.push([voices.player, c.better, `${m.id}/${n.id} better`]);
+        if (c.react) spoken.push([npcVoice[m.npc], c.react, `${m.id}/${n.id} react`]);
       }
     }
   for (const n of Object.values(NPCS)) {

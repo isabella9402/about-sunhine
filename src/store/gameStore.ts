@@ -23,6 +23,11 @@ interface DayStats {
   translations: number;
   /** câu hỏi đã được điểm hôm nay ("mission:node"): tải lại trang giữa chừng rồi làm lại không được cộng XP lần nữa */
   earned?: string[];
+  /** cho bản tin cuối ngày "Today at Sunshine" */
+  wrong?: number;
+  gossip?: number;
+  slack?: number;
+  bugs?: number;
 }
 
 const emptyDayStats = (): DayStats => ({ xp: 0, answers: 0, firstTry: 0, translations: 0, earned: [] });
@@ -79,6 +84,8 @@ export interface GameState {
   incoming: string | null;
   /** tab đang mở trong Laptop */
   laptopTab: 'work' | 'slack';
+  /** Vừa được thăng chức lên stage này: hiện màn ăn mừng (không lưu) */
+  ceremony: number | null;
 
   // actions
   setScreen: (s: Screen) => void;
@@ -92,6 +99,8 @@ export interface GameState {
   endDay: () => void;
   startNextDay: () => void;
   reviewWord: (id: string, correct: boolean) => void;
+  /** Luyện thêm từ đã học (không đổi lịch ôn): đúng được PRACTICE_XP */
+  practiceWord: (correct: boolean) => void;
   setPanel: (p: GameState['panel']) => void;
   setSetting: <K extends keyof GameState['settings']>(k: K, v: GameState['settings'][K]) => void;
   toast: (text: string, kind?: 'xp' | 'level' | 'info') => void;
@@ -108,6 +117,8 @@ export interface GameState {
   readSlack: (id: string) => void;
   replySlack: (id: string, choice: number) => void;
   findGossip: (missionId: string) => void;
+  recordBug: () => void;
+  closeCeremony: () => void;
 }
 
 const initial = {
@@ -137,6 +148,9 @@ const slackReset = (sl: SlackState): SlackState => {
 
 let toastId = 1;
 
+/** XP mỗi câu đúng khi luyện thêm trong sổ tay (ít hơn ôn tập đúng lịch: 5) */
+export const PRACTICE_XP = 3;
+
 export const useGame = create<GameState>()(
   persist(
     (set, get) => ({
@@ -148,6 +162,7 @@ export const useGame = create<GameState>()(
       nearNpc: null,
       panel: 'none',
       laptopTab: 'work',
+      ceremony: null,
       toasts: [],
       incoming: null,
       offerEvent: (id) => set((s) => ({ incoming: id, eventsToday: s.eventDay === s.day ? s.eventsToday + 1 : 1, eventDay: s.day })),
@@ -178,6 +193,7 @@ export const useGame = create<GameState>()(
               answers: s.dayStats.answers + 1,
               firstTry: s.dayStats.firstTry + (correct ? 1 : 0),
               earned: key && score > 0 ? [...earned, key] : earned,
+              wrong: (s.dayStats.wrong ?? 0) + (score < 8 ? 1 : 0),
             },
           };
         }),
@@ -206,6 +222,7 @@ export const useGame = create<GameState>()(
             dayStats: { ...s.dayStats, xp: s.dayStats.xp + bonusXp },
             clock: Math.min(s.clock + (isEvent ? 20 : 75), 17 * 60),
             stage: promoted ? s.stage + 1 : s.stage,
+            ceremony: promoted ? m.stage + 1 : s.ceremony,
           };
         });
         get().toast(`✅ ${m.title}  +${bonusXp} XP`, 'xp');
@@ -217,6 +234,11 @@ export const useGame = create<GameState>()(
           DAYS.some((d) => d.day === s.day + 1)
             ? { day: s.day + 1, clock: 540, dayStats: emptyDayStats(), screen: 'email', panel: 'none', dayStart: takeDayStart(s) }
             : {},
+        ),
+
+      practiceWord: (correct) =>
+        set((s) =>
+          correct ? { xp: s.xp + PRACTICE_XP, dayStats: { ...s.dayStats, xp: s.dayStats.xp + PRACTICE_XP } } : {},
         ),
 
       reviewWord: (id, correct) =>
@@ -278,7 +300,14 @@ export const useGame = create<GameState>()(
         }),
       resetAll: () => set({ ...initial, slack: undefined, gossip: undefined, incoming: null, dayStart: initialDayStart(), settings: get().settings, profile: get().profile, activeMission: null, idleNpc: null, panel: 'none' }),
       setLaptopTab: (laptopTab) => set({ laptopTab }),
-      findGossip: (id) => set((s) => (s.gossip?.includes(id) ? {} : { gossip: [...(s.gossip ?? []), id] })),
+      findGossip: (id) =>
+        set((s) =>
+          s.gossip?.includes(id)
+            ? {}
+            : { gossip: [...(s.gossip ?? []), id], dayStats: { ...s.dayStats, gossip: (s.dayStats.gossip ?? 0) + 1 } },
+        ),
+      recordBug: () => set((s) => ({ dayStats: { ...s.dayStats, bugs: (s.dayStats.bugs ?? 0) + 1 } })),
+      closeCeremony: () => set({ ceremony: null }),
       deliverSlack: (id) =>
         set((s) => {
           const cur = rollDay(s.slack, s.day);
@@ -292,7 +321,10 @@ export const useGame = create<GameState>()(
       replySlack: (id, choice) =>
         set((s) => {
           const cur = rollDay(s.slack, s.day);
-          return { slack: { ...cur, replies: { ...cur.replies, [id]: choice } } };
+          return {
+            slack: { ...cur, replies: { ...cur.replies, [id]: choice } },
+            dayStats: { ...s.dayStats, slack: (s.dayStats.slack ?? 0) + 1 },
+          };
         }),
       markDayStart: () => set((s) => ({ dayStart: takeDayStart(s) })),
     }),

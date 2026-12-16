@@ -1,11 +1,13 @@
 import { useGame } from '../store/gameStore';
-import { channelOf, dayDef, isDayComplete, isMainLike, missionsOfDay, nextHint } from '../systems/missions';
+import { channelOf, dayDef, isDayComplete, isMainLike, missionMaxXp, missionsOfDay, nextHint, progressOf } from '../systems/missions';
 import { NPCS } from '../content';
 
 /** Danh sách task trong ngày. `compact` = thẻ nhỏ luôn hiện trên bản đồ */
 export default function TaskPanel({ compact = false }: { compact?: boolean }) {
   const day = useGame((s) => s.day);
   const completed = useGame((s) => s.completed);
+  const xp = useGame((s) => s.xp);
+  const stage = useGame((s) => s.stage);
   const guide = useGame((s) => s.settings.guide);
   const setPanel = useGame((s) => s.setPanel);
   const endDay = useGame((s) => s.endDay);
@@ -13,7 +15,7 @@ export default function TaskPanel({ compact = false }: { compact?: boolean }) {
   const missions = missionsOfDay(day);
   const main = missions.filter(isMainLike);
   const doneMain = main.filter((m) => completed.includes(m.id)).length;
-  const p = { day, completed };
+  const p = progressOf({ day, completed, xp, stage });
   const hint = nextHint(p);
   const showVi = guide !== 'off';
   const finished = isDayComplete(p);
@@ -69,7 +71,7 @@ export default function TaskPanel({ compact = false }: { compact?: boolean }) {
                   {m.kind === 'review' ? 'Review' : m.kind === 'main' ? 'Main' : 'Side'}
                 </span>
                 <div className="sub">
-                  {channelOf(m) === 'talk' ? '👤' : channelOf(m) === 'slack' ? '💬' : '📧'} {NPCS[m.npc].name} · +{m.xp} XP
+                  {channelOf(m) === 'talk' ? '👤' : channelOf(m) === 'slack' ? '💬' : '📧'} {NPCS[m.npc].name} · tới +{missionMaxXp(m)} XP
                   {showVi ? ` · ${m.title_vi}` : ''}
                 </div>
               </div>

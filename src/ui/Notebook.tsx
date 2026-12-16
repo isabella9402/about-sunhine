@@ -1,7 +1,7 @@
 import { WordDetail } from './WordCard';
 import { useMemo, useState } from 'react';
 import { VOCAB } from '../content';
-import { useGame } from '../store/gameStore';
+import { PRACTICE_XP, useGame } from '../store/gameStore';
 import { speak, ttsAvailable } from '../speech/tts';
 
 const shuffle = <T,>(a: T[]) => {
@@ -19,7 +19,7 @@ export default function Notebook() {
   const day = useGame((s) => s.day);
   const setPanel = useGame((s) => s.setPanel);
   const due = vocab.filter((v) => (srs[v]?.due ?? day) <= day);
-  const [tab, setTab] = useState<'list' | 'review'>(due.length ? 'review' : 'list');
+  const [tab, setTab] = useState<'list' | 'review' | 'practice'>(due.length ? 'review' : 'list');
 
   return (
     <div className="panel">
@@ -36,8 +36,11 @@ export default function Notebook() {
         <button className={tab === 'review' ? 'on' : ''} onClick={() => setTab('review')}>
           ☕ Ôn tập {due.length > 0 && `(${due.length})`}
         </button>
+        <button className={tab === 'practice' ? 'on' : ''} onClick={() => setTab('practice')}>
+          💪 Luyện thêm
+        </button>
       </div>
-      {tab === 'list' ? <WordList /> : <Review dueIds={due} />}
+      {tab === 'list' ? <WordList /> : tab === 'review' ? <Review dueIds={due} /> : <Review key="practice" dueIds={vocab} practice />}
     </div>
   );
 }
@@ -87,9 +90,10 @@ function WordList() {
 }
 
 /** Ôn tập: nhìn từ tiếng Anh, chọn nghĩa tiếng Việt đúng. Đúng thì lâu mới hỏi lại, sai thì hỏi lại vào ngày mai. */
-function Review({ dueIds }: { dueIds: string[] }) {
+function Review({ dueIds, practice = false }: { dueIds: string[]; practice?: boolean }) {
   const vocab = useGame((s) => s.vocab);
   const reviewWord = useGame((s) => s.reviewWord);
+  const practiceWord = useGame((s) => s.practiceWord);
   const slow = useGame((s) => s.settings.slowSpeech);
   // Chốt danh sách câu hỏi khi mở tab (tối đa 10 từ)
   const [queue] = useState(() => shuffle(dueIds).slice(0, 10));
@@ -113,9 +117,13 @@ function Review({ dueIds }: { dueIds: string[] }) {
           <b>
             {score}/{queue.length}
           </b>
-          Hoàn thành buổi ôn tập! +{score * 5} XP
+          Hoàn thành buổi {practice ? 'luyện thêm' : 'ôn tập'}! +{score * (practice ? PRACTICE_XP : 5)} XP
         </div>
-        <p className="vi">Từ trả lời sai sẽ được hỏi lại vào ngày mai, từ trả lời đúng sẽ được hỏi lại sau vài ngày.</p>
+        <p className="vi">
+          {practice
+            ? 'Luyện thêm không đổi lịch ôn tập. Mở lại tab này để luyện một lượt mới.'
+            : 'Từ trả lời sai sẽ được hỏi lại vào ngày mai, từ trả lời đúng sẽ được hỏi lại sau vài ngày.'}
+        </p>
       </div>
     );
 
@@ -125,7 +133,8 @@ function Review({ dueIds }: { dueIds: string[] }) {
     setPicked(opt);
     const ok = opt === id;
     if (ok) setScore((x) => x + 1);
-    reviewWord(id, ok);
+    if (practice) practiceWord(ok);
+    else reviewWord(id, ok);
     if (ttsAvailable()) speak(v.term, { slow });
   };
 
