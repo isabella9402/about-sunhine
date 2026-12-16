@@ -1,10 +1,10 @@
 import { VocabChip } from './WordCard';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useGame } from '../store/gameStore';
 import { dayDef, hasNextDay } from '../systems/missions';
 import { levelFromXp } from '../systems/progression';
 import { STAGES, MISSIONS } from '../content';
-import { speak, ttsAvailable } from '../speech/tts';
+import { speak, stopSpeaking, ttsAvailable } from '../speech/tts';
 import { PlayerPortrait } from './Portrait';
 import type { PlayerProfile } from '../content/types';
 
@@ -250,6 +250,12 @@ export function MorningEmail() {
   const [vi, setVi] = useState(guide !== 'off');
   const email = dayDef(day).email;
   const profile = useGame((s) => s.profile);
+  const sound = useGame((s) => s.settings.sound);
+  // email buổi sáng tự đọc như tin nhắn Slack; đóng email thì dừng đọc
+  useEffect(() => {
+    if (sound && ttsAvailable()) speak(email.body.join(' '), { slow: useGame.getState().settings.slowSpeech });
+    return () => stopSpeaking();
+  }, [day, sound]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="overlay">
       <div className="modal email">
