@@ -59,7 +59,7 @@ describe('completeMission', () => {
 
   // Lỗi đã sửa: XP dư sau thăng chức làm người chơi thành "Fresher III" ngay.
   it('passing a performance review always lands on sub-level I of the next stage, whatever XP you had', () => {
-    const reviews = Object.values(MISSIONS).filter((m) => m.kind === 'review');
+    const reviews = Object.values(MISSIONS).filter((m) => m.kind === 'review' && m.stage < STAGES.length);
     fc.assert(fc.property(fc.constantFrom(...reviews), fc.integer({ min: 0, max: 5000 }), (m, xp) => {
       fresh(m.day, m.stage, xp);
       useGame.getState().completeMission(m.id, m.xp);

@@ -28,7 +28,7 @@ const content = (s: string) => words(s).filter((w) => !STOP.has(w) && w.length >
 const NOT_PAST = String.raw`(?!(?:\w*eed|embed|shed|wed|bed|red|shred)\b)`;
 const POLITE = /\b(please|thanks|thank you|could you|would you|would like|i'd like|i'd love|appreciate|sorry|excuse me|no worries|cheers)\b/i;
 // "give me / do it now" chỉ cộc khi là câu mệnh lệnh (đầu câu); "RM will give me a ticket" thì bình thường
-const RUDE = /(?:^|[.!?]\s+)(?:give me|do it now)\b|\b(?:i don't care|not my (?:problem|bug)|that's your job|whatever)\b/i;
+const RUDE = /(?:^|[.!?]\s+)(?:give me|do it now)\b|\b(?:i don't care|not my (?:problem|bug)|that's your job)\b|(?:^|[.!?]\s+)whatever\s*(?:[.!,]|$)/i;
 const SLANG = /\b(gonna|wanna|gotta|lol|ngl|u|ur|btw|pls|plz|thx|idk|omg|bro)\b/i;
 const CONTRACTION = /\b\w+'(m|re|s|ll|ve|d|t)\b/i;
 
@@ -46,7 +46,7 @@ const GRAMMAR: Rule[] = [
   { re: /\b(dont|cant|wont|didnt|doesnt|isnt|im|ive|ill|youre|thats|whats)\b/i, vi: 'Thiếu dấu nháy trong dạng rút gọn (don\'t, can\'t, I\'m...).', fix: (s) => s.replace(/\b(dont|cant|wont|didnt|doesnt|isnt|im|ive|youre|thats|whats)\b/gi, (w) => ({ dont: "don't", cant: "can't", wont: "won't", didnt: "didn't", doesnt: "doesn't", isnt: "isn't", im: "I'm", ive: "I've", youre: "you're", thats: "that's", whats: "what's" } as Record<string, string>)[w.toLowerCase()] ?? w) },
   { re: /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december)\b/, vi: 'Tên thứ và tháng luôn viết hoa (Friday, Monday...).', fix: (s) => s.replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december)\b/g, (w) => w[0].toUpperCase() + w.slice(1)) },
   { re: /\b(want|need|try|plan|hope|forget|remember) (take|go|get|do|ask|have|see|make|know|fix|join|learn|help|check|send|use|change|finish|start)\b/i, vi: 'want / need / try + to + động từ (want to take, need to fix).', fix: (s) => s.replace(/\b(want|need|try|plan|hope|forget|remember) (take|go|get|do|ask|have|see|make|know|fix|join|learn|help|check|send|use|change|finish|start)\b/gi, '$1 to $2') },
-  { re: /\b(will|can|could|should|must|would|may|might) (\w+ing)\b/i, vi: 'Sau will / can / should dùng động từ nguyên mẫu (will read, không phải will reading).', fix: (s) => s.replace(/\b(will|can|could|should|must|would|may|might) (\w+?)ing\b/gi, (_m, a, b) => `${a} ${b}`) },
+  { re: /\b(will|can|could|should|must|would|may|might) (?!(?:bring|sing|ring|swing|sting|fling|cling|spring|string|wring)\b)(\w+ing)\b/i, vi: 'Sau will / can / should dùng động từ nguyên mẫu (will read, không phải will reading).', fix: (s) => s.replace(/\b(will|can|could|should|must|would|may|might) (?!(?:bring|sing|ring|swing|sting|fling|cling|spring|string|wring)\b)(\w+?)ing\b/gi, (_m, a, b) => `${a} ${b}`) },
   { re: new RegExp(String.raw`\b(will|can|could|should|must|would) ${NOT_PAST}(\w+ed)\b`, 'i'), vi: 'Sau will / can / should dùng động từ nguyên mẫu, không chia quá khứ.' },
   { re: /\b(he|she|it) (don't|have)\b/i, vi: 'Ngôi thứ ba số ít: he / she / it doesn\'t, has.', fix: (s) => s.replace(/\b(he|she|it) don't\b/gi, "$1 doesn't").replace(/\b(he|she|it) have\b/gi, '$1 has') },
   { re: /\bi has\b/i, vi: 'Dùng "I have", không dùng "I has".', fix: (s) => s.replace(/\bi has\b/gi, 'I have') },
@@ -132,7 +132,7 @@ export function reviewWriting(text: string, choices: Choice[], channel: Channel)
     cons.push('Dùng nhiều dấu "!!!" hay "???" nghe thiếu chuyên nghiệp, một dấu là đủ.');
     corrected = corrected.replace(/([!?])[!?]+/g, '$1');
   }
-  if (/\b[A-Z]{4,}\b/.test(t.replace(/\b(LGTM|JIRA|HTTP|HTML|JSON|ASAP)\b/g, ''))) cons.push('Viết in hoa cả từ giống như đang hét, nên tránh.');
+  if (/\b[A-Z]{4,}\b/.test(t.replace(/\b(LGTM|JIRA|HTTP|HTML|JSON|ASAP|STAR|BLUF|RACI|SMART|OKRS?|KPIS?|SLAS?|APIS?|DORA|GDPR|UTC)\b/g, ''))) cons.push('Viết in hoa cả từ giống như đang hét, nên tránh.');
   if (grammarErrors === 0 && wc >= 4) pros.push('Không thấy lỗi ngữ pháp phổ biến.');
 
   // 3. Giọng điệu theo kênh
