@@ -19,8 +19,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Okay. War room. Reports API failing 40% of requests. Status page says 'investigating'. Mara has already asked for an ETA. Twice. Jungkook is on his fourth coffee. You're the incident commander. So, commander. What's first?",
-      "npcLine_vi": "Rồi. Phòng xử lý sự cố. API báo cáo lỗi 40% request. Trang trạng thái ghi \"đang điều tra\". Mara đã hỏi khi nào xong. Hai lần. Jungkook đang uống ly cà phê thứ tư. Bạn là chỉ huy sự cố. Vậy, chỉ huy. Việc đầu tiên là gì?",
+      "npcLine": "Okay. War room. Reports API failing 40% of requests. Status page says 'investigating'. Mara has already asked for an ETA, by email and by phone. Jungkook is on his fourth coffee. You're the incident commander. So, commander. What's first?",
+      "npcLine_vi": "Rồi. Phòng xử lý sự cố. API báo cáo lỗi 40% request. Trang trạng thái ghi \"đang điều tra\". Mara đã hỏi khi nào xong, cả qua email lẫn điện thoại. Jungkook đang uống ly cà phê thứ tư. Bạn là chỉ huy sự cố. Vậy, chỉ huy. Việc đầu tiên là gì?",
       "guide_vi": "Incident commander = người điều phối sự cố: không tự sửa hết, mà phân vai, giữ bình tĩnh và cập nhật thông tin. War room = phòng họp khẩn để xử lý sự cố. 💬 \"ETA\" = estimated time of arrival, khi nào xong.",
       "choices": [
         {
@@ -42,6 +42,8 @@
           "text": "Everybody look at everything! The more eyes we have, the faster we'll see the problem, so don't wait for me to give instructions.",
           "score": 8,
           "explain_vi": "Ai cũng xem mọi thứ nghĩa là không ai chịu trách nhiệm gì. Hãy phân vai.",
+          "react": "Everyone looking at everything means nobody owns anything. I've seen this movie.",
+          "react_vi": "Ai cũng xem mọi thứ nghĩa là không ai phụ trách gì. Tôi xem phim này rồi.",
           "better": "Roles first. I'll coordinate. Daniel, you lead the investigation. Jungkook, check this morning's changes.",
           "next": "chaos"
         },
@@ -49,6 +51,8 @@
           "text": "Who broke it? Let's find them first. If we know who changed something, we can ask exactly what they did, and then fix it.",
           "score": 2,
           "explain_vi": "Tìm người để đổ lỗi giữa lúc sự cố đang diễn ra? Khách hàng vẫn đang chờ. 😐",
+          "react": "Blame doesn't lower error rates. I've checked the graphs. Again, commander.",
+          "react_vi": "Đổ lỗi không làm tỷ lệ lỗi giảm. Tôi xem biểu đồ rồi. Lại đi, chỉ huy.",
           "retry": true
         }
       ]
@@ -68,6 +72,8 @@
           "text": "Okay, everyone stop restarting things. Whoever restarted the server, please say so now, and let's check what that restart changed. Then we'll find out who did what.",
           "score": 10,
           "explain_vi": "Dừng hỗn loạn là tốt, nhưng vẫn chưa ai biết mình làm gì.",
+          "react": "Stopping the restarts, good. Hunting the restarter, less good. Give us roles.",
+          "react_vi": "Dừng khởi động lại, tốt. Truy tìm người khởi động lại, không tốt lắm. Phân vai cho bọn tôi đi.",
           "better": "I'll coordinate. Daniel leads the investigation, and Jungkook checks recent changes.",
           "next": "roles"
         }
@@ -88,6 +94,8 @@
           "text": "Let's all look at the deploy first. It's always the deploy, and if it's not, we can look at the backup afterwards.",
           "score": 10,
           "explain_vi": "Có thể, nhưng còn hai manh mối khác. Hãy chia người cho từng hướng.",
+          "react": "'It's always the deploy' is your version of my 'it's always DNS'. Usually wrong. Split up.",
+          "react_vi": "'Lúc nào cũng tại deploy' là phiên bản của câu 'lúc nào cũng tại DNS' của tôi. Thường là sai. Chia nhau ra đi.",
           "better": "Daniel, you take the database and the backup. Jungkook, check whether your deploy is involved.",
           "next": "roles"
         }
@@ -118,6 +126,8 @@
           "text": "First, let's find out who moved it. If we understand who and why, we can make sure it never happens again, and talk to them before we touch anything.",
           "score": 8,
           "explain_vi": "Sẽ tìm ra, nhưng sau. Khách hàng vẫn đang gặp lỗi.",
+          "react": "'Who' can wait. The customers can't. Neither can my blood pressure.",
+          "react_vi": "'Ai làm' thì chờ được. Khách hàng thì không. Huyết áp của tôi cũng không.",
           "better": "Let's mitigate first: pause the backup now. We'll find out why it moved later.",
           "next": "focus"
         },
@@ -125,6 +135,8 @@
           "text": "Roll back everything we deployed this month! Then we're sure we have a clean system, and we can add things back one by one.",
           "score": 3,
           "explain_vi": "Rollback cả tháng vì một job backup? Daniel thở dài sâu đến mức laptop tự tắt. 😮‍💨",
+          "react": "Roll back a month? Even Jungkook's green button? He'll cry. Try again.",
+          "react_vi": "Rollback cả tháng? Cả cái nút xanh của Jungkook à? Cậu ấy sẽ khóc mất. Chọn lại đi.",
           "retry": true
         }
       ]
@@ -144,6 +156,8 @@
           "text": "Okay, pause it. Then let's watch the error rate for a few minutes before we say anything to anybody. Mara can wait a few minutes.",
           "score": 12,
           "explain_vi": "Đúng hành động, nhưng quên cập nhật cho Mara, người đã hỏi ba lần.",
+          "react": "Right move. But Mara has asked three times. Email number four will be in capitals.",
+          "react_vi": "Đúng hướng. Nhưng Mara hỏi ba lần rồi. Email thứ tư sẽ viết toàn chữ in hoa đấy.",
           "better": "Pause the backup now, and I'll tell Mara we've found the likely cause.",
           "next": "mitigated"
         }
@@ -164,6 +178,8 @@
           "text": "Hmm, let's wait a bit and watch. Maybe the load will go down by itself when the managers stop refreshing.",
           "score": 8,
           "explain_vi": "Rủi ro đã rõ và thấp. Chờ thêm chỉ khiến khách hàng gặp lỗi lâu hơn.",
+          "react": "Managers never stop refreshing. It's their cardio.",
+          "react_vi": "Mấy ông quản lý không bao giờ ngừng F5 đâu. Đó là bài tập cardio của họ.",
           "better": "Then pause it now, and we'll rerun the backup tonight at 3 a.m.",
           "next": "mitigated"
         }
@@ -188,6 +204,8 @@
           "text": "No. Please leave the room. This is not the time for ideas from videos, and we are all tired and need to concentrate. Maybe next time. Close the door on your way out.",
           "score": 8,
           "explain_vi": "Đúng là không nên, nhưng quá cộc với thực tập sinh. Lần sau Hana sẽ ngại lên tiếng, kể cả khi cô ấy đúng.",
+          "react": "Right answer, cold delivery. Hana just left like a sad puppy holding a notebook.",
+          "react_vi": "Đúng ý, nhưng lạnh lùng quá. Hana vừa đi ra như một chú cún buồn ôm cuốn sổ.",
           "better": "Thanks, Hana! But no big changes during an incident. Could you write that idea down for the postmortem?",
           "next": "bank"
         },
@@ -195,6 +213,8 @@
           "text": "Sure, why not? We're already here, a bigger server would probably solve a lot of our performance problems, and the whole team is in the room.",
           "score": 2,
           "explain_vi": "Chuyển database giữa lúc sự cố! Daniel bắt đầu soạn đơn nghỉ việc. 😱",
+          "react": "A database migration. Now. Because of a video. I need to sit down. Try again.",
+          "react_vi": "Chuyển database. Ngay bây giờ. Vì một cái video. Tôi cần ngồi xuống. Chọn lại đi.",
           "retry": true
         }
       ]
@@ -219,6 +239,8 @@
           "text": "I'll go. You'll be fine without me. The error rate is zero, and if anything happens you can solve it together. Just do what you think is right.",
           "score": 10,
           "explain_vi": "Thiếu bàn giao. Ai phụ trách? Khi nào cần gọi bạn?",
+          "react": "'Do what you think is right' is not a handover. Who's in charge here?",
+          "react_vi": "'Cứ làm điều các anh thấy đúng' không phải là bàn giao. Ai phụ trách ở đây?",
           "better": "Daniel, you're the point person while I'm away. Call me if the error rate goes above one percent.",
           "next": "end"
         }
@@ -226,8 +248,8 @@
     },
     {
       "id": "end",
-      "npcLine": "Go. I'll watch the graphs. 📈 Not bad, commander. Nobody shouted, nobody blamed, and it wasn't DNS. ...I checked DNS again anyway. Twice. Old habits. Also, Jungkook wants it on record that the button is still very green.",
-      "npcLine_vi": "Đi đi. Tôi sẽ theo dõi biểu đồ. 📈 Không tệ đâu, chỉ huy. Không ai la hét, không ai đổ lỗi, và không phải DNS. ...Dù sao tôi vẫn kiểm tra DNS thêm lần nữa. Hai lần. Thói quen cũ. À, Jungkook muốn ghi vào biên bản rằng cái nút vẫn rất xanh.",
+      "npcLine": "Go. I'll watch the graphs. 📈 Not bad, commander. Nobody shouted, nobody blamed, and it wasn't DNS. ...I checked DNS again anyway. Old habits. Also, Jungkook wants it on record that the button is still very green.",
+      "npcLine_vi": "Đi đi. Tôi sẽ theo dõi biểu đồ. 📈 Không tệ đâu, chỉ huy. Không ai la hét, không ai đổ lỗi, và không phải DNS. ...Dù sao tôi vẫn kiểm tra DNS thêm lần nữa. Thói quen cũ. À, Jungkook muốn ghi vào biên bản rằng cái nút vẫn rất xanh.",
       "end": true
     }
   ]

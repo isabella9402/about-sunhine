@@ -46,6 +46,8 @@
           "text": "crashes are rare, it's fine. we've had maybe one in three months, and a duplicate email is not the end of the world",
           "score": 8,
           "explain_vi": "\"Hiếm\" nhân với 40 chi nhánh và mỗi tuần = xảy ra thường xuyên. Hãy thiết kế cho nó.",
+          "react": "rare x 40 branches x every Monday = not rare. maths ruins everything 😅",
+          "react_vi": "hiếm x 40 chi nhánh x mỗi thứ Hai = hết hiếm. toán học phá hỏng mọi thứ 😅",
           "better": "we make the job idempotent: each job has an ID, and the worker checks it before emailing.",
           "next": "atleast"
         },
@@ -53,6 +55,8 @@
           "text": "two PDFs = double value 💪 managers can keep one and forward the other to their team, that's free marketing for us",
           "score": 2,
           "explain_vi": "Mara sẽ không thấy \"giá trị gấp đôi\". Mara sẽ thấy một email than phiền gấp đôi. 📧📧",
+          "react": "lol. Mara will forward both. to our CEO. try again 😂",
+          "react_vi": "haha. Mara sẽ chuyển tiếp cả hai. cho CEO bên mình. chọn lại đi 😂",
           "retry": true
         }
       ]
@@ -72,6 +76,8 @@
           "text": "maybe we add a note in every email: 'if you receive this report twice, please ignore the duplicate. sorry for the inconvenience'",
           "score": 8,
           "explain_vi": "Bắt người dùng xử lý lỗi của hệ thống. Không ổn.",
+          "react": "so the fix is... an apology template? bold strategy 🫠",
+          "react_vi": "vậy cách sửa là... một mẫu thư xin lỗi? chiến lược táo bạo đấy 🫠",
           "better": "each job gets an ID, and the worker checks if it's already sent before emailing.",
           "next": "retry"
         }
@@ -96,6 +102,8 @@
           "text": "retry every minute instead of every second? that's way gentler on the email service, and we keep trying until it comes back",
           "score": 10,
           "explain_vi": "Đỡ hơn, nhưng vẫn mãi mãi và tất cả worker vẫn thử cùng lúc. Dùng exponential backoff.",
+          "react": "gentler, sure. but 40 workers retrying at the same second is still a stampede 🐃",
+          "react_vi": "nhẹ hơn thật. nhưng 40 worker cùng thử lại một giây vẫn là cả đàn trâu lao vào 🐃",
           "better": "exponential backoff with jitter: wait 1s, 2s, 4s, 8s, up to five tries.",
           "next": "twist"
         },
@@ -103,6 +111,8 @@
           "text": "every second, forever. persistence is a virtue, and the report must be delivered no matter what, even at 3am",
           "score": 2,
           "explain_vi": "Daniel vừa đọc được tin này. Daniel đang tiến về phía bàn bạn. Nhanh. 🏃",
+          "react": "Daniel just stood up. he's holding his serious mug. pick again, fast 🏃",
+          "react_vi": "Daniel vừa đứng dậy. tay cầm cái cốc nghiêm túc. chọn lại nhanh lên 🏃",
           "retry": true
         }
       ]
@@ -129,9 +139,11 @@
           "next": "dlq"
         },
         {
-          "text": "it's probably fine. the email service almost never goes down, and if it does, someone will notice and fix it quickly",
+          "text": "it's probably fine. the email service has had good vibes all week, and I'm manifesting a calm Monday ✨",
           "score": 6,
-          "explain_vi": "Nó từng sập rồi. Jungkook vừa kể chuyện 40.000 request xong. 😐",
+          "explain_vi": "Trông chờ vào may mắn và \"vibe\" thay vì xử lý lỗi. Email service từng sập rồi, Jungkook vừa kể chuyện 40.000 request xong. Phải revert trước giờ release. 😐",
+          "react": "manifesting is not a deploy strategy. I tried it in 2023. Daniel still remembers 🙃",
+          "react_vi": "manifest không phải chiến lược deploy. mình thử năm 2023 rồi. Daniel vẫn còn nhớ 🙃",
           "better": "let's revert that commit before 4pm, then fix it properly with Hana tomorrow.",
           "next": "dlq"
         },
@@ -139,6 +151,8 @@
           "text": "Hana again? 🙄 posting this in #general so everyone can learn from it. and maybe we should check Hana's other PRs too",
           "score": 1,
           "explain_vi": "Đổ lỗi công khai cho thực tập sinh, trong khi chính Jungkook đã duyệt. Văn hóa blameless khóc thét. 😢",
+          "react": "bro. I approved it. at 11pm. if we post that, my name goes first 😬 try again",
+          "react_vi": "ông ơi. mình duyệt nó mà. lúc 11 giờ đêm. đăng lên thì tên mình đứng đầu đấy 😬 chọn lại đi",
           "retry": true
         }
       ]
@@ -162,6 +176,8 @@
           "text": "we log an error, and someone checks the logs every morning to see if any reports failed. simple, no extra tools needed",
           "score": 10,
           "explain_vi": "\"Ai đó\" sẽ không bao giờ kiểm tra log. Cần một nơi lưu job và một cảnh báo.",
+          "react": "'someone checks the logs every morning' is the most beautiful lie in tech 🥲",
+          "react_vi": "'sáng nào cũng có người xem log' là lời nói dối đẹp nhất ngành IT 🥲",
           "better": "it goes to a dead-letter queue, we get an alert, and we replay it later.",
           "next": "end"
         }

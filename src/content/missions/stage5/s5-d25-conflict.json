@@ -19,8 +19,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Thanks for coming. I'll be quick. V logged the date bug as 'merged without review by Jimin'. In the public channel. With my name. And eleven emojis. 😤 I DID ask for a review! Nobody answered for two days. I even said 'PTAL' twice. Politely.",
-      "npcLine_vi": "Cảm ơn đã đến. Mình nói nhanh thôi. V ghi con bug ngày tháng là \"Jimin merge mà không review\". Trên kênh chung. Có tên mình. Và mười một emoji. 😤 Mình CÓ xin review! Hai ngày không ai trả lời. Mình còn nói \"PTAL\" hai lần. Rất lịch sự.",
+      "npcLine": "Thanks for coming. I'll be quick. V logged the date bug as 'merged without review by Jimin'. In the public channel. With my name. And eleven emojis. 😤 I DID ask for a review! Nobody answered for two days. I even said 'PTAL'. Politely. With a smiley.",
+      "npcLine_vi": "Cảm ơn đã đến. Mình nói nhanh thôi. V ghi con bug ngày tháng là \"Jimin merge mà không review\". Trên kênh chung. Có tên mình. Và mười một emoji. 😤 Mình CÓ xin review! Hai ngày không ai trả lời. Mình còn nói \"PTAL\". Rất lịch sự. Kèm cả mặt cười.",
       "guide_vi": "Mediate = hòa giải. De-escalate = hạ nhiệt. Bước đầu: lắng nghe, ghi nhận cảm xúc, nhưng không đứng về phía ai. Mời cả hai bên cùng nói chuyện. 💬 \"PTAL\" = please take a look, nhờ xem giúp.",
       "choices": [
         {
@@ -42,13 +42,17 @@
           "text": "You're right. V shouldn't have done that. Posting it in the public channel, with your name and eleven emojis, is really unfair.",
           "score": 8,
           "explain_vi": "Đứng về một phía khi mới nghe một bên. V sẽ thấy bạn không công bằng.",
+          "react": "Thank you! ...Wait. You haven't even heard V yet. That was a bit fast.",
+          "react_vi": "Cảm ơn! ...Khoan. Bạn còn chưa nghe V nói mà. Hơi vội đấy.",
           "better": "That sounds frustrating, and I hear you. Can we sit down with V for ten minutes, the three of us?",
           "next": "v"
         },
         {
-          "text": "Honestly, eleven emojis is a crime. I'll report V to HR. Public shaming in a team channel is not acceptable, and Jin should know.",
+          "text": "Eleven emojis is honestly unhinged. Let's screenshot it for the group chat and roast V a little 🔥",
           "score": 2,
-          "explain_vi": "Đổ thêm dầu vào lửa. Jin sẽ phải làm thêm giờ, và Jin rất quý mái tóc của mình. 🔥",
+          "explain_vi": "Chụp màn hình rồi mang đi \"roast\" V trong group chat là đổ thêm dầu vào lửa và nói xấu đồng nghiệp sau lưng. Người hòa giải phải nghe cả hai bên. Jin sẽ phải làm thêm giờ, và Jin rất quý mái tóc của mình. 🔥",
+          "react": "Tempting. Very tempting. But then V screenshots ours. Let's not. Again?",
+          "react_vi": "Hấp dẫn đấy. Rất hấp dẫn. Nhưng rồi V cũng chụp lại của mình. Thôi. Nói lại đi?",
           "retry": true
         }
       ]
@@ -72,6 +76,8 @@
           "text": "Okay, stop. Both of you are wrong. This is not helping anyone, and the argument is going in circles. Please calm down and think.",
           "score": 8,
           "explain_vi": "Dừng được tranh cãi, nhưng cả hai sẽ thấy bị phán xét. Hãy tóm tắt nhu cầu của họ.",
+          "react": "'Both wrong'? Great, now we're both annoyed at you. Teamwork, I guess.",
+          "react_vi": "'Cả hai đều sai'? Hay rồi, giờ cả hai đứa bực bạn luôn. Cũng là tinh thần đồng đội nhỉ.",
           "better": "Jimin, you needed a review. V, you needed to know the PR changed. You both want no surprises for Mara.",
           "next": "common"
         }
@@ -92,6 +98,8 @@
           "text": "So Jimin merged without review. That's the problem. The rule says every PR needs an approval, and rules are there for a reason. Jimin, next time please wait for the review.",
           "score": 8,
           "explain_vi": "Đúng một phần, nhưng bỏ qua việc không ai review suốt hai ngày. Cần nhìn cả quy trình.",
+          "react": "Two days. I waited two days. My PR grew a beard. Nobody mentions that?",
+          "react_vi": "Hai ngày. Mình chờ hai ngày. Cái PR mọc cả râu. Không ai nhắc đến chuyện đó à?",
           "better": "A review request with no answer for two days, and a change QA didn't know about. That's a process gap.",
           "next": "common"
         }
@@ -117,13 +125,17 @@
           "text": "Jimin merged it. Sorry, Jimin, he asked, and I think we should be honest with Bank. He deserves a straight answer, and the truth always comes out anyway.",
           "score": 6,
           "explain_vi": "Vừa hòa giải xong đã đổ lỗi lại. V nhìn bạn rất buồn. Jimin còn buồn hơn.",
+          "react": "...Wow. I'll be at my desk. Fixing a pixel. Alone.",
+          "react_vi": "...Ồ. Mình về bàn đây. Đi sửa pixel. Một mình.",
           "better": "Everyone acted in good faith. I'll send Bank the cause and the fix instead of a name.",
           "next": "fix"
         },
         {
-          "text": "Let's say it was Kevin. Nobody can be upset with a flaky test, and Bank will move on quickly. It's partly true, because Kevin did fail twice that week.",
+          "text": "Let's say it was Kevin. Nobody can be upset with a flaky test, and Bank will move on quickly. It's partly true, because Kevin did fail three times that week.",
           "score": 3,
           "explain_vi": "Đổ lỗi cho con bug. Sáng tạo, nhưng Bank cần câu trả lời thật. 🐛",
+          "react": "Kevin is innocent this time. Even V says so. Try again.",
+          "react_vi": "Lần này Kevin vô tội. Đến V cũng nói vậy. Chọn lại đi.",
           "retry": true
         }
       ]
@@ -147,6 +159,8 @@
           "text": "Just communicate better, both of you. Talk more, answer faster, and tell each other when things change. It's not complicated.",
           "score": 10,
           "explain_vi": "Lời khuyên đúng nhưng mơ hồ. Cần quy tắc cụ thể.",
+          "react": "'Communicate better' is like 'make it pop'. Sounds nice, means nothing.",
+          "react_vi": "'Giao tiếp tốt hơn' giống y câu 'làm cho nó pop hơn'. Nghe hay, mà chẳng có nghĩa gì.",
           "better": "Reviews get an answer within one working day, and PRs that change behaviour get a 'needs QA' label.",
           "next": "end"
         }

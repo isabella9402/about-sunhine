@@ -22,8 +22,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hello. Mr. Bank asked me to turn your numbers into a one-pager for the board. I did a sanity check on your Jira data. Twice. Then a third time. 9 of your 52 export bugs are duplicates: the same bug, logged twice. So it's 43 of 121. That's 35.5%, not 40%. I'm sorry. I can't not tell you.",
-      "npcLine_vi": "Xin chào. Anh Bank nhờ tôi biến số liệu của bạn thành bản tóm tắt một trang cho hội đồng quản trị. Tôi đã kiểm tra nhanh dữ liệu Jira của bạn. Hai lần. Rồi lần thứ ba. 9 trong 52 bug export là bị trùng: cùng một bug, ghi hai lần. Vậy là 43 trên 121. Tức 35,5%, không phải 40%. Tôi xin lỗi. Tôi không thể không nói.",
+      "npcLine": "Hello. Mr. Bank asked me to turn your numbers into a one-pager for the board. I did a sanity check on your Jira data. Then another one, with a calculator AND a pen. 9 of your 52 export bugs are duplicates: the same bug, logged twice. So it's 43 of 121. That's 35.5%, not 40%. I'm sorry. I can't not tell you.",
+      "npcLine_vi": "Xin chào. Anh Bank nhờ tôi biến số liệu của bạn thành bản tóm tắt một trang cho hội đồng quản trị. Tôi đã kiểm tra nhanh dữ liệu Jira của bạn. Rồi kiểm tra thêm lần nữa, bằng máy tính VÀ bút giấy. 9 trong 52 bug export là bị trùng: cùng một bug, ghi hai lần. Vậy là 43 trên 121. Tức 35,5%, không phải 40%. Tôi xin lỗi. Tôi không thể không nói.",
       "guide_vi": "Sanity check = kiểm tra nhanh xem số liệu có hợp lý không. Khi người khác tìm ra lỗi trong số liệu của bạn: cảm ơn, sửa ngay, và báo cho những ai đã nhận số cũ. Đừng bảo vệ con số sai.",
       "choices": [
         {
@@ -42,17 +42,19 @@
           "next": "story"
         },
         {
-          "text": "40% sounds better. can we keep it? it's close enough, and the board won't check every duplicate in Jira. it's only five points",
+          "text": "40% just hits different though. can we keep it? the board won't open Jira, they barely open emails",
           "score": 2,
-          "explain_vi": "Copter không biết nói dối. Và giờ Copter đang chuyển tin nhắn này cho Bank. 📨",
+          "explain_vi": "Giữ con số sai chỉ vì nó \"nghe hay hơn\" là đánh lừa hội đồng quản trị. Số liệu phải đúng, nhất là khi trình lên cấp cao. Copter không biết nói dối. Và giờ Copter đang chuyển tin nhắn này cho Bank. 📨",
+          "react": "I read that out loud by accident. To Mr. Bank. He's in the room. Try again?",
+          "react_vi": "Mình lỡ đọc to câu đó. Cho anh Bank nghe. Anh ấy đang ở trong phòng. Viết lại nhé?",
           "retry": true
         }
       ]
     },
     {
       "id": "story",
-      "npcLine": "Not really. A third of all bugs from one module is still a lot. But Mr. Bank heard '40%' this morning. He repeated it at lunch. Twice. To the board chair.",
-      "npcLine_vi": "Không hẳn. Một phần ba số bug đến từ một module vẫn là rất nhiều. Nhưng anh Bank đã nghe \"40%\" sáng nay. Anh ấy đã nhắc lại ở bữa trưa. Hai lần. Với chủ tịch hội đồng quản trị.",
+      "npcLine": "Not really. A third of all bugs from one module is still a lot. But Mr. Bank heard '40%' this morning. He repeated it at lunch. To the board chair. Slowly, for emphasis.",
+      "npcLine_vi": "Không hẳn. Một phần ba số bug đến từ một module vẫn là rất nhiều. Nhưng anh Bank đã nghe \"40%\" sáng nay. Anh ấy đã nhắc lại ở bữa trưa. Với chủ tịch hội đồng quản trị. Nói thật chậm, để nhấn mạnh.",
       "choices": [
         {
           "text": "then I'll message Bank now: 'Correction: 35%, not 40%. Copter found duplicates. The plan doesn't change.' better from me than from the board",
@@ -64,6 +66,8 @@
           "text": "maybe he'll forget. he talks to so many people every day, the chair only heard it once, and 35% is almost the same number anyway. let's not create panic",
           "score": 6,
           "explain_vi": "Bank không bao giờ quên. Bank có Copter. 📒",
+          "react": "He won't forget. He has me, and I have a notebook.",
+          "react_vi": "Anh ấy sẽ không quên đâu. Anh ấy có mình, mà mình có sổ ghi chép.",
           "better": "I'll message Bank now: 'Correction: 35%, not 40%. The plan doesn't change.'",
           "next": "payback"
         }
@@ -94,6 +98,8 @@
           "text": "write three. he's the CEO, and it's his company. if he wants it to sound better, that's his decision, and the board will like it more too",
           "score": 3,
           "explain_vi": "Copter không biết nói dối. Copter sẽ viết \"ba tháng (không đúng)\". 😶",
+          "react": "If I write three, my hand starts shaking. Look. It's shaking. Try again?",
+          "react_vi": "Nếu mình viết số ba, tay mình sẽ run. Nhìn này. Đang run đây. Viết lại nhé?",
           "retry": true
         }
       ]
@@ -114,6 +120,8 @@
           "text": "TL;DR: tech debt is bad and we should fix it, because it slows us down and makes engineers unhappy, and the sooner we start the better",
           "score": 10,
           "explain_vi": "Quá chung chung. Không có chi phí, không có lợi ích.",
+          "react": "The board will read that, then look at their phones. Very thoughtfully.",
+          "react_vi": "Hội đồng sẽ đọc câu đó, rồi nhìn điện thoại. Rất trầm tư.",
           "better": "TL;DR: we spend 20% of each sprint on the module behind a third of our bugs, and it pays for itself in about four months",
           "next": "page"
         }
@@ -135,6 +143,8 @@
           "text": "can we just make the font smaller? and reduce the margins a bit too. if we use size 8, everything fits on one page, and nobody loses any data",
           "score": 8,
           "explain_vi": "Chữ cỡ 7 vẫn là một trang rưỡi, chỉ là khó đọc hơn. Copter đã thử rồi.",
+          "react": "I tried size 7 already. It became a page and a half of ants.",
+          "react_vi": "Mình thử cỡ 7 rồi. Nó thành một trang rưỡi toàn kiến.",
           "better": "let's move the table to an appendix and link it at the bottom",
           "next": "end"
         }

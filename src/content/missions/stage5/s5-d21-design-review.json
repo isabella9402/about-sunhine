@@ -20,8 +20,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Welcome to your first design review as a Senior! 🎢 Mara's company rolls the reports out to all 40 branches next month. Ten times the traffic. Daniel has his arms crossed, which is how he listens. Bank is in the corner with a cookie, which is how he judges. Walk us through it.",
-      "npcLine_vi": "Chào mừng đến buổi review thiết kế đầu tiên trên cương vị Senior! 🎢 Tháng sau công ty của Mara triển khai báo cáo cho cả 40 chi nhánh. Lượng truy cập gấp mười. Daniel đang khoanh tay, đó là cách anh ấy lắng nghe. Bank ngồi trong góc với một chiếc bánh quy, đó là cách anh ấy phán xét. Trình bày đi.",
+      "npcLine": "Welcome to your first design review as a Senior! 🎢 Mara's company rolls the reports out to all 40 branches next month. Ten times the traffic. Daniel has his arms crossed, which is how he listens. Bank is in the corner with a napkin and a pen, which is how he judges. Walk us through it.",
+      "npcLine_vi": "Chào mừng đến buổi review thiết kế đầu tiên trên cương vị Senior! 🎢 Tháng sau công ty của Mara triển khai báo cáo cho cả 40 chi nhánh. Lượng truy cập gấp mười. Daniel đang khoanh tay, đó là cách anh ấy lắng nghe. Bank ngồi trong góc với một tờ khăn giấy và cây bút, đó là cách anh ấy phán xét. Trình bày đi.",
       "guide_vi": "Trình bày thiết kế: đi theo đường đi của một request, từ đầu đến cuối. Message queue = hàng đợi tin nhắn, giúp tách phần nhận yêu cầu khỏi phần xử lý nặng. Load balancer = bộ cân bằng tải, chia request cho nhiều máy chủ.",
       "choices": [
         {
@@ -43,13 +43,17 @@
           "text": "Basically, we make the servers bigger. More CPU and more memory, and if it's still slow next month, we make them bigger again. Simple.",
           "score": 8,
           "explain_vi": "\"To hơn\" không phải là thiết kế. Request đi qua hệ thống như thế nào?",
+          "react": "Bigger, then bigger again? Mate, that's not a design. That's a shopping list.",
+          "react_vi": "To hơn, rồi lại to hơn? Bạn ơi, đó không phải thiết kế. Đó là danh sách đi chợ.",
           "better": "A manager clicks 'Export', the API puts a job on a message queue, and workers build and email the PDF.",
           "next": "bigger"
         },
         {
-          "text": "It's all in the doc. Did nobody read the doc? I wrote it carefully, and page three answers exactly this question.",
+          "text": "It's all in the doc, page three. I made it super aesthetic, so maybe everyone just reads it now?",
           "score": 2,
-          "explain_vi": "Có thể đúng là chưa ai đọc. Nhưng nói vậy trong buổi review đầu tiên thì Daniel sẽ khoanh tay chặt hơn. 😬",
+          "explain_vi": "Bảo cả phòng tự đọc tài liệu thay vì trình bày, ngay trong buổi review đầu tiên của bạn! Người dẫn review phải tự giải thích thiết kế, dù tài liệu đẹp đến đâu. Daniel sẽ khoanh tay chặt hơn. 😬",
+          "react": "Love the aesthetic, mate. But it's a review, not a reading club. Talk us through it?",
+          "react_vi": "Thích độ 'aesthetic' đấy. Nhưng đây là buổi review, không phải câu lạc bộ đọc sách. Trình bày đi nào?",
           "retry": true
         }
       ]
@@ -69,6 +73,8 @@
           "text": "Okay, so we need a fast server. Maybe a big one with lots of memory, so it can build five thousand PDFs without any problem. We can upgrade it again if needed.",
           "score": 10,
           "explain_vi": "Một máy nhanh vẫn là một máy. Hãy mô tả luồng xử lý.",
+          "react": "One big server is one big way to fail. Walk me through the flow instead.",
+          "react_vi": "Một server to là một cách hỏng to. Kể mình nghe luồng xử lý đi.",
           "better": "The API puts each job on a message queue, and a group of workers builds and emails the reports.",
           "next": "bigger"
         }
@@ -90,6 +96,8 @@
           "text": "Bigger servers, with more memory and faster disks. One strong server can handle everything, and the design stays nice and simple.",
           "score": 10,
           "explain_vi": "Vẫn chung chung. Mô tả đường đi của request.",
+          "react": "Faster disks. Right. Daniel has now drawn a second sad face.",
+          "react_vi": "Ổ đĩa nhanh hơn. Ừ. Daniel vừa vẽ thêm khuôn mặt buồn thứ hai.",
           "better": "The API puts each export job on a message queue, and several workers build and email the PDF.",
           "next": "lb"
         }
@@ -120,6 +128,8 @@
           "text": "It won't die. It's a new server, and we tested it last week on staging. If it does die, we'll just restart it quickly.",
           "score": 8,
           "explain_vi": "Máy mới cũng chết. Thường là vào sáng thứ Hai. Hãy thiết kế cho trường hợp xấu.",
+          "react": "New servers die too, mate. Usually on a Monday. Usually at nine.",
+          "react_vi": "Server mới cũng chết, bạn ơi. Thường là thứ Hai. Thường là lúc chín giờ.",
           "better": "A load balancer in front of two API servers, and at least three workers, with automatic failover.",
           "next": "teach"
         },
@@ -127,6 +137,8 @@
           "text": "Then Suga restarts it in the morning. Suga knows the console, and it usually takes only a few minutes to fix.",
           "score": 2,
           "explain_vi": "Suga đang ngủ. Suga luôn đang ngủ. Đó không phải là failover. 😴",
+          "react": "Suga? Mate, Suga's alarm clock needs its own alarm clock. Have another go.",
+          "react_vi": "Suga á? Đồng hồ báo thức của Suga còn cần một cái báo thức riêng. Thử lại đi.",
           "retry": true
         }
       ]
@@ -146,6 +158,8 @@
           "text": "Okay, two of everything. I'll update the diagram tonight and add a second box for each part, and we can check it again next week.",
           "score": 10,
           "explain_vi": "Đúng ý nhưng còn mơ hồ: \"hai của mọi thứ\" là gì, đặt ở đâu? Hãy nêu cụ thể load balancer, API server và worker.",
+          "react": "'Two of everything' sounds like my lunch order. Which boxes, and where?",
+          "react_vi": "'Mỗi thứ hai cái' nghe như đơn gọi đồ trưa của mình. Hộp nào, đặt ở đâu?",
           "better": "A load balancer in front of two API servers, and at least three workers.",
           "next": "twist"
         }
@@ -153,8 +167,8 @@
     },
     {
       "id": "twist",
-      "npcLine": "Plot twist 🎢. Jungkook dials in from home, coffee in hand: 'Small thing. The PDF library leaks memory. After about two hundred reports, a worker slows to a crawl. Works fine on my machine. I only made three reports.' Daniel re-crosses both arms.",
-      "npcLine_vi": "Tình tiết bất ngờ 🎢. Jungkook gọi vào từ nhà, tay cầm cà phê: \"Chuyện nhỏ thôi. Thư viện PDF bị rò rỉ bộ nhớ. Sau khoảng hai trăm báo cáo, worker chậm như rùa. Trên máy mình thì chạy ngon. Mình mới tạo có ba báo cáo.\" Daniel khoanh lại cả hai tay.",
+      "npcLine": "Plot twist 🎢. Jungkook dials in from home, coffee in hand: 'Small thing. The PDF library leaks memory. After about two hundred reports, a worker slows to a crawl. My test was perfect. I only made three reports.' Daniel re-crosses both arms.",
+      "npcLine_vi": "Tình tiết bất ngờ 🎢. Jungkook gọi vào từ nhà, tay cầm cà phê: \"Chuyện nhỏ thôi. Thư viện PDF bị rò rỉ bộ nhớ. Sau khoảng hai trăm báo cáo, worker chậm như rùa. Mình test thì hoàn hảo. Mình mới tạo có ba báo cáo.\" Daniel khoanh lại cả hai tay.",
       "guide_vi": "Memory leak = rò rỉ bộ nhớ. Cách xử lý thực tế: khởi động lại worker sau N job, theo dõi bộ nhớ, và tìm bản sửa lâu dài. Đừng hứa \"sửa ngay\" nếu chưa rõ nguyên nhân.",
       "choices": [
         {
@@ -170,6 +184,8 @@
           "text": "Then let's switch to a different PDF library before the rollout. This one leaks memory, and I wouldn't trust it with forty branches. Jungkook, can you pick one today? I'd like it done before Friday.",
           "score": 12,
           "explain_vi": "Có thể, nhưng đổi thư viện một tháng trước khi triển khai là rủi ro lớn. Cần một giải pháp ngắn hạn trước.",
+          "react": "New library a month before launch? Bold. My heart rate has concerns.",
+          "react_vi": "Đổi thư viện một tháng trước khi ra mắt? Liều đấy. Nhịp tim mình hơi lo.",
           "better": "Short term, each worker restarts itself after a hundred jobs and we alert on memory. Long term, we look for a fixed version.",
           "next": "cost"
         },
@@ -177,6 +193,8 @@
           "text": "Jungkook, just test with fewer reports. Your three reports worked fine, so maybe we don't need such a big stress test before the release.",
           "score": 2,
           "explain_vi": "Test ít đi thì bug vẫn ở đó, chỉ là không ai thấy. Đến thứ Hai khách hàng sẽ thấy. 🙈",
+          "react": "Fewer tests means fewer bugs found, not fewer bugs. Try again, mate.",
+          "react_vi": "Test ít thì tìm được ít bug, chứ bug đâu có ít đi. Thử lại nhé.",
           "retry": true
         }
       ]
@@ -206,6 +224,8 @@
           "text": "Not much. Cloud is cheap these days, and we only pay for what we use, so it's basically a few coffees a month.",
           "score": 6,
           "explain_vi": "Câu này từng khiến một hóa đơn cloud gấp ba. Bank nhớ hóa đơn đó.",
+          "react": "Bank just put his pen down. Copter is typing the word 'coffees'. Not great.",
+          "react_vi": "Bank vừa đặt bút xuống. Copter đang gõ chữ 'cà phê'. Không ổn lắm.",
           "better": "A rough range: eight hundred to fifteen hundred dollars a month. We'll send an exact estimate by end of day.",
           "next": "end"
         }
