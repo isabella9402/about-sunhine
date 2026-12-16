@@ -27,7 +27,7 @@
     {
       "id": "start",
       "npcLine": "reviewed your PR 🙌 nit: your commit message is great, keep it up. one real issue: pls don't hard-code \"Login\" in the button. use the translation file, we support Vietnamese too",
-      "npcLine_vi": "anh review PR của em rồi 🙌 góp ý nhỏ: commit message rất tốt, cứ thế nhé. một vấn đề thật: đừng hard-code chữ \"Login\" trong nút. dùng file dịch, vì app hỗ trợ cả tiếng Việt",
+      "npcLine_vi": "anh review PR của em rồi 🙌 góp ý nhỏ: lời nhắn commit (commit message) rất tốt, cứ thế nhé. một vấn đề thật: đừng viết cứng (hard-code) chữ \"Login\" trong nút. dùng file dịch, vì app hỗ trợ cả tiếng Việt",
       "guide_vi": "\"Hard-code\" = viết cứng giá trị thẳng vào code. \"Feedback\" = góp ý. 💬 \"nit\" (nitpick) = góp ý rất nhỏ, không bắt buộc sửa. Cảm ơn góp ý, nói bạn sẽ sửa, hỏi file ở đâu.",
       "choices": [
         {
@@ -44,7 +44,7 @@
           "score": 12,
           "explain_vi": "Góp ý code là chuyện bình thường, không phải bạn kém. Cảm ơn và sửa là đủ.",
           "react": "whoa, no need for a crisis 😄 it's one comment, not a performance review",
-          "react_vi": "ơ, đâu cần khủng hoảng thế 😄 chỉ là một comment thôi, có phải đánh giá năng lực đâu",
+          "react_vi": "ơ, đâu cần khủng hoảng thế 😄 chỉ là một góp ý thôi, có phải đánh giá năng lực đâu",
           "better": "thanks for the feedback! I'll move the text to the translation file.",
           "next": "sorry"
         },
@@ -76,7 +76,7 @@
           "score": 12,
           "explain_vi": "Dễ thương 😄 nhưng RM vẫn đang chờ bạn trả lời về việc sửa code.",
           "react": "they're on my wall, next to my plant. the plant is also dying. so, the text?",
-          "react_vi": "nó dán trên tường, cạnh chậu cây của anh. cây cũng đang héo. thế còn cái text?",
+          "react_vi": "nó dán trên tường, cạnh chậu cây của anh. cây cũng đang héo. thế còn chữ hiển thị thì sao?",
           "better": "haha, okay! I'll move it to the translation file. where can I find it?",
           "next": "where"
         }
@@ -85,7 +85,7 @@
     {
       "id": "where",
       "npcLine": "src/locales: en.json and vi.json. add a key like login.button. the Vietnamese text is five words long. long, I know. the client chose it",
-      "npcLine_vi": "src/locales: en.json và vi.json. thêm một key như login.button. tiếng Việt là \"Đăng nhập vào tài khoản\". dài, anh biết. khách hàng chọn đấy",
+      "npcLine_vi": "src/locales: en.json và vi.json. thêm một khóa (key) như login.button. tiếng Việt là \"Đăng nhập vào tài khoản\". dài, anh biết. khách hàng chọn đấy",
       "guide_vi": "Bạn đã thêm key vào cả hai file và push. Báo lại và nhờ RM xem lần nữa. 💬 \"take another look\" = xem lại lần nữa.",
       "choices": [
         {
@@ -102,7 +102,7 @@
           "score": 10,
           "explain_vi": "Hơi cụt. Nói rõ đã sửa ở đâu giúp người review nhanh hơn.",
           "react": "\"some things\" 😅 which things? reviewers love details, not mysteries",
-          "react_vi": "\"vài thứ\" 😅 thứ nào? reviewer thích chi tiết, không thích bí ẩn",
+          "react_vi": "\"vài thứ\" 😅 thứ nào? người review thích chi tiết, không thích bí ẩn",
           "better": "done! I added the key to both files and pushed. could you take another look?",
           "next": "ci"
         }
@@ -111,7 +111,7 @@
     {
       "id": "ci",
       "npcLine": "code looks good 👍 but CI is red ❌ one test failed: \"checkout total is correct\". you didn't touch checkout, right?",
-      "npcLine_vi": "code ổn rồi 👍 nhưng CI báo đỏ ❌ một test bị fail: \"tổng tiền thanh toán đúng\". em không động vào phần thanh toán, đúng không?",
+      "npcLine_vi": "code ổn rồi 👍 nhưng CI báo đỏ ❌ một test bị lỗi: \"tổng tiền thanh toán đúng\". em không động vào phần thanh toán, đúng không?",
       "guide_vi": "Bất ngờ: test hỏng ở phần bạn không hề sửa. CI = hệ thống tự chạy test mỗi khi push. Có thể là \"flaky test\" (test lúc đạt lúc không, không ổn định). Trả lời thật và đưa ra giả thuyết.",
       "choices": [
         {
@@ -128,7 +128,7 @@
           "score": 8,
           "explain_vi": "Đừng vội sửa code bạn không động vào! Kiểm tra nguyên nhân trước.",
           "react": "wait wait, don't touch checkout! you didn't break it. let's check first",
-          "react_vi": "khoan khoan, đừng đụng vào checkout! em có làm hỏng nó đâu. kiểm tra trước đã",
+          "react_vi": "khoan khoan, đừng đụng vào phần thanh toán (checkout)! em có làm hỏng nó đâu. kiểm tra trước đã",
           "better": "right, I didn't touch checkout. could it be a flaky test?",
           "next": "flaky"
         }
@@ -137,7 +137,7 @@
     {
       "id": "flaky",
       "npcLine": "good thinking. yep, that test is flaky, it fails about once a week. I re-ran it... green ✅ nobody has fixed it for six months 🙃",
-      "npcLine_vi": "nghĩ đúng đấy. đúng, test đó flaky, khoảng một tuần fail một lần. anh chạy lại rồi... xanh ✅ sáu tháng nay chưa ai sửa nó 🙃",
+      "npcLine_vi": "nghĩ đúng đấy. đúng, test đó chập chờn (flaky), khoảng một tuần lỗi một lần. anh chạy lại rồi... xanh ✅ sáu tháng nay chưa ai sửa nó 🙃",
       "guide_vi": "Đề xuất tạo ticket để sửa test không ổn định. Người mới mà chủ động như vậy là điểm cộng lớn.",
       "choices": [
         {

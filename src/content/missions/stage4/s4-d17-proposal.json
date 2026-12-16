@@ -27,7 +27,7 @@
     {
       "id": "start",
       "npcLine": "Hi,\nOur pipeline now takes 40 minutes. People make a coffee, drink it, and make another one. Jungkook is on cup number five. It's 10 a.m.\nYou know the pipeline well now. Could you send me a short proposal to make it faster?\nThanks,\nDaniel",
-      "npcLine_vi": "Chào bạn,\nPipeline của chúng ta giờ mất 40 phút. Mọi người pha cà phê, uống hết, rồi pha ly nữa. Jungkook đang ở ly thứ năm. Mới 10 giờ sáng.\nGiờ bạn đã hiểu rõ pipeline. Bạn gửi mình một đề xuất ngắn để làm nó nhanh hơn được không?\nCảm ơn,\nDaniel",
+      "npcLine_vi": "Chào bạn,\nQuy trình CI (pipeline) của chúng ta giờ mất 40 phút. Mọi người pha cà phê, uống hết, rồi pha ly nữa. Jungkook đang ở ly thứ năm. Mới 10 giờ sáng.\nGiờ bạn đã hiểu rõ quy trình này. Bạn gửi mình một đề xuất ngắn để làm nó nhanh hơn được không?\nCảm ơn,\nDaniel",
       "guide_vi": "\"Proposal\" = đề xuất. Một đề xuất kỹ thuật tốt: giải pháp cụ thể + con số ước tính. \"Cache\" = lưu lại để dùng lại, khỏi tải lại. \"Run in parallel\" = chạy song song.",
       "choices": [
         {
@@ -117,7 +117,7 @@
     {
       "id": "twist",
       "npcLine": "Hi,\nNumbers. Good. Small plot twist: Jungkook read your proposal and said, \"We tried caching last year. The cache kept an old library version, and we shipped a bug to production. Daniel cried.\"\nI did not cry. I had something in my eye for two days. How is your cache different?\nDaniel",
-      "npcLine_vi": "Chào bạn,\nCó số liệu. Tốt. Có một pha bất ngờ nhỏ: Jungkook đọc đề xuất của bạn và nói: \"Năm ngoái mình thử cache rồi. Cache giữ phiên bản thư viện cũ, và mình đã đưa bug lên production. Daniel khóc.\"\nMình không khóc. Mình bị bụi vào mắt hai ngày. Cache của bạn khác ở chỗ nào?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nCó số liệu. Tốt. Có một pha bất ngờ nhỏ: Jungkook đọc đề xuất của bạn và nói: \"Năm ngoái mình thử dùng bộ nhớ đệm (cache) rồi. Bộ nhớ đệm giữ phiên bản thư viện cũ, và mình đã đưa bug lên môi trường thật (production). Daniel khóc.\"\nMình không khóc. Mình bị bụi vào mắt hai ngày. Bộ nhớ đệm của bạn khác ở chỗ nào?\nDaniel",
       "guide_vi": "Đồng nghiệp đã từng thử và thất bại: đừng phủ nhận, hãy cho thấy bạn học từ lần trước. \"Lockfile\" = file ghi chính xác phiên bản thư viện; dùng nó làm khóa cache thì khi thư viện đổi, cache tự làm mới.",
       "choices": [
         {
@@ -140,7 +140,7 @@
           "score": 3,
           "explain_vi": "\"Cache đang trong giai đoạn chữa lành\" không phải giải thích kỹ thuật. Bạn chưa nói cache mới khác gì cache cũ. Daniel sẽ lại \"bị bụi vào mắt\". 😢",
           "react": "Caches don't heal. They go stale. I still have something in my eye.",
-          "react_vi": "Cache không chữa lành. Nó cũ đi. Mắt mình vẫn còn bụi đây.",
+          "react_vi": "Bộ nhớ đệm (cache) không chữa lành. Nó cũ đi. Mắt mình vẫn còn bụi đây.",
           "better": "Hi Daniel,\nThe cache key will be the hash of the lockfile, so any dependency change creates a fresh cache.\nThanks",
           "retry": true
         }
@@ -175,7 +175,7 @@
     {
       "id": "rollout",
       "npcLine": "Hi,\nApproved by Bank. He said \"fine\", which is his version of a standing ovation. 👏 One worry from the team: if the new pipeline breaks on Monday, nobody can release. How do we roll it out safely?\nDaniel",
-      "npcLine_vi": "Chào bạn,\nAnh Bank đã duyệt. Anh ấy nói \"được\", đó là phiên bản đứng dậy vỗ tay của anh ấy. 👏 Team có một lo ngại: nếu pipeline mới hỏng vào thứ Hai, không ai phát hành được. Mình triển khai an toàn thế nào?\nDaniel",
+      "npcLine_vi": "Chào bạn,\nAnh Bank đã duyệt. Anh ấy nói \"được\", đó là phiên bản đứng dậy vỗ tay của anh ấy. 👏 Team có một lo ngại: nếu quy trình CI (pipeline) mới hỏng vào thứ Hai, không ai phát hành được. Mình triển khai an toàn thế nào?\nDaniel",
       "guide_vi": "\"Rollout\" = triển khai dần. An toàn nhất: chạy song song cái cũ và cái mới, so sánh, rồi mới chuyển; luôn có đường quay lại.",
       "choices": [
         {
@@ -207,7 +207,7 @@
     {
       "id": "end",
       "npcLine": "Hi,\nPerfect. The parallel run starts tomorrow. If the pipeline gets faster, I'll buy you an iced milk coffee. If it gets slower, it was DNS.\nCheers,\nDaniel\nP.S. Jungkook says a 15-minute pipeline means only two coffees per build. He looked worried.",
-      "npcLine_vi": "Chào bạn,\nHoàn hảo. Ngày mai bắt đầu chạy song song. Nếu pipeline nhanh hơn, mình mời bạn ly cà phê sữa đá. Nếu chậm hơn, là do DNS.\nThân,\nDaniel\nT.B. Jungkook nói pipeline 15 phút nghĩa là mỗi lần build chỉ uống được hai ly cà phê. Trông cậu ấy lo lắng lắm.",
+      "npcLine_vi": "Chào bạn,\nHoàn hảo. Ngày mai bắt đầu chạy song song. Nếu quy trình CI (pipeline) nhanh hơn, mình mời bạn ly cà phê sữa đá. Nếu chậm hơn, là do DNS.\nThân,\nDaniel\nT.B. Jungkook nói quy trình CI 15 phút nghĩa là mỗi lần build chỉ uống được hai ly cà phê. Trông cậu ấy lo lắng lắm.",
       "end": true
     }
   ]

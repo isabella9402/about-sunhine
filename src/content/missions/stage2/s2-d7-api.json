@@ -23,7 +23,7 @@
     {
       "id": "start",
       "npcLine": "Hey! 🥤 The reset password API is on staging. You send a POST request to the endpoint with the user's email, and I send back a response. Questions?",
-      "npcLine_vi": "Chào! 🥤 API đặt lại mật khẩu đã lên staging. Bạn gửi một request POST tới endpoint kèm email của người dùng, rồi mình trả về một response. Có câu hỏi không?",
+      "npcLine_vi": "Chào! 🥤 API đặt lại mật khẩu đã lên staging. Bạn gửi một yêu cầu (request) POST tới điểm cuối API (endpoint) kèm email của người dùng, rồi mình trả về một phản hồi (response). Có câu hỏi không?",
       "guide_vi": "API = cách hai phần mềm nói chuyện với nhau. Endpoint = địa chỉ cụ thể để gọi. Request = yêu cầu gửi đi, response = kết quả trả về. Trước khi code, hãy hỏi: địa chỉ endpoint và response trông thế nào.",
       "choices": [
         {
@@ -58,7 +58,7 @@
     {
       "id": "fourohfour",
       "npcLine": "It's /api/reset-password. It returns status code 200 and {\"sent\": true}. Easy! ...Ten minutes later, you call it. The response: 404 Not Found. 😶",
-      "npcLine_vi": "Là /api/reset-password. Nó trả về status code 200 và {\"sent\": true}. Dễ! ...Mười phút sau, bạn gọi thử. Response: 404 Not Found. 😶",
+      "npcLine_vi": "Là /api/reset-password. Nó trả về mã trạng thái (status code) 200 và {\"sent\": true}. Dễ! ...Mười phút sau, bạn gọi thử. Phản hồi: 404 Not Found. 😶",
       "guide_vi": "Status code = mã trạng thái: 200 = thành công, 404 = không tìm thấy, 500 = lỗi server. Báo lỗi tốt: nói bạn gọi gì, ở đâu, nhận được mã gì.",
       "choices": [
         {
@@ -84,7 +84,7 @@
     {
       "id": "defensive",
       "npcLine": "Broken? 😤 My API is golden. It has unit tests. It has feelings. What exactly did you send?",
-      "npcLine_vi": "Hỏng á? 😤 API của mình là hàng vàng đấy. Có unit test. Có cả cảm xúc. Chính xác bạn đã gửi gì?",
+      "npcLine_vi": "Hỏng á? 😤 API của mình là hàng vàng đấy. Có kiểm thử đơn vị (unit test). Có cả cảm xúc. Chính xác bạn đã gửi gì?",
       "guide_vi": "Lỡ nói cộc thì xin lỗi nhẹ và đưa thông tin cụ thể.",
       "choices": [
         {
@@ -101,7 +101,7 @@
           "score": 8,
           "explain_vi": "Vẫn chưa có gì để gỡ lỗi. Endpoint nào? Môi trường nào? Mã lỗi gì?",
           "react": "\"The usual thing\" 🥲 My API isn't a coffee shop, bro. Exact URL and body?",
-          "react_vi": "\"Như mọi khi\" 🥲 API của mình đâu phải quán cà phê. URL với body chính xác là gì?",
+          "react_vi": "\"Như mọi khi\" 🥲 API của mình đâu phải quán cà phê. URL với phần thân (body) chính xác là gì?",
           "better": "I sent a POST request to /api/reset-password on staging, and I got a 404.",
           "next": "machine"
         }
@@ -110,7 +110,7 @@
     {
       "id": "machine",
       "npcLine": "Weird. I just called it from my terminal. 200, sent: true. 🤷 ...You look at his screen. His code says /api/reset-pasword. One \"s\".",
-      "npcLine_vi": "Lạ nhỉ. Mình vừa gọi thử từ terminal. 200, sent: true. 🤷 ...Bạn nhìn màn hình của cậu ấy. Code ghi /api/reset-pasword. Thiếu một chữ \"s\".",
+      "npcLine_vi": "Lạ nhỉ. Mình vừa gọi thử từ cửa sổ dòng lệnh (terminal). 200, sent: true. 🤷 ...Bạn nhìn màn hình của cậu ấy. Code ghi /api/reset-pasword. Thiếu một chữ \"s\".",
       "guide_vi": "Bất ngờ: lỗi không phải ở code của bạn, mà là lỗi chính tả trong endpoint! Jungkook gọi đúng cái tên bị viết sai nên bên cậu ấy vẫn chạy. Hãy chỉ ra lỗi nhẹ nhàng, không làm người khác mất mặt.",
       "choices": [
         {
@@ -127,7 +127,7 @@
           "score": 10,
           "explain_vi": "Đúng là lỗi chính tả, nhưng chế giễu trước cả open space thì không hay.",
           "react": "Okay okay, I can't spell 😭 but please, not the channel. My mom is in that channel.",
-          "react_vi": "Rồi rồi, mình viết sai chính tả 😭 nhưng làm ơn đừng đăng lên channel. Mẹ mình cũng ở trong channel đó.",
+          "react_vi": "Rồi rồi, mình viết sai chính tả 😭 nhưng làm ơn đừng đăng lên kênh. Mẹ mình cũng ở trong kênh đó.",
           "better": "I think the endpoint in your code is \"reset-pasword\", with one \"s\". Which one should we keep?",
           "next": "ratelimit"
         }
@@ -136,7 +136,7 @@
     {
       "id": "ratelimit",
       "npcLine": "Oh no. 🙈 Fixed and deployed! ...Now you get a new error: 429 Too Many Requests. Jungkook: \"Uh... did you rage click the button 50 times?\"",
-      "npcLine_vi": "Ôi không. 🙈 Sửa và deploy rồi! ...Giờ bạn gặp lỗi mới: 429 Too Many Requests. Jungkook: \"Ờ... bạn có bấm nút điên cuồng 50 lần không đấy?\"",
+      "npcLine_vi": "Ôi không. 🙈 Sửa và deploy rồi! ...Giờ bạn gặp lỗi mới: 429 Too Many Requests (quá nhiều yêu cầu). Jungkook: \"Ờ... bạn có bấm nút điên cuồng 50 lần không đấy?\"",
       "guide_vi": "Rate limit = giới hạn số request trong một khoảng thời gian, để chống spam. Mã 429 = gửi quá nhiều request. 💬 \"rage click\" = bấm liên tục vì sốt ruột. Người dùng thật cũng làm vậy, nên hãy làm giao diện chống rage click.",
       "choices": [
         {
@@ -153,7 +153,7 @@
           "score": 6,
           "explain_vi": "Vẫn đổ lỗi cho rate limit dù chính bạn bấm 50 lần. 😄 Hãy hỏi về rate limit và nghĩ cách xử lý cho người dùng.",
           "react": "Fifty clicks, bro. The rate limit is doing its job. Ask me about it?",
-          "react_vi": "Năm mươi cú click đó. Rate limit đang làm đúng việc của nó mà. Hỏi mình về nó đi?",
+          "react_vi": "Năm mươi cú click đó. Giới hạn tần suất (rate limit) đang làm đúng việc của nó mà. Hỏi mình về nó đi?",
           "better": "Maybe I did. What's the rate limit? I can disable the button after each click.",
           "retry": true
         },
@@ -171,7 +171,7 @@
     {
       "id": "end",
       "npcLine": "5 requests per minute. 👍 Button disabled, 200 OK, email sent! Jungkook writes on a sticky note: \"Spell check: password = 2 s.\" He sticks it on his monitor. Next to 9 other sticky notes.",
-      "npcLine_vi": "5 request mỗi phút. 👍 Nút đã bị khóa tạm, 200 OK, email đã gửi! Jungkook viết lên giấy nhớ: \"Kiểm tra chính tả: password = 2 chữ s.\" Cậu ấy dán lên màn hình. Cạnh 9 tờ giấy nhớ khác.",
+      "npcLine_vi": "5 yêu cầu (request) mỗi phút. 👍 Nút đã bị khóa tạm, 200 OK, email đã gửi! Jungkook viết lên giấy nhớ: \"Kiểm tra chính tả: password = 2 chữ s.\" Cậu ấy dán lên màn hình. Cạnh 9 tờ giấy nhớ khác.",
       "guide_vi": "Gọi API: hỏi endpoint + response → báo lỗi có đủ thông tin (endpoint, môi trường, status code) → chỉ lỗi nhẹ nhàng → tôn trọng rate limit.",
       "end": true
     }

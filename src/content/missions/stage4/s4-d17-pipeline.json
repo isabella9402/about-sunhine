@@ -23,7 +23,7 @@
     {
       "id": "start",
       "npcLine": "Hey. Your branch broke the pipeline. Before you ask: no, it's not DNS. I checked. With a ping and a prayer. Let me guess: the tests pass on your laptop? They always pass on the laptop.",
-      "npcLine_vi": "Chào. Nhánh của bạn làm hỏng pipeline. Trước khi bạn hỏi: không, không phải DNS. Mình kiểm tra rồi. Bằng lệnh ping và một lời cầu nguyện. Để mình đoán: test chạy qua trên laptop của bạn đúng không? Trên laptop lúc nào cũng qua.",
+      "npcLine_vi": "Chào. Nhánh của bạn làm hỏng quy trình CI (pipeline). Trước khi bạn hỏi: không, không phải DNS. Mình kiểm tra rồi. Bằng lệnh ping và một lời cầu nguyện. Để mình đoán: test chạy qua trên laptop của bạn đúng không? Trên laptop lúc nào cũng qua.",
       "guide_vi": "\"Pipeline\" = chuỗi bước tự động: build, test, deploy. Khi pipeline đỏ, đừng bào chữa; hãy đề nghị cùng đọc log. 💬 \"It's always DNS\" = câu đùa kinh điển của dân hạ tầng.",
       "choices": [
         {
@@ -46,7 +46,7 @@
           "score": 3,
           "explain_vi": "Pipeline hiếm khi sai. Và Daniel đang đứng ngay đây. 😐",
           "react": "Pipelines don't have bad days. I do. Today is becoming one.",
-          "react_vi": "Pipeline không có ngày tồi tệ. Mình thì có. Hôm nay đang thành một ngày như vậy.",
+          "react_vi": "Quy trình CI (pipeline) không có ngày tồi tệ. Mình thì có. Hôm nay đang thành một ngày như vậy.",
           "better": "They pass locally, so something is different in CI. Can we read the log together?",
           "retry": true
         }
@@ -142,7 +142,7 @@
     {
       "id": "twist",
       "npcLine": "Okay. While we were talking, it failed again. Different step this time: deploy to staging. \"Permission denied\" on the reports bucket. Your branch didn't touch that. ...Did it?",
-      "npcLine_vi": "Được rồi. Trong lúc mình nói chuyện, nó lại lỗi. Lần này ở bước khác: deploy lên staging. \"Permission denied\" ở bucket reports. Nhánh của bạn không đụng tới chỗ đó. ...Đúng không?",
+      "npcLine_vi": "Được rồi. Trong lúc mình nói chuyện, nó lại lỗi. Lần này ở bước khác: deploy lên staging. \"Permission denied\" (bị từ chối quyền) ở kho lưu trữ (bucket) reports. Nhánh của bạn không đụng tới chỗ đó. ...Đúng không?",
       "guide_vi": "Pha bất ngờ: lỗi thứ hai không phải do bạn. Đừng hoảng và đừng revert hết; hãy kiểm tra diff rồi đặt câu hỏi về quyền truy cập.",
       "choices": [
         {
@@ -165,7 +165,7 @@
           "score": 5,
           "explain_vi": "Hoảng loạn revert khi chưa biết nguyên nhân. Kiểm tra diff trước đã.",
           "react": "Revert everything? Slow down. Panic is not a debugging tool. Check first?",
-          "react_vi": "Revert hết à? Chậm lại. Hoảng loạn không phải công cụ debug. Kiểm tra trước đã?",
+          "react_vi": "Hoàn tác (revert) hết à? Chậm lại. Hoảng loạn không phải công cụ debug. Kiểm tra trước đã?",
           "better": "I don't think so, but let me check. My diff only touches the scheduler. Could it be the deploy key?",
           "retry": true
         }
@@ -174,7 +174,7 @@
     {
       "id": "key",
       "npcLine": "...You're right. The deploy key expired at midnight. I set a reminder for it. The reminder also expired. 🙃 I've rotated it. So, before we deploy again: what's your checklist?",
-      "npcLine_vi": "...Bạn nói đúng. Deploy key hết hạn lúc nửa đêm. Mình đã đặt nhắc nhở cho nó. Nhắc nhở cũng hết hạn. 🙃 Mình đã thay key mới. Vậy, trước khi deploy lại: checklist của bạn là gì?",
+      "npcLine_vi": "...Bạn nói đúng. Khóa deploy (deploy key) hết hạn lúc nửa đêm. Mình đã đặt nhắc nhở cho nó. Nhắc nhở cũng hết hạn. 🙃 Mình đã thay khóa mới. Vậy, trước khi deploy lại: danh sách kiểm tra (checklist) của bạn là gì?",
       "guide_vi": "\"Deploy key\" = khóa để pipeline có quyền triển khai. Checklist trước khi deploy: CI xanh, deploy lên staging, kiểm tra bằng dữ liệu thật.",
       "choices": [
         {
@@ -197,7 +197,7 @@
           "score": 3,
           "explain_vi": "Bỏ qua staging sau hai lần đỏ liên tiếp? Daniel vừa già thêm một tuổi. 😐",
           "react": "Skip staging after two red runs? My blood pressure has a dashboard too.",
-          "react_vi": "Bỏ qua staging sau hai lần đỏ? Huyết áp của mình cũng có dashboard đấy.",
+          "react_vi": "Bỏ qua staging sau hai lần đỏ? Huyết áp của mình cũng có bảng theo dõi (dashboard) đấy.",
           "better": "Green tests in CI, then deploy to staging and check a test report arrives at 8 a.m.",
           "retry": true
         }
@@ -206,7 +206,7 @@
     {
       "id": "end",
       "npcLine": "Time zones fixed, fake clock in, fresh deploy key. The pipeline is green. 🟢 I'm adding \"check the deploy key\" to my calendar. With two reminders. If anything breaks tonight, it's not DNS. ...I'll check DNS.",
-      "npcLine_vi": "Đã sửa múi giờ, đã có đồng hồ giả, deploy key mới. Pipeline xanh rồi. 🟢 Mình sẽ thêm \"kiểm tra deploy key\" vào lịch. Với hai lời nhắc. Nếu tối nay có gì hỏng, thì không phải DNS. ...Mình sẽ kiểm tra DNS.",
+      "npcLine_vi": "Đã sửa múi giờ, đã có đồng hồ giả, khóa deploy (deploy key) mới. Quy trình CI (pipeline) xanh rồi. 🟢 Mình sẽ thêm \"kiểm tra khóa deploy\" vào lịch. Với hai lời nhắc. Nếu tối nay có gì hỏng, thì không phải DNS. ...Mình sẽ kiểm tra DNS.",
       "end": true
     }
   ]

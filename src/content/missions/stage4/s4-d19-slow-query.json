@@ -68,7 +68,7 @@
           "score": 2,
           "explain_vi": "Vẫn đang đoán. Và tốn tiền. 😅",
           "react": "A second line won't fix one slow query, bro. Let's measure.",
-          "react_vi": "Thêm một đường truyền không sửa được một câu query chậm đâu. Đo đi.",
+          "react_vi": "Thêm một đường truyền không sửa được một câu truy vấn (query) chậm đâu. Đo đi.",
           "better": "Let's look at the query plan and measure each part of the request.",
           "retry": true
         }
@@ -77,7 +77,7 @@
     {
       "id": "plan",
       "npcLine": "Okay, query plan... \"Seq Scan on reports\". Two million rows. Every time. Golden backend, rusty query. 😅 Why does that happen?",
-      "npcLine_vi": "Được, query plan... \"Seq Scan on reports\". Hai triệu dòng. Lần nào cũng vậy. Backend vàng, câu truy vấn gỉ sét. 😅 Tại sao lại thế?",
+      "npcLine_vi": "Được, kế hoạch truy vấn (query plan)... \"Seq Scan on reports\". Hai triệu dòng. Lần nào cũng vậy. Backend vàng, câu truy vấn gỉ sét. 😅 Tại sao lại thế?",
       "guide_vi": "\"Query plan\" = kế hoạch database dùng để chạy câu truy vấn. \"Seq Scan\" = đọc tuần tự từng dòng, rất chậm với bảng lớn. \"Database index\" = chỉ mục giúp tìm nhanh, như mục lục của sách.",
       "choices": [
         {
@@ -103,7 +103,7 @@
     {
       "id": "logging",
       "npcLine": "Logging on. 📜 ...One query takes 5.2 seconds: the report list. Its plan says \"Seq Scan on reports\". Two million rows. Every time. Why?",
-      "npcLine_vi": "Bật log rồi. 📜 ...Một câu truy vấn mất 5,2 giây: danh sách báo cáo. Query plan của nó ghi \"Seq Scan on reports\". Hai triệu dòng. Lần nào cũng vậy. Tại sao?",
+      "npcLine_vi": "Bật log rồi. 📜 ...Một câu truy vấn mất 5,2 giây: danh sách báo cáo. Kế hoạch truy vấn (query plan) của nó ghi \"Seq Scan on reports\". Hai triệu dòng. Lần nào cũng vậy. Tại sao?",
       "guide_vi": "\"Query plan\" = kế hoạch database dùng để chạy câu truy vấn. \"Seq Scan\" = đọc tuần tự từng dòng, rất chậm với bảng lớn. \"Database index\" = chỉ mục giúp tìm nhanh, như mục lục của sách.",
       "choices": [
         {
@@ -120,7 +120,7 @@
           "score": 10,
           "explain_vi": "Database không chậm, nó đang làm đúng điều ta bảo: đọc hai triệu dòng. Thiếu chỉ mục.",
           "react": "Blame the cloud? The cloud is fine. Our query is doing push-ups on two million rows.",
-          "react_vi": "Đổ cho cloud á? Cloud vẫn ổn. Query của mình đang hít đất trên hai triệu dòng.",
+          "react_vi": "Đổ cho cloud á? Cloud vẫn ổn. Câu truy vấn (query) của mình đang hít đất trên hai triệu dòng.",
           "better": "There's no index on the columns we filter by, so the database reads every row.",
           "next": "lock"
         }
@@ -193,7 +193,7 @@
     {
       "id": "test",
       "npcLine": "Fixed on staging: 2 queries instead of 401. 🎉 Last thing: how will we know it actually worked in production? \"It feels faster\" is not a metric. I tried that once. Bank said no.",
-      "npcLine_vi": "Đã sửa trên staging: 2 câu truy vấn thay vì 401. 🎉 Câu cuối: làm sao biết nó thật sự hiệu quả trên production? \"Cảm thấy nhanh hơn\" không phải chỉ số. Mình thử nói vậy một lần rồi. Bank nói không.",
+      "npcLine_vi": "Đã sửa trên staging: 2 câu truy vấn thay vì 401. 🎉 Câu cuối: làm sao biết nó thật sự hiệu quả trên môi trường thật (production)? \"Cảm thấy nhanh hơn\" không phải chỉ số. Mình thử nói vậy một lần rồi. Bank nói không.",
       "guide_vi": "\"Latency\" = độ trễ, thời gian phản hồi. Đo trước và sau, cả trung vị lẫn nhóm chậm nhất, và theo dõi vào giờ cao điểm.",
       "choices": [
         {
@@ -226,7 +226,7 @@
     {
       "id": "end",
       "npcLine": "Eight seconds down to 0.3 on staging. 🚀 That's faster than my coffee machine. I'm a bit jealous. Of the database. Not you. ...Okay, also you. Index goes to production tonight, off-peak.",
-      "npcLine_vi": "Từ tám giây xuống 0,3 giây trên staging. 🚀 Còn nhanh hơn máy pha cà phê của mình. Mình hơi ghen tị. Với database. Không phải bạn. ...Thôi được, cả bạn nữa. Tối nay đưa chỉ mục lên production, giờ thấp điểm.",
+      "npcLine_vi": "Từ tám giây xuống 0,3 giây trên staging. 🚀 Còn nhanh hơn máy pha cà phê của mình. Mình hơi ghen tị. Với database. Không phải bạn. ...Thôi được, cả bạn nữa. Tối nay đưa chỉ mục lên môi trường thật (production), giờ thấp điểm.",
       "end": true
     }
   ]

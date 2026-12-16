@@ -23,7 +23,7 @@
     {
       "id": "start",
       "npcLine": "Hey. CPU on prod jumped to 95% at 10:00. Did you deploy or change anything this morning? Not blaming. Just asking. (It's not DNS. I checked first. I always check DNS first.)",
-      "npcLine_vi": "Chào. CPU trên production nhảy lên 95% lúc 10:00. Sáng nay bạn có deploy hay thay đổi gì không? Không đổ lỗi. Chỉ hỏi thôi. (Không phải tại DNS. Mình kiểm tra rồi. Mình luôn kiểm tra DNS đầu tiên.)",
+      "npcLine_vi": "Chào. CPU trên môi trường thật (production) nhảy lên 95% lúc 10:00. Sáng nay bạn có deploy hay thay đổi gì không? Không đổ lỗi. Chỉ hỏi thôi. (Không phải tại DNS. Mình kiểm tra rồi. Mình luôn kiểm tra DNS đầu tiên.)",
       "guide_vi": "Khi DevOps hỏi về sự cố: thành thật kể mọi thay đổi của mình, kể cả nhỏ, kèm giờ chính xác. Feature flag = công tắc bật/tắt tính năng mà không cần deploy. Rule out = loại trừ một nguyên nhân. 💬 \"prod\" = production.",
       "choices": [
         {
@@ -46,7 +46,7 @@
           "score": 3,
           "explain_vi": "Bạn vừa bật một feature flag trên production lúc 10:00. Bật flag cũng là chạm vào production. Đóng vai \"junior bé nhỏ\" để né không giúp Daniel tìm ra lỗi. 😬",
           "react": "The audit log says you looked at it very directly at 10:00.",
-          "react_vi": "Log audit ghi là bạn nhìn rất thẳng vào nó lúc 10:00 đấy.",
+          "react_vi": "Nhật ký kiểm tra (audit log) ghi là bạn nhìn rất thẳng vào nó lúc 10:00 đấy.",
           "better": "No deploy from me, but I turned on the PDF preview feature flag at 10:00. Should I turn it off?",
           "retry": true
         }
@@ -77,7 +77,7 @@
     {
       "id": "flagoff",
       "npcLine": "Flag is off. ...Five minutes later: CPU still 95%. So it's not your flag. Interesting. Very interesting. I hate interesting.",
-      "npcLine_vi": "Đã tắt flag. ...Năm phút sau: CPU vẫn 95%. Vậy không phải tại flag của bạn. Thú vị. Rất thú vị. Mình ghét những thứ thú vị.",
+      "npcLine_vi": "Đã tắt cờ tính năng (feature flag). ...Năm phút sau: CPU vẫn 95%. Vậy không phải tại cờ tính năng của bạn. Thú vị. Rất thú vị. Mình ghét những thứ thú vị.",
       "guide_vi": "Bất ngờ: nguyên nhân rõ ràng nhất đã bị loại trừ. Đừng chỉ thở phào. Tiếp tục giúp tìm nguyên nhân thật: cái gì khác chạy lúc 10:00?",
       "choices": [
         {
@@ -109,7 +109,7 @@
     {
       "id": "memory",
       "npcLine": "Memory is flat. So, no leak. But you made me look at the process list. The top process is... report-job. Why is a nightly job running in the morning?",
-      "npcLine_vi": "Bộ nhớ phẳng. Vậy không có rò rỉ. Nhưng nhờ bạn mà mình xem danh sách tiến trình. Tiến trình đứng đầu là... report-job. Tại sao một job chạy ban đêm lại chạy vào buổi sáng?",
+      "npcLine_vi": "Bộ nhớ phẳng. Vậy không có rò rỉ. Nhưng nhờ bạn mà mình xem danh sách tiến trình. Tiến trình đứng đầu là... report-job. Tại sao một tác vụ (job) chạy ban đêm lại chạy vào buổi sáng?",
       "choices": [
         {
           "text": "Maybe it's scheduled in UTC? 3 a.m. UTC is 10 a.m. here.",
@@ -122,7 +122,7 @@
           "score": 3,
           "explain_vi": "Job không có sở thích. Hãy nghĩ về múi giờ.",
           "react": "Jobs don't have feelings. Unlike me, right now. Think about the clock.",
-          "react_vi": "Job không có cảm xúc. Không giống mình lúc này. Nghĩ về đồng hồ xem.",
+          "react_vi": "Tác vụ (job) không có cảm xúc. Không giống mình lúc này. Nghĩ về đồng hồ xem.",
           "better": "Maybe it's scheduled in UTC? 3 a.m. UTC is 10 a.m. here.",
           "retry": true
         }
@@ -131,7 +131,7 @@
     {
       "id": "cron",
       "npcLine": "Found it. The nightly report job runs at 3:00 UTC. 3:00 UTC is 10:00 here. Someone thought \"3:00\" meant 3 a.m. Vietnam time. So our \"nightly\" job runs during morning coffee.",
-      "npcLine_vi": "Tìm ra rồi. Job báo cáo ban đêm chạy lúc 3:00 UTC. 3:00 UTC là 10:00 ở đây. Ai đó tưởng \"3:00\" là 3 giờ sáng giờ Việt Nam. Thế là job \"ban đêm\" của chúng ta chạy đúng giờ cà phê sáng.",
+      "npcLine_vi": "Tìm ra rồi. Tác vụ (job) báo cáo ban đêm chạy lúc 3:00 UTC. 3:00 UTC là 10:00 ở đây. Ai đó tưởng \"3:00\" là 3 giờ sáng giờ Việt Nam. Thế là tác vụ \"ban đêm\" của chúng ta chạy đúng giờ cà phê sáng.",
       "guide_vi": "Đề xuất giải pháp cụ thể và nhận một phần việc. Giờ Việt Nam = UTC + 7, nên 3 giờ sáng ở đây là 20:00 UTC hôm trước.",
       "choices": [
         {
@@ -180,7 +180,7 @@
     {
       "id": "end",
       "npcLine": "Perfect. Turn your flag back on, Mara misses her preview. ...Not DNS. Time zones. I'm adding time zones to my list of \"it's never this\". Then it's always this.",
-      "npcLine_vi": "Hoàn hảo. Bật lại flag của bạn đi, Mara nhớ bản xem trước của cô ấy. ...Không phải DNS. Mà là múi giờ. Mình sẽ thêm múi giờ vào danh sách \"không bao giờ là cái này\". Rồi lúc nào cũng là cái này.",
+      "npcLine_vi": "Hoàn hảo. Bật lại cờ tính năng (flag) của bạn đi, Mara nhớ bản xem trước của cô ấy. ...Không phải DNS. Mà là múi giờ. Mình sẽ thêm múi giờ vào danh sách \"không bao giờ là cái này\". Rồi lúc nào cũng là cái này.",
       "guide_vi": "Khi có sự cố: thành thật kể thay đổi của mình, loại trừ từng nguyên nhân, tiếp tục giúp tìm lỗi thật, rồi thông báo ngắn gọn cho cả team.",
       "end": true
     }

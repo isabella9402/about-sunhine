@@ -25,7 +25,7 @@
     {
       "id": "start",
       "npcLine": "Good morning! I broke three things before coffee. The fourth thing was your feature. 😄 Load test results: up to 1,000 concurrent users, it's fast. At 5,000, reports take 30 seconds, and one request in ten times out.",
-      "npcLine_vi": "Chào buổi sáng! Mình làm hỏng ba thứ trước khi kịp uống cà phê. Thứ tư là tính năng của bạn. 😄 Kết quả load test: tới 1.000 người dùng đồng thời thì nhanh. Ở mức 5.000, báo cáo mất 30 giây, và cứ mười request thì một cái bị timeout.",
+      "npcLine_vi": "Chào buổi sáng! Mình làm hỏng ba thứ trước khi kịp uống cà phê. Thứ tư là tính năng của bạn. 😄 Kết quả kiểm thử tải (load test): tới 1.000 người dùng đồng thời thì nhanh. Ở mức 5.000, báo cáo mất 30 giây, và cứ mười yêu cầu (request) thì một cái bị quá thời gian chờ (timeout).",
       "guide_vi": "\"Load test\" = kiểm thử tải, giả lập nhiều người dùng cùng lúc. \"Concurrent\" = đồng thời. Trước khi sửa, hỏi: con số này có xảy ra thật không, và chỗ nào hỏng trước.",
       "choices": [
         {
@@ -57,7 +57,7 @@
     {
       "id": "notfine",
       "npcLine": "Most of the time is not a feature. 😄 Look again: at 5,000 users, one request in ten fails. What happens to those users?",
-      "npcLine_vi": "\"Hầu hết thời gian\" không phải là tính năng. 😄 Nhìn lại đi: ở mức 5.000 người dùng, cứ mười request thì một cái lỗi. Những người dùng đó sẽ ra sao?",
+      "npcLine_vi": "\"Hầu hết thời gian\" không phải là tính năng. 😄 Nhìn lại đi: ở mức 5.000 người dùng, cứ mười yêu cầu (request) thì một cái lỗi. Những người dùng đó sẽ ra sao?",
       "guide_vi": "Nghĩ về người dùng thật bị ảnh hưởng, rồi hỏi về tải thực tế.",
       "choices": [
         {
@@ -71,7 +71,7 @@
           "score": 3,
           "explain_vi": "Bảo 500 quản lý tự tải lại trang lúc 8 giờ sáng thứ Hai? 😬",
           "react": "500 managers refreshing at 8 a.m.? That's my next load test. Thank you!",
-          "react_vi": "500 quản lý cùng tải lại trang lúc 8 giờ sáng? Đó là bài load test tiếp theo của mình. Cảm ơn nhé!",
+          "react_vi": "500 quản lý cùng tải lại trang lúc 8 giờ sáng? Đó là bài kiểm thử tải (load test) tiếp theo của mình. Cảm ơn nhé!",
           "better": "They see an error and get no report. That's 500 angry managers. How many users do we expect at peak time?",
           "retry": true
         }
@@ -106,7 +106,7 @@
     {
       "id": "graphs",
       "npcLine": "Ooh, detective mode. 🕵️ CPU is only at 40%. Memory is fine. But database connections hit the limit at 4,500 users, and throughput stops growing right there. So a bigger server won't help. What's the plan now?",
-      "npcLine_vi": "Ồ, chế độ thám tử. 🕵️ CPU chỉ ở mức 40%. Bộ nhớ ổn. Nhưng số kết nối database chạm giới hạn ở mức 4.500 người dùng, và throughput ngừng tăng đúng ở đó. Vậy máy chủ lớn hơn cũng không giúp được. Giờ kế hoạch là gì?",
+      "npcLine_vi": "Ồ, chế độ thám tử. 🕵️ CPU chỉ ở mức 40%. Bộ nhớ ổn. Nhưng số kết nối database chạm giới hạn ở mức 4.500 người dùng, và lưu lượng xử lý (throughput) ngừng tăng đúng ở đó. Vậy máy chủ lớn hơn cũng không giúp được. Giờ kế hoạch là gì?",
       "guide_vi": "\"Throughput\" = lượng công việc xử lý được mỗi giây. \"Connection pool\" = nhóm kết nối database dùng chung; đầy thì request phải chờ. Giải pháp: tăng nhẹ ngắn hạn, và đưa việc nặng vào hàng đợi (queue) chạy nền.",
       "choices": [
         {
@@ -171,7 +171,7 @@
     {
       "id": "retest",
       "npcLine": "Ooh, clever. I'll run the load test again next Thursday with 6,000 users. What do you want me to measure, besides \"does it explode\"?",
-      "npcLine_vi": "Ồ, thông minh đấy. Thứ Năm tới mình sẽ chạy lại load test với 6.000 người dùng. Bạn muốn mình đo những gì, ngoài chuyện \"nó có nổ tung không\"?",
+      "npcLine_vi": "Ồ, thông minh đấy. Thứ Năm tới mình sẽ chạy lại kiểm thử tải (load test) với 6.000 người dùng. Bạn muốn mình đo những gì, ngoài chuyện \"nó có nổ tung không\"?",
       "guide_vi": "Đặt chỉ số đo cụ thể cho lần kiểm thử sau: throughput, độ trễ nhóm chậm nhất, tỷ lệ lỗi, và mốc thời gian quan trọng với khách.",
       "choices": [
         {

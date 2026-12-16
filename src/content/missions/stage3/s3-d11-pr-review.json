@@ -104,7 +104,7 @@
     {
       "id": "reason",
       "npcLine": "Fair worry! My reasoning: we already use that library in three other places, so it's in the bundle anyway. Zero extra KB. Also, time zones. Never write your own time zone code. I did once. I still have dreams.",
-      "npcLine_vi": "Lo vậy là đúng! Lý do của anh: mình đã dùng thư viện đó ở ba chỗ khác rồi, nên nó vốn đã nằm trong bundle. Không tốn thêm KB nào. Thêm nữa là múi giờ. Đừng bao giờ tự viết code xử lý múi giờ. Anh từng làm một lần. Đến giờ vẫn còn mơ thấy.",
+      "npcLine_vi": "Lo vậy là đúng! Lý do của anh: mình đã dùng thư viện đó ở ba chỗ khác rồi, nên nó vốn đã nằm trong gói build (bundle). Không tốn thêm KB nào. Thêm nữa là múi giờ. Đừng bao giờ tự viết code xử lý múi giờ. Anh từng làm một lần. Đến giờ vẫn còn mơ thấy.",
       "choices": [
         {
           "text": "That makes sense, thanks for explaining. I'll switch to the library and delete my helper.",
@@ -126,7 +126,7 @@
     {
       "id": "twist",
       "npcLine": "Good. Now comment three... wait. RM stops scrolling. \"Line 84. You log the whole request body for debugging. That includes the password. In plain text. That's not a nit.\"",
-      "npcLine_vi": "Tốt. Giờ đến góp ý thứ ba... khoan. RM ngừng cuộn chuột. \"Dòng 84. Em ghi log toàn bộ nội dung request để debug. Trong đó có cả mật khẩu. Dạng chữ thường, không mã hóa. Cái này không phải lỗi vặt đâu.\"",
+      "npcLine_vi": "Tốt. Giờ đến góp ý thứ ba... khoan. RM ngừng cuộn chuột. \"Dòng 84. Em ghi log toàn bộ nội dung yêu cầu (request) để debug. Trong đó có cả mật khẩu. Dạng chữ thường, không mã hóa. Cái này không phải lỗi vặt đâu.\"",
       "guide_vi": "Bất ngờ: giữa mấy lỗi vặt có một lỗi bảo mật thật. Đừng biện minh. Cảm ơn, sửa ngay, và kiểm tra xem còn chỗ nào khác không. 💬 \"Good catch\" = phát hiện hay lắm.",
       "choices": [
         {
@@ -170,7 +170,7 @@
     {
       "id": "prod",
       "npcLine": "Good instinct. No, your PR isn't merged, so nothing is in production. Phew. This is exactly why we do code review. Remove the line, and check the other logs too.",
-      "npcLine_vi": "Phản xạ tốt. Không, PR của em chưa được gộp, nên chưa có gì lên production. Phù. Đây chính là lý do mình review code. Xóa dòng đó đi, và kiểm tra các log khác nữa.",
+      "npcLine_vi": "Phản xạ tốt. Không, PR của em chưa được gộp, nên chưa có gì lên môi trường thật (production). Phù. Đây chính là lý do mình review code. Xóa dòng đó đi, và kiểm tra các log khác nữa.",
       "choices": [
         {
           "text": "Will do. I'll remove it and search for other logs with passwords before I push again.",
@@ -192,7 +192,7 @@
     {
       "id": "stale",
       "npcLine": "Last thing: your branch is stale. Main has moved forty commits since Monday, and someone changed the same file. Rebase, fix the conflicts, then send it back to me.",
-      "npcLine_vi": "Việc cuối: nhánh của em đã cũ (stale). Nhánh main đã thêm bốn mươi commit từ thứ Hai, và có người sửa cùng file đó. Rebase, xử lý xung đột, rồi gửi lại cho anh.",
+      "npcLine_vi": "Việc cuối: nhánh của em đã cũ (stale). Nhánh main đã thêm bốn mươi commit từ thứ Hai, và có người sửa cùng file đó. Rebase (đưa nhánh lên nền main mới), xử lý xung đột, rồi gửi lại cho anh.",
       "guide_vi": "Stale = cũ, lỗi thời so với nhánh chính. Rebase = đặt các commit của bạn lên trên phiên bản main mới nhất. 💬 \"PTAL\" = please take a look, nhờ xem lại.",
       "choices": [
         {
@@ -215,7 +215,7 @@
           "score": 2,
           "explain_vi": "Force push đè lên main sẽ xóa bốn mươi commit của người khác. Cả văn phòng sẽ nhớ tên bạn. 😱",
           "react": "Force push to main? I just heard forty developers scream. Shall we rebase instead?",
-          "react_vi": "Force push lên main? Anh vừa nghe bốn mươi dev cùng hét lên. Mình rebase thôi nhé?",
+          "react_vi": "Ép đè (force push) lên main? Anh vừa nghe bốn mươi dev cùng hét lên. Mình rebase thôi nhé?",
           "better": "I'll rebase on main, run the tests again, and ping you when it's ready.",
           "retry": true
         }

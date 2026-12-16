@@ -142,7 +142,7 @@
     {
       "id": "oops",
       "npcLine": "OH NO 🙈 that's from my local testing. i wanted to test the \"Pay\" button without paying. i'll remove it now. can you approve after that?",
-      "npcLine_vi": "ÔI KHÔNG 🙈 cái đó là lúc mình test ở máy. Mình muốn thử nút \"Pay\" mà không phải trả tiền. Mình xóa ngay đây. Sau đó bạn approve được không?",
+      "npcLine_vi": "ÔI KHÔNG 🙈 cái đó là lúc mình test ở máy. Mình muốn thử nút \"Pay\" mà không phải trả tiền. Mình xóa ngay đây. Sau đó bạn duyệt (approve) được không?",
       "guide_vi": "Code review tốt không chỉ tìm lỗi, mà còn giúp tránh lỗi lần sau. Gợi ý một cách để lần sau không bị lặp lại.",
       "choices": [
         {
@@ -159,7 +159,7 @@
           "score": 10,
           "explain_vi": "Được, nhưng bỏ lỡ cơ hội giúp team tránh lỗi tương tự.",
           "react": "\"people do it all the time\" is how prices become 0 in production 🫠",
-          "react_vi": "\"ai cũng làm vậy hoài\" chính là cách giá về 0 trên production đó 🫠",
+          "react_vi": "\"ai cũng làm vậy hoài\" chính là cách giá về 0 trên môi trường thật (production) đó 🫠",
           "better": "sure, i'll approve when it's removed! maybe next time we can check \"Files changed\" before we open a PR",
           "next": "ci"
         }
@@ -168,7 +168,7 @@
     {
       "id": "ci",
       "npcLine": "removed ✅ but now CI is red ❌ the snapshot test for the reset screen fails. because the button moved 2px. which was the whole point 😩 what do i do?",
-      "npcLine_vi": "xóa rồi ✅ nhưng giờ CI báo đỏ ❌ snapshot test của màn hình reset bị fail. vì cái nút dịch 2px. mà đó chính là mục đích 😩 giờ mình làm sao?",
+      "npcLine_vi": "xóa rồi ✅ nhưng giờ CI báo đỏ ❌ test so ảnh chụp (snapshot test) của màn hình đặt lại mật khẩu bị lỗi. vì cái nút dịch 2px. mà đó chính là mục đích 😩 giờ mình làm sao?",
       "guide_vi": "Snapshot test so sánh giao diện với một \"ảnh chụp\" cũ. Nếu thay đổi là cố ý, cập nhật snapshot và cho reviewer thấy ảnh trước/sau.",
       "choices": [
         {
@@ -185,7 +185,7 @@
           "score": 8,
           "explain_vi": "Tắt test thì CI xanh, nhưng lần sau không ai bắt được lỗi giao diện nữa.",
           "react": "skip the test?? future me will find out in production. on a Sunday 😭",
-          "react_vi": "bỏ qua test á?? mình của tương lai sẽ phát hiện trên production. vào Chủ nhật 😭",
+          "react_vi": "bỏ qua test á?? mình của tương lai sẽ phát hiện trên môi trường thật (production). vào Chủ nhật 😭",
           "better": "the change is on purpose, so update the snapshot in this PR and add a before/after screenshot",
           "next": "end"
         }
@@ -194,7 +194,7 @@
     {
       "id": "end",
       "npcLine": "snapshot updated ✅ CI green ✅ approved ✅ merged ✅ ...Jungkook in the channel: \"wait, who almost made everything free?\" 🙈 nobody. nobody did.",
-      "npcLine_vi": "cập nhật snapshot ✅ CI xanh ✅ approve ✅ merge ✅ ...Jungkook trong kênh: \"khoan, ai suýt làm mọi thứ miễn phí thế?\" 🙈 không ai cả. không ai hết.",
+      "npcLine_vi": "cập nhật ảnh chụp (snapshot) ✅ CI xanh ✅ duyệt ✅ merge ✅ ...Jungkook trong kênh: \"khoan, ai suýt làm mọi thứ miễn phí thế?\" 🙈 không ai cả. không ai hết.",
       "guide_vi": "Code review: đọc mọi file thay đổi → khen phần tốt → hỏi phần lạ nhẹ nhàng → gợi ý cách phòng tránh → đừng tắt test để CI xanh.",
       "end": true
     }

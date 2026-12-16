@@ -22,7 +22,7 @@
     {
       "id": "start",
       "npcLine": "yo 👀 quick prod question. Mara's managers are getting emails from staging. subject: \"TEST TEST hello\". is that your feature? Bank got one too 😬",
-      "npcLine_vi": "ê 👀 hỏi nhanh chuyện production. các quản lý của Mara đang nhận email từ staging. tiêu đề: \"TEST TEST hello\". có phải tính năng của bạn không? anh Bank cũng nhận được một cái 😬",
+      "npcLine_vi": "ê 👀 hỏi nhanh chuyện môi trường thật (production). các quản lý của Mara đang nhận email từ staging. tiêu đề: \"TEST TEST hello\". có phải tính năng của bạn không? anh Bank cũng nhận được một cái 😬",
       "guide_vi": "Sự cố thật: email thử nghiệm đến tay khách hàng. Đừng chối; hãy kiểm tra thời gian và ưu tiên chặn thiệt hại trước. 💬 \"prod\" = production, môi trường thật. 💬 \"staging\" = môi trường thử nghiệm.",
       "choices": [
         {
@@ -54,7 +54,7 @@
     {
       "id": "time",
       "npcLine": "2:14 pm 🕑 your deploy was 2:10. so yeah 😅 looks like staging is talking to the real email server. Daniel paused the email worker. can you check the config?",
-      "npcLine_vi": "2:14 chiều 🕑 bạn deploy lúc 2:10. vậy là đúng rồi 😅 có vẻ staging đang nói chuyện với máy chủ email thật. Daniel đã tạm dừng worker gửi email. bạn kiểm tra cấu hình được không?",
+      "npcLine_vi": "2:14 chiều 🕑 bạn deploy lúc 2:10. vậy là đúng rồi 😅 có vẻ staging đang nói chuyện với máy chủ email thật. Daniel đã tạm dừng tiến trình (worker) gửi email. bạn kiểm tra cấu hình được không?",
       "guide_vi": "Kiểm tra cấu hình môi trường. \"Environment variable\" = biến môi trường (cấu hình khác nhau cho staging và production). \"Misconfigured\" = cấu hình sai.",
       "choices": [
         {
@@ -86,7 +86,7 @@
     {
       "id": "stop",
       "npcLine": "good call 🛑 Daniel paused the email worker on staging. no new emails. so... why is staging talking to the real email server?",
-      "npcLine_vi": "quyết định chuẩn 🛑 Daniel đã tạm dừng worker gửi email trên staging. không còn email mới. vậy... tại sao staging lại nói chuyện với máy chủ email thật?",
+      "npcLine_vi": "quyết định chuẩn 🛑 Daniel đã tạm dừng tiến trình (worker) gửi email trên staging. không còn email mới. vậy... tại sao staging lại nói chuyện với máy chủ email thật?",
       "guide_vi": "Kiểm tra cấu hình môi trường. \"Environment variable\" = biến môi trường (cấu hình khác nhau cho staging và production). \"Misconfigured\" = cấu hình sai.",
       "choices": [
         {
@@ -109,7 +109,7 @@
           "score": 4,
           "explain_vi": "Máy chủ email đang làm việc rất chăm chỉ: gửi đúng email đó tới đúng khách hàng. 😅 Hãy kiểm tra cấu hình.",
           "react": "the vendor will charge us just to say 'check your config' 💸",
-          "react_vi": "bên vendor sẽ tính tiền chỉ để nói 'kiểm tra config đi' 💸",
+          "react_vi": "bên nhà cung cấp (vendor) sẽ tính tiền chỉ để nói 'kiểm tra cấu hình đi' 💸",
           "better": "I'll compare the staging and production environment variables. something is misconfigured",
           "retry": true
         }
@@ -118,7 +118,7 @@
     {
       "id": "fix",
       "npcLine": "confirmed 👍 missing variable, default = prod. who makes prod the default?? 🙃 git blame says: a commit from 2021 called \"temp\". the author left the company. so what do we do now?",
-      "npcLine_vi": "xác nhận 👍 thiếu biến, mặc định = prod. ai lại để prod làm mặc định chứ?? 🙃 git blame nói: một commit năm 2021 tên là \"temp\". người viết đã nghỉ việc. giờ mình làm gì?",
+      "npcLine_vi": "xác nhận 👍 thiếu biến, mặc định = prod. ai lại để prod làm mặc định chứ?? 🙃 git blame (lệnh xem ai viết dòng code) nói: một commit năm 2021 tên là \"temp\". người viết đã nghỉ việc. giờ mình làm gì?",
       "guide_vi": "Đưa ra giải pháp ngắn hạn (sửa ngay) và dài hạn (để lỗi này không lặp lại). 💬 \"fail loudly\" = báo lỗi rõ ràng thay vì lặng lẽ chạy sai.",
       "choices": [
         {
