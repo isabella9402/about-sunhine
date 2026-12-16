@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import { MISSIONS, STAGES } from '../src/content';
 import {
-  SPEAK_UNLOCK_LEVEL, SUBLEVELS, WRITE_UNLOCK_LEVEL, gradeOf, guideLevelFor, levelFromXp, resolveAnswerMode, xpForLevel, xpToReachLevel,
+  SPEAK_UNLOCK_LEVEL, SUBLEVELS, WRITE_UNLOCK_LEVEL, gradeOf, guideLevelFor, legacyXpForLevel, levelFromXp, migrateXp, resolveAnswerMode, xpForLevel, xpToReachLevel,
 } from '../src/systems/progression';
 
 describe('levelFromXp: proof by exhaustion', () => {
@@ -92,4 +92,22 @@ describe('XP balance per stage', () => {
       const needed = xpToReachLevel(s * SUBLEVELS - 1) - xpToReachLevel((s - 1) * SUBLEVELS);
       expect(earned, `stage ${s}: ${earned} XP available, ${needed} needed`).toBeGreaterThanOrEqual(needed);
     });
+
+  // Lỗi đã sửa: XP quá dễ, mới ngày 1–2 của stage đã "Sẵn sàng Performance Review" và thanh XP đầy
+  for (const s of stages)
+    it(`stage ${s}: even perfect play on the first two days does not reach "ready for review"`, () => {
+      const days = [...new Set(Object.values(MISSIONS).filter((m) => m.stage === s).map((m) => m.day))].sort((a, b) => a - b);
+      const ms = Object.values(MISSIONS).filter((m) => m.stage === s && m.kind !== 'review' && days.indexOf(m.day) < 2);
+      const earned = ms.reduce((sum, m) => sum + m.xp + bestPath(m), 0);
+      const needed = xpToReachLevel(s * SUBLEVELS - 1) - xpToReachLevel((s - 1) * SUBLEVELS);
+      expect(earned, `stage ${s}: ${earned} XP in 2 days, ${needed} needed`).toBeLessThan(needed);
+    });
+
+  it('old saves keep their level after the XP curve change', () => {
+    for (let cap = 1; cap <= 7; cap++)
+      for (let xp = 0; xp < 6000; xp += 37) {
+        const old = (() => { let l = 0, r = xp; while (l < cap * SUBLEVELS - 1 && r >= legacyXpForLevel(l)) r -= legacyXpForLevel(l++); return l; })();
+        expect(levelFromXp(migrateXp(xp, cap), cap).level).toBe(old);
+      }
+  });
 });

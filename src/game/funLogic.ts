@@ -115,3 +115,21 @@ export function bubblePlacement(feetY: number, aboveY: number, bh: number, hudBo
   const flip = aboveY - bh - 3 < Math.max(0, hudBottom);
   return { y: flip ? feetY + 1 : aboveY, flip };
 }
+
+/** Hộp bong bóng đã đặt: tâm x, đáy (mũi nhọn) y, rộng, cao */
+export interface BubbleBox { x: number; y: number; bw: number; bh: number }
+/** Đẩy bong bóng mới lên trên các bong bóng cũ mà nó đè lên; trả về y (đáy) mới */
+export function stackY(x: number, y: number, bw: number, bh: number, older: readonly BubbleBox[]): number {
+  for (let pass = 0; pass <= older.length; pass++) {
+    let moved = false;
+    for (const b of older) {
+      const top = b.y - b.bh - 3;
+      if (Math.abs(b.x - x) < (bw + b.bw) / 2 + 1 && y > top - 1 && y - bh - 3 < b.y + 1) {
+        y = top - 2;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return y;
+}

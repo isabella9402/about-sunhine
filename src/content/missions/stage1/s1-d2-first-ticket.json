@@ -31,19 +31,21 @@
         {
           "text": "sure, I'll take it! thanks RM. should I create a new branch for it?",
           "score": 25,
-          "rep": { "team": 1 },
+          "rep": {
+            "team": 1
+          },
           "explain_vi": "Nhận việc vui vẻ, cảm ơn, và hỏi đúng quy trình làm việc với Git.",
           "next": "branch"
         },
         {
-          "text": "yes",
+          "text": "yes, ok. I can do it today or tomorrow, no problem",
           "score": 10,
-          "explain_vi": "Hơi cụt cho ticket đầu tiên. Thêm lời cảm ơn và một câu hỏi sẽ tốt hơn.",
+          "explain_vi": "Nhận việc nhưng không cảm ơn và không hỏi gì về cách làm. Thêm lời cảm ơn và một câu hỏi sẽ tốt hơn.",
           "better": "sure, I'll take it! thanks RM. should I create a new branch for it?",
           "next": "branch"
         },
         {
-          "text": "a typo? that's too easy for me",
+          "text": "a typo? that's too easy for me. do you have a bigger ticket?",
           "score": 4,
           "explain_vi": "Ticket đầu tiên thường nhỏ để bạn học quy trình (branch, PR, review), không phải để thử trình độ.",
           "better": "sure, I'll take it! should I create a new branch for it?",
@@ -60,12 +62,14 @@
         {
           "text": "about two hours, with testing and the pull request. is that okay?",
           "score": 25,
-          "rep": { "team": 1 },
+          "rep": {
+            "team": 1
+          },
           "explain_vi": "Ước lượng có tính cả test và PR. Hỏi lại cho chắc. Rất thực tế.",
           "next": "twist"
         },
         {
-          "text": "five minutes, it's one word 😎",
+          "text": "five minutes, it's one word 😎 I can send the pull request before lunch",
           "score": 12,
           "explain_vi": "Sửa chữ thì 5 phút, nhưng còn branch, test, review... Ước lượng phải tính cả quy trình.",
           "better": "about two hours, with testing and the pull request. is that okay?",
@@ -86,7 +90,7 @@
           "next": "twist"
         },
         {
-          "text": "ok, ten minutes then",
+          "text": "ok, ten minutes then. I'm quite fast with Git, so it's fine",
           "score": 6,
           "explain_vi": "Vẫn chưa tính test và review. Thử lại nhé.",
           "better": "fair point. let's say half a day, with tests and review.",
@@ -101,14 +105,16 @@
       "guide_vi": "Chuyện rất thật: test cũ \"chụp\" lại cả lỗi sai, sửa lỗi thì test đỏ. Snapshot test = test so sánh giao diện với một bản lưu cũ. Cách đúng: sửa lỗi VÀ cập nhật snapshot trong cùng PR, rồi nhờ review kỹ.",
       "choices": [
         {
-          "text": "ok, so I'll fix the typo and update the snapshots in the same PR. can you double-check them in review?",
+          "text": "ok, I'll fix the typo and update the snapshots in the same PR. can you check them?",
           "score": 25,
-          "rep": { "team": 2 },
+          "rep": {
+            "team": 2
+          },
           "explain_vi": "Hiểu vấn đề, đưa ra cách làm đúng, và nhờ kiểm tra lại (double-check). Như một developer thật.",
           "next": "scope"
         },
         {
-          "text": "then I'll just leave the typo",
+          "text": "then I'll just leave the typo for now, because the tests are more important than one word",
           "score": 4,
           "explain_vi": "Người dùng vẫn thấy chữ \"Lgoin\"! Test phải theo code đúng, không phải ngược lại.",
           "better": "I'll fix the typo and update the snapshots in the same PR.",
@@ -123,14 +129,16 @@
       "guide_vi": "Việc phát sinh thêm (scope thay đổi). Cùng một chữ sai thì có thể gộp, nhưng nhớ cập nhật ticket để QA biết.",
       "choices": [
         {
-          "text": "it's the same word, so the same PR? I'll update the ticket title so V knows.",
+          "text": "it's the same word, so the same PR? I'll update the ticket so V knows.",
           "score": 25,
-          "rep": { "team": 1 },
+          "rep": {
+            "team": 1
+          },
           "explain_vi": "Đề xuất hợp lý, và nhớ cập nhật ticket cho QA. Ai cũng nắm được thay đổi.",
           "next": "end"
         },
         {
-          "text": "a new PR, to keep each PR small?",
+          "text": "a new PR, to keep each PR small? then we can review and merge it quickly",
           "score": 22,
           "explain_vi": "Cũng hợp lý: PR nhỏ dễ review. Cả hai cách đều được.",
           "next": "end"

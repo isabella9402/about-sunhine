@@ -26,20 +26,20 @@
       "guide_vi": "Leak = lộ. Khi khóa bí mật bị lộ: thu hồi (revoke) và thay khóa mới (rotate) ngay. Xóa commit là chưa đủ, vì bot đã quét được trong vài giây.",
       "choices": [
         {
-          "text": "Then the first step is to revoke that key and rotate a new one. Deleting the commit isn't enough; bots scan public repos within seconds.",
+          "text": "First, revoke the key and rotate a new one. Deleting the commit isn't enough: bots scan public repos in seconds.",
           "score": 25,
           "explain_vi": "Hiểu đúng bản chất: xóa commit không thu hồi được bí mật. Thu hồi và thay khóa là ưu tiên số một.",
           "next": "usage"
         },
         {
-          "text": "Let's delete the commit and force-push. Problem solved.",
+          "text": "Let's delete the commit and force-push. Problem solved. Then nobody can see the key anymore, so it's safe.",
           "score": 8,
           "explain_vi": "Bot đã sao chép khóa từ lâu rồi. Xóa commit chỉ xóa dấu vết, không xóa rủi ro.",
           "better": "Let's revoke that key and rotate a new one. Deleting the commit isn't enough.",
           "next": "usage"
         },
         {
-          "text": "Two hours? It's probably fine. Nobody reads our repos.",
+          "text": "Two hours? It's probably fine. Nobody reads our repos, and the repo is not famous at all, so I'm sure nobody saw it.",
           "score": 3,
           "explain_vi": "Bot đọc. Bot lúc nào cũng đọc.",
           "better": "Let's revoke that key and rotate a new one right now.",
@@ -54,13 +54,13 @@
       "guide_vi": "Giao dịch nhỏ hàng loạt = kẻ gian đang thử thẻ ăn cắp (card testing). Cần báo nhà cung cấp và bên an ninh, rồi ngăn tái diễn.",
       "choices": [
         {
-          "text": "That looks like card testing. Let's report it to the payment provider and ask them to refund those charges, then turn on secret scanning so this can't happen again.",
+          "text": "That looks like card testing. Let's report it to the payment provider and ask for refunds, then turn on secret scanning.",
           "score": 25,
           "explain_vi": "Gọi đúng tên hiện tượng, xử lý hậu quả, rồi phòng ngừa bằng secret scanning.",
           "next": "end"
         },
         {
-          "text": "1,000 dong each? That's only 3 million, not a big deal.",
+          "text": "1,000 dong each? That's only 3 million, not a big deal. Let's ignore it and just watch the dashboard for a few days.",
           "score": 8,
           "explain_vi": "Số tiền nhỏ, nhưng uy tín với nhà cung cấp thanh toán thì không nhỏ.",
           "better": "Let's report it to the payment provider, then turn on secret scanning so this can't happen again.",

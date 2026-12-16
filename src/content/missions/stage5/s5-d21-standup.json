@@ -24,7 +24,7 @@
       "guide_vi": "Stand-up lên Senior vẫn là ba ý: Yesterday / Today / Blockers. Blocker phải cụ thể và nói rõ cần ai giúp. 💬 \"A lot on my plate\" = có nhiều việc phải lo (nghĩa đen: đĩa đầy thức ăn).",
       "choices": [
         {
-          "text": "Morning! Yesterday I finished the design doc for the report workers. Today I'm presenting it at ten. One blocker: I still need Daniel's cloud pricing sheet for the cost slide.",
+          "text": "Morning! Yesterday I finished the design doc for the report workers. Today I'm presenting it at ten. One blocker: I need Daniel's pricing sheet for the cost slide.",
           "score": 25,
           "rep": {
             "team": 1
@@ -33,20 +33,20 @@
           "next": "v"
         },
         {
-          "text": "Design doc done, presenting at ten. Heads-up: I have a lot on my plate today, so my code reviews may be slow until this afternoon.",
+          "text": "Design doc done, presenting at ten. Heads-up: I have a lot on my plate today, so my code reviews may be slow until this afternoon, but nothing urgent will wait, and I'll answer urgent messages straight away.",
           "score": 22,
           "explain_vi": "Báo trước cho team là hôm nay bạn review code chậm: quản lý kỳ vọng sớm là kỹ năng của Senior.",
           "next": "slow"
         },
         {
-          "text": "Design stuff. Yesterday and today. Same as always.",
+          "text": "Design stuff. Yesterday and today. Same as always. Nothing special, really, and nothing blocking me, so you don't need to worry.",
           "score": 8,
           "explain_vi": "Quá chung chung. Hôm qua xong gì? Hôm nay làm gì? Có cần ai giúp không?",
           "better": "Yesterday I finished the design doc. Today I'm presenting it at ten. One blocker: I need Daniel's pricing sheet.",
           "next": "v"
         },
         {
-          "text": "Yesterday I became a Senior. Today I'm supervising.",
+          "text": "Yesterday I became a Senior. Today I'm supervising. Tomorrow I'll probably supervise the people who supervise, so please be nice.",
           "score": 2,
           "explain_vi": "J-Hope cười. Rồi J-Hope chờ câu trả lời thật. Lên Senior vẫn phải làm việc nhé. 😄",
           "retry": true
@@ -60,7 +60,7 @@
       "guide_vi": "Khi bận, đừng chỉ nói \"chờ đi\". Đưa ra giờ cụ thể, hoặc gợi ý người khác review thay.",
       "choices": [
         {
-          "text": "Sorry, Jimin! I'll review it at one. If it's urgent, Jungkook knows that component well. Could you take a look, Jungkook?",
+          "text": "Sorry, Jimin! I'll review it at one. If it's urgent, Jungkook knows that component well. Jungkook, could you look?",
           "score": 25,
           "rep": {
             "team": 1
@@ -69,7 +69,7 @@
           "next": "v"
         },
         {
-          "text": "Yes, after lunch. Sorry.",
+          "text": "Yes, after lunch. Sorry about that. I have the design review first, then lunch, and then I'll see how the afternoon goes.",
           "score": 10,
           "explain_vi": "Thật thà nhưng chưa giúp được gì. Thêm giờ cụ thể hoặc người review thay.",
           "better": "Sorry, Jimin! I'll review it at one. If it's urgent, could Jungkook take a look?",
@@ -84,7 +84,7 @@
       "guide_vi": "💬 \"Works on my machine\" = câu cửa miệng khi code chạy trên máy mình nhưng lỗi ở nơi khác. 💬 \"Flaky test\" = test lúc qua lúc trượt. 💬 \"Rubber duck debugging\" = giải thích code cho một con vịt cao su (hoặc đồng nghiệp) để tự tìm ra lỗi. Hôm nay bạn bận, nên đề nghị giúp có giới hạn thời gian.",
       "choices": [
         {
-          "text": "I touched the login code last week, so I'm happy to be your rubber duck. Twenty minutes after stand-up, V? Then I really have to prepare.",
+          "text": "I touched the login code last week, so I'm happy to be your rubber duck. Twenty minutes after stand-up, V?",
           "score": 25,
           "rep": {
             "team": 1
@@ -99,14 +99,14 @@
           "next": "mara"
         },
         {
-          "text": "Good luck with Kevin.",
+          "text": "Good luck with Kevin. I'm sure you'll find it, you always do, and I really have to prepare for the review.",
           "score": 10,
           "explain_vi": "Lịch sự nhưng không giúp gì. Bạn vừa sửa code đăng nhập tuần trước mà.",
           "better": "I touched the login code last week. Twenty minutes after stand-up, V?",
           "next": "mara"
         },
         {
-          "text": "Just mark Kevin as skipped. Problem solved.",
+          "text": "Just mark Kevin as skipped. Problem solved, CI goes green again, and we can all stop talking about Kevin.",
           "score": 3,
           "explain_vi": "Bỏ qua test lỗi = giấu bug dưới thảm. V nhìn bạn như nhìn một con bug mới. 🐛",
           "retry": true
@@ -120,7 +120,7 @@
       "guide_vi": "💬 \"Go off on a tangent\" = nói lạc đề. 💬 \"Circle back\" = quay lại bàn sau. Với khách hàng: chào thân thiện, giải thích ngắn, hẹn giờ cụ thể.",
       "choices": [
         {
-          "text": "Hi Mara, good to see you! We're in the middle of stand-up. Could we circle back at eleven? I'll send you an invite right after this.",
+          "text": "Hi Mara! We're in stand-up right now. Could we circle back at eleven? I'll send you an invite right after.",
           "score": 25,
           "rep": {
             "client": 1
@@ -129,7 +129,7 @@
           "next": "moved"
         },
         {
-          "text": "Mara, this isn't the right meeting.",
+          "text": "Mara, this isn't the right meeting. Dark mode colours are a design topic, and stand-up is only for the dev team.",
           "score": 10,
           "rep": {
             "client": -1
@@ -139,7 +139,7 @@
           "next": "moved"
         },
         {
-          "text": "*mutes Mara*",
+          "text": "*mutes Mara and keeps talking about the login test*",
           "score": 2,
           "explain_vi": "Tắt mic khách hàng! Mara vẫn nói tiếp. Chỉ là không ai nghe thấy. 😱",
           "retry": true
@@ -153,7 +153,7 @@
       "guide_vi": "Họp bị dời sớm hơn là chuyện thật ở công sở. Đừng hoảng: sắp xếp lại ưu tiên, hủy hoặc dời việc phụ một cách lịch sự. 💬 \"FYI\" = for your information, để bạn biết.",
       "choices": [
         {
-          "text": "Okay, change of plan. V, can we move our debugging to eleven-thirty? I'll spend the next twenty minutes on the cost slide, because Bank will ask about money first.",
+          "text": "Okay, change of plan. V, can we move our debugging to eleven-thirty? I'll use the next twenty minutes on the cost slide, because Bank will ask about money first.",
           "score": 25,
           "rep": {
             "team": 1,
@@ -163,14 +163,14 @@
           "next": "end"
         },
         {
-          "text": "No problem. I'll present what I have and follow up on the cost later.",
+          "text": "No problem. I'll present what I have and follow up on the cost later. Bank can ask questions, and we'll answer whatever we can as we go, then send the rest by email.",
           "score": 12,
           "explain_vi": "Bình tĩnh là tốt, nhưng bạn quên báo V rằng buổi debug bị dời. Và Bank luôn hỏi tiền trước.",
           "better": "V, can we move our debugging to eleven-thirty? I'll use the next twenty minutes on the cost slide.",
           "next": "end"
         },
         {
-          "text": "Can we tell Bank to come at ten like everyone else?",
+          "text": "Can we tell Bank to come at ten like everyone else? I've prepared for ten, and a change this late is not fair to the team. Half of my slides are still in draft.",
           "score": 2,
           "explain_vi": "Copter đọc to câu này cho Bank nghe. Copter không biết nói dối. 😬",
           "retry": true

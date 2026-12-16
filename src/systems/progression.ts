@@ -4,8 +4,24 @@ import { STAGES } from '../content';
 export const SUBLEVELS = 3;
 const ROMAN = ['I', 'II', 'III'];
 
-/** XP cần để đi từ level L lên L+1 */
-export const xpForLevel = (level: number) => 120 + 40 * level;
+/** XP cần để đi từ level L lên L+1.
+ *  Cân theo nội dung: mỗi stage (5 ngày) cho khoảng 3000–3500 XP nếu chơi tốt, nên "sẵn sàng review"
+ *  rơi vào khoảng ngày 3–4 của stage thay vì ngay ngày đầu (xem tests/progression.test.ts). */
+export const xpForLevel = (level: number) => 900 + 10 * level;
+/** Đường XP cũ (trước khi cân lại), chỉ dùng để chuyển đổi save cũ */
+export const legacyXpForLevel = (level: number) => 120 + 40 * level;
+
+/** Chuyển tổng XP của save cũ sang đường XP mới, giữ nguyên level và tỉ lệ tiến độ trong level */
+export function migrateXp(oldXp: number, stageCap: number): number {
+  const maxLevel = stageCap * SUBLEVELS - 1;
+  let level = 0;
+  let rest = oldXp;
+  while (level < maxLevel && rest >= legacyXpForLevel(level)) rest -= legacyXpForLevel(level++);
+  const frac = Math.min(1, rest / legacyXpForLevel(level));
+  let base = 0;
+  for (let l = 0; l < level; l++) base += xpForLevel(l);
+  return base + Math.round(frac * xpForLevel(level));
+}
 
 /** Tổng XP cần để đạt tới level L (tính từ 0) */
 export const xpToReachLevel = (level: number) => {

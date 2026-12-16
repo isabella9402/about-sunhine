@@ -23,7 +23,7 @@
       "guide_vi": "Khi đang trực sự cố (incident commander), nhắc team cách liên lạc với bạn nếu có chuyện. Stand-up vẫn là ba ý: hôm qua, hôm nay, vướng mắc.",
       "choices": [
         {
-          "text": "Morning! On Friday I merged the worker retry fix. Today I'm reviewing Jimin's chart PR and updating the runbook. And since I'm incident commander, ping me first if anything looks odd.",
+          "text": "Morning! Friday: merged the retry fix. Today: reviewing Jimin's chart PR and updating the runbook. As incident commander, ping me first if anything looks odd.",
           "score": 25,
           "rep": {
             "team": 1
@@ -32,13 +32,13 @@
           "next": "jimin"
         },
         {
-          "text": "Friday: retry fix merged. Today: code reviews. No blockers. Fingers crossed for a quiet week.",
+          "text": "Friday: retry fix merged. Today: code reviews and some documentation. No blockers. Fingers crossed for a quiet week, Daniel!",
           "score": 20,
           "explain_vi": "Ngắn gọn, đủ ý. Có thể nhắc thêm rằng bạn đang trực sự cố.",
           "next": "jimin"
         },
         {
-          "text": "Nothing happened, nothing will happen.",
+          "text": "Nothing happened, nothing will happen. It's going to be a quiet week, Daniel promised us, and the system has been stable for days now.",
           "score": 6,
           "explain_vi": "Nói câu này vào sáng thứ Hai khi đang trực sự cố? Vũ trụ vừa nghe thấy. 😬",
           "better": "On Friday I merged the retry fix. Today I'm reviewing Jimin's PR. Ping me first if anything looks odd.",
@@ -53,7 +53,7 @@
       "guide_vi": "Giúp đồng nghiệp ưu tiên: ghi nhận sự cẩn thận của họ, nhưng hướng họ vào việc có tác động lớn hơn, và đưa ra mốc thời gian cụ thể.",
       "choices": [
         {
-          "text": "Respect for the pixel, Jimin. But the Safari crash matters more for Mara. Could we fix the crash first, and I'll review the pixel this afternoon? Both will ship.",
+          "text": "Respect for the pixel, Jimin. But the Safari crash matters more for Mara. Could we fix the crash first, and I'll review the pixel this afternoon?",
           "score": 25,
           "rep": {
             "team": 1
@@ -62,14 +62,14 @@
           "next": "alert"
         },
         {
-          "text": "Linh's right. Nobody will notice.",
+          "text": "Linh's right. Nobody will notice. Forget the pixel, Jimin, and let's use the time for something that customers can actually see.",
           "score": 8,
           "explain_vi": "Jimin sẽ nhớ câu này cả năm. Hãy ưu tiên mà không gạt bỏ.",
           "better": "Respect for the pixel, Jimin. Could we fix the Safari crash first, and I'll review the pixel this afternoon?",
           "next": "alert"
         },
         {
-          "text": "One pixel? Let's open a ticket and discuss it as a team. Everyone, thoughts?",
+          "text": "One pixel? Let's open a ticket and discuss it as a team. Everyone, thoughts? Maybe we should also vote on the legend colours while we're at it, and then order pizza.",
           "score": 3,
           "explain_vi": "Cả team mười người bàn về một pixel. Đúng là bikeshedding. J-Hope nhìn đồng hồ. 🙃",
           "retry": true
@@ -83,7 +83,7 @@
       "guide_vi": "Degraded = suy giảm (chạy chậm hoặc lỗi một phần), khác với down (sập hẳn). Error rate = tỷ lệ lỗi. Là chỉ huy sự cố: kết thúc họp, mở phòng xử lý sự cố, gọi đúng người.",
       "choices": [
         {
-          "text": "Okay, I'm declaring an incident. Stand-up is over. Daniel and Jungkook, war room in two minutes. J-Hope, could you hold Mara until I send the first update in fifteen minutes?",
+          "text": "I'm declaring an incident. Stand-up is over. Daniel and Jungkook, war room in two minutes. J-Hope, please keep Mara calm until my update in fifteen.",
           "score": 25,
           "rep": {
             "team": 2
@@ -92,14 +92,14 @@
           "next": "crowd"
         },
         {
-          "text": "Forty percent? Let's finish stand-up first, then look at it.",
+          "text": "Forty percent? It's degraded, not down, so let's finish stand-up first, and then look at it properly. Only three people left to speak. Mara can wait five minutes.",
           "score": 6,
           "explain_vi": "Khách hàng đang gặp lỗi ngay lúc này. Stand-up có thể chờ, sự cố thì không.",
           "better": "I'm declaring an incident. Stand-up is over. Daniel and Jungkook, war room in two minutes.",
           "next": "crowd"
         },
         {
-          "text": "Have we tried turning it off and on again?",
+          "text": "Have we tried turning it off and on again? That fixed the printer yesterday, and it usually solves most of my problems.",
           "score": 3,
           "explain_vi": "Daniel nhìn bạn rất lâu. Rất, rất lâu. 😐",
           "retry": true
@@ -113,7 +113,7 @@
       "guide_vi": "Firefighting = \"chữa cháy\": cả team bỏ hết việc để lao vào sự cố. Quá nhiều người làm rối thêm. Giữ nhóm nhỏ, những người còn lại tiếp tục công việc và sẵn sàng khi được gọi.",
       "choices": [
         {
-          "text": "Thanks, everyone, but too many people slow us down. Daniel and Jungkook with me. Tomás, stand by to test the fix. Everyone else, carry on, and I'll post updates in #incident.",
+          "text": "Thanks, but too many people slow us down. Daniel and Jungkook with me, Tomas on standby to test. Everyone else, carry on. Updates in #incident.",
           "score": 25,
           "rep": {
             "team": 1
@@ -122,7 +122,7 @@
           "next": "end"
         },
         {
-          "text": "Great, everyone in! The more the better.",
+          "text": "Great, everyone in! The more the better. Bring your laptops and some coffee, and we'll look at different parts of the system in parallel.",
           "score": 8,
           "explain_vi": "Mười người trong phòng sáu ghế, ai cũng khởi động lại một thứ gì đó. Hỗn loạn.",
           "better": "Thanks, but too many people slow us down. Daniel and Jungkook with me. Everyone else, carry on.",

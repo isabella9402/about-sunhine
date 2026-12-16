@@ -7,7 +7,7 @@ import { T } from './art';
 import { SPRITE_H as CHAR_H } from './crew';
 import type { Grid } from './grid';
 import type { P } from './pathfinding';
-import { ShuffleBag, bubblePlacement, bugSpawn, bugStep } from './funLogic';
+import { ShuffleBag, bubblePlacement, bugSpawn, bugStep, stackY } from './funLogic';
 
 export interface Line {
   en: string;
@@ -38,6 +38,7 @@ export class OfficeFun {
   private bags = new Map<string, ShuffleBag<Line>>();
   private squashBag = new ShuffleBag(banter.squash);
   private bubbles: Phaser.GameObjects.Container[] = [];
+  private meta = new Map<Phaser.GameObjects.Container, { bw: number; bh: number; sprite: Phaser.GameObjects.Sprite; flip: boolean }>();
   /** đặt lại vị trí bong bóng mỗi khung hình (tránh bị HUD che) */
   private placers = new Map<Phaser.GameObjects.Container, () => void>();
   private bug?: Phaser.GameObjects.Sprite;
@@ -82,7 +83,11 @@ export class OfficeFun {
     this.bubble(s, this.lineFor(s.key));
   }
 
-  bubble(s: Speaker, line: Line) {
+  /** Bong bóng nói. `ambient`: câu nói vu vơ, bỏ qua nếu đang có nhiều bong bóng để màn hình không rối */
+  bubble(s: Speaker, line: Line, opts: { ambient?: boolean } = {}) {
+    if (opts.ambient && this.bubbles.length >= 3) return;
+    // mỗi người chỉ một bong bóng: câu mới thay câu cũ
+    for (const b of [...this.bubbles]) if (this.meta.get(b)?.sprite === s.sprite) this.dropBubble(b);
     const wrap = { width: 86, useAdvancedWrap: true };
     const base = { fontFamily: FONT, resolution: 12, wordWrap: wrap };
     const en = this.scene.add.text(0, 0, line.en, { ...base, fontSize: '5px', fontStyle: '700', color: '#2a2238' }).setOrigin(0.5, 0);
@@ -128,12 +133,15 @@ export class OfficeFun {
       // bong bóng mà vướng HUD (nút góc trên, thanh trạng thái) thì lật xuống dưới chân nhân vật
       const { y, flip } = bubblePlacement(s.sprite.y, above, bh, hudBottom(this.scene, x - bw / 2, x + bw / 2));
       c.x = Phaser.Math.Clamp(s.sprite.x, bw / 2 + 2, this.o.grid.w * T - bw / 2 - 2);
-      c.y = y;
+      c.y = flip ? y : this.stackAbove(c, c.x, y, bw, bh);
+      const m = this.meta.get(c);
+      if (m) m.flip = flip;
       if (flip === flipped) return;
       flipped = flip;
       g.setScale(1, flip ? -1 : 1);
       for (const { t, y } of texts) t.setY(flip ? y + bh + 6 : y);
     };
+    this.meta.set(c, { bw, bh, sprite: s.sprite, flip: false });
     place();
     this.placers.set(c, place);
     this.bubbles.push(c);
@@ -141,9 +149,19 @@ export class OfficeFun {
     this.scene.time.delayedCall(3600 + line.en.length * 25, () => this.dropBubble(c));
   }
 
+  /** Bong bóng mới đè lên bong bóng cũ gần đó thì đẩy lên trên nó (xếp chồng, không che nhau) */
+  private stackAbove(c: Phaser.GameObjects.Container, x: number, y: number, bw: number, bh: number) {
+    const older = this.bubbles.slice(0, Math.max(0, this.bubbles.indexOf(c))).flatMap((b) => {
+      const m = this.meta.get(b);
+      return m && !m.flip && b.active ? [{ x: b.x, y: b.y, bw: m.bw, bh: m.bh }] : [];
+    });
+    return stackY(x, y, bw, bh, older);
+  }
+
   private dropBubble(c: Phaser.GameObjects.Container) {
     if (!c.active) return;
     this.placers.delete(c);
+    this.meta.delete(c);
     this.scene.tweens.add({ targets: c, alpha: 0, y: c.y - 4, duration: 220, onComplete: () => c.destroy() });
     this.bubbles = this.bubbles.filter((b) => b !== c);
   }
@@ -151,6 +169,7 @@ export class OfficeFun {
   private clearBubbles() {
     this.bubbles.forEach((b) => b.destroy());
     this.placers.clear();
+    this.meta.clear();
     this.bubbles = [];
   }
 

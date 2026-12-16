@@ -27,7 +27,7 @@
       "guide_vi": "Bottom line = điều quan trọng nhất, kết luận chính. In plain English = bằng lời lẽ đơn giản, không thuật ngữ. Với CEO: chuyện gì xảy ra, ảnh hưởng ra sao, đã ổn chưa, và làm gì để không lặp lại.",
       "choices": [
         {
-          "text": "Bottom line: a maintenance job ran at the wrong time and slowed the reports for forty minutes. No data was lost. It's fixed, and we're adding an alarm for next time.",
+          "text": "Bottom line: a maintenance job ran at the wrong time and slowed the reports for forty minutes. Nothing was lost. It's fixed, with a new alarm.",
           "score": 25,
           "rep": {
             "boss": 2
@@ -36,20 +36,20 @@
           "next": "impact"
         },
         {
-          "text": "Before I explain: what will Mrs. Lan care about most? I'd like to answer her real question.",
+          "text": "Before I explain: what will Mrs. Lan care about most? I'd like to answer her real question first, and keep it short for the call. I don't want to say anything wrong.",
           "score": 22,
           "explain_vi": "Hỏi người nghe cuối cùng cần gì. Bank nhướn mày, theo hướng tích cực.",
           "next": "care"
         },
         {
-          "text": "So, a cron job locked the Postgres tables during the backup, and the API returned 500s.",
+          "text": "So, a cron job locked the Postgres tables during the backup, and the API returned 500s because the connection pool was exhausted.",
           "score": 8,
           "explain_vi": "Chính xác, nhưng toàn thuật ngữ. Bank đang ra hiệu cho Copter ghi chữ \"lunch\".",
           "better": "A scheduled maintenance job ran at the wrong time and slowed the reports for forty minutes. No data was lost, and it's fixed.",
           "next": "jargon"
         },
         {
-          "text": "It wasn't my fault. I'm only the incident commander.",
+          "text": "It wasn't my fault. I'm only the incident commander. The backup was moved by someone else, and my own deploy was clean.",
           "score": 2,
           "explain_vi": "Bank không hỏi lỗi của ai. Bank hỏi chuyện gì đã xảy ra. Copter ghi lại cả câu này. 📒",
           "retry": true
@@ -62,13 +62,13 @@
       "npcLine_vi": "...Cron. Postgres. 500. Copter, ghi chữ \"bữa trưa\". 😐 Copter nói vọng vào: \"Ghi rồi ạ. Hai lần.\" Lại nào. Hãy tưởng tượng bạn giải thích cho mẹ tôi. Bà rất thông minh và rất thiếu kiên nhẫn. Chủ yếu là thiếu kiên nhẫn.",
       "choices": [
         {
-          "text": "Sorry. A maintenance job started at the wrong time and slowed the reports for forty minutes. Nothing was lost. It's fixed, and we're adding an alarm for next time.",
+          "text": "Sorry. A maintenance job started at the wrong time and slowed the reports for forty minutes. Nothing was lost. It's fixed, with a new alarm.",
           "score": 25,
           "explain_vi": "Lần này dễ hiểu với mọi người, kể cả mẹ của Bank.",
           "next": "impact"
         },
         {
-          "text": "The database was busy, so the reports were slow.",
+          "text": "The database was busy, so the reports were slow. It happens sometimes on Monday mornings, when many people use the system at once.",
           "score": 12,
           "explain_vi": "Dễ hiểu hơn, nhưng thiếu: đã sửa chưa, có mất gì không?",
           "better": "A maintenance job started at the wrong time and slowed the reports for forty minutes. Nothing was lost, and it's fixed.",
@@ -82,13 +82,13 @@
       "npcLine_vi": "Câu hỏi hay. Với mọi chuyện bà ấy chỉ hỏi một câu: \"Chúng ta có mất gì không?\" Xe hơi, cái ô, báo cáo của chúng ta. Có lần bà gọi cho tôi vì mất một cây bút. Đó là một cây bút đẹp.",
       "choices": [
         {
-          "text": "Then lead with that: nothing was lost. A maintenance job ran at the wrong time and slowed the reports for forty minutes. It's fixed, and we're adding an alarm.",
+          "text": "Then lead with that: nothing was lost. A maintenance job ran at the wrong time and slowed the reports for forty minutes. It's fixed, with an alarm added.",
           "score": 25,
           "explain_vi": "Mở đầu bằng điều khách hàng quan tâm nhất. Sắp xếp thông tin theo người nghe là kỹ năng giao tiếp cao cấp.",
           "next": "impact"
         },
         {
-          "text": "Okay. Tell her nothing was lost.",
+          "text": "Okay. Tell her nothing was lost. I think that's the only thing she cares about, so the details will only confuse her, and she can call us if she has questions.",
           "score": 12,
           "explain_vi": "Đúng điều cần nói, nhưng Bank cũng cần biết chuyện gì đã xảy ra.",
           "better": "Nothing was lost. A maintenance job ran at the wrong time and slowed the reports for forty minutes. It's fixed.",
@@ -103,7 +103,7 @@
       "guide_vi": "Customer-facing = khách hàng nhìn thấy, tiếp xúc trực tiếp. Đưa con số thật, nói rõ nguồn và mức độ chắc chắn.",
       "choices": [
         {
-          "text": "Twenty-three of the forty branches tried to export during those forty minutes. About one in three of their requests failed, and every failed report was sent again by 10 a.m.",
+          "text": "Twenty-three of the forty branches exported during those forty minutes. About one in three requests failed, and every failed report was resent by 10 a.m.",
           "score": 25,
           "rep": {
             "boss": 1
@@ -112,7 +112,7 @@
           "next": "speaker"
         },
         {
-          "text": "Some of them. Not many, I think.",
+          "text": "Some of them. Not many, I think. Probably a handful of managers, and most of them just refreshed the page and it worked, so the impact was small. Nobody counted exactly.",
           "score": 8,
           "explain_vi": "Bank vừa nói bà Lan không tin vào chữ \"some\".",
           "better": "Twenty-three of the forty branches were affected, and every failed report was sent again by 10 a.m.",
@@ -127,7 +127,7 @@
       "guide_vi": "Bất ngờ: CEO khách hàng đang nghe! Chào ngắn, trả lời thẳng câu hỏi bằng việc cụ thể đã làm. Đừng hứa \"không bao giờ\".",
       "choices": [
         {
-          "text": "Good morning, Mrs. Lan. Fair question. Three changes before Monday: the job is back at 3 a.m., an alarm warns us if it moves, and I'll personally watch the first export wave.",
+          "text": "Good morning, Mrs. Lan. Fair question. Three changes: the job is back at 3 a.m., an alarm warns us if it moves, and I'll watch Monday's first exports.",
           "score": 25,
           "rep": {
             "client": 2,
@@ -137,14 +137,14 @@
           "next": "contingency"
         },
         {
-          "text": "Good morning! I promise it will never happen again.",
+          "text": "Good morning! I promise it will never happen again. Our team is excellent, we have tested everything, and you have my personal word.",
           "score": 8,
           "explain_vi": "\"Không bao giờ\" là lời hứa không ai giữ được. Bà Lan đã nghe câu này từ nhiều nhà cung cấp.",
           "better": "Good morning, Mrs. Lan. Three changes: the job is back at 3 a.m., an alarm warns us, and I'll watch the first export wave.",
           "next": "ever"
         },
         {
-          "text": "*whispers* Bank, you could have told me!",
+          "text": "*whispers* Bank, you could have told me she was listening on speaker! I would have prepared a proper answer for her.",
           "score": 2,
           "explain_vi": "Thì thầm ngay trước loa ngoài. Bà Lan nghe rõ từng chữ. 🔊",
           "retry": true
@@ -157,13 +157,13 @@
       "npcLine_vi": "Im lặng một chút. \"Bạn trẻ à, nhà cung cấp nào cũng nói \"không bao giờ\". Rồi nó xảy ra vào một ngày thứ Hai.\" Bank nhướn một bên mày. Sau này anh ấy sẽ nói: \"Tôi không nói \"không bao giờ\" với CEO. Tôi chỉ nói câu đó với bánh quy.\" Bạn thực sự hứa được gì?",
       "choices": [
         {
-          "text": "You're right, Mrs. Lan. What I can promise: the job is back at 3 a.m., an alarm warns us if it moves, and I'll watch Monday's exports myself.",
+          "text": "You're right. What I can promise: the job is back at 3 a.m., an alarm warns us if it moves, and I'll watch Monday's exports myself.",
           "score": 25,
           "explain_vi": "Nhận lời góp ý và thay lời hứa suông bằng hành động cụ thể.",
           "next": "contingency"
         },
         {
-          "text": "We'll try our best.",
+          "text": "We'll try our best, Mrs. Lan. Our team is very motivated and we take quality seriously, so I'm sure you will see an improvement soon.",
           "score": 10,
           "explain_vi": "Lịch sự nhưng mơ hồ. Cần hành động cụ thể.",
           "better": "The job is back at 3 a.m., an alarm warns us if it moves, and I'll watch Monday's exports myself.",
@@ -178,7 +178,7 @@
       "guide_vi": "Contingency plan = kế hoạch dự phòng khi có sự cố. Nên có: chuẩn bị trước, người trực, và một phương án thay thế để buổi demo vẫn chạy được.",
       "choices": [
         {
-          "text": "Three things: we freeze changes two days before the demo, Daniel and I are on standby, and we prepare the demo reports the night before, so even if the system breaks, the reports are ready.",
+          "text": "Three things: we freeze changes two days before the demo, Daniel and I are on standby, and we prepare the demo reports the night before, as a backup.",
           "score": 25,
           "rep": {
             "boss": 1
@@ -187,7 +187,7 @@
           "next": "end"
         },
         {
-          "text": "We'll be extra careful that week.",
+          "text": "We'll be extra careful that week. Everyone will double-check their work, we'll try to avoid risky changes, and I'll remind the team. Nothing will go wrong, I'm sure.",
           "score": 10,
           "explain_vi": "\"Cẩn thận hơn\" không phải là kế hoạch. Cần việc cụ thể.",
           "better": "We freeze changes before the demo, Daniel and I are on standby, and we prepare the demo reports the night before.",

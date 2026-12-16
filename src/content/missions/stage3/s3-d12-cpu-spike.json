@@ -42,7 +42,7 @@
           "next": "graph"
         },
         {
-          "text": "Not me. I'm a junior, I don't touch prod.",
+          "text": "Not me. I'm just a junior, so I don't touch prod. Maybe ask the senior developers, they deploy much more often than I do.",
           "score": 3,
           "explain_vi": "Bạn vừa bật một feature flag trên production lúc 10:00. Bật flag cũng là chạm vào production. 😬",
           "better": "No deploy from me, but I turned on the PDF preview feature flag at 10:00. Should I turn it off?",
@@ -62,7 +62,7 @@
           "next": "flagoff"
         },
         {
-          "text": "Hmm, not that I remember.",
+          "text": "Hmm, not that I remember. Maybe it's a problem with the server itself? I only did small things this morning.",
           "score": 3,
           "explain_vi": "Bạn bật flag lúc 10:00. Hãy kể ra, kể cả khi nghĩ nó không liên quan.",
           "better": "Yes, I turned on the PDF preview flag at 10:00. Let's turn it off and watch the CPU.",
@@ -92,7 +92,7 @@
           "next": "memory"
         },
         {
-          "text": "Phew, not my problem then! Good luck 👋",
+          "text": "Phew, not my problem then! Good luck 👋 I have to get back to my PDF work now, so I'll leave this one to you and the DevOps team.",
           "score": 3,
           "explain_vi": "Sự cố production là việc của cả team. Daniel vẫn đang nhìn bức tường 95%.",
           "better": "Good, that rules out the flag. What else runs at 10:00? Maybe a scheduled job?",
@@ -112,7 +112,7 @@
           "next": "cron"
         },
         {
-          "text": "Maybe it likes mornings.",
+          "text": "Maybe it likes mornings. Or maybe the job is just really big and slow.",
           "score": 3,
           "explain_vi": "Job không có sở thích. Hãy nghĩ về múi giờ.",
           "better": "Maybe it's scheduled in UTC? 3 a.m. UTC is 10 a.m. here.",
@@ -127,7 +127,7 @@
       "guide_vi": "Đề xuất giải pháp cụ thể và nhận một phần việc. Giờ Việt Nam = UTC + 7, nên 3 giờ sáng ở đây là 20:00 UTC hôm trước.",
       "choices": [
         {
-          "text": "So the nightly job runs at coffee time 😅 Should we move it to 20:00 UTC? That's 3 a.m. here. I can write the ticket.",
+          "text": "So the nightly job runs at coffee time 😅 Move it to 20:00 UTC, which is 3 a.m. here? I can write the ticket.",
           "score": 25,
           "rep": {
             "team": 1
@@ -136,9 +136,9 @@
           "next": "fix"
         },
         {
-          "text": "Time zones are hard. Can we change it to Vietnam time?",
+          "text": "Time zones are hard. Can we change it to Vietnam time? I'm not sure which hour, but anything at night should be fine.",
           "score": 20,
-          "explain_vi": "Đúng hướng. Có thể nói rõ giờ UTC mới để tránh nhầm lần nữa.",
+          "explain_vi": "Đúng hướng, nhưng chưa nêu giờ cụ thể nên dễ nhầm lần nữa. Hãy nói rõ giờ UTC mới.",
           "next": "fix"
         }
       ]
@@ -159,9 +159,9 @@
           "next": "end"
         },
         {
-          "text": "Everything is fine now, don't worry!",
+          "text": "Everything is fine now, don't worry! Daniel fixed something on the server and the CPU is normal again. Please stop asking him about it, he's very busy.",
           "score": 8,
-          "explain_vi": "Mọi người sẽ hỏi: chuyện gì đã xảy ra? Hãy nói nguyên nhân và cách xử lý.",
+          "explain_vi": "Mọi người sẽ hỏi: \"something\" là gì? Hãy nói rõ nguyên nhân và cách xử lý.",
           "better": "Heads-up: the CPU spike was the nightly report job running on UTC time. Daniel is moving it. No user impact.",
           "next": "end"
         }

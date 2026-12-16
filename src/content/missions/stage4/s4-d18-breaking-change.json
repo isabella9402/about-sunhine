@@ -30,7 +30,7 @@
       "guide_vi": "Nếu có thể là lỗi của bạn, nhận trước rồi kiểm tra. \"Breaking change\" = thay đổi làm hỏng code của người đang dùng API. 💬 \"git blame\" = lệnh xem ai sửa dòng code nào.",
       "choices": [
         {
-          "text": "oh no, that was probably me 😬 I renamed it yesterday to match the style guide. checking now",
+          "text": "oh no, that was probably me 😬 I renamed it yesterday for the style guide. checking now",
           "score": 25,
           "rep": {
             "team": 1
@@ -39,13 +39,13 @@
           "next": "why"
         },
         {
-          "text": "let me check git blame 👀",
+          "text": "let me check git blame 👀 I haven't touched that file for weeks, so it's probably someone else. checking now",
           "score": 20,
-          "explain_vi": "Kiểm tra bằng dữ liệu. Nhưng hãy chuẩn bị tinh thần. 😅",
+          "explain_vi": "Kiểm tra bằng dữ liệu, nhưng đã đoán trước là lỗi của người khác thì dễ bị bất ngờ. 😅",
           "next": "blame"
         },
         {
-          "text": "wasn't me 🙈",
+          "text": "wasn't me 🙈 I only touched the scheduler. maybe the data team changed something? I didn't rename anything, I swear",
           "score": 2,
           "explain_vi": "git blame không nói dối. Và V sẽ kiểm tra. 😅",
           "better": "oh no, that was probably me. I renamed it yesterday to match the style guide. checking now",
@@ -69,7 +69,7 @@
           "next": "why"
         },
         {
-          "text": "maybe git blame is wrong?",
+          "text": "maybe git blame is wrong? someone could have used my laptop, or maybe the commit time zone is off. it was after 6pm",
           "score": 2,
           "explain_vi": "git blame chưa bao giờ sai. Nó chỉ làm ta đau. 😅",
           "better": "yep, that's me, sorry! I renamed it and forgot it's a breaking change",
@@ -84,7 +84,7 @@
       "guide_vi": "\"Backward compatible\" = tương thích ngược: code cũ vẫn chạy. \"Deprecate\" = đánh dấu sắp bỏ, khuyên không dùng nữa. \"Migrate\" = chuyển sang cách mới.",
       "choices": [
         {
-          "text": "let's make it backward compatible: return both schedule_time and scheduledAt for now, deprecate the old one, and give teams time to migrate",
+          "text": "let's make it backward compatible: return both schedule_time and scheduledAt, deprecate the old one, and give teams time to move",
           "score": 25,
           "rep": {
             "team": 1
@@ -93,16 +93,16 @@
           "next": "announce"
         },
         {
-          "text": "I'll revert the rename today so nothing breaks, then plan the change properly with the other teams",
+          "text": "I'll revert the rename today so nothing breaks, then plan the change properly with the other teams, maybe next quarter",
           "score": 22,
           "explain_vi": "An toàn nhất trước mắt: quay lại, rồi lên kế hoạch.",
           "next": "revert"
         },
         {
-          "text": "the other teams can just update their code today",
+          "text": "the other teams can just update their code today. it's a one-line change, they should be able to do it before lunch",
           "score": 3,
           "explain_vi": "Bắt cả công ty sửa code trong ngày vì bạn đổi tên một trường. 😬",
-          "better": "let's make it backward compatible: return both schedule_time and scheduledAt for now, deprecate the old one, and give teams time to migrate",
+          "better": "let's make it backward compatible: return both schedule_time and scheduledAt, deprecate the old one, and give teams time to move",
           "retry": true
         }
       ]
@@ -114,7 +114,7 @@
       "guide_vi": "Đổi tên an toàn: chạy song song cả hai trường, đánh dấu trường cũ là deprecated, cho thời gian chuyển đổi.",
       "choices": [
         {
-          "text": "return both fields for a while, mark schedule_time as deprecated, and give teams time to migrate",
+          "text": "return both fields for a while, mark schedule_time as deprecated, and give teams time to move",
           "score": 25,
           "rep": {
             "team": 1
@@ -123,10 +123,10 @@
           "next": "announce"
         },
         {
-          "text": "just rename it again on Friday night when nobody is watching",
+          "text": "just rename it again on Friday night when nobody is watching. then Kevin can fix his tests on Monday morning",
           "score": 1,
           "explain_vi": "Kevin luôn theo dõi. 🐛",
-          "better": "return both fields for a while, mark schedule_time as deprecated, and give teams time to migrate",
+          "better": "return both fields for a while, mark schedule_time as deprecated, and give teams time to move",
           "retry": true
         }
       ]
@@ -138,7 +138,7 @@
       "guide_vi": "Thông báo thay đổi: nói rõ cái gì thay đổi, cần làm gì, hạn bao giờ, hỏi ai. 💬 \"heads-up\" = báo trước. 💬 \"ping me\" = nhắn mình.",
       "choices": [
         {
-          "text": "📢 heads-up: in the reports API, schedule_time is deprecated. please migrate to scheduledAt. both work until March 1. questions? ping me!",
+          "text": "📢 heads-up: in the reports API, schedule_time is deprecated. please use scheduledAt. both work until March 1. questions? ping me!",
           "score": 25,
           "rep": {
             "team": 1
@@ -147,13 +147,13 @@
           "next": "twist"
         },
         {
-          "text": "FYI: schedule_time is now scheduledAt. the old name goes away on March 1. thanks!",
+          "text": "FYI: schedule_time is now scheduledAt. the old name goes away on March 1. please update your code before that. thanks everyone!",
           "score": 20,
           "explain_vi": "Rõ ràng, có ngày. Có thể thêm người để hỏi.",
           "next": "twist"
         },
         {
-          "text": "renamed a field, good luck 👍",
+          "text": "renamed a field in the API, good luck 👍 more details are somewhere in the pull request, and the code is easy to read",
           "score": 2,
           "explain_vi": "Trường nào? API nào? Hạn bao giờ? Không ai biết phải làm gì. 😅",
           "better": "heads-up: schedule_time is deprecated. please migrate to scheduledAt. both work until March 1. questions? ping me!",
@@ -168,7 +168,7 @@
       "guide_vi": "Pha bất ngờ thật của API: app điện thoại cũ sống rất lâu. \"Grace period\" = thời gian ân hạn. Đặt hạn theo dữ liệu thực tế (tỷ lệ người dùng bản cũ) thay vì theo ngày cố định.",
       "choices": [
         {
-          "text": "good point, I forgot about old app versions. let's keep schedule_time for a longer grace period, until old versions drop below 5% of traffic. I'll track it",
+          "text": "good point, I forgot about old app versions. let's keep schedule_time longer, until old versions drop below 5% of traffic. I'll track it",
           "score": 25,
           "rep": {
             "team": 1
@@ -177,13 +177,13 @@
           "next": "end"
         },
         {
-          "text": "ok, no removal date yet. we keep both fields and decide together when old app versions are rare",
+          "text": "ok, no removal date yet. we keep both fields and decide together when old app versions are rare, maybe after the next two releases",
           "score": 22,
           "explain_vi": "Linh hoạt và tôn trọng team khác. Tốt.",
           "next": "end"
         },
         {
-          "text": "they should force users to update the app",
+          "text": "they should force users to update the app. it's the mobile team's job to keep users on the latest version, not ours",
           "score": 3,
           "explain_vi": "Bắt người dùng cập nhật app để sửa lỗi đổi tên của mình? 😅",
           "better": "let's keep schedule_time for a longer grace period, until old versions drop below 5% of traffic",

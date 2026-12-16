@@ -38,13 +38,13 @@
           "next": "peak"
         },
         {
-          "text": "Interesting. Where does it slow down? Can I see the graphs for CPU, memory and the database?",
+          "text": "Interesting. Where does it slow down? Can I see the graphs for CPU, memory and the database? And the slowest endpoints?",
           "score": 22,
           "explain_vi": "Muốn xem dữ liệu chi tiết để tìm chỗ nghẽn. Tốt.",
           "next": "graphs"
         },
         {
-          "text": "It works most of the time, so it's fine.",
+          "text": "It works most of the time, so it's fine. Only 10% fail at 5,000 users, and nobody uses it with that many people.",
           "score": 8,
           "explain_vi": "\"Hầu hết thời gian\" không phải một tính năng. 10% request lỗi là rất nhiều người dùng.",
           "better": "Thanks, Tomás! How many users do we really expect at peak time? That tells us if 5,000 is a real problem.",
@@ -59,13 +59,13 @@
       "guide_vi": "Nghĩ về người dùng thật bị ảnh hưởng, rồi hỏi về tải thực tế.",
       "choices": [
         {
-          "text": "They see an error and get no report. That's 500 angry managers. Okay, how many users do we expect at peak time?",
+          "text": "They see an error and get no report. That's 500 angry managers. Okay, how many users do we expect at peak?",
           "score": 25,
           "explain_vi": "Hiểu ra hậu quả bằng con số cụ thể và quay lại câu hỏi quan trọng.",
           "next": "peak"
         },
         {
-          "text": "They can refresh the page.",
+          "text": "They can refresh the page. Most people refresh anyway, and the second try usually works, so it's not a big deal.",
           "score": 3,
           "explain_vi": "Bảo 500 quản lý tự tải lại trang lúc 8 giờ sáng thứ Hai? 😬",
           "better": "They see an error and get no report. That's 500 angry managers. How many users do we expect at peak time?",
@@ -80,7 +80,7 @@
       "guide_vi": "\"Peak time\" = giờ cao điểm. \"Scale up\" = nâng cấp tài nguyên. Trước khi mua thêm máy, tìm xem phần nào hỏng trước.",
       "choices": [
         {
-          "text": "Then we're already close to the limit. Before we scale up, let's find out what breaks first. Can I see the graphs?",
+          "text": "Then we're already close. Before we scale up, let's see what breaks first. Can I see the graphs?",
           "score": 25,
           "rep": {
             "team": 1
@@ -89,7 +89,7 @@
           "next": "graphs"
         },
         {
-          "text": "Let's just scale up and buy bigger servers.",
+          "text": "Let's just scale up and buy bigger servers. It's the fastest fix, and Bank can approve the budget quickly.",
           "score": 12,
           "explain_vi": "Có thể giúp, có thể không, và chắc chắn tốn tiền. Xem dữ liệu trước đã.",
           "better": "Before we scale up, let's find out what breaks first. Can I see the graphs?",
@@ -104,7 +104,7 @@
       "guide_vi": "\"Throughput\" = lượng công việc xử lý được mỗi giây. \"Connection pool\" = nhóm kết nối database dùng chung; đầy thì request phải chờ. Giải pháp: tăng nhẹ ngắn hạn, và đưa việc nặng vào hàng đợi (queue) chạy nền.",
       "choices": [
         {
-          "text": "The connection pool is the bottleneck. Short term, increase the pool size a little. Long term, generate reports in a background queue, so we don't need one connection per user.",
+          "text": "The connection pool is the bottleneck. Short term, raise the pool size a bit. Long term, use a background queue instead of one connection per user.",
           "score": 25,
           "rep": {
             "team": 1
@@ -113,13 +113,13 @@
           "next": "queue"
         },
         {
-          "text": "So the connection pool is full. Could we put report generation in a queue and process it with a few workers?",
+          "text": "So the connection pool is full. Could we put report generation in a queue and process it with a few workers? I can try it on staging.",
           "score": 22,
           "explain_vi": "Suy luận đúng, giải pháp hợp lý.",
           "next": "queue"
         },
         {
-          "text": "Let's buy a bigger server anyway.",
+          "text": "Let's buy a bigger server anyway. More CPU can't hurt, and it's the quickest thing we can do before Monday.",
           "score": 3,
           "explain_vi": "Tomás vừa nói CPU chỉ 40%. Máy to hơn vẫn kẹt cùng một chỗ. 😅",
           "better": "The connection pool is the bottleneck. Let's generate reports in a background queue.",
@@ -134,7 +134,7 @@
       "guide_vi": "Giải pháp kỹ thuật phải vẫn đạt tiêu chí của khách. Ý tưởng: bắt đầu tạo báo cáo sớm hơn, chỉ gửi đúng giờ.",
       "choices": [
         {
-          "text": "We can start generating at 7:30, so the reports are ready and sent at 8:00. The queue just spreads the work. The emails still go out on time.",
+          "text": "We can start generating at 7:30, so the reports are ready at 8:00. The queue spreads the work, and the emails still go out on time.",
           "score": 25,
           "rep": {
             "team": 1,
@@ -144,13 +144,13 @@
           "next": "retest"
         },
         {
-          "text": "Let's generate the reports overnight and only send them at 8. Then the queue has hours, not minutes.",
+          "text": "Let's generate the reports overnight and only send them at 8. Then the queue has hours, not minutes. But the data may be a day old.",
           "score": 22,
-          "explain_vi": "Giải pháp sáng tạo, an toàn.",
+          "explain_vi": "Giải pháp sáng tạo và an toàn về thời gian, nhưng báo cáo tạo từ đêm hôm trước có thể là dữ liệu cũ.",
           "next": "retest"
         },
         {
-          "text": "Ten minutes, twenty minutes. Same thing.",
+          "text": "Ten minutes, twenty minutes. Same thing. Mara's managers won't notice a ten-minute delay on a Monday.",
           "score": 3,
           "explain_vi": "Không giống nhau. Hợp đồng ghi mười. 😬",
           "better": "We can start generating at 7:30, so the reports are ready and sent at 8:00.",
@@ -165,7 +165,7 @@
       "guide_vi": "Đặt chỉ số đo cụ thể cho lần kiểm thử sau: throughput, độ trễ nhóm chậm nhất, tỷ lệ lỗi, và mốc thời gian quan trọng với khách.",
       "choices": [
         {
-          "text": "Throughput, latency for the slowest 5%, error rate, and database connections. And when the last report is sent: it must be before 8:10.",
+          "text": "Throughput, latency for the slowest 5%, error rate, and database connections. And the time the last report is sent: before 8:10.",
           "score": 25,
           "rep": {
             "team": 1
@@ -174,13 +174,13 @@
           "next": "end"
         },
         {
-          "text": "The error rate, and how long the slowest reports take.",
+          "text": "The error rate, and how long the slowest reports take. And maybe the average CPU, since the graphs look nicest.",
           "score": 20,
           "explain_vi": "Hai chỉ số quan trọng nhất.",
           "next": "end"
         },
         {
-          "text": "Just tell me if it's fast or not.",
+          "text": "Just tell me if it's fast or not. I don't need all the numbers, a green or red result is enough for me.",
           "score": 4,
           "explain_vi": "\"Nhanh hay không\" không phải là chỉ số. 😄",
           "better": "Throughput, latency for the slowest 5%, error rate, and when the last report is sent.",

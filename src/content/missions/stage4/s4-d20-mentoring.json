@@ -24,7 +24,7 @@
       "guide_vi": "Review code cho người mới: khen điều làm tốt trước (give credit), rồi góp ý mang tính xây dựng (constructive), kèm lý do. 💬 \"rubber-stamp\" = duyệt cho có, không đọc.",
       "choices": [
         {
-          "text": "I'd start with what works: \"Nice job, the export works! 🎉 One idea: could we split doEverything() into smaller functions? It'll be easier to test.\"",
+          "text": "I'd start with what works: \"Nice job, the export works! 🎉 Could we split doEverything() into smaller functions?\"",
           "score": 25,
           "rep": {
             "team": 1
@@ -33,17 +33,17 @@
           "next": "pushback"
         },
         {
-          "text": "\"This function is too long. Please fix it.\"",
+          "text": "\"This function is too long. Please fix it before I review the rest, because I can't read 300 lines.\"",
           "score": 10,
           "explain_vi": "Đúng nhưng lạnh lùng. Với PR đầu tiên, cách nói quan trọng không kém nội dung.",
-          "better": "I'd start with what works: \"Nice job, the export works! 🎉 One idea: could we split doEverything() into smaller functions? It'll be easier to test.\"",
+          "better": "I'd start with what works: \"Nice job, the export works! 🎉 Could we split doEverything() into smaller functions?\"",
           "next": "harsh"
         },
         {
-          "text": "\"LGTM 👍\"",
+          "text": "\"LGTM 👍\" Honestly, it's her first PR, so I won't be strict. The export works, and that's what matters now.",
           "score": 2,
           "explain_vi": "Duyệt cho có một hàm 300 dòng. Đây chính là rubber-stamp. 😬",
-          "better": "I'd start with what works: \"Nice job, the export works! 🎉 One idea: could we split doEverything() into smaller functions? It'll be easier to test.\"",
+          "better": "I'd start with what works: \"Nice job, the export works! 🎉 Could we split doEverything() into smaller functions?\"",
           "retry": true
         }
       ]
@@ -55,7 +55,7 @@
       "guide_vi": "Viết lại: khen trước, gợi ý cụ thể (chia thành hàm nào), đề nghị giúp.",
       "choices": [
         {
-          "text": "\"Great start, it works! One suggestion: could we split this into smaller functions, like loadData() and sendEmail()? Happy to pair on it.\"",
+          "text": "\"Great start, it works! Could we split this into smaller functions, like loadData() and sendEmail()? Happy to pair.\"",
           "score": 25,
           "rep": {
             "team": 1
@@ -64,7 +64,7 @@
           "next": "pushback"
         },
         {
-          "text": "\"Too long. Please fix it. Thanks.\"",
+          "text": "\"Too long. Please fix it. Thanks. Next time keep functions under 50 lines, it's in the style guide.\"",
           "score": 3,
           "explain_vi": "Thêm \"thanks\" không làm câu ấm hơn. 😅",
           "better": "\"Great start, it works! Could we split this into smaller functions? Happy to pair on it.\"",
@@ -79,7 +79,7 @@
       "guide_vi": "Công nhận phần đúng, rồi giải thích lý do của best practice bằng ví dụ thực tế.",
       "choices": [
         {
-          "text": "\"True, it's faster to write! But we read code ten times more than we write it. Small functions are easier to test, and easier to fix at 2 a.m.\"",
+          "text": "\"True, it's faster to write! But we read code ten times more than we write it. Small functions are easier to test and fix at 2 a.m.\"",
           "score": 25,
           "rep": {
             "team": 1
@@ -88,13 +88,13 @@
           "next": "secret"
         },
         {
-          "text": "\"Fair! Let's split one part together and see if it feels easier to test.\"",
+          "text": "\"Fair! Let's split one part together and see if it feels easier to test. If it doesn't, we can talk to the team about it.\"",
           "score": 22,
           "explain_vi": "Cho Hana tự trải nghiệm. Rất mentor.",
           "next": "secret"
         },
         {
-          "text": "\"Because I said so.\"",
+          "text": "\"Because I said so. It's the rule in this team, and I've been here longer than you.\"",
           "score": 2,
           "explain_vi": "Hana sẽ làm theo, nhưng không học được gì. 😐",
           "better": "\"True, it's faster to write! But small functions are easier to test and fix.\"",
@@ -109,7 +109,7 @@
       "guide_vi": "Pha bất ngờ: lỗi bảo mật thật. Key đã push = coi như bị lộ, phải đổi key (rotate) ngay, rồi chuyển sang biến môi trường. Xóa dòng code KHÔNG xóa được lịch sử Git. Nói riêng với Hana, nhẹ nhàng.",
       "choices": [
         {
-          "text": "Privately and calmly. I'll message Hana: \"No stress, it happens to everyone. We need to rotate that key now and move it to an environment variable. Can we do it together?\"",
+          "text": "Privately and calmly. I'll message Hana: \"No stress, it happens to everyone. We need to rotate that key and move it to an environment variable. Can we do it together?\"",
           "score": 25,
           "rep": {
             "team": 1
@@ -118,7 +118,7 @@
           "next": "approve"
         },
         {
-          "text": "First, ask Daniel to rotate the key, because it's already pushed. Then I'll show Hana how to use environment variables, without making it a big deal.",
+          "text": "First, ask Daniel to rotate the key, because it's already pushed. Then I'll show Hana how to use environment variables, without making it a big deal, and I'll tell her it's okay.",
           "score": 22,
           "explain_vi": "Đúng thứ tự ưu tiên: chặn rủi ro trước, dạy sau.",
           "next": "approve"
@@ -139,13 +139,13 @@
       "guide_vi": "Key đã lộ thì phải đổi key mới (rotate) trước tiên.",
       "choices": [
         {
-          "text": "Right, the key is still in the history. We rotate it first, then move it to an environment variable. I'll explain it to Hana gently.",
+          "text": "Right, the key stays in the history. We rotate it first, then use an environment variable. I'll explain it to Hana gently.",
           "score": 25,
           "explain_vi": "Hiểu ra vấn đề và sửa đúng thứ tự.",
           "next": "approve"
         },
         {
-          "text": "Then we just hope nobody looks.",
+          "text": "Then we just hope nobody looks. The repo is private, and only our team can read it, so it's probably fine.",
           "score": 2,
           "explain_vi": "Hy vọng không phải là chiến lược bảo mật. Kể cả J-Hope cũng đồng ý. 😅",
           "better": "We rotate the key first, then move it to an environment variable.",
@@ -160,7 +160,7 @@
       "guide_vi": "Đừng để niềm vui của người mới thắng quy trình. Cảm ơn người review, nhưng yêu cầu review lại kỹ sau khi sửa.",
       "choices": [
         {
-          "text": "Not yet. I'll thank Jungkook, but ask him to review again after the split. A 40-second LGTM on 300 lines is a rubber stamp.",
+          "text": "Not yet. I'll thank Jungkook, but ask him to look again after the split. 40 seconds for 300 lines is a rubber stamp.",
           "score": 25,
           "rep": {
             "team": 1
@@ -169,13 +169,13 @@
           "next": "end"
         },
         {
-          "text": "Let's wait for the split and the key fix, then both of us review it properly.",
+          "text": "Let's wait for the split and the key fix, then both of us review it properly. I'll tell Hana today so she isn't surprised.",
           "score": 22,
           "explain_vi": "Đúng quy trình, an toàn.",
           "next": "end"
         },
         {
-          "text": "Two approvals? Ship it! 🚀",
+          "text": "Two approvals? Ship it! 🚀 Jungkook is a senior, so his review counts, and Hana is waiting to see her code live.",
           "score": 3,
           "explain_vi": "Một approval là 40 giây đọc lướt, và key vẫn nằm trong code. 😱",
           "better": "Not yet. Let's wait for the split and the key fix, then review it properly.",

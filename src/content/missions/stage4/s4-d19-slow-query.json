@@ -35,13 +35,13 @@
           "next": "plan"
         },
         {
-          "text": "Probably the database, but let me check. Can we turn on query logging on staging?",
+          "text": "Probably the database, but let me check. Can we turn on query logging on staging? I think it's the join in the reports list.",
           "score": 22,
           "explain_vi": "Có giả thuyết và cách kiểm chứng. Tốt.",
           "next": "logging"
         },
         {
-          "text": "Maybe it's the internet?",
+          "text": "Maybe it's the internet? Mara's office Wi-Fi is always slow, so the problem could be on their side.",
           "score": 8,
           "explain_vi": "Đoán mò khi chưa đo gì. Jungkook sẽ phản đối.",
           "better": "Let's not guess. I'll look at the query plan first and measure each part of the request.",
@@ -56,13 +56,13 @@
       "guide_vi": "Đề xuất cách đo: xem query plan, bật log truy vấn, đo từng phần của request.",
       "choices": [
         {
-          "text": "Fair. Let's look at the query plan and measure each part of the request.",
+          "text": "Fair. Let's look at the query plan and measure each part.",
           "score": 25,
           "explain_vi": "Chuyển sang đo đạc ngay.",
           "next": "plan"
         },
         {
-          "text": "Let's buy faster internet.",
+          "text": "Let's buy faster internet. The office connection is shared by 40 people, so a second line should help.",
           "score": 2,
           "explain_vi": "Vẫn đang đoán. Và tốn tiền. 😅",
           "better": "Let's look at the query plan and measure each part of the request.",
@@ -77,7 +77,7 @@
       "guide_vi": "\"Query plan\" = kế hoạch database dùng để chạy câu truy vấn. \"Seq Scan\" = đọc tuần tự từng dòng, rất chậm với bảng lớn. \"Database index\" = chỉ mục giúp tìm nhanh, như mục lục của sách.",
       "choices": [
         {
-          "text": "There's no index on the columns we filter by, so the database reads every row. An index on company_id and created_at should fix it.",
+          "text": "There's no index on the columns we filter by, so the database reads every row. An index on company_id and created_at should help.",
           "score": 25,
           "rep": {
             "team": 1
@@ -86,7 +86,7 @@
           "next": "lock"
         },
         {
-          "text": "The database is just slow?",
+          "text": "The database is just slow? Maybe it needs more memory, or we should move to a bigger instance, that usually helps.",
           "score": 10,
           "explain_vi": "Database không chậm, nó đang làm đúng điều ta bảo: đọc hai triệu dòng. Thiếu chỉ mục.",
           "better": "There's no index on the columns we filter by, so the database reads every row.",
@@ -101,7 +101,7 @@
       "guide_vi": "\"Query plan\" = kế hoạch database dùng để chạy câu truy vấn. \"Seq Scan\" = đọc tuần tự từng dòng, rất chậm với bảng lớn. \"Database index\" = chỉ mục giúp tìm nhanh, như mục lục của sách.",
       "choices": [
         {
-          "text": "There's no index on the columns we filter by, so the database reads every row. An index on company_id and created_at should fix it.",
+          "text": "There's no index on company_id and created_at, so the database reads every row. An index on both should fix it.",
           "score": 25,
           "rep": {
             "team": 1
@@ -110,7 +110,7 @@
           "next": "lock"
         },
         {
-          "text": "The database is just slow?",
+          "text": "The database is just slow? Maybe the cloud provider has a problem today, or we have too many connections open.",
           "score": 10,
           "explain_vi": "Database không chậm, nó đang làm đúng điều ta bảo: đọc hai triệu dòng. Thiếu chỉ mục.",
           "better": "There's no index on the columns we filter by, so the database reads every row.",
@@ -125,7 +125,7 @@
       "guide_vi": "Thay đổi database trên production phải cẩn thận: tạo chỉ mục kiểu không khóa bảng (concurrently), thử trên staging, chạy vào giờ thấp điểm (off-peak).",
       "choices": [
         {
-          "text": "Good point. Let's create it concurrently, so the table isn't locked, and test it on staging first. Then production tonight, off-peak.",
+          "text": "Good point. Let's create it concurrently, so the table isn't locked, and test on staging first. Then production tonight, off-peak.",
           "score": 25,
           "rep": {
             "team": 1
@@ -134,13 +134,13 @@
           "next": "twist"
         },
         {
-          "text": "Let's try it on staging first and see how long it takes.",
+          "text": "Let's try it on staging first and see how long it takes. If it's quick, we ask Daniel which night is best for production.",
           "score": 22,
           "explain_vi": "Thận trọng, đúng quy trình.",
           "next": "twist"
         },
         {
-          "text": "Just add it now. It'll be fast.",
+          "text": "Just add it now. It'll be fast. Two million rows is nothing for a modern database, and we have a backup anyway.",
           "score": 3,
           "explain_vi": "\"Sẽ nhanh thôi\" là câu cuối trước nhiều sự cố. 😬",
           "better": "Let's create it concurrently, so the table isn't locked, and test it on staging first.",
@@ -155,7 +155,7 @@
       "guide_vi": "Pha bất ngờ: còn một nút thắt thứ hai. 💬 \"N+1 query\" = chạy 1 truy vấn lấy danh sách rồi thêm 1 truy vấn cho mỗi dòng. Cách sửa: lấy dữ liệu liên quan trong một truy vấn (join).",
       "choices": [
         {
-          "text": "That's an N+1 query! We load the list, then one query per report for the owner's name. Let's load the owners in one query with a join.",
+          "text": "That's an N+1 query! One query per report for the owner's name. Let's load all the owners in one query with a join.",
           "score": 25,
           "rep": {
             "team": 1
@@ -164,13 +164,13 @@
           "next": "test"
         },
         {
-          "text": "401 queries... one per row? Looks like an N+1 problem. Can we fetch everything in one or two queries?",
+          "text": "401 queries... one per row? Looks like an N+1 problem. Can we fetch everything in one or two queries? I'll check the ORM settings.",
           "score": 22,
           "explain_vi": "Suy luận đúng từ con số 401.",
           "next": "test"
         },
         {
-          "text": "Three seconds is fine. Ship it.",
+          "text": "Three seconds is fine. Ship it. Users can wait three seconds, and we can tune it after the demo, I promise.",
           "score": 3,
           "explain_vi": "Ba giây vẫn là chậm, và nguyên nhân đang nằm ngay trong log. 😅",
           "better": "That's an N+1 query! Let's load the owners in one query with a join.",
@@ -185,7 +185,7 @@
       "guide_vi": "\"Latency\" = độ trễ, thời gian phản hồi. Đo trước và sau, cả trung vị lẫn nhóm chậm nhất, và theo dõi vào giờ cao điểm.",
       "choices": [
         {
-          "text": "Let's measure latency before and after: the median and the slowest 5% of page loads. And we watch the dashboards on Monday at 8 a.m., our peak time.",
+          "text": "Let's compare latency before and after: median and slowest 5% of page loads. And we watch Monday at 8 a.m., our peak.",
           "score": 25,
           "rep": {
             "team": 1,
@@ -195,13 +195,13 @@
           "next": "end"
         },
         {
-          "text": "We compare the page load time on the dashboard before and after the release.",
+          "text": "We compare the page load time on the dashboard before and after the release. And we ask two or three users how it feels.",
           "score": 20,
           "explain_vi": "Có đo đạc, có so sánh. Ổn.",
           "next": "end"
         },
         {
-          "text": "If nobody complains, it worked.",
+          "text": "If nobody complains, it worked. Complaints come fast on Monday, so silence is a good sign.",
           "score": 3,
           "explain_vi": "Người dùng thường không phàn nàn. Họ chỉ... rời đi. 😢",
           "better": "Let's measure latency before and after: the median and the slowest 5% of page loads.",

@@ -29,7 +29,7 @@
       "guide_vi": "RAID log = bảng theo dõi Risks (rủi ro), Assumptions (giả định), Issues (vấn đề đang xảy ra), Dependencies (phụ thuộc). Mỗi rủi ro cần likelihood (khả năng xảy ra), impact (tác động) và risk owner (người phụ trách). Người, đặc biệt là khách hàng, không phải là \"rủi ro\".",
       "choices": [
         {
-          "text": "agreed 😄 let's rebuild it properly: each risk with likelihood, impact and an owner. top three I see: the 2009 POS, the pen test slot, and referral fraud. what am I missing?",
+          "text": "agreed 😄 let's rebuild it properly: each risk with likelihood, impact and an owner. top three I see: the 2009 POS, the pen test slot, referral fraud. what am I missing?",
           "score": 25,
           "rep": {
             "team": 1
@@ -38,20 +38,20 @@
           "next": "missing"
         },
         {
-          "text": "ha, fair. could we do 20 minutes now? you list the infra risks, I'll add scope and people risks, then we score them together",
+          "text": "ha, fair. could we do 20 minutes now? you list the infra risks, I'll add scope and people risks, then we score them together before tomorrow",
           "score": 22,
           "explain_vi": "Chia việc rõ ràng, làm cùng nhau, có giới hạn thời gian.",
           "next": "missing"
         },
         {
-          "text": "Mara isn't a risk, she's the client",
+          "text": "Mara isn't a risk, she's the client. let's just delete both lines and add a few generic ones like 'delay' and 'budget', that should be enough for tomorrow",
           "score": 8,
           "explain_vi": "Đúng, nhưng đó mới là sửa một dòng. Log vẫn gần như trống và mai đã họp ban chỉ đạo.",
           "better": "let's rebuild it properly: each risk with likelihood, impact and an owner. what am I missing?",
           "next": "missing"
         },
         {
-          "text": "2 risks is great. fewer risks = less work 👍",
+          "text": "2 risks is great. fewer risks = less work 👍 let's keep the log short for the steering committee, they don't like long lists, and we can add detail if they ask",
           "score": 2,
           "explain_vi": "Rủi ro không biến mất khi bạn không ghi nó ra. Nó chỉ xuất hiện bất ngờ hơn. 🙈",
           "better": "let's rebuild it properly: each risk with likelihood, impact and an owner",
@@ -66,19 +66,19 @@
       "guide_vi": "Risk owner = người chịu trách nhiệm theo dõi và xử lý một rủi ro cụ thể. Rủi ro không có chủ = rủi ro sẽ xảy ra. 💬 \"orphan\" = (việc/rủi ro) mồ côi, không ai nhận.",
       "choices": [
         {
-          "text": "good catches, both. could you be the risk owner for the certificate? renew it this week and we close it. and let's ask the POS vendor about weekends today",
+          "text": "good catches, both. could you own the certificate risk? renew it this week and we close it. and let's ask the POS vendor about weekends today",
           "score": 25,
           "explain_vi": "Gán chủ cho rủi ro, có hạn chót, và kiểm chứng giả định ngay thay vì để nằm đó.",
           "next": "score"
         },
         {
-          "text": "classic. who has access to renew it? whoever that is should own it, with a due date before launch week",
+          "text": "classic. who has access to renew it? whoever that is should own it, with a due date before launch week, and we log it in the register today",
           "score": 22,
           "explain_vi": "Logic đúng: người có quyền làm thì nhận trách nhiệm, kèm hạn chót.",
           "next": "score"
         },
         {
-          "text": "certificates renew themselves, right?",
+          "text": "certificates renew themselves, right? I think it's automatic on most platforms, so we can probably leave it off the list for now",
           "score": 8,
           "explain_vi": "Chứng chỉ tự gia hạn... cho tới khi không. Đây là nguyên nhân của rất nhiều sự cố thật.",
           "better": "could you be the risk owner for the certificate? renew it this week and we close it",
@@ -93,7 +93,7 @@
       "guide_vi": "Đánh giá rủi ro bằng bằng chứng, không bằng cảm giác. Early warning sign = dấu hiệu cảnh báo sớm: chỉ số cho thấy rủi ro sắp xảy ra.",
       "choices": [
         {
-          "text": "I'd say high likelihood and high impact: it's old, undocumented and on the critical path. early warning sign: POS errors above 2% in testing. mitigation: integrate in week one",
+          "text": "high likelihood, high impact: it's old, undocumented and on the critical path. early warning sign: POS errors above 2% in testing. mitigation: integrate in week one",
           "score": 25,
           "rep": {
             "team": 1
@@ -102,16 +102,16 @@
           "next": "twist"
         },
         {
-          "text": "let's score it with evidence: how often has the POS API failed in Mara's logs this month? that tells us more than a feeling",
+          "text": "let's score it with evidence: how often has the POS API failed in Mara's logs this month? that tells us more than a feeling, and Jungkook can pull it today",
           "score": 22,
           "explain_vi": "Đòi dữ liệu thay vì cảm tính. Rất đúng.",
           "next": "twist"
         },
         {
-          "text": "medium sounds fine",
+          "text": "medium sounds fine. Jungkook knows the system best, and if he says medium, I'd trust him. let's not overthink the scoring, we have a lot to cover",
           "score": 8,
           "explain_vi": "Hệ thống từ 2009, tài liệu scan xoay ngang, nằm trên đường găng... mà \"trung bình\"?",
-          "better": "I'd say high likelihood and high impact: it's old, undocumented and on the critical path",
+          "better": "high likelihood and high impact: it's old, undocumented and on the critical path",
           "next": "twist"
         }
       ]
@@ -123,7 +123,7 @@
       "guide_vi": "Twist thật: giả định sai biến thành phụ thuộc nguy hiểm, ngay trước cuộc họp ban chỉ đạo. Ghi vào log, tìm phương án (dời giờ bảo trì hoặc dời giờ ra mắt), và báo lên trên sớm.",
       "choices": [
         {
-          "text": "good thing we asked today, not on launch day. let's log it as a dependency, ask the vendor for the exact hours, and I'll put it on tomorrow's steering agenda with two options",
+          "text": "good thing we asked today, not on launch day. let's log it as a dependency, get the exact hours, and put it on tomorrow's steering agenda with two options",
           "score": 25,
           "rep": {
             "boss": 1
@@ -132,13 +132,13 @@
           "next": "appetite"
         },
         {
-          "text": "could we ask them to move maintenance by one weekend? if they can't, we launch on Monday instead. either way it goes to Bank tomorrow",
+          "text": "could we ask them to move maintenance by one weekend? if they can't, we launch on Monday instead. either way it goes to Bank tomorrow, with the cost of each",
           "score": 22,
           "explain_vi": "Đề xuất hai hướng cụ thể và nêu rõ ai cần biết.",
           "next": "vendor"
         },
         {
-          "text": "let's not mention it tomorrow, it might get fixed",
+          "text": "let's not mention it tomorrow, it might get fixed. no point worrying the steering committee before we know what the vendor will actually do",
           "score": 8,
           "explain_vi": "Giấu rủi ro khỏi ban chỉ đạo là cách nhanh nhất để mất lòng tin. Ngày mai Bank sẽ hỏi.",
           "better": "let's log it as a dependency and put it on tomorrow's steering agenda with two options",
@@ -158,7 +158,7 @@
           "next": "appetite"
         },
         {
-          "text": "ok, let's wait and see",
+          "text": "ok, let's wait and see. maybe the vendor will move the date on their own, and we don't want to push them while the contract is being renewed",
           "score": 10,
           "explain_vi": "\"Chờ xem\" với một phụ thuộc rơi đúng ngày ra mắt là quá mạo hiểm.",
           "better": "let's ask Mara to make that call this week, and plan a Monday launch as our backup",
@@ -173,7 +173,7 @@
       "guide_vi": "Risk appetite = khẩu vị rủi ro, mức rủi ro tổ chức sẵn sàng chấp nhận. Trả lời sếp ngắn gọn: mức chấp nhận, điều kiện, người phụ trách.",
       "choices": [
         {
-          "text": "tell him our risk appetite for launch is low: referral only switches on with fraud checks and legal approval. the POS weekend goes to tomorrow's steering committee with options",
+          "text": "tell him our risk appetite for launch is low: referral only switches on with fraud checks and legal approval. the POS weekend goes to tomorrow's steering with options",
           "score": 25,
           "rep": {
             "boss": 1
@@ -182,13 +182,13 @@
           "next": "end"
         },
         {
-          "text": "could I answer him directly? two lines from me beats a translation. Copter translates very literally",
+          "text": "could I answer him directly? two lines from me beats a translation. Copter translates very literally, and I'd rather he hear the numbers from me",
           "score": 22,
           "explain_vi": "Trao đổi trực tiếp với sếp về rủi ro thay vì qua trung gian. Hợp lý.",
           "next": "end"
         },
         {
-          "text": "tell him no risk at all",
+          "text": "tell him no risk at all. we have a plan for everything, the team is strong, and the client is happy, so he can relax about the launch this weekend. I'd even bet a cookie on it",
           "score": 8,
           "explain_vi": "Không có dự án nào \"không rủi ro\". Bank biết điều đó, và giờ Bank nghi ngờ bạn.",
           "better": "tell him our risk appetite for launch is low: referral only switches on with fraud checks and legal approval",

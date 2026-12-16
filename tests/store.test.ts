@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import fc from 'fast-check';
+import { levelFromXp, migrateXp } from '../src/systems/progression';
 import { useGame, SRS_INTERVALS } from '../src/store/gameStore';
 import { DAYS, MISSIONS, STAGES, VOCAB } from '../src/content';
-import { levelFromXp } from '../src/systems/progression';
 
 vi.useFakeTimers(); // toast dùng setTimeout
 
@@ -146,7 +146,9 @@ describe('save file & player profile', () => {
     const s = useGame.getState();
     expect(s.profile).toBeNull();
     expect(s.day).toBe(3);
-    expect(s.xp).toBe(200);
+    // save cũ dùng đường XP cũ: 200 XP = Intern II (80/160) → đổi sang đường mới, giữ nguyên level & tỉ lệ
+    expect(s.xp).toBe(migrateXp(200, 1));
+    expect(levelFromXp(s.xp, 1).label).toBe('Intern II');
     localStorage.clear();
   });
 });

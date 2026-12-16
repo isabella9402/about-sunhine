@@ -25,7 +25,7 @@
       "guide_vi": "Least privilege = nguyên tắc đặc quyền tối thiểu. Khi xin quyền, nói rõ việc cần làm, ở môi trường nào (staging hay production), và trong bao lâu.",
       "choices": [
         {
-          "text": "Hi Suga,\nFair. I need to view cloud costs for Bank's estimate, and create and delete worker servers on staging for a load test. No production access needed. Sorry about 7 a.m.\nThanks",
+          "text": "Hi Suga,\nFair. I need to see cloud costs for Bank's estimate, and manage worker servers on staging for a load test. No production. Sorry about 7 a.m.\nThanks",
           "score": 25,
           "rep": {
             "team": 1
@@ -34,14 +34,14 @@
           "next": "grant"
         },
         {
-          "text": "Hi Suga,\nJust in case. Seniors sometimes need to fix things fast.\nThanks",
+          "text": "Hi Suga,\nJust in case. Seniors sometimes need to fix things fast, and last month I waited two days for one small permission. It's easier if I just have everything. I'm careful, I promise.\nThanks",
           "score": 8,
           "explain_vi": "\"Phòng khi cần\" chính là lý do mà nguyên tắc least privilege muốn tránh.",
           "better": "Hi Suga,\nI need to view cloud costs and manage worker servers on staging for a load test. No production access needed.\nThanks",
           "next": "justincase"
         },
         {
-          "text": "Hi Suga,\nCan you just share your admin password? It's faster.\nThanks",
+          "text": "Hi Suga,\nCan you just share your admin password with me? It's faster than a ticket, and I'll change it back afterwards. Nobody will know.\nThanks",
           "score": 1,
           "explain_vi": "Chia sẻ mật khẩu admin! Suga tỉnh ngủ hẳn. Lần đầu tiên trong năm. 😱",
           "retry": true
@@ -54,13 +54,13 @@
       "npcLine_vi": "Chào bạn,\n\"Phòng khi cần\" chính là cách một thực tập sinh đã xóa production năm 2021. Không phải Hana. Một thực tập sinh khác. Chúng ta không nhắc đến năm 2021. Giờ trên bàn cũ của cậu ấy có một chậu cây.\nBạn thực sự cần gì?\nSuga",
       "choices": [
         {
-          "text": "Hi Suga,\nUnderstood. Cost viewer for the estimate, and permission to manage worker servers on staging. Nothing in production.\nThanks",
+          "text": "Hi Suga,\nUnderstood. A cost viewer for the estimate, and server management on staging. Nothing in production.\nThanks",
           "score": 25,
           "explain_vi": "Sửa ngay thành yêu cầu cụ thể và tối thiểu.",
           "next": "grant"
         },
         {
-          "text": "Hi Suga,\nOkay, maybe just admin on staging then.\nThanks",
+          "text": "Hi Suga,\nOkay, maybe just admin on staging then. It's not production, so it can't do much damage, and I won't touch anything I don't need.\nThanks",
           "score": 12,
           "explain_vi": "Tốt hơn, nhưng \"admin\" vẫn rộng quá. Nói rõ việc bạn cần làm.",
           "better": "Hi Suga,\nCost viewer, and permission to manage worker servers on staging. Nothing in production.\nThanks",
@@ -75,7 +75,7 @@
       "guide_vi": "Audit log = nhật ký kiểm toán, ghi lại ai làm gì, lúc nào. Kết thúc yêu cầu IT: cảm ơn, xác nhận đã nhận quyền, và hứa trả lại quyền khi xong.",
       "choices": [
         {
-          "text": "Hi Suga,\nThat's perfect, thank you. I'll tell you on Friday when the load test is done, so you can remove the access. My servers will be called 'load-test-01'. Very boring.\nThanks",
+          "text": "Hi Suga,\nThank you. I'll tell you on Friday when the load test is done, so you can remove the access. My servers will be 'load-test-01'. Very boring.\nThanks",
           "score": 25,
           "rep": {
             "team": 1
@@ -84,7 +84,7 @@
           "next": "end"
         },
         {
-          "text": "Hi Suga,\nThanks. Can I keep it after Friday too?\nThanks",
+          "text": "Hi Suga,\nThanks, that's great. The load test might take longer than Friday, and I may need cost access for the next estimate too. Can I keep it after Friday?\nThanks",
           "score": 10,
           "explain_vi": "Vừa được cấp đã xin giữ lâu dài. Suga mở một mắt ra nhìn.",
           "better": "Hi Suga,\nPerfect, thank you. I'll tell you on Friday when the load test is done, so you can remove the access.\nThanks",

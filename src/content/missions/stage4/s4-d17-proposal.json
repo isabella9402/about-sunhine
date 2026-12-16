@@ -31,7 +31,7 @@
       "guide_vi": "\"Proposal\" = đề xuất. Một đề xuất kỹ thuật tốt: giải pháp cụ thể + con số ước tính. \"Cache\" = lưu lại để dùng lại, khỏi tải lại. \"Run in parallel\" = chạy song song.",
       "choices": [
         {
-          "text": "Hi Daniel,\nHere's my proposal: cache the dependencies between runs, and run the three test suites in parallel. My estimate: from 40 minutes down to about 15.\nThanks",
+          "text": "Hi Daniel,\nMy proposal: cache dependencies between runs, and run the three test suites in parallel. Estimate: 40 minutes down to about 15.\nThanks",
           "score": 25,
           "rep": {
             "team": 1
@@ -40,17 +40,17 @@
           "next": "numbers"
         },
         {
-          "text": "Hi Daniel,\nWe could buy faster servers. That should help a lot.\nThanks",
+          "text": "Hi Daniel,\nWe could buy faster servers. That should help a lot, and the cloud provider has a new machine type with twice the CPU.\nThanks",
           "score": 10,
           "explain_vi": "Giải pháp tốn tiền nhất. Hãy thử tối ưu với máy móc hiện có trước.",
-          "better": "Hi Daniel,\nHere's my proposal: cache the dependencies between runs, and run the three test suites in parallel. My estimate: from 40 minutes down to about 15.\nThanks",
+          "better": "Hi Daniel,\nMy proposal: cache dependencies between runs, and run the three test suites in parallel. Estimate: 40 minutes down to about 15.\nThanks",
           "next": "money"
         },
         {
-          "text": "Hi Daniel,\nMaybe we just run fewer tests?\nThanks",
+          "text": "Hi Daniel,\nMaybe we just run fewer tests? Most of them never fail anyway, so we could skip the slow ones on small branches.\nThanks",
           "score": 3,
           "explain_vi": "Pipeline nhanh hơn vì kiểm tra ít hơn = bug nhanh hơn tới tay khách. 😬",
-          "better": "Hi Daniel,\nHere's my proposal: cache the dependencies between runs, and run the three test suites in parallel. My estimate: from 40 minutes down to about 15.\nThanks",
+          "better": "Hi Daniel,\nMy proposal: cache dependencies between runs, and run the three test suites in parallel. Estimate: 40 minutes down to about 15.\nThanks",
           "retry": true
         }
       ]
@@ -62,16 +62,16 @@
       "guide_vi": "Đề xuất cách tối ưu không tốn thêm tiền: cache và chạy song song.",
       "choices": [
         {
-          "text": "Hi Daniel,\nHere's my proposal: cache the dependencies between runs, and run the three test suites in parallel. My estimate: from 40 minutes down to about 15.\nThanks",
+          "text": "Hi Daniel,\nHere's my proposal: cache dependencies between runs, and run the three test suites in parallel. My estimate: about 15 minutes.\nThanks",
           "score": 25,
           "explain_vi": "Chuyển hướng nhanh sang giải pháp không tốn tiền, có con số.",
           "next": "numbers"
         },
         {
-          "text": "Hi Daniel,\nWe could ask Bank nicely.\nThanks",
+          "text": "Hi Daniel,\nWe could ask Bank nicely. He approved the coffee machine in one day, so a bigger budget for servers may work too.\nThanks",
           "score": 2,
           "explain_vi": "Daniel đã từng thử. Không thành công. 😅",
-          "better": "Hi Daniel,\nHere's my proposal: cache the dependencies between runs, and run the three test suites in parallel. My estimate: from 40 minutes down to about 15.\nThanks",
+          "better": "Hi Daniel,\nHere's my proposal: cache dependencies between runs, and run the three test suites in parallel. My estimate: about 15 minutes.\nThanks",
           "retry": true
         }
       ]
@@ -83,7 +83,7 @@
       "guide_vi": "Giải thích con số từ dữ liệu đo được (log của pipeline), không phải cảm giác.",
       "choices": [
         {
-          "text": "Hi Daniel,\nFrom the last ten runs: installing dependencies takes 12 minutes, and the three test suites run one after another, 9 minutes each. With a cache, installs take about 2 minutes. In parallel, tests take 9, not 27. So roughly 15.\nThanks",
+          "text": "Hi Daniel,\nFrom the last ten runs: installing dependencies takes 12 minutes, and the three test suites run one after another, 9 minutes each. With a cache, installs take about 2. In parallel, tests take 9, not 27. So roughly 15.\nThanks",
           "score": 25,
           "rep": {
             "boss": 1
@@ -92,13 +92,13 @@
           "next": "twist"
         },
         {
-          "text": "Hi Daniel,\nI checked the last ten runs: 12 minutes for dependencies and 27 for tests. Caching and parallel tests should save about 25 minutes.\nThanks",
+          "text": "Hi Daniel,\nI checked the last ten runs: 12 minutes for dependencies and 27 for tests. Caching and parallel tests should save about 25 minutes. I also looked at last month, and the numbers are very similar, so it's a safe estimate.\nThanks",
           "score": 22,
           "explain_vi": "Có số liệu thật. Ngắn gọn.",
           "next": "twist"
         },
         {
-          "text": "Hi Daniel,\nIt's more of a feeling, but I'm quite sure.\nThanks",
+          "text": "Hi Daniel,\nIt's more of a feeling, but I'm quite sure. I have done this kind of optimisation on three other projects, and it always works about like this.\nThanks",
           "score": 8,
           "explain_vi": "Đúng loại \"phỏng đoán đội lốt con số\" mà Bank ghét.",
           "better": "Hi Daniel,\nI checked the last ten runs: 12 minutes for dependencies and 27 for tests. That's where 15 comes from.\nThanks",
@@ -113,7 +113,7 @@
       "guide_vi": "Đồng nghiệp đã từng thử và thất bại: đừng phủ nhận, hãy cho thấy bạn học từ lần trước. \"Lockfile\" = file ghi chính xác phiên bản thư viện; dùng nó làm khóa cache thì khi thư viện đổi, cache tự làm mới.",
       "choices": [
         {
-          "text": "Hi Daniel,\nGood point from Jungkook. The cache key will be the hash of the lockfile, so any dependency change creates a fresh cache. We can also clear it manually with one click.\nThanks",
+          "text": "Hi Daniel,\nGood point from Jungkook. The cache key will be the hash of the lockfile, so any dependency change creates a fresh cache. We can also clear it with one click.\nThanks",
           "score": 25,
           "rep": {
             "team": 1
@@ -122,13 +122,13 @@
           "next": "cons"
         },
         {
-          "text": "Hi Daniel,\nThanks for the history! I'll only reuse the cache when the lockfile hasn't changed, and rebuild it every night.\nBest regards",
+          "text": "Hi Daniel,\nThanks for the history! I'll only reuse the cache when the lockfile hasn't changed, and I'll rebuild it every night, so it can never be older than one day.\nBest regards",
           "score": 22,
           "explain_vi": "Giải pháp đúng, giọng thân thiện.",
           "next": "cons"
         },
         {
-          "text": "Hi Daniel,\nThat was last year. Caches are better now.\nThanks",
+          "text": "Hi Daniel,\nThat was last year. Caches are better now, and Jungkook is a bit too careful about old problems. I'm sure it will work this time.\nThanks",
           "score": 3,
           "explain_vi": "Không giải thích gì cả. Daniel sẽ lại \"bị bụi vào mắt\". 😢",
           "better": "Hi Daniel,\nThe cache key will be the hash of the lockfile, so any dependency change creates a fresh cache.\nThanks",
@@ -143,7 +143,7 @@
       "guide_vi": "\"Pros and cons\" = ưu và nhược điểm. Nói thật về nhược điểm làm đề xuất đáng tin hơn. 💬 \"What's the catch?\" = có điều gì không ổn được giấu đi không?",
       "choices": [
         {
-          "text": "Hi Daniel,\nPros: about 25 minutes saved per run, and no new servers. Cons: parallel tests use more memory, and two tests share a database, so I must separate them first. That's half a day of work.\nThanks",
+          "text": "Hi Daniel,\nPros: about 25 minutes saved per run, and no new servers. Cons: parallel tests use more memory, and two tests share a database, so I must separate them first: half a day.\nThanks",
           "score": 25,
           "rep": {
             "boss": 1
@@ -152,7 +152,7 @@
           "next": "rollout"
         },
         {
-          "text": "Hi Daniel,\nPros: much faster. Cons: some extra work to set it up.\nThanks",
+          "text": "Hi Daniel,\nPros: much faster, no new servers, and the developers will be happier. Cons: some extra work to set it up, and maybe a few small problems at the beginning.\nThanks",
           "score": 12,
           "explain_vi": "Hơi chung chung. Nhược điểm cụ thể là gì, mất bao lâu?",
           "better": "Hi Daniel,\nPros: about 25 minutes saved per run. Cons: two tests share a database, so I must separate them first.\nThanks",
@@ -167,7 +167,7 @@
       "guide_vi": "\"Rollout\" = triển khai dần. An toàn nhất: chạy song song cái cũ và cái mới, so sánh, rồi mới chuyển; luôn có đường quay lại.",
       "choices": [
         {
-          "text": "Hi Daniel,\nLet's run both pipelines side by side for a week and compare the results. If they match, we switch. If anything breaks, we go back to the old one in one click.\nThanks",
+          "text": "Hi Daniel,\nLet's run both pipelines side by side for a week and compare. If the results match, we switch. If anything breaks, we go back with one click.\nThanks",
           "score": 25,
           "rep": {
             "team": 1
@@ -176,13 +176,13 @@
           "next": "end"
         },
         {
-          "text": "Hi Daniel,\nLet's try it on my branch first, then for the whole team next week.\nThanks",
+          "text": "Hi Daniel,\nLet's try it on my branch first, then for the whole team next week. If it works on my branch, it will work for everybody, I think.\nThanks",
           "score": 20,
           "explain_vi": "Triển khai từng bước, hợp lý.",
           "next": "end"
         },
         {
-          "text": "Hi Daniel,\nLet's switch everyone on Friday evening.\nThanks",
+          "text": "Hi Daniel,\nLet's switch everyone on Friday evening. Nobody is in the office, so nobody will notice if something breaks.\nThanks",
           "score": 2,
           "explain_vi": "Thay đổi lớn vào tối thứ Sáu. Daniel vừa đổi trạng thái thành \"đang tìm việc mới\". 😱",
           "better": "Hi Daniel,\nLet's run both pipelines side by side for a week, compare the results, then switch.\nThanks",

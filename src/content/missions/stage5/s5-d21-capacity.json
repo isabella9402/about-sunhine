@@ -30,7 +30,7 @@
       "guide_vi": "Back-of-the-envelope = tính nhẩm nhanh (như viết sau phong bì). Headroom = phần dư công suất để phòng khi tải tăng đột ngột, thường 20–30%. Trình bày phép tính để người đọc kiểm tra được.",
       "choices": [
         {
-          "text": "Hi Daniel,\nQuick maths: 5,000 / 600 is about 9 workers. With 30% headroom for spikes, I'd say 12 workers, so roughly $1,080 a month.\nI'll put the formula in the doc so anyone can check it.\nThanks",
+          "text": "Hi Daniel,\nQuick maths: 5,000 / 600 is about 9 workers. With 30% headroom, I'd say 12, so roughly $1,080 a month. I'll put the formula in the doc so anyone can check it.\nThanks",
           "score": 25,
           "rep": {
             "team": 1
@@ -39,20 +39,20 @@
           "next": "charts"
         },
         {
-          "text": "Hi Daniel,\nBefore I calculate: is 5,000 an hour today's peak, or the peak after the 40-branch rollout? The answer changes everything.\nThanks",
+          "text": "Hi Daniel,\nBefore I calculate: is 5,000 an hour today's peak, or the peak after the 40-branch rollout? The answer changes everything, and I'd rather not guess.\nThanks",
           "score": 22,
           "explain_vi": "Hỏi rõ dữ liệu đầu vào trước khi tính. Con số sai thì phép tính đúng cũng vô ích.",
           "next": "clarify"
         },
         {
-          "text": "Hi Daniel,\nLet's take 50 workers, just to be safe.\nThanks",
+          "text": "Hi Daniel,\nLet's take 50 workers, just to be safe. Better too many than a crash on Monday morning, and servers are cheap anyway.\nThanks",
           "score": 8,
           "explain_vi": "50 worker là 4.500 đô một tháng. Đó không phải \"an toàn\", đó là over-provisioning (cấp thừa tài nguyên).",
           "better": "Hi Daniel,\n5,000 / 600 is about 9 workers. With 30% headroom, I'd say 12 workers, roughly $1,080 a month.\nThanks",
           "next": "overprov"
         },
         {
-          "text": "Hi Daniel,\nCan't we just use serverless and never think about this?\nThanks",
+          "text": "Hi Daniel,\nCan't we just use serverless and never think about this? You only pay for what you use, so there's nothing to calculate.\nThanks",
           "score": 3,
           "explain_vi": "Serverless vẫn tốn tiền, chỉ là hóa đơn đến bất ngờ hơn. Daniel đã từng thấy hóa đơn đó. Anh ấy không muốn thấy lại. 💸",
           "retry": true
@@ -65,13 +65,13 @@
       "npcLine_vi": "Chào bạn,\nBắt lỗi giỏi đấy. 5.000 là sau khi triển khai. Hiện giờ khoảng 500. Đây là số của Mara, nên nghe với chút nghi ngờ. Mara cũng từng ước tính sửa bếp mất hai tuần. Cuối cùng mất năm tháng.\nVậy: bao nhiêu worker?\nDaniel",
       "choices": [
         {
-          "text": "Hi Daniel,\nThen 5,000 / 600 is about 9 workers. With 30% headroom, 12 workers, roughly $1,080 a month. And given Mara's kitchen, I'd re-check after the first week.\nThanks",
+          "text": "Hi Daniel,\nThen 5,000 / 600 is about 9 workers, plus 30% headroom makes 12, roughly $1,080 a month. Given Mara's kitchen, I'd re-check after week one.\nThanks",
           "score": 25,
           "explain_vi": "Tính đúng, có headroom, và còn đề xuất kiểm tra lại số liệu sau tuần đầu. Daniel cười thành tiếng. Hiếm lắm.",
           "next": "charts"
         },
         {
-          "text": "Hi Daniel,\nOkay, maybe 10 workers?\nThanks",
+          "text": "Hi Daniel,\nOkay, then maybe 10 workers? It feels about right for 5,000, and if the site gets slow we can add more later. Easy.\nThanks",
           "score": 12,
           "explain_vi": "Gần đúng, nhưng không có phép tính hay headroom. Bank sẽ hỏi \"tại sao là 10?\".",
           "better": "Hi Daniel,\n5,000 / 600 is about 9 workers. With 30% headroom, 12 workers, roughly $1,080 a month.\nThanks",
@@ -85,13 +85,13 @@
       "npcLine_vi": "Chào bạn,\n50 worker là 4.500 đô một tháng. Đó không phải \"an toàn\", đó là cấp thừa tài nguyên. Bank sẽ đóng khung hóa đơn và treo trong phòng tôi. Cạnh hóa đơn serverless năm 2023.\nThử lại, với số liệu nhé?\nDaniel",
       "choices": [
         {
-          "text": "Hi Daniel,\nFair. 5,000 / 600 is about 9 workers. With 30% headroom, that's 12 workers, roughly $1,080 a month. Much less frame-worthy.\nThanks",
+          "text": "Hi Daniel,\nFair. 5,000 / 600 is about 9 workers, plus 30% headroom is 12, roughly $1,080 a month. Much less frame-worthy.\nThanks",
           "score": 25,
           "explain_vi": "Sửa lại bằng phép tính rõ ràng, kèm một câu đùa nhỏ đúng lúc.",
           "next": "charts"
         },
         {
-          "text": "Hi Daniel,\nOkay, 25 then. Half.\nThanks",
+          "text": "Hi Daniel,\nOkay, 25 then. That's half the price and still plenty of room, so nobody can say the site was slow because of us.\nThanks",
           "score": 10,
           "explain_vi": "Chia đôi không phải là tính toán. Hãy dùng các con số đã có.",
           "better": "Hi Daniel,\n5,000 / 600 is about 9 workers. With 30% headroom, that's 12 workers, roughly $1,080 a month.\nThanks",
@@ -106,7 +106,7 @@
       "guide_vi": "Khách hàng thêm yêu cầu giữa chừng là chuyện rất thật (scope creep). Hãy tính lại, nói rõ tác động bằng con số, và báo cho người ra quyết định.",
       "choices": [
         {
-          "text": "Hi Daniel,\nNew maths: 5,000 / 200 is 25 workers, plus headroom, so about 32. That's nearly $2,900 a month, almost three times the first number.\nI'll tell Mara the charts have a cost before anyone signs anything.\nThanks",
+          "text": "Hi Daniel,\nNew maths: 5,000 / 200 is 25 workers, about 32 with headroom, nearly $2,900 a month. That's almost three times more. I'll tell Mara the charts have a cost before anyone signs.\nThanks",
           "score": 25,
           "rep": {
             "client": 1,
@@ -116,7 +116,7 @@
           "next": "peak"
         },
         {
-          "text": "Hi Daniel,\nCan we just say no to the charts?\nThanks",
+          "text": "Hi Daniel,\nCan we just say no to the charts? Mara asked for them in a reply-all, nobody has signed anything yet, and it's the easiest way to keep the budget.\nThanks",
           "score": 10,
           "explain_vi": "Có thể cần đàm phán, nhưng trước hết phải biết chi phí là bao nhiêu để Mara tự quyết định.",
           "better": "Hi Daniel,\n5,000 / 200 is 25 workers, plus headroom, so about 32. That's nearly $2,900 a month. I'll tell Mara the charts have a cost.\nThanks",
@@ -131,7 +131,7 @@
       "guide_vi": "💬 \"Thundering herd\" = rất nhiều request ập đến cùng một lúc (như đàn trâu lao tới). Giải pháp thường gặp: tạo trước báo cáo vào giờ thấp điểm, autoscaling (tự tăng giảm số máy), và để hàng đợi \"hấp thụ\" đợt tăng đột biến.",
       "choices": [
         {
-          "text": "Hi Daniel,\nTwo ideas. First, generate the weekly reports on Sunday night, off-peak, so they're ready at 8:00. Second, autoscale from 3 to 32 workers for the rest.\nI think that brings us to about $350 a month.\nThanks",
+          "text": "Hi Daniel,\nTwo ideas. Generate the weekly reports on Sunday night, off-peak, so they're ready at 8:00. And autoscale from 3 to 32 workers for the rest. About $350 a month, I think.\nThanks",
           "score": 25,
           "rep": {
             "team": 1
@@ -140,13 +140,13 @@
           "next": "bank"
         },
         {
-          "text": "Hi Daniel,\nCould we autoscale? More workers on Monday morning, fewer the rest of the week.\nThanks",
+          "text": "Hi Daniel,\nCould we autoscale? More workers on Monday morning when everyone exports, fewer for the rest of the week. That should already save a lot of money.\nThanks",
           "score": 20,
           "explain_vi": "Đúng hướng. Còn có thể tạo trước báo cáo vào đêm Chủ nhật để giảm đỉnh tải.",
           "next": "bank"
         },
         {
-          "text": "Hi Daniel,\nWe could ask the managers to export at different times.\nThanks",
+          "text": "Hi Daniel,\nWe could ask the managers to export their reports at different times, for example 8:00, 8:15 and 8:30, and I'll send one email to all of them.\nThanks",
           "score": 8,
           "explain_vi": "Bốn mươi quản lý sẽ không đổi thói quen vì server của mình. Hệ thống phải thích nghi với người dùng.",
           "better": "Hi Daniel,\nLet's generate the weekly reports on Sunday night and autoscale from 3 to 32 workers on Monday morning.\nThanks",
@@ -161,7 +161,7 @@
       "guide_vi": "Giải thích cho lãnh đạo: một câu, có con số trước và sau, và lý do bằng ngôn ngữ đời thường. Order of magnitude = bậc độ lớn (gấp khoảng mười lần).",
       "choices": [
         {
-          "text": "Hi Daniel,\nHow about: 'Ten times more reports, and our monthly cost only goes from about $270 to $350, because we prepare reports at night and add servers only on Monday mornings.'\nThanks",
+          "text": "Hi Daniel,\nHow about: 'Ten times more reports, but our monthly cost only goes from about $270 to $350, because we prepare reports at night.'\nThanks",
           "score": 25,
           "rep": {
             "boss": 1
@@ -170,7 +170,7 @@
           "next": "end"
         },
         {
-          "text": "Hi Daniel,\n'We use queue-based horizontal autoscaling with pre-computation.'\nThanks",
+          "text": "Hi Daniel,\n'We use queue-based horizontal autoscaling with pre-computation, so throughput scales while the cost per report stays low across all 40 branches.'\nThanks",
           "score": 8,
           "explain_vi": "Chính xác, nhưng Bank sẽ nghe như tiếng Hy Lạp. Hãy dùng số và lời thường.",
           "better": "Hi Daniel,\n'Ten times more reports, and our cost only goes from about $270 to $350 a month, because we add servers only on Monday mornings.'\nThanks",

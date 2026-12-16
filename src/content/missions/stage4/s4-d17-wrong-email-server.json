@@ -35,13 +35,13 @@
           "next": "time"
         },
         {
-          "text": "might be mine. can we stop the emails first, then find the cause?",
+          "text": "might be mine. can we stop the emails first, then find the cause? I can also write the apology to Mara",
           "score": 22,
           "explain_vi": "Ưu tiên đúng: chặn thiệt hại trước, tìm nguyên nhân sau.",
           "next": "stop"
         },
         {
-          "text": "not me, I only deployed to staging 🤷",
+          "text": "not me, I only deployed to staging 🤷 staging can't send real emails, that's the whole point of it",
           "score": 3,
           "explain_vi": "Email đang đến TỪ staging. Đây chính là lúc nên kiểm tra kỹ. 😅",
           "better": "checking now 👀 what time did the first one arrive? I deployed to staging around 2:10",
@@ -56,7 +56,7 @@
       "guide_vi": "Kiểm tra cấu hình môi trường. \"Environment variable\" = biến môi trường (cấu hình khác nhau cho staging và production). \"Misconfigured\" = cấu hình sai.",
       "choices": [
         {
-          "text": "found it 😬 the email host variable is missing on staging, so the code falls back to the default. and the default is the production server",
+          "text": "found it 😬 the email host variable is missing on staging, so the code uses the default. and the default is the production server",
           "score": 25,
           "rep": {
             "team": 1
@@ -65,13 +65,13 @@
           "next": "fix"
         },
         {
-          "text": "I'll compare the staging and production environment variables. something is misconfigured",
+          "text": "I'll compare the staging and production environment variables. something is misconfigured, maybe in the deploy script or in the config files",
           "score": 20,
           "explain_vi": "Đúng cách điều tra: so sánh cấu hình hai môi trường.",
           "next": "fix"
         },
         {
-          "text": "the email server must be broken",
+          "text": "the email server must be broken. it sent test emails to real people, which a server should never do",
           "score": 4,
           "explain_vi": "Máy chủ email đang làm việc rất chăm chỉ: gửi đúng email đó tới đúng khách hàng. 😅 Hãy kiểm tra cấu hình.",
           "better": "I'll compare the staging and production environment variables. something is misconfigured",
@@ -86,7 +86,7 @@
       "guide_vi": "Kiểm tra cấu hình môi trường. \"Environment variable\" = biến môi trường (cấu hình khác nhau cho staging và production). \"Misconfigured\" = cấu hình sai.",
       "choices": [
         {
-          "text": "found it 😬 the email host variable is missing on staging, so the code falls back to the default. and the default is the production server",
+          "text": "found it 😬 staging is missing the email host variable, so the code falls back to the default. and the default is the production server",
           "score": 25,
           "rep": {
             "team": 1
@@ -95,13 +95,13 @@
           "next": "fix"
         },
         {
-          "text": "I'll compare the staging and production environment variables. something is misconfigured",
+          "text": "I'll compare the staging and production environment variables. something is misconfigured. I'll also check the last deploy log",
           "score": 20,
           "explain_vi": "Đúng cách điều tra: so sánh cấu hình hai môi trường.",
           "next": "fix"
         },
         {
-          "text": "the email server must be broken",
+          "text": "the email server must be broken, I'll ask the vendor to look at it",
           "score": 4,
           "explain_vi": "Máy chủ email đang làm việc rất chăm chỉ: gửi đúng email đó tới đúng khách hàng. 😅 Hãy kiểm tra cấu hình.",
           "better": "I'll compare the staging and production environment variables. something is misconfigured",
@@ -116,7 +116,7 @@
       "guide_vi": "Đưa ra giải pháp ngắn hạn (sửa ngay) và dài hạn (để lỗi này không lặp lại). 💬 \"fail loudly\" = báo lỗi rõ ràng thay vì lặng lẽ chạy sai.",
       "choices": [
         {
-          "text": "short term: point staging at the test mail server. long term: remove the default, so a missing variable fails loudly instead of emailing customers",
+          "text": "short term: point staging at the test mail server. long term: remove the default, so a missing variable fails loudly",
           "score": 25,
           "rep": {
             "team": 1
@@ -125,13 +125,13 @@
           "next": "mara"
         },
         {
-          "text": "let's set the right variable on staging now, and I'll open a ticket to remove the production default",
+          "text": "let's set the right variable on staging now, and I'll open a ticket to remove the production default when I have time next sprint",
           "score": 22,
           "explain_vi": "Sửa ngay và ghi lại việc cần làm để không quên.",
           "next": "mara"
         },
         {
-          "text": "let's just hope nobody noticed 🙈",
+          "text": "let's just hope nobody noticed 🙈 most managers don't read test emails anyway, and Mara's team is busy",
           "score": 2,
           "explain_vi": "Anh Bank đã nhận được. Ai cũng thấy rồi. 😅",
           "better": "short term: point staging at the test mail server. long term: remove the default, so a missing variable fails loudly",
@@ -146,7 +146,7 @@
       "guide_vi": "Trả lời khách: xin lỗi, giải thích ngắn gọn bằng ngôn ngữ dễ hiểu, khẳng định đã xử lý. Khách lo về bảo mật thì phải trấn an rõ ràng.",
       "choices": [
         {
-          "text": "Hi Mara, sorry about that! It was a test email from our staging system, not phishing. We've stopped it and fixed the config, so it won't happen again.",
+          "text": "Hi Mara, sorry about that! It was a test email from our staging system, not phishing. We've stopped it and fixed the config.",
           "score": 25,
           "rep": {
             "client": 1
@@ -155,13 +155,13 @@
           "next": "end"
         },
         {
-          "text": "hi Mara, so sorry! that was our test system, not phishing. it's fixed now 🙏",
+          "text": "hi Mara, so sorry! that was our test system, not phishing. it's fixed now 🙏 nothing to worry about, please just delete the emails",
           "score": 20,
-          "explain_vi": "Ngắn gọn, lịch sự. Có thể thêm cam kết không tái diễn.",
+          "explain_vi": "Ngắn gọn, lịch sự, nhưng bảo xóa email mà không cam kết gì về việc không tái diễn thì Mara vẫn chưa yên tâm.",
           "next": "end"
         },
         {
-          "text": "lol it was just a test 😂",
+          "text": "lol it was just a test 😂 nothing serious, please ignore them. our system is a bit old and sends strange things sometimes",
           "score": 2,
           "explain_vi": "Khách đang lo bị lừa đảo. Cười lúc này thì hơi... 😬",
           "better": "Hi Mara, sorry about that! It was a test email from our staging system, not phishing. We've fixed it.",

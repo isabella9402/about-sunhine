@@ -26,7 +26,7 @@
       "guide_vi": "Người mới gây sự cố: trấn an trước, rồi bảo dừng lại để không làm tệ hơn. \"Force push\" = đẩy code ghi đè lên lịch sử trên server.",
       "choices": [
         {
-          "text": "don't worry, Git almost never loses anything 🙂 first, please don't push anything else. which branch did you push to?",
+          "text": "don't worry, Git almost never loses anything 🙂 please don't push anything else. which branch is it?",
           "score": 25,
           "rep": {
             "team": 1
@@ -35,16 +35,16 @@
           "next": "which"
         },
         {
-          "text": "no panic! everything is recoverable. please stop for now and send me the branch name, ok?",
+          "text": "no panic! everything is recoverable. please stop for now and send me the branch name, ok? I'll be at your desk in two minutes",
           "score": 22,
           "explain_vi": "Bình tĩnh và rõ ràng.",
           "next": "which"
         },
         {
-          "text": "WHAT?! why would you do that??",
+          "text": "WHAT?! why would you do that?? I told everyone in the team never to use force push, it was in the onboarding",
           "score": 2,
           "explain_vi": "Hana đã sợ sẵn rồi. Hét lên bằng chữ in hoa không giúp lấy lại commit. 😢",
-          "better": "don't worry, Git almost never loses anything. please don't push anything else. which branch was it?",
+          "better": "don't worry, Git almost never loses anything. please don't push anything else. which branch is it?",
           "retry": true
         }
       ]
@@ -56,7 +56,7 @@
       "guide_vi": "Không để người mới thử thêm lệnh nguy hiểm. 💬 \"reflog\" = nhật ký Git ghi lại mọi vị trí nhánh từng trỏ tới, dùng để cứu commit.",
       "choices": [
         {
-          "text": "no more commands please 😄 I still have the commits on my laptop. I'll check git reflog and restore the branch in a few minutes",
+          "text": "no more commands please 😄 I still have the commits on my laptop. I'll check git reflog and restore the branch",
           "score": 25,
           "rep": {
             "team": 1
@@ -65,13 +65,13 @@
           "next": "twist"
         },
         {
-          "text": "let me check my local copy first. my reflog should still have the commits",
+          "text": "let me check my local copy first. my reflog should still have the commits, and I'll ask Daniel if the server keeps a backup too",
           "score": 22,
           "explain_vi": "Đúng cách khôi phục.",
           "next": "twist"
         },
         {
-          "text": "yes, try git reset --hard",
+          "text": "yes, try git reset --hard. it usually fixes everything, and if it doesn't, we can try git clean after that",
           "score": 1,
           "explain_vi": "Đó là lệnh có thể xóa nốt những gì còn lại. 😱",
           "better": "no more commands please. I'll check git reflog and restore the branch",
@@ -95,13 +95,13 @@
           "next": "done"
         },
         {
-          "text": "nothing will disappear. send me the two commit hashes and I'll cherry-pick them onto the restored branch",
+          "text": "nothing will disappear. send me the two commit hashes and I'll cherry-pick them onto the restored branch. it takes five minutes",
           "score": 22,
           "explain_vi": "Đúng kỹ thuật, có yêu cầu cụ thể.",
           "next": "done"
         },
         {
-          "text": "probably, sorry. you can just write them again",
+          "text": "probably, sorry. you can just write them again, it was only two small commits, so it shouldn't take long",
           "score": 3,
           "explain_vi": "Hana sẽ mất một buổi sáng làm lại, trong khi Git có thể giữ lại. 😢",
           "better": "I'll restore my branch first, then cherry-pick your two commits on top",
@@ -116,7 +116,7 @@
       "guide_vi": "Biến sai lầm thành bài học, không trách móc. 💬 \"--force-with-lease\" = force push an toàn hơn: từ chối nếu người khác đã đẩy code mới.",
       "choices": [
         {
-          "text": "no need to feel terrible, it happens to everyone once 🙂 next time: work on your own branch, and if you really must force push, use --force-with-lease. and ask me first!",
+          "text": "it happens to everyone once 🙂 next time: use your own branch, and if you must force push, use --force-with-lease. or ask me first!",
           "score": 25,
           "rep": {
             "team": 1
@@ -125,13 +125,13 @@
           "next": "protect"
         },
         {
-          "text": "always work on your own branch, and never force push to someone else's. if you're unsure, ping me",
+          "text": "always work on your own branch, and never force push to someone else's. if you're unsure, ping me. also, read the git docs on rebase this weekend",
           "score": 22,
           "explain_vi": "Quy tắc rõ ràng, dễ nhớ.",
           "next": "protect"
         },
         {
-          "text": "just never use Git again 😅",
+          "text": "just never use Git again 😅 or only use the buttons in the editor, they can't break anything",
           "score": 3,
           "explain_vi": "Hana là developer. Cô ấy sẽ cần Git. Mỗi ngày. 😅",
           "better": "next time, work on your own branch, and if you must force push, use --force-with-lease",
@@ -146,7 +146,7 @@
       "guide_vi": "Sửa quy trình, không chỉ sửa lỗi. 💬 \"branch protection\" = cài đặt chặn force push hoặc bắt buộc review trên nhánh quan trọng.",
       "choices": [
         {
-          "text": "love that idea! let's write it together: \"Hi Daniel, could we turn on branch protection for main and release branches? It blocks force pushes. Happy to help test it.\"",
+          "text": "love that idea! let's write it: \"Hi Daniel, could we turn on branch protection for main and release branches? It blocks force pushes. Happy to help test.\"",
           "score": 25,
           "rep": {
             "team": 1
@@ -155,7 +155,7 @@
           "next": "end"
         },
         {
-          "text": "sure, let's pair on it after lunch. fixing the process, not just the mistake, is a great idea",
+          "text": "sure, let's pair on it after lunch. fixing the process, not just the mistake, is a great idea. I'll show you where the settings are on GitHub",
           "score": 22,
           "explain_vi": "Khen đúng điểm: sửa quy trình. Và dành thời gian giúp.",
           "next": "end"

@@ -185,3 +185,23 @@ describe('English text stays English', () => {
     expect(out).toEqual([]);
   });
 });
+
+// Lỗi đã sửa: 97% câu hỏi có đáp án đúng là câu dài nhất (đoán theo độ dài là trúng)
+describe('answers cannot be guessed by length', () => {
+  it('the best answer is the longest in at most half the questions, and never 1.2x longer than all others', () => {
+    let qs = 0, longest = 0;
+    const tells: string[] = [];
+    for (const d of dialogues)
+      for (const n of d.nodes) {
+        const cs = n.choices ?? [];
+        if (cs.length < 2) continue;
+        qs++;
+        const best = cs.reduce((b, c, i) => (c.score > cs[b].score ? i : b), 0);
+        const other = Math.max(...cs.filter((_, i) => i !== best).map((c) => c.text.length));
+        if (cs[best].text.length >= other) longest++;
+        if (cs[best].text.length >= other * 1.2) tells.push(`${d.id}/${n.id}`);
+      }
+    expect(tells).toEqual([]);
+    expect(longest / qs).toBeLessThan(0.5);
+  });
+});

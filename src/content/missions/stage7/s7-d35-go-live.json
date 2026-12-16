@@ -27,7 +27,7 @@
       "guide_vi": "Go/no-go meeting = cuộc họp quyết định có ra mắt hay không, dựa trên tiêu chí và bằng chứng. Mỗi người phụ trách nói \"go\" hoặc \"no-go\" kèm bằng chứng. Cutover = thời điểm chuyển hẳn sang hệ thống mới.",
       "choices": [
         {
-          "text": "Let's go through the checklist line by line: tests, infrastructure, rollback plan, support, app stores. Each owner says go or no-go, with evidence. Any no-go, we discuss before we decide.",
+          "text": "Let's go through the checklist line by line: tests, infrastructure, rollback plan, support, app stores. Each owner says go or no-go, with evidence. Any no-go, we discuss first.",
           "score": 25,
           "rep": {
             "team": 1
@@ -36,20 +36,20 @@
           "next": "checklist"
         },
         {
-          "text": "First, could we agree on the criteria? No open critical bugs, a tested rollback, support briefed. Then we check against them.",
+          "text": "First, could we agree on the criteria? No open critical bugs, a tested rollback, support briefed. Then we check each one against them, owner by owner. If one of them fails, we decide together before six.",
           "score": 22,
           "explain_vi": "Thống nhất tiêu chí trước khi kiểm tra. Rất kỷ luật.",
           "next": "checklist"
         },
         {
-          "text": "Everyone's ready, right? Great, it's a go. Meeting over.",
+          "text": "Everyone's ready, right? Great, it's a go. Meeting over. We've done all the preparation this week, and the team should save its energy for tonight.",
           "score": 8,
           "explain_vi": "Quyết định mà không có bằng chứng. Cả phòng nhìn nhau, không ai dám nói gì. Đó chính là vấn đề.",
           "better": "Let's go through the checklist line by line. Each owner says go or no-go, with evidence.",
           "next": "checklist"
         },
         {
-          "text": "Let's flip a coin. Heads we launch, tails we launch anyway.",
+          "text": "Let's flip a coin. Heads we launch, tails we launch anyway. We've done everything we can, and more discussion won't change what happens at six.",
           "score": 2,
           "explain_vi": "Tomás sẽ cười, rồi lo lắng thật sự. Ngày ra mắt không phải trò may rủi. 🪙",
           "better": "Let's go through the checklist. Each owner says go or no-go, with evidence.",
@@ -64,7 +64,7 @@
       "guide_vi": "Một kế hoạch rollback chưa được test đầy đủ không phải là kế hoạch, mà là hy vọng. Lấp lỗ hổng trước giờ ra mắt nếu còn thời gian.",
       "choices": [
         {
-          "text": "Then that's a gap. A rollback we haven't tested with the migration isn't a plan; it's a hope. Can we run it on staging this afternoon, before the cutover?",
+          "text": "That's a gap. A rollback we haven't tested with the migration is a hope, not a plan. Can we run it on staging this afternoon, before cutover?",
           "score": 25,
           "rep": {
             "team": 1
@@ -73,13 +73,13 @@
           "next": "rollback"
         },
         {
-          "text": "How long would that test take? If it fits before six, we do it. If not, we talk about the date.",
+          "text": "How long would that test take? If it fits before six, we do it. If not, we talk about the date, and I'll call Mara before anyone decides.",
           "score": 22,
           "explain_vi": "Quyết định dựa trên thời gian thực tế, không cảm tính.",
           "next": "rollback"
         },
         {
-          "text": "We probably won't need a rollback anyway.",
+          "text": "We probably won't need a rollback anyway. The migration worked fine on staging, and we've tested each piece separately, so let's not waste the afternoon.",
           "score": 8,
           "explain_vi": "Daniel nhắc: lần trước rollback mất bốn tiếng, trong bóng tối, với pizza nguội. Không ai muốn lặp lại.",
           "better": "A rollback we haven't tested with the migration is a hope, not a plan. Can we run it this afternoon?",
@@ -94,7 +94,7 @@
       "guide_vi": "Point of no return = điểm không thể quay lại. Trước đó: rollback. Sau đó: fix forward (sửa tiến). Mọi bên liên quan cần biết mốc này.",
       "choices": [
         {
-          "text": "Perfect. Before seven we roll back; after seven we fix forward. Daniel makes the rollback call, nobody waits for permission. I'll tell support and Mara by three.",
+          "text": "Perfect. Before seven we roll back, after seven we fix forward. Daniel makes the call; nobody waits for permission. I'll brief support and Mara by three.",
           "score": 25,
           "rep": {
             "team": 1,
@@ -104,13 +104,13 @@
           "next": "twist"
         },
         {
-          "text": "Great. Who makes the rollback call on the night? Let's name one person, so nobody waits for permission.",
+          "text": "Great. Who makes the rollback call on the night? Let's name one person, so nobody waits for permission, and write it on the whiteboard next to the 7PM.",
           "score": 22,
           "explain_vi": "Câu hỏi rất quan trọng mà nhiều đội bỏ sót: ai được quyền bấm nút.",
           "next": "twist"
         },
         {
-          "text": "Okay, whatever you think.",
+          "text": "Okay, whatever you think. You know the system better than I do, so I'll trust your judgement on when we can roll back and when we can't.",
           "score": 8,
           "explain_vi": "Daniel vừa đưa ra một thông tin then chốt. PM cần biến nó thành kế hoạch, không phải nhún vai.",
           "better": "Before seven we roll back; after seven we fix forward. Let's name one person to make the call.",
@@ -125,7 +125,7 @@
       "guide_vi": "Twist rất thật: phụ thuộc vào bên thứ ba (Apple duyệt app) không kiểm soát được. Showstopper = lỗi/vấn đề nghiêm trọng đến mức phải dừng ra mắt. Câu hỏi đúng: khách hàng có còn cách tham gia không? Phased rollout = ra mắt theo từng đợt.",
       "choices": [
         {
-          "text": "Not if iPhone users can still join. Can the QR code open web sign-up on iOS, so nobody's blocked? Then we launch Android and web at six, and iOS follows when Apple approves.",
+          "text": "Not if iPhone users can still join. Can the QR code open web sign-up on iOS? Then we launch Android and web at six, and iOS follows when Apple approves.",
           "score": 25,
           "rep": {
             "client": 2
@@ -134,20 +134,20 @@
           "next": "final"
         },
         {
-          "text": "Let's decide with data. Does the web sign-up work on iPhones? And has Apple given any time estimate?",
+          "text": "Let's decide with data. Does the web sign-up work on iPhones? And has Apple given any time estimate? Those two answers decide whether we go. I can have both answers in ten minutes.",
           "score": 22,
           "explain_vi": "Hỏi hai câu then chốt trước khi quyết. Bình tĩnh.",
           "next": "data"
         },
         {
-          "text": "Half the customers can't download it. Let's cancel the launch.",
+          "text": "Half the customers can't download it. Let's cancel the launch and tell Mara today, before the posters create more complaints in the stores.",
           "score": 8,
           "explain_vi": "Phản ứng quá mức khi chưa kiểm tra phương án khác. Bốn trăm cửa hàng đã treo poster.",
           "better": "Can the QR code open web sign-up on iOS? Then we launch Android and web at six, and iOS follows.",
           "next": "data"
         },
         {
-          "text": "Let's tell people to buy Android phones.",
+          "text": "Let's tell people to buy Android phones. Or at least ask iPhone users to borrow a colleague's, just for the first few days after launch.",
           "score": 2,
           "explain_vi": "Mara sẽ in câu này lên một tấm poster khác. Để đốt. 🔥",
           "better": "Can the QR code open web sign-up on iOS, so nobody's blocked?",
@@ -170,7 +170,7 @@
           "next": "final"
         },
         {
-          "text": "Okay, let's launch and hope Apple hurries.",
+          "text": "Okay, let's launch and hope Apple hurries. They said within a day, so it'll probably be fine, and the stores can just handle the questions.",
           "score": 10,
           "explain_vi": "\"Hy vọng\" không phải kế hoạch truyền thông. Mara và các cửa hàng cần biết iPhone sẽ dùng web trước.",
           "better": "Then it's not a showstopper. Android and web at six, iOS within a day. I'll tell Mara now.",
@@ -185,7 +185,7 @@
       "guide_vi": "Hypercare = giai đoạn theo dõi đặc biệt sát sao ngay sau khi ra mắt. Quyết định \"go\" luôn kèm kế hoạch theo dõi.",
       "choices": [
         {
-          "text": "It's a go. Thank you, all of you. Hypercare starts now: Daniel and Tomás watch the dashboards, and we check in at eight. Rollback stays open until seven.",
+          "text": "It's a go. Thank you all. Hypercare starts now: Daniel and Tomás watch the dashboards, and we check in at eight. Rollback stays open until seven.",
           "score": 25,
           "rep": {
             "team": 1,
@@ -195,13 +195,13 @@
           "next": "end"
         },
         {
-          "text": "One last round: everyone, go or no-go? ...All go. Then we launch, with hypercare tonight and a check-in at eight.",
+          "text": "One last round: everyone, go or no-go? ...All go. Then we launch, with hypercare tonight, a check-in at eight, and Daniel owns the rollback call.",
           "score": 22,
           "explain_vi": "Hỏi lại lần cuối để mọi người cùng sở hữu quyết định.",
           "next": "end"
         },
         {
-          "text": "Go! Now let's all go home.",
+          "text": "Go! Now let's all go home. We've all been up since five, and nothing much happens in the first hour of a launch, I'm sure.",
           "score": 8,
           "explain_vi": "Ra mắt xong mà không ai theo dõi trong giờ đầu? Đó là lúc sự cố thích xuất hiện nhất.",
           "better": "It's a go. Hypercare starts now: Daniel and Tomás watch the dashboards, and we check in at eight.",

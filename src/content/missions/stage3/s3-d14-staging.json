@@ -25,7 +25,7 @@
       "guide_vi": "Blameless = không đổ lỗi: tìm hiểu chuyện gì xảy ra, không tìm ai có lỗi. Staging = môi trường thử nghiệm giống production. Revert = hoàn tác một commit. Trước tiên: trấn an, rồi gỡ cho team, rồi mới tìm nguyên nhân.",
       "choices": [
         {
-          "text": "You're not fired. We do blameless here: we look at what happened, not who. First, let's revert your commit so the build is green again.",
+          "text": "You're not fired. We do blameless here: we look at what happened, not who. First, let's revert your commit so the build is green.",
           "score": 25,
           "rep": {
             "team": 2
@@ -34,13 +34,13 @@
           "next": "what"
         },
         {
-          "text": "Breathe. It happens to everyone, even RM. What did you change?",
+          "text": "Breathe. It happens to everyone, even RM. What did you change? Let's check the build log together.",
           "score": 22,
           "explain_vi": "Trấn an rất tốt. Nhớ hoàn tác sớm vì cả team đang cần staging.",
           "next": "what"
         },
         {
-          "text": "Who told you to touch staging?!",
+          "text": "Who told you to touch staging?! It's release day, and everyone needs it to work. Now Daniel has to stop everything because of you!",
           "score": 2,
           "explain_vi": "Hana đã sợ sẵn rồi. La mắng chỉ khiến lần sau cô ấy giấu lỗi.",
           "better": "You're not fired. We do blameless here. Let's revert your commit first.",
@@ -55,7 +55,7 @@
       "guide_vi": "💬 \"Config\" = file cấu hình. Nguyên nhân thật: cài đặt cá nhân lọt vào môi trường chung. Sửa cả lỗi lẫn quy trình, để lần sau không ai bị nữa.",
       "choices": [
         {
-          "text": "Easy fix: revert that commit. Then keep your local settings in a .env file that git ignores. And let's ask Daniel to protect the staging branch.",
+          "text": "Easy fix: revert that commit. Keep your local settings in a .env file that git ignores. Let's ask Daniel to protect staging too.",
           "score": 25,
           "rep": {
             "team": 1
@@ -64,13 +64,13 @@
           "next": "end"
         },
         {
-          "text": "Okay. Revert it, and next time double-check the branch name before you push.",
+          "text": "Okay. Revert it, and next time double-check the branch name before you push. Daniel can help you if the build breaks again.",
           "score": 20,
           "explain_vi": "Đúng và nhẹ nhàng. Có thể chỉ thêm cách dùng file .env.",
           "next": "end"
         },
         {
-          "text": "Never touch the config again.",
+          "text": "Never touch the config again. Only senior developers should change it. If you need a setting, ask one of us first, and we'll do it for you.",
           "score": 5,
           "explain_vi": "Cấm đoán không dạy được gì. Hana vẫn cần test trên máy mình.",
           "better": "Revert that commit, then keep your local settings in a .env file that git ignores.",

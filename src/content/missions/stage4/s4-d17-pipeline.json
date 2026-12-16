@@ -36,13 +36,13 @@
           "next": "logs"
         },
         {
-          "text": "They pass locally, so something is different in CI. What does the stack trace say?",
+          "text": "They pass locally, so something is different in CI. Maybe the Node version? What does the stack trace say?",
           "score": 22,
           "explain_vi": "Suy luận đúng hướng: môi trường khác nhau. Và hỏi đúng thứ cần xem.",
           "next": "logs"
         },
         {
-          "text": "Yes! So the pipeline is wrong, not my code.",
+          "text": "Yes! So the pipeline is wrong, not my code. Can you restart the pipeline? I think it's just having a bad day.",
           "score": 3,
           "explain_vi": "Pipeline hiếm khi sai. Và Daniel đang đứng ngay đây. 😐",
           "better": "They pass locally, so something is different in CI. Can we read the log together?",
@@ -57,7 +57,7 @@
       "guide_vi": "\"Stack trace\" = danh sách các hàm đang chạy khi lỗi xảy ra, đọc để tìm chỗ lỗi. Chênh 7 tiếng = Việt Nam (UTC+7) so với UTC: đây là lỗi múi giờ (time zone).",
       "choices": [
         {
-          "text": "It's a time zone bug! My code uses the server's local time. On my laptop that's UTC+7, in CI it's UTC. That's why it only passes locally.",
+          "text": "It's a time zone bug! My code uses the server's local time: UTC+7 on my laptop, UTC in CI. That's why it only passes locally.",
           "score": 25,
           "rep": {
             "team": 1
@@ -66,13 +66,13 @@
           "next": "flaky"
         },
         {
-          "text": "Seven hours... is the CI server in a different time zone from my laptop?",
+          "text": "Seven hours... is the CI server in a different time zone from my laptop? Or maybe the test data is different in CI?",
           "score": 20,
           "explain_vi": "Đúng hướng, dù còn đang hỏi. Daniel gật đầu.",
           "next": "flaky"
         },
         {
-          "text": "Can I just re-run it?",
+          "text": "Can I just re-run it? Sometimes the pipeline is just slow or unlucky, and it goes green the second time.",
           "score": 4,
           "explain_vi": "Chạy lại không sửa được lỗi múi giờ. Nó sẽ đỏ lại, đúng 7 tiếng một lần. 😅",
           "better": "It's a time zone bug! My code uses local time. On my laptop that's UTC+7, in CI it's UTC.",
@@ -87,7 +87,7 @@
       "guide_vi": "\"Flaky test\" = test lúc qua lúc không, thường do phụ thuộc thời gian thật hoặc mạng. Cách sửa: lưu thời gian theo UTC, đổi sang múi giờ người dùng khi hiển thị, và dùng đồng hồ giả (fake clock) trong test. \"Re-run\" = chạy lại.",
       "choices": [
         {
-          "text": "I'll store times in UTC and convert to each user's time zone. In the test, I'll use a fake clock, so it never depends on the real time.",
+          "text": "I'll store times in UTC and convert to each user's time zone. In the test, I'll use a fake clock, so it never depends on real time.",
           "score": 25,
           "rep": {
             "team": 1
@@ -96,16 +96,16 @@
           "next": "twist"
         },
         {
-          "text": "I'll pass the time zone in explicitly and freeze the clock in the test. No more re-runs.",
+          "text": "I'll pass the time zone in explicitly and freeze the clock in the test. No more re-runs, and I'll add a test for London and Hanoi.",
           "score": 22,
           "explain_vi": "Giải pháp đúng, nói ngắn gọn.",
           "next": "twist"
         },
         {
-          "text": "Let's skip that test for now and fix it later.",
+          "text": "Let's skip that test for now and fix it later. It fails randomly anyway, so it's only slowing everyone down.",
           "score": 8,
           "explain_vi": "\"Later\" trong phần mềm thường có nghĩa là \"không bao giờ\".",
-          "better": "I'll store times in UTC and convert to each user's time zone. In the test, I'll use a fake clock, so it never depends on the real time.",
+          "better": "I'll store times in UTC and convert to each user's time zone, and use a fake clock in the test.",
           "next": "skip"
         }
       ]
@@ -123,7 +123,7 @@
           "next": "twist"
         },
         {
-          "text": "It's only London.",
+          "text": "It's only London. Only 120 managers will see the wrong time, and they can check the time zone themselves.",
           "score": 2,
           "explain_vi": "120 quản lý. Và họ có email của Bank. 😬",
           "better": "Fair point. I'll fix the time zone handling properly and use a fake clock in the test.",
@@ -138,7 +138,7 @@
       "guide_vi": "Pha bất ngờ: lỗi thứ hai không phải do bạn. Đừng hoảng và đừng revert hết; hãy kiểm tra diff rồi đặt câu hỏi về quyền truy cập.",
       "choices": [
         {
-          "text": "I don't think so, but let me check. ...My diff only touches the scheduler and its tests. Could it be the deploy key or permissions?",
+          "text": "I don't think so, but let me check. ...My diff only touches the scheduler and its tests. Could it be the deploy key?",
           "score": 25,
           "rep": {
             "team": 1
@@ -147,13 +147,13 @@
           "next": "key"
         },
         {
-          "text": "No, I only changed the scheduler. Did any credentials expire last night?",
+          "text": "No, I only changed the scheduler, so it can't be mine. Did any credentials or permissions expire last night? That happens a lot.",
           "score": 22,
           "explain_vi": "Tự tin và hỏi đúng hướng.",
           "next": "key"
         },
         {
-          "text": "Oh no. Sorry! I'll revert everything.",
+          "text": "Oh no. Sorry! I'll revert everything right now and we can try again from the old version, just to be safe.",
           "score": 5,
           "explain_vi": "Hoảng loạn revert khi chưa biết nguyên nhân. Kiểm tra diff trước đã.",
           "better": "I don't think so, but let me check. My diff only touches the scheduler. Could it be the deploy key?",
@@ -168,7 +168,7 @@
       "guide_vi": "\"Deploy key\" = khóa để pipeline có quyền triển khai. Checklist trước khi deploy: CI xanh, deploy lên staging, kiểm tra bằng dữ liệu thật.",
       "choices": [
         {
-          "text": "Green tests in CI, not just locally. Then deploy to staging, schedule test reports for London and Hanoi, and check both arrive at 8 a.m. their time.",
+          "text": "Green tests in CI first. Then staging, and test reports for London and Hanoi: both should arrive at 8 a.m. their time.",
           "score": 25,
           "rep": {
             "team": 1
@@ -177,13 +177,13 @@
           "next": "end"
         },
         {
-          "text": "Green pipeline, deploy to staging, then check the logs and one real report.",
+          "text": "Green pipeline, deploy to staging, then check the logs and one real report. And I'll set a reminder for the next key.",
           "score": 20,
           "explain_vi": "Đủ các bước cơ bản.",
           "next": "end"
         },
         {
-          "text": "It's fixed now, so let's deploy straight to production.",
+          "text": "It's fixed now, so let's deploy straight to production. Staging already failed twice, and we're wasting time.",
           "score": 3,
           "explain_vi": "Bỏ qua staging sau hai lần đỏ liên tiếp? Daniel vừa già thêm một tuổi. 😐",
           "better": "Green tests in CI, then deploy to staging and check a test report arrives at 8 a.m.",

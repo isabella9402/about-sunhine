@@ -130,13 +130,15 @@ export class OfficeRoutine {
     if (!path || !path.length) {
       // bị chắn hẳn: đợi rồi thử lại, quá lâu thì bỏ cuộc và về chỗ
       if (tries > 8) return done();
+      // đứng chờ thì đứng yên (không "đi tại chỗ" trông như bị giật/lag)
+      this.idle(m);
       this.scene.time.delayedCall(600, () => this.walk(m, goals, done, tries + 1));
       return;
     }
     const next = path[0];
     if (this.o.life.isBusy(m.e.sprite) || this.o.blocked()) {
       // đang bị người chơi bắt chuyện, hoặc đang mở hộp thoại: đứng yên chờ
-      m.e.sprite.anims.stop();
+      this.idle(m);
       this.scene.time.delayedCall(700, () => this.walk(m, goals, done, tries));
       return;
     }
@@ -148,6 +150,8 @@ export class OfficeRoutine {
     const from = tileOf(s);
     const d = dirTo(from, to);
     m.at = to;
+    // dừng mọi tween khác đang kéo sprite (nhún khi gõ phím, quay người…) để bước đi không bị giật ngược
+    this.scene.tweens.killTweensOf(s);
     s.anims.play(`walk-${m.e.look}-${d}`, true);
     this.scene.tweens.add({
       targets: s,
@@ -160,6 +164,15 @@ export class OfficeRoutine {
         then();
       },
     });
+  }
+
+  /** Dừng hoạt ảnh đi, giữ hướng đang nhìn */
+  private idle(m: Mate) {
+    const s = m.e.sprite;
+    if (!s.anims.isPlaying) return;
+    const d = (s.anims.currentAnim?.key.split('-').pop() ?? 'down') as Dir;
+    s.anims.stop();
+    s.setFrame(`${d}-0`);
   }
 
   private stop(m: Mate, face: Dir) {
@@ -180,7 +193,7 @@ export class OfficeRoutine {
       this.scene.time.delayedCall(400, () => {
         if (this.o.blocked()) return;
         this.o.life.emote(m.e.sprite, plan.poi.kind === 'printer' ? 'sweat' : plan.poi.kind === 'rest' ? 'zzz' : plan.poi.kind === 'whiteboard' ? 'idea' : plan.poi.kind === 'call' ? 'dots' : 'note', 0);
-        if (lines.length && Math.random() < 0.55) this.o.fun.bubble(sp, pick(lines));
+        if (lines.length && Math.random() < 0.55) this.o.fun.bubble(sp, pick(lines), { ambient: true });
       });
     } else {
       // ghé bàn đồng nghiệp: người kia quay ra nói chuyện

@@ -178,7 +178,7 @@ export class OfficeLife {
     this.hop(e.sprite);
     const lines = banter.extras;
     this.extraBag = (this.extraBag + 1 + Math.floor(Math.random() * (lines.length - 1))) % lines.length;
-    this.o.fun.bubble({ key: 'extra', sprite: e.sprite, lift: 0, name: e.name }, lines[this.extraBag]);
+    this.o.fun.bubble({ key: 'extra', sprite: e.sprite, lift: 0, name: e.name }, lines[this.extraBag], { ambient: true });
     this.lock(e.sprite, 4200, () => e.seated && !this.away.has(e.sprite) && e.sprite.setFrame(`${e.homeDir}-0`));
   }
 

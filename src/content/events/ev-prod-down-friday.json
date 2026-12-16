@@ -26,20 +26,20 @@
       "guide_vi": "💬 \"deploy on a Friday\" = điều cấm kỵ: deploy chiều thứ Sáu thì cuối tuần dễ phải trực sự cố. 💬 \"in prod\" = trên môi trường thật. Ưu tiên số một: cầm máu (rollback), tìm nguyên nhân sau.",
       "choices": [
         {
-          "text": "on it. let's roll back to the 4:45 build first and find the cause after. i'll open an incident channel and post updates",
+          "text": "on it. let's roll back to the 4:45 build first and find the cause after. i'll open an incident channel",
           "score": 25,
           "explain_vi": "Đúng thứ tự: cầm máu trước, điều tra sau, minh bạch thông tin.",
           "next": "rollback"
         },
         {
-          "text": "who deployed? i want a name",
+          "text": "who deployed? i want a name. we need to know who did this before we do anything else",
           "score": 4,
           "explain_vi": "Truy tìm thủ phạm khi khách đang không thanh toán được. Văn hóa blameless: sửa trước, rút kinh nghiệm sau, không đổ lỗi.",
           "better": "let's roll back to the 4:45 build first and find the cause after",
           "retry": true
         },
         {
-          "text": "can it wait until Monday? i have a train at 6",
+          "text": "can it wait until Monday? i have a train at 6, and i already packed my bag for the weekend",
           "score": 6,
           "explain_vi": "Trang thanh toán sập cả cuối tuần là mất doanh thu thật.",
           "better": "let's roll back to the 4:45 build first and find the cause after",
@@ -54,13 +54,13 @@
       "guide_vi": "Twist: thủ phạm không phải bản deploy mà là thay đổi phía đối tác. Kill switch = công tắc tắt nhanh một tính năng.",
       "choices": [
         {
-          "text": "plot twist 😅 can we flip the kill switch on card payments, keep cash on delivery working, and pin our API version with the provider?",
+          "text": "plot twist 😅 can we turn off card payments, keep cash on delivery working, and pin the API version?",
           "score": 25,
           "explain_vi": "Giảm thiệt hại ngay (vẫn cho thanh toán khi nhận hàng) và xử lý gốc (khóa phiên bản API).",
           "next": "end"
         },
         {
-          "text": "so the deploy guy is innocent. ok, let's all go home",
+          "text": "so the deploy guy is innocent. ok, let's all go home. the provider must fix it, not us",
           "score": 8,
           "explain_vi": "Nguyên nhân đã rõ nhưng khách vẫn chưa thanh toán được.",
           "better": "can we flip the kill switch on card payments, keep cash on delivery working, and pin our API version?",

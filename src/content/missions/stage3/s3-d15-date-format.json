@@ -43,7 +43,7 @@
           "next": "spec"
         },
         {
-          "text": "By design. Users should read more carefully.",
+          "text": "By design. Users should read more carefully. Everyone knows the US date format, and it's on the internet.",
           "score": 3,
           "explain_vi": "Đổ lỗi cho người dùng khi chưa kiểm tra yêu cầu. Tomás nhíu mày, rất có tình yêu.",
           "better": "Let's triage it. What does the spec say about the date format?",
@@ -58,7 +58,7 @@
       "guide_vi": "Bất ngờ: có thêm lỗi thứ hai. Lệch đúng 7 tiếng thường là do múi giờ: Việt Nam là UTC+7. 💬 \"time zone\" = múi giờ. UTC = giờ quốc tế chuẩn.",
       "choices": [
         {
-          "text": "That's exactly seven hours, so it's a time zone problem: we show UTC, not Vietnam time. Two bugs, one cause: the server formats the dates.",
+          "text": "That's exactly seven hours, so it's a time zone problem: we show UTC, not Vietnam time. Two bugs, one cause: the server.",
           "score": 25,
           "rep": {
             "team": 2
@@ -73,7 +73,7 @@
           "next": "utc"
         },
         {
-          "text": "Maybe the user's clock is wrong?",
+          "text": "Maybe the user's clock is wrong? Their computer might be set to another country, so the time looks strange to them. It happens a lot.",
           "score": 8,
           "explain_vi": "Lệch đúng 7 tiếng không phải là đồng hồ sai. Đó là múi giờ.",
           "better": "That's exactly seven hours, so it's a time zone problem: we show UTC, not Vietnam time.",
@@ -93,9 +93,9 @@
           "next": "severity"
         },
         {
-          "text": "Two bugs, two tickets, two weeks.",
+          "text": "Two bugs, two tickets, two weeks. Let's keep them separate, so each one has its own owner and its own test, and Jimin and Jungkook can both work.",
           "score": 8,
-          "explain_vi": "Cả hai lỗi đều đến từ cùng một chỗ trên server. Sửa một lần là đủ.",
+          "explain_vi": "Cả hai lỗi đều đến từ cùng một chỗ trên server. Tách thành hai việc là làm gấp đôi công mà không cần thiết.",
           "better": "One cause: the server formats the dates. If we fix it there, both bugs go away.",
           "next": "severity"
         }
@@ -108,7 +108,7 @@
       "guide_vi": "Severity: dữ liệu có bị mất không? Có cách đọc đúng không? Ai bị ảnh hưởng? Rồi đề xuất khi nào sửa.",
       "choices": [
         {
-          "text": "Medium: the data is correct, only the display is wrong, and nothing is lost. Let's fix both in the next hotfix, with a test using a Vietnamese date.",
+          "text": "Medium: the data is correct, only the display is wrong. Let's fix both in the next hotfix, with a test using a Vietnamese date.",
           "score": 25,
           "rep": {
             "team": 1
@@ -117,7 +117,7 @@
           "next": "owner"
         },
         {
-          "text": "High, because the client might show wrong dates to their board. Can we hotfix it today?",
+          "text": "High, because the client might show wrong dates to their board. Can we hotfix it today, before the Friday meeting?",
           "score": 22,
           "rep": {
             "client": 1
@@ -126,7 +126,7 @@
           "next": "owner"
         },
         {
-          "text": "Low. Dates are not important.",
+          "text": "Low. Dates are not important. People can usually understand them from the context, and the data is still in the database anyway.",
           "score": 3,
           "explain_vi": "Báo cáo cho hội đồng quản trị mà sai tháng? Ngày tháng rất quan trọng.",
           "better": "Medium: the data is correct, only the display is wrong. Let's fix both in the next hotfix.",
@@ -150,7 +150,7 @@
           "next": "end"
         },
         {
-          "text": "Let's ask J-Hope to choose.",
+          "text": "Let's ask J-Hope to choose. He's the tech lead, so he can decide who takes it, and I'll wait for his answer.",
           "score": 10,
           "explain_vi": "Được, nhưng bạn đã hiểu rõ nguyên nhân rồi. Đây là lúc chủ động nhận việc.",
           "better": "I'll take it. The fix is on the server. I'll tag Jimin to review the display.",

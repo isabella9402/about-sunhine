@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { PlayerProfile, RepKind } from '../content/types';
 import { DAYS, EVENTS, MISSIONS, STAGES, missionById } from '../content';
-import { SUBLEVELS, xpToReachLevel } from '../systems/progression';
+import { SUBLEVELS, migrateXp, xpToReachLevel } from '../systems/progression';
 
 export type AnswerMode = 'pick' | 'speak' | 'write';
 export type Screen = 'title' | 'character' | 'tutorial' | 'email' | 'play' | 'endOfDay';
@@ -250,6 +250,17 @@ export const useGame = create<GameState>()(
     }),
     {
       name: 'office-quest-save-v1',
+      version: 2,
+      // v2: đường XP mới (xpForLevel) — đổi XP của save cũ để giữ nguyên level
+      migrate: (persisted, version) => {
+        const p = persisted as Partial<GameState> & { dayStart?: { xp: number; stage: number } | null };
+        if (version < 2 && p) {
+          const cap = p.stage ?? 1;
+          if (typeof p.xp === 'number') p.xp = migrateXp(p.xp, cap);
+          if (p.dayStart && typeof p.dayStart.xp === 'number') p.dayStart = { ...p.dayStart, xp: migrateXp(p.dayStart.xp, p.dayStart.stage ?? cap) };
+        }
+        return p as never;
+      },
       partialize: (s) => ({
         screen: s.screen === 'play' || s.screen === 'endOfDay' ? s.screen : s.screen === 'title' || s.screen === 'character' ? 'title' : 'email',
         day: s.day,

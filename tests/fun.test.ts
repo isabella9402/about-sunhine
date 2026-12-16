@@ -155,3 +155,24 @@ describe('random coworker names', () => {
     expect(EXTRA_NAMES.length).toBeGreaterThanOrEqual(EXTRAS.length);
   });
 });
+
+// Lỗi đã sửa: bong bóng của các nhân vật đứng gần nhau đè lên nhau
+describe('speech bubbles never overlap', () => {
+  it('a new bubble is pushed above every older bubble it would cover', async () => {
+    const { stackY } = await import('../src/game/funLogic');
+    const box = fc.record({ x: fc.integer({ min: 0, max: 600 }), y: fc.integer({ min: 40, max: 400 }), bw: fc.integer({ min: 20, max: 100 }), bh: fc.integer({ min: 8, max: 30 }) });
+    fc.assert(
+      fc.property(fc.array(box, { maxLength: 5 }), box, (raw, me) => {
+        // các bong bóng cũ đã được xếp không chồng nhau
+        const older: typeof raw = [];
+        for (const b of raw) older.push({ ...b, y: stackY(b.x, b.y, b.bw, b.bh, older) });
+        const y = stackY(me.x, me.y, me.bw, me.bh, older);
+        for (const b of older) {
+          const h = Math.abs(b.x - me.x) < (me.bw + b.bw) / 2 + 1;
+          const v = y > b.y - b.bh - 3 - 1 && y - me.bh - 3 < b.y + 1;
+          expect(h && v).toBe(false);
+        }
+      }),
+    );
+  });
+});

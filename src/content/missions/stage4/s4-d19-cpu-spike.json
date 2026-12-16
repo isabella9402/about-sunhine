@@ -26,7 +26,7 @@
       "guide_vi": "Bình tĩnh, kiểm tra trước khi trả lời, và cùng tìm nguyên nhân. 💬 \"asking for a friend\" = câu đùa khi hỏi chuyện của chính mình.",
       "choices": [
         {
-          "text": "not me, I think. our index is planned for tonight, off-peak. can you check which query is running? I'll watch the dashboard too",
+          "text": "not me, I think. our index is planned for tonight, off-peak. can you check which query is running? I'll watch the dashboard",
           "score": 25,
           "rep": {
             "team": 1
@@ -35,13 +35,13 @@
           "next": "who"
         },
         {
-          "text": "let me check my terminal history first 👀 ...nothing on prod from me. what does the slow query log say?",
+          "text": "let me check my terminal history first 👀 ...nothing on prod from me. what does the slow query log say? maybe it's a reporting job",
           "score": 22,
           "explain_vi": "Kiểm tra bản thân trước khi trả lời. Rất đáng tin.",
           "next": "who"
         },
         {
-          "text": "not me 🤷 good luck",
+          "text": "not me 🤷 good luck. I don't have prod access on Mondays anyway, so please ask Daniel or Jungkook",
           "score": 2,
           "explain_vi": "Kể cả khi không phải bạn, đây vẫn là tính năng của bạn. Hãy cùng tìm nguyên nhân.",
           "better": "not me, I think. our index is planned for tonight. can you check which query is running?",
@@ -65,15 +65,15 @@
           "next": "done"
         },
         {
-          "text": "let it finish, but if CPU goes over 95%, we cancel it",
+          "text": "let it finish, but if CPU goes over 95%, we cancel it. and I'll ask Jungkook to stay online in case we need to",
           "score": 22,
           "explain_vi": "Quyết định có ngưỡng an toàn rõ ràng. Rất chuyên nghiệp.",
           "next": "done"
         },
         {
-          "text": "stop it right now!",
+          "text": "stop it right now! 🛑 Jungkook shouldn't have run it on prod at all, and we need to teach him a lesson",
           "score": 8,
-          "explain_vi": "Dừng giữa chừng thì phí 60% công sức và có thể phải dọn dẹp chỉ mục dở dang. Trang vẫn đang chạy được.",
+          "explain_vi": "Dừng giữa chừng thì phí 60% công sức và có thể phải dọn chỉ mục dở dang. Thêm giọng muốn 'dạy cho Jungkook một bài học' cũng không giúp gì lúc này.",
           "better": "let's let it finish. it's 60% done and the page still works. I'll watch the dashboard",
           "next": "stopped"
         }
@@ -86,7 +86,7 @@
       "guide_vi": "\"Baseline\" = mức nền bình thường, dùng để so sánh. Khách hỏi giữa sự cố: trả lời ngắn, thật, nói rõ ảnh hưởng và khi nào ổn. Không đổ lỗi cho đồng nghiệp trước mặt khách.",
       "choices": [
         {
-          "text": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. Nothing was lost, and it's back to normal now.",
+          "text": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. Nothing was lost, and it's fine now.",
           "score": 25,
           "rep": {
             "client": 1
@@ -95,13 +95,13 @@
           "next": "rule"
         },
         {
-          "text": "hi Mara, a short slowdown from some maintenance. all good now 🙏",
+          "text": "hi Mara, a short slowdown from some maintenance. all good now 🙏 it won't happen again, we have a new process for it",
           "score": 20,
-          "explain_vi": "Ngắn gọn và lịch sự.",
+          "explain_vi": "Ngắn gọn và lịch sự, nhưng chưa nói rõ ảnh hưởng, và 'won't happen again' là hứa khi chưa có quy trình.",
           "next": "rule"
         },
         {
-          "text": "hi Mara, Jungkook broke it 🙃",
+          "text": "hi Mara, Jungkook broke it 🙃 he ran a heavy query on prod. he's new to this, so please be patient with us",
           "score": 2,
           "explain_vi": "Đổ lỗi cho đồng nghiệp trong kênh khách hàng. Jungkook sẽ đọc được. 😢",
           "better": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. It's back to normal now.",
@@ -116,7 +116,7 @@
       "guide_vi": "\"Baseline\" = mức nền bình thường. Khách hỏi giữa sự cố: trả lời ngắn, thật, nói rõ ảnh hưởng và khi nào ổn. Không đổ lỗi cho đồng nghiệp trước mặt khách.",
       "choices": [
         {
-          "text": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. Nothing was lost, and it's back to normal now.",
+          "text": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. Nothing was lost, and it's back to normal.",
           "score": 25,
           "rep": {
             "client": 1
@@ -125,13 +125,13 @@
           "next": "rule"
         },
         {
-          "text": "hi Mara, a short slowdown from some maintenance. all good now 🙏",
+          "text": "hi Mara, a short slowdown from some maintenance. all good now 🙏 we cancelled it, so we'll redo it tonight",
           "score": 20,
           "explain_vi": "Ngắn gọn và lịch sự.",
           "next": "rule"
         },
         {
-          "text": "hi Mara, Jungkook broke it 🙃",
+          "text": "hi Mara, Jungkook broke it 🙃 he started a big task at the wrong time, we cancelled it and he's cleaning up",
           "score": 2,
           "explain_vi": "Đổ lỗi cho đồng nghiệp trong kênh khách hàng. Jungkook sẽ đọc được. 😢",
           "better": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. It's back to normal now.",
@@ -146,7 +146,7 @@
       "guide_vi": "\"Off-peak\" = giờ thấp điểm. Một quy tắc tốt: cụ thể (khi nào), có báo trước, có người theo dõi. Quy tắc nhắm vào quy trình, không nhắm vào người.",
       "choices": [
         {
-          "text": "big database changes run off-peak, after 8 p.m., with a heads-up in #dev and someone watching the dashboard",
+          "text": "big database changes run off-peak, after 8 p.m., with a heads-up in #dev and someone on the dashboard",
           "score": 25,
           "rep": {
             "team": 1
@@ -155,13 +155,13 @@
           "next": "end"
         },
         {
-          "text": "big database changes only off-peak, and always tell the team first",
+          "text": "big database changes only off-peak, and always tell the team first. and nobody touches prod on Fridays or Mondays",
           "score": 20,
           "explain_vi": "Đúng ý, ngắn gọn.",
           "next": "end"
         },
         {
-          "text": "Jungkook is not allowed to touch prod",
+          "text": "Jungkook is not allowed to touch prod. and no more staging access for the new people until they pass a test",
           "score": 3,
           "explain_vi": "Quy tắc nhắm vào người, không sửa được quy trình. Lần sau sẽ là người khác. 😅",
           "better": "big database changes run off-peak, with a heads-up in #dev and someone watching the dashboard",

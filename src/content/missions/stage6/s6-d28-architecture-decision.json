@@ -44,14 +44,14 @@
           "next": "problem"
         },
         {
-          "text": "sure, sounds fun, go for it",
+          "text": "sure, sounds fun, go for it. three weekends is a lot of work already, so you've probably got most of it done, right? just keep us posted. no need for approval from anyone",
           "score": 8,
           "explain_vi": "Đồng ý viết lại engine đồng bộ bằng ngôn ngữ mới trong dự án mười tuần. J-Hope sẽ biết. Ngay lập tức.",
           "better": "love the energy 🦀 but a custom engine in Rust for a ten-week pilot is too risky. let's use boring technology we know",
           "next": "yikes"
         },
         {
-          "text": "Rust? we're a Vietnamese company, we only write pho-script",
+          "text": "Rust? we're a Vietnamese company, we only write pho-script 🍜 plus nobody here can even pronounce the borrow checker",
           "score": 2,
           "explain_vi": "Jungkook gửi một cái 😐. Rồi một con cua 🦀 buồn bã. Đùa thì vui, nhưng chưa trả lời ý của cậu ấy.",
           "better": "love the energy 🦀 but a custom engine in Rust for a ten-week pilot is too risky. let's use boring technology we know",
@@ -74,7 +74,7 @@
           "next": "twist"
         },
         {
-          "text": "conflicts don't matter",
+          "text": "conflicts don't matter. nobody edits the same order at the same time, and if it happens, the last person just wins. also, it's a pilot, so a few lost edits are not a big deal for anybody",
           "score": 10,
           "explain_vi": "Xung đột dữ liệu luôn quan trọng. Hãy giải thích vì sao lúc này nó hiếm.",
           "better": "for the pilot, it's one manager per branch, so conflicts should be rare. let's start simple and log every conflict",
@@ -94,7 +94,7 @@
           "next": "twist"
         },
         {
-          "text": "it's fine, Jungkook is fast",
+          "text": "it's fine, Jungkook is fast. he did three weekends of work already, so the rewrite will be done before we know it, and he can learn on the job",
           "score": 10,
           "explain_vi": "Nhanh không có nghĩa là không có rủi ro. Công nghệ mới cần thời gian học.",
           "better": "i said yes too fast 😅 for a ten-week pilot, let's use boring technology: Postgres and a simple sync table",
@@ -118,13 +118,13 @@
           "next": "adr"
         },
         {
-          "text": "hmm, fair. before we decide: what should happen when two people approve the same order? let's ask Mara, it's a business rule, not a tech one",
+          "text": "hmm, fair. before we decide: what should happen when two people approve the same order? let's ask Mara, it's a business rule, not a tech one, and she will know the answer",
           "score": 22,
           "explain_vi": "Nhận ra đây là quy tắc nghiệp vụ, hỏi đúng người quyết. Chín chắn.",
           "next": "rule"
         },
         {
-          "text": "ok fine, CRDTs then 🦀",
+          "text": "ok fine, CRDTs then 🦀 let's do it properly: Jungkook builds the engine in Rust, and we'll move the pilot date to make room for it",
           "score": 8,
           "explain_vi": "Nhảy sang giải pháp phức tạp nhất chỉ vì giả định thay đổi. Hãy xem bản chất của thao tác duyệt.",
           "better": "good catch. but an approval is yes or no, not a text to merge. so the server decides: first approval wins",
@@ -155,7 +155,7 @@
           "next": "adr"
         },
         {
-          "text": "ok, we'll figure out the details later",
+          "text": "ok, we'll figure out the details later. the main thing is that Mara agrees with the idea, and Jungkook can start tomorrow morning, and i'll write the ticket after lunch if i remember",
           "score": 10,
           "explain_vi": "Đã có quy tắc rõ ràng, hãy chốt thiết kế luôn.",
           "better": "then the server decides: first approval wins, and the second person sees 'already approved'",
@@ -179,13 +179,13 @@
           "next": "door"
         },
         {
-          "text": "context and decision are easy. for consequences, can you list what we lose without CRDTs? you know them better than me, and i want the ADR to be honest",
+          "text": "context and decision are easy. for consequences, can you list what we lose without CRDTs? you know them better than me, and i want the ADR to be honest about the trade-offs, so nobody is surprised later",
           "score": 22,
           "explain_vi": "Mời chuyên gia viết phần mình rành nhất. Vừa trung thực vừa gắn kết.",
           "next": "door"
         },
         {
-          "text": "decision: no Rust. the end",
+          "text": "decision: no Rust. the end. J-Hope asked for an ADR, but a one-line decision should be enough for anyone who reads it later",
           "score": 8,
           "explain_vi": "Không có bối cảnh, không có hệ quả. Sáu tháng nữa không ai hiểu vì sao.",
           "better": "context: offline approvals, 40 branches, ten weeks. decision: Postgres, server decides, first approval wins. no vendor, no custom engine. consequences: simple and familiar, but offline approvers may get 'already approved'",
@@ -216,7 +216,7 @@
           "next": "end"
         },
         {
-          "text": "yes, forever. sorry",
+          "text": "yes, forever. sorry. that's how architecture decisions work, especially in a pilot, so the Rust mug is just a nice souvenir now. don't take it personally, it's just how it works",
           "score": 10,
           "explain_vi": "Thật thà nhưng không đúng: quyết định kiến trúc nên có điều kiện xem xét lại.",
           "better": "not forever. it's a two-way door: if conflicts go above 1% in the pilot, we revisit",

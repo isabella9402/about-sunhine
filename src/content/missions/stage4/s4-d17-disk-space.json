@@ -23,7 +23,7 @@
       "guide_vi": "Xin lỗi trước, rồi nói nguyên nhân bạn nghĩ tới. \"Disk space\" = dung lượng ổ đĩa.",
       "choices": [
         {
-          "text": "Sorry for waking you! 😅 I think it's Docker. I pulled a lot of images for the pipeline yesterday, and the old containers are still there.",
+          "text": "Sorry for waking you! 😅 I think it's Docker. I pulled lots of images for the pipeline yesterday.",
           "score": 25,
           "rep": {
             "team": 1
@@ -38,9 +38,9 @@
           "next": "scan"
         },
         {
-          "text": "Nothing, I promise. Maybe it's a virus?",
+          "text": "Nothing, I promise. I haven't installed anything new. Maybe it's a virus? Or maybe your alert system is broken again?",
           "score": 3,
-          "explain_vi": "Suga không tin. Và ổ đĩa cũng không tin. 😴",
+          "explain_vi": "Suga không tin. Đổ cho virus hay cho hệ thống cảnh báo mà không kiểm tra gì thì ổ đĩa cũng không tin. 😴",
           "better": "Sorry for waking you! I think it's Docker. The old containers are still there.",
           "retry": true
         }
@@ -53,7 +53,7 @@
       "guide_vi": "\"Free up space\" = giải phóng dung lượng. \"Container\" = môi trường chạy ứng dụng của Docker; container đã dừng và image cũ vẫn chiếm ổ cứng. 💬 \"prune\" = dọn bớt (lệnh docker system prune).",
       "choices": [
         {
-          "text": "I'll remove stopped containers and old images with docker system prune, and keep only the images I need this week.",
+          "text": "I'll remove stopped containers and old images with docker system prune, and keep what I need this week.",
           "score": 25,
           "rep": {
             "team": 1
@@ -62,9 +62,9 @@
           "next": "end"
         },
         {
-          "text": "I'll delete the old images I don't need, and that old backup folder too.",
+          "text": "I'll delete the old images I don't need, and that old backup folder too. It's called FINAL, so it must be safe to delete.",
           "score": 20,
-          "explain_vi": "Đúng hướng, dễ hiểu.",
+          "explain_vi": "Đúng hướng, nhưng xóa thư mục backup chỉ vì tên có chữ 'FINAL' mà chưa mở ra kiểm tra thì hơi liều.",
           "next": "end"
         },
         {
@@ -83,7 +83,7 @@
       "guide_vi": "\"Free up space\" = giải phóng dung lượng. \"Container\" = môi trường chạy ứng dụng của Docker; container đã dừng và image cũ vẫn chiếm ổ cứng. 💬 \"prune\" = dọn bớt (lệnh docker system prune).",
       "choices": [
         {
-          "text": "I'll remove stopped containers and old images with docker system prune, and keep only the images I need this week.",
+          "text": "I'll run docker system prune to remove stopped containers and old images, and keep the ones I need this week.",
           "score": 25,
           "rep": {
             "team": 1
@@ -92,9 +92,9 @@
           "next": "end"
         },
         {
-          "text": "I'll delete the old images I don't need, and that old backup folder too.",
+          "text": "I'll delete the old images I don't need, and that old backup folder too. I'll check what's inside it first, just in case.",
           "score": 20,
-          "explain_vi": "Đúng hướng, dễ hiểu.",
+          "explain_vi": "Đúng hướng, dễ hiểu, và có kiểm tra trước khi xóa. Chỉ thiếu lệnh cụ thể.",
           "next": "end"
         },
         {
