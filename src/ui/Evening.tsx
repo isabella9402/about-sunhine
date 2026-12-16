@@ -1,6 +1,6 @@
 // Lớp học buổi tối: thẻ mời đi học ở màn tổng kết ngày, và màn hình lớp học (dùng chung hộp thoại với task).
-import { useEffect } from 'react';
-import { NPCS, EVENING_TRACKS } from '../content';
+import { useEffect, useRef } from 'react';
+import { NPCS, EVENING, EVENING_TRACKS } from '../content';
 import { useGame, type Track } from '../store/gameStore';
 import { CERTS, TRACK_INFO, certsOf, doneIn, tonight, wentTonight } from '../systems/evening';
 import Dialogue from './Dialogue';
@@ -12,16 +12,31 @@ export function EveningCard() {
   const startEvening = useGame((s) => s.startEvening);
   const t = tonight(ev, day);
   const went = wentTonight(ev, day);
-  if (!t && !went) {
+  const ref = useRef<HTMLDivElement>(null);
+  // vừa học xong về: cuộn tới thẻ để thấy kết quả
+  useEffect(() => {
+    if (ev.night === day) ref.current?.scrollIntoView({ block: 'center' });
+  }, [ev.night, day]);
+  const last = ev.night === day ? EVENING[ev.done[ev.done.length - 1]] : undefined;
+  const lastCert = last && CERTS[last.track ?? 'elite'].find((c) => c.at === doneIn(ev, last.track ?? 'elite'));
+  const banner = last && (
+    <div className="ev-result">
+      ✅ Xong Bài {last.n}: {last.title}
+      {lastCert && <div className="ev-cert">🎓 Chứng chỉ mới: <b>{lastCert.name}</b> ({lastCert.name_vi})</div>}
+    </div>
+  );
+  if (!t) {
     return (
-      <div className="evening-card done">
+      <div className="evening-card done" ref={ref}>
+        {banner}
         🎓 Bạn đã tốt nghiệp cả hai lớp buổi tối! <Progress />
       </div>
     );
   }
-  if (went || !t) {
+  if (went) {
     return (
-      <div className="evening-card done">
+      <div className="evening-card done" ref={ref}>
+        {banner}
         🌙 Tối nay đã đi học rồi. Về nhà nghỉ ngơi thôi! <Progress />
       </div>
     );
@@ -29,7 +44,9 @@ export function EveningCard() {
   const info = TRACK_INFO[t.track];
   const teacher = NPCS[info.teacher];
   return (
-    <div className="evening-card">
+    <div className="evening-card" ref={ref}>
+      {banner}
+      {ev.done.length === 0 && <div className="ev-intro">Học thêm sau giờ làm · điểm riêng, không ảnh hưởng thăng chức · mỗi tối 1 bài</div>}
       <div className="ev-top">
         {teacher && <Portrait look={teacher.look} tint={teacher.palette.accent} size={44} />}
         <div>

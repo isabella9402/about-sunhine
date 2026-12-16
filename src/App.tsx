@@ -126,7 +126,7 @@ export default function App() {
       {screen === 'evening' && <EveningScreen />}
 
       <div className="toasts">
-        {screen === 'play' && !ceremonyOpen && toasts.map((t) => (
+        {(screen === 'play' || screen === 'endOfDay' || screen === 'evening') && !ceremonyOpen && toasts.map((t) => (
           <div key={t.id} className={`toast ${t.kind}`}>
             {t.text}
           </div>

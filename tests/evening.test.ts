@@ -122,3 +122,45 @@ describe('evening answers', () => {
     expect(s.evening.points.mc).toBe(25);
   });
 });
+
+describe('evening QA fixes', () => {
+  beforeEach(() => useGame.getState().resetAll());
+
+  it('re-answering a question after closing a lesson early scores nothing more', () => {
+    const lesson = EVENING_TRACKS.elite[0];
+    const key = `${lesson.id}:start`;
+    useGame.getState().recordAnswer(25, true, undefined, key);
+    useGame.getState().recordAnswer(25, true, undefined, key);
+    expect(useGame.getState().evening.points.elite).toBe(25);
+  });
+
+  it('translating during a lesson does not count in the office recap', () => {
+    const lesson = EVENING_TRACKS.elite[0];
+    useGame.getState().startEvening(lesson.id);
+    useGame.getState().recordTranslation();
+    const s = useGame.getState();
+    expect(s.dayStats.translations).toBe(0);
+    expect(s.totals.translations).toBe(0);
+  });
+
+  it('replaying the day keeps the vocabulary of evening lessons already taken', () => {
+    useGame.getState().markDayStart();
+    const lesson = EVENING_TRACKS.elite[0];
+    useGame.getState().completeMission(lesson.id, 50);
+    useGame.getState().resetDay();
+    const s = useGame.getState();
+    expect(s.evening.done).toContain(lesson.id);
+    for (const v of lesson.vocab) {
+      expect(s.vocab).toContain(v);
+      expect(s.srs[v]).toBeTruthy();
+    }
+  });
+
+  it('late saves can catch up: more than one lesson a night when lessons outnumber nights left', () => {
+    const ev = (done: number, night: number): EveningState => ({ ...empty(), done: Object.keys(EVENING).slice(0, done), night });
+    expect(wentTonight(ev(1, 3), 3)).toBe(true);
+    expect(wentTonight(ev(1, 50), 50)).toBe(false);
+    expect(wentTonight(ev(5, 40), 40)).toBe(false);
+    expect(wentTonight(ev(20, 40), 40)).toBe(true);
+  });
+});

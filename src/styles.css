@@ -168,7 +168,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 }
 .panel, .dialog { pointer-events: auto; animation: slideUp .22s cubic-bezier(.2, .9, .3, 1.15); }
 .panel {
-  width: 100%; max-width: 560px; max-height: calc(100vh - 150px); overflow-y: auto;
+  width: 100%; max-width: 560px; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); overflow-y: auto;
   background: var(--paper); color: var(--ink); border-radius: var(--r); box-shadow: var(--frame-paper);
   padding: 14px 16px; user-select: text;
 }
@@ -218,7 +218,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* ---------------- dialog (tối) ---------------- */
 .dialog {
-  width: 100%; max-width: 580px; max-height: calc(100vh - 120px); overflow-y: auto;
+  width: 100%; max-width: 580px; max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); overflow-y: auto;
   background: linear-gradient(180deg, var(--panel-2) 0, var(--panel) 120px);
   color: #fff; border-radius: var(--r); box-shadow: var(--frame);
   padding: 12px 14px 14px;
@@ -354,7 +354,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .modal {
   width: 100%; max-width: 520px; background: var(--paper); color: var(--ink);
   border-radius: 18px; box-shadow: var(--frame-paper);
-  padding: 20px; max-height: calc(100vh - 32px); overflow-y: auto; user-select: text;
+  padding: 20px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; user-select: text;
   animation: slideUp .3s cubic-bezier(.2, .9, .3, 1.15);
 }
 .modal h2 { margin: 8px 0 10px; font-size: 21px; text-align: center; font-weight: 800; }
@@ -465,7 +465,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 /* Màn hình rộng: hộp thoại và panel nằm bên phải để không che bản đồ */
 @media (min-width: 900px) {
   .panel-wrap, .dialog-wrap { justify-content: flex-end; padding: 0 16px 16px; top: 120px; align-items: flex-end; }
-  .panel, .dialog { max-width: 470px; max-height: calc(100vh - 140px); }
+  .panel, .dialog { max-width: 470px; max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); }
   .bottom-left { justify-content: flex-start; left: 16px; bottom: 16px; }
   .task-card { max-width: 380px; }
   .talk-btn { bottom: 96px; }
@@ -757,11 +757,6 @@ button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; font-weig
 .modal-foot { position: sticky; bottom: 0; z-index: 2; margin: 8px -20px 0; padding: 10px 20px 14px; background: var(--paper); box-shadow: 0 -8px 12px -8px rgba(14, 10, 34, .25); }
 .modal.eod { padding-bottom: 0; }
 .link-btn { background: none; border: 0; color: var(--violet); font-weight: 800; font-size: 13px; padding: 8px 4px; min-height: 36px; cursor: pointer; }
-@media (max-height: 560px) {
-  .biz-card { max-width: 230px; padding: 9px 12px; margin-bottom: 8px; }
-  .biz-card .nm { font-size: 16px; }
-  .ceremony .px-font.big { margin: 2px 0 6px; }
-}
 .ceremony .px-font.big { font-size: 16px; color: var(--coral); margin: 6px 0 10px; line-height: 1.5; text-shadow: 0 3px 0 var(--paper-edge); }
 .biz-card { margin: 4px auto 12px; max-width: 320px; aspect-ratio: 1.75; border-radius: 12px; padding: 14px 16px; text-align: left; color: #fff; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #2a1f4a, #5b3fa0 60%, #ff8a5c); box-shadow: 0 0 0 2px var(--edge), 0 6px 0 2px var(--edge); animation: cardIn .7s cubic-bezier(.2, .9, .3, 1.3); }
 .biz-card .co { font-size: 10px; letter-spacing: .14em; opacity: .85; }
@@ -838,3 +833,38 @@ button.vocab-chip { cursor: pointer; font: inherit; font-size: 12.5px; font-weig
 .ko-text { flex: 1; font-size: 16px; font-weight: 700; color: #3a1f33; line-height: 1.45; }
 .ko-vi { margin-top: 4px; font-size: 13.5px; color: #7a4a63; }
 .choice .choice-ko { display: block; margin-top: 3px; color: #ffc2d6; font-weight: 600; }
+
+/* màn hình thấp: đặt sau quy tắc gốc để ghi đè được */
+@media (max-height: 560px) {
+  .biz-card { max-width: 230px; padding: 9px 12px; margin-bottom: 8px; }
+  .biz-card .nm { font-size: 16px; }
+  .ceremony .px-font.big { margin: 2px 0 6px; }
+}
+
+/* ---- QA UX / mobile ---- */
+.toasts { z-index: 60; }
+.overlay { align-items: safe center; }
+.hud, .panel-wrap, .dialog-wrap {
+  padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right));
+}
+.bottom-left { left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); }
+.overlay { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+.ko-text, .choice-ko { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+.pc-review, .pc-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mission-title .earned + .later-btn { margin-left: 6px; }
+.ev-progress .cert-next { opacity: 1; color: #d9cdf5; }
+.tabs button { color: #5f5675; }
+.dialog .tagline { color: var(--text-dim); }
+.modal-foot .btn { white-space: nowrap; }
+.speak-btns { position: sticky; bottom: 0; z-index: 2; background: var(--paper); padding: 6px 0; }
+.ev-intro { font-size: 12px; font-weight: 700; color: #ffe08a; margin-bottom: 6px; }
+.ev-result { background: rgba(120, 220, 150, .16); border: 1px solid rgba(120, 220, 150, .45); border-radius: 10px; padding: 7px 10px; margin-bottom: 8px; font-weight: 800; font-size: 13.5px; }
+.ev-cert { margin-top: 4px; color: #ffd36b; font-weight: 700; }
+@media (max-height: 700px) { .pitch-chart { height: 80px; } }
+@media (max-height: 600px) { .ev-sign { display: none; } }
+@media (pointer: coarse) {
+  .tools button { min-height: 36px; }
+  .mode-tabs button { min-height: 38px; }
+  .mini { min-width: 36px; min-height: 36px; }
+  .close { flex: none; }
+}

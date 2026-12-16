@@ -247,6 +247,8 @@ export class OfficeScene extends Phaser.Scene {
     };
     this.events.once('shutdown', cleanup);
     this.events.once('destroy', cleanup);
+    // báo cho PhaserGame: văn phòng đã dựng xong, giờ mới được cho vòng lặp ngủ
+    this.game.events.emit('office-ready');
     // Cổng debug cho test tự động (chỉ ở bản dev)
     if (import.meta.env.DEV) (window as unknown as { __office: OfficeScene }).__office = this;
   }

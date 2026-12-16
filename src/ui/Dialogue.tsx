@@ -1,3 +1,4 @@
+import { TRACK_INFO } from '../systems/evening';
 import { VocabChip } from './WordCard';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MISSIONS, NPCS, missionById } from '../content';
@@ -272,7 +273,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
     <div className="dialog" ref={boxRef}>
       <div className="mission-title">
         <span className="px-font">
-          {mission.kind === 'review' ? 'PERFORMANCE REVIEW' : mission.kind === 'main' ? 'MAIN TASK' : mission.kind === 'evening' ? `EVENING CLASS · LESSON ${mission.n}` : 'SIDE TASK'}
+          {mission.kind === 'review' ? 'PERFORMANCE REVIEW' : mission.kind === 'main' ? 'MAIN TASK' : mission.kind === 'evening' ? `${TRACK_INFO[mission.track ?? 'elite'].icon} ${TRACK_INFO[mission.track ?? 'elite'].name.toUpperCase()} · LESSON ${mission.n}` : 'SIDE TASK'}
         </span>{' '}
         {mission.title}
         <span className="earned">+{earned} {unit}</span>

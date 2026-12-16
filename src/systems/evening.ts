@@ -1,5 +1,5 @@
 // Lớp học buổi tối sau giờ làm (thuần, có test): mỗi tối một buổi, hai lớp xen kẽ, chứng chỉ theo số bài đã học.
-import { EVENING_TRACKS } from '../content';
+import { DAYS, EVENING_TRACKS } from '../content';
 import type { Mission } from '../content/types';
 import type { EveningState, Track } from '../store/gameStore';
 
@@ -39,8 +39,16 @@ export function tonight(ev: EveningState, day: number): { track: Track; lesson: 
   return null;
 }
 
-/** Tối nay đã đi học rồi chưa */
-export const wentTonight = (ev: EveningState, day: number) => ev.night === day;
+const LAST_DAY = Math.max(...DAYS.map((d) => d.day));
+const ALL_LESSONS = EVENING_TRACKS.elite.length + EVENING_TRACKS.mc.length;
+
+/** Tối nay đã đi học rồi chưa. Mỗi tối một bài, trừ khi số bài còn lại nhiều hơn số tối còn lại
+ *  (save cũ đã đi xa, hoặc đã hết 50 ngày): khi đó cho học bù để vẫn tốt nghiệp được */
+export function wentTonight(ev: EveningState, day: number) {
+  if (ev.night !== day) return false;
+  const left = ALL_LESSONS - ev.done.length;
+  return left <= Math.max(0, LAST_DAY - day);
+}
 
 /** Chứng chỉ vừa đạt được khi học xong bài `id` (để chúc mừng), hoặc null */
 export function newCert(before: EveningState, after: EveningState, track: Track) {

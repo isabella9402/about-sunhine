@@ -230,6 +230,21 @@ const TUTORIAL = [
       </>
     ),
   },
+  {
+    icon: '🌙',
+    title: 'Sau giờ làm: lớp tối & luyện nói',
+    body: (
+      <>
+        Cuối mỗi ngày, màn tổng kết có thẻ <b>🌙 Đi học tối</b> (không bắt buộc, mỗi tối 1 bài):
+        <br />🥂 <b>The Ivory Room</b>: tiếng Anh lịch thiệp, tinh tế, đầy EQ.
+        <br />🎤 <b>Stage &amp; Mic</b>: dẫn chương trình song ngữ Hàn–Anh cho sự kiện.
+        <br />
+        Lớp tối có <b>điểm và chứng chỉ riêng</b>, không ảnh hưởng XP thăng chức.
+        <br />
+        🎙️ Vào <b>📖 Sổ tay › Luyện nói</b> để đọc theo giọng mẫu: game chấm ngữ điệu, nhịp và độ rõ chữ.
+      </>
+    ),
+  },
 ];
 
 export function Tutorial() {
@@ -323,7 +338,7 @@ export function EndOfDay() {
   const s = useGame();
   const day = dayDef(s.day);
   const lv = levelFromXp(s.xp, s.stage);
-  const promoted = day.missions.some((id) => MISSIONS[id]?.kind === 'review' && s.completed.includes(id));
+  const promoted = day.missions.some((id) => MISSIONS[id]?.kind === 'review' && MISSIONS[id].stage < STAGES.length && s.completed.includes(id));
   const acc = s.dayStats.answers ? Math.round((s.dayStats.firstTry / s.dayStats.answers) * 100) : 0;
   const dayVocab = [...new Set(day.missions.flatMap((id) => MISSIONS[id]?.vocab ?? []))].filter((v) => s.vocab.includes(v));
   const sideDone = day.missions.filter((id) => MISSIONS[id]?.kind === 'side' && s.completed.includes(id)).length;
@@ -332,7 +347,9 @@ export function EndOfDay() {
     <div className="overlay">
       <div className="modal eod">
         <div className="px-font eod-title">DAY {s.day} COMPLETE!</div>
-        <p className="vi">Bạn đã hoàn thành &quot;{day.title_vi}&quot;. Hẹn gặp lại vào ngày mai!</p>
+        <p className="vi">
+          Bạn đã hoàn thành &quot;{day.title_vi}&quot;.{hasNextDay(s.day) ? ' Hẹn gặp lại vào ngày mai!' : ''}
+        </p>
         <div className="stats">
           <div>
             <b>+{s.dayStats.xp}</b>
@@ -351,6 +368,7 @@ export function EndOfDay() {
             <span>Lần bấm Dịch</span>
           </div>
         </div>
+        <EveningCard />
         <TodayAtSunshine />
         {promoted && <div className="promo">🎉 PROMOTED! Chúc mừng bạn đã lên {STAGES[s.stage - 1].title} ({STAGES[s.stage - 1].title_vi})!</div>}
         <div className="eod-level">
@@ -372,10 +390,8 @@ export function EndOfDay() {
             ⭐ Mai là Performance Review: còn thiếu ~{xpShortForTomorrowReview(progressOf(s))} XP. Mai vào 📖 Sổ tay › Luyện thêm được x3 XP mỗi câu đúng, hoặc làm side task.
           </div>
         )}
-        <EveningCard />
         <div className="next-day">
           🔜 {day.next_vi}
-          {hasNextDay(s.day) ? '' : ' (sắp ra mắt)'}
         </div>
         <div className="row-btns primary-first modal-foot">
           {hasNextDay(s.day) ? (

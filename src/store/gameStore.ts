@@ -15,6 +15,8 @@ export interface EveningState {
   done: string[];
   points: Record<Track, number>;
   night: number;
+  /** câu trả lời lớp tối đã được tính điểm (mỗi câu chỉ một lần, kể cả khi bỏ dở rồi học lại) */
+  earned?: string[];
 }
 export type GuideSetting = 'auto' | 'on' | 'off';
 
@@ -202,7 +204,15 @@ export const useGame = create<GameState>()(
           const lesson = key ? EVENING[key.split(':')[0]] : undefined;
           if (lesson) {
             const track = lesson.track ?? 'elite';
-            return { evening: { ...s.evening, points: { ...s.evening.points, [track]: s.evening.points[track] + score } } };
+            const evEarned = s.evening.earned ?? [];
+            if (evEarned.includes(key!) || s.evening.done.includes(lesson.id)) return {};
+            return {
+              evening: {
+                ...s.evening,
+                points: { ...s.evening.points, [track]: s.evening.points[track] + score },
+                earned: score > 0 ? [...evEarned, key!] : evEarned,
+              },
+            };
           }
           const correct = firstTry && score >= 20;
           const newRep = { ...s.rep };
@@ -223,7 +233,7 @@ export const useGame = create<GameState>()(
         }),
 
       recordTranslation: () =>
-        set((s) => ({
+        set((s) => (s.activeMission && EVENING[s.activeMission] ? {} : {
           totals: { ...s.totals, translations: s.totals.translations + 1 },
           dayStats: { ...s.dayStats, translations: s.dayStats.translations + 1 },
         })),
@@ -312,8 +322,16 @@ export const useGame = create<GameState>()(
       resetDay: () =>
         set((s) => {
           if (s.dayStart) {
+            // lớp tối không thuộc ngày làm việc: giữ lại từ vựng của các bài đã học
+            const r = takeDayStart(s.dayStart);
+            for (const id of s.evening.done) {
+              for (const v of EVENING[id]?.vocab ?? []) {
+                if (!r.vocab.includes(v)) r.vocab.push(v);
+                if (!r.srs[v]) r.srs[v] = s.srs[v] ?? { box: 0, due: s.day + 1 };
+              }
+            }
             return {
-              ...takeDayStart(s.dayStart),
+              ...r,
               dayStats: emptyDayStats(),
               clock: 540,
               screen: 'email',

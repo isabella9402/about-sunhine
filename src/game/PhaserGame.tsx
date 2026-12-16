@@ -37,8 +37,13 @@ export default function PhaserGame() {
       if (idle(useGame.getState().screen)) game.loop.sleep();
       else game.loop.wake();
     };
-    game.events.once(Phaser.Core.Events.READY, apply);
-    const unsub = useGame.subscribe((s, prev) => s.screen !== prev.screen && apply());
+    // chỉ cho ngủ khi văn phòng đã dựng xong (cần vòng lặp chạy để tải ảnh và tạo scene)
+    let ready = false;
+    game.events.once('office-ready', () => {
+      ready = true;
+      setTimeout(apply, 0);
+    });
+    const unsub = useGame.subscribe((s, prev) => ready && s.screen !== prev.screen && apply());
     return () => {
       unsub();
       ro.disconnect();

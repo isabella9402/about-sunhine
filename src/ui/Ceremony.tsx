@@ -70,7 +70,7 @@ export default function Ceremony() {
         {finale ? (
           <p className="vi">
             Bạn đã đi hết 50 ngày ở Sunshine: từ thực tập sinh hỏi "cà phê ở đâu ạ?" tới <b>{def.title}</b>. {totals.answers} câu trả lời, {vocabCount} từ vựng đã học.
-            Văn phòng vẫn mở cửa: cứ dạo quanh, luyện thêm từ vựng hoặc chơi lại ngày bất kỳ.
+            Văn phòng vẫn mở cửa: cứ dạo quanh, luyện thêm từ vựng hoặc chơi lại ngày cuối.
           </p>
         ) : (
           <p className="vi">

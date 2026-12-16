@@ -41,12 +41,14 @@ export function practiceLines(completed: string[]): Line[] {
   return mine.length >= 3 ? mine : pick((_, day) => day === 1);
 }
 
-type Phase = 'idle' | 'recording' | 'analyzing' | 'result';
+type Phase = 'idle' | 'recording' | 'analyzing' | 'result' | 'starting';
 
 interface Result {
   intonation: number;
   rhythm: number;
   clear: number | null;
+  /** có nhận diện chữ nhưng không nghe ra chữ nào */
+  deaf: boolean;
   words: WordMark[] | null;
   tips: string[];
   me: Contour;
@@ -71,9 +73,15 @@ export default function Speaking() {
   const rec = useRef<Recording | null>(null);
   const stopRef = useRef<(() => void) | null>(null);
   const rewarded = useRef(new Set<string>());
+  const resRef = useRef<HTMLDivElement>(null);
+  // tăng mỗi khi đổi câu hoặc rời tab: lượt ghi âm cũ thấy số khác thì tự huỷ
+  const seq = useRef(0);
 
   // tải giọng mẫu, tính sẵn đường ngữ điệu mẫu để người chơi nhìn trước
   useEffect(() => {
+    seq.current++;
+    stopRef.current?.();
+    stopRef.current = null;
     setRef(null);
     setRes(null);
     setPhase('idle');
@@ -90,6 +98,7 @@ export default function Speaking() {
 
   useEffect(
     () => () => {
+      seq.current++;
       stopRef.current?.();
       stopRecordingPlayback();
       stopSpeaking();
@@ -101,6 +110,10 @@ export default function Speaking() {
   if (!line) return <p className="vi">Hoàn thành vài task để có câu luyện nói nhé!</p>;
 
   const start = async () => {
+    if (phase === 'starting' || phase === 'recording' || phase === 'analyzing') return;
+    const my = ++seq.current;
+    const stale = () => seq.current !== my;
+    setPhase('starting');
     stopSpeaking();
     stopRecordingPlayback();
     setErr('');
@@ -111,6 +124,11 @@ export default function Speaking() {
     try {
       const refDur = ref?.dur ?? 3;
       const r = await record({ maxSeconds: Math.min(30, refDur * 2.5 + 3), onLevel: setLevel });
+      if (stale()) {
+        // đã đổi câu hoặc rời tab trong lúc chờ quyền micro: tắt micro, không chấm
+        r.stop();
+        return;
+      }
       stopRef.current = r.stop;
       setPhase('recording');
       if (sttAvailable()) {
@@ -129,6 +147,7 @@ export default function Speaking() {
       setPhase('analyzing');
       // đợi kết quả nhận diện chữ thêm tối đa 2 giây
       await Promise.race([sttDone, new Promise((ok) => setTimeout(ok, 2000))]);
+      if (stale()) return;
       rec.current = got;
       const me = contour(analyze(got.samples, got.sampleRate));
       if (me.dur < 0.4 || !ref) {
@@ -137,9 +156,12 @@ export default function Speaking() {
         return;
       }
       const p = compareProsody(ref, me);
-      const c = sttAvailable() && heard.length ? clarity(line.en, heard) : null;
+      const stt = sttAvailable();
+      const c = stt && heard.length ? clarity(line.en, heard) : null;
+      // có nhận diện chữ mà không nghe ra chữ nào: tính Rõ chữ = 0 (không để giai điệu "gánh" điểm)
+      const deaf = stt && !heard.length;
       const missed = c ? c.words.filter((w) => !w.ok).map((w) => w.text) : [];
-      const scores = [p.intonation, p.rhythm, ...(c ? [c.score] : [])];
+      const scores = [p.intonation, p.rhythm, ...(c ? [c.score] : deaf ? [0] : [])];
       const total = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
       let xp = 0;
       if (total >= 70 && !rewarded.current.has(line.en)) {
@@ -151,6 +173,7 @@ export default function Speaking() {
         intonation: p.intonation,
         rhythm: p.rhythm,
         clear: c?.score ?? null,
+        deaf,
         words: c?.words ?? null,
         tips: [...pronunciationTips(missed), ...p.tips].slice(0, 4),
         me,
@@ -158,7 +181,9 @@ export default function Speaking() {
         xp,
       });
       setPhase('result');
+      requestAnimationFrame(() => resRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
     } catch (e) {
+      if (stale()) return;
       stopStt();
       setLevel(0);
       setPhase('idle');
@@ -199,18 +224,18 @@ export default function Speaking() {
             ⏹ Dừng <span className="meter" style={{ width: `${Math.round(level * 100)}%` }} />
           </button>
         ) : (
-          <button className="btn primary" onClick={start} disabled={phase === 'analyzing' || !ref}>
-            {phase === 'analyzing' ? '⏳ Đang chấm…' : res ? '🎙️ Nói lại' : '🎙️ Nói'}
+          <button className="btn primary" onClick={start} disabled={phase === 'analyzing' || phase === 'starting' || !ref}>
+            {phase === 'starting' ? '⏳ Mở micro…' : phase === 'analyzing' ? '⏳ Đang chấm…' : res ? '🎙️ Nói lại' : '🎙️ Nói'}
           </button>
         )}
       </div>
       {err && <p className="vi speak-err">{err}</p>}
       {res && (
-        <div className="speak-res">
+        <div className="speak-res" ref={resRef}>
           <div className="speak-scores">
             <Score label="Ngữ điệu" v={res.intonation} />
             <Score label="Nhịp & tốc độ" v={res.rhythm} />
-            {res.clear !== null ? <Score label="Rõ chữ" v={res.clear} /> : <div className="score na">Rõ chữ: trình duyệt chưa hỗ trợ</div>}
+            {res.clear !== null ? <Score label="Rõ chữ" v={res.clear} /> : <div className="score na">{res.deaf ? 'Rõ chữ: máy chưa nghe ra chữ nào (0), thử nói to và gần micro hơn' : 'Rõ chữ: trình duyệt chưa hỗ trợ'}</div>}
           </div>
           <p className="speak-total">
             {res.total >= 85 ? '🌟 Nghe như người bản xứ!' : res.total >= 70 ? '👍 Tốt lắm!' : res.total >= 50 ? '🙂 Khá rồi, thử lại nhé' : '💪 Nghe mẫu thêm vài lần rồi thử lại'}{' '}
@@ -235,7 +260,7 @@ export default function Speaking() {
           </div>
         </div>
       )}
-      <button className="link-btn" onClick={next} disabled={phase === 'recording' || phase === 'analyzing'}>
+      <button className="link-btn" onClick={next} disabled={phase === 'recording' || phase === 'analyzing' || phase === 'starting'}>
         Câu khác ›
       </button>
     </div>
