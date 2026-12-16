@@ -918,6 +918,97 @@ export const PROPS: Record<string, PropArt> = {
       rect(c, 44, 14, 3, 2, '#c97b4a');
     },
   },
+  /** Bàn của người chơi (Gen Z) ở dãy WEB: nửa trái là chỗ của bạn (bàn phím RGB, trà sữa, gấu capybara,
+   *  màn hình dán sticker), nửa phải là chỗ của Daniel như bàn thường */
+  deskGenZ: {
+    w: 48, h: 30,
+    draw: (c) => {
+      block(c, 0, 6, 48, 12, 3, '#d7a46c', '#9c6a3f');
+      for (let i = 24; i < 48; i++) if (hash(i, 7, 23) < 0.12) rect(c, i, 8 + Math.floor(hash(i, 8, 23) * 8), 2, 1, '#c99460');
+      // thảm bàn tím pastel
+      rect(c, 1, 7, 22, 8, '#b9a6ff');
+      rect(c, 1, 7, 22, 1, '#d4c8ff');
+      rect(c, 1, 14, 22, 1, '#9886e0');
+      // bàn phím cơ RGB
+      rect(c, 4, 8, 13, 4, '#2a2438');
+      const rgb = ['#ff4d6d', '#ff9f1c', '#ffe14d', '#4dff88', '#4dd2ff', '#8a6bff', '#ff5fd2'];
+      for (let i = 0; i < 6; i++) {
+        rect(c, 5 + i * 2, 9, 1, 1, rgb[i]);
+        rect(c, 6 + i * 2, 10, 1, 1, rgb[(i + 2) % 7]);
+      }
+      // chuột + đế sạc tai nghe
+      rect(c, 18, 10, 2, 3, '#f2f2f6');
+      rect(c, 18, 10, 2, 1, '#ff5fd2');
+      // ly trà sữa trân châu
+      rect(c, 20, 1, 1, 4, '#ff5fa2');
+      rect(c, 19, 4, 4, 1, '#f8f8ff');
+      rect(c, 19, 5, 4, 6, '#e8c9a0');
+      rect(c, 19, 5, 1, 6, '#f3dcbc');
+      rect(c, 20, 9, 1, 1, '#3a2418');
+      rect(c, 21, 10, 1, 1, '#3a2418');
+      rect(c, 19, 10, 1, 1, '#3a2418');
+      // gấu capybara đội quả quýt
+      rect(c, 0, 3, 6, 5, '#b07a4f');
+      rect(c, 1, 2, 4, 1, '#b07a4f');
+      rect(c, 1, 3, 4, 1, '#c99268');
+      rect(c, 2, 1, 2, 1, '#ff9b2e');
+      rect(c, 3, 0, 1, 1, '#4caf50');
+      rect(c, 1, 5, 1, 1, '#2a1a10');
+      rect(c, 4, 5, 1, 1, '#2a1a10');
+      rect(c, 2, 6, 2, 1, '#8a5a35');
+      // lưng màn hình dán sticker + dải LED
+      rect(c, 4, 12, 14, 9, '#3a3448');
+      rect(c, 5, 13, 12, 7, '#4a4458');
+      rect(c, 6, 14, 3, 2, '#ff8fab');
+      rect(c, 10, 15, 2, 2, '#7ff5e6');
+      rect(c, 13, 14, 3, 2, '#ffe14d');
+      rect(c, 7, 17, 2, 2, '#8a6bff');
+      rect(c, 12, 18, 3, 1, '#4dff88');
+      rect(c, 4, 20, 14, 1, '#ff5fd2');
+      rect(c, 10, 21, 2, 2, '#3a3448');
+      // nửa của Daniel: bàn phím, cốc, lưng màn hình
+      keyboard(c, 31, 7);
+      mug(c, 26, 8, '#7aa6ff');
+      rect(c, 30, 12, 14, 9, '#3a3448');
+      rect(c, 31, 13, 12, 7, '#4a4458');
+      rect(c, 35, 15, 4, 3, '#5a5468');
+      rect(c, 36, 21, 2, 2, '#3a3448');
+      rect(c, 1, 21, 2, 2, '#5e3f25');
+      rect(c, 45, 21, 2, 2, '#5e3f25');
+    },
+  },
+  /** Ghế gaming hồng-tím có tựa đầu */
+  chairGamer: {
+    w: 12, h: 15,
+    draw: (c) => {
+      rect(c, 5, 12, 2, 2, '#4a4458');
+      rect(c, 1, 13, 10, 1, '#4a4458');
+      rect(c, 1, 14, 2, 1, '#2a2438');
+      rect(c, 9, 14, 2, 1, '#2a2438');
+      rect(c, 5, 14, 2, 1, '#2a2438');
+      rect(c, 3, 0, 6, 2, '#2a2438');
+      rect(c, 4, 0, 4, 1, '#ff5fd2');
+      rect(c, 1, 2, 10, 6, '#2a2438');
+      rect(c, 2, 2, 2, 6, '#ff5fd2');
+      rect(c, 8, 2, 2, 6, '#ff5fd2');
+      rect(c, 5, 3, 2, 3, '#8a6bff');
+      rect(c, 0, 8, 12, 2, '#3a3448');
+      rect(c, 0, 10, 12, 2, '#221c30');
+      rect(c, 1, 8, 4, 1, '#ff8fe0');
+    },
+  },
+  /** Biển neon đứng cạnh bàn người chơi */
+  neonVibe: {
+    w: 20, h: 26,
+    draw: (c) => {
+      rect(c, 0, 0, 20, 11, '#1e1638');
+      rect(c, 1, 1, 18, 9, '#2a1f4a');
+      pixelText(c, 'VIBE', 3, 3, '#ff5fd2');
+      rect(c, 3, 8, 15, 1, '#7ff5e6');
+      rect(c, 9, 11, 2, 12, '#6a6478');
+      rect(c, 6, 23, 8, 3, '#4a4458');
+    },
+  },
   deskFace: {
     w: 48, h: 28,
     draw: (c) => {
@@ -1907,6 +1998,17 @@ export const PROPS: Record<string, PropArt> = {
 /* ------------------------------------------------------------------ */
 /* Biểu tượng trên đầu NPC                                              */
 /* ------------------------------------------------------------------ */
+/** Nhãn "YOU" lơ lửng trên chỗ ngồi của người chơi */
+export function drawYouTag(c: Ctx) {
+  rect(c, 1, 0, 17, 9, '#ff5fd2');
+  rect(c, 0, 1, 19, 7, '#ff5fd2');
+  rect(c, 1, 1, 17, 7, '#8a3bd6');
+  rect(c, 2, 1, 15, 1, '#a35ff0');
+  pixelText(c, 'YOU', 4, 2, '#ffffff');
+  rect(c, 8, 9, 3, 1, '#ff5fd2');
+  rect(c, 9, 10, 1, 1, '#ff5fd2');
+}
+
 export function drawMarker(c: Ctx, kind: 'main' | 'side') {
   // khung 10×12
   const bg = kind === 'main' ? '#ffd166' : '#a0c4ff';

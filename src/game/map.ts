@@ -93,6 +93,9 @@ const pods = (deskY: number, chairY: number, xs = POD_X): PropPlacement[] =>
     { art: CHAIR_COLORS[(i + 1) % 4], x: x + 2, y: chairY },
   ]);
 
+/** Chỗ ngồi của người chơi ở dãy WEB (ghế), bàn ngay bên dưới */
+export const PLAYER_DESK = { x: 24, y: 6 };
+
 export const PROPS_LAYOUT: PropPlacement[] = [
   // HR (cửa ra khu làm việc chung ở x=8, y=6..7)
   ...vwall('wallV', 8, 2, 8, [6, 7]),
@@ -125,11 +128,16 @@ export const PROPS_LAYOUT: PropPlacement[] = [
   // Khu làm việc chung
   ...pods(3, 4),
   // dãy WEB ngồi quay mặt xuống (đối diện dãy APP), cho bớt cảm giác lớp học
-  ...[12, 16, 20, 24].flatMap((x, i) => [
+  ...[12, 16, 20].flatMap((x, i) => [
     { art: 'deskFace', x, y: 7, fw: 3 },
     { art: CHAIR_COLORS[(i + 2) % 4], x, y: 6 },
     { art: CHAIR_COLORS[(i + 3) % 4], x: x + 2, y: 6 },
   ]),
+  // bàn của người chơi (intern Web Team, Gen Z): ghế gaming, bàn phím RGB, biển neon
+  { art: 'deskGenZ', x: PLAYER_DESK.x, y: 7, fw: 3 },
+  { art: 'chairGamer', x: PLAYER_DESK.x, y: 6 },
+  { art: CHAIR_COLORS[2], x: PLAYER_DESK.x + 2, y: 6 },
+  { art: 'neonVibe', x: 27, y: 7, fw: 2 },
   { art: 'signMobile', x: 29, y: 4 },
   { art: 'signWeb', x: 11, y: 7 },
   { art: 'signData', x: 29, y: 15, fw: 2 },

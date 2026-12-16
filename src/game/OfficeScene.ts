@@ -1,12 +1,12 @@
 import Phaser from 'phaser';
 import {
-  DIRS, PROPS, T, drawClock, drawPainting, drawWorldClocks, drawWorldMap, drawFloorTile, drawKanban, drawMarker,
+  DIRS, PROPS, T, drawClock, drawPainting, drawWorldClocks, drawWorldMap, drawFloorTile, drawKanban, drawMarker, drawYouTag,
   drawNeon, drawPoster, outlineRegion, drawSign, drawWall, drawWindow, type Dir,
 } from './art';
 import { CHIBI, CHIBI_WALK, chibiFrame, chibiPal, chibiSheet } from './chibi';
 import { CREW_SCALE, CREW, LOOKS, NOT_FOR_EXTRAS, SPRITE_H, crewFrames, crewUrl, walkFrames } from './crew';
 import { setAmbienceRoom } from '../speech/ambience';
-import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
+import { EXTRAS, MAP_H, MAP_W, NPC_LAYOUT, PLAYER_DESK, PLAYER_START, PROPS_LAYOUT, WALL_ROWS, floorAt } from './map';
 import { findPath, type P } from './pathfinding';
 import { DELTA, buildGrid, canTalkFrom, talkSpots, walkable, type Grid } from './grid';
 import { DPR, baseZoomFor, clampZoom, fitZoomFor, snapZoom } from './camera';
@@ -260,6 +260,7 @@ export class OfficeScene extends Phaser.Scene {
 
     this.canvasTex('marker-main', 10, 12, (c) => drawMarker(c, 'main'));
     this.canvasTex('marker-side', 10, 12, (c) => drawMarker(c, 'side'));
+    this.canvasTex('tag-you', 19, 11, (c) => drawYouTag(c));
 
   }
 
@@ -319,6 +320,30 @@ export class OfficeScene extends Phaser.Scene {
           this.tweens.add({ targets: px, y: px.y - 7, alpha: 0, duration: 1400, onComplete: () => px.destroy() });
         },
       });
+    }
+    // bàn của bạn: đèn RGB dưới gầm đổi màu, biển neon nhấp nháy, nhãn YOU lơ lửng
+    for (const o of this.propOrigins('deskGenZ')) {
+      const under = this.add.ellipse(o.x + 12, o.y + 27, 30, 8, 0xff5fd2, 0.35).setDepth(-499).setBlendMode(Phaser.BlendModes.ADD);
+      const led = this.add.rectangle(o.x + 4, o.y + 20, 14, 1, 0xff5fd2, 1).setOrigin(0, 0).setDepth(o.y + 31);
+      const hues = [0xff5fd2, 0x8a6bff, 0x4dd2ff, 0x4dff88, 0xffe14d, 0xff9f1c];
+      let k = 0;
+      this.time.addEvent({
+        delay: 700,
+        loop: true,
+        callback: () => {
+          k = (k + 1) % hues.length;
+          under.setFillStyle(hues[k], 0.35);
+          led.setFillStyle(hues[k], 1);
+        },
+      });
+    }
+    for (const o of this.propOrigins('neonVibe')) {
+      const glow = this.add.rectangle(o.x - 2, o.y - 2, 24, 15, 0xff5fd2, 0.1).setOrigin(0, 0).setDepth(o.y + 40).setBlendMode(Phaser.BlendModes.ADD);
+      this.tweens.add({ targets: glow, fillAlpha: 0.28, yoyo: true, repeat: -1, duration: 1100, ease: 'Sine.inOut' });
+    }
+    {
+      const tag = this.add.image(PLAYER_DESK.x * T + T / 2, PLAYER_DESK.y * T - 6, 'tag-you').setOrigin(0.5, 1).setDepth(5000);
+      this.tweens.add({ targets: tag, y: tag.y - 3, yoyo: true, repeat: -1, duration: 700, ease: 'Sine.inOut' });
     }
     for (const o of this.propOrigins('arcade')) {
       const glow = this.add.rectangle(o.x + 4, o.y + 8, 10, 7, 0x7ff5e6, 0).setOrigin(0, 0).setDepth(o.y + 40).setBlendMode(Phaser.BlendModes.ADD);
