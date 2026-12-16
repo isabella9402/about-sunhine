@@ -42,9 +42,11 @@
           "next": "graph"
         },
         {
-          "text": "Not me. I'm just a junior, so I don't touch prod. Maybe ask the senior developers, they deploy much more often than I do.",
+          "text": "Not me 🙅 I'm just a little junior. I don't touch prod. I don't even look at it directly.",
           "score": 3,
-          "explain_vi": "Bạn vừa bật một feature flag trên production lúc 10:00. Bật flag cũng là chạm vào production. 😬",
+          "explain_vi": "Bạn vừa bật một feature flag trên production lúc 10:00. Bật flag cũng là chạm vào production. Đóng vai \"junior bé nhỏ\" để né không giúp Daniel tìm ra lỗi. 😬",
+          "react": "The audit log says you looked at it very directly at 10:00. Want to try again?",
+          "react_vi": "Log audit ghi là bạn nhìn rất thẳng vào nó lúc 10:00 đấy. Nói lại không?",
           "better": "No deploy from me, but I turned on the PDF preview feature flag at 10:00. Should I turn it off?",
           "retry": true
         }
@@ -65,6 +67,8 @@
           "text": "Hmm, not that I remember. Maybe it's a problem with the server itself? I only did small things this morning.",
           "score": 3,
           "explain_vi": "Bạn bật flag lúc 10:00. Hãy kể ra, kể cả khi nghĩ nó không liên quan.",
+          "react": "'Small things' is how every incident report starts. What happened at 10:00?",
+          "react_vi": "'Mấy việc nhỏ' là câu mở đầu của mọi báo cáo sự cố. 10:00 có chuyện gì?",
           "better": "Yes, I turned on the PDF preview flag at 10:00. Let's turn it off and watch the CPU.",
           "retry": true
         }
@@ -92,9 +96,11 @@
           "next": "memory"
         },
         {
-          "text": "Phew, not my problem then! Good luck 👋 I have to get back to my PDF work now, so I'll leave this one to you and the DevOps team.",
+          "text": "Not my flag, not my problem 💅 I'll manifest a lower CPU from my desk. Good luck with that one!",
           "score": 3,
-          "explain_vi": "Sự cố production là việc của cả team. Daniel vẫn đang nhìn bức tường 95%.",
+          "explain_vi": "\"Không phải flag của mình thì không phải việc của mình\" là sai: sự cố production là việc của cả team. \"Manifest\" cho CPU giảm không giúp gì Daniel. Hãy đề xuất hướng kiểm tra tiếp.",
+          "react": "I tried manifesting once. The server stayed at 95%. Got a real idea?",
+          "react_vi": "Tôi từng thử 'manifest' rồi. Server vẫn 95%. Có ý tưởng thật không?",
           "better": "Good, that rules out the flag. What else runs at 10:00? Maybe a scheduled job?",
           "retry": true
         }
@@ -115,6 +121,8 @@
           "text": "Maybe it likes mornings. Or maybe the job is just really big and slow.",
           "score": 3,
           "explain_vi": "Job không có sở thích. Hãy nghĩ về múi giờ.",
+          "react": "Jobs don't have feelings. Unlike me, right now. Think about the clock.",
+          "react_vi": "Job không có cảm xúc. Không giống tôi lúc này. Nghĩ về đồng hồ xem.",
           "better": "Maybe it's scheduled in UTC? 3 a.m. UTC is 10 a.m. here.",
           "retry": true
         }
@@ -145,8 +153,8 @@
     },
     {
       "id": "fix",
-      "npcLine": "Moving it now. Can you post a short heads-up in #dev? Three people have already asked me if the server is dying. One of them asked twice. It was Hana.",
-      "npcLine_vi": "Đang chuyển giờ đây. Bạn đăng một thông báo ngắn trong #dev được không? Đã có ba người hỏi tôi server có sắp chết không. Một người hỏi hai lần. Là Hana.",
+      "npcLine": "Moving it now. Can you post a short heads-up in #dev? Three people have already asked me if the server is dying. One of them asked with a numbered list. It was Hana.",
+      "npcLine_vi": "Đang chuyển giờ đây. Bạn đăng một thông báo ngắn trong #dev được không? Đã có ba người hỏi tôi server có sắp chết không. Một người còn hỏi kèm danh sách đánh số. Là Hana.",
       "guide_vi": "Thông báo sự cố ngắn: chuyện gì, nguyên nhân, đã xử lý thế nào, có ảnh hưởng đến người dùng không.",
       "choices": [
         {
@@ -162,6 +170,8 @@
           "text": "Everything is fine now, don't worry! Daniel fixed something on the server and the CPU is normal again. Please stop asking him about it, he's very busy.",
           "score": 8,
           "explain_vi": "Mọi người sẽ hỏi: \"something\" là gì? Hãy nói rõ nguyên nhân và cách xử lý.",
+          "react": "'Stop asking him' means they'll ask me more. I know people. I know Slack.",
+          "react_vi": "Viết 'đừng hỏi anh ấy nữa' thì họ sẽ hỏi tôi nhiều hơn. Tôi hiểu con người. Tôi hiểu Slack.",
           "better": "Heads-up: the CPU spike was the nightly report job running on UTC time. Daniel is moving it. No user impact.",
           "next": "end"
         }

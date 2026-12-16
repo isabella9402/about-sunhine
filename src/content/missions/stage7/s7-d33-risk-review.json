@@ -47,13 +47,17 @@
           "text": "Mara isn't a risk, she's the client. let's just delete both lines and add a few generic ones like 'delay' and 'budget', that should be enough for tomorrow",
           "score": 8,
           "explain_vi": "Đúng, nhưng đó mới là sửa một dòng. Log vẫn gần như trống và mai đã họp ban chỉ đạo.",
+          "react": "fair, Mara isn't a risk. but 'delay' and 'budget' aren't risks either, they're feelings",
+          "react_vi": "đúng, Mara không phải rủi ro. nhưng 'trễ' với 'ngân sách' cũng không phải, đó là cảm xúc",
           "better": "let's rebuild it properly: each risk with likelihood, impact and an owner. what am I missing?",
           "next": "missing"
         },
         {
-          "text": "2 risks is great. fewer risks = less work 👍 let's keep the log short for the steering committee, they don't like long lists, and we can add detail if they ask",
+          "text": "2 risks is great 👍 if we don't write it down, it isn't real. that's how i handle my bank balance too",
           "score": 2,
-          "explain_vi": "Rủi ro không biến mất khi bạn không ghi nó ra. Nó chỉ xuất hiện bất ngờ hơn. 🙈",
+          "explain_vi": "Rủi ro không biến mất khi bạn không ghi nó ra, cũng như số dư tài khoản vậy. Nó chỉ xuất hiện bất ngờ hơn, ngay trước ban chỉ đạo. 🙈",
+          "react": "i handled an SSL certificate like that once. it ended at 2 a.m. try again?",
+          "react_vi": "tôi từng xử lý một chứng chỉ SSL kiểu đó. kết thúc lúc 2 giờ sáng. thử lại đi?",
           "better": "let's rebuild it properly: each risk with likelihood, impact and an owner",
           "retry": true
         }
@@ -81,6 +85,8 @@
           "text": "certificates renew themselves, right? I think it's automatic on most platforms, so we can probably leave it off the list for now",
           "score": 8,
           "explain_vi": "Chứng chỉ tự gia hạn... cho tới khi không. Đây là nguyên nhân của rất nhiều sự cố thật.",
+          "react": "'automatic' is the word right before 'outage' in most of my incident reports",
+          "react_vi": "'tự động' là từ đứng ngay trước 'sự cố' trong phần lớn báo cáo sự cố của tôi",
           "better": "could you be the risk owner for the certificate? renew it this week and we close it",
           "next": "score"
         }
@@ -111,6 +117,8 @@
           "text": "medium sounds fine. Jungkook knows the system best, and if he says medium, I'd trust him. let's not overthink the scoring, we have a lot to cover",
           "score": 8,
           "explain_vi": "Hệ thống từ 2009, tài liệu scan xoay ngang, nằm trên đường găng... mà \"trung bình\"?",
+          "react": "jungkook also rated a ghost pepper 'medium'. then he cried for an hour",
+          "react_vi": "jungkook cũng chấm ớt ma là 'trung bình'. sau đó khóc cả tiếng",
           "better": "high likelihood and high impact: it's old, undocumented and on the critical path",
           "next": "twist"
         }
@@ -141,6 +149,8 @@
           "text": "let's not mention it tomorrow, it might get fixed. no point worrying the steering committee before we know what the vendor will actually do",
           "score": 8,
           "explain_vi": "Giấu rủi ro khỏi ban chỉ đạo là cách nhanh nhất để mất lòng tin. Ngày mai Bank sẽ hỏi.",
+          "react": "it might get fixed. it might also become the whole meeting tomorrow",
+          "react_vi": "có thể nó được sửa. cũng có thể nó thành toàn bộ cuộc họp ngày mai",
           "better": "let's log it as a dependency and put it on tomorrow's steering agenda with two options",
           "next": "appetite"
         }
@@ -161,6 +171,8 @@
           "text": "ok, let's wait and see. maybe the vendor will move the date on their own, and we don't want to push them while the contract is being renewed",
           "score": 10,
           "explain_vi": "\"Chờ xem\" với một phụ thuộc rơi đúng ngày ra mắt là quá mạo hiểm.",
+          "react": "wait and see is a great strategy for bread dough. not for launch weekends",
+          "react_vi": "chờ xem là chiến lược tuyệt vời cho bột bánh mì. không phải cho cuối tuần ra mắt",
           "better": "let's ask Mara to make that call this week, and plan a Monday launch as our backup",
           "next": "appetite"
         }
@@ -168,8 +180,8 @@
     },
     {
       "id": "appetite",
-      "npcLine": "makes sense. question from Bank, via Copter: 'how much risk are we taking on?' he means the referral feature too. he said it while holding the cookie jar very tightly 🍪 Copter says the lid made a noise",
-      "npcLine_vi": "hợp lý. câu hỏi từ Bank, qua Copter: 'chúng ta đang chấp nhận bao nhiêu rủi ro?' ý anh ấy là cả tính năng giới thiệu nữa. anh ấy nói câu đó trong khi ôm chặt hũ bánh quy 🍪 Copter nói cái nắp kêu lên một tiếng",
+      "npcLine": "makes sense. question from Bank, via Copter: 'how much risk are we taking on?' he means the referral feature too. he said it while squeezing his stress ball very tightly 🫠 Copter says the stress ball squeaked",
+      "npcLine_vi": "hợp lý. câu hỏi từ Bank, qua Copter: 'chúng ta đang chấp nhận bao nhiêu rủi ro?' ý anh ấy là cả tính năng giới thiệu nữa. anh ấy nói câu đó trong khi bóp chặt quả bóng xả stress 🫠 Copter nói quả bóng kêu chít một tiếng",
       "guide_vi": "Risk appetite = khẩu vị rủi ro, mức rủi ro tổ chức sẵn sàng chấp nhận. Trả lời sếp ngắn gọn: mức chấp nhận, điều kiện, người phụ trách.",
       "choices": [
         {
@@ -188,9 +200,11 @@
           "next": "end"
         },
         {
-          "text": "tell him no risk at all. we have a plan for everything, the team is strong, and the client is happy, so he can relax about the launch this weekend. I'd even bet a cookie on it",
+          "text": "tell him no risk at all. we have a plan for everything, the team is strong, and the client is happy, so he can relax about the launch this weekend. I'd even bet my weekend on it",
           "score": 8,
           "explain_vi": "Không có dự án nào \"không rủi ro\". Bank biết điều đó, và giờ Bank nghi ngờ bạn.",
+          "react": "your weekend is already in the RAID log. under 'risks'",
+          "react_vi": "cuối tuần của bạn đã nằm trong RAID log rồi. ở mục 'rủi ro'",
           "better": "tell him our risk appetite for launch is low: referral only switches on with fraud checks and legal approval",
           "next": "end"
         }

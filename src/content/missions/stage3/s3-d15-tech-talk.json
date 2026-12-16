@@ -21,8 +21,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Great talk! \"How we built PDF export in one sprint.\" Your slides were pixel-perfect. I checked. Twice. Q&A time! Hana first. She has eleven questions. Hana: \"Why on the server, and not in the browser?\"",
-      "npcLine_vi": "Bài nói hay lắm! \"Chúng tôi làm tính năng xuất PDF trong một sprint như thế nào.\" Slide của bạn chuẩn từng pixel. Mình kiểm tra rồi. Hai lần. Đến giờ hỏi đáp! Hana trước. Cô ấy có mười một câu hỏi. Hana: \"Tại sao làm trên server, mà không làm trên trình duyệt?\"",
+      "npcLine": "Great talk! \"How we built PDF export in one sprint.\" Your slides were pixel-perfect. I checked. With a ruler. Q&A time! Hana first. She has eleven questions. Hana: \"Why on the server, and not in the browser?\"",
+      "npcLine_vi": "Bài nói hay lắm! \"Chúng tôi làm tính năng xuất PDF trong một sprint như thế nào.\" Slide của bạn chuẩn từng pixel. Mình kiểm tra rồi. Bằng thước kẻ. Đến giờ hỏi đáp! Hana trước. Cô ấy có mười một câu hỏi. Hana: \"Tại sao làm trên server, mà không làm trên trình duyệt?\"",
       "guide_vi": "Tech talk = buổi chia sẻ kỹ thuật nội bộ. Trả lời câu hỏi: ý chính trước, một lý do cụ thể, ngắn gọn.",
       "choices": [
         {
@@ -44,13 +44,17 @@
           "text": "Because Jungkook said so. He has been here for years and knows the old PDF code, so we just trusted him and didn't compare the options.",
           "score": 8,
           "explain_vi": "Có thể đúng, nhưng không phải lý do kỹ thuật. Jungkook đang nhìn bạn.",
+          "react": "Jungkook is sitting right behind you. He just cracked his knuckles.",
+          "react_vi": "Jungkook ngồi ngay sau lưng bạn đó. Cậu ấy vừa bẻ khớp tay.",
           "better": "In short: Vietnamese fonts. On the server, we control the fonts.",
           "next": "elaborate"
         },
         {
-          "text": "Next question, please. We only have ten minutes, and I'd like to answer questions about the demo first.",
+          "text": "Great question! I'll answer it in my next talk. Next year. Please subscribe and hit the bell.",
           "score": 2,
-          "explain_vi": "Bỏ qua câu hỏi đầu tiên của thực tập sinh? Hana sẽ không dám hỏi mười câu còn lại nữa.",
+          "explain_vi": "Hẹn \"năm sau\" kiểu YouTuber là né câu hỏi đầu tiên của thực tập sinh. Hana sẽ không dám hỏi mười câu còn lại nữa.",
+          "react": "Hana is actually looking for the bell. Please answer her. Try again?",
+          "react_vi": "Hana đang tìm cái chuông thật đấy. Trả lời em ấy đi. Nói lại nhé?",
           "better": "Good question! In short: Vietnamese fonts. On the server, we control the fonts.",
           "retry": true
         }
@@ -81,6 +85,8 @@
           "text": "We tested it. It works. We checked a lot of reports on staging and nothing looked wrong, so we feel confident. I can send you the details later if you want.",
           "score": 8,
           "explain_vi": "V hỏi \"thế nào\", không hỏi \"có hay không\". Hãy nói cụ thể.",
+          "react": "'It works' is not a test plan. Kevin is shaking his tiny head.",
+          "react_vi": "'Nó chạy' không phải kế hoạch test. Kevin đang lắc cái đầu bé xíu kìa.",
           "better": "We wrote unit tests for page breaks, and Tomás tested real client reports on staging.",
           "next": "twist"
         }
@@ -111,13 +117,17 @@
           "text": "It should be about the same in production. The servers are fast, and I don't think the cache makes a big difference. I wouldn't worry.",
           "score": 8,
           "explain_vi": "\"Chắc cũng vậy\" là đoán. Daniel làm DevOps, anh ấy biết không có cache thì khác nhiều.",
+          "react": "Daniel's eyebrow just went up one pixel. I measured. That's a lot for Daniel.",
+          "react_vi": "Lông mày Daniel vừa nhướng lên một pixel. Mình đo rồi. Với Daniel thế là nhiều lắm.",
           "better": "Good point, you're right. I'll run a proper benchmark and get back to you by Monday.",
           "next": "deep"
         },
         {
-          "text": "My benchmark is correct. I measured it myself. I ran it ten times on my laptop and the result was always the same, so please trust me.",
+          "text": "Trust me, I benchmarked it on my laptop. It has RGB lights, so it's basically a server.",
           "score": 2,
-          "explain_vi": "Tự đo không có nghĩa là đo đúng. Daniel vừa chỉ ra lý do cụ thể.",
+          "explain_vi": "Laptop có đèn RGB không phải là server production. Tự đo trên laptop, lại có cache, không có nghĩa là đo đúng. Daniel vừa chỉ ra lý do cụ thể.",
+          "react": "RGB adds about 0% speed. I checked. Want to answer Daniel again?",
+          "react_vi": "Đèn RGB tăng tốc khoảng 0%. Mình kiểm tra rồi. Trả lời lại Daniel nhé?",
           "better": "Good point, you're right: that was with the cache. I'll run a proper benchmark and get back to you.",
           "retry": true
         }
@@ -142,6 +152,8 @@
           "text": "Not really. Please don't tell anyone. It was embarrassing, and I'd like to forget it ever happened, okay? Let's move on.",
           "score": 3,
           "explain_vi": "Cả phòng vừa thấy rồi. Và giấu lỗi là bài học tệ nhất cho thực tập sinh.",
+          "react": "There are forty people and a live stream here. Too late for secrets. Try again?",
+          "react_vi": "Ở đây có bốn mươi người và cả livestream. Muộn rồi, không giấu được đâu. Nói lại nhé?",
           "better": "Totally normal. If someone finds a mistake, say thanks and fix it.",
           "retry": true
         }
@@ -173,6 +185,8 @@
           "text": "Yes! I'll explain everything myself. I know the whole system well, so we don't need to bring other people, and I can do it tomorrow.",
           "score": 10,
           "explain_vi": "Nhiệt tình, nhưng bảo mật cần cả tech lead và DevOps. Đừng gánh một mình.",
+          "react": "A solo security deep dive? Even my CSS needs a reviewer.",
+          "react_vi": "Một mình đi deep dive bảo mật? Đến CSS của mình còn cần người review.",
           "better": "Happy to! A security deep dive needs J-Hope and Daniel too. I'll set up a call next week.",
           "next": "close"
         }
@@ -197,6 +211,8 @@
           "text": "That's all. Thank you! I hope you enjoyed it, and I'm sorry if the talk was too long. If you have more questions, you can find me in the office.",
           "score": 10,
           "explain_vi": "Ổn, nhưng mọi người sẽ hỏi slide ở đâu. Hãy nói luôn.",
+          "react": "Nice! But forty people are about to ask you where the slides are.",
+          "react_vi": "Hay! Nhưng bốn mươi người sắp hỏi bạn slide ở đâu đấy.",
           "better": "Thanks for coming! Slides and the corrected benchmark will be in #knowledge-sharing today.",
           "next": "end"
         }
@@ -204,8 +220,8 @@
     },
     {
       "id": "end",
-      "npcLine": "Applause! 👏 Bank claps twice. Exactly twice. Copter writes it down. ...Also, slide 4 was 1 pixel off. I fixed it while you were talking. You're welcome.",
-      "npcLine_vi": "Vỗ tay! 👏 Bank vỗ tay hai cái. Đúng hai cái. Copter ghi lại. ...À, slide 4 bị lệch 1 pixel. Mình đã sửa trong lúc bạn đang nói. Không có gì.",
+      "npcLine": "Applause! 👏 Bank claps. Three slow, exact claps. Copter writes it down. ...Also, slide 4 was 1 pixel off. I fixed it while you were talking. You're welcome.",
+      "npcLine_vi": "Vỗ tay! 👏 Bank vỗ tay. Ba cái, chậm và chính xác. Copter ghi lại. ...À, slide 4 bị lệch 1 pixel. Mình đã sửa trong lúc bạn đang nói. Không có gì.",
       "guide_vi": "Hỏi đáp sau tech talk: trả lời ngắn, cho ví dụ thật, thừa nhận khi sai và hẹn quay lại, kéo đúng người vào yêu cầu lớn.",
       "end": true
     }

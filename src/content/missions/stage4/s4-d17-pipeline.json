@@ -22,8 +22,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hey. Your branch broke the pipeline. Before you ask: no, it's not DNS. I checked. Twice. Let me guess: the tests pass on your laptop? They always pass on the laptop.",
-      "npcLine_vi": "Chào. Nhánh của bạn làm hỏng pipeline. Trước khi bạn hỏi: không, không phải DNS. Tôi kiểm tra rồi. Hai lần. Để tôi đoán: test chạy qua trên laptop của bạn đúng không? Trên laptop lúc nào cũng qua.",
+      "npcLine": "Hey. Your branch broke the pipeline. Before you ask: no, it's not DNS. I checked. With a ping and a prayer. Let me guess: the tests pass on your laptop? They always pass on the laptop.",
+      "npcLine_vi": "Chào. Nhánh của bạn làm hỏng pipeline. Trước khi bạn hỏi: không, không phải DNS. Tôi kiểm tra rồi. Bằng lệnh ping và một lời cầu nguyện. Để tôi đoán: test chạy qua trên laptop của bạn đúng không? Trên laptop lúc nào cũng qua.",
       "guide_vi": "\"Pipeline\" = chuỗi bước tự động: build, test, deploy. Khi pipeline đỏ, đừng bào chữa; hãy đề nghị cùng đọc log. 💬 \"It's always DNS\" = câu đùa kinh điển của dân hạ tầng.",
       "choices": [
         {
@@ -45,6 +45,8 @@
           "text": "Yes! So the pipeline is wrong, not my code. Can you restart the pipeline? I think it's just having a bad day.",
           "score": 3,
           "explain_vi": "Pipeline hiếm khi sai. Và Daniel đang đứng ngay đây. 😐",
+          "react": "Pipelines don't have bad days. I do. Today is becoming one. Again?",
+          "react_vi": "Pipeline không có ngày tồi tệ. Tôi thì có. Hôm nay đang thành một ngày như vậy. Nói lại?",
           "better": "They pass locally, so something is different in CI. Can we read the log together?",
           "retry": true
         }
@@ -75,6 +77,8 @@
           "text": "Can I just re-run it? Sometimes the pipeline is just slow or unlucky, and it goes green the second time.",
           "score": 4,
           "explain_vi": "Chạy lại không sửa được lỗi múi giờ. Nó sẽ đỏ lại, đúng 7 tiếng một lần. 😅",
+          "react": "Sure. And I'll re-roll my salary until it's bigger. Try again.",
+          "react_vi": "Được thôi. Rồi tôi cũng quay lại lương cho tới khi nó to hơn. Nói lại đi.",
           "better": "It's a time zone bug! My code uses local time. On my laptop that's UTC+7, in CI it's UTC.",
           "retry": true
         }
@@ -105,6 +109,8 @@
           "text": "Let's skip that test for now and fix it later. It fails randomly anyway, so it's only slowing everyone down.",
           "score": 8,
           "explain_vi": "\"Later\" trong phần mềm thường có nghĩa là \"không bao giờ\".",
+          "react": "'Later.' My favourite word. It's where tickets go to retire.",
+          "react_vi": "'Để sau.' Từ tôi thích nhất. Đó là nơi ticket về hưu.",
           "better": "I'll store times in UTC and convert to each user's time zone, and use a fake clock in the test.",
           "next": "skip"
         }
@@ -123,9 +129,11 @@
           "next": "twist"
         },
         {
-          "text": "It's only London. Only 120 managers will see the wrong time, and they can check the time zone themselves.",
+          "text": "120 managers is basically nobody. My TikTok videos get more views than that.",
           "score": 2,
-          "explain_vi": "120 quản lý. Và họ có email của Bank. 😬",
+          "explain_vi": "So sánh 120 quản lý của khách hàng với lượt xem TikTok? Mỗi người trong số đó đều nhận báo cáo sai giờ. Và họ có email của Bank. 😬",
+          "react": "Your TikTok viewers don't sign our contract. Those 120 do. Want to try again?",
+          "react_vi": "Người xem TikTok của bạn không ký hợp đồng với mình. 120 người kia thì có. Nói lại không?",
           "better": "Fair point. I'll fix the time zone handling properly and use a fake clock in the test.",
           "retry": true
         }
@@ -156,6 +164,8 @@
           "text": "Oh no. Sorry! I'll revert everything right now and we can try again from the old version, just to be safe.",
           "score": 5,
           "explain_vi": "Hoảng loạn revert khi chưa biết nguyên nhân. Kiểm tra diff trước đã.",
+          "react": "Revert everything? Slow down. Panic is not a debugging tool. Check first?",
+          "react_vi": "Revert hết à? Chậm lại. Hoảng loạn không phải công cụ debug. Kiểm tra trước đã?",
           "better": "I don't think so, but let me check. My diff only touches the scheduler. Could it be the deploy key?",
           "retry": true
         }
@@ -186,6 +196,8 @@
           "text": "It's fixed now, so let's deploy straight to production. Staging already failed twice, and we're wasting time.",
           "score": 3,
           "explain_vi": "Bỏ qua staging sau hai lần đỏ liên tiếp? Daniel vừa già thêm một tuổi. 😐",
+          "react": "Skip staging after two red runs? My blood pressure has a dashboard too. Again?",
+          "react_vi": "Bỏ qua staging sau hai lần đỏ? Huyết áp của tôi cũng có dashboard đấy. Nói lại?",
           "better": "Green tests in CI, then deploy to staging and check a test report arrives at 8 a.m.",
           "retry": true
         }

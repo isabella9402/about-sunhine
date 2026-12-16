@@ -20,8 +20,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "I think I broke staging. The build is red. Daniel is making his serious face. On release day. Am I fired? I already wrote my resignation letter. Twice.",
-      "npcLine_vi": "Hình như em làm hỏng staging rồi. Build đang đỏ. Daniel đang làm mặt nghiêm túc. Đúng ngày release. Em bị đuổi việc không? Em đã viết sẵn đơn nghỉ việc rồi. Hai lần.",
+      "npcLine": "I think I broke staging. The build is red. Daniel is making his serious face. On release day. Am I fired? I already wrote my resignation letter. In two languages.",
+      "npcLine_vi": "Hình như em làm hỏng staging rồi. Build đang đỏ. Daniel đang làm mặt nghiêm túc. Đúng ngày release. Em bị đuổi việc không? Em đã viết sẵn đơn nghỉ việc rồi. Bằng hai thứ tiếng.",
       "guide_vi": "Blameless = không đổ lỗi: tìm hiểu chuyện gì xảy ra, không tìm ai có lỗi. Staging = môi trường thử nghiệm giống production. Revert = hoàn tác một commit. Trước tiên: trấn an, rồi gỡ cho team, rồi mới tìm nguyên nhân.",
       "choices": [
         {
@@ -40,9 +40,11 @@
           "next": "what"
         },
         {
-          "text": "Who told you to touch staging?! It's release day, and everyone needs it to work. Now Daniel has to stop everything because of you!",
+          "text": "Broke staging on release day? Iconic. This is your villain origin story. Daniel will tell it at every party.",
           "score": 2,
-          "explain_vi": "Hana đã sợ sẵn rồi. La mắng chỉ khiến lần sau cô ấy giấu lỗi.",
+          "explain_vi": "Đùa kiểu \"câu chuyện khởi đầu của phản diện\" khi Hana đang hoảng chỉ làm em ấy sợ hơn, và lần sau sẽ giấu lỗi. Build thì vẫn đỏ. Hãy trấn an và cùng revert.",
+          "react": "Villain? I cried when I stepped on an ant yesterday. Can we just fix it?",
+          "react_vi": "Phản diện ạ? Hôm qua em giẫm phải con kiến còn khóc. Mình sửa luôn được không ạ?",
           "better": "You're not fired. We do blameless here. Let's revert your commit first.",
           "retry": true
         }
@@ -73,6 +75,8 @@
           "text": "Never touch the config again. Only senior developers should change it. If you need a setting, ask one of us first, and we'll do it for you.",
           "score": 5,
           "explain_vi": "Cấm đoán không dạy được gì. Hana vẫn cần test trên máy mình.",
+          "react": "Never? Then how do I test anything? Is there another way?",
+          "react_vi": "Không bao giờ ạ? Vậy em test bằng gì? Có cách nào khác không ạ?",
           "better": "Revert that commit, then keep your local settings in a .env file that git ignores.",
           "retry": true
         }
@@ -80,8 +84,8 @@
     },
     {
       "id": "end",
-      "npcLine": "Reverted! The build is green! Daniel smiled. I think. It was very small. I put a sticky note on my screen: \"Staging is not my laptop.\" I wrote it twice. Also, I deleted the resignation letters. Both.",
-      "npcLine_vi": "Hoàn tác rồi! Build xanh rồi! Daniel cười. Em nghĩ vậy. Nụ cười rất nhỏ. Em dán một tờ giấy nhớ lên màn hình: \"Staging không phải laptop của mình.\" Em viết hai lần. À, em xóa hai lá đơn nghỉ việc rồi. Cả hai.",
+      "npcLine": "Reverted! The build is green! Daniel smiled. I think. It was very small. I put a sticky note on my screen: \"Staging is not my laptop.\" In capital letters. Also, I deleted the resignation letters. Both.",
+      "npcLine_vi": "Hoàn tác rồi! Build xanh rồi! Daniel cười. Em nghĩ vậy. Nụ cười rất nhỏ. Em dán một tờ giấy nhớ lên màn hình: \"Staging không phải laptop của mình.\" Viết bằng chữ in hoa. À, em xóa hai lá đơn nghỉ việc rồi. Cả hai.",
       "guide_vi": "Khi đồng nghiệp gây lỗi: trấn an, gỡ cho team trước, tìm nguyên nhân không đổ lỗi, rồi sửa cả quy trình.",
       "end": true
     }

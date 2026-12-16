@@ -44,6 +44,8 @@
           "text": "Maybe it's the internet? Mara's office Wi-Fi is always slow, so the problem could be on their side.",
           "score": 8,
           "explain_vi": "Đoán mò khi chưa đo gì. Jungkook sẽ phản đối.",
+          "react": "Mara's Wi-Fi? Bro, I'm testing from my desk. My Wi-Fi is fine.",
+          "react_vi": "Wi-Fi của Mara á? Mình đang test ngay tại bàn mà. Wi-Fi mình ổn.",
           "better": "Let's not guess. I'll look at the query plan first and measure each part of the request.",
           "next": "internet"
         }
@@ -65,6 +67,8 @@
           "text": "Let's buy faster internet. The office connection is shared by 40 people, so a second line should help.",
           "score": 2,
           "explain_vi": "Vẫn đang đoán. Và tốn tiền. 😅",
+          "react": "A second line won't fix one slow query, bro. Let's measure. Try again?",
+          "react_vi": "Thêm một đường truyền không sửa được một câu query chậm đâu. Đo đi. Nói lại nhé?",
           "better": "Let's look at the query plan and measure each part of the request.",
           "retry": true
         }
@@ -89,6 +93,8 @@
           "text": "The database is just slow? Maybe it needs more memory, or we should move to a bigger instance, that usually helps.",
           "score": 10,
           "explain_vi": "Database không chậm, nó đang làm đúng điều ta bảo: đọc hai triệu dòng. Thiếu chỉ mục.",
+          "react": "More memory? Bro, it's not tired. It's reading the whole table like a novel.",
+          "react_vi": "Thêm bộ nhớ á? Nó không mệt đâu. Nó đang đọc cả cái bảng như đọc tiểu thuyết.",
           "better": "There's no index on the columns we filter by, so the database reads every row.",
           "next": "lock"
         }
@@ -113,6 +119,8 @@
           "text": "The database is just slow? Maybe the cloud provider has a problem today, or we have too many connections open.",
           "score": 10,
           "explain_vi": "Database không chậm, nó đang làm đúng điều ta bảo: đọc hai triệu dòng. Thiếu chỉ mục.",
+          "react": "Blame the cloud? The cloud is fine. Our query is doing push-ups on two million rows.",
+          "react_vi": "Đổ cho cloud á? Cloud vẫn ổn. Query của mình đang hít đất trên hai triệu dòng.",
           "better": "There's no index on the columns we filter by, so the database reads every row.",
           "next": "lock"
         }
@@ -143,6 +151,8 @@
           "text": "Just add it now. It'll be fast. Two million rows is nothing for a modern database, and we have a backup anyway.",
           "score": 3,
           "explain_vi": "\"Sẽ nhanh thôi\" là câu cuối trước nhiều sự cố. 😬",
+          "react": "'It'll be fast' is what I said before my last gym injury. Try again?",
+          "react_vi": "'Sẽ nhanh thôi' là câu mình nói trước lần chấn thương gần nhất ở phòng gym. Nói lại nhé?",
           "better": "Let's create it concurrently, so the table isn't locked, and test it on staging first.",
           "retry": true
         }
@@ -173,6 +183,8 @@
           "text": "Three seconds is fine. Ship it. Users can wait three seconds, and we can tune it after the demo, I promise.",
           "score": 3,
           "explain_vi": "Ba giây vẫn là chậm, và nguyên nhân đang nằm ngay trong log. 😅",
+          "react": "Three seconds is a whole coffee sip, bro. And the answer's in the log. Again?",
+          "react_vi": "Ba giây là một ngụm cà phê đấy. Mà câu trả lời nằm ngay trong log. Nói lại?",
           "better": "That's an N+1 query! Let's load the owners in one query with a join.",
           "retry": true
         }
@@ -204,6 +216,8 @@
           "text": "If nobody complains, it worked. Complaints come fast on Monday, so silence is a good sign.",
           "score": 3,
           "explain_vi": "Người dùng thường không phàn nàn. Họ chỉ... rời đi. 😢",
+          "react": "Silence on Monday usually means everyone's still waiting for the page. Again?",
+          "react_vi": "Thứ Hai mà im lặng thường là vì mọi người vẫn đang chờ trang tải. Nói lại?",
           "better": "Let's measure latency before and after: the median and the slowest 5% of page loads.",
           "retry": true
         }
