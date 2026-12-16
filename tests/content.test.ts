@@ -7,7 +7,7 @@ import { NPC_LAYOUT } from '../src/game/map';
 import { channelOf, isMainLike, missionsOfDay } from '../src/systems/missions';
 import manifest from '../src/content/audio-manifest.json';
 import voices from '../src/content/voices.json';
-import { audioKey } from '../src/speech/tts';
+import { audioKey, voiceForSender } from '../src/speech/tts';
 
 const missions = Object.values(MISSIONS);
 /** mission thường + sự kiện bất ngờ: cùng luật hội thoại */
@@ -144,7 +144,7 @@ describe('voice clips', () => {
     spoken.push([voices.narrator, v.term, v.id], [voices.narrator, v.example, v.id]);
     for (const c of v.collocations ?? []) spoken.push([voices.narrator, c, v.id]);
   }
-  for (const d of DAYS) spoken.push([voices.narrator, d.email.body.join(' '), `day ${d.day} email`]);
+  for (const d of DAYS) spoken.push([voiceForSender(d.email.from, Object.values(NPCS)), d.email.body.join(' '), `day ${d.day} email`]);
 
   it('every NPC has a voice and every voice has a blend recipe', () => {
     for (const id of Object.keys(NPCS)) expect(npcVoice[id], id).toBeDefined();

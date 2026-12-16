@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { useGame } from '../store/gameStore';
 import { dayDef, hasNextDay } from '../systems/missions';
 import { levelFromXp } from '../systems/progression';
-import { STAGES, MISSIONS } from '../content';
-import { speak, stopSpeaking, ttsAvailable } from '../speech/tts';
+import { STAGES, MISSIONS, NPCS } from '../content';
+import { speak, stopSpeaking, ttsAvailable, voiceForSender } from '../speech/tts';
 import { PlayerPortrait } from './Portrait';
 import type { PlayerProfile } from '../content/types';
 
@@ -251,9 +251,10 @@ export function MorningEmail() {
   const email = dayDef(day).email;
   const profile = useGame((s) => s.profile);
   const sound = useGame((s) => s.settings.sound);
+  const voice = voiceForSender(email.from, Object.values(NPCS));
   // email buổi sáng tự đọc như tin nhắn Slack; đóng email thì dừng đọc
   useEffect(() => {
-    if (sound && ttsAvailable()) speak(email.body.join(' '), { slow: useGame.getState().settings.slowSpeech });
+    if (sound && ttsAvailable()) speak(email.body.join(' '), { voice, slow: useGame.getState().settings.slowSpeech });
     return () => stopSpeaking();
   }, [day, sound]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
@@ -283,7 +284,7 @@ export function MorningEmail() {
           ))}
         </div>
         <div className="tools">
-          {ttsAvailable() && <button onClick={() => speak(email.body.join(' '), { slow })}>🔊 Listen</button>}
+          {ttsAvailable() && <button onClick={() => speak(email.body.join(' '), { voice, slow })}>🔊 Listen</button>}
           <button className={vi ? 'on' : ''} onClick={() => setVi(!vi)}>
             💡 Hướng dẫn
           </button>

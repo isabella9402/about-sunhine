@@ -121,8 +121,12 @@ def collect(only=None):
         add(voices['narrator'], v['example'])
         for c in v.get('collocations', []):
             add(voices['narrator'], c)
+    npc_by_name = {n['name'].lower(): n['id'] for n in json.load(open(os.path.join(C, 'npcs.json'), encoding='utf-8'))}
+    def email_voice(frm):  # giống voiceForSender() trong src/speech/tts.ts
+        nid = npc_by_name.get(re.split(r'[(<]', frm)[0].strip().lower())
+        return npc_voice[nid] if nid else voices['narrator']
     for d in json.load(open(os.path.join(C, 'days.json'), encoding='utf-8')):
-        add(voices['narrator'], ' '.join(d['email']['body']))
+        add(email_voice(d['email']['from']), ' '.join(d['email']['body']))
     return items
 
 

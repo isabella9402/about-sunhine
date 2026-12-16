@@ -9,6 +9,13 @@ const available = new Set<string>(manifest as string[]);
 export const PLAYER_VOICE = voices.player;
 export const NARRATOR_VOICE = voices.narrator;
 export const voiceForNpc = (npcId: string) => (voices.npc as Record<string, string>)[npcId] ?? NARRATOR_VOICE;
+/** Giọng đọc email: giọng của người gửi nếu là nhân vật (khớp tên trước "(" hoặc "<"), bot thì giọng dẫn truyện.
+ *  Giống email_voice() trong scripts/gen_audio.py */
+export function voiceForSender(from: string, npcs: readonly { id: string; name: string }[]) {
+  const name = from.split(/[(<]/)[0].trim().toLowerCase();
+  const n = npcs.find((x) => x.name.toLowerCase() === name);
+  return n ? voiceForNpc(n.id) : NARRATOR_VOICE;
+}
 
 /** FNV-1a 32-bit của "voice|text", giống hàm key() trong scripts/gen_audio.py */
 export function audioKey(voice: string, text: string) {
