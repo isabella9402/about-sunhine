@@ -24,8 +24,8 @@
       "guide_vi": "Review code cho người mới: khen điều làm tốt trước (give credit), rồi góp ý mang tính xây dựng (constructive), kèm lý do. 💬 \"rubber-stamp\" = duyệt cho có, không đọc.",
       "choices": [
         {
-          "text": "I'd start with what works: \"Nice job, the export works! 🎉 Could we split doEverything() into smaller functions?\"",
-          "text_vi": "Em sẽ bắt đầu bằng điểm làm tốt: \"Làm tốt lắm, chức năng xuất chạy rồi! 🎉 Mình tách doEverything() thành các hàm nhỏ hơn được không?\"",
+          "text": "Start with praise: \"Nice, the export works! 🎉 Could we split doEverything() into smaller functions?\"",
+          "text_vi": "Bắt đầu bằng lời khen: \"Hay quá, chức năng xuất chạy rồi! 🎉 Mình tách doEverything() thành các hàm nhỏ hơn được không?\"",
           "score": 25,
           "rep": {
             "team": 1
@@ -83,6 +83,15 @@
           "better": "\"Great start, it works! Could we split this into smaller functions? Happy to pair on it.\"",
           "better_vi": "\"Khởi đầu tốt lắm, chạy rồi! Mình tách nó thành các hàm nhỏ hơn được không? Mình sẵn sàng làm cùng em.\"",
           "retry": true
+        },
+        {
+          "text": "\"Good job! But this function is too much long. Can you make it more short?\"",
+          "text_vi": "\"Làm tốt lắm! Nhưng hàm này dài quá. Em làm ngắn lại được không?\"",
+          "score": 10,
+          "explain_vi": "Mở đầu khen là đúng, nhưng sai so sánh: \"too much long\" → \"too long\"; \"more short\" → \"shorter\". Và nên gợi ý cách tách cụ thể.",
+          "better": "\"Good job! This function is a bit long. Could we split it into smaller ones?\"",
+          "better_vi": "\"Làm tốt lắm! Hàm này hơi dài. Mình tách thành các hàm nhỏ hơn được không?\"",
+          "next": "pushback"
         }
       ]
     },
@@ -93,8 +102,8 @@
       "guide_vi": "Công nhận phần đúng, rồi giải thích lý do của best practice bằng ví dụ thực tế.",
       "choices": [
         {
-          "text": "\"True, it's faster to write! But we read code ten times more than we write it. Small functions are easier to test and fix at 2 a.m.\"",
-          "text_vi": "\"Đúng, viết thì nhanh hơn! Nhưng mình đọc code nhiều gấp mười lần viết. Hàm nhỏ dễ test hơn và dễ sửa hơn lúc 2 giờ sáng.\"",
+          "text": "\"True, it's faster to write! But we read code ten times more than we write it. Small functions are easier to fix.\"",
+          "text_vi": "\"Đúng, viết thì nhanh hơn! Nhưng mình đọc code nhiều gấp mười lần viết. Hàm nhỏ thì dễ sửa hơn.\"",
           "score": 25,
           "rep": {
             "team": 1
@@ -181,6 +190,15 @@
           "better": "We rotate the key first, then move it to an environment variable.",
           "better_vi": "Mình đổi khóa trước, rồi chuyển nó sang biến môi trường.",
           "retry": true
+        },
+        {
+          "text": "Right. We need rotate the key and use environment variable instead.",
+          "text_vi": "Đúng rồi. Mình cần đổi key và dùng biến môi trường thay thế.",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng: \"need rotate\" → \"need to rotate\" (need + to + động từ); \"use environment variable\" → \"use an environment variable\".",
+          "better": "Right. We need to rotate the key and use an environment variable instead.",
+          "better_vi": "Đúng rồi. Mình cần đổi key và dùng biến môi trường thay thế.",
+          "next": "approve"
         }
       ]
     },

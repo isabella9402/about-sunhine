@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "talk",
-  "title": "Stand-up: the CEO is watching",
-  "title_vi": "Stand-up: CEO đứng xem",
+  "title": "Delivery review: the CEO sits in",
+  "title_vi": "Họp rà soát triển khai: CEO ngồi dự",
   "npc": "jhope",
   "location": "meeting_room",
   "vocab": [
@@ -18,13 +18,13 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "J-Hope, whispering: \"Code red. Bank is attending stand-up. For the first time ever. He's standing by the whiteboard holding an egg tart, and nobody knows why.\" Bank nods once. Nobody moves. J-Hope, louder: \"Director! Board day! You go first, show them how it's done. BLUF, like we practised!\"",
-      "npcLine_vi": "J-Hope thì thầm: \"Báo động đỏ. Anh Bank đến dự stand-up. Lần đầu tiên trong lịch sử. Anh ấy đứng cạnh bảng trắng, tay cầm bánh tart trứng, và không ai biết tại sao.\" Bank gật đầu một cái. Không ai nhúc nhích. J-Hope nói to hơn: \"Giám đốc! Ngày họp hội đồng! Em nói trước đi, làm mẫu cho mọi người xem. Nói kết luận trước (BLUF), như mình đã tập!\"",
+      "npcLine": "The weekly delivery review: you, J-Hope and the four PMs, one RAG line per project. J-Hope, whispering: \"Code red. Bank is sitting in. For the first time ever. He's by the whiteboard holding an egg tart, and nobody knows why.\" Bank nods once. Nobody moves. J-Hope, louder: \"Director! Board day! You go first, show them how it's done. BLUF, like we practiced!\"",
+      "npcLine_vi": "Buổi họp rà soát triển khai hằng tuần: bạn, anh J-Hope và bốn PM, mỗi dự án một dòng trạng thái xanh/vàng/đỏ (RAG). Anh J-Hope thì thầm: \"Báo động đỏ. Anh Bank ngồi dự. Lần đầu tiên trong lịch sử. Anh ấy đứng cạnh bảng trắng, tay cầm bánh tart trứng, và không ai biết tại sao.\" Anh Bank gật đầu một cái. Không ai nhúc nhích. Anh J-Hope nói to hơn: \"Giám đốc! Ngày họp hội đồng! Em nói trước đi, làm mẫu cho mọi người xem. Nói kết luận trước (BLUF), như mình đã tập!\"",
       "guide_vi": "BLUF (bottom line up front) = nói kết luận trước, chi tiết sau. Trước mặt CEO, một cập nhật tốt là: điều quan trọng nhất, hạn chót, và một lời nhờ cụ thể.",
       "choices": [
         {
-          "text": "Bottom line up front: board meeting at two, deck to Bank by eleven. One ask: Jungkook, could I have the Nova uptime number by ten?",
-          "text_vi": "Nói kết luận trước: họp hội đồng lúc hai giờ, bộ trình chiếu gửi anh Bank trước mười một giờ. Một lời nhờ: Jungkook, bạn gửi mình con số thời gian hoạt động (uptime) của Nova trước mười giờ được không?",
+          "text": "Bottom line up front: portfolio amber, board at two, deck to Bank by eleven. One ask: Hana, Nova uptime by ten?",
+          "text_vi": "Nói kết luận trước: danh mục dự án màu vàng, hai giờ họp hội đồng, mười một giờ gửi slide cho anh Bank. Một lời nhờ: Hana, gửi số liệu uptime của Nova trước mười giờ nhé?",
           "score": 25,
           "rep": {
             "boss": 1
@@ -33,45 +33,45 @@
           "next": "blocker"
         },
         {
-          "text": "Board at two, so this morning is all deck. I'll need the latest Nova uptime from Jungkook before ten, please.",
-          "text_vi": "Hai giờ họp hội đồng, nên cả buổi sáng em lo bộ trình chiếu. Em cần con số thời gian hoạt động mới nhất của Nova từ Jungkook trước mười giờ nhé.",
+          "text": "Board at two, so this morning is all deck. Hana, I'll need the latest Nova uptime before ten, please.",
+          "text_vi": "Hai giờ họp hội đồng, nên sáng nay dồn hết cho slide. Hana, mình cần số uptime mới nhất của Nova trước mười giờ nhé.",
           "score": 22,
           "explain_vi": "Rõ ràng và gọn. Tốt.",
           "next": "blocker"
         },
         {
-          "text": "So, yesterday was a big day, the town hall went really well, I think, and RM was here, and then this morning I started thinking about the board, and there are a few things I want to say about the deck first.",
-          "text_vi": "Vậy, hôm qua là một ngày lớn, buổi họp toàn công ty diễn ra rất ổn, em nghĩ vậy, rồi anh RM ở đây, rồi sáng nay em bắt đầu nghĩ về buổi họp hội đồng, và có vài điều em muốn nói về bộ trình chiếu trước.",
+          "text": "So, yesterday was a big day, the town hall went well, RM was here, and this morning I started thinking about the board...",
+          "text_vi": "Vậy, hôm qua là một ngày lớn, buổi họp toàn công ty suôn sẻ, RM ghé, và sáng nay em bắt đầu nghĩ về hội đồng...",
           "score": 8,
           "explain_vi": "Kể chuyện theo thứ tự thời gian, chưa tới ý chính. Bank đã ăn xong nửa cái bánh trong lúc chờ.",
-          "better": "Bottom line up front: board at two, deck to Bank by eleven. Jungkook, uptime by ten?",
-          "better_vi": "Nói kết luận trước: họp hội đồng lúc hai giờ, bộ trình chiếu gửi anh Bank trước mười một giờ. Jungkook, con số thời gian hoạt động (uptime) trước mười giờ nhé?",
           "react": "Half an egg tart and we're still on yesterday. Bottom line first, boss!",
-          "react_vi": "Hết nửa cái bánh tart rồi mà mình vẫn ở chuyện hôm qua. Kết luận trước đi sếp!",
+          "react_vi": "Hết nửa cái bánh tart mà vẫn đang ở chuyện hôm qua. Kết luận trước đi sếp!",
+          "better": "Bottom line up front: board at two, deck to Bank by eleven. One ask: Nova uptime by ten.",
+          "better_vi": "Nói kết luận trước: hai giờ họp hội đồng, mười một giờ gửi slide cho anh Bank. Một lời nhờ: số uptime của Nova trước mười giờ.",
           "next": "blocker"
         },
         {
-          "text": "Bank, before I start, can I have that egg tart? Board days need sugar, and I have a long morning of slides ahead.",
-          "text_vi": "Anh Bank, trước khi em bắt đầu, cho em xin cái bánh tart đó được không? Ngày họp hội đồng cần đường, mà cả buổi sáng em còn làm slide.",
+          "text": "Bank, before I start, can I have that egg tart? Board days need sugar.",
+          "text_vi": "Anh Bank, trước khi em bắt đầu, cho em cái bánh tart đó được không? Ngày họp hội đồng cần đường.",
           "score": 2,
           "explain_vi": "Xin đồ ăn của CEO trước mặt cả team, trong lần đầu anh ấy dự stand-up. Cái bánh tart không đi đâu cả.",
-          "better": "Bottom line up front: board meeting at two, deck to Bank by eleven.",
-          "better_vi": "Nói kết luận trước: họp hội đồng lúc hai giờ, bộ trình chiếu gửi anh Bank trước mười một giờ.",
           "react": "Bank just moved the egg tart behind his back. Slowly. Let's start over.",
-          "react_vi": "Anh Bank vừa giấu cái bánh tart ra sau lưng. Từ từ. Mình làm lại từ đầu nhé.",
+          "react_vi": "Anh Bank vừa giấu cái bánh tart ra sau lưng. Thật chậm. Mình bắt đầu lại nhé.",
+          "better": "Bottom line up front: board at two, deck by eleven.",
+          "better_vi": "Nói kết luận trước: hai giờ họp hội đồng, slide xong trước mười một giờ.",
           "retry": true
         }
       ]
     },
     {
       "id": "blocker",
-      "npcLine": "Jungkook, staring at the floor: \"uh. ten, yes. one blocker. the staging database is... asleep? since six?\" Bank raises a hand. Everyone freezes. Bank: \"Question. What is a blocker? Is it bad? Should I be worried?\" V drops a pen.",
-      "npcLine_vi": "Jungkook, mắt nhìn sàn: \"ờ. mười giờ, được. có một vướng mắc. cơ sở dữ liệu của môi trường thử nghiệm (staging) đang... ngủ? từ sáu giờ sáng?\" Bank giơ tay. Mọi người đứng hình. Bank: \"Câu hỏi. Vướng mắc (blocker) là gì? Nó có xấu không? Anh có nên lo không?\" V làm rơi cây bút.",
+      "npcLine": "Hana, staring at her notes: \"uh. ten, yes. Nova: amber. one blocker. the staging database is... asleep? since six?\" Bank raises a hand. Everyone freezes. Bank: \"Question. What is a blocker? Is it bad? Should I be worried?\" J-Hope drops a pen.",
+      "npcLine_vi": "Hana, mắt dán vào ghi chú: \"ờ. mười giờ, được ạ. Nova: vàng. có một vướng mắc. cơ sở dữ liệu của môi trường thử nghiệm (staging) đang... ngủ? từ sáu giờ sáng?\" Anh Bank giơ tay. Mọi người đứng hình. Anh Bank: \"Câu hỏi. Vướng mắc (blocker) là gì? Nó có xấu không? Anh có nên lo không?\" Anh J-Hope làm rơi cây bút.",
       "guide_vi": "Giải thích thuật ngữ cho sếp lớn bằng ngôn ngữ thường, và cho thấy vướng mắc được nêu sớm là dấu hiệu team khoẻ mạnh.",
       "choices": [
         {
-          "text": "A blocker is anything that stops someone's work. Hearing it early is good news, Bank: it means it gets fixed today. Daniel, could you look at staging?",
-          "text_vi": "Vướng mắc (blocker) là bất cứ thứ gì làm công việc của ai đó bị dừng lại. Nghe được sớm là tin tốt đấy anh Bank: nghĩa là hôm nay nó sẽ được xử lý. Daniel, bạn xem giúp môi trường thử nghiệm (staging) được không?",
+          "text": "Anything that stops someone's work. Hearing it early is good news: it gets fixed today.",
+          "text_vi": "Bất cứ thứ gì chặn công việc của ai đó. Nghe sớm là tin tốt: hôm nay nó sẽ được sửa.",
           "score": 25,
           "rep": {
             "team": 1
@@ -80,62 +80,71 @@
           "next": "nerves"
         },
         {
-          "text": "It's something in the way. Normal, and not scary. Jungkook raised it early, which is exactly what we want.",
-          "text_vi": "Đó là thứ đang cản đường. Bình thường thôi, không đáng sợ. Jungkook báo sớm, đúng điều mình muốn.",
+          "text": "It's something in the way. Normal, and not scary. Hana raised it early, which is exactly what we want.",
+          "text_vi": "Là thứ gì đó cản đường. Bình thường, không đáng sợ. Hana nêu sớm, đúng là điều mình muốn.",
           "score": 22,
           "explain_vi": "Trấn an và khen người báo sớm. Chưa giao ai xử lý, nhưng tốt.",
           "next": "nerves"
         },
         {
-          "text": "No blockers, Bank! Everything is perfect. Jungkook was joking, the database is fine, and we're all completely on track for the board.",
-          "text_vi": "Không có vướng mắc nào đâu anh Bank! Mọi thứ hoàn hảo. Jungkook đùa thôi, cơ sở dữ liệu vẫn ổn, và mọi việc chuẩn bị cho buổi họp hội đồng đều đúng tiến độ.",
+          "text": "No blockers, Bank! Everything is perfect. Hana was joking, the database is fine, and we're on track for the board.",
+          "text_vi": "Không có vướng mắc nào, anh Bank! Mọi thứ hoàn hảo. Hana đùa thôi, cơ sở dữ liệu ổn, và mình đúng tiến độ cho hội đồng.",
           "score": 8,
           "explain_vi": "Bạn vừa chối vướng mắc ngay trước mặt người báo nó. Team vừa học được: trước mặt CEO thì giấu tin xấu.",
-          "better": "A blocker is anything that stops someone's work. Hearing it early is good news.",
-          "better_vi": "Vướng mắc (blocker) là bất cứ thứ gì làm công việc bị dừng lại. Nghe được sớm là tin tốt.",
-          "react": "Jungkook was not joking. Jungkook is now hiding behind his laptop. Forever, maybe.",
-          "react_vi": "Jungkook không đùa đâu. Giờ Jungkook đang trốn sau laptop. Có khi là mãi mãi.",
+          "react": "Hana was not joking. Hana is now hiding behind her laptop. Forever, maybe.",
+          "react_vi": "Hana không đùa. Hana giờ đang trốn sau laptop. Có khi là mãi mãi.",
+          "better": "A blocker is anything that stops someone's work. Hearing it early is good news: it gets fixed today.",
+          "better_vi": "Vướng mắc là bất cứ thứ gì chặn công việc của ai đó. Nghe sớm là tin tốt: hôm nay nó sẽ được sửa.",
+          "next": "nerves"
+        },
+        {
+          "text": "A blocker is a thing what stops the work. Is good that Hana tells us early, so we can fix it today.",
+          "text_vi": "Vướng mắc là thứ chặn công việc. Hana báo sớm là tốt, để mình sửa ngay hôm nay.",
+          "score": 12,
+          "explain_vi": "Giải thích đúng, nhưng có hai lỗi: 'a thing what' phải là 'a thing that' (what không dùng làm đại từ quan hệ sau danh từ), và 'Is good' thiếu chủ ngữ: 'It's good that...'.",
+          "better": "A blocker is a thing that stops the work. It's good that Hana tells us early, so we can fix it today.",
+          "better_vi": "Vướng mắc là thứ chặn công việc. Hana báo sớm là tốt, để mình sửa ngay hôm nay.",
           "next": "nerves"
         }
       ]
     },
     {
       "id": "nerves",
-      "npcLine": "The rest of stand-up is strange. Tomás says \"synergy\". Jimin calls his ticket \"a journey\". V reports \"zero bugs\" with a straight face. J-Hope mouths at you: \"Help. They're all doing their CEO voices.\"",
-      "npcLine_vi": "Phần còn lại của stand-up rất kỳ lạ. Tomás nói \"cộng hưởng\". Jimin gọi ticket của mình là \"một hành trình\". V báo \"không có bug nào\" với gương mặt tỉnh bơ. J-Hope mấp máy môi với bạn: \"Cứu. Ai cũng đang nói bằng giọng dành cho CEO.\"",
-      "guide_vi": "Khi sếp lớn có mặt, team hay \"diễn\". Giúp họ trở lại bình thường: cảm ơn sếp, nói rõ đây là stand-up như mọi ngày, và nhẹ nhàng đùa để phá băng.",
+      "npcLine": "The rest of the review is strange. Ana says \"synergy\". Another PM calls her project \"a journey\". Hana reports \"zero risks\" with a straight face. J-Hope mouths at you: \"Help. They're all doing their CEO voices.\"",
+      "npcLine_vi": "Phần còn lại của buổi rà soát rất kỳ lạ. Ana nói \"cộng hưởng\". Một PM khác gọi dự án của mình là \"một hành trình\". Hana báo \"không có rủi ro nào\" với gương mặt tỉnh bơ. Anh J-Hope mấp máy môi với bạn: \"Cứu. Ai cũng đang nói bằng giọng dành cho CEO.\"",
+      "guide_vi": "Khi sếp lớn có mặt, mọi người hay \"diễn\". Giúp họ trở lại bình thường: cảm ơn sếp, nói rõ đây là buổi họp như mọi tuần, và nhẹ nhàng đùa để phá băng.",
       "choices": [
         {
-          "text": "Bank, thanks for coming. Folks, normal stand-up, please. He's here to see the real thing. V, how many bugs, really?",
-          "text_vi": "Anh Bank, cảm ơn anh đã đến. Mọi người ơi, cứ stand-up bình thường nhé. Anh ấy đến để xem đúng như mọi ngày. V, thật ra có bao nhiêu bug?",
+          "text": "Bank, thanks for coming. Everyone, normal review, please: he's here to see the real thing. Hana, how many risks, really?",
+          "text_vi": "Anh Bank, cảm ơn anh đã tới. Mọi người ơi, họp như bình thường nhé: anh ấy tới để xem thật. Hana, thật ra có bao nhiêu rủi ro?",
           "score": 25,
           "explain_vi": "Kéo team về trạng thái thật, ghi nhận CEO, và một câu hỏi vui cho V. Cả phòng bật cười.",
           "next": "end"
         },
         {
-          "text": "Quick reset: same format as always, yesterday, today, blockers. No buzzwords. Bank's seen buzzwords. He wants the truth.",
-          "text_vi": "Làm lại nhanh nhé: định dạng như mọi khi, hôm qua, hôm nay, vướng mắc. Không dùng từ sáo rỗng. Anh Bank nghe từ sáo rỗng nhiều rồi. Anh ấy muốn sự thật.",
+          "text": "Quick reset: same format as always, one RAG line, one risk, one ask. No buzzwords. Bank wants the truth.",
+          "text_vi": "Làm lại nhanh: như mọi khi, một dòng RAG, một rủi ro, một lời nhờ. Không dùng từ sáo rỗng. Anh Bank muốn nghe sự thật.",
           "score": 22,
           "explain_vi": "Rõ ràng và hiệu quả. Hơi giống ra lệnh, nhưng ổn.",
           "next": "end"
         },
         {
-          "text": "Great energy, everyone! Keep it up! Bank, as you can see, the team is very aligned and full of synergy this morning, and our journey is going extremely well.",
-          "text_vi": "Năng lượng tuyệt lắm mọi người! Cứ thế phát huy! Anh Bank, như anh thấy đấy, sáng nay team rất đồng bộ và đầy tinh thần cộng hưởng, và hành trình của chúng ta đang diễn ra cực kỳ tốt.",
+          "text": "Great energy, everyone! Bank, as you can see, the team is very aligned and full of synergy, and our journey is going well.",
+          "text_vi": "Năng lượng tuyệt vời, mọi người! Anh Bank, như anh thấy, team rất đồng lòng, đầy cộng hưởng, và hành trình của mình đang rất tốt.",
           "score": 8,
           "explain_vi": "Bạn vừa gia nhập màn diễn thay vì dừng nó lại. Bank nhìn bạn như nhìn một bộ trình chiếu quá dài.",
-          "better": "Bank, thanks for coming. Folks, normal stand-up, please. He's here to see the real thing.",
-          "better_vi": "Anh Bank, cảm ơn anh đã đến. Mọi người ơi, cứ stand-up bình thường nhé. Anh ấy đến để xem đúng như mọi ngày.",
           "react": "Now YOU said 'synergy'. Bank wrote it down. He's counting. We all are.",
-          "react_vi": "Giờ tới EM nói 'synergy'. Anh Bank ghi lại rồi. Anh ấy đang đếm. Cả bọn anh cũng vậy.",
+          "react_vi": "Giờ đến lượt EM nói 'cộng hưởng'. Anh Bank ghi lại rồi. Anh ấy đang đếm. Cả bọn đều đang đếm.",
+          "better": "Bank, thanks for coming. Everyone, normal review, please. Hana, how many risks, really?",
+          "better_vi": "Anh Bank, cảm ơn anh đã tới. Mọi người, họp như bình thường nhé. Hana, thật ra có bao nhiêu rủi ro?",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "V, normal voice again: \"Three bugs. One is called Kevin.\" Everyone laughs. Bank leaves the egg tart on the table. \"For the team. One. Share it.\" At the door he adds: \"Good stand-up.\" J-Hope grips your arm. \"He said 'good'! Now go put your game face on. Board at two!\"",
-      "npcLine_vi": "V, giọng bình thường trở lại: \"Ba bug. Một con tên là Kevin.\" Mọi người cười ồ. Bank để cái bánh tart lại trên bàn. \"Cho team. Một cái. Chia nhau nhé.\" Ra tới cửa, anh ấy nói thêm: \"Stand-up tốt.\" J-Hope nắm chặt tay bạn. \"Anh ấy nói 'tốt' kìa! Giờ đi chuẩn bị tinh thần chiến đấu (game face) đi. Hai giờ họp hội đồng!\"",
+      "npcLine": "Hana, normal voice again: \"Three risks. One is called Kevin.\" Everyone laughs. Bank leaves the egg tart on the table. \"For the team. One. Share it.\" At the door he adds: \"Good review.\" J-Hope grips your arm. \"He said 'good'! Now go put your game face on. Board at two!\"",
+      "npcLine_vi": "Hana, giọng bình thường trở lại: \"Ba rủi ro. Một cái tên là Kevin.\" Mọi người cười ồ. Anh Bank để cái bánh tart lại trên bàn. \"Cho team. Một cái. Chia nhau nhé.\" Ra tới cửa, anh ấy nói thêm: \"Buổi rà soát tốt.\" Anh J-Hope nắm chặt tay bạn. \"Anh ấy nói 'tốt' kìa! Giờ đi chuẩn bị tinh thần chiến đấu (game face) đi. Hai giờ họp hội đồng!\"",
       "end": true
     }
   ]

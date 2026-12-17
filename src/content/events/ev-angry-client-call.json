@@ -21,13 +21,13 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "I'll be direct. 😠 Our users can't log in, my VP is standing behind me, and I found out from Twitter. Not from you. From Twitter.",
-      "npcLine_vi": "Tôi nói thẳng. 😠 Người dùng của chúng tôi không đăng nhập được, VP của tôi đang đứng sau lưng tôi, và tôi biết chuyện qua Twitter. Không phải từ các bạn. Từ Twitter.",
+      "npcLine": "I'll be direct. 😠 Our users can't log in, my VP is standing behind me, and I found out from a Facebook post in our customer group. Not from you. From Facebook.",
+      "npcLine_vi": "Tôi nói thẳng. 😠 Người dùng của chúng tôi không đăng nhập được, VP của tôi đang đứng sau lưng tôi, và tôi biết chuyện qua một bài đăng trong nhóm khách hàng trên Facebook. Không phải từ các bạn. Từ Facebook.",
       "guide_vi": "De-escalate = hạ nhiệt. Công thức: ghi nhận cảm xúc và sự thật (acknowledge), nhận trách nhiệm, nói việc đang làm và khi nào cập nhật. Không bào chữa.",
       "choices": [
         {
-          "text": "You're right, and I'm sorry you heard it from Twitter first. We're investigating now, and I'll update you every 30 minutes until it's fixed.",
-          "text_vi": "Chị nói đúng, và tôi xin lỗi vì chị phải biết chuyện qua Twitter trước. Chúng tôi đang điều tra, và tôi sẽ cập nhật cho chị mỗi 30 phút cho đến khi khắc phục xong.",
+          "text": "You're right, and I'm sorry you heard it on Facebook first. We're investigating now, and I'll update you every 30 minutes until it's fixed.",
+          "text_vi": "Chị nói đúng, và tôi xin lỗi vì chị phải biết chuyện qua Facebook trước. Chúng tôi đang điều tra, và tôi sẽ cập nhật cho chị mỗi 30 phút cho đến khi khắc phục xong.",
           "score": 25,
           "explain_vi": "Ghi nhận, nhận trách nhiệm, cam kết cụ thể. Mara hạ giọng một chút.",
           "next": "update"
@@ -39,7 +39,7 @@
           "explain_vi": "Bào chữa khi khách đang giận = đổ thêm dầu vào lửa. Và bạn chưa biết nguyên nhân.",
           "react": "Brilliant. Shall I tell my VP to ring the cloud, then?",
           "react_vi": "Tuyệt. Vậy tôi bảo VP của tôi gọi điện cho 'đám mây' nhé?",
-          "better": "You're right, and I'm sorry you heard it from Twitter first. I'll update you every 30 minutes.",
+          "better": "You're right, and I'm sorry you heard it on Facebook first. I'll update you every 30 minutes.",
           "better_vi": "Chị nói đúng, và tôi xin lỗi vì chị phải biết chuyện qua Twitter trước. Tôi sẽ cập nhật cho chị mỗi 30 phút.",
           "retry": true
         },
@@ -50,7 +50,7 @@
           "explain_vi": "Bảo khách đang giận \"hít thở sâu\" rồi nói kiểu meme rằng đây chỉ là chuyện nhỏ! Bảo người khác bình tĩnh chưa bao giờ làm họ bình tĩnh, và với khách, đây không phải chuyện nhỏ.",
           "react": "Did you just tell me to breathe? My VP is breathing. Loudly.",
           "react_vi": "Bạn vừa bảo tôi hít thở à? VP của tôi đang thở đấy. Rất to.",
-          "better": "You're right, and I'm sorry you heard it from Twitter first. We're investigating now.",
+          "better": "You're right, and I'm sorry you heard it on Facebook first. We're investigating now.",
           "better_vi": "Chị nói đúng, và tôi xin lỗi vì chị phải biết chuyện qua Twitter trước. Chúng tôi đang điều tra.",
           "retry": true
         }
@@ -79,13 +79,22 @@
           "better": "So far we've seen no sign of a data breach. I'll confirm that in writing within the hour.",
           "better_vi": "Đến giờ chúng tôi chưa thấy dấu hiệu rò rỉ dữ liệu nào. Tôi sẽ xác nhận điều đó bằng văn bản trong vòng một giờ.",
           "next": "end"
+        },
+        {
+          "text": "So far we don't see any sign of data breach. I will confirm you in writing within the hour.",
+          "text_vi": "Đến giờ chúng tôi chưa thấy dấu hiệu rò rỉ dữ liệu nào. Tôi sẽ xác nhận với chị bằng văn bản trong vòng một giờ.",
+          "score": 12,
+          "explain_vi": "Trả lời trung thực, nhưng có hai lỗi: thiếu mạo từ ('a data breach'), và 'confirm you' sai: confirm nhận sự việc làm tân ngữ. Nói 'I'll confirm it in writing' hoặc 'confirm with you'.",
+          "better": "So far we don't see any sign of a data breach. I'll confirm it in writing within the hour.",
+          "better_vi": "Đến giờ chúng tôi chưa thấy dấu hiệu rò rỉ dữ liệu nào. Tôi sẽ xác nhận bằng văn bản trong vòng một giờ.",
+          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Fine. Send it in writing. 📝 ...And, off the record: the Twitter post was from my own intern. He tweets before he tells me too. 🙃",
-      "npcLine_vi": "Được. Gửi bằng văn bản nhé. 📝 ...Và nói riêng thôi: bài Twitter đó là của chính thực tập sinh bên tôi. Cậu ấy cũng tweet trước khi báo tôi. 🙃",
+      "npcLine": "Fine. Send it in writing. 📝 ...And, off the record: the Facebook post was from my own intern. He posts before he tells me too. 🙃",
+      "npcLine_vi": "Được. Gửi bằng văn bản nhé. 📝 ...Và nói riêng thôi: bài đăng Facebook đó là của chính thực tập sinh bên tôi. Cậu ấy cũng đăng bài trước khi báo tôi. 🙃",
       "end": true
     }
   ]

@@ -4,8 +4,8 @@
   "day": 5,
   "kind": "review",
   "type": "conversation",
-  "title": "Performance Review: Intern (with a surprise guest)",
-  "title_vi": "Đánh giá năng lực: Thực tập sinh (có khách mời bất ngờ)",
+  "title": "First-Week Check-in (with a surprise guest)",
+  "title_vi": "Check-in tuần đầu tiên (có khách mời bất ngờ)",
   "npc": "jin",
   "location": "hr",
   "requires": [
@@ -25,8 +25,8 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Come in, have a seat! Tea? This is your first performance review. It's not scary. Well, only a little. How would you describe your first week?",
-      "npcLine_vi": "Mời em vào, ngồi đi! Uống trà nhé? Đây là buổi đánh giá năng lực đầu tiên của em. Không đáng sợ đâu. À, chỉ hơi hơi thôi. Em mô tả tuần đầu tiên thế nào?",
+      "npcLine": "RM pulls out a chair. \"Come in, sit! This is your first-week check-in. I'm your line manager, so I'll lead. Jin from HR is here to take notes.\" Jin raises his tea: \"It's not scary. Well, only a little.\" RM: \"So, how would you describe your first week?\"",
+      "npcLine_vi": "RM kéo ghế ra. \"Vào đi em, ngồi đi! Đây là buổi check-in tuần đầu tiên của em. Anh là quản lý trực tiếp của em nên anh dẫn buổi này. Anh Jin bên HR ngồi ghi chép.\" Jin nâng tách trà: \"Không đáng sợ đâu. À, chỉ hơi hơi thôi.\" RM: \"Rồi, em thấy tuần đầu tiên thế nào?\"",
       "guide_vi": "\"Performance review\" = buổi đánh giá năng lực. Tóm tắt tuần đầu bằng vài thành tích cụ thể. \"Workflow\" = quy trình làm việc (ticket → branch → PR → review).",
       "choices": [
         {
@@ -40,8 +40,8 @@
           "next": "feedback"
         },
         {
-          "text": "Good, I think. I did many things this week and I learned a lot, but it's hard to explain.",
-          "text_vi": "Chắc là tốt ạ. Tuần này em làm nhiều việc và học được nhiều, nhưng khó giải thích lắm.",
+          "text": "Good, I think. I did many things this week, but it's hard to explain them.",
+          "text_vi": "Ổn ạ, em nghĩ vậy. Tuần này em làm nhiều việc, nhưng khó giải thích lắm.",
           "score": 10,
           "explain_vi": "Quá chung chung cho một buổi đánh giá. Hãy kể việc cụ thể bạn đã làm.",
           "react": "Hard to explain? You did a demo two hours ago! Pick your top two things.",
@@ -49,13 +49,24 @@
           "better": "Busy but great! I fixed my first bug, did my first demo, and learned our workflow.",
           "better_vi": "Bận nhưng tuyệt lắm ạ! Em đã sửa bug đầu tiên, làm buổi demo đầu tiên và học được quy trình làm việc của team.",
           "next": "feedback"
+        },
+        {
+          "text": "Very busy! I learn a lot of things this week: Git, our workflow and how to give a demo.",
+          "text_vi": "Rất bận ạ! Tuần này em học được nhiều thứ: Git, quy trình làm việc và cách demo.",
+          "score": 12,
+          "explain_vi": "Sai thì: nói về tuần đã qua dùng quá khứ: \"I learn a lot of things this week\" → \"I learned a lot this week\".",
+          "react": "You learned a lot, lovely. And you fixed a bug too!",
+          "react_vi": "Em đã học được nhiều, tốt quá. Còn sửa được cả bug nữa!",
+          "better": "Very busy! I learned a lot this week: Git, our workflow and how to give a demo.",
+          "better_vi": "Rất bận ạ! Tuần này em đã học được nhiều: Git, quy trình làm việc và cách demo.",
+          "next": "feedback"
         }
       ]
     },
     {
       "id": "feedback",
-      "npcLine": "Lovely. I asked the team for feedback. RM: \"asks for help early\". V: \"thanks QA, never blames Kevin\". Copter: \"honest\". And Jungkook: \"once said a fix was live, but it was on staging\". What do you think about that last one?",
-      "npcLine_vi": "Tuyệt. Anh đã hỏi ý kiến cả team. RM: \"biết hỏi giúp đỡ sớm\". V: \"biết cảm ơn QA, không bao giờ đổ lỗi cho Kevin\". Copter: \"thật thà\". Và Jungkook: \"có lần nói bản sửa đã lên thật, nhưng thật ra mới ở staging\". Em nghĩ sao về điều cuối?",
+      "npcLine": "RM checks his notes. \"Good. I asked the team for feedback. V: 'thanks QA, never blames Kevin'. Copter: 'honest'. Me: 'asks for help early'. And Jungkook: 'once said a fix was live, but it was on staging'.\" Jin's pen stops. RM: \"What do you think about that last one?\"",
+      "npcLine_vi": "RM xem ghi chú. \"Tốt. Anh đã hỏi ý kiến cả team. V: 'biết cảm ơn QA, không bao giờ đổ lỗi cho Kevin'. Copter: 'thật thà'. Anh thì ghi: 'biết hỏi giúp đỡ sớm'. Còn Jungkook: 'có lần nói bản sửa đã lên thật, nhưng thật ra mới ở staging'.\" Cây bút của Jin dừng lại. RM: \"Em nghĩ sao về điều cuối?\"",
       "guide_vi": "Nhận góp ý tiêu cực một cách trưởng thành: công nhận, nói bạn đã học được gì, và sẽ làm khác thế nào. Đừng bào chữa.",
       "choices": [
         {
@@ -69,8 +80,8 @@
           "next": "goals"
         },
         {
-          "text": "In my defense, staging and production are basically twins. Even their mom can't tell 😅",
-          "text_vi": "Em xin được biện hộ: staging với production gần như sinh đôi. Đến mẹ tụi nó cũng không phân biệt được 😅",
+          "text": "Staging and production are basically twins. Even their mom can't tell 😅",
+          "text_vi": "Staging với production là sinh đôi mà. Mẹ chúng nó còn không phân biệt được 😅",
           "score": 3,
           "explain_vi": "Bào chữa (dù kiểu đùa) trong buổi đánh giá là điểm trừ lớn. Ai cũng nhầm, quan trọng là nói được mình học được gì.",
           "react": "Their mom is DevOps, and she can tell. What would you do next time?",
@@ -78,13 +89,24 @@
           "better": "That's fair. Next time I'll double-check the environment before I answer.",
           "better_vi": "Nhận xét đó công bằng ạ. Lần sau em sẽ kiểm tra lại môi trường (environment) trước khi trả lời.",
           "retry": true
+        },
+        {
+          "text": "Jungkook is right 😅 I was sure it was live. I'll be more careful from now on.",
+          "text_vi": "Jungkook nói đúng ạ 😅 Em cứ tưởng nó đã lên thật. Từ giờ em sẽ cẩn thận hơn.",
+          "score": 14,
+          "explain_vi": "Nhận lỗi là tốt, nhưng \"more careful\" còn chung chung. Nêu hành động cụ thể: kiểm tra môi trường trước khi trả lời.",
+          "react": "Careful how? What will you check next time?",
+          "react_vi": "Cẩn thận thế nào? Lần sau em sẽ kiểm tra gì?",
+          "better": "That's fair. Next time I'll double-check the environment before I answer.",
+          "better_vi": "Đúng ạ. Lần sau em sẽ kiểm tra lại môi trường trước khi trả lời.",
+          "next": "goals"
         }
       ]
     },
     {
       "id": "goals",
-      "npcLine": "Very mature. RM said you would say that. He owes me a milk tea now. And what are your goals for the next few weeks?",
-      "npcLine_vi": "Rất trưởng thành. RM đoán em sẽ nói vậy. Giờ anh ấy nợ anh một ly trà sữa. Còn mục tiêu của em trong vài tuần tới là gì?",
+      "npcLine": "Jin, writing: \"Very mature.\" RM grins: \"Told you, Jin. You owe me a milk tea.\" Then, to you: \"And what are your goals for the next few weeks?\"",
+      "npcLine_vi": "Jin vừa ghi vừa nói: \"Rất trưởng thành.\" RM cười: \"Anh nói rồi mà, Jin. Anh nợ em một ly trà sữa nhé.\" Rồi RM quay sang em: \"Còn mục tiêu của em trong vài tuần tới là gì?\"",
       "guide_vi": "\"Goal\" = mục tiêu. Nêu 1–2 mục tiêu cụ thể, đo được. \"Unit test\" = kiểm thử từng phần nhỏ của code.",
       "choices": [
         {
@@ -98,8 +120,8 @@
           "next": "bank"
         },
         {
-          "text": "I want to be CEO one day. I think I can do it in five years if I work hard.",
-          "text_vi": "Em muốn một ngày nào đó làm CEO. Em nghĩ nếu chăm chỉ thì năm năm nữa em làm được.",
+          "text": "I want to be CEO one day. Maybe in five years, if I work hard.",
+          "text_vi": "Em muốn làm CEO một ngày nào đó. Chắc năm năm nữa, nếu em chăm chỉ.",
           "score": 8,
           "explain_vi": "Tham vọng lớn 😄 nhưng mục tiêu vài tuần tới nên cụ thể và thực tế hơn.",
           "react": "Lovely ambition! Mr. Bank just sat up straighter. Maybe a goal for this month first?",
@@ -107,13 +129,24 @@
           "better": "I'd like to write my first unit tests, and take a bigger ticket on my own.",
           "better_vi": "Em muốn viết những unit test đầu tiên, và tự nhận một ticket lớn hơn.",
           "next": "bank"
+        },
+        {
+          "text": "I want learn unit test this month, and then take a bigger ticket by myself.",
+          "text_vi": "Em muốn học unit test trong tháng này, rồi tự nhận một ticket lớn hơn.",
+          "score": 12,
+          "explain_vi": "Thiếu \"to\" và số nhiều: \"I want learn unit test\" → \"I want to learn unit testing\" (hoặc \"to write unit tests\").",
+          "react": "You want TO learn it, lovely. And a bigger ticket. Good!",
+          "react_vi": "Em muốn học (want TO learn), tốt quá. Thêm một ticket lớn hơn nữa. Tốt!",
+          "better": "I'd like to write my first unit tests and take a bigger ticket on my own.",
+          "better_vi": "Em muốn viết những unit test đầu tiên và tự nhận một ticket lớn hơn.",
+          "next": "bank"
         }
       ]
     },
     {
       "id": "bank",
-      "npcLine": "Oh. Mr. Bank is here. He says he was \"just walking past\". The CEO office is on the other side. He has one question for you: \"What should we change in this team? Be honest.\"",
-      "npcLine_vi": "Ồ. Anh Bank tới. Anh ấy bảo chỉ \"tình cờ đi ngang qua\". Phòng CEO ở phía bên kia mà. Anh ấy có một câu hỏi cho em: \"Team mình nên thay đổi điều gì? Nói thật nhé.\"",
+      "npcLine": "A knock. Mr. Bank is at the door. He says he was \"just walking past\". The CEO office is on the other side. RM sits up straighter. Bank has one question for you: \"What should we change in this team? Be honest.\"",
+      "npcLine_vi": "Có tiếng gõ cửa. Anh Bank đứng ở cửa. Anh ấy bảo chỉ \"tình cờ đi ngang qua\". Phòng CEO ở phía bên kia mà. RM ngồi thẳng lưng lên. Anh Bank có một câu hỏi cho em: \"Team mình nên thay đổi điều gì? Nói thật nhé.\"",
       "guide_vi": "Bất ngờ: CEO hỏi trực tiếp! \"Speak up\" = mạnh dạn lên tiếng. Nêu một điều nhỏ, có thật (link wiki cũ trong checklist), và đề nghị tự làm.",
       "choices": [
         {
@@ -127,8 +160,19 @@
           "next": "end"
         },
         {
-          "text": "Nothing! Everything is perfect. I love the company, the team, the office and even the coffee machine.",
-          "text_vi": "Không có gì ạ! Mọi thứ đều hoàn hảo. Em yêu công ty, yêu team, yêu văn phòng, và yêu cả cái máy pha cà phê.",
+          "text": "I'm too new to say, sorry.",
+          "text_vi": "Em mới vào nên chưa dám nói ạ, xin lỗi anh.",
+          "score": 8,
+          "explain_vi": "Người mới chính là người thấy rõ nhất chỗ chưa ổn. Anh Bank hỏi thật; hãy đưa một góp ý nhỏ, cụ thể.",
+          "react": "New people see the most. That's why I asked.",
+          "react_vi": "Người mới mới thấy nhiều nhất. Vì vậy anh mới hỏi.",
+          "better": "One small thing: the checklist had an old wiki link. I'd like to update the New Starter page.",
+          "better_vi": "Có một chuyện nhỏ ạ: checklist có link wiki cũ. Em muốn cập nhật trang New Starter.",
+          "next": "fake"
+        },
+        {
+          "text": "Nothing! Everything is perfect. I love the team, the office and even the coffee machine.",
+          "text_vi": "Không có gì ạ! Mọi thứ đều hoàn hảo. Em yêu team, văn phòng và cả cái máy pha cà phê.",
           "score": 8,
           "explain_vi": "Bank ghét khen cho có. Một góp ý nhỏ, thật, sẽ ấn tượng hơn nhiều.",
           "react": "Even the coffee machine? It ate my coins three times this week. Something real, please.",
@@ -156,8 +200,8 @@
           "next": "end"
         },
         {
-          "text": "Maybe more snacks? The drawer is half empty, and I think the whole team wants more snacks, Mr. Bank.",
-          "text_vi": "Thêm đồ ăn vặt được không ạ? Ngăn kéo vơi một nửa rồi, em nghĩ cả team đều muốn thêm đồ ăn vặt, anh Bank ạ.",
+          "text": "Maybe more snacks? The drawer is half empty, and the team wants more snacks too.",
+          "text_vi": "Có lẽ thêm đồ ăn vặt ạ? Ngăn kéo vơi một nửa rồi, mà cả team cũng muốn thêm đồ ăn vặt.",
           "score": 10,
           "explain_vi": "Bank sẽ cười thầm 😄 nhưng anh ấy muốn một góp ý về công việc.",
           "react": "He's writing \"snacks\" on a sticky note. Slowly. But he wanted a work answer.",
@@ -170,8 +214,8 @@
     },
     {
       "id": "end",
-      "npcLine": "Mr. Bank nodded. And almost smiled. That's a record. So, based on feedback from RM and the team, I'm happy to tell you: you're promoted to Fresher! Congratulations! Mr. Bank says you may take one candy from his drawer. One.",
-      "npcLine_vi": "Anh Bank gật đầu. Còn suýt mỉm cười. Kỷ lục đấy. Vậy, dựa trên đánh giá của RM và cả team, anh rất vui được báo: em được thăng chức lên Fresher! Chúc mừng em! Anh Bank nói em được lấy một viên kẹo trong ngăn kéo của anh ấy. Một viên thôi.",
+      "npcLine": "Mr. Bank nodded. And almost smiled. Jin writes it down: a record. RM: \"So. Based on your week and the team's feedback, I'm recommending you for Fresher.\" Jin: \"And HR agrees. Congratulations, Fresher! Mr. Bank says you may take one candy from his drawer. One.\"",
+      "npcLine_vi": "Anh Bank gật đầu. Còn suýt mỉm cười. Jin ghi ngay vào sổ: kỷ lục. RM: \"Vậy nhé. Dựa trên tuần đầu của em và góp ý của cả team, anh đề xuất em lên Fresher.\" Jin: \"Và HR đồng ý. Chúc mừng em, Fresher! Anh Bank nói em được lấy một viên kẹo trong ngăn kéo của anh ấy. Một viên thôi.\"",
       "guide_vi": "\"Promote\" = thăng chức. Bài học tuần 1: kể thành tích cụ thể, nhận góp ý không bào chữa, mục tiêu rõ ràng, và dám lên tiếng (speak up).",
       "end": true
     }

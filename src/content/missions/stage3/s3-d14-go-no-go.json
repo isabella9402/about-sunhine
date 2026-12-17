@@ -47,7 +47,7 @@
           "text_vi": "Chỉ một dòng thôi. Cứ phát hành. Hôm nay là ngày release, mình chắc khách hàng không để ý một dòng đâu. Tuần sau sửa.",
           "score": 8,
           "explain_vi": "Một dòng nào? Hãy hỏi trước khi quyết.",
-          "react": "One row! My favourite kind of bug. Small, quiet and very expensive.",
+          "react": "One row! My favorite kind of bug. Small, quiet and very expensive.",
           "react_vi": "Một dòng thôi! Loại bug mình thích nhất. Nhỏ, im lặng và rất đắt.",
           "better": "Before we decide: how severe is it? Is it a regression, and how many reports are affected?",
           "better_vi": "Trước khi quyết: mức độ nghiêm trọng thế nào? Có phải lỗi hồi quy không, và bao nhiêu báo cáo bị ảnh hưởng?",
@@ -76,6 +76,17 @@
           "text_vi": "À, vậy là khác rồi. Có bao nhiêu báo cáo dài hơn mười trang?",
           "score": 22,
           "explain_vi": "Nhận ra mình vội và quay lại phân tích. Biết đổi ý là tốt.",
+          "next": "twist"
+        },
+        {
+          "text": "Oh no, so the total is missing. It's serious! How many report have more than ten page?",
+          "text_vi": "Ôi không, vậy là mất dòng tổng. Nghiêm trọng đấy! Có bao nhiêu báo cáo dài hơn mười trang?",
+          "score": 12,
+          "explain_vi": "Đúng câu cần hỏi, nhưng hai lỗi số nhiều: \"How many report\" → \"How many reports\" (sau \"how many\" là danh từ số nhiều); \"ten page\" → \"ten pages\".",
+          "react": "Exactly the right question. (\"ReportS\" and \"pageS\", plural. I count things. It's my job.)",
+          "react_vi": "Đúng câu cần hỏi. (\"ReportS\" và \"pageS\", số nhiều nhé. Mình đếm mọi thứ. Nghề của mình mà.)",
+          "better": "Ah, that changes things. How many reports are longer than ten pages?",
+          "better_vi": "À, vậy là khác rồi. Có bao nhiêu báo cáo dài hơn mười trang?",
           "next": "twist"
         },
         {
@@ -113,6 +124,17 @@
           "score": 22,
           "explain_vi": "Hỏi thêm một câu rất đúng: \"ít người\" nhưng là ai?",
           "next": "twist"
+        },
+        {
+          "text": "Medium, okay. Let's ship it and not mention the bug anywhere.",
+          "text_vi": "Mức trung bình, được. Cứ phát hành và đừng nhắc đến bug ở đâu cả.",
+          "score": 3,
+          "explain_vi": "Giấu lỗi đã biết khỏi ghi chú phát hành là cách nhanh nhất để mất lòng tin của khách.",
+          "react": "And when the first user finds it, we say what? \"Surprise\"? Let's add it to the release notes.",
+          "react_vi": "Rồi khi người dùng đầu tiên phát hiện, mình nói gì? \"Bất ngờ chưa\"? Thêm nó vào ghi chú phát hành đi.",
+          "better": "Agreed, medium. It's a go, with a known issue in the release notes.",
+          "better_vi": "Đồng ý, mức trung bình. Phát hành, kèm lỗi đã biết trong ghi chú phát hành.",
+          "retry": true
         }
       ]
     },
@@ -123,8 +145,8 @@
       "guide_vi": "Bất ngờ: bug \"trung bình\" lại đúng vào báo cáo quan trọng nhất của khách hàng lớn nhất. Mức độ nghiêm trọng phụ thuộc vào ai bị ảnh hưởng. Đây là lúc cần judgment call (quyết định dựa trên phán đoán).",
       "choices": [
         {
-          "text": "Then it's high severity for our main client. Can we fix it before 4? If not, it's a judgment call for J-Hope and us.",
-          "text_vi": "Vậy là mức nghiêm trọng cao với khách hàng chính của mình. Mình sửa kịp trước 4 giờ được không? Nếu không, đây là quyết định cân nhắc (judgment call) của anh J-Hope và tụi mình.",
+          "text": "Then it's high severity for Mara. Can we fix it before 4? If not, it's a judgment call for J-Hope.",
+          "text_vi": "Vậy là mức nghiêm trọng cao với Mara. Mình sửa kịp trước 4 giờ được không? Nếu không, đây là quyết định cân nhắc (judgment call) của anh J-Hope.",
           "score": 25,
           "rep": {
             "team": 1,
@@ -173,6 +195,17 @@
           "next": "decision"
         },
         {
+          "text": "One character with a test, it's ok for me. But we need J-Hope review it before 4:30.",
+          "text_vi": "Một ký tự, có test, với mình thì ổn. Nhưng mình cần anh J-Hope review trước 4:30.",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng thiếu \"to\": \"need J-Hope review it\" → \"need J-Hope to review it\" (need someone TO do something). Nên có phương án B nếu test hỏng.",
+          "react": "Agreed. (\"Need J-Hope TO review it\". Sorry, I find bugs everywhere. Even in sentences.)",
+          "react_vi": "Đồng ý. (\"Need J-Hope TO review it\" nhé. Xin lỗi, mình thấy bug ở khắp nơi. Kể cả trong câu.)",
+          "better": "One character, with a test, reviewed by J-Hope: that's a fair exception.",
+          "better_vi": "Một ký tự, có test, anh J-Hope review: đó là ngoại lệ hợp lý.",
+          "next": "decision"
+        },
+        {
           "text": "Let's fix it fast and skip the test. It's only one character, so what could go wrong? We can test it after the release.",
           "text_vi": "Sửa nhanh và bỏ qua test đi. Chỉ một ký tự thôi, thì sai được gì? Phát hành xong test sau.",
           "score": 8,
@@ -207,6 +240,17 @@
           "better": "I'll write the fix and a test tonight. We hotfix tomorrow morning.",
           "better_vi": "Tối nay mình sẽ viết bản sửa và một test. Sáng mai mình sửa nóng.",
           "retry": true
+        },
+        {
+          "text": "Next sprint, I think. Hotfixes are risky, and Mara can present the CSV export on Friday instead, right?",
+          "text_vi": "Chắc là sprint sau. Sửa nóng thì rủi ro, mà thứ Sáu Mara có thể trình bày bằng file CSV thay thế, đúng không?",
+          "score": 8,
+          "explain_vi": "Mara đã chờ PDF cho buổi họp hội đồng. Bắt khách dùng CSV vì mình ngại sửa nóng là đẩy vấn đề sang khách.",
+          "react": "Mr. Hung, presenting a CSV to his board? He'd say \"hmm\". The bad \"hmm\".",
+          "react_vi": "Ông Hùng trình bày file CSV trước hội đồng? Ông ấy sẽ nói \"hmm\". Kiểu \"hmm\" không vui.",
+          "better": "I'll write the fix and a test tonight. We hotfix tomorrow morning, before Friday.",
+          "better_vi": "Tối nay mình viết bản sửa và test. Sáng mai mình sửa nóng, trước thứ Sáu.",
+          "next": "decision"
         }
       ]
     },
@@ -225,6 +269,17 @@
           },
           "explain_vi": "Quyết dứt khoát và nhận luôn trách nhiệm theo dõi sau release. Chuyên nghiệp.",
           "next": "end"
+        },
+        {
+          "text": "Wait, let me read all the release notes one more time first. And the logs. And my horoscope.",
+          "text_vi": "Khoan, để mình đọc lại ghi chú phát hành một lần nữa đã. Rồi log. Rồi tử vi.",
+          "score": 3,
+          "explain_vi": "Đã có quyết định go, cửa sổ phát hành đang mở và đếm ngược. Lúc này cần một câu chốt rõ ràng.",
+          "react": "Daniel: \"The window closes at 4:30. Your horoscope doesn't.\"",
+          "react_vi": "Daniel: \"Cửa sổ đóng lúc 4:30. Tử vi của bạn thì không.\"",
+          "better": "It's a go. Ship it! I'll watch the logs for the first hour.",
+          "better_vi": "Phát hành. Cho lên thôi! Mình sẽ theo dõi log trong giờ đầu tiên.",
+          "retry": true
         },
         {
           "text": "Um... can someone else press it? I'm still new, and I'm a bit scared.",

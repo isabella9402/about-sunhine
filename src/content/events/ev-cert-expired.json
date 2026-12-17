@@ -6,8 +6,8 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Your connection is not private",
-  "title_vi": "Kết nối của bạn không riêng tư",
+  "title": "This domain may be for sale",
+  "title_vi": "Tên miền này có thể đang được rao bán",
   "npc": "suga",
   "location": "it_helpdesk",
   "requires": [],
@@ -21,34 +21,34 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "wake-up call 😴 the client portal shows 'Your connection is not private'. Mara's users think we got hacked. the SSL certificate expired at midnight",
-      "npcLine_vi": "báo thức đây 😴 cổng khách hàng hiện 'Kết nối của bạn không riêng tư'. người dùng của Mara tưởng mình bị hack. chứng chỉ SSL hết hạn lúc nửa đêm",
-      "guide_vi": "SSL certificate = chứng chỉ cho https. Hết hạn thì trình duyệt cảnh báo đỏ. Ưu tiên: gia hạn ngay, rồi báo khách.",
+      "npcLine": "wake-up call 😴 the client portal shows a parking page: 'This domain may be for sale!'. Mara's users think we went bankrupt. not the SSL certificate, I checked that first. the domain name itself expired at midnight",
+      "npcLine_vi": "báo thức đây 😴 cổng khách hàng hiện trang đỗ tên miền: 'Tên miền này có thể đang được rao bán!'. người dùng của Mara tưởng mình phá sản. không phải chứng chỉ SSL, anh kiểm tra cái đó đầu tiên rồi. chính tên miền đã hết hạn lúc nửa đêm",
+      "guide_vi": "Tên miền (domain) hết hạn thì trang web biến mất, thay bằng trang rao bán. Ưu tiên: gia hạn ngay, rồi báo khách bằng thông tin rõ ràng, không hứa quá.",
       "choices": [
         {
-          "text": "ok, let's renew it now. i'll write a short note for Mara: expired certificate, not a hack, fixed within the hour",
-          "text_vi": "ok, mình gia hạn ngay đi anh. em sẽ viết ghi chú ngắn cho chị Mara: chứng chỉ hết hạn, không phải bị hack, sửa xong trong vòng một tiếng",
+          "text": "ok, let's renew the domain now. i'll write a short note for Mara: expired domain, not a hack, next update in an hour",
+          "text_vi": "ok, mình gia hạn tên miền ngay đi anh. em sẽ viết ghi chú ngắn cho chị Mara: tên miền hết hạn, không phải bị hack, một tiếng nữa cập nhật tiếp",
           "score": 25,
           "explain_vi": "Sửa ngay và chủ động trấn an khách bằng thông tin rõ ràng.",
           "next": "renewed"
         },
         {
-          "text": "tell users to click 'Advanced' and 'Proceed anyway'. it's only a warning, and most of them will understand",
-          "text_vi": "bảo người dùng bấm 'Nâng cao' (Advanced) rồi 'Vẫn tiếp tục' (Proceed anyway). chỉ là cảnh báo thôi, đa số họ sẽ hiểu",
+          "text": "tell users to wait and try again tomorrow. it's only a parking page, and most of them will understand",
+          "text_vi": "bảo người dùng chờ rồi mai thử lại. chỉ là trang đỗ tên miền thôi, đa số họ sẽ hiểu",
           "score": 3,
-          "explain_vi": "Dạy người dùng bỏ qua cảnh báo bảo mật = dạy họ bị lừa lần sau.",
-          "react": "teaching users to ignore warnings. next week they 'proceed anyway' into a scam.",
-          "react_vi": "dạy người dùng bỏ qua cảnh báo. tuần sau họ sẽ 'cứ tiếp tục' vào thẳng trang lừa đảo.",
-          "better": "let's renew it now. i'll draft a short note for Mara: not a hack, fixed within the hour",
+          "explain_vi": "Để khách thấy trang 'rao bán' thêm một ngày là mất uy tín, và tên miền hết hạn có thể bị người khác mua mất.",
+          "react": "'for sale' on the client portal, until tomorrow? someone might actually buy it.",
+          "react_vi": "chữ 'rao bán' trên cổng khách hàng tới tận mai? có khi người ta mua thật đấy.",
+          "better": "let's renew it now. i'll draft a short note for Mara: not a hack, next update in an hour",
           "better_vi": "mình gia hạn ngay đi anh. em sẽ soạn ghi chú ngắn cho chị Mara: không phải bị hack, sửa xong trong vòng một tiếng",
           "retry": true
         },
         {
-          "text": "who forgot to renew it? we need to know who is responsible before we do anything else",
-          "text_vi": "ai quên gia hạn vậy? mình phải biết ai chịu trách nhiệm trước khi làm gì khác",
+          "text": "who forgot to pay for it? we need to know who is responsible before we do anything else",
+          "text_vi": "ai quên trả tiền vậy? mình phải biết ai chịu trách nhiệm trước khi làm gì khác",
           "score": 8,
           "explain_vi": "Tìm người có lỗi trước khi sửa. Khách vẫn đang thấy màn hình đỏ.",
-          "react": "we can play detective later. right now the portal is red and I'm awake",
+          "react": "we can play detective later. right now the portal is for sale and I'm awake",
           "react_vi": "chơi thám tử sau đi em. giờ cổng khách hàng (portal) đang đỏ và anh đang phải thức đây",
           "better": "let's renew it now and send Mara a short note",
           "better_vi": "mình gia hạn ngay đi anh, rồi gửi chị Mara một ghi chú ngắn",
@@ -58,13 +58,13 @@
     },
     {
       "id": "renewed",
-      "npcLine": "renewed ✅ portal is green again. but why didn't it auto-renew? i checked: auto-renew was on. it renewed... to Daniel's old company email. which no longer exists. he left in 2023. his email is still working harder than some people",
-      "npcLine_vi": "gia hạn xong ✅ cổng đã xanh lại. nhưng sao không tự gia hạn? anh kiểm tra rồi: chế độ tự gia hạn (auto-renew) có bật. nó gia hạn... gửi tới email công ty cũ của Daniel. email đó không còn tồn tại. anh ấy nghỉ từ 2023. email của anh ấy vẫn làm việc chăm hơn vài người",
-      "guide_vi": "Twist: tự động gia hạn có bật, nhưng thông báo xác nhận đi vào hộp thư không ai đọc. Đề xuất cách sửa tận gốc.",
+      "npcLine": "renewed ✅ portal is back. but why didn't it auto-renew? i checked: auto-renew was on. the payment failed: the company card on the registrar expired in March. the warning emails went to Daniel's old company email. he left in 2023. his inbox is still working harder than some people",
+      "npcLine_vi": "gia hạn xong ✅ cổng đã chạy lại. nhưng sao không tự gia hạn? anh kiểm tra rồi: chế độ tự gia hạn (auto-renew) có bật. thanh toán thất bại: thẻ công ty lưu ở nhà đăng ký tên miền đã hết hạn từ tháng Ba. email cảnh báo gửi tới hộp thư công ty cũ của Daniel. anh ấy nghỉ từ 2023. hộp thư của anh ấy vẫn làm việc chăm hơn vài người",
+      "guide_vi": "Twist: tự động gia hạn có bật, nhưng thẻ thanh toán hết hạn và email cảnh báo đi vào hộp thư không ai đọc. Đề xuất cách sửa tận gốc.",
       "choices": [
         {
-          "text": "classic 😅 let's use a shared team email for the contact and add a reminder 30 days before it expires",
-          "text_vi": "kinh điển 😅 mình dùng email chung của team làm địa chỉ liên hệ, rồi đặt nhắc nhở 30 ngày trước khi hết hạn nhé",
+          "text": "classic 😅 let's update the card, send renewal notices to a shared team address, and add a reminder 60 days before",
+          "text_vi": "kinh điển 😅 mình cập nhật thẻ, gửi thông báo gia hạn tới email chung của team, và đặt nhắc nhở 60 ngày trước nhé",
           "score": 25,
           "explain_vi": "Sửa tận gốc (địa chỉ dùng chung) cộng lớp bảo vệ thứ hai (nhắc lịch).",
           "next": "end"
@@ -76,16 +76,25 @@
           "explain_vi": "Không ai nhớ được chuyện của 365 ngày sau.",
           "react": "remember something for 365 days? I can't remember 365 seconds",
           "react_vi": "nhớ một chuyện suốt 365 ngày? anh còn không nhớ nổi 365 giây",
-          "better": "let's switch the contact to a shared team address and add a reminder 30 days before",
+          "better": "let's update the card, use a shared team address, and add a reminder 60 days before",
           "better_vi": "mình chuyển địa chỉ liên hệ sang email chung của team và đặt nhắc nhở trước 30 ngày nhé",
+          "next": "end"
+        },
+        {
+          "text": "classic 😅 let's put new card on the account, and all the renewal emails go to shared team address",
+          "text_vi": "kinh điển 😅 mình gắn thẻ mới vào tài khoản, và mọi email gia hạn gửi về địa chỉ chung của team",
+          "score": 12,
+          "explain_vi": "Cách sửa đúng, nhưng thiếu mạo từ hai chỗ: 'put new card' → 'put a new card', 'to shared team address' → 'to a shared team address'. Danh từ đếm được số ít cần a/the.",
+          "better": "classic 😅 let's put a new card on the account, and send all renewal emails to a shared team address",
+          "better_vi": "kinh điển 😅 mình gắn thẻ mới vào tài khoản, và gửi mọi email gia hạn về địa chỉ chung của team",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "done. shared address + reminder ✅ Mara replied: 'thanks for the honest update, my boss calmed down.' i'm going back to sleep. wake me in 364 days 😴",
-      "npcLine_vi": "xong. địa chỉ chung + nhắc lịch ✅ Mara trả lời: 'cảm ơn vì cập nhật thẳng thắn, sếp tôi đã bình tĩnh lại.' anh đi ngủ tiếp đây. gọi anh dậy sau 364 ngày nữa 😴",
+      "npcLine": "done. new card + shared address + reminder ✅ Mara replied: 'thanks for the honest update, my boss calmed down.' i'm going back to sleep. wake me in 364 days 😴",
+      "npcLine_vi": "xong. thẻ mới + địa chỉ chung + nhắc lịch ✅ Mara trả lời: 'cảm ơn vì cập nhật thẳng thắn, sếp tôi đã bình tĩnh lại.' anh đi ngủ tiếp đây. gọi anh dậy sau 364 ngày nữa 😴",
       "end": true
     }
   ]

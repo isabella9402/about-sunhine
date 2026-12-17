@@ -23,8 +23,8 @@
       "guide_vi": "Daily stand-up chuẩn có ba ý: hôm qua làm gì (quá khứ), hôm nay làm gì (I'll...), có vướng mắc (blocker) không. Pending = đang chờ (ví dụ chờ review). 💬 \"PR\" = pull request, yêu cầu gộp code của bạn vào nhánh chính.",
       "choices": [
         {
-          "text": "Yesterday I fixed the login validation and opened a PR. It's pending review. Today I'll reply to RM's comments. No blockers.",
-          "text_vi": "Hôm qua em sửa phần kiểm tra dữ liệu (validation) đăng nhập và mở một PR. Nó đang chờ review. Hôm nay em sẽ trả lời góp ý của anh RM. Không có vướng mắc (blocker) gì ạ.",
+          "text": "Yesterday I fixed login validation. The PR is pending review. Today: RM's comments. No blockers.",
+          "text_vi": "Hôm qua em sửa phần kiểm tra dữ liệu (validation) đăng nhập. PR đang chờ review. Hôm nay: góp ý của anh RM. Không có vướng mắc ạ.",
           "score": 25,
           "rep": {
             "team": 2
@@ -54,8 +54,8 @@
           "next": "interrupt"
         },
         {
-          "text": "Can I go last? My brain starts after the second coffee, and I haven't had the first one yet.",
-          "text_vi": "Em nói cuối được không ạ? Não em chỉ khởi động sau ly cà phê thứ hai, mà em còn chưa uống ly đầu.",
+          "text": "Can I go last? My brain only starts after the second coffee, and I haven't even had the first one yet.",
+          "text_vi": "Em nói cuối được không ạ? Não em chỉ khởi động sau ly cà phê thứ hai, mà em còn chưa uống ly đầu nữa.",
           "score": 3,
           "explain_vi": "Ai cũng cần cà phê, nhưng stand-up không chờ cà phê. Hãy nói ngắn gọn ba ý.",
           "react": "Coffee comes after stand-up, legend. Three lines and you're free.",
@@ -73,8 +73,8 @@
       "guide_vi": "Khi ticket bị roll over, hãy nói rõ nó đang chờ ai / chờ gì, và bạn sẽ làm gì để gỡ.",
       "choices": [
         {
-          "text": "It's waiting on RM's review. He left comments last night, so I'll fix them this morning and ask him for a second look.",
-          "text_vi": "Nó đang chờ anh RM review. Tối qua anh ấy để lại góp ý, nên sáng nay em sẽ sửa rồi nhờ anh ấy xem lại lần nữa.",
+          "text": "It's waiting on RM's review. I'll fix his comments this morning and ask for a second look.",
+          "text_vi": "Nó đang chờ anh RM review. Sáng nay em sẽ sửa theo góp ý của anh ấy rồi nhờ xem lại lần nữa.",
           "score": 25,
           "rep": {
             "team": 1
@@ -91,6 +91,17 @@
           "react_vi": "Chờ 'ai đó' à? 'Ai đó' là người bận nhất công ty này đấy.",
           "better": "It's waiting on RM's review. I'll fix his comments this morning and ask him for a second look.",
           "better_vi": "Nó đang chờ anh RM review. Sáng nay em sẽ sửa góp ý rồi nhờ anh ấy xem lại lần nữa.",
+          "next": "interrupt"
+        },
+        {
+          "text": "It's waiting RM's review. He left some comments last night, so I fix them this morning and ask him again.",
+          "text_vi": "Nó đang chờ anh RM review. Tối qua anh ấy để lại vài góp ý, nên sáng nay em sửa rồi nhờ anh ấy xem lại.",
+          "score": 12,
+          "explain_vi": "Hai lỗi: \"waiting RM's review\" → \"waiting FOR / ON RM's review\" (thiếu giới từ); \"so I fix them this morning\" → \"I'll fix\" (việc sắp làm dùng will).",
+          "react": "Good, mate. Small one: \"waiting for\" his review, and \"I'll fix them\". Tomorrow it won't roll over.",
+          "react_vi": "Tốt đấy. Góp ý nhỏ: \"waiting for\" review, và \"I'll fix them\". Mai là nó không phải dời nữa đâu.",
+          "better": "It's waiting for RM's review. He left comments last night, so I'll fix them this morning.",
+          "better_vi": "Nó đang chờ anh RM review. Tối qua anh ấy để lại góp ý, nên sáng nay em sẽ sửa.",
           "next": "interrupt"
         }
       ]
@@ -122,8 +133,8 @@
           "next": "after"
         },
         {
-          "text": "Hmm. It works on my machine, though. I ran all the tests locally last night and they passed. Maybe CI is the problem?",
-          "text_vi": "Hmm. Nhưng trên máy mình chạy được mà. Tối qua mình chạy hết test ở máy và đều qua. Hay là CI có vấn đề?",
+          "text": "Hmm. It works on my machine, though. I ran all the tests locally last night. Maybe CI is the problem?",
+          "text_vi": "Hmm. Nhưng trên máy mình chạy được mà. Tối qua mình chạy hết test ở máy rồi. Hay là CI có vấn đề?",
           "score": 8,
           "explain_vi": "Câu kinh điển của dân IT, nhưng máy của bạn không phải là CI. Hãy nhận và hẹn kiểm tra.",
           "react": "Oh no. You said the forbidden words. And Daniel heard them.",
@@ -167,6 +178,17 @@
           "react_vi": "Đổ lỗi cho CI là chiêu kinh điển. CI không cãi lại được, nên Daniel cãi thay.",
           "better": "Fair point. I'll check the CI logs right after stand-up and ping you.",
           "better_vi": "Có lý. Họp xong mình xem log CI ngay rồi nhắn bạn.",
+          "next": "after"
+        },
+        {
+          "text": "You're right, sorry. I will check the CI logs after stand-up and inform to you what I find.",
+          "text_vi": "Bạn nói đúng, xin lỗi nhé. Họp xong mình sẽ xem log CI rồi báo bạn kết quả.",
+          "score": 12,
+          "explain_vi": "\"inform to you\" là dịch từ \"thông báo cho bạn\". Tiếng Anh: \"let you know\" (tự nhiên) hoặc \"inform you\" (trang trọng, không có \"to\").",
+          "react": "Daniel: \"Thanks. Just 'let me know'. 'Inform to you' sounds like a robot. I like robots, though.\"",
+          "react_vi": "Daniel: \"Cảm ơn. Cứ nói 'let me know' thôi. 'Inform to you' nghe như rô-bốt. Mà mình thích rô-bốt.\"",
+          "better": "You're right, sorry. I'll check the CI logs after stand-up and let you know.",
+          "better_vi": "Bạn nói đúng, xin lỗi nhé. Họp xong mình sẽ xem log CI rồi báo bạn.",
           "next": "after"
         }
       ]

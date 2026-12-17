@@ -82,6 +82,17 @@
           "better": "got it, thanks! i'll take a look now",
           "better_vi": "hiểu rồi, cảm ơn bạn! mình xem ngay đây",
           "next": "files"
+        },
+        {
+          "text": "ah ok, so it's like LGTM?",
+          "text_vi": "à ok, vậy nó giống LGTM hả?",
+          "score": 10,
+          "explain_vi": "Nhầm nghĩa: PTAL là \"nhờ xem giúp\", còn LGTM là \"trông ổn rồi\" sau khi đã review.",
+          "react": "nope, LGTM is AFTER you look 😄 PTAL is before",
+          "react_vi": "không, LGTM là SAU khi xem 😄 PTAL là trước",
+          "better": "got it, thanks! i'll take a look now 👀",
+          "better_vi": "hiểu rồi, cảm ơn! mình xem ngay đây 👀",
+          "next": "files"
         }
       ]
     },
@@ -113,8 +124,8 @@
           "retry": true
         },
         {
-          "text": "why did you break the payments?? this PR changes payment.js and sets the price to 0. did you want free orders for everyone??",
-          "text_vi": "sao bạn làm hỏng phần thanh toán vậy?? PR này sửa payment.js và đặt giá thành 0. bạn muốn mọi người được đặt hàng miễn phí à??",
+          "text": "why did you break the payments?? this PR sets the price to 0 in payment.js. free orders for everyone??",
+          "text_vi": "sao bạn làm hỏng thanh toán vậy?? PR này đặt giá về 0 trong payment.js. miễn phí cho cả thiên hạ à??",
           "score": 10,
           "explain_vi": "Nghe như buộc tội, và có thể Jimin không biết. Hãy hỏi nhẹ nhàng.",
           "react": "free orders for everyone?? 😢 that sounded like an accusation. ask, don't accuse?",
@@ -139,6 +150,17 @@
             "team": 1
           },
           "explain_vi": "Xin lỗi, giả định thiện chí, và chỉ đúng chỗ. Không khí dịu lại ngay.",
+          "next": "oops"
+        },
+        {
+          "text": "ok, maybe that was too direct. but it's a big mistake, and at my old internship nobody pushed code like this",
+          "text_vi": "ok, có lẽ mình nói hơi thẳng. nhưng đây là lỗi lớn, ở chỗ thực tập cũ không ai đẩy code như vậy",
+          "score": 10,
+          "explain_vi": "Xin lỗi nửa vời rồi lại chê tiếp. Hãy xin lỗi gọn và chỉ đúng dòng có vấn đề.",
+          "react": "ok... noted 😶",
+          "react_vi": "ok... ghi nhận 😶",
+          "better": "sorry, that came out wrong! i'm sure it's an accident. it's line 12 in payment.js",
+          "better_vi": "xin lỗi, mình nói chưa khéo! chắc là vô tình thôi. ở dòng 12 trong payment.js",
           "next": "oops"
         },
         {
@@ -171,14 +193,25 @@
           "next": "ci"
         },
         {
-          "text": "ok, remove it and tell me. i will approve it later today, when i finish my ticket. no problem, it's only a small thing, people do it all the time",
-          "text_vi": "ok, xóa đi rồi báo mình. chiều nay làm xong ticket mình sẽ duyệt. không sao đâu, chuyện nhỏ thôi, ai cũng làm vậy suốt",
+          "text": "ok, remove it and tell me. i'll approve it later today. no problem, it's a small thing, people do it all the time",
+          "text_vi": "ok, xóa đi rồi báo mình. chiều nay mình duyệt. không sao, chuyện nhỏ thôi, ai cũng từng bị",
           "score": 10,
           "explain_vi": "Được, nhưng bỏ lỡ cơ hội giúp team tránh lỗi tương tự.",
           "react": "\"people do it all the time\" is how prices become 0 in production 🫠",
           "react_vi": "\"ai cũng làm vậy hoài\" chính là cách giá về 0 trên môi trường thật (production) đó 🫠",
           "better": "sure, i'll approve when it's removed! maybe next time we can check \"Files changed\" before we open a PR",
           "better_vi": "được, xóa xong là mình duyệt! lần sau mình nên kiểm tra mục \"Files changed\" (các file đã thay đổi) trước khi mở PR",
+          "next": "ci"
+        },
+        {
+          "text": "sure! remove it and i approve 👍",
+          "text_vi": "ok! xóa đi rồi mình duyệt 👍",
+          "score": 14,
+          "explain_vi": "Ý đúng, nhưng hành động sau một điều kiện ở tương lai cần \"will\": \"i approve\" → \"i'll approve\". Gợi ý thêm cách tránh lặp lại sẽ hay hơn.",
+          "react": "you'll approve, yes 👍 removing it now",
+          "react_vi": "\"you'll approve\", ok 👍 mình xóa đây",
+          "better": "sure, i'll approve when it's removed! maybe next time we can check \"Files changed\" before we open a PR.",
+          "better_vi": "ok, xóa xong mình duyệt! lần sau mình cùng xem mục \"Files changed\" trước khi mở PR nhé.",
           "next": "ci"
         }
       ]
@@ -190,13 +223,24 @@
       "guide_vi": "Test so ảnh chụp (snapshot test) so sánh giao diện với một \"ảnh chụp\" cũ. Nếu thay đổi là cố ý, cập nhật snapshot và cho reviewer thấy ảnh trước/sau.",
       "choices": [
         {
-          "text": "the change is on purpose, so update the snapshot in this PR. and add a before/after screenshot, so reviewers can see the 2px 😄",
-          "text_vi": "thay đổi này là cố ý, nên bạn cập nhật snapshot luôn trong PR này. thêm ảnh chụp trước/sau nữa, để người review thấy được 2px đó 😄",
+          "text": "it's on purpose, so update the snapshot in this PR. and add a before/after screenshot, so reviewers see the 2px 😄",
+          "text_vi": "thay đổi này là cố ý, nên cập nhật snapshot trong PR này. và thêm ảnh chụp trước/sau, để reviewer thấy 2px 😄",
           "score": 25,
           "rep": {
             "team": 2
           },
           "explain_vi": "Hiểu đúng vì sao test fail, đưa cách sửa chuẩn, và giúp reviewer dễ kiểm tra.",
+          "next": "end"
+        },
+        {
+          "text": "just update the snapshot 👍",
+          "text_vi": "cứ cập nhật snapshot là được 👍",
+          "score": 14,
+          "explain_vi": "Đúng hướng, nhưng thêm ảnh trước/sau sẽ giúp reviewer thấy thay đổi 2px là cố ý.",
+          "react": "ok! but how will reviewers see the 2px? 🤔",
+          "react_vi": "ok! nhưng reviewer thấy 2px kiểu gì? 🤔",
+          "better": "the change is on purpose, so update the snapshot in this PR. and add a before/after screenshot",
+          "better_vi": "thay đổi này là cố ý, nên cập nhật snapshot trong PR này. và thêm ảnh chụp trước/sau",
           "next": "end"
         },
         {

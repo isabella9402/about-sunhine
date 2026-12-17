@@ -61,8 +61,8 @@
       "guide_vi": "Bug \"thỉnh thoảng\" hóa ra không ngẫu nhiên: nó xảy ra khi tên file có dấu tiếng Việt. Cảm ơn Tomás vì bản mô tả tốt và nói bước tiếp theo.",
       "choices": [
         {
-          "text": "So it's not intermittent. It fails with Vietnamese characters in the file name. Great repro, thanks! I'll check the file name encoding.",
-          "text_vi": "Vậy là nó không chập chờn (intermittent). Nó lỗi khi tên file có ký tự tiếng Việt. Bạn tái hiện chuẩn quá, cảm ơn nhé! Mình sẽ kiểm tra mã hóa (encoding) tên file.",
+          "text": "So it's not intermittent: it fails with Vietnamese characters in the file name. Great repro, thanks!",
+          "text_vi": "Vậy là nó không chập chờn (intermittent): nó lỗi khi tên file có ký tự tiếng Việt. Bạn tái hiện chuẩn quá, cảm ơn nhé!",
           "score": 25,
           "rep": {
             "team": 1
@@ -78,8 +78,8 @@
           "next": "end"
         },
         {
-          "text": "Easy fix: we tell users to stop typing accents. Ticket closed, problem solved, coffee time.",
-          "text_vi": "Sửa dễ: bảo người dùng đừng gõ dấu nữa. Đóng ticket, xong chuyện, đi uống cà phê.",
+          "text": "Easy fix: we tell users to stop typing accents in file names. Ticket closed, problem solved, coffee time.",
+          "text_vi": "Sửa dễ: bảo người dùng đừng gõ dấu trong tên file nữa. Đóng ticket, xong chuyện, đi uống cà phê.",
           "score": 3,
           "explain_vi": "Bắt người dùng bỏ dấu tiếng Việt để né bug là đẩy lỗi sang khách hàng. Tomás vừa đưa bạn manh mối trên đĩa vàng (tên file có dấu). Hãy kiểm tra encoding!",
           "react": "Ask a Vietnamese client to drop the accents? I'd watch that call from far away.",
@@ -87,6 +87,17 @@
           "better": "So it fails with Vietnamese characters in the file name. Great repro, thanks!",
           "better_vi": "Vậy là nó lỗi khi tên file có ký tự tiếng Việt. Bạn tái hiện chuẩn quá, cảm ơn nhé!",
           "retry": true
+        },
+        {
+          "text": "Interesting! So the bug only happen when the name has Vietnamese accents. I'll check how we save file name.",
+          "text_vi": "Thú vị đấy! Vậy bug chỉ xảy ra khi tên có dấu tiếng Việt. Mình sẽ kiểm tra cách mình lưu tên file.",
+          "score": 12,
+          "explain_vi": "Đúng hướng, nhưng hai lỗi: \"the bug only happen\" → \"happens\" (ngôi thứ ba số ít); \"save file name\" → \"save the file name\" (thiếu mạo từ).",
+          "react": "Yes! Encoding! Also, small English bug: \"the bug only happens\", and \"the file name\". I log everything, sorry.",
+          "react_vi": "Đúng rồi! Encoding! Còn một bug tiếng Anh nhỏ: \"the bug only happens\", và \"the file name\". Mình cái gì cũng ghi log, xin lỗi nha.",
+          "better": "Interesting! So the bug only happens with Vietnamese accents. I'll check how we save the file name.",
+          "better_vi": "Thú vị đấy! Vậy bug chỉ xảy ra với dấu tiếng Việt. Mình sẽ kiểm tra cách mình lưu tên file.",
+          "next": "end"
         }
       ]
     },

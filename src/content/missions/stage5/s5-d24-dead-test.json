@@ -34,15 +34,15 @@
           "next": "blame"
         },
         {
-          "text": "if the function is gone, it's dead code. delete it in a small separate PR, not inside the big refactor, so reviewers can focus on one thing",
-          "text_vi": "nếu hàm đó không còn thì đây là code chết (dead code). xóa nó trong một PR nhỏ riêng, đừng nhét vào đợt tái cấu trúc (refactor) lớn, để người review tập trung vào một việc thôi",
+          "text": "if the function is gone, it's dead code. delete it in a small separate PR, not inside the big refactor",
+          "text_vi": "nếu hàm đó không còn thì đây là code chết (dead code). xóa nó trong một PR nhỏ riêng, đừng nhét vào đợt refactor lớn",
           "score": 20,
           "explain_vi": "Hợp lý, và tách PR riêng là rất đúng. Kiểm tra lịch sử trước thì càng chắc.",
           "next": "blame"
         },
         {
-          "text": "it says DO NOT DELETE. we must obey 🫡 someone wrote that for a reason, and I don't want to be the person who breaks it",
-          "text_vi": "nó ghi là ĐỪNG XÓA. phải tuân lệnh 🫡 ai đó viết vậy là có lý do, mình không muốn làm người phá nó đâu",
+          "text": "it says DO NOT DELETE. we must obey 🫡 someone wrote that for a reason",
+          "text_vi": "nó ghi ĐỪNG XÓA. phải tuân lệnh 🫡 ai đó viết vậy chắc có lý do",
           "score": 3,
           "explain_vi": "Thêm năm năm nữa, và bài test đó sẽ được thăng chức lên Senior. 👻",
           "react": "keeping a ghost alive out of fear? Kevin approves. I don't.",
@@ -58,8 +58,8 @@
       "guide_vi": "Clean-up = dọn dẹp. Xóa code cũ: tách thành PR nhỏ riêng, nhờ người viết (nếu còn ở công ty) review để chắc chắn không bỏ sót điều gì.",
       "choices": [
         {
-          "text": "yes imo, in its own small PR: easy to review, easy to revert. and let's ask RM to review it. it's his last week, he deserves closure 😄",
-          "text_vi": "xóa đi, theo mình là vậy, trong một PR nhỏ riêng: dễ review, dễ hoàn tác (revert). và nhờ anh RM review luôn. tuần cuối của anh ấy rồi, anh ấy xứng đáng được khép lại chuyện này 😄",
+          "text": "yes imo, in its own small PR: easy to review, easy to revert. and RM should review it 😄",
+          "text_vi": "theo mình là có, trong một PR nhỏ riêng: dễ review, dễ hoàn tác. và nên để anh RM review 😄",
           "score": 25,
           "rep": {
             "team": 1
@@ -68,14 +68,23 @@
           "next": "end"
         },
         {
-          "text": "yes, just add it to the big refactor PR. we're touching those files anyway, and one PR means only one review for everyone, and it's only one extra file",
-          "text_vi": "xóa đi, nhét luôn vào PR refactor lớn. đằng nào cũng đang sửa mấy file đó, một PR thì mọi người chỉ phải review một lần, mà cũng chỉ thêm một file thôi",
+          "text": "yes, just add it to the big refactor PR. we're touching those files anyway, so one review for everyone",
+          "text_vi": "có, cứ thêm vào PR refactor lớn. đằng nào cũng đang sửa mấy file đó, vậy mọi người chỉ phải review một lần",
           "score": 10,
           "explain_vi": "Nhét thay đổi không liên quan vào PR lớn khiến việc review khó hơn. Tách riêng sẽ tốt hơn.",
           "react": "a ghost hidden in a 900-line PR. the reviewers will need a flashlight 🔦",
           "react_vi": "giấu con ma trong một PR 900 dòng. người review sẽ cần đèn pin mất 🔦",
           "better": "yes imo, in its own small PR, so it's easy to review and easy to revert",
           "better_vi": "xóa đi, theo mình là vậy, trong một PR nhỏ riêng, để dễ review và dễ hoàn tác (revert)",
+          "next": "end"
+        },
+        {
+          "text": "yes, we can delete it, but please do it in a separated PR, not inside the big refactor one",
+          "text_vi": "có, mình xóa được, nhưng làm trong một PR riêng nhé, đừng nhét vào PR refactor lớn",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng \"riêng biệt\" là tính từ \"separate\", không phải \"separated\" (đã bị tách ra): \"a separated PR\" → \"a separate PR\".",
+          "better": "yes, let's delete it, but in a separate small PR",
+          "better_vi": "có, xóa đi, nhưng trong một PR nhỏ riêng",
           "next": "end"
         }
       ]

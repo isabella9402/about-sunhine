@@ -23,8 +23,8 @@
       "guide_vi": "Chủ trì stand-up (facilitate): mở đầu rõ ràng, nhắc giới hạn thời gian và khung ba phần, rồi tự cập nhật trước để làm mẫu cho người mới.",
       "choices": [
         {
-          "text": "Sure! Morning, everyone. Fifteen minutes: yesterday, today, blockers. Hana, welcome! I'll go first, so you can see the format.",
-          "text_vi": "Vâng ạ! Chào buổi sáng mọi người. Mười lăm phút: hôm qua, hôm nay, vướng mắc (blockers). Chào mừng Hana! Mình sẽ nói trước, để em thấy cách làm.",
+          "text": "Sure! Morning, everyone. Yesterday, today, blockers. Hana, welcome! I'll go first, so you can see the format.",
+          "text_vi": "Được ạ! Chào buổi sáng mọi người. Hôm qua, hôm nay, vướng mắc. Hana, chào mừng em! Anh/chị nói trước để em xem cách làm nhé.",
           "score": 25,
           "rep": {
             "team": 2
@@ -94,13 +94,13 @@
     },
     {
       "id": "flag",
-      "npcLine": "RM: \"Blocker: Hana can't push to the repo.\" Then a message from Tomás: \"Sick today, fever. Sorry! The regression tests for today's release aren't done.\" J-Hope writes FRIDAY RELEASE?? on the whiteboard and underlines it three times.",
-      "npcLine_vi": "RM: \"Vướng mắc: Hana không push được lên repo.\" Rồi tin nhắn từ Tomás: \"Hôm nay mình ốm, sốt. Xin lỗi! Bộ test hồi quy cho bản phát hành hôm nay chưa xong.\" J-Hope viết lên bảng: PHÁT HÀNH THỨ SÁU?? và gạch chân ba lần.",
+      "npcLine": "RM: \"Blocker: Hana can't push to the repo.\" Then a message from Tomás: \"Sick today, fever. Sorry! The regression tests for today's release aren't done.\" J-Hope writes RELEASE CHECKLIST: REGRESSION ✗ on the whiteboard and underlines the ✗ three times.",
+      "npcLine_vi": "RM: \"Vướng mắc: Hana không push được lên repo.\" Rồi tin nhắn từ Tomás: \"Hôm nay mình ốm, sốt. Xin lỗi! Bộ test hồi quy cho bản phát hành hôm nay chưa xong.\" J-Hope viết lên bảng: RELEASE CHECKLIST: REGRESSION ✗ (danh sách kiểm tra phát hành: test hồi quy chưa đạt) rồi gạch chân dấu ✗ ba lần.",
       "guide_vi": "Flag a risk = nêu ra một rủi ro. Người chủ trì: gọi tên rủi ro, đề xuất quyết định, và nhận việc gỡ vướng mắc (blocker).",
       "choices": [
         {
-          "text": "I'd like to flag a risk: without Tomás's tests, today's release isn't safe. Can we move it to Monday? I'll ask Suga about Hana's access.",
-          "text_vi": "Em xin nêu một rủi ro (flag a risk): không có test của Tomás thì bản phát hành hôm nay không an toàn. Mình dời sang thứ Hai được không ạ? Em sẽ hỏi anh Suga về quyền truy cập của Hana.",
+          "text": "Risk: without Tomás's tests, the release isn't safe. Can we move it to Monday? I'll ask Suga about Hana's repo access.",
+          "text_vi": "Rủi ro: thiếu bộ test của Tomás thì bản phát hành không an toàn. Mình dời sang thứ Hai được không? Em sẽ hỏi anh Suga về quyền vào repo của Hana.",
           "score": 25,
           "rep": {
             "team": 2,
@@ -117,8 +117,8 @@
           "next": "tangent"
         },
         {
-          "text": "Let's release anyway. It's probably fine: the code was reviewed, and Tomás's tests almost never find anything important.",
-          "text_vi": "Cứ phát hành đi. Chắc không sao đâu: code đã được review, mà test của Tomás hầu như chẳng bao giờ tìm ra gì quan trọng.",
+          "text": "Let's release anyway. The code was reviewed, and Tomás's tests almost never find anything important.",
+          "text_vi": "Cứ phát hành đi. Code đã được review, mà test của Tomás hầu như chẳng bao giờ tìm ra gì quan trọng.",
           "score": 3,
           "explain_vi": "Phát hành thứ Sáu mà không có QA là combo rủi ro kinh điển.",
           "react": "Mmf! \"Probably fine\", plus Friday, plus no QA. Full combo.",
@@ -154,6 +154,15 @@
           "react_vi": "Ưm. \"Ba phút\" là nói dối. V có bốn mươi slide.",
           "better": "Let's park that one, V. Five minutes after stand-up?",
           "better_vi": "Mình tạm gác chuyện đó lại nhé V. Năm phút sau stand-up được không?",
+          "next": "end"
+        },
+        {
+          "text": "V, can we talk about it after stand-up? Sorry, we are run out of time.",
+          "text_vi": "V, mình nói chuyện đó sau stand-up được không? Xin lỗi, mình sắp hết giờ rồi.",
+          "score": 12,
+          "explain_vi": "Ý đúng (để sau), nhưng sai thì: \"we are run out of time\" → \"we're running out of time\" (be + V-ing).",
+          "better": "Let's park that one, V. Five minutes after stand-up? We're running out of time.",
+          "better_vi": "Mình để chuyện đó lại nhé, V. Năm phút sau stand-up? Mình sắp hết giờ rồi.",
           "next": "end"
         }
       ]

@@ -38,8 +38,19 @@
           "next": "check"
         },
         {
-          "text": "yes, it's live! I saw it this morning ✅ I opened the website and the button looked fine",
-          "text_vi": "rồi, lên production rồi! sáng nay mình thấy rồi ✅ mình mở website ra thấy nút ổn mà",
+          "text": "yes, I think so? 🤔",
+          "text_vi": "có, chắc vậy? 🤔",
+          "score": 8,
+          "explain_vi": "\"Chắc vậy\" là câu trả lời nguy hiểm khi có người dùng đang gặp lỗi. Hãy kiểm tra trước rồi trả lời.",
+          "react": "\"I think so\" with a question mark? 👀 which URL?",
+          "react_vi": "\"chắc vậy\" kèm dấu hỏi? 👀 URL nào?",
+          "better": "not yet, I think. let me double-check and get back to you in 5 minutes.",
+          "better_vi": "chắc là chưa. để mình kiểm tra lại rồi 5 phút nữa trả lời bạn nhé.",
+          "next": "oops"
+        },
+        {
+          "text": "yes, it's live ✅ I saw it this morning and the button looked fine",
+          "text_vi": "có, lên rồi ✅ sáng nay mình xem rồi, nút trông ổn",
           "score": 10,
           "explain_vi": "Chắc chưa? Bạn đã xem đúng môi trường chưa? Trả lời nhanh mà sai còn tệ hơn trả lời chậm.",
           "react": "the website or the staging website? they look the same, they act very different 👀",
@@ -61,6 +72,17 @@
           "text_vi": "ơ khoan, mình kiểm tra trên staging, không phải production. xin lỗi! bản sửa chưa lên production đâu.",
           "score": 25,
           "explain_vi": "Nhận nhầm ngay, sửa lại thông tin chính xác. Thật thà là cách tốt nhất.",
+          "next": "prod"
+        },
+        {
+          "text": "oh. staging, I think 😬",
+          "text_vi": "ồ. hình như là staging 😬",
+          "score": 12,
+          "explain_vi": "Đã nhận ra, nhưng chưa nói rõ hệ quả: bản sửa CHƯA lên production. Nói thẳng điều đó.",
+          "react": "staging... so it's not live? 👀",
+          "react_vi": "staging... vậy là chưa lên thật à? 👀",
+          "better": "oh wait, I checked staging, not production. sorry! the fix is not live yet.",
+          "better_vi": "ơ khoan, mình xem staging, không phải production. xin lỗi! bản sửa chưa lên.",
           "next": "prod"
         },
         {
@@ -87,6 +109,17 @@
           "text_vi": "mình kiểm tra rồi. bản sửa mới chỉ có trên staging. production vẫn là bản cũ.",
           "score": 25,
           "explain_vi": "Rõ ràng, chính xác, phân biệt đúng hai môi trường.",
+          "next": "prod"
+        },
+        {
+          "text": "I checked. it not on production yet.",
+          "text_vi": "mình kiểm tra rồi. nó chưa lên production.",
+          "score": 14,
+          "explain_vi": "Thông tin đúng, nhưng thiếu động từ: \"it not on production\" → \"it's not on production\" (hoặc \"it isn't\").",
+          "react": "\"it's not\" 👍 got it. so only staging?",
+          "react_vi": "\"it's not\" nhé 👍 hiểu rồi. vậy mới có trên staging?",
+          "better": "I checked. the fix is on staging only. production still has the old version.",
+          "better_vi": "mình kiểm tra rồi. bản sửa mới chỉ có trên staging. production vẫn là bản cũ.",
           "next": "prod"
         },
         {
@@ -128,6 +161,17 @@
           "better": "could we ask J-Hope? the fix is already in Friday's release.",
           "better_vi": "mình hỏi J-Hope được không? bản sửa đã có trong bản release thứ Sáu rồi.",
           "retry": true
+        },
+        {
+          "text": "sure, let's do it 🚀",
+          "text_vi": "ok, làm luôn 🚀",
+          "score": 4,
+          "explain_vi": "Hotfix production một mình vào ngày thứ tư là rất rủi ro. Hãy hỏi J-Hope trước.",
+          "react": "bro. day four. production. alone? 😭",
+          "react_vi": "ông ơi. ngày thứ tư. production. một mình? 😭",
+          "better": "I'd rather not hotfix alone on day four 😅 could we ask J-Hope? the fix is in Friday's release.",
+          "better_vi": "mình không muốn tự hotfix vào ngày thứ tư đâu 😅 hỏi anh J-Hope nhé? bản sửa có trong bản phát hành thứ Sáu rồi.",
+          "retry": true
         }
       ]
     },
@@ -153,6 +197,17 @@
           "react_vi": "\"chắc vậy\" thì hơi rủi với khách lớn 😅 bạn xem ảnh chụp màn hình đi?",
           "better": "yes, it's the same bug: long Vietnamese text on a small screen.",
           "better_vi": "đúng, cùng một bug: chữ tiếng Việt dài trên màn hình nhỏ.",
+          "next": "end"
+        },
+        {
+          "text": "same bug, 100%.",
+          "text_vi": "cùng lỗi đó, 100%.",
+          "score": 12,
+          "explain_vi": "Chắc chắn nhưng không có lý do. Nêu dấu hiệu (chữ tiếng Việt dài, màn hình nhỏ) để mọi người tin.",
+          "react": "100%? based on what? 😅",
+          "react_vi": "100%? dựa vào đâu? 😅",
+          "better": "yes, same bug: long Vietnamese text on a small screen. my fix will solve it.",
+          "better_vi": "đúng, cùng lỗi: chữ tiếng Việt dài trên màn hình nhỏ. bản sửa của mình sẽ giải quyết nó.",
           "next": "end"
         }
       ]

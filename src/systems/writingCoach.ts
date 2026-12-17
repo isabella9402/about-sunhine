@@ -301,6 +301,19 @@ const GRAMMAR: Rule[] = [
   { re: /\bdiscuss about\b/i, vi: '"discuss" không đi với "about": discuss the bug.', fix: (s) => s.replace(/\bdiscuss about\b/gi, 'discuss') },
   { re: /\bexplain me\b/i, vi: 'Nói "explain it to me", không phải "explain me".', fix: (s) => s.replace(/\bexplain me\b/gi, 'explain it to me') },
   { re: /\bvery like\b/i, vi: 'Nói "really like", không nói "very like".', fix: (s) => s.replace(/\bvery like\b/gi, 'really like') },
+  // "I go now" (đi ngay bây giờ) → dùng tiếp diễn hoặc will; câu kiểu "I go now" rất hay gặp khi dịch từ "em đi đây"
+  { re: /\bI go (?:now|right now|first|home now)\b/i, vi: 'Việc sắp làm ngay: nói "I\'m going now" hoặc "I\'ll go now", không dùng "I go now".', fix: (s) => s.replace(/\bI go (now|right now|first|home now)\b/gi, (_m, w) => `I'm going ${w}`) },
+  // "Thank you for remind me" → sau giới từ "for" động từ thêm -ing
+  {
+    re: /\b(?:thanks?|thank you)(?: so much| a lot)? for (?:remind|help|send|check|share|invite|support|review|explain|join|call|update|reply|answer|listen|wait|cover|let)\b/i,
+    vi: 'Sau giới từ "for", động từ thêm -ing: "Thank you for reminding me", không phải "for remind".',
+    fix: (s) =>
+      s.replace(/\b((?:thanks?|thank you)(?: so much| a lot)? for )(remind|help|send|check|share|invite|support|review|explain|join|call|update|reply|answer|listen|wait|cover|let)\b/gi, (_m, a, v: string) => {
+        const lower = v.toLowerCase();
+        const ing = lower === 'let' ? 'letting' : lower.endsWith('e') ? lower.slice(0, -1) + 'ing' : lower + 'ing';
+        return a + ing;
+      }),
+  },
   { re: /\bsame same\b/i, vi: '"same same" là cách nói kiểu Việt/Thái; nói "the same" hoặc "similar".', fix: (s) => s.replace(/\b(the\s+)?same same\b/gi, (m) => keepCase(m, 'the same')) },
   { re: /\ba (?!one\b|once\b|eu|us|an\b)([aeio]\w+)\b/i, vi: 'Trước nguyên âm dùng "an" (an email, an error).', fix: (s) => s.replace(/\ba (?!one\b|once\b|eu|us|an\b)([aeio]\w+)\b/gi, 'an $1') },
   { re: /\bhelp me (?:to )?check\b/i, soft: true, vi: 'Mẹo: "help me check" đúng nhưng nghe như dịch từ tiếng Việt; người bản xứ hay nói "Could you take a look at...?" hoặc "Could you check...?".' },
@@ -412,6 +425,15 @@ export function reviewWriting(text: string, choices: Choice[], channel: Channel,
       okIdx = i;
     }
   });
+  // gõ y hệt một đáp án trong kịch bản (kể cả mạo từ / giới từ): chấm đúng đáp án đó, không gộp vào câu tốt gần giống
+  const raw = (x: string) => x.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9'\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const exact = choices.findIndex((c) => raw(c.text) === raw(t));
+  if (exact >= 0 && !isBad(choices[exact])) {
+    okIdx = exact;
+  } else if (exact >= 0) {
+    badIdx = exact;
+    okIdx = -1;
+  }
   const okFit = okIdx >= 0 ? fits[okIdx].fit : 0;
   // giống một câu sai trong kịch bản (rõ ràng hơn mọi câu đúng)
   const badMatch = badIdx >= 0 && fits[badIdx].fit >= 0.3 && fits[badIdx].fit > okFit + 0.02;

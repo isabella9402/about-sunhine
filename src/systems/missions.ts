@@ -49,6 +49,9 @@ export const missionsOfDay = (day: number): Mission[] =>
 const isUnlocked = (m: Mission, completed: string[]) => (m.requires ?? []).every((r) => completed.includes(r));
 
 export const channelOf = (m: Mission) => m.channel ?? 'talk';
+
+/** Chức danh NPC theo tiến trình: người chơi lên Tech Lead (stage 6) thì J-Hope đã lên Engineering Manager */
+export const roleOf = (npc: { id: string; role: string }, stage: number) => (npc.id === 'jhope' && stage >= 6 ? 'Engineering Manager' : npc.role);
 export const isMainLike = (m: Mission) => m.kind !== 'side';
 
 /** Mission Performance Review của hôm nay đang bị khóa vì chưa đủ XP */
@@ -121,7 +124,7 @@ export function nextHint(p: ProgressSnapshot): string | null {
   const npc = NPCS[next.npc];
   if (channelOf(next) !== 'talk')
     return `Mở 💻 Laptop: ${channelOf(next) === 'slack' ? 'tin nhắn Slack' : 'email'} từ ${npc.name} (${next.title_vi.toLowerCase()})`;
-  return `Tìm ${npc.name} (${npc.role}) để: ${next.title_vi.toLowerCase()}`;
+  return `Tìm ${npc.name} (${roleOf(npc, p.stage ?? 1)}) để: ${next.title_vi.toLowerCase()}`;
 }
 
 export const hasNextDay = (day: number) => DAYS.some((d) => d.day === day + 1);

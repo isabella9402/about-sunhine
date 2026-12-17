@@ -29,7 +29,7 @@
       "choices": [
         {
           "text": "Love the drawing, but let's do the five whys. Why was Nova down three hours? No second region. Why not?",
-          "text_vi": "Thích hình vẽ lắm, nhưng mình làm phương pháp năm câu hỏi tại sao nhé. Vì sao Nova sập ba tiếng? Không có vùng dự phòng thứ hai. Vì sao không có?",
+          "text_vi": "Hình vẽ dễ thương, nhưng mình làm năm câu tại sao (five whys) nhé. Vì sao Nova sập ba tiếng? Không có vùng thứ hai. Vì sao không có?",
           "score": 25,
           "rep": {
             "team": 1
@@ -38,15 +38,15 @@
           "next": "why"
         },
         {
-          "text": "The trigger was the provider outage. But the root cause is ours: Nova runs in one region only. Let's dig into why we accepted that.",
-          "text_vi": "Tác nhân trực tiếp là sự cố của nhà cung cấp. Nhưng nguyên nhân gốc là của mình: Nova chỉ chạy ở một vùng. Mình cùng tìm hiểu vì sao lại chấp nhận điều đó.",
+          "text": "The trigger was the provider outage, but the root cause is ours: Nova runs in one region. Why did we accept that?",
+          "text_vi": "Nguyên nhân khởi phát là sự cố của nhà cung cấp, nhưng nguyên nhân gốc là của mình: Nova chỉ chạy ở một vùng. Vì sao mình chấp nhận điều đó?",
           "score": 22,
           "explain_vi": "Phân biệt rõ tác nhân và nguyên nhân gốc. Rất chuẩn.",
           "next": "why"
         },
         {
-          "text": "The cloud provider, obviously. It was their outage, so let's just write that down, add a link to their report, and all finish a bit early today.",
-          "text_vi": "Nhà cung cấp đám mây, rõ rồi. Sự cố là của họ, nên cứ ghi vậy, gắn link báo cáo của họ, rồi hôm nay mọi người về sớm một chút.",
+          "text": "The cloud provider, obviously. It was their outage, so let's write that down, link their report, and finish early.",
+          "text_vi": "Nhà cung cấp đám mây, rõ rồi. Sự cố của họ, nên ghi vậy, gắn link báo cáo của họ, rồi về sớm.",
           "score": 8,
           "explain_vi": "Câu trả lời dễ, nhưng không giải thích được vì sao Lotus vẫn sống sót mà Nova thì sập.",
           "react": "Easy answer, early finish. But Lotus survived the same outage. Why didn't Nova?",
@@ -56,8 +56,8 @@
           "next": "why"
         },
         {
-          "text": "Kevin, obviously. Case closed. Let's get boba. Some bugs are just bad luck, and nobody needs a three-hour meeting about it.",
-          "text_vi": "Kevin, rõ rồi. Kết án. Đi uống trà sữa thôi. Có những bug chỉ là xui, chẳng ai cần họp ba tiếng về nó.",
+          "text": "Kevin, obviously. Case closed. Let's get boba. Some bugs are just bad luck.",
+          "text_vi": "Kevin, rõ rồi. Hết chuyện. Đi uống trà sữa thôi. Có những con bug chỉ là xui.",
           "score": 2,
           "explain_vi": "Đổ cho Kevin thì vui, nhưng buổi rà soát cần nguyên nhân thật.",
           "react": "Kevin has an alibi this time. He was in staging. I checked.",
@@ -75,8 +75,8 @@
       "guide_vi": "Human error = lỗi do con người. Trong văn hóa không đổ lỗi, \"lỗi do con người\" không bao giờ là nguyên nhân gốc: hãy hỏi vì sao hệ thống để lỗi đó xảy ra.",
       "choices": [
         {
-          "text": "No. Jungkook did what our runbook allowed. The real question is why the runbook never said 'don't restart during a region outage'.",
-          "text_vi": "Không. Jungkook làm đúng những gì sổ tay vận hành (runbook) cho phép. Câu hỏi thật là vì sao sổ tay chưa bao giờ ghi 'đừng khởi động lại khi cả vùng đang sập'.",
+          "text": "No. Jungkook did what our runbook allowed. Why didn't the runbook warn him?",
+          "text_vi": "Không. Jungkook làm đúng những gì sổ tay vận hành cho phép. Vì sao sổ tay không cảnh báo cậu ấy?",
           "score": 25,
           "rep": {
             "team": 2
@@ -85,19 +85,28 @@
           "next": "factors"
         },
         {
-          "text": "In a blameless postmortem, 'human error' is where we start asking, not where we stop. What made restarting look like the right move?",
-          "text_vi": "Trong buổi rà soát không đổ lỗi, 'lỗi do con người' là điểm bắt đầu đặt câu hỏi, không phải điểm dừng. Điều gì khiến việc khởi động lại trông như lựa chọn đúng?",
+          "text": "In a blameless postmortem, 'human error' is where we start asking, not where we stop. What made restarting look right?",
+          "text_vi": "Trong buổi rà soát không đổ lỗi, 'lỗi do con người' là chỗ bắt đầu hỏi, không phải chỗ dừng. Điều gì khiến việc khởi động lại trông có vẻ đúng?",
           "score": 22,
           "explain_vi": "Một câu nguyên tắc rất hay, kèm câu hỏi đào sâu.",
           "next": "factors"
         },
         {
-          "text": "Maybe a small note, just for accuracy? We don't have to name him. Everyone knows who restarts things anyway, so it's not really a secret, is it?",
-          "text_vi": "Có lẽ ghi chú nhỏ thôi, cho chính xác? Không cần nêu tên. Đằng nào ai cũng biết ai hay khởi động lại mọi thứ, nên đâu phải bí mật gì, đúng không?",
+          "text": "No, we don't write human error. Jungkook was following the runbook, so the question is why it didn't warned him.",
+          "text_vi": "Không, mình không ghi lỗi do con người. Jungkook làm theo sổ tay vận hành, nên câu hỏi là vì sao nó không cảnh báo cậu ấy.",
+          "score": 12,
+          "explain_vi": "Tinh thần không đổ lỗi rất đúng, nhưng 'didn't warned' sai: sau did/didn't, động từ ở nguyên mẫu: 'why it didn't warn him'.",
+          "better": "No, we don't write human error. Jungkook was following the runbook, so the question is why it didn't warn him.",
+          "better_vi": "Không, mình không ghi lỗi do con người. Jungkook làm theo sổ tay vận hành, nên câu hỏi là vì sao nó không cảnh báo cậu ấy.",
+          "next": "factors"
+        },
+        {
+          "text": "Maybe a small note, just for accuracy? We don't have to name him. Everyone knows who restarts things.",
+          "text_vi": "Hay ghi chú nhỏ thôi, cho chính xác? Không cần nêu tên. Ai cũng biết ai hay khởi động lại mà.",
           "score": 8,
           "explain_vi": "Không nêu tên nhưng ai cũng biết là ai: đó vẫn là đổ lỗi, và lần sau sẽ không ai dám nói thật.",
           "react": "Everyone knows, so we write it down? Jungkook just stopped breathing.",
-          "react_vi": "Ai cũng biết, nên mình ghi lại luôn à? Jungkook vừa nín thở kìa.",
+          "react_vi": "Ai cũng biết nên mình ghi lại à? Jungkook vừa nín thở rồi.",
           "better": "No. Jungkook did what our runbook allowed. Why didn't the runbook warn him?",
           "better_vi": "Không. Jungkook làm đúng những gì sổ tay vận hành cho phép. Vì sao sổ tay không cảnh báo cậu ấy?",
           "next": "factors"
@@ -111,8 +120,8 @@
       "guide_vi": "Contributing factor = yếu tố góp phần gây ra sự cố. Mỗi yếu tố nên có một hành động, một người phụ trách và một hạn chót.",
       "choices": [
         {
-          "text": "One owner and one date each: I'll take a second-region proposal to Priya, Daniel updates the runbook, and Suga sets up status page templates.",
-          "text_vi": "Mỗi việc một người phụ trách và một hạn chót: mình sẽ mang đề xuất vùng thứ hai tới chị Priya, Daniel cập nhật sổ tay vận hành, anh Suga làm mẫu sẵn cho trang trạng thái.",
+          "text": "One owner and one date each: a second-region proposal from me, runbook by Daniel, status page templates by Suga.",
+          "text_vi": "Mỗi việc một người phụ trách và một hạn chót: mình làm đề xuất vùng thứ hai, Daniel lo sổ tay vận hành, Suga làm mẫu trang trạng thái.",
           "score": 25,
           "rep": {
             "team": 1
@@ -121,15 +130,15 @@
           "next": "end"
         },
         {
-          "text": "Let's rank them by impact. The second region is the big one, but it costs money, so I'll bring Priya a proposal with real numbers.",
-          "text_vi": "Mình xếp chúng theo mức độ ảnh hưởng. Vùng thứ hai là việc lớn nhất, nhưng tốn tiền, nên mình sẽ mang tới chị Priya một đề xuất có số liệu thật.",
+          "text": "Let's rank them by impact. The second region is the big one, but it costs money, so I'll bring Priya real numbers.",
+          "text_vi": "Xếp hạng theo mức ảnh hưởng. Vùng thứ hai là việc lớn nhất, nhưng tốn tiền, nên mình sẽ mang số liệu thật tới chị Priya.",
           "score": 22,
           "explain_vi": "Ưu tiên theo tác động và nhận phần việc với khách hàng.",
           "next": "end"
         },
         {
-          "text": "Let's just promise to try harder next time. Everyone did their best today, and a long list of action items will only make people feel bad about it.",
-          "text_vi": "Mình cứ hứa lần sau cố gắng hơn là được. Hôm nay ai cũng đã cố hết sức, một danh sách việc cần làm dài dằng dặc chỉ khiến mọi người thấy tệ thêm.",
+          "text": "Let's just promise to try harder next time. Everyone did their best today, and a long list will only make people feel bad.",
+          "text_vi": "Cứ hứa lần sau cố gắng hơn. Hôm nay ai cũng đã cố hết sức, một danh sách dài chỉ làm mọi người thấy tệ.",
           "score": 8,
           "explain_vi": "\"Cố gắng hơn\" không phải là hành động. Sự cố sẽ lặp lại y hệt.",
           "react": "'Try harder' isn't an action item. It's a fortune cookie.",

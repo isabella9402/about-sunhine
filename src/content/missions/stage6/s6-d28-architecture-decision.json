@@ -29,8 +29,8 @@
       "guide_vi": "Pet project = dự án \"con cưng\" mà ai đó rất thích. Boring technology = công nghệ \"nhàm chán\" đã quen, ổn định, ít rủi ro. 💬 \"Yak shaving\" = sa vào chuỗi việc phụ, quên mục tiêu chính. \"Hear me out\" = nghe tôi nói hết đã.",
       "choices": [
         {
-          "text": "love the energy 🦀 but a custom engine in Rust for a ten-week pilot is yak shaving. let's use boring technology we know: Postgres and a simple sync table",
-          "text_vi": "mê năng lượng này 🦀 nhưng tự viết engine bằng Rust cho một đợt thí điểm mười tuần là cạo lông bò Tây Tạng (yak shaving), sa đà vào việc không cần thiết. mình dùng công nghệ nhàm chán mà quen thuộc (boring technology) thôi: Postgres và một bảng đồng bộ đơn giản",
+          "text": "love the energy 🦀 but a custom Rust engine for a ten-week pilot is yak shaving. let's use boring technology: Postgres and a sync table",
+          "text_vi": "thích năng lượng đó 🦀 nhưng tự viết engine bằng Rust cho đợt thí điểm mười tuần là sa đà việc phụ (yak shaving). dùng công nghệ nhàm chán (boring technology) thôi: Postgres và một bảng đồng bộ",
           "score": 25,
           "rep": {
             "team": 1
@@ -75,8 +75,8 @@
       "npcLine_vi": "hừm. thật lòng á? xung đột dữ liệu. nếu hai người sửa cùng một đơn khi offline, CRDT tự gộp lại ✨ ...nhưng chủ yếu là vì nó ngầu. 70% ngầu, 30% xung đột",
       "choices": [
         {
-          "text": "honest answer, thanks 😄 for the pilot, it's one manager per branch, so conflicts should be rare. let's start with Postgres and a simple sync table, and log every conflict",
-          "text_vi": "trả lời thật lòng, cảm ơn nhé 😄 trong đợt thí điểm, mỗi chi nhánh chỉ có một quản lý, nên xung đột chắc hiếm. mình bắt đầu với Postgres và một bảng đồng bộ đơn giản, rồi ghi log mọi xung đột",
+          "text": "honest answer, thanks 😄 the pilot has one manager per branch, so conflicts should be rare. let's start with Postgres and log every conflict",
+          "text_vi": "trả lời thật lòng, cảm ơn nhé 😄 đợt thí điểm mỗi chi nhánh có một quản lý, nên xung đột chắc hiếm. mình bắt đầu với Postgres và ghi log mọi xung đột",
           "score": 25,
           "rep": {
             "team": 1
@@ -93,6 +93,15 @@
           "react_vi": "'người cuối thắng' nghe như hàng chờ tắm ở phòng gym của mình. Mara sẽ không thích đâu",
           "better": "for the pilot, it's one manager per branch, so conflicts should be rare. let's start simple and log every conflict",
           "better_vi": "trong đợt thí điểm, mỗi chi nhánh chỉ có một quản lý, nên xung đột chắc hiếm. mình bắt đầu đơn giản rồi ghi log mọi xung đột",
+          "next": "twist"
+        },
+        {
+          "text": "thanks for honest answer 😄 in the pilot, conflicts is rare because one manager per branch. so let's start simple",
+          "text_vi": "cảm ơn câu trả lời thật lòng 😄 trong đợt thí điểm, xung đột sẽ hiếm vì mỗi chi nhánh chỉ có một quản lý. nên mình bắt đầu đơn giản thôi",
+          "score": 10,
+          "explain_vi": "Ý đúng, nhưng: \"for honest answer\" → \"for the honest answer\"; \"conflicts is rare\" → \"conflicts are rare\"; \"because one manager per branch\" thiếu động từ → \"because there's one manager per branch\".",
+          "better": "thanks for the honest answer 😄 conflicts are rare in the pilot because there's one manager per branch. let's start simple",
+          "better_vi": "cảm ơn câu trả lời thật lòng 😄 xung đột sẽ hiếm trong đợt thí điểm vì mỗi chi nhánh chỉ có một quản lý. mình bắt đầu đơn giản thôi",
           "next": "twist"
         }
       ]
@@ -119,6 +128,15 @@
           "better": "i said yes too fast 😅 for a ten-week pilot, let's use boring technology: Postgres and a simple sync table",
           "better_vi": "mình đồng ý nhanh quá 😅 với đợt thí điểm mười tuần, mình dùng công nghệ nhàm chán (boring technology) thôi: Postgres và một bảng đồng bộ đơn giản",
           "next": "twist"
+        },
+        {
+          "text": "J-Hope is right, i was say yes too fast 😅 for ten-week pilot, boring technology is better",
+          "text_vi": "J-Hope nói đúng, mình đồng ý nhanh quá 😅 với đợt thí điểm mười tuần, công nghệ nhàm chán thì tốt hơn",
+          "score": 10,
+          "explain_vi": "Ý đúng, nhưng: \"i was say\" → \"i said\" (quá khứ đơn, không dùng was với động từ nguyên mẫu); \"for ten-week pilot\" → \"for a ten-week pilot\".",
+          "better": "J-Hope is right, i said yes too fast 😅 for a ten-week pilot, boring technology is better",
+          "better_vi": "J-Hope nói đúng, mình đồng ý nhanh quá 😅 với đợt thí điểm mười tuần, công nghệ nhàm chán thì tốt hơn",
+          "next": "twist"
         }
       ]
     },
@@ -129,8 +147,8 @@
       "guide_vi": "Twist thật: khách bổ sung một thông tin làm thay đổi giả định kỹ thuật. Đừng cứng đầu giữ giải pháp cũ, nhưng cũng đừng nhảy sang giải pháp phức tạp nhất. Với thao tác \"duyệt\" (có/không), server quyết định thường đơn giản và đúng hơn \"gộp tự động\".",
       "choices": [
         {
-          "text": "good catch, that changes things. but an approval is yes or no, not a text to merge. so the server decides: first approval wins, the second person sees 'already approved by Minh'. still boring tech",
-          "text_vi": "phát hiện hay, vậy là khác rồi. nhưng duyệt đơn là có hoặc không, đâu phải văn bản cần gộp. nên server quyết định: lượt duyệt đầu tiên thắng, người thứ hai thấy 'Minh đã duyệt rồi'. vẫn là công nghệ nhàm chán",
+          "text": "good catch. but an approval is yes or no, not text to merge. so the server decides: first approval wins, the second person sees 'already approved'",
+          "text_vi": "bắt lỗi hay. nhưng duyệt đơn chỉ là có hoặc không, không phải văn bản cần gộp. nên server quyết: ai duyệt trước thì thắng, người thứ hai sẽ thấy 'đã được duyệt'",
           "score": 25,
           "rep": {
             "team": 1
@@ -139,8 +157,8 @@
           "next": "adr"
         },
         {
-          "text": "hmm, fair. before we decide: what should happen when two people approve the same order? let's ask Mara, it's a business rule, not a tech one, and she will know the answer",
-          "text_vi": "hmm, công nhận. trước khi quyết: khi hai người cùng duyệt một đơn thì nên xảy ra chuyện gì? hỏi Mara đi, đây là quy tắc nghiệp vụ (business rule), không phải chuyện kỹ thuật, chị ấy sẽ biết câu trả lời",
+          "text": "hmm, fair. before we decide: what should happen when two people approve the same order? that's a business rule, so let's ask Mara",
+          "text_vi": "hmm, hợp lý. trước khi quyết: khi hai người cùng duyệt một đơn thì sao? đó là quy tắc nghiệp vụ, nên mình hỏi Mara",
           "score": 22,
           "explain_vi": "Nhận ra đây là quy tắc nghiệp vụ, hỏi đúng người quyết. Chín chắn.",
           "next": "rule"
@@ -194,6 +212,15 @@
           "react_vi": "'nếu nhớ' 😅 để mình đặt nhắc lịch cho bạn. và một cái cho mình",
           "better": "then the server decides: first approval wins, and the second person sees 'already approved'",
           "better_vi": "vậy server quyết định: lượt duyệt đầu tiên thắng, người thứ hai thấy 'đã được duyệt rồi'",
+          "next": "adr"
+        },
+        {
+          "text": "let's support both: first approval wins by default, but managers can choose a CRDT merge in settings",
+          "text_vi": "mình hỗ trợ cả hai: mặc định ai duyệt trước thì thắng, nhưng quản lý có thể chọn gộp bằng CRDT trong phần cài đặt",
+          "score": 8,
+          "explain_vi": "Thêm lựa chọn là thêm việc và thêm rủi ro, trong khi Mara đã nói rõ quy tắc. Giữ đơn giản: ai duyệt trước thì thắng.",
+          "better": "then no CRDTs: the server decides, first approval wins, and the second person sees 'already approved'",
+          "better_vi": "vậy không cần CRDT: server quyết, ai duyệt trước thì thắng, người thứ hai sẽ thấy 'đã được duyệt'",
           "next": "adr"
         }
       ]
@@ -252,8 +279,8 @@
       "guide_vi": "Two-way door = quyết định có thể quay lại được, nên không cần quá lâu để quyết. Nói rõ điều kiện xem xét lại giúp người bị từ chối không thấy ý tưởng bị chôn vùi.",
       "choices": [
         {
-          "text": "not forever. it's a two-way door: if conflicts go above 1% in the pilot, we revisit, and your research goes straight into that ADR. want to do a tech talk on CRDTs?",
-          "text_vi": "không phải mãi mãi. đây là cánh cửa hai chiều (two-way door): nếu trong đợt thí điểm xung đột vượt 1%, mình xem lại, và nghiên cứu của bạn sẽ vào thẳng ADR đó. bạn muốn làm một buổi chia sẻ kỹ thuật về CRDT không?",
+          "text": "not forever. it's a two-way door: if conflicts go above 1% in the pilot, we revisit, and your research goes into that ADR. tech talk on CRDTs?",
+          "text_vi": "không phải mãi mãi. đây là quyết định đảo ngược được (two-way door): nếu xung đột vượt 1% trong đợt thí điểm, mình xem lại, và nghiên cứu của cậu sẽ vào ADR đó. làm một buổi tech talk về CRDT nhé?",
           "score": 25,
           "rep": {
             "team": 1

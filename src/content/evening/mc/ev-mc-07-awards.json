@@ -7,8 +7,8 @@
   "day": 0,
   "type": "conversation",
   "channel": "talk",
-  "title": "Award night: nominees, winners, and an empty seat",
-  "title_vi": "Đêm trao giải: đề cử, người thắng và chiếc ghế trống",
+  "title": "Award night as co-MC: nominees, winners, and an empty seat",
+  "title_vi": "Lễ trao giải trong vai MC phụ: đề cử, người thắng và chiếc ghế trống",
   "npc": "seoyeon",
   "location": "evening",
   "vocab": [
@@ -20,24 +20,28 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Award show tonight: the Vietnam-Korea Business Awards. Category: Young Entrepreneur of the Year. First, announce the nominees. My rule: every nominee is a winner for ten seconds. Korean first.",
-      "npcLine_vi": "Tối nay là lễ trao giải: Giải thưởng Doanh nghiệp Việt Nam – Hàn Quốc. Hạng mục: Doanh nhân trẻ của năm. Trước tiên, công bố các đề cử. Quy tắc của chị: mỗi người được đề cử là người chiến thắng trong mười giây. Tiếng Hàn trước.",
+      "npcLine": "Award show tonight: the Korea-Vietnam Business Awards. I'm the lead MC, in Korean; you're my English co-MC, and you follow my cue every time. Category: Young Entrepreneur of the Year. First, the nominees. My rule: every nominee is a winner for ten seconds. Korean first.",
+      "npcLine_vi": "Tối nay là lễ trao giải: Giải thưởng Doanh nghiệp Hàn Quốc – Việt Nam. Chị là MC chính, dẫn tiếng Hàn; em là MC phụ tiếng Anh, và lần nào cũng nối theo tín hiệu của chị. Hạng mục: Doanh nhân trẻ của năm. Trước tiên, các đề cử. Quy tắc của chị: mỗi người được đề cử là người chiến thắng trong mười giây. Tiếng Hàn trước.",
       "ko": "다음은 올해의 젊은 기업인상입니다. 후보를 소개해 드리겠습니다.",
       "ko_vi": "Tiếp theo là giải Doanh nhân trẻ của năm. Xin được giới thiệu các ứng viên.",
-      "guide_vi": "Nominee = người được đề cử. Đọc danh sách đề cử với sự tôn trọng như nhau: tên rõ ràng, ngắt nghỉ, cho thời gian vỗ tay. Không ai là \"người thua\".",
+      "guide_vi": "Nominee = người được đề cử. Làm MC phụ cho một MC chuyên nghiệp: nối đúng tín hiệu, không nói chồng lời, không thêm phần riêng. Đọc danh sách đề cử với sự tôn trọng như nhau: tên rõ ràng, ngắt nghỉ, cho thời gian vỗ tay.",
       "choices": [
         {
-          "text": "It's time for one of tonight's most exciting categories. The nominees for Young Entrepreneur of the Year are...",
-          "text_vi": "Đã đến lúc dành cho một trong những hạng mục hấp dẫn nhất tối nay. Các đề cử cho giải Doanh nhân trẻ của năm là...",
+          "text": "It's time to meet the nominees for Young Entrepreneur of the Year.",
+          "text_vi": "Đã đến lúc gặp gỡ các đề cử cho giải Doanh nhân trẻ của năm.",
           "score": 25,
-          "explain_vi": "Tạo hứng thú cho hạng mục, rồi dừng đúng chỗ trước danh sách. Đề cử (nominees) được giới thiệu trân trọng.",
+          "explain_vi": "Dẫn vào hạng mục bằng chữ đúng (nominees), tên giải đầy đủ, rồi để mỗi đề cử có mười giây tỏa sáng.",
           "next": "env"
         },
         {
-          "text": "Let's meet the nominees for Young Entrepreneur of the Year. Each of them has had an incredible year.",
-          "text_vi": "Hãy cùng gặp gỡ các đề cử cho giải Doanh nhân trẻ của năm. Mỗi người trong số họ đã có một năm thật phi thường.",
-          "score": 22,
-          "explain_vi": "Tôn vinh tất cả các đề cử trước khi công bố. Rất chuyên nghiệp.",
+          "text": "Next is the Young Entrepreneur of the Year award. Now I will introduce the candidates.",
+          "text_vi": "Tiếp theo là giải Doanh nhân trẻ của năm. Bây giờ tôi xin giới thiệu các ứng viên.",
+          "score": 11,
+          "explain_vi": "Dịch thẳng từ tiếng Hàn: 후보 thường được dịch là \"candidates\", nhưng ở lễ trao giải tiếng Anh dùng \"nominees\" (candidates là ứng viên bầu cử, ứng viên xin việc). Câu cũng phẳng, thiếu không khí.",
+          "react": "Candidates? The guests are checking whether they've wandered into an election.",
+          "react_vi": "Ứng viên á? Khách đang kiểm tra xem mình có lạc vào buổi bầu cử không.",
+          "better": "It's time to meet the nominees for Young Entrepreneur of the Year.",
+          "better_vi": "Đã đến lúc gặp gỡ các đề cử cho giải Doanh nhân trẻ của năm.",
           "next": "env"
         },
         {
@@ -69,10 +73,14 @@
           "next": "absent"
         },
         {
-          "text": "This year's Young Entrepreneur is... from Viet Green Energy, Mr. Tran Minh Khoa!",
-          "text_vi": "Doanh nhân trẻ của năm nay là... đến từ Viet Green Energy, ông Trần Minh Khoa!",
-          "score": 22,
-          "explain_vi": "Giữ tên người thắng ở cuối câu để tạo cao trào. Tốt.",
+          "text": "The winner of this award is Mr. Khoa! Congratulations to Mr. Khoa!",
+          "text_vi": "Người thắng giải này là anh Khoa! Chúc mừng anh Khoa!",
+          "score": 10,
+          "explain_vi": "Ở Việt Nam gọi \"anh Khoa\" là bình thường, nhưng lần công bố đầu tiên trên sân khấu cần họ tên đầy đủ và công ty, để khách quốc tế biết đó là ai. Thêm một nhịp ngắt trước tên để tạo hồi hộp.",
+          "react": "Which Mr. Khoa? There are three in the room, and two of them just stood up.",
+          "react_vi": "Anh Khoa nào? Trong phòng có ba anh Khoa, và hai người vừa đứng dậy.",
+          "better": "And the award goes to... Mr. Tran Minh Khoa, CEO of Viet Green Energy!",
+          "better_vi": "Và giải thưởng thuộc về... ông Trần Minh Khoa, Giám đốc điều hành Viet Green Energy!",
           "next": "absent"
         },
         {
@@ -104,10 +112,14 @@
           "next": "speech"
         },
         {
-          "text": "Mr. Khoa sends his apologies from the airport. Here to accept the award for him is his colleague, Ms. Le Thanh Mai!",
-          "text_vi": "Ông Khoa gửi lời xin lỗi từ sân bay. Lên nhận giải thay ông là đồng nghiệp của ông, bà Lê Thanh Mai!",
-          "score": 22,
-          "explain_vi": "Lý do có chút màu sắc, không đùa cợt, và giới thiệu người nhận thay rõ ràng.",
+          "text": "Mr. Khoa is absent today because his flight is delayed at the airport. So Ms. Mai will receive instead.",
+          "text_vi": "Hôm nay ông Khoa vắng mặt vì chuyến bay bị trễ ở sân bay. Vậy bà Mai sẽ nhận thay.",
+          "score": 10,
+          "explain_vi": "Ba điểm nhỏ: \"absent\" nghe như điểm danh ở trường; chi tiết chuyến bay là thừa; \"receive instead\" là dịch từ \"nhận thay\" → \"accept on his behalf\". Và nhớ mời bà Mai lên với sự trang trọng như người thắng.",
+          "react": "Absent, like a schoolboy. And Ms. Mai is still waiting to be invited up.",
+          "react_vi": "Vắng mặt, như học sinh nghỉ học. Mà bà Mai vẫn đang chờ được mời lên.",
+          "better": "Unfortunately, Mr. Khoa couldn't be with us tonight. Accepting on his behalf, please welcome Ms. Le Thanh Mai!",
+          "better_vi": "Rất tiếc, ông Khoa không thể có mặt tối nay. Thay mặt ông nhận giải, xin chào đón bà Lê Thanh Mai!",
           "next": "speech"
         },
         {
@@ -125,29 +137,37 @@
     },
     {
       "id": "speech",
-      "npcLine": "Ms. Mai studied in Seoul, so she says her thank-you in Korean. The foreign guests look at you. Give them a short English summary, then lead the applause.",
-      "npcLine_vi": "Bà Mai từng du học ở Seoul, nên bà cảm ơn bằng tiếng Hàn. Khách nước ngoài nhìn sang em. Tóm tắt ngắn bằng tiếng Anh cho họ, rồi dẫn tràng pháo tay.",
+      "npcLine": "Ms. Mai studied in Seoul, so she says her thank-you in Korean. The foreign guests look at you. Give them a short English summary, lead the applause, and thank her in Korean as she leaves the stage.",
+      "npcLine_vi": "Bà Mai từng du học ở Seoul, nên bà cảm ơn bằng tiếng Hàn. Khách nước ngoài nhìn sang em. Tóm tắt ngắn bằng tiếng Anh cho họ, dẫn tràng pháo tay, và cảm ơn bà bằng tiếng Hàn khi bà rời sân khấu.",
       "ko": "코아 대표님을 대신해 진심으로 감사드립니다. 이 상은 저희 직원 모두의 것입니다.",
       "ko_vi": "Thay mặt Giám đốc Khoa, tôi xin chân thành cảm ơn. Giải thưởng này thuộc về tất cả nhân viên của chúng tôi.",
       "guide_vi": "Tóm tắt lời người khác: nói ở ngôi thứ ba (She says... / Ms. Mai thanks...), ngắn hơn bản gốc, giữ ý chính và cảm xúc.",
       "choices": [
         {
-          "text": "On behalf of Mr. Khoa, Ms. Mai thanks you all, and says this award belongs to their whole team. Congratulations!",
-          "text_vi": "Thay mặt ông Khoa, bà Mai cảm ơn tất cả quý vị, và nói rằng giải thưởng này thuộc về toàn thể đội ngũ của họ. Xin chúc mừng!",
+          "text": "On Mr. Khoa's behalf, Ms. Mai thanks you all. The award belongs to their team. Congratulations!",
+          "text_vi": "Thay mặt ông Khoa, bà Mai cảm ơn tất cả quý vị. Giải thưởng thuộc về cả đội ngũ của họ. Xin chúc mừng!",
+          "ko": "마이 이사님, 축하드립니다. 감사합니다!",
+          "ko_vi": "Xin chúc mừng Giám đốc Mai. Xin cảm ơn bà!",
           "score": 25,
-          "explain_vi": "Tóm tắt ở ngôi thứ ba (Ms. Mai thanks...), đủ hai ý chính, rồi chúc mừng để mời vỗ tay.",
+          "explain_vi": "Tóm tắt ở ngôi thứ ba, giữ ý chính (cảm ơn thay ông Khoa, giải thưởng của cả đội), kết bằng lời chúc mừng để dẫn vỗ tay. Câu tiếng Hàn kèm chức danh 이사님 rất đúng mực.",
           "next": "end"
         },
         {
-          "text": "A big thank-you from Ms. Mai, who dedicates this award to every employee at Viet Green Energy.",
-          "text_vi": "Bà Mai gửi lời cảm ơn lớn, và dành tặng giải thưởng này cho mọi nhân viên của Viet Green Energy.",
-          "score": 22,
-          "explain_vi": "Ngắn, tự nhiên, giữ được cảm xúc. \"Dedicates\" là từ rất hợp ở lễ trao giải.",
+          "text": "Ms. Mai says thank you very much to everyone here, and she says the award is for all the employees.",
+          "text_vi": "Bà Mai nói cảm ơn mọi người ở đây rất nhiều, và bà nói giải thưởng là của tất cả nhân viên.",
+          "ko": "마이 이사님, 축하드립니다. 감사합니다!",
+          "ko_vi": "Xin chúc mừng Giám đốc Mai. Xin cảm ơn bà!",
+          "score": 11,
+          "explain_vi": "Tóm tắt đúng ở ngôi thứ ba, nhưng mất ông Khoa và mất cảm xúc, lại không có câu dẫn vỗ tay. Câu tiếng Hàn thì chuẩn. Giữ đủ: thay mặt ai, cảm ơn ai, kết bằng \"Congratulations!\"",
+          "react": "Accurate, but flat. And nobody knows when to clap.",
+          "react_vi": "Chính xác, nhưng phẳng lặng. Và không ai biết lúc nào nên vỗ tay.",
+          "better": "On Mr. Khoa's behalf, Ms. Mai thanks you all. The award belongs to their team. Congratulations!",
+          "better_vi": "Thay mặt ông Khoa, bà Mai cảm ơn tất cả quý vị. Giải thưởng thuộc về cả đội ngũ của họ. Xin chúc mừng!",
           "next": "end"
         },
         {
-          "text": "I sincerely thank you instead of CEO Khoa. This prize is all of our employees' thing.",
-          "text_vi": "Tôi chân thành cảm ơn thay cho Giám đốc Khoa. Giải này là đồ của tất cả nhân viên chúng tôi.",
+          "text": "I sincerely thank you instead of CEO Khoa. This prize is all of our employees' thing, everybody.",
+          "text_vi": "Tôi chân thành cảm ơn thay cho Giám đốc Khoa. Giải thưởng này là thứ của tất cả nhân viên chúng tôi, mọi người ạ.",
           "score": 2,
           "explain_vi": "Dịch nguyên ngôi thứ nhất (\"I thank you\") khiến khán giả tưởng MC đang nói về mình, còn \"employees' thing\" là dịch máy móc.",
           "react": "Now the audience thinks you work at Viet Green Energy. And that the prize is a 'thing'.",
@@ -160,8 +180,8 @@
     },
     {
       "id": "end",
-      "npcLine": "Envelope opened, empty seat saved, and nobody was called 'Mink'. Last year a real MC read the wrong envelope. I won't say who. It was me. In rehearsal. I still have nightmares.",
-      "npcLine_vi": "Phong bì đã mở, chiếc ghế trống được cứu, và không ai bị gọi là \"Mink\". Năm ngoái có một MC thật đọc nhầm phong bì. Chị không nói là ai đâu. Là chị đấy. Lúc tập. Đến giờ chị vẫn gặp ác mộng.",
+      "npcLine": "Envelope opened, empty seat saved, nobody called 'Mink', and you never once talked over me. That's a co-MC I'd work with again. Last year a real MC read the wrong envelope. I won't say who. It was me. In rehearsal. I still have nightmares.",
+      "npcLine_vi": "Phong bì đã mở, chiếc ghế trống được cứu, không ai bị gọi là \"Mink\", và em chưa lần nào nói chồng lên chị. Đó là MC phụ mà chị muốn làm cùng lần nữa. Năm ngoái có một MC thật đọc nhầm phong bì. Chị không nói là ai đâu. Là chị đấy. Lúc tập. Đến giờ chị vẫn gặp ác mộng.",
       "guide_vi": "Lễ trao giải: tôn trọng mọi đề cử (nominees), \"And the award goes to...\" với một nhịp ngắt, tập đọc tên trước, xử lý người vắng mặt bằng người nhận thay (accept on behalf of), và tóm tắt lời cảm ơn ở ngôi thứ ba.",
       "end": true
     }

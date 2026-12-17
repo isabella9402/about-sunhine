@@ -37,8 +37,8 @@
           "next": "steps"
         },
         {
-          "text": "Kevin? Never met him. My PR was one word. I have an alibi and three witnesses 😅",
-          "text_vi": "Kevin á? Chưa gặp bao giờ. PR của mình chỉ có một chữ. Mình có bằng chứng ngoại phạm và ba nhân chứng 😅",
+          "text": "Kevin? Never met him. My PR was one word. I have an alibi 😅",
+          "text_vi": "Kevin á? Chưa gặp bao giờ. PR của mình có một chữ thôi. Mình có bằng chứng ngoại phạm 😅",
           "score": 4,
           "rep": {
             "team": -1
@@ -49,6 +49,17 @@
           "better": "Thanks for finding it! Can you tell me the steps to reproduce it?",
           "better_vi": "Cảm ơn bạn đã tìm ra! Bạn cho mình các bước để tái hiện lỗi (steps to reproduce) được không?",
           "retry": true
+        },
+        {
+          "text": "Oh no 😱 Can you explain me the steps?",
+          "text_vi": "Ôi không 😱 Bạn giải thích cho mình các bước được không?",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng \"explain me\" sai: phải là \"explain to me\", hoặc tự nhiên hơn: \"Can you tell me the steps to reproduce it?\"",
+          "react": "Sure! It's \"explain to me\", or just \"tell me\". Here are the steps.",
+          "react_vi": "Được! Là \"explain to me\", hoặc đơn giản là \"tell me\". Các bước đây.",
+          "better": "Thanks for finding it! Can you tell me the steps to reproduce it?",
+          "better_vi": "Cảm ơn bạn đã tìm ra! Bạn cho mình các bước để tái hiện lỗi được không?",
+          "next": "steps"
         }
       ]
     },
@@ -67,6 +78,17 @@
           },
           "explain_vi": "Báo kết quả thật, không phủ nhận lỗi, và hỏi tìm điểm khác biệt. Cách debug chuẩn.",
           "next": "twist"
+        },
+        {
+          "text": "Looks fine to me 🤷",
+          "text_vi": "Mình thấy ổn mà 🤷",
+          "score": 8,
+          "explain_vi": "\"Mình thấy ổn\" không giúp tìm lỗi. Hãy hỏi điện thoại của V có gì khác.",
+          "react": "Fine for you. Not for Kevin. Kevin is very real.",
+          "react_vi": "Ổn với bạn. Không ổn với Kevin. Kevin có thật đấy.",
+          "better": "I tried it on the test iPhone, but it looks fine. Do you use any special settings?",
+          "better_vi": "Mình thử trên iPhone test rồi, nhưng trông vẫn ổn. Bạn có dùng cài đặt gì đặc biệt không?",
+          "next": "wom"
         },
         {
           "text": "It works on my machine! So it's not a bug. Maybe you should restart your phone first?",
@@ -104,6 +126,17 @@
           "better": "Sorry, you're right. What's different on your phone?",
           "better_vi": "Xin lỗi, bạn nói đúng. Điện thoại bạn có gì khác vậy?",
           "retry": true
+        },
+        {
+          "text": "Okay, show me 🙄",
+          "text_vi": "Rồi, cho mình xem 🙄",
+          "score": 10,
+          "explain_vi": "Đồng ý xem nhưng thái độ miễn cưỡng. QA đang giúp bạn; xin lỗi nhẹ và hỏi điểm khác biệt sẽ tốt hơn.",
+          "react": "The eye roll is noted. Kevin noted it too.",
+          "react_vi": "Cái đảo mắt đó mình ghi nhận rồi. Kevin cũng ghi nhận.",
+          "better": "Sorry, you're right. What's different on your phone?",
+          "better_vi": "Xin lỗi, bạn nói đúng. Điện thoại bạn có gì khác?",
+          "next": "twist"
         }
       ]
     },
@@ -124,8 +157,8 @@
           "next": "edge"
         },
         {
-          "text": "So it's the client's fault. They chose the long text. We just built what they asked.",
-          "text_vi": "Vậy là lỗi của khách hàng. Họ chọn chữ dài. Mình chỉ làm theo yêu cầu thôi.",
+          "text": "So it's the client's fault. They chose this long text. We just built it.",
+          "text_vi": "Vậy là lỗi của khách hàng. Họ chọn chữ dài như vậy. Bên mình chỉ làm theo thôi.",
           "score": 6,
           "explain_vi": "Khách chọn chữ, nhưng giao diện phải hiển thị được. Đó là việc của dev.",
           "react": "The client picked the words. We picked the button size. Kevin picks a side.",
@@ -133,6 +166,17 @@
           "better": "The text is too long. I'll let it wrap to two lines.",
           "better_vi": "Chữ dài quá. Mình sẽ cho nó xuống thành hai dòng.",
           "retry": true
+        },
+        {
+          "text": "So the translation is too long? 🤔",
+          "text_vi": "Vậy là bản dịch dài quá? 🤔",
+          "score": 14,
+          "explain_vi": "Hiểu đúng nguyên nhân nhưng chưa nói sẽ xử lý thế nào. Thêm hướng sửa (cho chữ xuống dòng) để V yên tâm.",
+          "react": "Yep. So... what will you do with it?",
+          "react_vi": "Đúng. Vậy... bạn sẽ làm gì với nó?",
+          "better": "Ah, that's the new translation from my PR. The text is too long. I'll make it wrap.",
+          "better_vi": "À, đó là bản dịch mới trong PR của mình. Chữ dài quá. Mình sẽ cho nó xuống dòng.",
+          "next": "edge"
         }
       ]
     },
@@ -153,8 +197,19 @@
           "next": "end"
         },
         {
-          "text": "Android? I don't have an Android phone, and I don't know how to test large fonts.",
-          "text_vi": "Android á? Mình không có điện thoại Android, mà cũng không biết test cỡ chữ lớn thế nào.",
+          "text": "Good point! I'll test it in Android too.",
+          "text_vi": "Ý hay! Mình sẽ test trên Android nữa.",
+          "score": 14,
+          "explain_vi": "Sai giới từ: test \"on\" Android (trên một nền tảng/thiết bị dùng \"on\"). Và đừng quên chữ cỡ lớn.",
+          "react": "On Android, yes. And the big fonts? Kevin's cousins are waiting.",
+          "react_vi": "On Android, đúng rồi. Còn chữ cỡ lớn? Họ hàng của Kevin đang đợi đấy.",
+          "better": "Good point. I'll test on Android and with a large font too, then ping you.",
+          "better_vi": "Ý hay. Mình sẽ test trên Android và với cỡ chữ lớn nữa, rồi ping bạn.",
+          "next": "end"
+        },
+        {
+          "text": "Android? I don't have one, and I don't know how to test big fonts.",
+          "text_vi": "Android? Mình không có máy Android, mà mình cũng không biết test chữ cỡ lớn thế nào.",
           "score": 12,
           "explain_vi": "Team có máy test mà! Hỏi mượn thay vì bỏ qua.",
           "react": "No Android? We have a whole drawer of old phones. One of them still works. Probably.",

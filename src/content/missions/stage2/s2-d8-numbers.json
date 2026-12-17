@@ -4,11 +4,10 @@
   "day": 8,
   "kind": "main",
   "type": "conversation",
-  "channel": "email",
-  "subject": "Mr. Bank needs a number",
+  "channel": "slack",
   "title": "One number for the board",
   "title_vi": "Một con số cho hội đồng quản trị",
-  "npc": "copter",
+  "npc": "daniel",
   "location": "open_space",
   "requires": [
     "s2-d8-incident"
@@ -21,56 +20,67 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hello,\nMr. Bank asks: how many users were affected by this morning's outage? He wants one number. He meets the board at 2 p.m.\nI will check your number. I check every number. Even the ones on receipts.\nCopter",
-      "npcLine_vi": "Chào bạn,\nAnh Bank hỏi: có bao nhiêu người dùng bị ảnh hưởng bởi sự cố sáng nay? Anh ấy muốn một con số. Anh ấy họp hội đồng quản trị lúc 2 giờ chiều.\nTôi sẽ kiểm tra con số của bạn. Tôi kiểm tra mọi con số. Kể cả số trên hóa đơn.\nCopter",
-      "guide_vi": "Affected = bị ảnh hưởng. Khi sếp cần số liệu, đừng đoán. Hãy nói bạn sẽ lấy từ đâu và khi nào gửi.",
+      "npcLine": "hey 👋 Mr. Bank asked me how many users were affected this morning. he meets the board at 2 p.m. can you pull the number from the login logs? I'll check it and send it to him. one number, not a vibe 🙏",
+      "npcLine_vi": "chào 👋 anh Bank hỏi mình sáng nay có bao nhiêu người dùng bị ảnh hưởng. 2 giờ chiều anh ấy họp hội đồng quản trị. bạn lấy con số từ log đăng nhập giúp mình nhé? mình sẽ kiểm tra rồi gửi anh ấy. một con số, không phải một cảm giác 🙏",
+      "guide_vi": "Affected = bị ảnh hưởng. Người chỉ huy sự cố (Daniel) báo số cho CEO; Fresher lấy số từ log. Khi cần số liệu, đừng đoán: nói bạn lấy từ đâu và khi nào gửi.",
       "choices": [
         {
-          "text": "Hi Copter,\n\nI'll get the exact number from the login logs between 09:02 and 09:41. You'll have it by 11:00.\n\nBest regards",
-          "text_vi": "Chào anh Copter,\n\nEm sẽ lấy con số chính xác từ log đăng nhập trong khoảng 09:02 đến 09:41. Trước 11:00 anh sẽ có số liệu.\n\nTrân trọng",
+          "text": "sure! I'll count it from the login logs, 09:02 to 09:41. you'll have it by 11:00 👍",
+          "text_vi": "được! mình sẽ đếm từ log đăng nhập, từ 09:02 đến 09:41. trước 11:00 bạn sẽ có số 👍",
           "score": 25,
           "rep": {
             "boss": 2
           },
-          "explain_vi": "Nêu nguồn dữ liệu, khoảng thời gian, và hạn gửi. Copter gật đầu (rất nghiêm túc).",
+          "explain_vi": "Nêu nguồn dữ liệu, khoảng thời gian, và hạn gửi. Daniel gật đầu.",
           "next": "first"
         },
         {
-          "text": "Hi Copter,\n\nAbout 5,000, I think. Last time the number was similar, so I used it again. I can send you a more exact one later, if you want.\n\nBest regards",
-          "text_vi": "Chào anh Copter,\n\nKhoảng 5.000, em nghĩ vậy. Lần trước con số cũng tương tự, nên em dùng lại. Nếu anh muốn, em gửi số chính xác hơn sau.\n\nTrân trọng",
+          "text": "ok, I will check log and send you.",
+          "text_vi": "ok, mình kiểm tra log rồi gửi bạn.",
+          "score": 12,
+          "explain_vi": "Đúng việc, nhưng hai lỗi hay gặp: thiếu mạo từ (\"the logs\") và thiếu tân ngữ (\"send it to you\"). Nêu thêm khoảng thời gian và hạn gửi.",
+          "react": "send me... when? Bank's meeting is at 2 😅",
+          "react_vi": "gửi mình... khi nào? anh Bank họp lúc 2 giờ đấy 😅",
+          "better": "sure! I'll count it from the login logs between 09:02 and 09:41. you'll have it by 11:00",
+          "better_vi": "được! mình sẽ đếm từ log đăng nhập từ 09:02 đến 09:41. trước 11:00 bạn sẽ có số",
+          "next": "first"
+        },
+        {
+          "text": "about 5,000, I think? last time it was similar, so I used it again. I can check the logs later if you want",
+          "text_vi": "khoảng 5.000, mình nghĩ vậy? lần trước cũng tương tự, nên mình dùng lại. nếu bạn muốn, mình kiểm tra log sau",
           "score": 8,
-          "explain_vi": "\"I think\" trong một con số gửi CEO? Copter sẽ không chấp nhận.",
-          "react": "\"I think\" and \"similar\" in one sentence. My calculator is worried.",
-          "react_vi": "\"Tôi nghĩ\" và \"tương tự\" trong cùng một câu. Máy tính của tôi đang lo lắng.",
-          "better": "I'll get the exact number from the login logs between 09:02 and 09:41. You'll have it by 11:00.",
-          "better_vi": "Em sẽ lấy con số chính xác từ log đăng nhập trong khoảng 09:02 đến 09:41. Trước 11:00 anh sẽ có số liệu.",
+          "explain_vi": "\"I think\" trong một con số gửi CEO? Daniel sẽ không chuyển con số này đi.",
+          "react": "\"I think\" and \"similar\" in one number. my monitoring dashboard is crying.",
+          "react_vi": "\"mình nghĩ\" với \"tương tự\" trong cùng một con số. dashboard giám sát của mình đang khóc.",
+          "better": "sure! I'll count it from the login logs between 09:02 and 09:41. you'll have it by 11:00",
+          "better_vi": "được! mình sẽ đếm từ log đăng nhập từ 09:02 đến 09:41. trước 11:00 bạn sẽ có số",
           "next": "guess"
         }
       ]
     },
     {
       "id": "guess",
-      "npcLine": "\"About 5,000, I think\" is not a number. It is a feeling.\nWhere does it come from?\nCopter",
-      "npcLine_vi": "\"Khoảng 5.000, tôi nghĩ vậy\" không phải là một con số. Đó là một cảm giác.\nNó lấy từ đâu ra?\nCopter",
-      "guide_vi": "Copter không thể nói dối, nên cũng không thể chuyển một con số đoán cho CEO. Nhận lỗi và nói cách lấy số thật.",
+      "npcLine": "\"about 5,000, I think\" is not a number. it's a feeling 😅 where does it come from?",
+      "npcLine_vi": "\"khoảng 5.000, mình nghĩ vậy\" không phải là một con số. đó là một cảm giác 😅 nó lấy từ đâu ra?",
+      "guide_vi": "Người chỉ huy sự cố không thể chuyển một con số đoán cho CEO. Nhận lỗi và nói cách lấy số thật.",
       "choices": [
         {
-          "text": "You're right, it was a guess. I'll check the login logs for 09:02 to 09:41 and send you the exact number by 11:00.",
-          "text_vi": "Anh nói đúng, đó là em đoán. Em sẽ kiểm tra log đăng nhập từ 09:02 đến 09:41 và gửi anh con số chính xác trước 11:00.",
+          "text": "you're right, it was a guess. I'll check the login logs for 09:02 to 09:41 and send you the exact number by 11:00.",
+          "text_vi": "bạn nói đúng, đó là mình đoán. mình sẽ kiểm tra log đăng nhập từ 09:02 đến 09:41 và gửi bạn con số chính xác trước 11:00.",
           "score": 22,
           "rep": {
             "boss": 1
           },
-          "explain_vi": "Thật thà, rồi đưa ra kế hoạch cụ thể. Copter rất thích sự thật thà.",
+          "explain_vi": "Thật thà, rồi đưa ra kế hoạch cụ thể. Daniel rất thích dữ liệu thật.",
           "next": "first"
         },
         {
-          "text": "It comes from my experience. I have seen many outages before, and the number is usually around 5,000 for a login problem.",
-          "text_vi": "Nó đến từ kinh nghiệm của em. Em đã thấy nhiều lần sập hệ thống (outage) rồi, lỗi đăng nhập thì con số thường khoảng 5.000.",
+          "text": "it comes from my experience. I've seen many outages before, and login problems are usually around 5,000.",
+          "text_vi": "nó đến từ kinh nghiệm của mình. mình thấy nhiều vụ sập (outage) rồi, lỗi đăng nhập thì thường khoảng 5.000.",
           "score": 4,
           "explain_vi": "Bạn mới làm Fresher được ba ngày. 😅 Hãy lấy số từ log.",
-          "react": "Your experience here is three days long. I checked HR. Logs, please.",
-          "react_vi": "Kinh nghiệm của bạn ở đây dài ba ngày. Tôi đã hỏi HR. Làm ơn lấy từ log.",
+          "react": "your experience here is one week long. logs, please 🙏",
+          "react_vi": "kinh nghiệm của bạn ở đây dài đúng một tuần. lấy từ log giúp mình nhé 🙏",
           "better": "You're right, it was a guess. I'll check the login logs and send you the exact number by 11:00.",
           "better_vi": "Anh nói đúng, đó là em đoán. Em sẽ kiểm tra log đăng nhập và gửi anh con số chính xác trước 11:00.",
           "retry": true
@@ -79,13 +89,13 @@
     },
     {
       "id": "first",
-      "npcLine": "Thank you. You found 4,812 failed logins. I checked it against the raw logs. 1,900 of them came from one account: \"test-bot-tomas\". It tried to log in every second.\nCopter",
-      "npcLine_vi": "Cảm ơn bạn. Bạn tìm được 4.812 lượt đăng nhập lỗi. Tôi đã đối chiếu với log gốc. 1.900 lượt trong số đó đến từ một tài khoản: \"test-bot-tomas\". Nó thử đăng nhập mỗi giây.\nCopter",
+      "npcLine": "thx! you found 4,812 failed logins. I checked it against the raw logs: 1,900 of them came from one account, \"test-bot-tomas\". it tried to log in every second 🤖",
+      "npcLine_vi": "cảm ơn! bạn tìm được 4.812 lượt đăng nhập lỗi. mình đối chiếu với log gốc: 1.900 lượt trong số đó đến từ một tài khoản, \"test-bot-tomas\". nó thử đăng nhập mỗi giây 🤖",
       "guide_vi": "Bất ngờ: \"lượt đăng nhập lỗi\" khác với \"số người dùng bị ảnh hưởng\"! Bot test và người thử nhiều lần làm số bị phóng đại. Cần đếm số người dùng thật, mỗi người một lần.",
       "choices": [
         {
-          "text": "Good catch, thank you! Failed logins are not the same as users. I'll count unique real users and remove the test bot.",
-          "text_vi": "Anh phát hiện hay quá, cảm ơn anh! Số lần đăng nhập thất bại không giống số người dùng. Em sẽ đếm số người dùng thật không trùng lặp (unique users) và loại con bot test ra.",
+          "text": "good catch, thanks! failed logins aren't the same as users. I'll count unique real users and remove the test bot.",
+          "text_vi": "phát hiện hay quá, cảm ơn bạn! số lần đăng nhập thất bại không giống số người dùng. mình sẽ đếm số người dùng thật không trùng lặp (unique users) và loại con bot test ra.",
           "score": 25,
           "rep": {
             "boss": 2
@@ -94,12 +104,12 @@
           "next": "bot"
         },
         {
-          "text": "4,812 is a bigger number. It shows we worked hard. Mr. Bank will see how serious the problem was, and the board will understand the team's work.",
-          "text_vi": "4.812 là con số lớn hơn. Nó cho thấy team đã làm việc vất vả. Anh Bank sẽ thấy vấn đề nghiêm trọng thế nào, và hội đồng quản trị sẽ hiểu công sức của team.",
+          "text": "4,812 is a bigger number. it shows how hard we worked, and the board will see how serious the problem was.",
+          "text_vi": "4.812 là con số lớn hơn. nó cho thấy team đã vất vả thế nào, và hội đồng sẽ thấy vấn đề nghiêm trọng ra sao.",
           "score": 6,
-          "explain_vi": "Thổi phồng số liệu sự cố trước hội đồng quản trị? Copter thà nghỉ việc còn hơn.",
-          "react": "A bigger number is not a better number. I cannot send that to the board.",
-          "react_vi": "Số to hơn không phải số tốt hơn. Tôi không thể gửi con số đó cho hội đồng.",
+          "explain_vi": "Thổi phồng số liệu sự cố trước hội đồng quản trị? Không người chỉ huy sự cố nào chấp nhận.",
+          "react": "a bigger number is not a better number. I can't send that to Bank.",
+          "react_vi": "số to hơn không phải số tốt hơn. mình không gửi con số đó cho anh Bank được.",
           "better": "Failed logins are not the same as users. I'll count unique real users and remove the test bot.",
           "better_vi": "Số lần đăng nhập thất bại không giống số người dùng. Em sẽ đếm số người dùng thật không trùng lặp (unique users) và loại con bot test ra.",
           "retry": true
@@ -108,13 +118,13 @@
     },
     {
       "id": "bot",
-      "npcLine": "One more question. Should I tell Mr. Bank about Tomás's bot? I cannot hide it. I am not able to hide things. People have tried to teach me.\nCopter",
-      "npcLine_vi": "Thêm một câu hỏi. Tôi có nên nói với anh Bank về con bot của Tomás không? Tôi không giấu được. Tôi không có khả năng giấu chuyện gì cả. Nhiều người đã thử dạy tôi rồi.\nCopter",
+      "npcLine": "one more q: Bank will ask why the number changed. should we mention Tomás's bot? 🤔",
+      "npcLine_vi": "hỏi thêm: anh Bank sẽ hỏi vì sao con số thay đổi. mình có nên nhắc tới con bot của Tomás không? 🤔",
       "guide_vi": "Văn hóa \"không đổ lỗi\": nói rõ sự thật về dữ liệu, nhưng không chỉ tay vào cá nhân. Tập trung vào hệ thống.",
       "choices": [
         {
-          "text": "Yes, let's be open about it: \"We removed test traffic from the number.\" No names needed. I'll also ask the team to keep test bots on staging only.",
-          "text_vi": "Dạ có, mình cứ minh bạch: \"Chúng tôi đã loại lưu lượng test (test traffic) ra khỏi con số.\" Không cần nêu tên. Em cũng sẽ nhờ team chỉ chạy bot test trên staging thôi.",
+          "text": "let's be open about the data: \"We removed test traffic from the number.\" no names needed. and let's keep test bots on staging only.",
+          "text_vi": "mình cứ minh bạch về dữ liệu: \"Chúng tôi đã loại lưu lượng test (test traffic) ra khỏi con số.\" không cần nêu tên. và mình chỉ chạy bot test trên staging thôi.",
           "score": 25,
           "rep": {
             "boss": 1,
@@ -124,22 +134,33 @@
           "next": "real"
         },
         {
-          "text": "Yes. Tell him it was Tomás. He made the bot and forgot to turn it off. Mr. Bank should know who made this mistake, and the team should know it too.",
-          "text_vi": "Dạ có. Anh nói với anh Bank là do Tomás. Bạn ấy làm con bot rồi quên tắt. Anh Bank nên biết ai gây ra lỗi này, và cả team cũng nên biết.",
+          "text": "yes, tell him it was Tomás. he made the bot and forgot to turn it off. Bank should know who made this mistake.",
+          "text_vi": "có, nói với anh ấy là do Tomás. bạn ấy làm con bot rồi quên tắt. anh Bank nên biết ai gây ra lỗi này.",
           "score": 10,
           "explain_vi": "Đúng sự thật, nhưng chỉ tên một người trước CEO không giúp gì. Hãy nói về hệ thống.",
-          "react": "Tomás already knows. He apologized to me, the bot and the server. No names, please.",
-          "react_vi": "Tomás biết rồi. Cậu ấy đã xin lỗi tôi, con bot và cả server. Đừng nêu tên nhé.",
+          "react": "Tomás already knows. he apologized to me, the bot and the server. no names, please.",
+          "react_vi": "Tomás biết rồi. cậu ấy đã xin lỗi mình, con bot và cả server. đừng nêu tên nhé.",
           "better": "Let's say \"We removed test traffic from the number.\" No names needed.",
           "better_vi": "Mình ghi là \"Chúng tôi đã loại lưu lượng test (test traffic) ra khỏi con số.\" Không cần nêu tên.",
           "next": "real"
+        },
+        {
+          "text": "no, let's hide it. Bank don't need to know.",
+          "text_vi": "không, mình giấu đi. anh Bank không cần biết đâu.",
+          "score": 4,
+          "explain_vi": "Giấu dữ liệu làm mất lòng tin. Hãy minh bạch về con số mà không chỉ tay vào ai. Thêm lỗi: \"Bank don't\" → \"Bank doesn't\".",
+          "react": "hide it? from Bank? Copter reads everything. EVERYTHING.",
+          "react_vi": "giấu á? giấu anh Bank? Copter đọc hết mọi thứ. MỌI THỨ.",
+          "better": "let's be open about it: \"We removed test traffic from the number.\" no names needed.",
+          "better_vi": "mình cứ minh bạch: \"Chúng tôi đã loại lưu lượng test ra khỏi con số.\" không cần nêu tên.",
+          "retry": true
         }
       ]
     },
     {
       "id": "real",
-      "npcLine": "Your new number: 2,347 unique users affected. I checked it. Then I asked the database. We agree. It is correct.\nMr. Bank wants one sentence for the board. Please write it.\nCopter",
-      "npcLine_vi": "Con số mới của bạn: 2.347 người dùng bị ảnh hưởng. Tôi đã kiểm tra. Rồi hỏi lại cơ sở dữ liệu. Cơ sở dữ liệu và tôi đồng ý với nhau. Chính xác.\nAnh Bank muốn một câu cho hội đồng quản trị. Bạn viết giúp nhé.\nCopter",
+      "npcLine": "new number: 2,347 unique users affected. I checked it against the database. we agree ✅ Bank wants one sentence for the board. can you draft it? I'll send it to him.",
+      "npcLine_vi": "con số mới: 2.347 người dùng bị ảnh hưởng. mình đã đối chiếu với cơ sở dữ liệu. khớp ✅ anh Bank muốn một câu cho hội đồng quản trị. bạn soạn giúp nhé? mình sẽ gửi anh ấy.",
       "guide_vi": "Một câu cho lãnh đạo: con số + thời gian + tình trạng hiện tại. Không thuật ngữ, không cảm xúc.",
       "choices": [
         {
@@ -157,8 +178,8 @@
           "text_vi": "Khoảng 2.300 người dùng đã có một buổi sáng tệ, xin lỗi nhé! Chỉ là một lỗi nhỏ với chứng chỉ, và team đã sửa nhanh.",
           "score": 10,
           "explain_vi": "Thân thiện nhưng làm tròn số đã kiểm tra kỹ, và thiếu thời lượng, tình trạng.",
-          "react": "\"Around\" and \"a bad morning\" are not board words. You have the exact number.",
-          "react_vi": "\"Khoảng\" và \"một buổi sáng tệ\" không phải từ ngữ cho hội đồng. Bạn có con số chính xác mà.",
+          "react": "\"around\" and \"a bad morning\" are not board words. you have the exact number.",
+          "react_vi": "\"khoảng\" và \"một buổi sáng tệ\" không phải từ ngữ cho hội đồng. bạn có con số chính xác mà.",
           "better": "2,347 users could not log in for 39 minutes this morning. The issue is resolved.",
           "better_vi": "Sáng nay 2.347 người dùng không đăng nhập được trong 39 phút. Sự cố đã được xử lý.",
           "next": "end"
@@ -167,9 +188,9 @@
     },
     {
       "id": "end",
-      "npcLine": "Sent to Mr. Bank. He replied: \"Good.\" One word. That is his highest score. Last month he replied \"Good.\" only once. It was to me.\nAlso, I have asked Tomás to turn off his bot.\nCopter",
-      "npcLine_vi": "Đã gửi cho anh Bank. Anh ấy trả lời: \"Good.\" Một chữ. Đó là điểm cao nhất của anh ấy. Tháng trước anh ấy chỉ trả lời \"Good.\" đúng một lần. Là trả lời tôi.\nNgoài ra, tôi đã nhờ Tomás tắt con bot của cậu ấy.\nCopter",
-      "guide_vi": "Báo số liệu cho lãnh đạo: lấy từ nguồn thật → đếm đúng thứ được hỏi (người dùng, không phải lượt) → một câu rõ ràng.",
+      "npcLine": "sent to Bank ✅ Copter forwarded his reply: \"He replied: 'Good.' One word. That is his highest score. Last month he replied 'Good.' only once. It was to me.\" Also, I've asked Tomás to turn off his bot.",
+      "npcLine_vi": "đã gửi anh Bank ✅ Copter chuyển lại câu trả lời: \"Anh ấy trả lời: 'Good.' Một chữ. Đó là điểm cao nhất của anh ấy. Tháng trước anh ấy chỉ trả lời 'Good.' đúng một lần. Là trả lời tôi.\" À, mình đã nhờ Tomás tắt con bot rồi.",
+      "guide_vi": "Báo số liệu sự cố: Fresher lấy số từ nguồn thật → người chỉ huy sự cố kiểm tra và báo lãnh đạo → đếm đúng thứ được hỏi (người dùng, không phải lượt) → một câu rõ ràng.",
       "end": true
     }
   ]

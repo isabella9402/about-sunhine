@@ -78,6 +78,15 @@
           "better": "Let's look at the query plan and measure each part of the request.",
           "better_vi": "Mình xem query plan và đo từng phần của request nhé.",
           "retry": true
+        },
+        {
+          "text": "Sorry. I think we should check the logs and measure each parts of the request.",
+          "text_vi": "Xin lỗi anh. Em nghĩ mình nên xem log và đo từng phần của request.",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng: \"each parts\" → \"each part\" (each đi với danh từ số ít).",
+          "better": "Fair. Let's check the logs and measure each part of the request.",
+          "better_vi": "Anh nói đúng. Mình xem log và đo từng phần của request.",
+          "next": "plan"
         }
       ]
     },
@@ -89,7 +98,7 @@
       "choices": [
         {
           "text": "There's no index on the columns we filter by, so the database reads every row. An index on company_id and created_at should help.",
-          "text_vi": "Các cột mình dùng để lọc không có chỉ mục (index), nên cơ sở dữ liệu phải đọc từng dòng. Một index trên company_id và created_at sẽ giúp được.",
+          "text_vi": "Không có chỉ mục trên các cột mình dùng để lọc, nên cơ sở dữ liệu đọc từng dòng một. Một chỉ mục trên company_id và created_at sẽ giúp được.",
           "score": 25,
           "rep": {
             "team": 1
@@ -107,6 +116,17 @@
           "better": "There's no index on the columns we filter by, so the database reads every row.",
           "better_vi": "Các cột mình dùng để lọc không có index, nên cơ sở dữ liệu phải đọc từng dòng.",
           "next": "lock"
+        },
+        {
+          "text": "Because two million rows is too much. Let's delete the old reports, nobody reads them anyway.",
+          "text_vi": "Vì hai triệu dòng là quá nhiều. Xóa báo cáo cũ đi, đằng nào cũng chẳng ai đọc.",
+          "score": 3,
+          "explain_vi": "Xóa dữ liệu khách hàng để query nhanh hơn là ý tưởng nguy hiểm. Vấn đề là thiếu chỉ mục (index), không phải số dòng.",
+          "react": "Delete Mara's reports? Bro. She'd delete us. 😅",
+          "react_vi": "Xóa báo cáo của chị Mara á? Ông ơi. Chị ấy sẽ xóa luôn tụi mình. 😅",
+          "better": "There's no index on the columns we filter by, so the database reads every row.",
+          "better_vi": "Không có chỉ mục trên các cột mình lọc, nên cơ sở dữ liệu đọc từng dòng.",
+          "retry": true
         }
       ]
     },
@@ -117,8 +137,8 @@
       "guide_vi": "\"Query plan\" = kế hoạch database dùng để chạy câu truy vấn. \"Seq Scan\" = đọc tuần tự từng dòng, rất chậm với bảng lớn. \"Database index\" = chỉ mục giúp tìm nhanh, như mục lục của sách.",
       "choices": [
         {
-          "text": "There's no index on company_id and created_at, so the database reads every row. An index on both should fix it.",
-          "text_vi": "Không có chỉ mục (index) trên company_id và created_at, nên cơ sở dữ liệu phải đọc từng dòng. Một index trên cả hai cột sẽ giải quyết được.",
+          "text": "No index on company_id and created_at, so it reads every row. An index on both should fix it.",
+          "text_vi": "Không có chỉ mục trên company_id và created_at, nên nó đọc từng dòng. Một chỉ mục trên cả hai cột sẽ sửa được.",
           "score": 25,
           "rep": {
             "team": 1
@@ -136,6 +156,15 @@
           "better": "There's no index on the columns we filter by, so the database reads every row.",
           "better_vi": "Các cột mình dùng để lọc không có index, nên cơ sở dữ liệu phải đọc từng dòng.",
           "next": "lock"
+        },
+        {
+          "text": "The query don't use index, so the database read all two million rows every time.",
+          "text_vi": "Câu query không dùng chỉ mục, nên lần nào cơ sở dữ liệu cũng đọc hết hai triệu dòng.",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng sai hòa hợp chủ ngữ và động từ: \"The query don't\" → \"doesn't\"; \"the database read\" → \"reads\". Thêm mạo từ: \"use an index\".",
+          "better": "The query doesn't use an index, so the database reads all two million rows every time.",
+          "better_vi": "Câu query không dùng chỉ mục, nên lần nào cơ sở dữ liệu cũng đọc hết hai triệu dòng.",
+          "next": "lock"
         }
       ]
     },
@@ -146,8 +175,8 @@
       "guide_vi": "Thay đổi database trên môi trường thật (production) phải cẩn thận: tạo chỉ mục kiểu không khóa bảng (concurrently), thử trên staging, chạy vào giờ thấp điểm (off-peak).",
       "choices": [
         {
-          "text": "Good point. Let's create it concurrently, so the table isn't locked, and test on staging first. Then production tonight, off-peak.",
-          "text_vi": "Ý hay đấy. Mình tạo nó ở chế độ đồng thời (concurrently), để bảng không bị khóa, và test trên staging trước. Rồi tối nay chạy trên production, ngoài giờ cao điểm.",
+          "text": "Good point. We create it concurrently, so there's no lock. Staging first, then production tonight, off-peak.",
+          "text_vi": "Ý hay. Mình tạo nó ở chế độ concurrently, nên không khóa bảng. Thử trên staging trước, rồi production tối nay, vào giờ thấp điểm.",
           "score": 25,
           "rep": {
             "team": 1

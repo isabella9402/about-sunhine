@@ -7,8 +7,8 @@
   "day": 0,
   "type": "conversation",
   "channel": "talk",
-  "title": "Disagreeing politely at the dinner table",
-  "title_vi": "Bất đồng lịch sự ở bàn tiệc",
+  "title": "Disagreeing politely at a client dinner",
+  "title_vi": "Bất đồng lịch sự trong bữa tối với khách hàng",
   "npc": "celeste",
   "location": "evening",
   "vocab": [
@@ -20,9 +20,9 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "A charity dinner. Across the table, Mr. Whitcombe, a loud property developer, declares: 'Young people today don't want to work. They just sit at home making videos.' He's looking straight at you.",
-      "npcLine_vi": "Một bữa tối từ thiện. Bên kia bàn, ông Whitcombe, một nhà phát triển bất động sản to tiếng, tuyên bố: 'Giới trẻ bây giờ không muốn làm việc. Chúng chỉ ngồi nhà quay video.' Ông ấy đang nhìn thẳng vào em.",
-      "guide_vi": "Bất đồng ở bàn tiệc: công nhận một phần ý người kia trước (I see where you're coming from), rồi nêu quan điểm của mình bằng trải nghiệm thật, giọng nhẹ nhàng. Mục tiêu không phải thắng, mà là giữ bữa tối dễ chịu.",
+      "npcLine": "A client dinner in Saigon. A team from Japan is visiting, and Linh, your account manager, is hosting. Across the table, Mr. Kobayashi, their senior advisor, declares: 'Young people today don't want to work. They just sit at home making videos.' He's looking straight at you.",
+      "npcLine_vi": "Một bữa tối với khách hàng ở Sài Gòn. Một đoàn từ Nhật sang thăm, và chị Linh, quản lý khách hàng bên em, là người chủ trì. Ngồi đối diện, ông Kobayashi, cố vấn cấp cao của họ, tuyên bố: 'Giới trẻ bây giờ không muốn làm việc. Chỉ ngồi ở nhà quay video thôi.' Ông đang nhìn thẳng vào em.",
+      "guide_vi": "Bất đồng với khách hàng lớn tuổi (nhất là khách Nhật, rất coi trọng thể diện): công nhận một phần ý người kia trước (I see where you're coming from), rồi nêu quan điểm bằng trải nghiệm thật, giọng nhẹ nhàng. Mục tiêu không phải thắng, mà là giữ bữa tối dễ chịu.",
       "choices": [
         {
           "text": "I see where you're coming from, but the people my age I know work very hard. Just differently.",
@@ -32,10 +32,25 @@
           "next": "remote"
         },
         {
-          "text": "Some do, I'm sure. Most of my friends work two jobs, though. The videos are the night shift.",
-          "text_vi": "Chắc có người như vậy thật. Nhưng phần lớn bạn tôi làm hai công việc. Quay video là ca đêm.",
-          "score": 22,
-          "explain_vi": "Công nhận một phần, phản bác bằng ví dụ thật và một câu đùa duyên. Cả bàn bật cười.",
+          "text": "No, I don't think so, sir. Young people now work very hard, maybe harder than before.",
+          "text_vi": "Không, cháu không nghĩ vậy ạ. Giới trẻ bây giờ làm việc rất chăm, có khi còn chăm hơn trước.",
+          "score": 11,
+          "explain_vi": "Nội dung đúng, nhưng mở đầu bằng \"No\" với một khách lớn tuổi người Nhật, trước mặt cả đoàn, là quá thẳng. Ghi nhận trước (\"I see where you're coming from\"), phản bác sau.",
+          "react": "He nods politely. In Japan, that nod can mean 'I am offended'. Linh saw it.",
+          "react_vi": "Ông ấy gật đầu lịch sự. Ở Nhật, cái gật đầu đó có thể nghĩa là \"tôi phật lòng\". Chị Linh thấy rồi.",
+          "better": "I see where you're coming from, but the people my age I know work very hard. Just differently.",
+          "better_vi": "Cháu hiểu vì sao ông nghĩ vậy, nhưng những người cùng tuổi cháu mà cháu biết đều làm việc rất chăm. Chỉ là theo cách khác thôi ạ.",
+          "next": "remote"
+        },
+        {
+          "text": "Yes, you are right, sir. Young people today are very lazy.",
+          "text_vi": "Dạ, ông nói đúng ạ. Giới trẻ bây giờ lười lắm.",
+          "score": 9,
+          "explain_vi": "\"Dạ đúng ạ\" cho êm chuyện, nhưng em vừa chê cả team của mình trước mặt khách hàng. Đồng ý để lấy lòng không phải là lịch sự.",
+          "react": "Wonderful. The client now thinks your whole team is lazy. On your word.",
+          "react_vi": "Tuyệt. Giờ khách nghĩ cả team em đều lười. Theo lời chính em nói.",
+          "better": "I see where you're coming from, but the people my age I know work very hard. Just differently.",
+          "better_vi": "Cháu hiểu vì sao ông nghĩ vậy, nhưng những người cùng tuổi cháu mà cháu biết đều làm việc rất chăm. Chỉ là theo cách khác thôi ạ.",
           "next": "remote"
         },
         {
@@ -48,38 +63,42 @@
           "better": "I see where you're coming from, but the people I know work very hard.",
           "better_vi": "Tôi hiểu vì sao ông nghĩ vậy, nhưng những người tôi quen đều làm việc rất chăm.",
           "retry": true
-        },
-        {
-          "text": "You're right, sir, young people are terrible. I'm terrible too, probably. Sorry about all of us.",
-          "text_vi": "Ông nói đúng, giới trẻ tệ lắm. Chắc tôi cũng tệ. Xin lỗi thay cho cả thế hệ.",
-          "score": 3,
-          "explain_vi": "Đồng ý với một lời xúc phạm chính mình và cả thế hệ. Đó không phải lịch sự, đó là đầu hàng.",
-          "react": "You've agreed with an insult to yourself and your whole generation. That isn't politeness; it's surrender.",
-          "react_vi": "Em vừa đồng ý với một lời xúc phạm bản thân và cả thế hệ mình. Đó không phải lịch sự, đó là đầu hàng.",
-          "better": "Some do, I'm sure. Most of my friends work two jobs, though.",
-          "better_vi": "Chắc có người như vậy thật. Nhưng phần lớn bạn tôi làm hai công việc.",
-          "retry": true
         }
       ]
     },
     {
       "id": "remote",
-      "npcLine": "Mr. Whitcombe, warming up: 'And working from home is a scam. People at home just watch television.' Your company went hybrid three years ago. Delivery got faster.",
-      "npcLine_vi": "Ông Whitcombe hăng lên: 'Còn làm việc ở nhà là trò lừa. Ở nhà người ta chỉ xem TV.' Công ty em đã làm việc kết hợp từ ba năm trước. Tốc độ bàn giao còn nhanh hơn.",
+      "npcLine": "Mr. Kobayashi, warming up: 'And working from home is a mistake. People at home just watch television.' Your company went hybrid three years ago. Delivery got faster.",
+      "npcLine_vi": "Ông Kobayashi hăng hơn: 'Còn làm việc ở nhà là một sai lầm. Ở nhà người ta chỉ xem tivi.' Công ty em chuyển sang làm việc kết hợp ba năm trước. Tốc độ bàn giao còn nhanh hơn.",
       "guide_vi": "💬 \"I beg to differ\" = xin phép không đồng ý (rất lịch sự, hơi trang trọng kiểu Anh). Kết hợp với ví dụ hoặc số liệu thật để thuyết phục mà không gay gắt.",
       "choices": [
         {
           "text": "I beg to differ, slightly. Our team went hybrid three years ago, and we deliver faster now.",
           "text_vi": "Xin phép cho tôi không đồng ý, một chút thôi. Team tôi làm việc kết hợp từ ba năm trước, và giờ chúng tôi bàn giao nhanh hơn.",
           "score": 25,
-          "explain_vi": "\"I beg to differ\" + \"slightly\" + một dữ kiện thật. Thanh lịch và thuyết phục.",
+          "explain_vi": "Lịch sự, có từ làm mềm (slightly), và dùng dữ kiện thật thay vì tranh cãi. Lưu ý: \"I beg to differ\" là giọng trang trọng kiểu Anh, hợp ở bàn tiệc với khách; trong Slack hay họp team, nói \"I see it a bit differently\" là đủ.",
           "next": "stuck"
         },
         {
-          "text": "Interesting. Our experience was rather different, actually. Shall I tell you what surprised us?",
-          "text_vi": "Thú vị đấy. Thật ra trải nghiệm của chúng tôi khá khác. Ông có muốn nghe điều làm chúng tôi bất ngờ không?",
-          "score": 22,
-          "explain_vi": "Không phủ định thẳng mà mời ông nghe một câu chuyện. Khéo léo.",
+          "text": "Actually, you are wrong about that. Our team works from home and we are faster.",
+          "text_vi": "Thật ra ông sai rồi ạ. Team cháu làm ở nhà mà còn nhanh hơn.",
+          "score": 10,
+          "explain_vi": "Có dữ kiện là tốt, nhưng \"you are wrong\" với khách hàng lớn tuổi là quá gắt. Đổi thành \"I beg to differ, slightly\" hoặc \"Our experience was a little different\".",
+          "react": "'You are wrong.' Three words, and Linh just put down her chopsticks.",
+          "react_vi": "\"Ông sai rồi.\" Ba chữ, và chị Linh vừa đặt đũa xuống.",
+          "better": "I beg to differ, slightly. Our team went hybrid three years ago, and we deliver faster now.",
+          "better_vi": "Cho phép cháu có ý kiến hơi khác một chút ạ. Team cháu làm việc kết hợp từ ba năm trước, và giờ bàn giao còn nhanh hơn.",
+          "next": "stuck"
+        },
+        {
+          "text": "Maybe in some companies, sir. In our company, it's different, but it's okay.",
+          "text_vi": "Có lẽ ở vài công ty thôi ạ. Ở công ty cháu thì khác, nhưng không sao ạ.",
+          "score": 9,
+          "explain_vi": "Quá mơ hồ: \"khác\" là khác thế nào? Không có dữ kiện, lại kết bằng \"but it's okay\" nên ý kiến tự xẹp. Nêu một con số hoặc trải nghiệm cụ thể.",
+          "react": "Different how? He's still waiting. So is the fish.",
+          "react_vi": "Khác thế nào? Ông ấy vẫn đang chờ. Con cá cũng vậy.",
+          "better": "I beg to differ, slightly. Our team went hybrid three years ago, and we deliver faster now.",
+          "better_vi": "Cho phép cháu có ý kiến hơi khác một chút ạ. Team cháu làm việc kết hợp từ ba năm trước, và giờ bàn giao còn nhanh hơn.",
           "next": "stuck"
         },
         {
@@ -92,112 +111,109 @@
           "better": "I beg to differ, slightly. Our team went hybrid, and we deliver faster now.",
           "better_vi": "Xin phép cho tôi không đồng ý, một chút thôi. Team tôi làm việc kết hợp, và giờ chúng tôi bàn giao nhanh hơn.",
           "retry": true
-        },
-        {
-          "text": "Well, I do watch TV while working, but only in the background, only on Fridays, and only cooking shows.",
-          "text_vi": "À, thì tôi có xem TV khi làm việc, nhưng chỉ để nền thôi, chỉ vào thứ Sáu, và chỉ chương trình nấu ăn.",
-          "score": 3,
-          "explain_vi": "Kể lể quá nhiều (oversharing) làm yếu chính lập luận của mình. Nói về kết quả công việc, không thú tội.",
-          "react": "You came to defend remote work and confessed to the cooking shows. The prosecution rests.",
-          "react_vi": "Em đến để bảo vệ làm việc từ xa, rồi lại thú nhận chuyện xem nấu ăn. Bên công tố xin hết.",
-          "better": "Interesting. Our experience was rather different, actually.",
-          "better_vi": "Thú vị đấy. Thật ra trải nghiệm của chúng tôi khá khác.",
-          "retry": true
         }
       ]
     },
     {
       "id": "stuck",
-      "npcLine": "He won't budge: 'Well, I've been in business forty years. I think I know.' The table is tense. The hostess is looking at you with pleading eyes.",
-      "npcLine_vi": "Ông ấy không nhượng bộ: 'Tôi làm kinh doanh bốn mươi năm rồi. Tôi nghĩ là tôi biết.' Không khí căng thẳng. Bà chủ tiệc đang nhìn em với ánh mắt cầu khẩn.",
-      "guide_vi": "Khi người kia không chịu nhường, đừng tranh tiếp. Khép lại lịch sự (agree to disagree), rồi chuyển sang chủ đề an toàn để cứu bữa tối cho chủ nhà.",
+      "npcLine": "He won't budge: 'Well, I've been in business forty years. I think I know.' The table is tense. Linh is looking at you with pleading eyes.",
+      "npcLine_vi": "Ông không chịu nhường: 'Tôi làm kinh doanh bốn mươi năm rồi. Tôi nghĩ tôi biết.' Cả bàn căng thẳng. Chị Linh nhìn em với ánh mắt van nài.",
+      "guide_vi": "Khi khách không chịu nhường, đừng tranh tiếp, cũng đừng xin lỗi rối rít. Ghi nhận kinh nghiệm của ông, khép lại nhẹ nhàng (agree to disagree), rồi chuyển sang chủ đề an toàn để cứu bữa tối.",
       "choices": [
         {
-          "text": "Forty years is real experience. Let's agree to disagree. Has anyone tried the lamb?",
-          "text_vi": "Bốn mươi năm là kinh nghiệm thật sự. Mình đành mỗi người một ý vậy. Đã ai thử món cừu chưa ạ?",
+          "text": "Fair enough, let's agree to disagree. Has anyone tried the fish?",
+          "text_vi": "Cũng phải ạ, mình đành mỗi người một ý vậy. Mọi người đã thử món cá chưa ạ?",
           "score": 25,
-          "explain_vi": "Tôn trọng kinh nghiệm của ông, khép lại tranh luận, và chuyển sang món ăn. Bà chủ tiệc thở phào.",
+          "explain_vi": "Ghi nhận nhẹ (fair enough), khép tranh luận lịch sự (agree to disagree), rồi chuyển sang món ăn. Chị Linh thở phào.",
           "next": "hostess"
         },
         {
-          "text": "Fair enough. We clearly see it differently, and that's what makes dinner interesting.",
-          "text_vi": "Cũng hợp lý. Rõ ràng chúng ta nhìn khác nhau, và chính điều đó làm bữa tối thú vị.",
-          "score": 22,
-          "explain_vi": "Biến bất đồng thành điều thú vị, không ai thua. Rất duyên dáng.",
+          "text": "With respect, sir, times have changed. May I show you our delivery numbers?",
+          "text_vi": "Với tất cả sự tôn trọng, thưa ông, thời thế đã khác rồi. Cháu cho ông xem số liệu bàn giao của bên cháu nhé?",
+          "score": 11,
+          "explain_vi": "Lịch sự, có dữ kiện, nhưng không đọc được không khí: ông đã không muốn nghe thêm, và đây là bữa tối chứ không phải buổi họp. Biết dừng cũng là một kỹ năng.",
+          "react": "Numbers. At dinner. Linh is now silently praying to the fish.",
+          "react_vi": "Số liệu. Ở bàn ăn. Chị Linh đang thầm cầu nguyện với con cá.",
+          "better": "Fair enough, let's agree to disagree. Has anyone tried the fish?",
+          "better_vi": "Cũng phải ạ, mình đành mỗi người một ý vậy. Mọi người đã thử món cá chưa ạ?",
+          "next": "hostess"
+        },
+        {
+          "text": "Yes, yes, you are right, sir. Sorry, I didn't mean to argue with you.",
+          "text_vi": "Dạ, dạ, ông nói đúng ạ. Cháu xin lỗi, cháu không có ý cãi ông.",
+          "score": 9,
+          "explain_vi": "Xin lỗi khi mình không sai, chỉ để êm chuyện, là thói quen rất Việt. Ông sẽ nghĩ em đã nhận là mình sai. Ghi nhận kinh nghiệm của ông, rồi chuyển chủ đề, không cần xin lỗi.",
+          "react": "Sorry for what, exactly? Now he thinks you've confessed.",
+          "react_vi": "Xin lỗi vì điều gì vậy? Giờ ông ấy nghĩ em vừa nhận tội.",
+          "better": "Fair enough, let's agree to disagree. Has anyone tried the fish?",
+          "better_vi": "Cũng phải ạ, mình đành mỗi người một ý vậy. Mọi người đã thử món cá chưa ạ?",
           "next": "hostess"
         },
         {
           "text": "Forty years? So your ideas are forty years old too. That explains a lot.",
-          "text_vi": "Bốn mươi năm á? Vậy ý tưởng của ông cũng bốn mươi tuổi rồi. Thảo nào.",
-          "score": 4,
-          "explain_vi": "Câu đáp sắc nhưng xúc phạm, và làm hỏng bữa tối của chủ nhà. Biết lúc nào nên dừng.",
-          "react": "Devastating. Also the end of your invitations for the next decade.",
-          "react_vi": "Chí mạng. Và cũng là dấu chấm hết cho mọi lời mời trong mười năm tới.",
-          "better": "Forty years is a lot of experience. Perhaps we'll agree to disagree.",
-          "better_vi": "Bốn mươi năm là rất nhiều kinh nghiệm. Có lẽ mình đành mỗi người một ý vậy.",
-          "retry": true
-        },
-        {
-          "text": "Fine. Whatever. Believe what you want.",
-          "text_vi": "Được thôi. Sao cũng được. Ông muốn tin gì thì tin.",
+          "text_vi": "Bốn mươi năm à? Vậy ý tưởng của ông cũng bốn mươi tuổi rồi. Thảo nào.",
           "score": 3,
-          "explain_vi": "Bỏ cuộc trong khó chịu cũng làm không khí nặng nề. Khép lại bằng một câu ấm áp và đổi chủ đề.",
-          "react": "'Whatever' landed on the table like a dropped tray. The hostess has gone pale.",
-          "react_vi": "Chữ 'sao cũng được' rơi xuống bàn như một cái khay bị đánh rơi. Bà chủ tiệc tái mặt rồi.",
-          "better": "Fair enough. We clearly see it differently. Has anyone tried the lamb?",
-          "better_vi": "Cũng hợp lý. Rõ ràng chúng ta nhìn khác nhau. Đã ai thử món cừu chưa ạ?",
+          "explain_vi": "Xúc phạm khách hàng lớn tuổi ngay trên bàn tiệc. Không có đường lui sau câu này.",
+          "react": "Linh has just aged forty years too. And the contract might not survive dessert.",
+          "react_vi": "Chị Linh vừa già thêm bốn mươi tuổi. Và hợp đồng có khi không sống nổi đến món tráng miệng.",
+          "better": "Fair enough, let's agree to disagree. Has anyone tried the fish?",
+          "better_vi": "Cũng phải ạ, mình đành mỗi người một ý vậy. Mọi người đã thử món cá chưa ạ?",
           "retry": true
         }
       ]
     },
     {
       "id": "hostess",
-      "npcLine": "Lovely save. Later, the hostess whispers: 'Thank you. He does this every year. What did you make of him?' Careful. Walls have ears, and so do waiters.",
-      "npcLine_vi": "Cứu nguy đẹp lắm. Sau đó, bà chủ tiệc thì thầm: 'Cảm ơn bạn. Năm nào ông ấy cũng vậy. Bạn thấy ông ấy thế nào?' Cẩn thận. Tai vách mạch rừng, và bồi bàn cũng có tai.",
-      "guide_vi": "Sau cuộc tranh luận, đừng nói xấu người kia sau lưng, kể cả khi được mời gọi. Người kín đáo nói điều gì đó tử tế hoặc trung lập.",
+      "npcLine": "Lovely save. Later, Linh whispers: 'Thank you. He does this on every visit. What did you make of him?' Careful. His interpreter is two seats away, and so are the waiters.",
+      "npcLine_vi": "Cứu nguy hay lắm. Lát sau, chị Linh thì thầm: 'Cảm ơn em. Lần nào sang ông ấy cũng vậy. Em thấy ông ấy thế nào?' Cẩn thận. Phiên dịch của ông ngồi cách hai ghế, phục vụ cũng ở ngay đó.",
+      "guide_vi": "Sau cuộc tranh luận, đừng nói xấu khách sau lưng, kể cả khi đồng nghiệp hỏi. Người kín đáo nói điều gì đó tử tế hoặc trung lập; chuyện thật để dành về văn phòng.",
       "choices": [
         {
-          "text": "Strong views, certainly. It made for a lively evening, and the lamb was perfect.",
-          "text_vi": "Quan điểm mạnh thật. Nhờ vậy buổi tối sôi nổi hẳn, và món cừu thì hoàn hảo.",
+          "text": "Strong views, certainly. It made for a lively evening, and the fish was perfect.",
+          "text_vi": "Quan điểm mạnh thật ạ. Nhờ vậy buổi tối sôi nổi hẳn, mà cá nướng thì tuyệt vời.",
           "score": 25,
-          "explain_vi": "Trung lập, hơi hóm hỉnh, rồi khen chủ nhà. Không ai có thể trích lại câu này để hại bạn.",
+          "explain_vi": "Trung lập, tích cực, không một lời chê. Phiên dịch có nghe thấy cũng chẳng có gì để kể lại.",
           "next": "end"
         },
         {
-          "text": "He's very passionate. I rather enjoyed the challenge, to be honest.",
-          "text_vi": "Ông ấy rất nhiệt huyết. Nói thật là tôi khá thích được thử thách như vậy.",
-          "score": 22,
-          "explain_vi": "Tích cực và kín đáo. Bà chủ tiệc sẽ mời bạn lần sau.",
+          "text": "Between us, he's a bit old-fashioned, no? But it's okay, he's the client.",
+          "text_vi": "Nói nhỏ thôi, ông ấy hơi cổ hủ chị nhỉ? Nhưng không sao, khách mà.",
+          "score": 10,
+          "explain_vi": "Nhẹ thôi, nhưng vẫn là nói xấu khách trong tầm nghe của phiên dịch. \"He's the client\" còn nghe như em chịu đựng ông vì tiền. Giữ nhận xét trung lập cho đến khi về văn phòng.",
+          "react": "'Old-fashioned.' His interpreter speaks excellent English. And now she's smiling.",
+          "react_vi": "\"Cổ hủ\". Phiên dịch của ông nói tiếng Anh rất giỏi. Và giờ cô ấy đang mỉm cười.",
+          "better": "Strong views, certainly. It made for a lively evening, and the fish was perfect.",
+          "better_vi": "Quan điểm mạnh thật ạ. Nhờ vậy buổi tối sôi nổi hẳn, mà cá nướng thì tuyệt vời.",
           "next": "end"
         },
         {
-          "text": "Honestly? He's a dinosaur. A rude, loud dinosaur. I don't know why you invite him.",
-          "text_vi": "Nói thật ạ? Ông ấy là khủng long. Một con khủng long thô lỗ và ồn ào. Tôi không hiểu sao bà lại mời ông ấy.",
-          "score": 4,
-          "explain_vi": "Nói xấu sau lưng, lại còn chê lựa chọn khách mời của chủ nhà. Kín đáo là giữ những suy nghĩ đó cho riêng mình.",
-          "react": "And the waiter who heard that plays golf with him every Sunday.",
-          "react_vi": "Và người bồi bàn vừa nghe câu đó chơi golf với ông ấy mỗi Chủ nhật.",
-          "better": "He certainly has strong views. It made for a lively evening.",
-          "better_vi": "Ông ấy đúng là có quan điểm mạnh. Nhờ vậy buổi tối sôi nổi hẳn.",
-          "retry": true
+          "text": "He is very difficult person. But don't worry, I'm not angry.",
+          "text_vi": "Ông ấy là người rất khó tính. Nhưng chị đừng lo, em không giận đâu.",
+          "score": 9,
+          "explain_vi": "Vừa than phiền về khách, vừa thiếu mạo từ: \"He is very difficult person\" → \"He's a very difficult person\" (danh từ đếm được số ít cần a/an). Nói điều trung lập thì an toàn hơn.",
+          "react": "'Not angry' usually means slightly angry. Linh heard that too.",
+          "react_vi": "\"Không giận\" thường nghĩa là hơi giận. Chị Linh cũng nghe ra.",
+          "better": "Strong views, certainly. It made for a lively evening, and the fish was perfect.",
+          "better_vi": "Quan điểm mạnh thật ạ. Nhờ vậy buổi tối sôi nổi hẳn, mà cá nướng thì tuyệt vời.",
+          "next": "end"
         },
         {
-          "text": "Don't worry, I've already posted about him on my story. Anonymously. Mostly.",
-          "text_vi": "Bà đừng lo, tôi đăng chuyện ông ấy lên story rồi. Ẩn danh. Gần như vậy.",
+          "text": "Honestly? He's a dinosaur. A rude, loud dinosaur. I don't know why we work with them.",
+          "text_vi": "Nói thật á? Ông ấy là khủng long. Một con khủng long thô lỗ, ồn ào. Em không hiểu sao mình lại làm với họ.",
           "score": 3,
-          "explain_vi": "Đăng chuyện bàn tiệc lên mạng là phản bội lòng tin của chủ nhà. Chuyện ở bàn ăn ở lại bàn ăn.",
-          "react": "'Mostly anonymously' is how scandals begin. Delete it before dessert.",
-          "react_vi": "'Gần như ẩn danh' là cách mọi vụ bê bối bắt đầu. Xóa đi trước món tráng miệng.",
-          "better": "He's very passionate. I rather enjoyed the challenge.",
-          "better_vi": "Ông ấy rất nhiệt huyết. Tôi khá thích được thử thách như vậy.",
+          "explain_vi": "Nói xấu khách hàng ngay trong bữa tối, chỉ cách phiên dịch hai ghế. Người kín đáo luôn nói điều tử tế hoặc trung lập.",
+          "react": "The interpreter heard 'dinosaur'. She'll translate it beautifully tomorrow morning.",
+          "react_vi": "Phiên dịch nghe thấy chữ \"khủng long\" rồi. Sáng mai cô ấy sẽ dịch lại rất chuẩn.",
+          "better": "Strong views, certainly. It made for a lively evening, and the fish was perfect.",
+          "better_vi": "Quan điểm mạnh thật ạ. Nhờ vậy buổi tối sôi nổi hẳn, mà cá nướng thì tuyệt vời.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Bravo. You disagreed twice, nobody threw a bread roll, and the hostess will invite you back. Acknowledge, offer your view, and know when to pass the lamb.",
-      "npcLine_vi": "Hoan hô. Em bất đồng hai lần, không ai ném bánh mì, và bà chủ tiệc sẽ mời em lần sau. Công nhận người kia, nêu quan điểm của mình, và biết lúc nào nên chuyền đĩa thịt cừu.",
+      "npcLine": "Bravo. You disagreed twice, nobody threw a bread roll, and Linh will bring you to the next client dinner. Acknowledge, offer your view, and know when to pass the fish.",
+      "npcLine_vi": "Hoan hô. Em bất đồng hai lần, không ai ném bánh mì, và chị Linh sẽ dẫn em đi bữa tối khách hàng lần sau. Ghi nhận, nêu quan điểm, và biết lúc nào nên chuyền đĩa cá.",
       "guide_vi": "Bất đồng lịch sự: I see where you're coming from, but... / I beg to differ, slightly. Dùng ví dụ thật, biết dừng (agree to disagree), và không nói xấu sau lưng.",
       "end": true
     }

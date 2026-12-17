@@ -20,13 +20,13 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "The IT helpdesk has become a war room. Daniel has four dashboards open. Suga is awake, which is frightening. \"Cloud provider's Singapore region: degraded. Lotus checkout at forty percent errors, Nova tracking timing out. Two clients, one cause. What do we call it?\"",
-      "npcLine_vi": "Quầy IT đã biến thành phòng chỉ huy. Daniel mở bốn bảng theo dõi (dashboard). Suga đang thức, điều đó thật đáng sợ. \"Vùng Singapore của nhà cung cấp đám mây: suy giảm. Trang thanh toán của Lotus lỗi bốn mươi phần trăm, dịch vụ theo dõi của Nova bị quá thời gian. Hai khách hàng, một nguyên nhân. Mình gọi nó là gì?\"",
+      "npcLine": "Daniel's DevOps corner has become a war room. Daniel has four dashboards open. Suga drops by to say staff VPN is fine, and he's awake, which is frightening. Daniel: \"Cloud provider's Singapore region: degraded. Lotus checkout at forty percent errors, Nova tracking timing out. Two clients, one cause. What do we call it?\"",
+      "npcLine_vi": "Góc DevOps của Daniel đã biến thành phòng chỉ huy. Daniel mở bốn bảng theo dõi (dashboard). Suga ghé qua báo VPN của nhân viên vẫn ổn, và anh ấy đang thức, điều đó thật đáng sợ. Daniel: \"Vùng Singapore của nhà cung cấp đám mây: suy giảm. Trang thanh toán của Lotus lỗi bốn mươi phần trăm, dịch vụ theo dõi của Nova bị quá thời gian. Hai khách hàng, một nguyên nhân. Mình gọi nó là gì?\"",
       "guide_vi": "Major incident = sự cố nghiêm trọng. Incident commander = chỉ huy sự cố, người điều phối toàn bộ phản ứng kỹ thuật. Ở cấp Giám đốc, việc của bạn là phân vai, không phải tự tay sửa lỗi.",
       "choices": [
         {
-          "text": "Major incident, now. Daniel, you're incident commander. I'll handle clients and leadership. Suga and Jungkook, ops.",
-          "text_vi": "Sự cố nghiêm trọng, ngay bây giờ. Daniel, bạn là chỉ huy sự cố. Mình lo khách hàng và lãnh đạo. Anh Suga và Jungkook lo vận hành.",
+          "text": "Major incident, now. Daniel, you're incident commander. I'll handle clients and leadership. Jungkook supports you.",
+          "text_vi": "Sự cố nghiêm trọng, ngay bây giờ. Daniel, bạn là chỉ huy sự cố. Mình lo khách hàng và lãnh đạo. Jungkook hỗ trợ bạn.",
           "score": 25,
           "rep": {
             "team": 2
@@ -35,15 +35,15 @@
           "next": "failover"
         },
         {
-          "text": "Major incident, severity one. Daniel leads the technical response; I'll take every external call so nobody else gets interrupted.",
-          "text_vi": "Sự cố nghiêm trọng, mức độ một. Daniel dẫn dắt xử lý kỹ thuật; mình nhận mọi cuộc gọi từ bên ngoài để không ai khác bị làm phiền.",
+          "text": "Major incident, severity one. Daniel leads the technical response; I'll take every external call so nobody gets interrupted.",
+          "text_vi": "Sự cố nghiêm trọng, mức một. Daniel dẫn dắt phản ứng kỹ thuật; mình nhận mọi cuộc gọi bên ngoài để không ai bị gián đoạn.",
           "score": 22,
           "explain_vi": "Rõ mức độ, rõ người dẫn dắt, và bảo vệ team khỏi bị gián đoạn.",
           "next": "failover"
         },
         {
-          "text": "Let's wait fifteen minutes before we call it anything. It might fix itself, and declaring a big incident could look like we're overreacting to the clients.",
-          "text_vi": "Mình chờ mười lăm phút rồi hãy gọi tên nó. Biết đâu nó tự hết, mà tuyên bố sự cố lớn có khi khách hàng lại thấy mình phản ứng thái quá.",
+          "text": "Let's wait fifteen minutes before we call it anything. It might fix itself, and a big incident looks like overreacting.",
+          "text_vi": "Đợi mười lăm phút rồi hẵng gọi tên. Biết đâu nó tự hết, mà tuyên bố sự cố lớn trông như phản ứng thái quá.",
           "score": 8,
           "explain_vi": "Lỗi bốn mươi phần trăm ở hai khách hàng không phải chuyện \"biết đâu tự hết\". Tuyên bố sớm giúp mọi người hành động đúng.",
           "react": "Forty percent errors isn't 'might fix itself'. That's a fire with a dashboard.",
@@ -53,8 +53,8 @@
           "next": "failover"
         },
         {
-          "text": "Let's call it Kevin. V will be thrilled, and a friendly name keeps the clients calm while we work out what's broken.",
-          "text_vi": "Gọi nó là Kevin đi. V sẽ sướng lắm, mà một cái tên dễ thương sẽ giúp khách hàng bình tĩnh trong lúc mình tìm xem cái gì hỏng.",
+          "text": "Let's call it Kevin. V will be thrilled, and a friendly name keeps the clients calm.",
+          "text_vi": "Đặt tên nó là Kevin đi. V sẽ thích lắm, và một cái tên thân thiện giữ khách bình tĩnh.",
           "score": 2,
           "explain_vi": "Đặt tên thì vui, nhưng việc đầu tiên là xác định mức độ và người chỉ huy.",
           "react": "V would love that. The clients wouldn't. Severity first, names later.",
@@ -72,8 +72,8 @@
       "guide_vi": "Failover = chuyển sang hệ thống hoặc vùng dự phòng khi hệ thống chính gặp sự cố.",
       "choices": [
         {
-          "text": "Yours. You're incident commander, so the technical call is yours. I'd only ask: what's the risk if failover goes wrong halfway?",
-          "text_vi": "Bạn quyết. Bạn là chỉ huy sự cố, nên quyết định kỹ thuật là của bạn. Mình chỉ hỏi một câu: rủi ro là gì nếu chuyển vùng dự phòng (failover) hỏng giữa chừng?",
+          "text": "Yours. You're incident commander, so it's your call. Just one question: what if failover fails halfway?",
+          "text_vi": "Của bạn. Bạn là chỉ huy sự cố, nên bạn quyết. Mình chỉ hỏi một câu: nếu chuyển vùng (failover) hỏng giữa chừng thì sao?",
           "score": 25,
           "rep": {
             "team": 1
@@ -82,21 +82,30 @@
           "next": "chain"
         },
         {
-          "text": "Fail Lotus over, it's tested. Nova stays put and we wait for the provider. No experiments on Nova during an incident.",
-          "text_vi": "Chuyển Lotus sang vùng dự phòng, cái đó đã thử rồi. Nova giữ nguyên và mình chờ nhà cung cấp. Không thử nghiệm gì trên Nova trong lúc đang có sự cố.",
+          "text": "Fail Lotus over; it's tested. Nova stays put and we wait for the provider. No experiments on Nova mid-incident.",
+          "text_vi": "Chuyển Lotus đi; đã thử rồi. Nova giữ nguyên, mình chờ nhà cung cấp. Không thử nghiệm gì trên Nova giữa sự cố.",
           "score": 22,
           "explain_vi": "Quyết định hợp lý và an toàn, dù đáng lẽ nên để chỉ huy sự cố quyết.",
           "next": "chain"
         },
         {
-          "text": "Let's fail both over! If it works for Lotus, it'll probably work for Nova too, and it's much faster than sitting here waiting for the provider.",
-          "text_vi": "Chuyển cả hai đi! Lotus chạy được thì chắc Nova cũng được thôi, mà như thế nhanh hơn nhiều so với ngồi đây chờ nhà cung cấp.",
+          "text": "It's your decision, you are the incident commander. But I'm worry: what happens if the failover breaks in the middle?",
+          "text_vi": "Đó là quyết định của bạn, bạn là chỉ huy sự cố. Nhưng mình lo: chuyện gì xảy ra nếu việc chuyển vùng hỏng giữa chừng?",
+          "score": 12,
+          "explain_vi": "Phân quyền đúng, nhưng 'I'm worry' sai: worry là động từ hoặc danh từ. Nói 'I'm worried' (tính từ) hoặc 'I worry'.",
+          "better": "It's your decision; you're the incident commander. But I'm worried: what happens if the failover breaks halfway?",
+          "better_vi": "Đó là quyết định của bạn; bạn là chỉ huy sự cố. Nhưng mình lo: chuyện gì xảy ra nếu việc chuyển vùng hỏng giữa chừng?",
+          "next": "chain"
+        },
+        {
+          "text": "Let's fail both over! If it works for Lotus, it'll probably work for Nova too, and it's faster than waiting.",
+          "text_vi": "Chuyển cả hai đi! Lotus được thì chắc Nova cũng được, mà nhanh hơn ngồi chờ.",
           "score": 8,
           "explain_vi": "Chuyển vùng chưa từng thử trong lúc đang sự cố: một sự cố rất dễ biến thành hai.",
           "react": "Untested failover during an outage? That's how one incident becomes two.",
-          "react_vi": "Chuyển vùng chưa từng thử ngay giữa lúc sập? Đó là cách một sự cố biến thành hai.",
+          "react_vi": "Chuyển vùng chưa thử nghiệm giữa lúc sự cố? Đó là cách một sự cố thành hai.",
           "better": "Yours. You're incident commander, so the technical call is yours.",
-          "better_vi": "Bạn quyết. Bạn là chỉ huy sự cố, nên quyết định kỹ thuật là của bạn.",
+          "better_vi": "Của bạn. Bạn là chỉ huy sự cố, nên quyết định kỹ thuật là của bạn.",
           "next": "chain"
         }
       ]
@@ -108,8 +117,8 @@
       "guide_vi": "Chain of command = chuỗi chỉ huy. Trong sự cố, đổi người chỉ huy giữa chừng (kể cả với CEO) thường làm mọi thứ chậm lại.",
       "choices": [
         {
-          "text": "Thanks, Bank, really. Daniel is incident commander, and it's working. Could you help me with the clients instead? Priya would value a call from you.",
-          "text_vi": "Em cảm ơn anh Bank, thật đấy. Daniel đang là chỉ huy sự cố, và mọi việc đang ổn. Anh giúp em phía khách hàng được không? Chị Priya sẽ rất trân trọng một cuộc gọi từ anh.",
+          "text": "Thanks, Bank. Daniel is incident commander, and it's working. Could you call Priya instead? She'd value it.",
+          "text_vi": "Cảm ơn anh Bank. Daniel là chỉ huy sự cố, và mọi việc đang ổn. Anh gọi cho chị Priya giúp em được không? Chị ấy sẽ rất quý.",
           "score": 25,
           "rep": {
             "boss": 1,
@@ -119,15 +128,15 @@
           "next": "end"
         },
         {
-          "text": "Bank, can we keep the chain of command as it is until Nova is back? I'll brief you every thirty minutes, and you'll hear every decision first.",
-          "text_vi": "Anh Bank, mình giữ nguyên chuỗi chỉ huy cho tới khi Nova chạy lại được không anh? Em sẽ báo cáo anh ba mươi phút một lần, và anh sẽ biết mọi quyết định đầu tiên.",
+          "text": "Bank, can we keep the chain of command until Nova is back? I'll brief you every thirty minutes, and you'll hear every decision first.",
+          "text_vi": "Anh Bank, mình giữ nguyên chuỗi chỉ huy tới khi Nova chạy lại được không? Ba mươi phút em báo anh một lần, và anh sẽ nghe mọi quyết định đầu tiên.",
           "score": 22,
           "explain_vi": "Gọi đúng tên nguyên tắc và đưa ra nhịp báo cáo rõ ràng.",
           "next": "end"
         },
         {
-          "text": "Of course, Bank, you're the boss! Daniel, please hand everything over to Bank and brief him from the start, so he can make the calls from now on.",
-          "text_vi": "Dạ tất nhiên rồi anh Bank, anh là sếp mà! Daniel, bạn bàn giao hết cho anh Bank và báo cáo lại từ đầu nhé, để từ giờ anh ấy ra quyết định.",
+          "text": "Of course, Bank, you're the boss! Daniel, hand everything over to Bank and brief him from the start.",
+          "text_vi": "Tất nhiên, anh Bank là sếp! Daniel, bàn giao hết cho anh Bank và báo cáo lại từ đầu nhé.",
           "score": 8,
           "explain_vi": "Đổi người chỉ huy giữa sự cố làm mất thời gian bàn giao. Nova sẽ sập lâu hơn.",
           "react": "Hand over mid-incident? I'd have to re-explain everything. Nova stays down longer.",

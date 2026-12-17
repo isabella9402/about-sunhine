@@ -19,13 +19,13 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "🚨 #web-standup: stand-up is cancelled! Well, converted. Daniel got paged at 7:10, and Lotus AND Nova are both wobbling. Async, one line each: what are you dropping, and where are you going? Director first! 🫡",
+      "npcLine": "🚨 #web-standup: stand-up is canceled! Well, converted. Daniel got paged at 7:10, and Lotus AND Nova are both wobbling. Async, one line each: what are you dropping, and where are you going? Director first! 🫡",
       "npcLine_vi": "🚨 #web-standup: hủy stand-up! À không, đổi hình thức. Daniel bị gọi báo động lúc 7 giờ 10, cả Lotus LẪN Nova đều đang chập chờn. Làm không đồng bộ (async), mỗi người một dòng: bạn gác lại việc gì, và bạn đi đâu? Giám đốc trước! 🫡",
       "guide_vi": "Drop everything = bỏ hết mọi việc khác. Get paged = bị hệ thống gọi báo động khi có sự cố. Trong sự cố lớn, stand-up ngắn nhất là stand-up tốt nhất.",
       "choices": [
         {
-          "text": "I'll drop everything non-urgent and head to the war room to set up incident roles. Everyone else: finish your sentence, then wait for your role.",
-          "text_vi": "Mình sẽ gác lại mọi việc không gấp và tới phòng chỉ huy để phân vai xử lý sự cố. Mọi người còn lại: viết nốt câu đang dở, rồi chờ được phân vai nhé.",
+          "text": "dropping everything non-urgent, heading to the war room to set up incident roles. everyone else: wait for your role 🙏",
+          "text_vi": "bỏ hết việc không gấp, mình tới phòng chỉ huy để phân vai xử lý sự cố. mọi người: chờ nhận vai nhé 🙏",
           "score": 25,
           "rep": {
             "team": 1
@@ -34,15 +34,15 @@
           "next": "jk"
         },
         {
-          "text": "On my way to Daniel. Please don't all jump into production at once: we'll assign roles in #incident in five minutes.",
-          "text_vi": "Mình đang tới chỗ Daniel. Làm ơn đừng cùng lúc nhảy hết vào production: năm phút nữa mình sẽ phân vai trong kênh #incident.",
+          "text": "on my way to Daniel. please don't all jump into production at once: roles in #incident in five minutes",
+          "text_vi": "mình đang tới chỗ Daniel. đừng cùng lúc nhảy vào môi trường thật nhé: năm phút nữa phân vai trong #incident",
           "score": 22,
           "explain_vi": "Rõ ràng và có mốc thời gian. Rất tốt.",
           "next": "jk"
         },
         {
-          "text": "omg ok 😱 everyone just fix whatever you can find!! all hands on deck, go go go, I'll catch up properly once I've had my coffee",
-          "text_vi": "trời ơi ok 😱 mọi người cứ sửa bất cứ cái gì tìm thấy đi!! tất cả vào vị trí, lên lên lên, uống cà phê xong mình sẽ theo kịp",
+          "text": "omg ok 😱 everyone just fix whatever you can find!! all hands on deck, go go go, I'll catch up after coffee",
+          "text_vi": "trời ơi 😱 mọi người sửa được gì thì sửa!! tất cả vào cuộc, nhanh nhanh, mình uống cà phê xong sẽ theo kịp",
           "score": 8,
           "explain_vi": "Mọi người cùng lao vào sửa mà không ai điều phối là cách biến một sự cố thành ba sự cố.",
           "react": "All hands on deck, yes. All hands on the same server? Chaos! Roles first, please!",
@@ -53,7 +53,7 @@
         },
         {
           "text": "is this a good time to mention my annual leave request?",
-          "text_vi": "giờ có phải lúc hợp lý để nhắc tới đơn xin nghỉ phép năm của mình không?",
+          "text_vi": "giờ có phải lúc tốt để nhắc đơn xin nghỉ phép năm của mình không?",
           "score": 2,
           "explain_vi": "Sai thời điểm một cách hoàn hảo.",
           "react": "Excellent question. Terrible timing. After the cloud comes back!",
@@ -70,8 +70,8 @@
       "npcLine_vi": "jungkook: 'đang ở trong production rồi, đang khởi động lại mấy thứ 🔧' 😬 Cậu ấy có ý tốt. Cậu ấy đang khởi động lại dịch vụ theo dõi đơn của Nova. Cứ hai phút một lần.",
       "choices": [
         {
-          "text": "@jungkook thanks for jumping in! please stop restarting for now: it's the region, not our code. join #incident and wait for Daniel's plan 🙏",
-          "text_vi": "@jungkook cảm ơn bạn đã nhảy vào giúp! tạm dừng khởi động lại nhé: lỗi do vùng máy chủ, không phải do code của mình. vào kênh #incident chờ kế hoạch của Daniel nha 🙏",
+          "text": "@jungkook thanks for jumping in! please stop restarting: it's the region, not our code. join #incident and wait for Daniel 🙏",
+          "text_vi": "@jungkook cảm ơn bạn đã nhảy vào! dừng khởi động lại nhé: lỗi ở vùng đám mây, không phải code của mình. vào #incident chờ Daniel 🙏",
           "score": 25,
           "rep": {
             "team": 1
@@ -80,21 +80,30 @@
           "next": "hana"
         },
         {
-          "text": "Jungkook, hands off for five minutes, please. Restarts make the logs harder to read. Daniel will give you a task in #incident.",
-          "text_vi": "Jungkook, bỏ tay ra năm phút nhé. Khởi động lại liên tục làm log khó đọc hơn. Daniel sẽ giao việc cho bạn trong #incident.",
+          "text": "Jungkook, hands off for five minutes, please. restarts make the logs harder to read. Daniel will give you a task",
+          "text_vi": "Jungkook, buông tay năm phút nhé. khởi động lại làm log khó đọc hơn. Daniel sẽ giao việc cho bạn",
           "score": 22,
           "explain_vi": "Dứt khoát và có lý do. Có thể thêm một lời cảm ơn.",
           "next": "hana"
         },
         {
-          "text": "nice initiative, Jungkook! keep restarting things until something works, I guess? it can't make the situation any worse than it already is, right?",
-          "text_vi": "chủ động quá Jungkook! cứ khởi động lại tới khi cái gì đó chạy được nhỉ? chắc cũng không làm tình hình tệ hơn được nữa đâu, đúng không?",
+          "text": "@jungkook please stop to restart the service, the problem is the region, not our code. wait Daniel in #incident 🙏",
+          "text_vi": "@jungkook dừng khởi động lại dịch vụ nhé, vấn đề là ở vùng đám mây, không phải code của mình. chờ Daniel trong #incident 🙏",
+          "score": 12,
+          "explain_vi": "Chỉ đạo đúng, nhưng 'stop to restart' nghĩa là 'dừng lại để khởi động lại'! Muốn nói 'thôi khởi động lại' phải dùng 'stop restarting'. Và 'wait Daniel' thiếu giới từ: 'wait for Daniel'.",
+          "better": "@jungkook please stop restarting the service: the problem is the region, not our code. wait for Daniel in #incident 🙏",
+          "better_vi": "@jungkook thôi khởi động lại dịch vụ nhé: vấn đề là ở vùng đám mây, không phải code của mình. chờ Daniel trong #incident 🙏",
+          "next": "hana"
+        },
+        {
+          "text": "nice initiative, Jungkook! keep restarting things until something works, I guess? it can't get worse, right?",
+          "text_vi": "chủ động hay đấy, Jungkook! cứ khởi động lại tới khi chạy được nhỉ? đâu thể tệ hơn được, đúng không?",
           "score": 8,
           "explain_vi": "Có, nó có thể làm tệ hơn: log rối tung và dịch vụ không bao giờ ổn định để chẩn đoán.",
-          "react": "It can make it worse! Ask Kevin. Kevin is a restart loop now.",
-          "react_vi": "Tệ hơn được chứ! Hỏi Kevin mà xem. Kevin giờ thành vòng lặp khởi động lại rồi.",
+          "react": "It can get worse! Ask Kevin. Kevin is a restart loop now.",
+          "react_vi": "Tệ hơn được chứ! Hỏi Kevin mà xem. Kevin giờ là một vòng lặp khởi động lại.",
           "better": "thanks for jumping in! please stop restarting for now: it's the region, not our code.",
-          "better_vi": "cảm ơn bạn đã nhảy vào giúp! tạm dừng khởi động lại nhé: lỗi do vùng máy chủ, không phải do code của mình.",
+          "better_vi": "cảm ơn bạn đã nhảy vào! tạm dừng khởi động lại nhé: lỗi ở vùng đám mây, không phải code của mình.",
           "next": "hana"
         }
       ]
@@ -105,8 +114,8 @@
       "npcLine_vi": "hana: 'em làm được gì ạ? em không rành kỹ thuật nhưng em gõ phím nhanh lắm!!' 🥺 Còn nữa, Suga vừa trả lời 'đã thức'. Đúng một chữ. Sự kiện lịch sử đấy.",
       "choices": [
         {
-          "text": "Hana, you're our scribe: log every update in #incident with the time. Suga, thank you for being awake. That alone is a miracle 🙏",
-          "text_vi": "Hana, em làm thư ký nhé: ghi lại mọi cập nhật trong #incident kèm thời gian. Anh Suga, cảm ơn anh đã thức. Riêng chuyện đó đã là phép màu rồi 🙏",
+          "text": "Hana, you're our scribe: log every update in #incident with the time. Suga, thanks for being awake. a miracle 🙏",
+          "text_vi": "Hana, em làm thư ký nhé: ghi mọi cập nhật trong #incident kèm thời gian. anh Suga, cảm ơn anh đã thức. đúng là phép màu 🙏",
           "score": 25,
           "rep": {
             "team": 1
@@ -115,15 +124,15 @@
           "next": "end"
         },
         {
-          "text": "Hana, could you watch the client channels and forward anything from Mara or Priya to me straight away? That's a big help.",
-          "text_vi": "Hana, em theo dõi các kênh khách hàng và chuyển ngay cho mình mọi tin từ chị Mara hoặc chị Priya được không? Giúp mình nhiều lắm đó.",
+          "text": "Hana, could you watch the client channels and forward anything from Mara or Priya to me straight away? big help",
+          "text_vi": "Hana, em theo dõi các kênh khách hàng và chuyển ngay cho chị mọi tin từ chị Mara hay chị Priya nhé? giúp được nhiều lắm",
           "score": 22,
           "explain_vi": "Một vai trò cụ thể và hữu ích cho người không làm kỹ thuật.",
           "next": "end"
         },
         {
-          "text": "Hana, maybe just stay out of the way today? This is a technical incident, and it's probably better if only engineers are involved this time.",
-          "text_vi": "Hana, hôm nay em cứ đứng ngoài thì hơn nhé? Đây là sự cố kỹ thuật, lần này chắc chỉ nên để kỹ sư xử lý.",
+          "text": "Hana, maybe just stay out of the way today? it's a technical incident, so it's better if only engineers are involved",
+          "text_vi": "Hana, hay hôm nay em đứng ngoài đi? đây là sự cố kỹ thuật, nên chỉ kỹ sư tham gia thì tốt hơn",
           "score": 8,
           "explain_vi": "Sự cố lớn luôn cần người ghi chép và người theo dõi khách hàng. Bạn vừa từ chối một người sẵn sàng giúp.",
           "react": "Ouch. Hana just put her hand down. She types 120 words a minute, you know!",

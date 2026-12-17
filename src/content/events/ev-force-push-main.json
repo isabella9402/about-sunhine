@@ -21,32 +21,32 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "🚨 who force-pushed to main? 3 days of commits are GONE. git log starts at 'initial commit'. i'm not angry. i'm just typing in lowercase",
-      "npcLine_vi": "🚨 ai ép đè (force-push) lên main? 3 ngày commit BIẾN MẤT. git log bắt đầu từ 'initial commit'. mình không giận. mình chỉ đang gõ chữ thường thôi",
+      "npcLine": "🚨 main just lost 3 days of commits. git log starts at 'initial commit'. our nightly mirror job force-pushed last month's copy over it at 2 a.m. i'm not angry. i'm just typing in lowercase",
+      "npcLine_vi": "🚨 nhánh main vừa mất 3 ngày commit. git log bắt đầu từ 'initial commit'. job sao lưu (mirror) chạy hằng đêm đã ép đè (force-push) bản của tháng trước lên nó lúc 2 giờ sáng. mình không giận. mình chỉ đang gõ chữ thường thôi",
       "guide_vi": "Force push = đẩy code đè lên lịch sử trên server. Lên nhánh main thì rất nguy hiểm.",
       "choices": [
         {
-          "text": "not me, but i can help 🙋 does anyone have the latest main locally? we can push it back",
-          "text_vi": "không phải mình, nhưng mình giúp được 🙋 có ai còn bản main mới nhất trên máy không? mình đẩy ngược lên lại được",
+          "text": "ouch 😬 does anyone have the latest main locally? and can we pause the mirror job before it runs again?",
+          "text_vi": "toang 😬 có ai còn bản main mới nhất trên máy không? và mình tạm dừng job mirror trước khi nó chạy lại được không?",
           "score": 25,
           "explain_vi": "Không đổ lỗi, tập trung khôi phục: hỏi ai còn bản mới nhất.",
           "next": "local"
         },
         {
-          "text": "oh no... it was me 😬 i'm so sorry. what should i do first? i think i ran the wrong command",
-          "text_vi": "ôi không... là mình 😬 xin lỗi nhiều lắm. mình nên làm gì trước? chắc mình chạy nhầm lệnh",
+          "text": "I pulled main yesterday afternoon, so my laptop has most of it. want me to push it to a backup branch first?",
+          "text_vi": "chiều qua mình pull main, nên laptop mình còn gần hết. mình đẩy nó lên một nhánh dự phòng trước nhé?",
           "score": 22,
           "explain_vi": "Nếu đúng là bạn: nhận lỗi ngay và hỏi cách sửa. Rất chuyên nghiệp.",
           "next": "local"
         },
         {
-          "text": "who did it?? name and shame 👀 I'm making popcorn, this is better than Netflix",
-          "text_vi": "ai làm vậy?? nêu tên bêu xấu luôn 👀 mình đi làm bắp rang đây, vụ này hay hơn Netflix",
+          "text": "who wrote that job?? name and shame 👀 I'm making popcorn, this is better than Netflix",
+          "text_vi": "ai viết cái job đó vậy?? bêu tên đi 👀 mình đang làm bỏng ngô, hay hơn cả Netflix",
           "score": 4,
           "explain_vi": "Hóng drama và đòi \"bêu tên\" người có lỗi giữa lúc sự cố. Văn hóa không đổ lỗi (blameless) mới giúp sửa nhanh: lấy lại code trước, rút kinh nghiệm sau.",
           "react": "put the popcorn down. we need the commits back first.",
           "react_vi": "bỏ bắp rang xuống. lấy lại commit trước đã.",
-          "better": "does anyone still have the latest main locally? we can push it back",
+          "better": "does anyone have the latest main locally? and can we pause the mirror job?",
           "better_vi": "có ai còn bản main mới nhất trên máy không? mình đẩy ngược lên lại được",
           "retry": true
         }
@@ -54,13 +54,13 @@
     },
     {
       "id": "local",
-      "npcLine": "good news: my laptop has yesterday's main. and the reflog on the server has the rest. we can restore everything 😮‍💨 this is why i never update my laptop. ...joking. mostly",
-      "npcLine_vi": "tin tốt: laptop mình còn main của hôm qua. và nhật ký tham chiếu (reflog) trên server có phần còn lại. mình khôi phục được hết 😮‍💨 đây là lý do mình không bao giờ cập nhật laptop. ...đùa thôi. phần lớn là đùa",
+      "npcLine": "good news: Jungkook's laptop has yesterday's main, and the reflog on the server has the rest. we can restore everything 😮‍💨 mirror job paused. this is why i never update my laptop. ...joking. mostly",
+      "npcLine_vi": "tin tốt: laptop của Jungkook còn main của hôm qua, và nhật ký tham chiếu (reflog) trên server có phần còn lại. mình khôi phục được hết 😮‍💨 job mirror đã tạm dừng. đây là lý do mình không bao giờ cập nhật laptop. ...đùa thôi. phần lớn là đùa",
       "guide_vi": "Reflog = nhật ký của Git, giữ lại các commit kể cả khi bị ép đè (force push). Sau khi khôi phục, đề xuất cách để không xảy ra lần nữa.",
       "choices": [
         {
-          "text": "great! after we restore it, can we turn on branch protection so nobody can force-push to main?",
-          "text_vi": "tuyệt! khôi phục xong rồi, mình bật bảo vệ nhánh (branch protection) để không ai ép đẩy (force-push) lên main được nữa nhé?",
+          "text": "great! after the restore, can we make the mirror one-way, and get an alert if anything force-pushes main?",
+          "text_vi": "tuyệt! khôi phục xong, mình cho job mirror chạy một chiều, và có cảnh báo khi có gì ép đè lên main được không?",
           "score": 25,
           "explain_vi": "Sửa xong thì phòng ngừa: bật bảo vệ nhánh.",
           "next": "end"
@@ -70,18 +70,27 @@
           "text_vi": "ngon, xong vụ 👍 đi ăn trưa thôi, sau buổi sáng nay ai cũng xứng đáng được nghỉ",
           "score": 12,
           "explain_vi": "Mới sửa triệu chứng, chưa ngăn lần sau.",
-          "react": "lunch, sure. then main gets force-pushed again at 2 a.m. let's lock it first",
-          "react_vi": "đi ăn trưa thì được. rồi 2 giờ sáng main lại bị ép đè (force-push). khóa nó lại trước đã",
-          "better": "after we restore it, can we turn on branch protection so nobody can force-push to main?",
+          "react": "lunch, sure. then the mirror runs again at 2 a.m. let's fix it first",
+          "react_vi": "ăn trưa thì được. rồi 2 giờ sáng job mirror lại chạy. sửa nó trước đã",
+          "better": "after the restore, can we make the mirror one-way, and get an alert if anything force-pushes main?",
           "better_vi": "khôi phục xong rồi, mình bật bảo vệ nhánh (branch protection) để không ai ép đẩy (force-push) lên main được nữa nhé?",
+          "next": "end"
+        },
+        {
+          "text": "great! after restore, can we make the mirror job read-only, so it never push to main again?",
+          "text_vi": "tuyệt! khôi phục xong, mình cho job mirror chỉ đọc, để nó không bao giờ đẩy lên main nữa được không?",
+          "score": 12,
+          "explain_vi": "Cách phòng ngừa đúng, nhưng có hai lỗi: 'after restore' thiếu mạo từ ('after the restore'), và 'it never push' thiếu -es: 'it never pushes'.",
+          "better": "great! after the restore, can we make the mirror job read-only, so it never pushes to main again?",
+          "better_vi": "tuyệt! khôi phục xong, mình cho job mirror chỉ đọc, để nó không bao giờ đẩy lên main nữa được không?",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "restored ✅ branch protection on ✅ and we found who did it. it was me. from my old laptop. at 2 a.m. it's always the DevOps guy 🙃",
-      "npcLine_vi": "khôi phục xong ✅ bảo vệ nhánh đã bật ✅ và đã tìm ra thủ phạm. là mình. từ laptop cũ. lúc 2 giờ sáng. lúc nào cũng là anh DevOps 🙃",
+      "npcLine": "restored ✅ mirror is one-way ✅ alert on force-pushes ✅ and we found who wrote that job. it was me. two years ago. at 2 a.m. it's always the DevOps guy 🙃",
+      "npcLine_vi": "khôi phục xong ✅ job mirror chạy một chiều ✅ có cảnh báo khi bị ép đè ✅ và đã tìm ra ai viết cái job đó. là mình. hai năm trước. lúc 2 giờ sáng. lúc nào cũng là anh DevOps 🙃",
       "end": true
     }
   ]

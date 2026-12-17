@@ -27,8 +27,8 @@
       "guide_vi": "Cost spike = chi phí tăng vọt. Trả lời CEO: xác nhận, hẹn giờ, nói sẽ làm gì. Đừng đoán khi chưa có số liệu.",
       "choices": [
         {
-          "text": "Hi Copter,\nThanks for flagging this. I'm checking the cost breakdown now and will send P'Bank a short summary before 3 p.m.: the cause, what we stopped, and how we prevent it.\nBest regards",
-          "text_vi": "Chào anh Copter,\nCảm ơn anh đã báo. Em đang xem bảng chi tiết chi phí và sẽ gửi anh Bank bản tóm tắt ngắn trước 3 giờ chiều: nguyên nhân, những gì đã tắt, và cách phòng tránh.\nTrân trọng",
+          "text": "Hi Copter,\nThanks for flagging this. I'm checking the cost breakdown and will send P'Bank a short summary before 3 p.m.: cause, fix, prevention.\nBest regards",
+          "text_vi": "Chào Copter,\nCảm ơn bạn đã báo. Mình đang xem chi tiết chi phí và sẽ gửi P'Bank bản tóm tắt ngắn trước 3 giờ chiều: nguyên nhân, cách xử lý, cách phòng ngừa.\nThân",
           "score": 25,
           "explain_vi": "Nhận việc, hẹn giờ cụ thể, nói rõ báo cáo sẽ có gì. Không đoán bừa.",
           "next": "found"
@@ -43,6 +43,15 @@
           "better": "Hi Copter,\nI'm looking at the cost breakdown now and will send P'Bank a summary before 3 p.m.\nBest regards",
           "better_vi": "Chào anh Copter,\nEm đang xem bảng chi tiết chi phí và sẽ gửi anh Bank bản tóm tắt trước 3 giờ chiều.\nTrân trọng",
           "retry": true
+        },
+        {
+          "text": "Hi Copter,\nThanks for flag this. I'm checking the cost breakdown now and will send P'Bank a short summary before 3 p.m.\nBest regards",
+          "text_vi": "Chào Copter,\nCảm ơn bạn đã báo. Mình đang xem chi tiết chi phí và sẽ gửi P'Bank bản tóm tắt ngắn trước 3 giờ chiều.\nThân",
+          "score": 12,
+          "explain_vi": "Phản hồi đúng, nhưng 'Thanks for flag' sai: sau giới từ for, động từ thêm -ing: 'Thanks for flagging this'.",
+          "better": "Hi Copter,\nThanks for flagging this. I'm checking the cost breakdown now and will send P'Bank a short summary before 3 p.m.\nBest regards",
+          "better_vi": "Chào Copter,\nCảm ơn bạn đã báo. Mình đang xem chi tiết chi phí và sẽ gửi P'Bank bản tóm tắt ngắn trước 3 giờ chiều.\nThân",
+          "next": "found"
         }
       ]
     },
@@ -68,6 +77,15 @@
           "react_vi": "'Vài thứ khác' và 'tôi không chắc'. P'Bank chỉ đọc số. Tôi đếm được không con số nào.",
           "better": "Twelve load-test servers were left running idle for three weeks. I've shut them down; next month should be about 45 million.",
           "better_vi": "Mười hai server kiểm thử tải (load test) bị bỏ chạy không suốt ba tuần. Em đã tắt hết; tháng sau chắc khoảng 45 triệu.",
+          "next": "end"
+        },
+        {
+          "text": "Found it: not the AI feature. Twelve load-test servers was running idle for three weeks. They're shut down now; next month should be about 45 million.",
+          "text_vi": "Tìm ra rồi: không phải tính năng AI. Mười hai máy chủ kiểm thử tải chạy không suốt ba tuần. Giờ đã tắt; tháng sau khoảng 45 triệu.",
+          "score": 12,
+          "explain_vi": "Báo cáo rõ, nhưng sai hòa hợp: 'servers was'. Chủ ngữ số nhiều đi với were: 'Twelve load-test servers were running idle'.",
+          "better": "Found it: not the AI feature. Twelve load-test servers were running idle for three weeks. They're shut down now; next month should be about 45 million.",
+          "better_vi": "Tìm ra rồi: không phải tính năng AI. Mười hai máy chủ kiểm thử tải chạy không suốt ba tuần. Giờ đã tắt; tháng sau khoảng 45 triệu.",
           "next": "end"
         }
       ]

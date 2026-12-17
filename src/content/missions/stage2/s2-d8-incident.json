@@ -6,7 +6,7 @@
   "type": "conversation",
   "title": "The rollback that didn't fix anything",
   "title_vi": "Quay về bản cũ (rollback) rồi mà vẫn lỗi",
-  "npc": "suga",
+  "npc": "daniel",
   "location": "it_helpdesk",
   "vocab": [
     "incident",
@@ -20,27 +20,38 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Okay. Incident. Login outage, all users, since 09:02. I'm awake. Don't get used to it. ...What did you see on staging?",
-      "npcLine_vi": "Được rồi. Sự cố. Đăng nhập bị sập, mọi người dùng, từ 09:02. Anh tỉnh rồi. Đừng quen với chuyện đó. ...Em thấy gì trên staging?",
+      "npcLine": "Okay. Incident. Login outage, all users, since 09:02. I'm on call this week, so I'm leading this one. My coffee is cold. My focus is hot. ...What did you see on staging?",
+      "npcLine_vi": "Được rồi. Sự cố. Đăng nhập bị sập, mọi người dùng, từ 09:02. Tuần này mình trực (on-call), nên mình chỉ huy vụ này. Cà phê thì nguội. Đầu óc thì nóng. ...Bạn thấy gì trên staging?",
       "guide_vi": "Incident = sự cố. Outage = ngừng hoạt động. Báo cáo cho người chỉ huy sự cố: điều bạn thấy, ở đâu, chính xác thông báo lỗi là gì. Chỉ nói sự thật, chưa đoán.",
       "choices": [
         {
-          "text": "Staging works fine. In prod, the app shows \"Something went wrong\" and the server returns a 500 error. I sent you the screenshots.",
-          "text_vi": "Staging chạy ổn. Trên prod, app hiện \"Something went wrong\" (Đã xảy ra lỗi) và server trả về lỗi 500. Em đã gửi anh ảnh chụp màn hình.",
+          "text": "Staging works. In prod, the app shows \"Something went wrong\" and the server returns a 500. Screenshots sent.",
+          "text_vi": "Staging chạy ổn. Trên prod, app hiện \"Something went wrong\" và server trả về lỗi 500. Mình gửi ảnh chụp màn hình rồi.",
           "score": 25,
           "rep": {
             "team": 2
           },
-          "explain_vi": "So sánh hai môi trường, có mã lỗi, có bằng chứng. Thông tin cực kỳ hữu ích cho Suga.",
+          "explain_vi": "So sánh hai môi trường, có mã lỗi, có bằng chứng. Thông tin cực kỳ hữu ích cho Daniel, người chỉ huy sự cố.",
           "next": "rollback"
         },
         {
-          "text": "Everything is broken. I think it's very bad. Many users are writing in the channel, and everybody is worried. Please fix it fast, Suga!",
-          "text_vi": "Hỏng hết rồi. Em nghĩ tệ lắm. Nhiều người dùng đang nhắn trong kênh, ai cũng lo. Anh sửa nhanh giúp với, anh Suga!",
+          "text": "Prod is down 😱",
+          "text_vi": "Prod sập rồi 😱",
+          "score": 12,
+          "explain_vi": "Đúng nhưng Daniel đã biết điều đó. Người chỉ huy sự cố cần thêm dữ kiện: staging thế nào, lỗi gì, có ảnh chụp không.",
+          "react": "Yes. That's why I'm here. What exactly did you see?",
+          "react_vi": "Đúng. Vì vậy mình mới ở đây. Chính xác bạn thấy gì?",
+          "better": "Staging works fine. In prod, the app shows \"Something went wrong\" and the server returns a 500 error.",
+          "better_vi": "Staging chạy ổn. Trên prod, app hiện \"Something went wrong\" và server trả về lỗi 500.",
+          "next": "rollback"
+        },
+        {
+          "text": "Everything is broken. I think it's very bad. Many users are writing in the channel, and everybody is worried. Please fix it fast, Daniel!",
+          "text_vi": "Hỏng hết rồi. Mình nghĩ tệ lắm. Nhiều người dùng đang nhắn trong kênh, ai cũng lo. Bạn sửa nhanh giúp với, Daniel!",
           "score": 8,
-          "explain_vi": "Cảm xúc thì đúng, nhưng Suga cần dữ kiện: môi trường nào, lỗi gì.",
+          "explain_vi": "Cảm xúc thì đúng, nhưng Daniel cần dữ kiện: môi trường nào, lỗi gì.",
           "react": "\"Everything is broken\" is how my mornings feel. What did you actually see?",
-          "react_vi": "\"Mọi thứ hỏng hết\" là cảm giác mỗi sáng của anh. Em thực sự thấy gì?",
+          "react_vi": "\"Mọi thứ hỏng hết\" là cảm giác mỗi sáng của mình. Bạn thực sự thấy gì?",
           "better": "Staging works fine. In prod, the server returns a 500 error. I sent you the screenshots.",
           "better_vi": "Staging chạy ổn. Trên prod, server trả về lỗi 500. Em đã gửi anh ảnh chụp màn hình.",
           "retry": true
@@ -55,12 +66,23 @@
       "choices": [
         {
           "text": "I agree. Users can't log in, so let's roll back first and look for the root cause after that.",
-          "text_vi": "Em đồng ý. Người dùng không đăng nhập được, nên mình hoàn tác (roll back) trước rồi tìm nguyên nhân gốc (root cause) sau.",
+          "text_vi": "Mình đồng ý. Người dùng không đăng nhập được, nên mình hoàn tác (roll back) trước rồi tìm nguyên nhân gốc (root cause) sau.",
           "score": 25,
           "rep": {
             "team": 2
           },
           "explain_vi": "Đúng thứ tự ưu tiên: khôi phục trước, điều tra sau. Tư duy xử lý sự cố chuẩn.",
+          "next": "twist"
+        },
+        {
+          "text": "Agree, roll back. Then we find root cause.",
+          "text_vi": "Đồng ý, roll back. Rồi mình tìm nguyên nhân gốc.",
+          "score": 14,
+          "explain_vi": "Đúng thứ tự ưu tiên, nhưng thiếu mạo từ: \"find root cause\" → \"find the root cause\". Nói thêm lý do (người dùng đang bị khóa ngoài) sẽ thuyết phục hơn.",
+          "react": "The root cause, yes. Rolling back.",
+          "react_vi": "\"The root cause\", đúng rồi. Đang roll back.",
+          "better": "I agree. Users can't log in, so let's roll back first and look for the root cause after that.",
+          "better_vi": "Mình đồng ý. Người dùng không đăng nhập được, nên mình roll back trước rồi tìm nguyên nhân gốc sau.",
           "next": "twist"
         },
         {
@@ -78,19 +100,30 @@
     },
     {
       "id": "twist",
-      "npcLine": "Rollback done. v2.3.9 is live. ...Login still fails. 500 error. Same as before. Suga stares at the screen. \"Huh.\"",
-      "npcLine_vi": "Quay về bản cũ (rollback) xong. v2.3.9 đã chạy. ...Đăng nhập vẫn lỗi. Lỗi 500. Y như cũ. Suga nhìn chằm chằm vào màn hình. \"Hử.\"",
+      "npcLine": "Rollback done. v2.3.9 is live. ...Login still fails. 500 error. Same as before. Daniel stares at the screen. \"Huh.\"",
+      "npcLine_vi": "Quay về bản cũ (rollback) xong. v2.3.9 đã chạy. ...Đăng nhập vẫn lỗi. Lỗi 500. Y như cũ. Daniel nhìn chằm chằm vào màn hình. \"Hử.\"",
       "guide_vi": "Bất ngờ: quay về bản cũ (rollback) không giúp gì, vậy lỗi có thể không nằm ở code mới! Đừng đoán bừa. Hãy đề xuất xem log (nhật ký hệ thống) để tìm manh mối.",
       "choices": [
         {
           "text": "So maybe the release isn't the problem. Can we check the server logs for the first error at 09:02?",
-          "text_vi": "Vậy có khi bản release không phải là vấn đề. Mình xem log của server để tìm lỗi đầu tiên lúc 09:02 được không ạ?",
+          "text_vi": "Vậy có khi bản release không phải là vấn đề. Mình xem log của server để tìm lỗi đầu tiên lúc 09:02 được không?",
           "score": 25,
           "rep": {
             "team": 2
           },
           "explain_vi": "Thay đổi giả thuyết theo dữ kiện mới, và đề xuất bước điều tra cụ thể. Rất chín chắn!",
           "next": "logs"
+        },
+        {
+          "text": "Maybe the rollback needs more time? Let's wait 10 minutes and see.",
+          "text_vi": "Có khi rollback cần thêm thời gian? Mình chờ 10 phút xem sao.",
+          "score": 8,
+          "explain_vi": "Chờ mà không có lý do là phí 10 phút khi mọi người dùng đang bị khóa. Hãy tìm lỗi đầu tiên trong log.",
+          "react": "It's been live for two minutes. It needs logs, not patience.",
+          "react_vi": "Nó chạy được hai phút rồi. Cái cần là log, không phải kiên nhẫn.",
+          "better": "So maybe the release isn't the problem. Can we check the server logs for the first error at 09:02?",
+          "better_vi": "Vậy có khi bản release không phải là vấn đề. Mình xem log server tìm lỗi đầu tiên lúc 09:02 nhé?",
+          "next": "restart"
         },
         {
           "text": "Let's roll back again. To v2.3.8, and if that fails, v2.3.7. Then maybe v2.3.6. Sooner or later, one of them must work.",
@@ -107,13 +140,13 @@
     },
     {
       "id": "restart",
-      "npcLine": "Suga: \"I can roll back to 2019 if you want. Kevin's version. But I think we should read the logs first.\" He opens the logs anyway.",
-      "npcLine_vi": "Suga: \"Anh có thể rollback về năm 2019 nếu em muốn. Phiên bản của Kevin. Nhưng anh nghĩ nên đọc log trước.\" Anh ấy mở log luôn.",
+      "npcLine": "Daniel: \"I can roll back to 2019 if you want. Kevin's version. But I think we should read the logs first.\" He opens the logs anyway.",
+      "npcLine_vi": "Daniel: \"Mình có thể rollback về năm 2019 nếu bạn muốn. Phiên bản của Kevin. Nhưng mình nghĩ nên đọc log trước.\" Anh ấy mở log luôn.",
       "guide_vi": "Được gợi ý hướng đúng thì đồng ý nhanh.",
       "choices": [
         {
           "text": "You're right. Logs first. Let's look for the first error at 09:02.",
-          "text_vi": "Anh nói đúng. Xem log trước. Mình tìm lỗi đầu tiên lúc 09:02 nhé.",
+          "text_vi": "Bạn nói đúng. Xem log trước. Mình tìm lỗi đầu tiên lúc 09:02 nhé.",
           "score": 22,
           "rep": {
             "team": 1
@@ -123,11 +156,11 @@
         },
         {
           "text": "Okay, but I still think it's the release. The errors started at 09:02, two minutes after we deployed. That cannot be a coincidence.",
-          "text_vi": "Dạ ok, nhưng em vẫn nghĩ là do bản release. Lỗi bắt đầu lúc 09:02, hai phút sau khi deploy. Không thể trùng hợp được.",
+          "text_vi": "Ok, nhưng mình vẫn nghĩ là do bản release. Lỗi bắt đầu lúc 09:02, hai phút sau khi deploy. Không thể trùng hợp được.",
           "score": 8,
           "explain_vi": "Giữ ý kiến khi dữ kiện nói ngược lại là cái bẫy phổ biến trong sự cố.",
-          "react": "Coincidences happen. Like me being awake. Logs first.",
-          "react_vi": "Trùng hợp vẫn xảy ra mà. Như việc anh đang thức đây. Đọc log trước.",
+          "react": "Coincidences happen. Like my coffee getting cold in every incident. Logs first.",
+          "react_vi": "Trùng hợp vẫn xảy ra mà. Như cà phê của mình sự cố nào cũng nguội. Đọc log trước.",
           "better": "You're right. Logs first. Let's look for the first error at 09:02.",
           "better_vi": "Anh nói đúng. Xem log trước. Mình tìm lỗi đầu tiên lúc 09:02 nhé.",
           "next": "logs"
@@ -136,13 +169,13 @@
     },
     {
       "id": "logs",
-      "npcLine": "Log at 09:02: \"certificate has expired\". Suga: \"The security certificate for the login server. It expired at 9 a.m. today. Same time as the release.\" Daniel, from his desk: \"It's not DNS! For once!\"",
-      "npcLine_vi": "Log lúc 09:02: \"certificate has expired\". Suga: \"Chứng chỉ bảo mật của server đăng nhập. Nó hết hạn lúc 9 giờ sáng nay. Đúng lúc release.\" Daniel nói vọng từ bàn: \"Không phải DNS! Lần này thôi!\"",
+      "npcLine": "Log at 09:02: \"certificate has expired\". Daniel: \"The security certificate for the login server. It expired at 9 a.m. today. Same time as the release.\" He leans back. \"It's not DNS! For once!\"",
+      "npcLine_vi": "Log lúc 09:02: \"certificate has expired\". Daniel: \"Chứng chỉ bảo mật của server đăng nhập. Nó hết hạn lúc 9 giờ sáng nay. Đúng lúc release.\" Anh ấy ngả người ra ghế. \"Không phải DNS! Lần này thôi!\"",
       "guide_vi": "Root cause = nguyên nhân gốc rễ. Coincidence = sự trùng hợp ngẫu nhiên: release và chứng chỉ hết hạn cùng lúc, nên ai cũng đổ lỗi cho release. Tóm tắt nguyên nhân gốc trong một câu.",
       "choices": [
         {
           "text": "So the root cause is the expired certificate, not the release. It was a coincidence. Can we renew it now?",
-          "text_vi": "Vậy nguyên nhân gốc (root cause) là chứng chỉ hết hạn, không phải bản release. Chỉ là trùng hợp thôi. Mình gia hạn ngay được không ạ?",
+          "text_vi": "Vậy nguyên nhân gốc (root cause) là chứng chỉ hết hạn, không phải bản release. Chỉ là trùng hợp thôi. Mình gia hạn ngay được không?",
           "score": 25,
           "rep": {
             "team": 2
@@ -156,17 +189,28 @@
           "score": 8,
           "explain_vi": "Đổ lỗi không giúp khôi phục dịch vụ. Hãy tập trung vào cách sửa.",
           "react": "Blame doesn't renew certificates. I tried once. Let's renew it.",
-          "react_vi": "Đổ lỗi không gia hạn được chứng chỉ. Anh thử rồi. Gia hạn nó đi.",
+          "react_vi": "Đổ lỗi không gia hạn được chứng chỉ. Mình thử rồi. Gia hạn nó đi.",
           "better": "So the root cause is the expired certificate, not the release. Can we renew it now?",
           "better_vi": "Vậy nguyên nhân gốc (root cause) là chứng chỉ hết hạn, không phải bản release. Mình gia hạn ngay được không ạ?",
+          "next": "prevent"
+        },
+        {
+          "text": "Certificate expired, so we renew it 👍",
+          "text_vi": "Chứng chỉ hết hạn, vậy mình gia hạn 👍",
+          "score": 14,
+          "explain_vi": "Đúng hành động, nhưng chưa nói rõ điều quan trọng: bản release KHÔNG phải nguyên nhân, chỉ là trùng hợp. Điều đó ảnh hưởng tới việc có đưa bản release lên lại hay không.",
+          "react": "Yes. And the release? Guilty or not?",
+          "react_vi": "Đúng. Còn bản release? Có tội hay không?",
+          "better": "So the root cause is the expired certificate, not the release. It was a coincidence. Can we renew it now?",
+          "better_vi": "Vậy nguyên nhân gốc là chứng chỉ hết hạn, không phải bản release. Chỉ là trùng hợp. Mình gia hạn ngay nhé?",
           "next": "prevent"
         }
       ]
     },
     {
       "id": "prevent",
-      "npcLine": "Renewed. Login works. 09:41. 🎉 Suga: \"39 minutes. Not bad. Now, how do we stop this from happening next year?\"",
-      "npcLine_vi": "Đã gia hạn. Đăng nhập chạy lại. 09:41. 🎉 Suga: \"39 phút. Không tệ. Giờ làm sao để năm sau chuyện này không lặp lại?\"",
+      "npcLine": "Renewed. Login works. 09:41. 🎉 Daniel: \"39 minutes. Not bad. Now, how do we stop this from happening next year?\"",
+      "npcLine_vi": "Đã gia hạn. Đăng nhập chạy lại. 09:41. 🎉 Daniel: \"39 phút. Không tệ. Giờ làm sao để năm sau chuyện này không lặp lại?\"",
       "guide_vi": "Sau sự cố: nghĩ tới cách phòng tránh. Giải pháp tốt là tự động hóa hoặc cảnh báo sớm, không phải \"cố nhớ\".",
       "choices": [
         {
@@ -186,17 +230,28 @@
           "score": 10,
           "explain_vi": "Không ai nhớ một ngày cách đây 365 ngày. Hãy tự động hóa.",
           "react": "Notebooks get lost. Calendars get ignored. Alerts wake people up. Ask me how I know.",
-          "react_vi": "Sổ thì bị mất. Lịch thì bị lờ đi. Cảnh báo thì đánh thức người ta dậy. Hỏi anh sao biết đi.",
+          "react_vi": "Sổ thì bị mất. Lịch thì bị lờ đi. Cảnh báo thì đánh thức người ta dậy. Hỏi mình sao biết đi.",
           "better": "Let's add an alert 30 days before a certificate expires.",
           "better_vi": "Mình thêm cảnh báo 30 ngày trước khi chứng chỉ hết hạn.",
+          "next": "end"
+        },
+        {
+          "text": "We can add a alert before the certificate expire next time.",
+          "text_vi": "Lần sau mình có thể thêm cảnh báo trước khi chứng chỉ hết hạn.",
+          "score": 14,
+          "explain_vi": "Ý đúng, nhưng hai lỗi: \"a alert\" → \"an alert\" (trước nguyên âm), \"the certificate expire\" → \"expires\". Nói rõ bao lâu trước (30 ngày) và việc đưa bản release lên lại.",
+          "react": "An alert, yes. How many days before? And the release?",
+          "react_vi": "\"An alert\", đúng. Trước bao nhiêu ngày? Còn bản release?",
+          "better": "Let's add an alert 30 days before a certificate expires, and roll the release forward again after we test it.",
+          "better_vi": "Mình thêm cảnh báo 30 ngày trước khi chứng chỉ hết hạn, rồi test xong thì đưa bản release lên lại.",
           "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Suga sets the alert. Then he sets one more alarm: \"Nap. 10:00.\" ...\"Good work, Fresher. You read logs, not feelings. Wake me up at 10:30. Or never.\"",
-      "npcLine_vi": "Suga cài cảnh báo. Rồi anh ấy cài thêm một báo thức: \"Ngủ trưa. 10:00.\" ...\"Làm tốt lắm, Fresher. Em đọc log, không đọc cảm xúc. Gọi anh dậy lúc 10:30. Hoặc đừng bao giờ.\"",
+      "npcLine": "Daniel sets the alert and opens the postmortem doc. \"Good work, Fresher. You read logs, not feelings.\" He adds your name to the timeline. \"Now, coffee. A hot one, this time.\"",
+      "npcLine_vi": "Daniel cài cảnh báo rồi mở tài liệu postmortem. \"Làm tốt lắm, Fresher. Bạn đọc log, không đọc cảm xúc.\" Anh ấy thêm tên bạn vào dòng thời gian sự cố. \"Giờ thì cà phê. Lần này là cà phê nóng.\"",
       "guide_vi": "Xử lý sự cố: báo dữ kiện → khôi phục trước (rollback) → nếu không được thì đổi giả thuyết, đọc log → tìm nguyên nhân gốc (root cause) → phòng tránh bằng tự động hóa.",
       "end": true
     }

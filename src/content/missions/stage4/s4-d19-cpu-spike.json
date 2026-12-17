@@ -5,8 +5,8 @@
   "kind": "main",
   "type": "conversation",
   "channel": "slack",
-  "title": "The 11:02 CPU spike",
-  "title_vi": "CPU tăng vọt lúc 11:02",
+  "title": "Memory leak after the release",
+  "title_vi": "Rò rỉ bộ nhớ sau bản phát hành",
   "npc": "daniel",
   "location": "open_space",
   "requires": [
@@ -21,157 +21,166 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Hey. Quick production question. Database CPU just jumped to 90%. It started at 11:02. Did you run something at 11:02? Asking for a friend. The friend is me.",
-      "npcLine_vi": "Chào. Hỏi nhanh về môi trường thật (production). CPU của database vừa nhảy lên 90%. Bắt đầu lúc 11:02. Bạn có chạy gì lúc 11:02 không? Hỏi giùm một người bạn. Người bạn đó là mình.",
-      "guide_vi": "Bình tĩnh, kiểm tra trước khi trả lời, và cùng tìm nguyên nhân. 💬 \"asking for a friend\" = câu đùa khi hỏi chuyện của chính mình.",
+      "npcLine": "Hey. Quick production question. Memory on the report workers has been climbing since yesterday's 5 p.m. release. Normal baseline: 35%. Now: 88%, still going up. At 100% they crash and restart. Was anything in your release?",
+      "npcLine_vi": "Này. Hỏi nhanh về production. Bộ nhớ của các worker chạy báo cáo cứ tăng dần từ bản phát hành lúc 5 giờ chiều hôm qua. Mức nền bình thường (baseline): 35%. Giờ: 88%, vẫn đang tăng. Tới 100% là chúng sập và khởi động lại. Trong bản phát hành của bạn có gì không?",
+      "guide_vi": "Bình tĩnh, kiểm tra trước khi trả lời, và cùng tìm nguyên nhân. \"Memory leak\" = rò rỉ bộ nhớ: chương trình giữ bộ nhớ mà không trả lại, nên mức dùng cứ tăng mãi.",
       "choices": [
         {
-          "text": "not me, I think. our index is planned for tonight, off-peak. can you check which query is running? I'll watch the dashboard",
-          "text_vi": "chắc không phải mình. việc tạo chỉ mục (index) của tụi mình được lên lịch tối nay, ngoài giờ cao điểm (off-peak). bạn kiểm tra xem truy vấn nào đang chạy được không? mình sẽ theo dõi dashboard",
+          "text": "yes, mine 😬 it added a cache for company settings. maybe it never expires. checking the diff now",
+          "text_vi": "đúng là của mình 😬 bản đó thêm một bộ nhớ đệm (cache) cho cài đặt của từng công ty. có khi nó không bao giờ hết hạn. mình đang xem diff đây",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Trả lời có căn cứ (kế hoạch tối nay) và cùng điều tra ngay.",
+          "explain_vi": "Nhận trách nhiệm ngay, đưa ra giả thuyết cụ thể và bắt tay kiểm tra.",
           "next": "who"
         },
         {
-          "text": "let me check my terminal history first 👀 ...nothing on prod from me. what does the slow query log say? maybe it's a reporting job",
-          "text_vi": "để mình xem lịch sử terminal trước 👀 ...mình không chạy gì trên prod cả. log truy vấn chậm (slow query log) báo gì? có khi là một job báo cáo",
+          "text": "could be mine. can you send me the memory graph? I'll compare it with the release time and check my diff",
+          "text_vi": "có thể là của mình. anh gửi mình biểu đồ bộ nhớ được không? mình sẽ so với giờ phát hành và xem lại diff của mình",
           "score": 22,
-          "explain_vi": "Kiểm tra bản thân trước khi trả lời. Rất đáng tin.",
+          "explain_vi": "Không chối, xin dữ liệu và so với thời điểm phát hành. Rất đáng tin.",
           "next": "who"
         },
         {
-          "text": "not me 🙅 my hands were busy holding an iced coffee at 11:02. solid alibi. ask Jungkook",
-          "text_vi": "không phải mình 🙅 11:02 tay mình đang bận cầm ly cà phê đá. bằng chứng ngoại phạm vững chắc. hỏi Jungkook ấy",
+          "text": "I don't think so. Yesterday I only deploy one small change for the cache, nothing big",
+          "text_vi": "mình nghĩ là không. hôm qua mình chỉ deploy một thay đổi nhỏ cho cache thôi, không có gì lớn",
+          "score": 10,
+          "explain_vi": "Sai thì: có \"Yesterday\" thì phải dùng quá khứ: \"I only deploy\" → \"I only deployed\". Và \"thay đổi nhỏ cho cache\" chính là nghi phạm số một: kiểm tra trước khi nói không.",
+          "better": "Yesterday I only deployed one small cache change. Let me check it now.",
+          "better_vi": "Hôm qua mình chỉ deploy một thay đổi nhỏ cho cache. Để mình kiểm tra ngay.",
+          "next": "who"
+        },
+        {
+          "text": "not me 🙅 maybe the servers are just tired. it's Thursday, we're all tired",
+          "text_vi": "không phải mình 🙅 chắc server mệt thôi. thứ Năm rồi, ai chẳng mệt",
           "score": 2,
-          "explain_vi": "Có \"bằng chứng ngoại phạm\" ly cà phê thì đây vẫn là tính năng của bạn. Kể cả khi không phải bạn chạy, hãy cùng tìm nguyên nhân.",
-          "react": "nice alibi. still your feature. help me find the query? 🙂",
-          "react_vi": "chứng cứ ngoại phạm hay đấy. nhưng vẫn là tính năng của bạn. giúp mình tìm câu truy vấn (query) đi? 🙂",
-          "better": "not me, I think. our index is planned for tonight. can you check which query is running?",
-          "better_vi": "chắc không phải mình. việc tạo index của tụi mình được lên lịch tối nay. bạn kiểm tra xem truy vấn nào đang chạy được không?",
+          "explain_vi": "Server không \"mệt\". Bộ nhớ tăng đúng từ giờ phát hành là manh mối rõ nhất: hãy cùng kiểm tra.",
+          "react": "servers don't get tired. they get leaks. 📈",
+          "react_vi": "server không biết mệt. server chỉ bị rò rỉ thôi. 📈",
+          "better": "could be mine. let me check what my release changed.",
+          "better_vi": "có thể là của mình. để mình xem bản phát hành của mình đã đổi gì.",
           "retry": true
         }
       ]
     },
     {
       "id": "who",
-      "npcLine": "found it. CREATE INDEX on reports. session user: jungkook. 🙃 he says \"staging was so fast, I got excited\". it's 60% done. reports page is slower, not broken. your feature, your call: stop it, or let it finish?",
-      "npcLine_vi": "tìm ra rồi. CREATE INDEX trên bảng reports. người chạy: jungkook. 🙃 cậu ấy nói \"trên staging nhanh quá, em hào hứng quá\". đã xong 60%. trang báo cáo chậm hơn, nhưng không hỏng. tính năng của bạn, bạn quyết: dừng lại, hay để nó chạy xong?",
-      "guide_vi": "Pha bất ngờ: đồng nghiệp đã chạy trước. Ra quyết định dựa trên ảnh hưởng: đã xong 60%, trang vẫn chạy. Đặt ngưỡng an toàn để dừng nếu tệ hơn.",
+      "npcLine": "found it. the new settings cache keeps every company's settings forever. it never clears anything. 🙃 memory grows a little with every report. at this rate we hit 100% in about two hours. your feature, your call",
+      "npcLine_vi": "tìm ra rồi. cache cài đặt mới giữ cài đặt của mọi công ty mãi mãi. nó không bao giờ xóa gì cả. 🙃 mỗi báo cáo bộ nhớ lại tăng một chút. cứ đà này khoảng hai tiếng nữa là chạm 100%. tính năng của bạn, bạn quyết",
+      "guide_vi": "Ra quyết định dựa trên rủi ro: còn khoảng hai tiếng. Rollback (quay lại bản cũ) là cách an toàn nhất; sửa lỗi thật thì làm sau, có kiểm thử. 💬 \"off-peak\" = giờ thấp điểm.",
       "choices": [
         {
-          "text": "let's let it finish. it's 60% done and the page still works. I'll tell Mara's team and watch the dashboard until it's done",
-          "text_vi": "cứ để nó chạy xong. xong 60% rồi mà trang vẫn chạy được. mình sẽ báo team của Mara và theo dõi dashboard đến khi xong",
+          "text": "roll back now. then I'll add a size limit and expiry to the cache, and redeploy tonight, off-peak",
+          "text_vi": "rollback ngay. sau đó mình thêm giới hạn kích thước và thời hạn cho cache, rồi deploy lại tối nay, vào giờ thấp điểm (off-peak)",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Quyết định có lý do, có kế hoạch theo dõi, và nghĩ tới khách hàng.",
+          "explain_vi": "An toàn trước, sửa thật sau, có kiểm thử và chọn giờ thấp điểm. Đúng thứ tự.",
           "next": "done"
         },
         {
-          "text": "let it finish, but if CPU goes over 95%, we cancel it. and I'll ask Jungkook to stay online in case we need to",
-          "text_vi": "để nó chạy xong, nhưng nếu CPU vượt 95% thì mình hủy. và mình sẽ nhờ Jungkook online sẵn phòng khi cần",
+          "text": "let's roll back first. I'll fix the cache this afternoon and ask you which time is best to redeploy",
+          "text_vi": "mình rollback trước đã. chiều nay mình sửa cache rồi hỏi anh giờ nào deploy lại là tốt nhất",
           "score": 22,
-          "explain_vi": "Quyết định có ngưỡng an toàn rõ ràng. Rất chuyên nghiệp.",
+          "explain_vi": "Quyết định an toàn, có kế hoạch sửa và phối hợp với DevOps.",
           "next": "done"
         },
         {
-          "text": "stop it right now! 🛑 Jungkook shouldn't have run it on prod at all, and we need to teach him a lesson",
-          "text_vi": "dừng ngay! 🛑 Jungkook đáng lẽ không được chạy nó trên prod, phải cho cậu ấy một bài học",
+          "text": "let's just restart the workers every two hours. it's faster than finding the leak",
+          "text_vi": "cứ khởi động lại các worker hai tiếng một lần đi. nhanh hơn là đi tìm chỗ rò rỉ",
           "score": 8,
-          "explain_vi": "Dừng giữa chừng thì phí 60% công sức và có thể phải dọn chỉ mục dở dang. Thêm giọng muốn 'dạy cho Jungkook một bài học' cũng không giúp gì lúc này.",
-          "react": "teaching lessons mid-index is expensive. 60% done is 60% paid for.",
-          "react_vi": "dạy bài học giữa lúc tạo chỉ mục (index) thì đắt lắm. xong 60% là đã trả tiền cho 60% rồi.",
-          "better": "let's let it finish. it's 60% done and the page still works. I'll watch the dashboard",
-          "better_vi": "cứ để nó chạy xong. xong 60% rồi mà trang vẫn chạy được. mình sẽ theo dõi dashboard",
+          "explain_vi": "Khởi động lại định kỳ chỉ là băng dán: mỗi lần restart làm hỏng các báo cáo đang chạy, và lỗi vẫn còn đó.",
+          "react": "a restart every two hours? that's not a fix. that's a hobby. 😐",
+          "react_vi": "hai tiếng khởi động lại một lần? đó không phải cách sửa. đó là thú vui. 😐",
+          "better": "roll back now, then fix the cache and redeploy tonight, off-peak.",
+          "better_vi": "rollback ngay, rồi sửa cache và deploy lại tối nay, vào giờ thấp điểm.",
           "next": "stopped"
         }
       ]
     },
     {
       "id": "done",
-      "npcLine": "done ✅ CPU is back to its normal baseline of 30% 📉 Jungkook sent me a coffee emoji as an apology. it's his fifth today. oh, and Mara is asking in the client channel: \"was the reports page slow just now? 😅\"",
-      "npcLine_vi": "xong ✅ CPU về mức nền bình thường 30% 📉 Jungkook gửi mình một emoji cà phê để xin lỗi. ly thứ năm trong ngày của cậu ấy. à, và Mara đang hỏi trong kênh khách hàng: \"trang báo cáo vừa nãy bị chậm à? 😅\"",
-      "guide_vi": "\"Baseline\" = mức nền bình thường, dùng để so sánh. Khách hỏi giữa sự cố: trả lời ngắn, thật, nói rõ ảnh hưởng và khi nào ổn. Không đổ lỗi cho đồng nghiệp trước mặt khách.",
+      "npcLine": "rolled back ✅ memory is flat again, back to its normal 35% baseline 📉 oh, and Mara is asking in the client channel: \"two of our Monday reports came late this morning. anything wrong? 😅\"",
+      "npcLine_vi": "rollback xong ✅ bộ nhớ đi ngang lại rồi, về mức nền bình thường 35% 📉 à, chị Mara đang hỏi trong kênh khách hàng: \"sáng nay hai báo cáo thứ Hai của bên chị đến trễ. có chuyện gì không em? 😅\"",
+      "guide_vi": "\"Baseline\" = mức nền bình thường, dùng để so sánh. Khách hỏi giữa sự cố: trả lời ngắn, thật, nói rõ ảnh hưởng và khi nào ổn. Không dùng thuật ngữ khó.",
       "choices": [
         {
-          "text": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. Nothing was lost, and it's fine now.",
-          "text_vi": "Chào chị Mara! Vâng, xin lỗi chị, một tác vụ cơ sở dữ liệu đã làm trang chậm khoảng 20 phút. Không mất dữ liệu gì, giờ ổn rồi ạ.",
+          "text": "Hi Mara! Sorry, a bug delayed two reports by 15 minutes. No data was lost, and it's fixed.",
+          "text_vi": "Chào chị Mara! Xin lỗi chị, một lỗi làm hai báo cáo đến trễ 15 phút. Không mất dữ liệu gì, và đã sửa xong rồi ạ.",
           "score": 25,
           "rep": {
-            "client": 1
+            "team": 1
           },
-          "explain_vi": "Thành thật, nói rõ ảnh hưởng và thời gian, trấn an về dữ liệu. Không đổ lỗi.",
+          "explain_vi": "Thành thật, nói rõ ảnh hưởng và thời gian, trấn an về dữ liệu.",
           "next": "rule"
         },
         {
-          "text": "hi Mara, a short slowdown from some maintenance. all good now 🙏 it won't happen again, we have a new process for it",
-          "text_vi": "chào chị Mara, trang chậm một lúc do bảo trì thôi. giờ ổn hết rồi 🙏 sẽ không xảy ra nữa đâu, tụi tôi có quy trình mới rồi",
+          "text": "hi Mara, a small issue after an update. all good now 🙏 it won't happen again, we have a new process for it",
+          "text_vi": "chào chị Mara, có một lỗi nhỏ sau bản cập nhật. giờ ổn rồi ạ 🙏 sẽ không lặp lại nữa, bên em có quy trình mới rồi",
           "score": 20,
           "explain_vi": "Ngắn gọn và lịch sự, nhưng chưa nói rõ ảnh hưởng, và 'won't happen again' là hứa khi chưa có quy trình.",
           "next": "rule"
         },
         {
-          "text": "hi Mara, Jungkook broke it 🙃 he ran a heavy query on prod. he's new to this, so please be patient with us",
-          "text_vi": "chào chị Mara, Jungkook làm hỏng đấy 🙃 cậu ấy chạy một truy vấn nặng trên prod. cậu ấy còn mới, chị kiên nhẫn với tụi tôi nhé",
+          "text": "hi Mara, it was a memory leak in a cache with no eviction policy. you wouldn't understand 😅",
+          "text_vi": "chào chị Mara, đó là rò rỉ bộ nhớ trong một cache không có chính sách loại bỏ dữ liệu. chị không hiểu đâu 😅",
           "score": 2,
-          "explain_vi": "Đổ lỗi cho đồng nghiệp trong kênh khách hàng. Jungkook sẽ đọc được. 😢",
-          "react": "jungkook is in that channel. he just sent a coffee emoji. a sad one.",
-          "react_vi": "jungkook cũng ở trong kênh đó. vừa gửi emoji cà phê. loại buồn.",
-          "better": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. It's back to normal now.",
-          "better_vi": "Chào chị Mara! Vâng, xin lỗi chị, một tác vụ cơ sở dữ liệu đã làm trang chậm khoảng 20 phút. Giờ đã bình thường lại rồi ạ.",
+          "explain_vi": "Thuật ngữ khó cộng với giọng coi thường khách hàng. Mara sẽ nhớ câu \"you wouldn't understand\".",
+          "react": "\"you wouldn't understand\" to the client. bold. please don't.",
+          "react_vi": "nói \"chị không hiểu đâu\" với khách. gan thật. đừng nhé.",
+          "better": "Hi Mara! Sorry, a bug in yesterday's update delayed two reports by about 15 minutes. Nothing was lost, and it's fixed now.",
+          "better_vi": "Chào chị Mara! Xin lỗi chị, một lỗi trong bản cập nhật hôm qua làm hai báo cáo đến trễ khoảng 15 phút. Không mất dữ liệu gì, và giờ đã ổn rồi ạ.",
           "retry": true
         }
       ]
     },
     {
       "id": "stopped",
-      "npcLine": "cancelled. CPU back to its 30% baseline 📉 but now there's half an index to clean up, and we still have to run it again tonight 🙃 also Mara is asking: \"was the reports page slow just now? 😅\"",
-      "npcLine_vi": "đã hủy. CPU về mức nền 30% 📉 nhưng giờ có một chỉ mục dở dang phải dọn, và tối nay vẫn phải chạy lại 🙃 Mara cũng đang hỏi: \"trang báo cáo vừa nãy bị chậm à? 😅\"",
-      "guide_vi": "\"Baseline\" = mức nền bình thường. Khách hỏi giữa sự cố: trả lời ngắn, thật, nói rõ ảnh hưởng và khi nào ổn. Không đổ lỗi cho đồng nghiệp trước mặt khách.",
+      "npcLine": "I rolled it back instead. every restart kills the reports in progress 🙃 memory is back to its 35% baseline 📉 also Mara is asking: \"two of our Monday reports came late this morning. anything wrong? 😅\"",
+      "npcLine_vi": "thôi anh rollback luôn rồi. mỗi lần restart là giết các báo cáo đang chạy 🙃 bộ nhớ đã về mức nền 35% 📉 còn chị Mara đang hỏi: \"sáng nay hai báo cáo thứ Hai của bên chị đến trễ. có chuyện gì không em? 😅\"",
+      "guide_vi": "\"Baseline\" = mức nền bình thường. Khách hỏi giữa sự cố: trả lời ngắn, thật, nói rõ ảnh hưởng và khi nào ổn.",
       "choices": [
         {
-          "text": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. Nothing was lost, and it's back to normal.",
-          "text_vi": "Chào chị Mara! Vâng, xin lỗi chị, một tác vụ cơ sở dữ liệu đã làm trang chậm khoảng 20 phút. Không mất dữ liệu gì, giờ đã bình thường lại rồi ạ.",
+          "text": "Hi Mara! Sorry, a bug in yesterday's update delayed two reports by 15 minutes. Nothing was lost, and it's normal again.",
+          "text_vi": "Chào chị Mara! Xin lỗi chị, một lỗi trong bản cập nhật hôm qua làm hai báo cáo đến trễ 15 phút. Không mất dữ liệu gì, và giờ đã bình thường lại ạ.",
           "score": 25,
           "rep": {
-            "client": 1
+            "team": 1
           },
-          "explain_vi": "Thành thật, nói rõ ảnh hưởng và thời gian, trấn an về dữ liệu. Không đổ lỗi.",
+          "explain_vi": "Thành thật, nói rõ ảnh hưởng và thời gian, trấn an về dữ liệu.",
           "next": "rule"
         },
         {
-          "text": "hi Mara, a short slowdown from some maintenance. all good now 🙏 we cancelled it, so we'll redo it tonight",
-          "text_vi": "chào chị Mara, trang chậm một lúc do bảo trì thôi. giờ ổn hết rồi 🙏 tụi tôi đã hủy nó, nên tối nay sẽ làm lại",
+          "text": "hi Mara, a short delay after yesterday's update. all good now 🙏 the proper fix goes out tonight",
+          "text_vi": "chào chị Mara, có chút chậm trễ sau bản cập nhật hôm qua. giờ ổn rồi ạ 🙏 bản sửa chính thức sẽ lên tối nay",
           "score": 20,
-          "explain_vi": "Ngắn gọn và lịch sự.",
+          "explain_vi": "Ngắn gọn và lịch sự, nhưng chưa nói rõ ảnh hưởng (bao nhiêu báo cáo, trễ bao lâu).",
           "next": "rule"
         },
         {
-          "text": "hi Mara, Jungkook broke it 🙃 he started a big task at the wrong time, we cancelled it and he's cleaning up",
-          "text_vi": "chào chị Mara, Jungkook làm hỏng đấy 🙃 cậu ấy chạy một tác vụ lớn sai thời điểm, tụi tôi đã hủy và cậu ấy đang dọn dẹp",
+          "text": "hi Mara, the servers had a bad morning 🙃 they restarted a few times, but they're calm and happy again now",
+          "text_vi": "chào chị Mara, sáng nay server hơi khó ở 🙃 khởi động lại vài lần, giờ lại bình tĩnh và vui vẻ rồi ạ",
           "score": 2,
-          "explain_vi": "Đổ lỗi cho đồng nghiệp trong kênh khách hàng. Jungkook sẽ đọc được. 😢",
-          "react": "now Mara knows Jungkook's name and our weak spot. great combo.",
-          "react_vi": "giờ Mara biết tên Jungkook và cả điểm yếu của mình. combo tuyệt vời.",
-          "better": "Hi Mara! Yes, sorry, a database task made the page slower for about 20 minutes. It's back to normal now.",
-          "better_vi": "Chào chị Mara! Vâng, xin lỗi chị, một tác vụ cơ sở dữ liệu đã làm trang chậm khoảng 20 phút. Giờ đã bình thường lại rồi ạ.",
+          "explain_vi": "Đùa cợt và mơ hồ trong kênh khách hàng. Mara cần biết ảnh hưởng và tình trạng, không cần nghe server \"khó ở\".",
+          "react": "\"a bad morning\"? she'll forward that to her boss 😬",
+          "react_vi": "\"sáng nay khó ở\"? chị ấy sẽ chuyển câu này cho sếp đấy 😬",
+          "better": "Hi Mara! Sorry, a bug delayed two reports by about 15 minutes. Nothing was lost.",
+          "better_vi": "Chào chị Mara! Xin lỗi chị, một lỗi làm hai báo cáo đến trễ khoảng 15 phút. Không mất dữ liệu gì ạ.",
           "retry": true
         }
       ]
     },
     {
       "id": "rule",
-      "npcLine": "nice reply. Mara sent a 👍. one rule for next time, so this doesn't happen again? short pls, it's going on the team checklist",
-      "npcLine_vi": "trả lời hay. Mara gửi một 👍. một quy tắc cho lần sau để chuyện này không lặp lại? ngắn thôi, nó sẽ vào danh sách kiểm tra (checklist) của team",
-      "guide_vi": "\"Off-peak\" = giờ thấp điểm. Một quy tắc tốt: cụ thể (khi nào), có báo trước, có người theo dõi. Quy tắc nhắm vào quy trình, không nhắm vào người.",
+      "npcLine": "nice reply. Mara sent a 👍. one rule for the release checklist, so we catch a leak like this earlier? short pls",
+      "npcLine_vi": "trả lời hay đấy. Mara thả 👍. một quy tắc cho danh sách kiểm tra trước khi phát hành (release checklist), để lần sau phát hiện rò rỉ kiểu này sớm hơn? ngắn thôi nhé",
+      "guide_vi": "Release checklist = danh sách việc cần làm mỗi lần phát hành. Một quy tắc tốt: cụ thể, đo được, nhắm vào quy trình chứ không nhắm vào người.",
       "choices": [
         {
-          "text": "big database changes run off-peak, after 8 p.m., with a heads-up in #dev and someone on the dashboard",
-          "text_vi": "các thay đổi lớn trên cơ sở dữ liệu chạy ngoài giờ cao điểm (off-peak), sau 8 giờ tối, có báo trước trong #dev và có người theo dõi dashboard",
+          "text": "after each release, watch worker memory against the baseline for 24 hours. and every cache needs a size limit",
+          "text_vi": "sau mỗi lần phát hành, theo dõi bộ nhớ worker so với mức nền trong 24 tiếng. và cache nào cũng phải có giới hạn kích thước",
           "score": 25,
           "rep": {
             "team": 1
@@ -180,29 +189,29 @@
           "next": "end"
         },
         {
-          "text": "big database changes only off-peak, and always tell the team first. and nobody touches prod on Fridays or Mondays",
-          "text_vi": "các thay đổi lớn trên cơ sở dữ liệu chỉ chạy ngoài giờ cao điểm, và luôn báo team trước. và không ai động vào prod vào thứ Sáu hay thứ Hai",
+          "text": "an alert when worker memory goes 20% above the baseline, and a quick check the morning after a release",
+          "text_vi": "một cảnh báo khi bộ nhớ worker cao hơn mức nền 20%, và kiểm tra nhanh vào sáng hôm sau mỗi lần phát hành",
           "score": 20,
-          "explain_vi": "Đúng ý, ngắn gọn.",
+          "explain_vi": "Đúng ý, ngắn gọn, đo được.",
           "next": "end"
         },
         {
-          "text": "Jungkook is not allowed to touch prod. and no more staging access for the new people until they pass a test",
-          "text_vi": "cấm Jungkook động vào prod. và người mới không được truy cập staging cho đến khi qua một bài kiểm tra",
+          "text": "no more caches at all. caches are dangerous, and we were fine without them before",
+          "text_vi": "không dùng cache nữa. cache nguy hiểm lắm, trước giờ không có vẫn ổn",
           "score": 3,
-          "explain_vi": "Quy tắc nhắm vào người, không sửa được quy trình. Lần sau sẽ là người khác. 😅",
-          "react": "a rule with someone's name in it is a grudge, not a rule.",
-          "react_vi": "luật có tên người trong đó là thù dai, không phải luật.",
-          "better": "big database changes run off-peak, with a heads-up in #dev and someone watching the dashboard",
-          "better_vi": "các thay đổi lớn trên cơ sở dữ liệu chạy ngoài giờ cao điểm, có báo trước trong #dev và có người theo dõi dashboard",
+          "explain_vi": "Cấm cả một công cụ vì một lỗi không phải là quy tắc tốt. Hãy sửa quy trình: theo dõi và đặt giới hạn.",
+          "react": "no caches? then the reports page goes back to eight seconds. 🐢",
+          "react_vi": "không cache? vậy trang báo cáo lại mất tám giây. 🐢",
+          "better": "every cache needs a size limit, and we watch memory for 24 hours after a release.",
+          "better_vi": "cache nào cũng cần giới hạn kích thước, và mình theo dõi bộ nhớ 24 tiếng sau khi phát hành.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "added ✅ rule 14 on the checklist. CPU calm, Mara happy, Jungkook on decaf until Monday. his idea, not mine. I checked DNS anyway. just in case. it's a habit now",
-      "npcLine_vi": "đã thêm ✅ quy tắc số 14 trong danh sách kiểm tra (checklist). CPU bình yên, Mara vui, Jungkook uống cà phê không caffeine đến thứ Hai. ý của cậu ấy, không phải của mình. mình vẫn kiểm tra DNS. để chắc thôi. giờ thành thói quen rồi",
+      "npcLine": "added to the release checklist ✅ the fix goes out tonight, off-peak. Jungkook sent me a coffee emoji for no reason. I think he's just happy it wasn't him this time ☕",
+      "npcLine_vi": "đã thêm vào release checklist ✅ bản sửa lên tối nay, giờ thấp điểm. Jungkook vừa gửi anh emoji cà phê chẳng vì lý do gì. chắc cậu ấy chỉ mừng vì lần này không phải lỗi của mình ☕",
       "end": true
     }
   ]

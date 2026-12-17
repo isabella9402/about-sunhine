@@ -65,21 +65,30 @@
       "npcLine_vi": "Khôn đấy. J-Hope nói: cần người có thể phụ trách các tiến trình xử lý (worker) báo cáo và giữ bình tĩnh khi có sự cố. Kiến thức vụn thì Google được. Sự bình tĩnh thì không. Anh đã thử rồi. Vậy, câu hỏi đầu tiên?",
       "choices": [
         {
-          "text": "Minh, tell me about a time something broke in production because of you. What did you do?",
-          "text_vi": "Minh, kể cho mình nghe về một lần có thứ bị hỏng trên production vì bạn. Lúc đó bạn đã làm gì?",
+          "text": "Minh, tell me about a time something broke in production because of you.",
+          "text_vi": "Minh, kể cho mình nghe một lần có thứ bị hỏng trên production vì bạn.",
           "score": 25,
           "explain_vi": "Câu hỏi đúng nhu cầu: cho thấy cách ứng viên giữ bình tĩnh khi có sự cố.",
           "next": "answer1"
         },
         {
-          "text": "Minh, are you a calm person? Do you stay calm when everything is on fire, and can you own a system alone?",
-          "text_vi": "Minh, bạn có phải người điềm tĩnh không? Bạn có giữ bình tĩnh khi mọi thứ đang cháy, và bạn có tự mình phụ trách một hệ thống được không?",
+          "text": "Minh, are you calm when everything is on fire? Can you own a system alone?",
+          "text_vi": "Minh, bạn có bình tĩnh khi mọi thứ đang cháy không? Bạn tự phụ trách một hệ thống được không?",
           "score": 10,
           "explain_vi": "Ai cũng sẽ trả lời \"có\". Hãy hỏi về một tình huống thật.",
           "react": "Everyone says yes to that. Even me, and I scream at spiders.",
           "react_vi": "Ai cũng trả lời 'có'. Kể cả anh, mà anh thấy nhện là hét.",
           "better": "Minh, tell me about a time something broke in production because of you. What did you do?",
           "better_vi": "Minh, kể cho mình nghe về một lần có thứ bị hỏng trên production vì bạn. Lúc đó bạn đã làm gì?",
+          "next": "answer1"
+        },
+        {
+          "text": "Minh, can you explain me about the biggest mistake you did in production before?",
+          "text_vi": "Minh, bạn kể cho mình nghe về lỗi lớn nhất bạn từng gây ra trên production được không?",
+          "score": 12,
+          "explain_vi": "Câu hỏi hay, nhưng hai lỗi hay gặp: \"explain me about\" → \"tell me about\" (explain không đi thẳng với me); \"mistake you did\" → \"mistake you made\" (make a mistake).",
+          "better": "Minh, can you tell me about the biggest mistake you made in production?",
+          "better_vi": "Minh, bạn kể cho mình nghe về lỗi lớn nhất bạn từng gây ra trên production được không?",
           "next": "answer1"
         }
       ]
@@ -90,15 +99,15 @@
       "npcLine_vi": "Minh trả lời hoàn hảo trong mười giây, như thể vừa đọc trên mạng sáng nay. Vì đúng là vậy. Trên xe Grab. Cậu ấy còn cho bạn xem tab trình duyệt. Vậy là ta biết cậu ấy biết Google. Thử một câu về kinh nghiệm thật nhé?",
       "choices": [
         {
-          "text": "Sure. Minh, tell me about a time something broke in production because of you. What did you do?",
-          "text_vi": "Được ạ. Minh, kể cho mình nghe về một lần có thứ bị hỏng trên production vì bạn. Lúc đó bạn đã làm gì?",
+          "text": "Minh, tell me about a time something broke in production because of you.",
+          "text_vi": "Minh, kể cho mình nghe một lần có thứ bị hỏng trên production vì bạn.",
           "score": 25,
           "explain_vi": "Chuyển sang câu hỏi hành vi. Giờ mới thật sự bắt đầu phỏng vấn.",
           "next": "answer1"
         },
         {
-          "text": "Okay, next: what is a hash map? And how does it handle collisions? I'd like to hear the full answer this time.",
-          "text_vi": "Ok, câu tiếp: bảng băm (hash map) là gì? Và nó xử lý xung đột (collision) thế nào? Lần này mình muốn nghe câu trả lời đầy đủ.",
+          "text": "Okay, next: what is a hash map, and how does it handle collisions? Full answer this time.",
+          "text_vi": "Được, câu tiếp: hash map là gì, và nó xử lý xung đột (collision) thế nào? Lần này trả lời đầy đủ nhé.",
           "score": 8,
           "explain_vi": "Lại một câu định nghĩa. Minh lại mở điện thoại.",
           "react": "Minh is already typing 'hash map collisions' into his phone. Under the table.",
@@ -106,6 +115,17 @@
           "better": "Minh, tell me about a time something broke in production because of you. What did you do next?",
           "better_vi": "Minh, kể cho mình nghe về một lần có thứ bị hỏng trên production vì bạn. Sau đó bạn đã làm gì?",
           "next": "answer1"
+        },
+        {
+          "text": "Great answer! Let's do ten more like that. It's the fastest way to test him.",
+          "text_vi": "Trả lời hay! Hỏi thêm mười câu như vậy đi. Đó là cách nhanh nhất để kiểm tra cậu ấy.",
+          "score": 3,
+          "explain_vi": "Câu lý thuyết tra Google được trong mười giây. Hỏi thêm mười câu cũng chỉ đo khả năng tra Google.",
+          "react": "Ten more? He has ten more tabs open. In the Grab.",
+          "react_vi": "Thêm mười câu? Cậu ấy còn mở sẵn mười tab nữa. Trên xe Grab.",
+          "better": "Minh, tell me about a time something broke in production because of you.",
+          "better_vi": "Minh, kể cho mình nghe một lần có thứ bị hỏng trên production vì bạn.",
+          "retry": true
         }
       ]
     },
@@ -116,15 +136,15 @@
       "guide_vi": "Probe = hỏi sâu thêm. Dùng mô hình STAR: Situation, Task, Action, Result. Hỏi \"Bạn đã làm gì?\" (không phải \"team đã làm gì\") và \"Bạn học được gì?\".",
       "choices": [
         {
-          "text": "Let's go deeper. How did you notice it? What did you personally do in the first ten minutes? What changed afterwards?",
-          "text_vi": "Mình đi sâu hơn chút nhé. Bạn phát hiện ra bằng cách nào? Trong mười phút đầu, chính bạn đã làm gì? Sau đó có gì thay đổi?",
+          "text": "Let's go deeper. What did you personally do in the first ten minutes? And what changed afterwards?",
+          "text_vi": "Mình đào sâu hơn nhé. Mười phút đầu, cá nhân bạn đã làm gì? Và sau đó có gì thay đổi?",
           "score": 25,
           "explain_vi": "Ba câu hỏi đào sâu: phát hiện thế nào, bản thân làm gì, và thay đổi gì sau đó. Minh bắt đầu mở lòng.",
           "next": "deeper"
         },
         {
-          "text": "Okay, thanks. That's clear enough, and we're short on time, so let's move on. Next question: tell me about your last project.",
-          "text_vi": "Ok, cảm ơn bạn. Vậy là đủ rõ rồi, mà mình cũng sắp hết giờ, nên qua câu khác nhé. Câu tiếp theo: kể về dự án gần nhất của bạn.",
+          "text": "Okay, thanks, that's clear enough. We're short on time, so: tell me about your last project.",
+          "text_vi": "Được rồi, cảm ơn, vậy là đủ rõ. Mình không còn nhiều thời gian, nên: kể về dự án gần nhất của bạn nhé.",
           "score": 10,
           "explain_vi": "Câu trả lời ngắn là cơ hội để hỏi sâu, không phải để bỏ qua.",
           "react": "A short answer is a door, not a wall. You just walked past the door.",
@@ -132,6 +152,15 @@
           "better": "How did you notice it? What did you personally do? And what changed afterwards?",
           "better_vi": "Bạn phát hiện ra bằng cách nào? Chính bạn đã làm gì? Và sau đó có gì thay đổi?",
           "next": "shallow"
+        },
+        {
+          "text": "Can you explain me more? What you did in the first ten minutes?",
+          "text_vi": "Bạn giải thích thêm cho mình được không? Mười phút đầu bạn đã làm gì?",
+          "score": 12,
+          "explain_vi": "Đào sâu là đúng, nhưng hai lỗi hay gặp: \"explain me\" → \"explain to me\"; câu hỏi phải đảo trợ động từ: \"What you did\" → \"What did you do\".",
+          "better": "Can you tell me more? What did you do in the first ten minutes?",
+          "better_vi": "Bạn kể thêm được không? Mười phút đầu bạn đã làm gì?",
+          "next": "deeper"
         }
       ]
     },
@@ -141,15 +170,15 @@
       "npcLine_vi": "Anh Jin viết \"xóa một bảng, đã sửa\" rồi thở dài. \"Câu này chẳng cho ta biết gì. Cậu ấy tự sửa à? Có học được gì không?\" Anh ấy gõ bút xuống bàn. Đó là ngôn ngữ HR của \"làm ơn hỏi thêm đi\".",
       "choices": [
         {
-          "text": "Sorry, Minh, one follow-up. What did you personally do when you noticed it, and what changed afterwards?",
-          "text_vi": "Xin lỗi Minh, cho mình hỏi thêm một câu. Lúc phát hiện ra, chính bạn đã làm gì, và sau đó có gì thay đổi?",
+          "text": "Sorry, Minh, one follow-up: what did you personally do, and what changed afterwards?",
+          "text_vi": "Xin lỗi Minh, một câu nữa: cá nhân bạn đã làm gì, và sau đó có gì thay đổi?",
           "score": 25,
           "explain_vi": "Quay lại hỏi sâu một cách tự nhiên. Không bao giờ là quá muộn.",
           "next": "deeper"
         },
         {
-          "text": "I think it's fine. He fixed it and the story has a happy end. Moving on to the next question, we only have thirty minutes.",
-          "text_vi": "Em thấy vậy là ổn rồi. Cậu ấy sửa xong và câu chuyện có kết thúc có hậu. Qua câu tiếp theo thôi, mình chỉ có ba mươi phút.",
+          "text": "I think it's fine. He fixed it, happy ending. Moving on, we only have thirty minutes.",
+          "text_vi": "Mình nghĩ thế là ổn. Cậu ấy sửa rồi, kết thúc có hậu. Sang câu khác, mình chỉ còn ba mươi phút.",
           "score": 8,
           "explain_vi": "Hội đồng sẽ không có dữ kiện nào để đánh giá. Hãy hỏi thêm.",
           "react": "A happy end, yes. But the panel can't score 'happy end'. I've tried.",
@@ -157,6 +186,17 @@
           "better": "Minh, what did you personally do when you noticed it, and what changed afterwards?",
           "better_vi": "Minh, lúc phát hiện ra, chính bạn đã làm gì, và sau đó có gì thay đổi?",
           "next": "deeper"
+        },
+        {
+          "text": "Jin, can you ask the follow-up question instead? I'm honestly not very good at this part of interviews.",
+          "text_vi": "Anh Jin, anh hỏi câu tiếp theo giúp em được không? Nói thật em không giỏi phần này của phỏng vấn lắm.",
+          "score": 4,
+          "explain_vi": "Bạn là người phỏng vấn kỹ thuật: câu hỏi đào sâu là việc của bạn. Hỏi: bạn đã làm gì, và sau đó thay đổi gì?",
+          "react": "I'd love to, but my questions are about lunch preferences.",
+          "react_vi": "Anh cũng muốn lắm, nhưng câu hỏi của anh toàn về sở thích ăn trưa.",
+          "better": "Sorry, Minh, one follow-up: what did you personally do, and what changed afterwards?",
+          "better_vi": "Xin lỗi Minh, một câu nữa: cá nhân bạn đã làm gì, và sau đó có gì thay đổi?",
+          "retry": true
         }
       ]
     },
@@ -174,8 +214,8 @@
           "next": "oncall"
         },
         {
-          "text": "That's a red flag. Insulting your old team in an interview is bad. I'll note 'not a culture fit' and we can move on.",
-          "text_vi": "Đó là dấu hiệu đáng lo (red flag). Chê bai team cũ trong buổi phỏng vấn là không ổn. Em sẽ ghi 'không hợp văn hóa' rồi mình qua câu khác.",
+          "text": "That's a red flag. Insulting your old team is bad. I'll note 'not a culture fit'.",
+          "text_vi": "Đó là dấu hiệu đáng lo (red flag). Chê team cũ là không ổn. Mình sẽ ghi 'không hợp văn hóa'.",
           "score": 10,
           "explain_vi": "Có thể đúng, nhưng một câu thì chưa đủ để kết luận. \"Culture fit\" cũng dễ thành cái cớ cho định kiến.",
           "react": "Maybe. But 'not a fit' after one sentence is how we end up hiring ten copies of me.",
@@ -202,8 +242,8 @@
       "guide_vi": "Mô tả công việc thay đổi phút chót là chuyện thật. Với ứng viên: luôn minh bạch. Nói rõ điều đã chốt, điều chưa chốt, và khi nào HR sẽ xác nhận bằng văn bản. 💬 \"On-call\" = trực sự cố ngoài giờ.",
       "choices": [
         {
-          "text": "Honest answer: yes, it's new. One week a month, with a rota and time off after a busy night. Jin will confirm it in writing.",
-          "text_vi": "Nói thật nhé: có, đây là điều mới. Mỗi tháng một tuần, có lịch luân phiên và được nghỉ bù sau một đêm vất vả. Anh Jin sẽ xác nhận bằng văn bản.",
+          "text": "Honest answer: yes, it's new. One week a month, with a rota and time off after a busy night.",
+          "text_vi": "Trả lời thật: có, chuyện này mới. Một tuần mỗi tháng, có lịch luân phiên và được nghỉ bù sau đêm bận rộn.",
           "score": 25,
           "rep": {
             "team": 1
@@ -223,8 +263,8 @@
           "next": "worst"
         },
         {
-          "text": "Only when things break. Which is never. Mostly. And if it happens, you only need to look at the alert for a minute.",
-          "text_vi": "Chỉ khi có gì hỏng thôi. Mà chẳng bao giờ hỏng. Phần lớn là vậy. Mà có hỏng thì bạn chỉ cần nhìn cảnh báo một phút thôi.",
+          "text": "Only when things break. Which is never. Mostly. You just look at the alert for a minute.",
+          "text_vi": "Chỉ khi có gì hỏng. Mà chẳng bao giờ hỏng. Hầu như vậy. Bạn chỉ cần nhìn cảnh báo một phút thôi.",
           "score": 3,
           "explain_vi": "Tuần trước đã có ba sự cố. Minh đọc tin tức. 📰",
           "react": "'Never. Mostly.' We had three incidents last week, and Minh reads the news.",
@@ -240,8 +280,8 @@
       "guide_vi": "Câu hỏi khó từ ứng viên: trả lời thật nhưng cân bằng. Nêu một khó khăn có thật và việc công ty đang làm để cải thiện.",
       "choices": [
         {
-          "text": "Honestly? Some legacy code nobody wants to touch, and Monday mornings can be busy. But we're paying down the tech debt, and nobody gets blamed.",
-          "text_vi": "Nói thật hả? Có một ít code cũ (legacy code) chẳng ai muốn đụng vào, và sáng thứ Hai có thể khá bận. Nhưng tụi mình đang trả dần nợ kỹ thuật (tech debt), và không ai bị đổ lỗi cả.",
+          "text": "Honestly? Legacy code nobody wants to touch, and busy Mondays. But we're paying it down, blame-free.",
+          "text_vi": "Thật lòng à? Code cũ không ai muốn đụng vào, và thứ Hai khá bận. Nhưng team đang trả dần, và không ai bị đổ lỗi.",
           "score": 25,
           "rep": {
             "team": 1
@@ -250,8 +290,8 @@
           "next": "end"
         },
         {
-          "text": "Nothing! Everything is perfect here. The team is great, the code is clean, the managers are friendly, and I wouldn't change anything. I'd choose this place again.",
-          "text_vi": "Chẳng có gì! Ở đây cái gì cũng hoàn hảo. Team tuyệt vời, code sạch, quản lý thân thiện, mình chẳng muốn thay đổi gì. Cho chọn lại mình vẫn chọn chỗ này.",
+          "text": "Nothing! Everything here is perfect: the team, the code, the managers, even the coffee. I wouldn't change anything at all.",
+          "text_vi": "Không có gì! Mọi thứ ở đây đều hoàn hảo: team, code, quản lý, cả cà phê nữa. Mình không muốn thay đổi gì hết.",
           "score": 8,
           "explain_vi": "Không ai tin \"mọi thứ hoàn hảo\". Câu trả lời thật làm ứng viên tin tưởng hơn.",
           "react": "Nobody believes 'perfect'. Not even my mirror, and my mirror adores me.",
@@ -261,8 +301,8 @@
           "next": "end"
         },
         {
-          "text": "The printer. Every day. Ask RM. It makes a noise like a dying robot, and then it prints the wrong page anyway, and nobody knows why.",
-          "text_vi": "Cái máy in. Ngày nào cũng vậy. Hỏi anh RM mà xem. Nó kêu như con robot sắp chết, xong vẫn in nhầm trang, mà chẳng ai biết tại sao.",
+          "text": "The printer. Every day. Ask RM. It makes a noise like a dying robot, then prints the wrong page.",
+          "text_vi": "Cái máy in. Ngày nào cũng vậy. Hỏi anh RM ấy. Nó kêu như con robot sắp chết, rồi in nhầm trang.",
           "score": 4,
           "explain_vi": "Đúng sự thật. Nhưng Minh cần một câu trả lời nghiêm túc. 🖨️",
           "react": "Painfully true. But let's not scare him with the printer before day one.",

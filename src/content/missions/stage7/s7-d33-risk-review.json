@@ -29,8 +29,8 @@
       "guide_vi": "RAID log = bảng theo dõi Risks (rủi ro), Assumptions (giả định), Issues (vấn đề đang xảy ra), Dependencies (phụ thuộc). Mỗi rủi ro cần likelihood (khả năng xảy ra), impact (tác động) và risk owner (người phụ trách). Người, đặc biệt là khách hàng, không phải là \"rủi ro\".",
       "choices": [
         {
-          "text": "agreed 😄 let's rebuild it properly: each risk with likelihood, impact and an owner. top three I see: the 2009 POS, the pen test slot, referral fraud. what am I missing?",
-          "text_vi": "đồng ý 😄 mình làm lại cho đàng hoàng: mỗi rủi ro có khả năng xảy ra, mức tác động và người phụ trách. top ba mình thấy: POS đời 2009, lịch kiểm thử xâm nhập (pen test), gian lận ở tính năng giới thiệu bạn bè (referral). mình còn thiếu gì?",
+          "text": "agreed 😄 let's rebuild it properly: each risk with likelihood, impact and an owner. top three I see: the 2009 POS, the pen test slot, referral fraud.",
+          "text_vi": "đồng ý 😄 mình làm lại cho đàng hoàng: mỗi rủi ro có khả năng xảy ra, mức tác động và người phụ trách. top ba mình thấy: POS đời 2009, lịch kiểm thử xâm nhập (pen test), gian lận ở tính năng giới thiệu bạn bè (referral).",
           "score": 25,
           "rep": {
             "team": 1
@@ -99,6 +99,15 @@
           "better": "could you be the risk owner for the certificate? renew it this week and we close it",
           "better_vi": "bạn làm người phụ trách rủi ro (risk owner) chứng chỉ được không? gia hạn trong tuần này là mình đóng nó",
           "next": "score"
+        },
+        {
+          "text": "good catches, both of you. can you be owner of the certificate risk? renew it in this week and we can close it. and ask the POS vendor about weekends today",
+          "text_vi": "phát hiện hay, cả hai bạn. bạn nhận phụ trách rủi ro chứng chỉ nhé? gia hạn trong tuần này là mình đóng được. và hôm nay hỏi nhà cung cấp POS về chuyện cuối tuần",
+          "score": 10,
+          "explain_vi": "Ý đúng, nhưng: \"be owner of\" → \"own\" (tự nhiên hơn: could you own the certificate risk?); \"in this week\" → \"this week\" (this week không cần giới từ in).",
+          "better": "good catches, both of you. could you own the certificate risk? renew it this week and we can close it. and ask the POS vendor about weekends today",
+          "better_vi": "phát hiện hay, cả hai bạn. bạn nhận phụ trách rủi ro chứng chỉ nhé? gia hạn trong tuần này là mình đóng được. và hôm nay hỏi nhà cung cấp POS về chuyện cuối tuần",
+          "next": "score"
         }
       ]
     },
@@ -109,8 +118,8 @@
       "guide_vi": "Đánh giá rủi ro bằng bằng chứng, không bằng cảm giác. Early warning sign = dấu hiệu cảnh báo sớm: chỉ số cho thấy rủi ro sắp xảy ra.",
       "choices": [
         {
-          "text": "high likelihood, high impact: it's old, undocumented and on the critical path. early warning sign: POS errors above 2% in testing. mitigation: integrate in week one",
-          "text_vi": "khả năng cao, tác động cao: nó cũ, không có tài liệu và nằm trên đường găng (critical path). dấu hiệu cảnh báo sớm: lỗi POS trên 2% khi test. giảm thiểu: tích hợp ngay tuần đầu",
+          "text": "high likelihood, high impact: old, undocumented and on the critical path. warning sign: POS errors above 2%. mitigation: integrate in week one",
+          "text_vi": "khả năng cao, tác động cao: cũ, không có tài liệu và nằm trên đường găng (critical path). dấu hiệu cảnh báo: lỗi POS trên 2%. giảm thiểu: tích hợp ngay tuần đầu",
           "score": 25,
           "rep": {
             "team": 1
@@ -155,10 +164,10 @@
           "next": "appetite"
         },
         {
-          "text": "could we ask them to move maintenance by one weekend? if they can't, we launch on Monday instead. either way it goes to Bank tomorrow, with the cost of each",
-          "text_vi": "mình nhờ họ dời bảo trì sang tuần sau được không? nếu không được thì mình ra mắt vào thứ Hai. đằng nào mai cũng đưa lên anh Bank, kèm chi phí của từng phương án",
+          "text": "could we ask them to move maintenance by one weekend? if they can't, we launch on Monday instead.",
+          "text_vi": "mình nhờ họ dời bảo trì sang tuần sau được không? nếu không được thì mình ra mắt vào thứ Hai.",
           "score": 22,
-          "explain_vi": "Đề xuất hai hướng cụ thể và nêu rõ ai cần biết.",
+          "explain_vi": "Đề xuất hai hướng cụ thể, có sẵn phương án dự phòng.",
           "next": "vendor"
         },
         {
@@ -196,6 +205,15 @@
           "better": "let's ask Mara to make that call this week, and plan a Monday launch as our backup",
           "better_vi": "mình nhờ chị Mara gọi cuộc đó trong tuần này, và lên kế hoạch ra mắt thứ Hai làm phương án dự phòng",
           "next": "appetite"
+        },
+        {
+          "text": "then we should ask Mara to make that decision in this week. I'll log it like a dependency with her as owner, and we plan Monday launch as backup",
+          "text_vi": "vậy mình nên nhờ chị Mara quyết chuyện đó trong tuần này. mình sẽ ghi nó là một phụ thuộc, chị ấy phụ trách, và mình lên kế hoạch ra mắt thứ Hai làm dự phòng",
+          "score": 10,
+          "explain_vi": "Ý đúng, nhưng: \"in this week\" → \"this week\"; \"log it like a dependency\" → \"log it as a dependency\" (as = với vai trò là, like = giống như); \"plan Monday launch\" → \"plan a Monday launch\".",
+          "better": "then we should ask Mara to make that decision this week. I'll log it as a dependency with her as owner, and we'll plan a Monday launch as backup",
+          "better_vi": "vậy mình nên nhờ chị Mara quyết chuyện đó trong tuần này. mình sẽ ghi nó là một phụ thuộc, chị ấy phụ trách, và mình lên kế hoạch ra mắt thứ Hai làm dự phòng",
+          "next": "appetite"
         }
       ]
     },
@@ -223,8 +241,8 @@
           "next": "end"
         },
         {
-          "text": "tell him no risk at all. we have a plan for everything, the team is strong, and the client is happy, so he can relax about the launch this weekend. I'd even bet my weekend on it",
-          "text_vi": "nói với anh ấy là không có rủi ro gì hết. mình có kế hoạch cho mọi thứ, team mạnh, khách hàng vui, nên cuối tuần này anh ấy cứ yên tâm vụ ra mắt. mình còn dám cược cả cuối tuần của mình",
+          "text": "tell him no risk at all. we have a plan for everything, the team is strong, and the client is happy, so he can relax about the launch this weekend.",
+          "text_vi": "nói với anh ấy là không có rủi ro gì hết. mình có kế hoạch cho mọi thứ, team mạnh, khách hàng vui, nên cuối tuần này anh ấy cứ yên tâm vụ ra mắt.",
           "score": 8,
           "explain_vi": "Không có dự án nào \"không rủi ro\". Bank biết điều đó, và giờ Bank nghi ngờ bạn.",
           "react": "your weekend is already in the RAID log. under 'risks'",

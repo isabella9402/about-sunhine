@@ -24,9 +24,9 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "hey! can you write the status updates in #incident today? Suga is busy, and he types one word per minute 😅 first one: what's the impact?",
-      "npcLine_vi": "này! hôm nay em viết các bản cập nhật tình hình trong kênh #incident được không? Suga bận, mà anh ấy gõ mỗi phút một chữ 😅 bản đầu tiên: ảnh hưởng (impact) là gì?",
-      "guide_vi": "Impact = ảnh hưởng: ai bị ảnh hưởng, bị gì, từ khi nào. Bản cập nhật tình hình (status update) tốt: ngắn, có thời gian, có con số. \"We're investigating\" = chúng tôi đang điều tra, câu chuẩn khi chưa biết nguyên nhân.",
+      "npcLine": "hey! can you draft the updates for #incident today? Daniel is leading the fix, and he types one word per minute when he debugs 😅 I'll post the client-facing version in Mara's channel. first one: what's the impact?",
+      "npcLine_vi": "này! hôm nay em soạn các bản cập nhật cho kênh #incident được không? Daniel đang chỉ huy xử lý, mà lúc debug anh ấy gõ mỗi phút một chữ 😅 bản gửi khách thì anh sẽ đăng trong kênh với Mara. bản đầu tiên: ảnh hưởng (impact) là gì?",
+      "guide_vi": "Impact = ảnh hưởng: ai bị ảnh hưởng, bị gì, từ khi nào. Fresher tuần thứ hai thường soạn bản cập nhật nội bộ; tech lead đăng bản gửi khách. Bản cập nhật tốt: ngắn, có thời gian, có con số. \"We're investigating\" = chúng tôi đang điều tra.",
       "choices": [
         {
           "text": "Impact: since 09:02, no users can log in to the web or the app. Users who are already logged in are not affected. We're investigating.",
@@ -39,8 +39,19 @@
           "next": "eta"
         },
         {
-          "text": "login is broken, we're on it 🔥 everybody is working hard, please be patient and don't send direct messages to Suga, he is very busy right now",
-          "text_vi": "login hỏng rồi, team đang xử lý 🔥 mọi người đều đang cố hết sức, làm ơn kiên nhẫn và đừng nhắn riêng cho anh Suga, anh ấy đang bận lắm",
+          "text": "Impact: all users can't login since 09:02. We are investigate.",
+          "text_vi": "Ảnh hưởng: từ 09:02 mọi người dùng không đăng nhập được. Team đang điều tra.",
+          "score": 12,
+          "explain_vi": "Gần đúng, nhưng ba lỗi: \"login\" là danh từ, động từ là \"log in\"; \"We are investigate\" → \"We're investigating\"; và nên nói rõ người đã đăng nhập sẵn thì không bị ảnh hưởng.",
+          "react": "close! \"log in\" (verb) and \"we're investigating\". and logged-in users?",
+          "react_vi": "gần rồi! \"log in\" (động từ) và \"we're investigating\". còn người đang đăng nhập sẵn?",
+          "better": "Impact: since 09:02, no users can log in. Users who are already logged in are not affected. We're investigating.",
+          "better_vi": "Ảnh hưởng: từ 09:02, không ai đăng nhập được. Người đã đăng nhập sẵn không bị ảnh hưởng. Team đang điều tra.",
+          "next": "eta"
+        },
+        {
+          "text": "login is broken, we're on it 🔥 everybody is working hard, please be patient and don't DM Daniel, he is very busy right now",
+          "text_vi": "login hỏng rồi, team đang xử lý 🔥 mọi người đều đang cố hết sức, làm ơn kiên nhẫn và đừng nhắn riêng cho anh Daniel, anh ấy đang bận lắm",
           "score": 10,
           "explain_vi": "Có tinh thần, nhưng thiếu thời gian và phạm vi ảnh hưởng.",
           "react": "the fire emoji is accurate 😅 but who's affected exactly? users read this too",
@@ -53,13 +64,13 @@
     },
     {
       "id": "eta",
-      "npcLine": "great 👍 people are asking for an ETA. Suga says \"soon\". what do we post?",
-      "npcLine_vi": "tuyệt 👍 mọi người đang hỏi ETA. Suga nói \"sớm thôi\". Tụi mình đăng gì đây?",
+      "npcLine": "great 👍 people are asking for an ETA. Daniel says \"soon\". what do we post?",
+      "npcLine_vi": "tuyệt 👍 mọi người đang hỏi ETA. Daniel nói \"sớm thôi\". Tụi mình đăng gì đây?",
       "guide_vi": "ETA = thời gian dự kiến hoàn thành. Khi chưa biết chắc, đừng bịa giờ. Hãy hẹn giờ cập nhật tiếp theo.",
       "choices": [
         {
-          "text": "No ETA yet, we're still looking for the root cause. Next update at 09:45, or earlier if we have news.",
-          "text_vi": "Chưa có thời gian dự kiến khắc phục (ETA), team vẫn đang tìm nguyên nhân gốc (root cause). Cập nhật tiếp theo lúc 09:45, hoặc sớm hơn nếu có tin mới.",
+          "text": "No ETA yet, we're still looking for the root cause. Next update at 09:45, or earlier.",
+          "text_vi": "Chưa có ETA, team vẫn đang tìm nguyên nhân gốc. Cập nhật tiếp lúc 09:45, hoặc sớm hơn.",
           "score": 25,
           "rep": {
             "team": 2
@@ -77,6 +88,17 @@
           "better": "No ETA yet. Next update at 09:45, or earlier if we have news.",
           "better_vi": "Chưa có thời gian dự kiến khắc phục (ETA). Cập nhật tiếp theo lúc 09:45, hoặc sớm hơn nếu có tin mới.",
           "retry": true
+        },
+        {
+          "text": "ETA: soon 🙏",
+          "text_vi": "ETA: sớm thôi 🙏",
+          "score": 10,
+          "explain_vi": "\"Soon\" không phải ETA, và không cho người đọc mốc nào. Nếu chưa biết, hãy hẹn giờ cập nhật tiếp theo.",
+          "react": "\"soon\" is what Daniel said 😅 when is the next update?",
+          "react_vi": "\"sớm thôi\" là câu Daniel nói mà 😅 khi nào cập nhật tiếp?",
+          "better": "No ETA yet. Next update at 09:45, or earlier if we have news.",
+          "better_vi": "Chưa có ETA. Cập nhật tiếp lúc 09:45, hoặc sớm hơn nếu có tin.",
+          "next": "workaround"
         }
       ]
     },
@@ -107,14 +129,25 @@
           "better": "If you're still logged in, please don't log out. For the demo, you can use the staging site.",
           "better_vi": "Nếu bạn vẫn đang đăng nhập, xin đừng đăng xuất. Cho buổi demo, mọi người có thể dùng trang staging.",
           "next": "mara"
+        },
+        {
+          "text": "don't log out 🙏",
+          "text_vi": "đừng đăng xuất nhé 🙏",
+          "score": 14,
+          "explain_vi": "Đúng một nửa. Đội sales cần cả phương án cho buổi demo: dùng trang staging.",
+          "react": "nice! and for the demo?",
+          "react_vi": "hay! còn buổi demo thì sao?",
+          "better": "Workaround: if you're still logged in, please don't log out. For the demo, you can use the staging site.",
+          "better_vi": "Cách tạm thời: nếu đang đăng nhập, đừng đăng xuất. Cho buổi demo, dùng trang staging.",
+          "next": "mara"
         }
       ]
     },
     {
       "id": "mara",
-      "npcLine": "uh oh. Mara just joined the channel 👀 \"Hi all. My boss asks: were our users' passwords leaked?? Please explain simply.\"",
-      "npcLine_vi": "ôi. Mara vừa vào kênh 👀 \"Chào mọi người. Sếp tôi hỏi: mật khẩu người dùng của chúng tôi có bị lộ không?? Giải thích đơn giản giúp tôi.\"",
-      "guide_vi": "Bất ngờ: khách hàng đang đọc kênh! Trả lời bằng ngôn ngữ đơn giản, không thuật ngữ, trấn an bằng sự thật. 💬 \"FYI\" (for your information) = \"thông tin để bạn biết\".",
+      "npcLine": "uh oh. Mara just wrote in our shared client channel 👀 \"Hi all. My boss asks: were our users' passwords leaked?? Please explain simply.\" I'll answer her. can you draft it for me?",
+      "npcLine_vi": "ôi. Mara vừa nhắn trong kênh chung với khách 👀 \"Chào mọi người. Sếp tôi hỏi: mật khẩu người dùng của chúng tôi có bị lộ không?? Giải thích đơn giản giúp tôi.\" Anh sẽ trả lời chị ấy. Em soạn giúp anh nhé?",
+      "guide_vi": "Khách hàng đang hỏi! Fresher soạn nháp, tech lead đăng. Viết bằng ngôn ngữ đơn giản, không thuật ngữ, trấn an bằng sự thật. 💬 \"FYI\" (for your information) = \"thông tin để bạn biết\".",
       "choices": [
         {
           "text": "Hi Mara, no passwords were leaked. A security certificate on our login server expired, so the app couldn't connect. FYI, we're renewing it now.",
@@ -123,16 +156,16 @@
           "rep": {
             "client": 2
           },
-          "explain_vi": "Trả lời thẳng câu hỏi, giải thích bằng lời đơn giản, nói đang làm gì. Mara yên tâm.",
+          "explain_vi": "Bản nháp trả lời thẳng câu hỏi, giải thích bằng lời đơn giản, nói đang làm gì. J-Hope đăng gần như nguyên văn.",
           "next": "resolved"
         },
         {
           "text": "The TLS handshake failed because the X.509 cert on the auth server expired, so the client could not complete the secure connection. We're renewing the cert.",
           "text_vi": "Bắt tay TLS (TLS handshake) thất bại vì chứng chỉ X.509 trên server xác thực hết hạn, nên client không hoàn tất được kết nối bảo mật. Bên tôi đang gia hạn chứng chỉ.",
           "score": 10,
-          "explain_vi": "Chính xác về kỹ thuật, nhưng Mara không hiểu chữ nào. 😵 Và bạn chưa trả lời câu hỏi về mật khẩu.",
-          "react": "100% correct, 0% understood 😅 Mara is a product owner, not a server. simpler?",
-          "react_vi": "đúng 100%, hiểu 0% 😅 Mara là chủ sản phẩm (product owner), không phải server. đơn giản hơn nha?",
+          "explain_vi": "Chính xác về kỹ thuật, nhưng Mara không hiểu chữ nào. 😵 Và bản nháp chưa trả lời câu hỏi về mật khẩu.",
+          "react": "100% correct, 0% understood 😅 if I post that, Mara will panic. simpler?",
+          "react_vi": "đúng 100%, hiểu 0% 😅 anh mà đăng câu này là Mara hoảng luôn. đơn giản hơn nha?",
           "better": "No passwords were leaked. A security certificate on our login server expired, so the app couldn't connect.",
           "better_vi": "Không có mật khẩu nào bị lộ. Một chứng chỉ bảo mật (security certificate) trên server đăng nhập của bên tôi đã hết hạn, nên app không kết nối được.",
           "next": "confused"
@@ -141,8 +174,8 @@
     },
     {
       "id": "confused",
-      "npcLine": "Mara: \"Sorry, I don't understand any of that. 😅 Yes or no: are the passwords safe?\"",
-      "npcLine_vi": "Mara: \"Xin lỗi, tôi không hiểu gì cả. 😅 Có hay không: mật khẩu có an toàn không?\"",
+      "npcLine": "J-Hope: \"Mara is waiting, and she just added: 'Yes or no: are the passwords safe?' can you give me a simpler line?\"",
+      "npcLine_vi": "J-Hope: \"Mara đang chờ, và chị ấy vừa nhắn thêm: 'Có hay không: mật khẩu có an toàn không?' em viết giúp anh câu đơn giản hơn nhé?\"",
       "guide_vi": "Khách hỏi có/không thì trả lời có/không trước, giải thích sau.",
       "choices": [
         {
@@ -170,8 +203,8 @@
     },
     {
       "id": "resolved",
-      "npcLine": "09:41: login works again! 🎉 time for the last update. make it count, Mr. Bank is in the channel too. he just reacted with 👀",
-      "npcLine_vi": "09:41: đăng nhập chạy lại rồi! 🎉 Đến bản cập nhật cuối. Viết cho chuẩn nhé, anh Bank cũng đang ở trong kênh. Anh ấy vừa thả 👀",
+      "npcLine": "09:41: login works again! 🎉 Daniel just confirmed it. time for the last update in #incident. make it count, Mr. Bank is in the channel too. he just reacted with 👀",
+      "npcLine_vi": "09:41: đăng nhập chạy lại rồi! 🎉 Daniel vừa xác nhận. Đến bản cập nhật cuối trong #incident. Viết cho chuẩn nhé, anh Bank cũng đang ở trong kênh. Anh ấy vừa thả 👀",
       "guide_vi": "Resolved = đã giải quyết. Bản cuối: trạng thái, thời gian, nguyên nhân ngắn gọn, bước tiếp theo.",
       "choices": [
         {
@@ -195,14 +228,25 @@
           "better": "Resolved at 09:41. Login works for all users. Cause: an expired certificate, now renewed.",
           "better_vi": "Đã khắc phục lúc 09:41. Đăng nhập hoạt động lại với mọi người dùng. Nguyên nhân: một chứng chỉ hết hạn, nay đã gia hạn.",
           "next": "end"
+        },
+        {
+          "text": "Fixed at 09:41 ✅ details in the postmortem.",
+          "text_vi": "Đã sửa lúc 09:41 ✅ chi tiết trong postmortem.",
+          "score": 14,
+          "explain_vi": "Có giờ và trạng thái, nhưng thiếu nguyên nhân và bước tiếp theo. CEO đọc bản cuối để biết chuyện gì đã xảy ra.",
+          "react": "good! but Bank will ask: what was the cause?",
+          "react_vi": "tốt! nhưng anh Bank sẽ hỏi: nguyên nhân là gì?",
+          "better": "Resolved at 09:41. Login works for all users. Cause: an expired certificate, now renewed.",
+          "better_vi": "Đã khắc phục lúc 09:41. Đăng nhập chạy lại với mọi người dùng. Nguyên nhân: chứng chỉ hết hạn, đã gia hạn.",
+          "next": "end"
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Mr. Bank changes his reaction from 👀 to 👍. J-Hope: \"in this company, that's basically a standing ovation.\" 👏",
-      "npcLine_vi": "Anh Bank đổi biểu cảm (reaction) từ 👀 sang 👍. J-Hope: \"ở công ty này, cái đó gần như là cả khán phòng đứng dậy vỗ tay đấy.\" 👏",
-      "guide_vi": "Bản cập nhật tình hình (status update): impact → ETA thật (hoặc giờ cập nhật tiếp) → cách xử lý tạm thời (workaround) → giải thích đơn giản cho khách → resolved kèm nguyên nhân và bước tiếp theo.",
+      "npcLine": "Mr. Bank changes his reaction from 👀 to 👍. J-Hope: \"I'll send Mara the same summary. and in this company, Bank's 👍 is basically a standing ovation.\" 👏",
+      "npcLine_vi": "Anh Bank đổi biểu cảm (reaction) từ 👀 sang 👍. J-Hope: \"anh sẽ gửi Mara bản tóm tắt y vậy. mà ở công ty này, 👍 của anh Bank gần như là cả khán phòng đứng dậy vỗ tay đấy.\" 👏",
+      "guide_vi": "Fresher soạn cập nhật nội bộ, tech lead đăng bản cho khách: impact → ETA thật (hoặc giờ cập nhật tiếp) → cách xử lý tạm thời (workaround) → giải thích đơn giản → resolved kèm nguyên nhân và bước tiếp theo.",
       "end": true
     }
   ]

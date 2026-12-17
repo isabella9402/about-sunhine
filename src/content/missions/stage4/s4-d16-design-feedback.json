@@ -81,6 +81,17 @@
           "score": 22,
           "explain_vi": "Chỉ ra chỗ người dùng sẽ bối rối: nhãn không thống nhất. Rất tinh.",
           "next": "labels"
+        },
+        {
+          "text": "honestly I'm not a designer, so I can't really judge it. it looks fine to me, that's all I can say",
+          "text_vi": "nói thật mình không phải designer, nên không đánh giá được. mình thấy ổn, mình chỉ nói được vậy thôi",
+          "score": 5,
+          "explain_vi": "Linh xin góp ý thật. \"Không phải designer\" không phải lý do: người dùng cũng không phải designer, và bạn đang nhìn bằng mắt người dùng.",
+          "react": "Users aren't designers either. That's why I asked you. 🙂",
+          "react_vi": "Người dùng cũng đâu phải designer. Vì thế mình mới hỏi bạn. 🙂",
+          "better": "the steps make sense, but I got lost at step 3. the labels aren't consistent",
+          "better_vi": "các bước hợp lý, nhưng mình bị lạc ở bước 3. các nhãn không thống nhất",
+          "retry": true
         }
       ]
     },
@@ -109,6 +120,15 @@
           "react_vi": "'Rồi chị ấy sẽ quen' là câu mình hay nói về font. Mara chẳng bao giờ quen.",
           "better": "what about a sticky Save button at the bottom? always visible, and the header stays clean",
           "better_vi": "hay là làm nút Lưu dính (sticky) ở dưới cùng? lúc nào cũng thấy, mà phần đầu trang vẫn gọn",
+          "next": "contrast"
+        },
+        {
+          "text": "maybe we can moving the Save button to the top and make the header more small?",
+          "text_vi": "hay là mình chuyển nút Save lên trên cùng và làm header nhỏ lại?",
+          "score": 10,
+          "explain_vi": "Hai lỗi hay gặp: \"can moving\" → \"can move\" (sau can là động từ nguyên mẫu); \"more small\" → \"smaller\" (tính từ ngắn thêm -er). Ý cũng chưa giải được chuyện header bị rối.",
+          "better": "what about a sticky Save button at the bottom? the header stays clean",
+          "better_vi": "hay mình làm nút Save dính ở dưới cùng? header vẫn gọn",
           "next": "contrast"
         }
       ]
@@ -139,6 +159,15 @@
           "better": "one more: the Save button is at the bottom of a long form. could we make it sticky?",
           "better_vi": "thêm một cái: nút Lưu nằm dưới đáy một form dài. mình làm nó dính (sticky) được không?",
           "next": "contrast"
+        },
+        {
+          "text": "I think it's good, but on laptop users not see the Save button at the bottom",
+          "text_vi": "mình thấy ổn, nhưng trên laptop người dùng không thấy nút Save ở dưới cùng",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng sai ngữ pháp: \"users not see\" thiếu trợ động từ → \"users don't see\"; \"on laptop\" thiếu mạo từ → \"on a laptop\".",
+          "better": "on a laptop, users don't see the Save button. could we make it sticky?",
+          "better_vi": "trên laptop người dùng không thấy nút Save. mình làm nó dính cố định được không?",
+          "next": "contrast"
         }
       ]
     },
@@ -149,8 +178,8 @@
       "guide_vi": "\"Accessibility\" = khả năng tiếp cận, để mọi người (kể cả người thị lực kém) đều dùng được. Độ tương phản thấp là lỗi accessibility phổ biến.",
       "choices": [
         {
-          "text": "it's elegant, but the contrast is too low. people with weak eyesight, or anyone on a sunny bus, can't read it. accessibility issue",
-          "text_vi": "thanh lịch thật, nhưng độ tương phản (contrast) thấp quá. người mắt kém, hay bất kỳ ai ngồi trên xe buýt giữa trời nắng, sẽ không đọc được. đây là vấn đề về khả năng tiếp cận (accessibility)",
+          "text": "it's elegant, but the contrast is too low. people with weak eyesight, or on a sunny bus, can't read it. accessibility issue",
+          "text_vi": "đẹp thì có, nhưng độ tương phản quá thấp. người mắt kém, hoặc ngồi trên xe buýt nắng chói, sẽ không đọc được. vấn đề về khả năng tiếp cận (accessibility)",
           "score": 25,
           "rep": {
             "team": 1
@@ -189,8 +218,8 @@
       "guide_vi": "Yêu cầu mới xuất hiện giữa chừng: người dùng ở nhiều múi giờ (time zone). Đề xuất hiển thị múi giờ và mặc định theo múi giờ của từng người. 💬 \"FYI\" = for your information, để bạn biết. 💬 \"good catch\" = phát hiện hay đấy.",
       "choices": [
         {
-          "text": "good catch from Mara. let's show the time zone next to the time, and default to each user's own. otherwise London gets it at 2 a.m.",
-          "text_vi": "Mara phát hiện hay đấy. mình hiện múi giờ bên cạnh giờ, và mặc định theo múi giờ của từng người dùng. không thì bên London sẽ nhận lúc 2 giờ sáng",
+          "text": "good catch from Mara. let's show the time zone next to the time, default to each user's own, so London doesn't get it at 2 a.m.",
+          "text_vi": "Mara phát hiện hay đấy. mình hiển thị múi giờ cạnh giờ gửi, mặc định theo múi giờ của từng người, để London không nhận lúc 2 giờ sáng",
           "score": 25,
           "rep": {
             "team": 1,
@@ -226,8 +255,8 @@
       "guide_vi": "\"Empty state\" = màn hình khi chưa có dữ liệu. Một empty state tốt giải thích ngắn gọn và chỉ bước tiếp theo.",
       "choices": [
         {
-          "text": "right now it's just a blank table. we need an empty state: a short message and a 'create your first report' button",
-          "text_vi": "hiện giờ nó chỉ là một bảng trống. mình cần một trạng thái trống (empty state): một dòng thông báo ngắn và nút \"tạo báo cáo đầu tiên\"",
+          "text": "just a blank table. we need an empty state: a short message and a 'create your first report' button",
+          "text_vi": "chỉ là một bảng trống. mình cần một màn hình trạng thái trống (empty state): một dòng ngắn và nút 'tạo báo cáo đầu tiên'",
           "score": 25,
           "rep": {
             "team": 1
@@ -244,6 +273,17 @@
           "react_vi": "Vậy thứ đầu tiên người dùng mới nhìn thấy là... không có gì. Rất tối giản. Tối giản quá.",
           "better": "we need an empty state: a short message and a 'create your first report' button",
           "better_vi": "mình cần một trạng thái trống (empty state): một dòng thông báo ngắn và nút \"tạo báo cáo đầu tiên\"",
+          "next": "end"
+        },
+        {
+          "text": "a loading spinner, I guess? that's what most apps show when there's no data yet",
+          "text_vi": "một biểu tượng đang tải (loading spinner) chắc vậy? đa số ứng dụng hiện thế khi chưa có dữ liệu",
+          "score": 8,
+          "explain_vi": "Spinner nghĩa là \"đang tải\", nên người dùng sẽ chờ mãi. Màn hình trống cần nói rõ chưa có gì và chỉ bước tiếp theo.",
+          "react": "a spinner forever? users will wait until they retire. 🙂",
+          "react_vi": "spinner mãi mãi? người dùng sẽ đợi tới lúc nghỉ hưu. 🙂",
+          "better": "we need an empty state: a short message and a 'create your first report' button",
+          "better_vi": "mình cần một empty state: một dòng ngắn và nút 'tạo báo cáo đầu tiên'",
           "next": "end"
         }
       ]

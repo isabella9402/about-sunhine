@@ -85,6 +85,15 @@
           "better": "yep, that's me, sorry! I renamed it and forgot it's a breaking change",
           "better_vi": "ừ, là mình, xin lỗi nhé! mình đổi tên mà quên mất đó là breaking change",
           "retry": true
+        },
+        {
+          "text": "ok yes, it's me 😅 I rename it yesterday because the style guide",
+          "text_vi": "ok đúng, là mình 😅 hôm qua mình đổi tên vì style guide",
+          "score": 12,
+          "explain_vi": "Ý đúng (nhận lỗi), nhưng: \"I rename it yesterday\" → \"I renamed it yesterday\" (có yesterday thì dùng quá khứ); \"because the style guide\" → \"because of the style guide\" (trước danh từ dùng because of).",
+          "better": "yep, that's me, sorry! I renamed it yesterday because of the style guide",
+          "better_vi": "đúng là mình, xin lỗi nhé! hôm qua mình đổi tên vì style guide",
+          "next": "why"
         }
       ]
     },
@@ -95,8 +104,8 @@
       "guide_vi": "\"Backward compatible\" = tương thích ngược: code cũ vẫn chạy. \"Deprecate\" = đánh dấu sắp bỏ, khuyên không dùng nữa. \"Migrate\" = chuyển sang cách mới.",
       "choices": [
         {
-          "text": "let's make it backward compatible: return both schedule_time and scheduledAt, deprecate the old one, and give teams time to move",
-          "text_vi": "mình làm cho nó tương thích ngược (backward compatible) nhé: trả về cả schedule_time lẫn scheduledAt, đánh dấu cái cũ là sắp ngừng dùng (deprecate), và cho các team thời gian chuyển đổi",
+          "text": "let's make it backward compatible: return both names, deprecate schedule_time, and give teams time to move",
+          "text_vi": "mình làm cho nó tương thích ngược: trả về cả hai tên, đánh dấu schedule_time là sắp bỏ (deprecate), và cho các team thời gian chuyển đổi",
           "score": 25,
           "rep": {
             "team": 1
@@ -150,6 +159,15 @@
           "better": "return both fields for a while, mark schedule_time as deprecated, and give teams time to move",
           "better_vi": "trả về cả hai trường một thời gian, đánh dấu schedule_time là deprecated, và cho các team thời gian chuyển đổi",
           "retry": true
+        },
+        {
+          "text": "we can rename it again later, but first we need discuss about it with the other teams",
+          "text_vi": "sau này mình đổi tên lại cũng được, nhưng trước hết mình cần bàn với các team khác",
+          "score": 10,
+          "explain_vi": "Ý đúng nhưng chưa có kế hoạch cụ thể. Hai lỗi hay gặp: \"need discuss\" → \"need to discuss\"; \"discuss about it\" → \"discuss it\".",
+          "better": "return both fields for a while, deprecate schedule_time, and discuss the date with the other teams",
+          "better_vi": "trả về cả hai trường một thời gian, đánh dấu schedule_time là sắp bỏ, và bàn ngày với các team khác",
+          "next": "announce"
         }
       ]
     },
@@ -160,8 +178,8 @@
       "guide_vi": "Thông báo thay đổi: nói rõ cái gì thay đổi, cần làm gì, hạn bao giờ, hỏi ai. 💬 \"heads-up\" = báo trước. 💬 \"ping me\" = nhắn mình.",
       "choices": [
         {
-          "text": "📢 heads-up: in the reports API, schedule_time is deprecated. please use scheduledAt. both work until March 1. questions? ping me!",
-          "text_vi": "📢 thông báo (heads-up): trong API báo cáo, schedule_time sắp ngừng dùng (deprecated). mọi người dùng scheduledAt nhé. cả hai vẫn chạy đến ngày 1/3. có câu hỏi thì nhắn mình!",
+          "text": "📢 reports API: schedule_time is deprecated, please use scheduledAt. both work until March 1. questions? ping me!",
+          "text_vi": "📢 reports API: schedule_time đã bị đánh dấu sắp bỏ (deprecated), mọi người dùng scheduledAt nhé. cả hai chạy được tới 1/3. có câu hỏi thì ping mình!",
           "score": 25,
           "rep": {
             "team": 1
@@ -196,8 +214,8 @@
       "guide_vi": "Pha bất ngờ thật của API: app điện thoại cũ sống rất lâu. \"Grace period\" = thời gian ân hạn. Đặt hạn theo dữ liệu thực tế (tỷ lệ người dùng bản cũ) thay vì theo ngày cố định.",
       "choices": [
         {
-          "text": "good point, I forgot about old app versions. let's keep schedule_time longer, until old versions drop below 5% of traffic. I'll track it",
-          "text_vi": "ý hay, mình quên mất các phiên bản app cũ. giữ schedule_time lâu hơn, đến khi phiên bản cũ chiếm dưới 5% lưu lượng. mình sẽ theo dõi",
+          "text": "good point, I forgot old app versions. let's keep schedule_time until they drop below 5% of traffic. I'll track it",
+          "text_vi": "ý hay, mình quên mất các bản app cũ. mình giữ schedule_time cho tới khi chúng còn dưới 5% lưu lượng. mình sẽ theo dõi",
           "score": 25,
           "rep": {
             "team": 1

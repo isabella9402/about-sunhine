@@ -71,6 +71,17 @@
           "better": "It says \"On branch main\". Is that okay?",
           "better_vi": "Nó ghi \"On branch main\" (đang ở nhánh main). Vậy có ổn không?",
           "retry": true
+        },
+        {
+          "text": "It says \"On branch main\" and something about changes not staged. Should I just commit everything?",
+          "text_vi": "Nó ghi \"On branch main\" và gì đó về thay đổi chưa staged. Mình cứ commit hết luôn nhé?",
+          "score": 14,
+          "explain_vi": "Đọc đúng dòng đầu là tốt, nhưng đừng vội commit hết khi chưa biết mình đang ở nhánh nào.",
+          "react": "Whoa, slow down. On main? Don't commit anything yet.",
+          "react_vi": "Ê, từ từ. Đang ở main à? Khoan commit gì đã.",
+          "better": "It says \"On branch main\". Is that okay?",
+          "better_vi": "Nó ghi \"On branch main\". Vậy có ổn không?",
+          "next": "twist"
         }
       ]
     },
@@ -88,6 +99,17 @@
             "team": 1
           },
           "explain_vi": "Cảm ơn ngầm (\"good catch\" = phát hiện hay) và hỏi ngay cách sửa. Không hoảng.",
+          "next": "switch"
+        },
+        {
+          "text": "Oh no! Sorry, I didn't know. Can you explain me how to move my changes to my branch?",
+          "text_vi": "Ôi không! Xin lỗi, mình không biết. Bạn giải thích cho mình cách chuyển thay đổi sang nhánh của mình được không?",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng \"explain me\" sai: \"explain\" cần \"to\" → \"explain to me\", hoặc gọn hơn: \"How do I move...?\"",
+          "react": "Sure! It's \"explain to me\", but \"how do I...\" is even shorter.",
+          "react_vi": "Được thôi! Là \"explain to me\" nhé, mà \"how do I...\" còn gọn hơn.",
+          "better": "Oh no, good catch. How do I move my changes to my branch?",
+          "better_vi": "Ôi không, may mà bạn phát hiện. Làm sao để chuyển thay đổi sang nhánh của mình?",
           "next": "switch"
         },
         {
@@ -126,6 +148,17 @@
           "better": "Okay, I understand. How do I move my changes to my branch?",
           "better_vi": "Ok, mình hiểu rồi. Làm sao để chuyển thay đổi sang nhánh của mình?",
           "next": "switch"
+        },
+        {
+          "text": "Okay, I understand. But that payment story is so funny, who did it? I promise I won't tell anyone 😄",
+          "text_vi": "Ừ, mình hiểu rồi. Nhưng chuyện trang thanh toán buồn cười ghê, ai làm vậy? Mình hứa không kể ai đâu 😄",
+          "score": 8,
+          "explain_vi": "Hiểu bài nhưng lạc đề sang chuyện tám. Quay lại việc chính: chuyển thay đổi sang nhánh.",
+          "react": "Nice try. Nobody talks about it. Now, your branch.",
+          "react_vi": "Hỏi khéo đấy. Không ai nhắc chuyện đó đâu. Giờ thì nhánh của bạn.",
+          "better": "Okay, I understand. How do I move my changes to my branch?",
+          "better_vi": "Ừ, mình hiểu rồi. Làm sao để chuyển thay đổi sang nhánh của mình?",
+          "next": "switch"
         }
       ]
     },
@@ -136,8 +169,8 @@
       "guide_vi": "\"Commit message\" = mô tả ngắn thay đổi. Bắt đầu bằng động từ, ngắn gọn, nói rõ đã làm gì.",
       "choices": [
         {
-          "text": "How about \"Fix login typo and update snapshots\"?",
-          "text_vi": "Ghi \"Fix login typo and update snapshots\" (Sửa lỗi chính tả ở login và cập nhật snapshot) được không?",
+          "text": "\"Fix login typo and update snapshots\"?",
+          "text_vi": "\"Fix login typo and update snapshots\" được không?",
           "score": 25,
           "rep": {
             "team": 1
@@ -155,6 +188,17 @@
           "better": "How about \"Fix login typo and update snapshots\"?",
           "better_vi": "Ghi \"Fix login typo and update snapshots\" (Sửa lỗi chính tả ở login và cập nhật snapshot) được không?",
           "retry": true
+        },
+        {
+          "text": "How about \"Fixed login typo, and also I updated snapshots because the tests was failing\"?",
+          "text_vi": "\"Fixed login typo, and also I updated snapshots because the tests was failing\" được không?",
+          "score": 10,
+          "explain_vi": "Commit message nên ngắn, ở dạng mệnh lệnh (\"Fix...\"). Và sai hòa hợp: \"the tests was\" → \"the tests were\".",
+          "react": "That's a diary entry, not a commit message 😄 And \"tests were\". Shorter?",
+          "react_vi": "Đó là nhật ký chứ đâu phải commit message 😄 Với lại \"tests were\". Ngắn hơn được không?",
+          "better": "\"Fix login typo and update snapshots\"?",
+          "better_vi": "\"Fix login typo and update snapshots\" được không?",
+          "next": "push"
         }
       ]
     },
@@ -181,6 +225,17 @@
           "better": "It says \"fatal: no upstream branch\". Did I break something?",
           "better_vi": "Nó ghi \"fatal: no upstream branch\" (chưa có nhánh tương ứng trên remote). Mình làm hỏng gì rồi à?",
           "retry": true
+        },
+        {
+          "text": "It says \"fatal: no upstream branch\". Should I try \"git push --force\"? I saw it on Stack Overflow.",
+          "text_vi": "Nó ghi \"fatal: no upstream branch\". Mình thử \"git push --force\" nhé? Mình thấy trên Stack Overflow.",
+          "score": 4,
+          "explain_vi": "\"--force\" có thể ghi đè lịch sử của người khác. Đừng chạy lệnh bạn chưa hiểu, hãy hỏi trước.",
+          "react": "NO. Never force-push because Stack Overflow said so. Deep breath.",
+          "react_vi": "KHÔNG. Đừng bao giờ force-push chỉ vì Stack Overflow bảo. Hít thở sâu.",
+          "better": "It says \"fatal: no upstream branch\". Did I break something?",
+          "better_vi": "Nó ghi \"fatal: no upstream branch\". Mình làm hỏng gì à?",
+          "retry": true
         }
       ]
     },
@@ -198,6 +253,17 @@
             "team": 1
           },
           "explain_vi": "Báo kết quả và nói bước tiếp theo. Đúng quy trình.",
+          "next": "end"
+        },
+        {
+          "text": "It worked! Now I'll open the pull request and ask RM to approve it fast, because it's only one word.",
+          "text_vi": "Được rồi! Giờ mình mở pull request và nhờ anh RM duyệt nhanh, vì chỉ có một chữ thôi.",
+          "score": 12,
+          "explain_vi": "Mở PR là đúng, nhưng giục \"duyệt nhanh vì chỉ một chữ\" dễ khiến reviewer khó chịu. Cứ ping lịch sự.",
+          "react": "One word and 14 snapshots 😄 Let him review it properly.",
+          "react_vi": "Một chữ và 14 snapshot đấy 😄 Để anh ấy review cho đàng hoàng.",
+          "better": "It worked! I'll open the pull request and ping RM for a review.",
+          "better_vi": "Được rồi! Mình sẽ mở pull request và ping anh RM review.",
           "next": "end"
         },
         {

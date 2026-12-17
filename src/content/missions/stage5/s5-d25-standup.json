@@ -23,8 +23,8 @@
       "guide_vi": "Handover = bàn giao công việc. Khi có người nghỉ việc, ưu tiên số một là bàn giao: những gì chỉ người đó biết phải được ghi lại hoặc chuyển cho người khác hôm nay.",
       "choices": [
         {
-          "text": "Morning! The RFC got its sign-off yesterday. Today my priority is RM's handover: two hours booked with him at ten, so nothing important leaves with him.",
-          "text_vi": "Chào buổi sáng! Hôm qua RFC đã được duyệt. Hôm nay ưu tiên của em là bàn giao với anh RM: em đã đặt hai tiếng với anh ấy lúc mười giờ, để không có gì quan trọng đi theo anh ấy.",
+          "text": "Morning! The RFC got its sign-off yesterday. Today: RM's handover, two hours at ten, so nothing important leaves with him.",
+          "text_vi": "Chào buổi sáng! Hôm qua RFC đã được duyệt. Hôm nay: bàn giao với anh RM, hai tiếng từ mười giờ, để không có gì quan trọng đi theo anh ấy.",
           "score": 25,
           "rep": {
             "team": 1
@@ -40,13 +40,22 @@
           "next": "rm"
         },
         {
-          "text": "Today I'm sad. That's my update. I'm going to miss RM a lot, and it's hard to think about work today, so please be gentle with me.",
-          "text_vi": "Hôm nay em buồn. Đó là cập nhật của em. Em sẽ nhớ anh RM lắm, hôm nay khó nghĩ chuyện công việc quá, mọi người nhẹ nhàng với em nhé.",
+          "text": "Today I'm sad. That's my update. I'll miss RM, so please be gentle with me.",
+          "text_vi": "Hôm nay em buồn. Đó là cập nhật của em. Em sẽ nhớ anh RM, nên mọi người nhẹ tay với em nhé.",
           "score": 4,
           "explain_vi": "Cảm xúc rất thật, nhưng team vẫn cần biết bạn làm gì hôm nay. 🥲",
           "react": "Big hug. 🥲 Now, what are you actually working on today?",
           "react_vi": "Ôm em một cái nào. 🥲 Giờ thì hôm nay em thực sự làm gì?",
           "retry": true
+        },
+        {
+          "text": "Yesterday the RFC get signed off. Today I'm with RM for the handover.",
+          "text_vi": "Hôm qua RFC đã được duyệt. Hôm nay em làm bàn giao với anh RM.",
+          "score": 12,
+          "explain_vi": "Đúng khung, nhưng sai thì: \"Yesterday the RFC get signed off\" → \"got signed off\" (quá khứ).",
+          "better": "Yesterday the RFC got signed off. Today I'm with RM for the handover.",
+          "better_vi": "Hôm qua RFC đã được duyệt. Hôm nay em làm bàn giao với anh RM.",
+          "next": "rm"
         }
       ]
     },
@@ -57,8 +66,8 @@
       "guide_vi": "Loose ends = việc còn dang dở. On the radar = đang được theo dõi, chưa làm ngay. Mỗi việc dang dở cần một người nhận cụ thể, hoặc ghi rõ là để theo dõi sau.",
       "choices": [
         {
-          "text": "One owner each. Hana documents the build script with RM today. I'll take his on-call week. The printer stays on the radar. Suga, could you look next week?",
-          "text_vi": "Mỗi việc một người phụ trách. Hôm nay Hana cùng anh RM viết tài liệu cho script build. Em nhận tuần trực sự cố (on-call) của anh ấy. Máy in thì vẫn để trong tầm theo dõi. Anh Suga xem giúp vào tuần sau được không?",
+          "text": "One owner each: Hana documents the build script with RM today, I take his on-call week, Suga takes the printer.",
+          "text_vi": "Mỗi việc một người: hôm nay Hana cùng anh RM viết tài liệu cho script build, em nhận tuần trực của anh ấy, anh Suga lo cái máy in.",
           "score": 25,
           "rep": {
             "team": 1
@@ -67,8 +76,8 @@
           "next": "locked"
         },
         {
-          "text": "Let's just vibe today and figure it out after he leaves. Worst case, we spam RM in Da Nang with voice notes until he finally answers 😅",
-          "text_vi": "Hôm nay cứ chill đi rồi tính sau khi anh ấy đi. Tệ nhất thì spam tin nhắn thoại cho anh RM ở Đà Nẵng tới khi anh ấy chịu trả lời 😅",
+          "text": "Let's just vibe today and figure it out later. Worst case, we spam RM in Da Nang 😅",
+          "text_vi": "Hôm nay cứ thả lỏng đi, tính sau. Tệ nhất thì mình nhắn dồn dập cho anh RM ở Đà Nẵng 😅",
           "score": 6,
           "explain_vi": "Định \"spam\" RM sau khi anh ấy nghỉ là rủi ro: anh ấy sẽ bận và có thể không nghe máy. Kiến thức phải được ghi lại và giao cho người phụ trách ngay hôm nay.",
           "react": "Spam him in Da Nang? He'll block us between two bowls of mi Quang.",
@@ -95,8 +104,8 @@
       "guide_vi": "Mất quyền truy cập đúng ngày bàn giao: chuyện rất thật. Nhờ mở lại tạm thời có thời hạn rõ ràng (vẫn đúng nguyên tắc least privilege), và có phương án tạm trong lúc chờ.",
       "choices": [
         {
-          "text": "No panic. Suga, could you re-enable RM's account until 6 p.m., read-only if possible? RM, let's start on my laptop meanwhile.",
-          "text_vi": "Đừng hoảng. Anh Suga mở lại tài khoản của anh RM tới 6 giờ chiều giúp em được không, chỉ quyền đọc (read-only) nếu được? Anh RM, trong lúc chờ mình làm trên laptop của em trước nhé.",
+          "text": "No panic. Suga, could you re-enable RM's account until 6 p.m., read-only if possible? RM, use my laptop meanwhile.",
+          "text_vi": "Đừng hoảng. Anh Suga, anh mở lại tài khoản của anh RM tới 6 giờ chiều được không, chỉ quyền đọc nếu được? Anh RM, trong lúc chờ anh dùng laptop của em nhé.",
           "score": 25,
           "rep": {
             "team": 1
@@ -105,8 +114,8 @@
           "next": "end"
         },
         {
-          "text": "Suga, can you give RM admin rights for today? It's his last day, and he's earned a bit of trust after all these years, and then the handover will be fast.",
-          "text_vi": "Anh Suga, hôm nay anh cấp quyền admin cho anh RM được không? Hôm nay là ngày cuối của anh ấy, sau ngần ấy năm anh ấy cũng đáng được tin một chút, vậy bàn giao sẽ nhanh.",
+          "text": "Suga, can you give RM admin rights for today? It's his last day, and the handover will be faster.",
+          "text_vi": "Anh Suga, anh cấp quyền admin cho anh RM hôm nay được không? Ngày cuối của anh ấy rồi, mà bàn giao sẽ nhanh hơn.",
           "score": 10,
           "explain_vi": "Admin là quá nhiều cho một buổi bàn giao. Chỉ cần mở lại tài khoản tạm thời, quyền đọc là đủ.",
           "react": "Admin for a handover? That's a sledgehammer for a thumbtack.",

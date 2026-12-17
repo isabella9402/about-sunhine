@@ -42,18 +42,29 @@
           "better": "Yesterday I fixed the old-password bug. Today I'll add the troubleshooting tips to the setup guide. No blockers.",
           "better_vi": "Hôm qua em đã sửa bug mật khẩu cũ. Hôm nay em sẽ thêm các mẹo xử lý sự cố (troubleshooting) vào hướng dẫn cài đặt. Không có vướng mắc gì.",
           "retry": true
+        },
+        {
+          "text": "Yesterday I fix the old-password bug. Today the troubleshooting tips. No blocker.",
+          "text_vi": "Hôm qua em sửa bug mật khẩu cũ. Hôm nay làm mẹo xử lý sự cố. Không vướng mắc.",
+          "score": 12,
+          "explain_vi": "Đủ ý nhưng sai thì: \"Yesterday I fix\" → \"Yesterday I fixed\". Và \"Today I'll add...\" thành câu đầy đủ sẽ rõ hơn.",
+          "react": "Fixed, mate, past tense. And today you'll add the tips?",
+          "react_vi": "\"Fixed\" nhé, thì quá khứ. Còn hôm nay em sẽ thêm các mẹo à?",
+          "better": "Yesterday I fixed the old-password bug. Today I'll add the troubleshooting tips to the setup guide.",
+          "better_vi": "Hôm qua em sửa bug mật khẩu cũ. Hôm nay em sẽ thêm mẹo xử lý sự cố vào hướng dẫn cài đặt.",
+          "next": "alert"
         }
       ]
     },
     {
       "id": "alert",
-      "npcLine": "BEEP BEEP BEEP. 📟 Suga's phone. He reads it, and for the first time this year, he is fully awake: \"Login is down in prod. 100% errors. Since 09:02.\"",
-      "npcLine_vi": "BÍP BÍP BÍP. 📟 Điện thoại của Suga. Anh ấy đọc, và lần đầu tiên trong năm nay, anh ấy tỉnh hẳn: \"Đăng nhập bị sập trên prod. 100% lỗi. Từ 09:02.\"",
+      "npcLine": "BEEP BEEP BEEP. 📟 Daniel's phone. He's on call this week. He reads it, and for the first time this year, he forgets his coffee: \"Login is down in prod. 100% errors. Since 09:02.\"",
+      "npcLine_vi": "BÍP BÍP BÍP. 📟 Điện thoại của Daniel. Tuần này anh ấy trực (on-call). Anh ấy đọc, và lần đầu tiên trong năm nay, anh ấy quên cả ly cà phê: \"Đăng nhập bị sập trên prod. 100% lỗi. Từ 09:02.\"",
       "guide_vi": "Bị ngắt ngang bởi một alert (cảnh báo tự động)! 💬 \"in prod\" (production) = trên môi trường thật, khách hàng đang dùng. Lỗi in prod quan trọng hơn mọi thứ khác trong stand-up.",
       "choices": [
         {
-          "text": "That's right after the release. Should we stop the stand-up and help Suga?",
-          "text_vi": "Ngay sau bản release luôn. Mình có nên dừng stand-up để giúp anh Suga không ạ?",
+          "text": "That's right after the release. Should we stop the stand-up and help Daniel?",
+          "text_vi": "Ngay sau bản release luôn. Mình có nên dừng stand-up để giúp anh Daniel không ạ?",
           "score": 25,
           "rep": {
             "team": 2
@@ -66,11 +77,22 @@
           "text_vi": "Dạ ok, nhưng mình làm xong stand-up đã. Jimin, cập nhật của bạn? Chỉ hai phút nữa thôi, cảnh báo chờ chút cũng được.",
           "score": 8,
           "explain_vi": "Khách hàng không đăng nhập được, mà team vẫn đang nói về icon. Lỗi in prod luôn được ưu tiên.",
-          "react": "Suga is AWAKE. That's the real alert. Let's move!",
-          "react_vi": "Em ơi, Suga đang TỈNH đấy. Đó mới là báo động thật. Đi thôi!",
-          "better": "That's right after the release. Should we stop the stand-up and help Suga?",
+          "react": "Mate, Daniel forgot his COFFEE. That's a real alarm. Let's go!",
+          "react_vi": "Em ơi, Daniel quên cả CÀ PHÊ đấy. Đó mới là báo động thật. Đi thôi!",
+          "better": "That's right after the release. Should we stop the stand-up and help Daniel?",
           "better_vi": "Ngay sau bản release luôn. Mình có nên dừng stand-up để giúp anh Suga không ạ?",
           "next": "late"
+        },
+        {
+          "text": "Prod is down? Oh no 😱",
+          "text_vi": "Prod sập á? Ôi không 😱",
+          "score": 12,
+          "explain_vi": "Phản ứng tự nhiên, nhưng chưa giúp được gì. Nối dữ kiện (lỗi ngay sau release) và đề xuất dừng stand-up.",
+          "react": "Yep. So... what do we do?",
+          "react_vi": "Đúng. Vậy... mình làm gì?",
+          "better": "That's right after the release. Should we stop the stand-up and help Daniel?",
+          "better_vi": "Ngay sau bản release luôn. Mình có nên dừng stand-up để giúp anh Daniel không ạ?",
+          "next": "roles"
         }
       ]
     },
@@ -105,13 +127,13 @@
     },
     {
       "id": "roles",
-      "npcLine": "Stand-up is over! Suga leads the incident. Jungkook checks the release. Fresher, what can you do?",
-      "npcLine_vi": "Dừng stand-up! Suga chỉ huy xử lý sự cố. Jungkook kiểm tra bản release. Fresher, em làm được gì?",
+      "npcLine": "Stand-up is over! Daniel leads the incident. Jungkook checks the release. Fresher, what can you do?",
+      "npcLine_vi": "Dừng stand-up! Daniel chỉ huy xử lý sự cố. Jungkook kiểm tra bản release. Fresher, em làm được gì?",
       "guide_vi": "💬 \"I'm on it\" = \"tôi đang xử lý / tôi nhận việc này\". Trong sự cố, hãy nhận một việc cụ thể mà bạn làm được, đừng nhận việc quá sức.",
       "choices": [
         {
-          "text": "I'm on it: I'll test the login on staging and the app, and send Suga the error messages and screenshots.",
-          "text_vi": "Em làm ngay ạ: em sẽ test đăng nhập trên staging và trên app, rồi gửi anh Suga các thông báo lỗi và ảnh chụp màn hình.",
+          "text": "I'm on it: I'll test the login on staging and the app, and send Daniel the errors and screenshots.",
+          "text_vi": "Em làm ngay ạ: em sẽ test đăng nhập trên staging và trên app, rồi gửi anh Daniel lỗi và ảnh chụp màn hình.",
           "score": 25,
           "rep": {
             "team": 2
@@ -126,8 +148,19 @@
           "explain_vi": "Nhiệt tình, nhưng sửa trên prod mà không phối hợp có thể làm tệ hơn. Nhận một việc cụ thể thôi.",
           "react": "Change prod alone, in ten minutes, mid-incident? That's incident number two.",
           "react_vi": "Một mình sửa prod, trong mười phút, giữa sự cố? Đó là sự cố số hai đấy.",
-          "better": "I'm on it: I'll test the login on staging and send Suga the error messages and screenshots.",
+          "better": "I'm on it: I'll test the login on staging and send Daniel the error messages and screenshots.",
           "better_vi": "Em làm ngay ạ: em sẽ test đăng nhập trên staging rồi gửi anh Suga các thông báo lỗi và ảnh chụp màn hình.",
+          "next": "end"
+        },
+        {
+          "text": "I can help test, I think?",
+          "text_vi": "Chắc em giúp test được ạ?",
+          "score": 12,
+          "explain_vi": "Đúng hướng nhưng mơ hồ. \"I'm on it\" + một việc cụ thể (test ở đâu, gửi gì cho ai) giúp người chỉ huy sự cố phân việc nhanh.",
+          "react": "Test what, exactly? And send it to who?",
+          "react_vi": "Test cái gì cụ thể? Rồi gửi cho ai?",
+          "better": "I'm on it: I'll test the login on staging and the app, and send Daniel the error messages.",
+          "better_vi": "Em làm ngay: em test đăng nhập trên staging và app, rồi gửi anh Daniel các thông báo lỗi.",
           "next": "end"
         }
       ]

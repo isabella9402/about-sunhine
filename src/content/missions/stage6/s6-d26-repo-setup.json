@@ -74,8 +74,8 @@
       "npcLine_vi": "tên khách, rồi mục đích. vậy là \"mara-manager-app\". bốn cái repo \"final-v2\" là của Jungkook. cậu ấy bảo đó là \"bản nháp\". một cái có 300 commit. ok, giờ ai được quyền ghi?",
       "choices": [
         {
-          "text": "+1 on the name 👍 write access for the five of us on the project, read for everyone else. least privilege, like you always say",
-          "text_vi": "đồng ý cái tên 👍 quyền ghi cho năm người trong dự án, những người khác chỉ được đọc. đặc quyền tối thiểu (least privilege), như bạn vẫn hay nói",
+          "text": "+1 👍 write access for the five of us, read for everyone else. least privilege, like you always say",
+          "text_vi": "+1 👍 quyền ghi cho năm người tụi mình, quyền đọc cho mọi người còn lại. quyền tối thiểu, như anh hay nói",
           "score": 25,
           "rep": {
             "team": 1
@@ -84,14 +84,23 @@
           "next": "protect"
         },
         {
-          "text": "everyone, i guess. it's easier than listing names, and then nobody has to ask for access later, and we can fix it later if somebody deletes something",
-          "text_vi": "chắc là cho mọi người luôn. vậy dễ hơn liệt kê tên, về sau khỏi ai phải xin quyền, mà nếu có ai xóa gì thì sửa sau",
+          "text": "everyone, i guess. it's easier than listing names, and we can fix it later if somebody deletes something",
+          "text_vi": "chắc là tất cả mọi người. dễ hơn liệt kê tên, có ai xóa nhầm gì thì sửa sau",
           "score": 10,
           "explain_vi": "Dễ hơn, cho tới ngày có người xóa nhầm nhánh của người khác.",
           "react": "easier until someone force-pushes to main at 5pm on a friday",
           "react_vi": "dễ cho tới khi có người ép đè (force-push) lên main lúc 5 giờ chiều thứ sáu",
           "better": "write access for the five of us on the project, read access for everyone else",
           "better_vi": "quyền ghi cho năm người trong dự án, quyền đọc cho những người khác",
+          "next": "protect"
+        },
+        {
+          "text": "+1 for the name. write access only for five people in project, and read access for the everyone else in company",
+          "text_vi": "+1 cho cái tên. quyền ghi chỉ cho năm người trong dự án, quyền đọc cho mọi người còn lại trong công ty",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng: \"in project\" → \"on the project\"; \"the everyone else\" → \"everyone else\" (everyone không đi với the).",
+          "better": "+1 for the name. write access only for the five people on the project, read access for everyone else",
+          "better_vi": "+1 cho cái tên. quyền ghi chỉ cho năm người trong dự án, quyền đọc cho mọi người còn lại",
           "next": "protect"
         }
       ]
@@ -103,8 +112,8 @@
       "guide_vi": "Branch protection = khóa nhánh chính: phải qua yêu cầu gộp code (pull request), có người duyệt, test phải pass. 💬 \"Green tests\" = test chạy xanh (thành công). \"Push to main\" = đẩy code thẳng lên nhánh chính, bỏ qua review.",
       "choices": [
         {
-          "text": "yes please: branch protection with one approval and green tests, no exceptions. i'll talk to Jungkook myself. small changes break things too",
-          "text_vi": "có nhé: bảo vệ nhánh (branch protection) với một lượt duyệt và test xanh, không ngoại lệ. mình sẽ tự nói chuyện với Jungkook. thay đổi nhỏ cũng làm hỏng được mọi thứ",
+          "text": "yes: branch protection, one approval, green tests, no exceptions. i'll talk to Jungkook myself",
+          "text_vi": "có: bảo vệ nhánh (branch protection), một lượt duyệt, test xanh, không ngoại lệ. mình sẽ tự nói với Jungkook",
           "score": 25,
           "rep": {
             "team": 1
@@ -120,12 +129,12 @@
           "next": "twist"
         },
         {
-          "text": "maybe skip it for Jungkook, he's careful and he knows the code better than anyone, so he doesn't really need a review, and it will save us a lot of waiting time",
-          "text_vi": "chắc bỏ qua cho Jungkook đi, bạn ấy cẩn thận mà rành code hơn ai hết, nên đâu thật sự cần review, mà còn đỡ mất khối thời gian chờ",
+          "text": "maybe skip it for Jungkook, he's careful and knows the code better than anyone, so a review would only slow him down",
+          "text_vi": "chắc bỏ qua cho Jungkook, cậu ấy cẩn thận và hiểu code hơn ai hết, nên review chỉ làm cậu ấy chậm lại",
           "score": 10,
           "explain_vi": "40 phút sập đăng nhập nói điều ngược lại. Luật chung phải cho mọi người.",
-          "react": "careful. he said those exact words right before 40 minutes of no login",
-          "react_vi": "cẩn thận á. cậu ấy nói đúng câu đó ngay trước 40 phút sập đăng nhập",
+          "react": "easier until someone force-pushes to main an hour before the demo",
+          "react_vi": "dễ cho tới khi có người ép đè (force-push) lên main một tiếng trước buổi demo",
           "better": "yes please: branch protection with one approval and green tests, no exceptions. i'll talk to Jungkook myself",
           "better_vi": "có nhé: bảo vệ nhánh (branch protection) với một lượt duyệt và test xanh, không ngoại lệ. mình sẽ tự nói chuyện với Jungkook",
           "next": "twist"
@@ -150,8 +159,8 @@
       "guide_vi": "Twist rất thật: yêu cầu bảo mật/pháp lý của khách thay đổi cả hạ tầng. Đừng lách luật. Hỏi lại khách xem có phương án nào (mirror, runner riêng), hoặc xác nhận với người hiểu hợp đồng. 💬 \"It's always DNS\" = câu đùa \"lỗi gì cũng do DNS\".",
       "choices": [
         {
-          "text": "good catch. let's not fight the contract. could you ask Mara's IT if we can mirror the repo to their GitLab and keep our pipeline? if not, we move everything to theirs",
-          "text_vi": "phát hiện hay đấy. đừng chống lại hợp đồng. bạn hỏi bên IT của Mara xem mình có thể nhân bản (mirror) repo sang GitLab của họ mà vẫn giữ pipeline của mình không? nếu không thì chuyển hết sang bên họ",
+          "text": "good catch. let's not fight the contract. could Mara's IT let us mirror the repo to their GitLab and keep our pipeline?",
+          "text_vi": "bắt lỗi hay. mình đừng cãi hợp đồng. IT bên Mara có cho mình tạo bản sao repo sang GitLab của họ và giữ pipeline của mình không?",
           "score": 25,
           "rep": {
             "client": 1,
@@ -168,8 +177,8 @@
           "next": "legal"
         },
         {
-          "text": "nobody reads appendix C. let's just use our repo, and if Mara ever asks, the project will be too far along to move anyway and nobody will notice. It's only a formality, after all.",
-          "text_vi": "chẳng ai đọc phụ lục C đâu. cứ dùng repo của mình đi, nếu Mara có hỏi thì dự án cũng đi xa quá rồi, chẳng chuyển được nữa, mà cũng chẳng ai để ý. Dù sao cũng chỉ là thủ tục thôi.",
+          "text": "nobody reads appendix C. let's use our repo, and if Mara ever asks, the project will be too far along to move anyway",
+          "text_vi": "chẳng ai đọc phụ lục C đâu. cứ dùng repo của mình, nếu Mara có hỏi thì dự án cũng đã đi quá xa để chuyển rồi",
           "score": 5,
           "explain_vi": "Daniel vừa đọc. Và khách chắc chắn cũng đọc. Vi phạm hợp đồng ngay tuần đầu là kỷ lục không ai muốn.",
           "react": "i read it. so their lawyer read it too. lawyers read everything",
@@ -197,8 +206,8 @@
       "npcLine_vi": "Copter trả lời trong 40 giây. Copter lúc nào cũng trả lời trong 40 giây. \"nghĩa là bản chính phải ở bên họ. mirror thì được nếu họ đồng ý. còn P'Bank bảo: giỏi lắm vì đã đọc phụ lục C. chẳng ai đọc phụ lục C cả\"",
       "choices": [
         {
-          "text": "perfect. then main copy on their GitLab, a mirror for our pipeline, and i'll email Mara today to get it approved in writing",
-          "text_vi": "tuyệt. vậy bản chính để trên GitLab của họ, một bản nhân bản (mirror) cho pipeline của mình, và hôm nay mình sẽ email Mara để xin duyệt bằng văn bản",
+          "text": "perfect: main copy on their GitLab, a mirror for our pipeline, and i'll get Mara's approval in writing today",
+          "text_vi": "tuyệt: bản chính trên GitLab của họ, một bản sao cho pipeline của mình, và hôm nay mình sẽ xin Mara duyệt bằng văn bản",
           "score": 25,
           "rep": {
             "client": 1
@@ -207,14 +216,23 @@
           "next": "access"
         },
         {
-          "text": "ok cool, we'll figure it out. i'll talk to the team about where to host the code and let you know sometime this week. let's talk again soon",
-          "text_vi": "ok ngon, rồi tính sau. mình sẽ bàn với team xem để code ở đâu rồi trong tuần báo bạn. nói chuyện sau nhé",
+          "text": "ok cool, we'll figure it out. i'll talk to the team about where to host the code and get back to you this week",
+          "text_vi": "ok, để tính sau. mình sẽ bàn với team chuyện để code ở đâu rồi báo anh trong tuần này",
           "score": 10,
           "explain_vi": "Chưa có quyết định, chưa có người làm. \"Figure it out\" khi nào?",
           "react": "'sometime this week' is how this repo ends up called new-app-final-v3",
           "react_vi": "'trong tuần này' là con đường để repo này thành new-app-final-v3",
           "better": "then main copy on their GitLab, a mirror for our pipeline, and i'll email Mara today to get it approved in writing",
           "better_vi": "vậy bản chính để trên GitLab của họ, một bản nhân bản (mirror) cho pipeline của mình, và hôm nay mình sẽ email Mara để xin duyệt bằng văn bản",
+          "next": "access"
+        },
+        {
+          "text": "perfect, so the main copy is in their GitLab and we keep a mirror for us. i will email to Mara for approve it today",
+          "text_vi": "tuyệt, vậy bản chính nằm trên GitLab của họ và mình giữ một bản sao cho mình. hôm nay mình sẽ email cho Mara để chị ấy duyệt",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng: \"email to Mara\" → \"email Mara\" (email là động từ, không cần to); \"for approve it\" → \"to approve it\" (chỉ mục đích dùng to + động từ).",
+          "better": "perfect, so the main copy is on their GitLab and we keep a mirror. i'll email Mara today to approve it",
+          "better_vi": "tuyệt, vậy bản chính nằm trên GitLab của họ và mình giữ một bản sao. hôm nay mình sẽ email Mara để chị ấy duyệt",
           "next": "access"
         }
       ]
@@ -226,8 +244,8 @@
       "guide_vi": "Thiếu quyền truy cập là twist kinh điển của tuần đầu dự án. Tech Lead giỏi: yêu cầu cấp quyền ngay, và sắp xếp việc không cần quyền đó cho team trong lúc chờ.",
       "choices": [
         {
-          "text": "let's request all five accounts today. meanwhile Jungkook can build against mock data locally, and Jimin starts the UI. nobody is blocked, just a little slower",
-          "text_vi": "hôm nay xin luôn cả năm tài khoản nhé. trong lúc chờ, Jungkook làm với dữ liệu giả lập (mock data) trên máy, còn Jimin bắt đầu làm UI. không ai bị kẹt, chỉ chậm hơn chút thôi",
+          "text": "let's request all five accounts today. meanwhile Jungkook builds against mock data and Jimin starts the UI. nobody's blocked, just slower",
+          "text_vi": "mình xin cả năm tài khoản ngay hôm nay. trong lúc chờ, Jungkook làm với dữ liệu giả và Jimin bắt đầu phần giao diện. không ai bị chặn, chỉ chậm hơn chút",
           "score": 25,
           "rep": {
             "team": 1
@@ -247,8 +265,8 @@
           "retry": true
         },
         {
-          "text": "can you ask them to hurry up? we can't do anything until the accounts arrive, so please escalate it to their manager and keep us posted and tell them it is really urgent",
-          "text_vi": "bạn hối họ nhanh lên được không? chưa có tài khoản thì mình chẳng làm được gì, nên báo lên quản lý của họ (escalate) giúp mình, cập nhật cho tụi mình và nói với họ là gấp lắm",
+          "text": "can you ask them to hurry up? we can't do anything until the accounts arrive, so please escalate it to their manager",
+          "text_vi": "anh nhờ họ làm nhanh lên được không? chưa có tài khoản thì mình chẳng làm được gì, nên anh báo lên quản lý của họ giúp",
           "score": 10,
           "explain_vi": "Hối thúc thì được, nhưng team vẫn ngồi chờ ba ngày. Hãy sắp xếp việc trong lúc chờ.",
           "react": "i can poke them. but three days of everyone staring at me is a lot",

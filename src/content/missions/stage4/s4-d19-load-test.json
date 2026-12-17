@@ -81,6 +81,15 @@
           "better": "They see an error and get no report. That's 500 angry managers. How many users do we expect at peak time?",
           "better_vi": "Họ sẽ thấy lỗi và không nhận được báo cáo. Tức là 500 quản lý bực mình. Giờ cao điểm mình dự kiến bao nhiêu người dùng?",
           "retry": true
+        },
+        {
+          "text": "Those users will angry and call Mara. We should find out the real peak number first.",
+          "text_vi": "Những người dùng đó sẽ bực và gọi cho chị Mara. Mình nên tìm con số cao điểm thực tế trước.",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng thiếu động từ: \"will angry\" → \"will be angry\" (angry là tính từ, cần be).",
+          "better": "Those users will be angry and call Mara. How many users do we expect at peak?",
+          "better_vi": "Những người dùng đó sẽ bực và gọi cho chị Mara. Giờ cao điểm mình dự kiến bao nhiêu người dùng?",
+          "next": "peak"
         }
       ]
     },
@@ -110,6 +119,17 @@
           "better": "Before we scale up, let's find out what breaks first. Can I see the graphs?",
           "better_vi": "Trước khi scale up, mình tìm xem cái gì hỏng trước đã. Cho mình xem biểu đồ được không?",
           "next": "graphs"
+        },
+        {
+          "text": "Let's ignore the new office for now. 4,000 users is fine today, and next month is next month's problem.",
+          "text_vi": "Tạm bỏ qua văn phòng mới đi. Hôm nay 4.000 người dùng vẫn ổn, tháng sau tính chuyện tháng sau.",
+          "score": 3,
+          "explain_vi": "Biết trước tháng sau thêm 1.500 người mà vẫn bỏ qua là tự đặt bẫy cho mình. Cần biết cái gì hỏng trước.",
+          "react": "Next month's problem arrives on a Monday at 8 a.m. With 5,500 users. 😄",
+          "react_vi": "Vấn đề của tháng sau sẽ đến vào 8 giờ sáng thứ Hai. Với 5.500 người dùng. 😄",
+          "better": "Then we're already close. Before we scale up, let's see what breaks first.",
+          "better_vi": "Vậy là mình đã sát ngưỡng. Trước khi tăng cấu hình, xem cái gì hỏng trước đã.",
+          "retry": true
         }
       ]
     },
@@ -120,8 +140,8 @@
       "guide_vi": "\"Throughput\" = lượng công việc xử lý được mỗi giây. \"Connection pool\" = nhóm kết nối database dùng chung; đầy thì request phải chờ. Giải pháp: tăng nhẹ ngắn hạn, và đưa việc nặng vào hàng đợi (queue) chạy nền.",
       "choices": [
         {
-          "text": "The connection pool is the bottleneck. Short term, raise the pool size a bit. Long term, use a background queue instead of one connection per user.",
-          "text_vi": "Nhóm kết nối (connection pool) là điểm nghẽn (bottleneck). Trước mắt, tăng kích thước pool một chút. Lâu dài, dùng hàng đợi chạy nền (background queue) thay vì mỗi người dùng một kết nối.",
+          "text": "The connection pool is the bottleneck. Short term, raise the pool size. Long term, a background queue instead of one connection per user.",
+          "text_vi": "Connection pool là điểm nghẽn. Trước mắt, tăng kích thước pool. Lâu dài, dùng hàng đợi chạy nền thay vì mỗi người dùng một kết nối.",
           "score": 25,
           "rep": {
             "team": 1
@@ -193,8 +213,8 @@
       "guide_vi": "Đặt chỉ số đo cụ thể cho lần kiểm thử sau: throughput, độ trễ nhóm chậm nhất, tỷ lệ lỗi, và mốc thời gian quan trọng với khách.",
       "choices": [
         {
-          "text": "Throughput, latency for the slowest 5%, error rate, and database connections. And the time the last report is sent: before 8:10.",
-          "text_vi": "Thông lượng (throughput), độ trễ (latency) của 5% request chậm nhất, tỷ lệ lỗi, và số kết nối cơ sở dữ liệu. Cả thời điểm báo cáo cuối cùng được gửi: trước 8:10.",
+          "text": "Throughput, slowest-5% latency, error rate and DB connections. And the last report must go out before 8:10 a.m.",
+          "text_vi": "Thông lượng, độ trễ của 5% chậm nhất, tỉ lệ lỗi và số kết nối cơ sở dữ liệu. Và báo cáo cuối cùng phải được gửi đi trước 8:10 sáng.",
           "score": 25,
           "rep": {
             "team": 1
@@ -203,10 +223,12 @@
           "next": "end"
         },
         {
-          "text": "The error rate, and how long the slowest reports take. And maybe the average CPU, since the graphs look nicest.",
-          "text_vi": "Tỷ lệ lỗi, và các báo cáo chậm nhất mất bao lâu. Có khi cả CPU trung bình, vì biểu đồ đó nhìn đẹp nhất.",
-          "score": 20,
-          "explain_vi": "Hai chỉ số quan trọng nhất.",
+          "text": "The error rate, and how long the slowest reports takes. And the average CPU, since that graph look nicest.",
+          "text_vi": "Tỷ lệ lỗi, và các báo cáo chậm nhất mất bao lâu. Và CPU trung bình, vì biểu đồ đó nhìn đẹp nhất.",
+          "score": 12,
+          "explain_vi": "Thiếu thông lượng và số kết nối, lại chọn CPU vì \"biểu đồ đẹp\". Thêm lỗi hòa hợp chủ ngữ: \"the slowest reports takes\" → \"take\" (số nhiều); \"that graph look\" → \"looks\" (số ít).",
+          "better": "Throughput, error rate, slowest-5% latency and DB connections. And when the last report goes out.",
+          "better_vi": "Thông lượng, tỉ lệ lỗi, độ trễ của 5% chậm nhất và số kết nối cơ sở dữ liệu. Và lúc báo cáo cuối cùng được gửi đi.",
           "next": "end"
         },
         {

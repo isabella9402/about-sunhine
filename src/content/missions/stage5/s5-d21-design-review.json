@@ -25,8 +25,8 @@
       "guide_vi": "Trình bày thiết kế: đi theo đường đi của một request, từ đầu đến cuối. Message queue = hàng đợi tin nhắn, giúp tách phần nhận yêu cầu khỏi phần xử lý nặng. Load balancer = bộ cân bằng tải, chia request cho nhiều máy chủ.",
       "choices": [
         {
-          "text": "Sure. A manager clicks 'Export', the API puts a job on a message queue and answers right away. Workers pick jobs up, build the PDF, and email it.",
-          "text_vi": "Vâng. Quản lý bấm 'Export', API đưa một job vào hàng đợi tin nhắn (message queue) và trả lời ngay. Các worker nhận job, tạo file PDF rồi gửi email.",
+          "text": "The API puts each export job on a message queue and answers at once. Workers build the PDFs and email them.",
+          "text_vi": "API đưa mỗi yêu cầu xuất báo cáo vào hàng đợi tin nhắn (message queue) và trả lời ngay. Các worker tạo PDF rồi gửi email.",
           "score": 25,
           "rep": {
             "team": 1
@@ -42,8 +42,8 @@
           "next": "numbers"
         },
         {
-          "text": "Basically, we make the servers bigger. More CPU and more memory, and if it's still slow next month, we make them bigger again. Simple.",
-          "text_vi": "Nói chung là mình cho server to hơn. Thêm CPU, thêm bộ nhớ, tháng sau mà vẫn chậm thì lại cho to hơn nữa. Đơn giản.",
+          "text": "Basically, we make the servers bigger. More CPU, more memory, and if it's still slow, bigger again.",
+          "text_vi": "Cơ bản là mình làm server to hơn. Thêm CPU, thêm bộ nhớ, và nếu vẫn chậm thì lại to hơn nữa.",
           "score": 8,
           "explain_vi": "\"To hơn\" không phải là thiết kế. Request đi qua hệ thống như thế nào?",
           "react": "Bigger, then bigger again? Mate, that's not a design. That's a shopping list.",
@@ -69,15 +69,15 @@
       "npcLine_vi": "Câu hỏi hay. Mara nói khoảng 5.000 báo cáo mỗi giờ vào sáng thứ Hai, và mỗi quản lý muốn nhận báo cáo trong vòng năm phút. Bank viết \"5.000\" lên khăn giấy và gạch chân. Vậy, thiết kế thế nào?",
       "choices": [
         {
-          "text": "Then the API shouldn't build PDFs itself. It puts each job on a queue, and a group of workers builds and emails the reports.",
-          "text_vi": "Vậy thì API không nên tự tạo PDF. Nó đưa từng job vào hàng đợi, rồi một nhóm worker tạo và gửi email báo cáo.",
+          "text": "Then the API shouldn't build PDFs. It puts each job on a queue, and a group of workers builds and emails them.",
+          "text_vi": "Vậy API không nên tự tạo PDF. Nó đưa mỗi job vào hàng đợi, và một nhóm worker sẽ tạo rồi gửi email.",
           "score": 25,
           "explain_vi": "Thiết kế xuất phát từ con số: tách phần nặng ra hàng đợi. Rất logic.",
           "next": "lb"
         },
         {
-          "text": "Okay, so we need a fast server. Maybe a big one with lots of memory, so it can build five thousand PDFs without any problem. We can upgrade it again if needed.",
-          "text_vi": "Ok, vậy mình cần một server thật nhanh. Chắc là một con thật to, nhiều bộ nhớ, để tạo năm nghìn PDF mà không gặp vấn đề gì. Cần thì nâng cấp tiếp.",
+          "text": "Okay, so we need one big, fast server with lots of memory and CPU. If that's still not enough, we can upgrade it again later.",
+          "text_vi": "Vâng, vậy mình cần một server to, nhanh, nhiều bộ nhớ và CPU. Nếu vẫn chưa đủ thì sau này nâng cấp tiếp.",
           "score": 10,
           "explain_vi": "Một máy nhanh vẫn là một máy. Hãy mô tả luồng xử lý.",
           "react": "One big server is one big way to fail. Walk me through the flow instead.",
@@ -85,6 +85,15 @@
           "better": "The API puts each job on a message queue, and a group of workers builds and emails the reports.",
           "better_vi": "API đưa từng job vào hàng đợi tin nhắn (message queue), và một nhóm worker tạo rồi gửi email báo cáo.",
           "next": "bigger"
+        },
+        {
+          "text": "Then the API should not build PDF itself. It can put the jobs to a queue.",
+          "text_vi": "Vậy API không nên tự tạo PDF. Nó có thể đưa các job vào hàng đợi.",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng: \"build PDF\" → \"build PDFs\" (danh từ đếm được); \"put the jobs to a queue\" → \"put the jobs on a queue\" (giới từ on/into).",
+          "better": "Then the API shouldn't build PDFs itself. It puts each job on a queue, and workers build them.",
+          "better_vi": "Vậy API không nên tự tạo PDF. Nó đưa mỗi job vào hàng đợi, và các worker sẽ tạo PDF.",
+          "next": "lb"
         }
       ]
     },
@@ -95,8 +104,8 @@
       "guide_vi": "💬 \"Hand-wavy\" = nói chung chung, vung tay minh họa mà không có chi tiết. Bị nhận xét vậy thì đừng tự ái: đưa ra luồng cụ thể.",
       "choices": [
         {
-          "text": "Fair, that was hand-wavy. The API puts each export job on a queue, and several workers pick jobs up, build the PDF, and email it.",
-          "text_vi": "Công nhận, nãy em nói chung chung quá. API đưa từng job xuất báo cáo vào hàng đợi, và nhiều worker nhận job, tạo PDF rồi gửi email.",
+          "text": "Fair, that was hand-wavy. Each export job goes on a queue, and several workers build and email the PDFs.",
+          "text_vi": "Đúng là nói chung chung quá. Mỗi yêu cầu xuất báo cáo vào một hàng đợi, và nhiều worker tạo rồi gửi PDF qua email.",
           "score": 25,
           "explain_vi": "Nhận lỗi nhẹ nhàng rồi đưa ra luồng cụ thể. Daniel xóa mặt buồn.",
           "next": "lb"
@@ -111,6 +120,15 @@
           "better": "The API puts each export job on a message queue, and several workers build and email the PDF.",
           "better_vi": "API đưa từng job xuất báo cáo vào hàng đợi tin nhắn (message queue), và nhiều worker tạo rồi gửi email file PDF.",
           "next": "lb"
+        },
+        {
+          "text": "One server does everything, but a really good one. If it gets slow, Daniel can tune it.",
+          "text_vi": "Một server làm hết mọi việc, nhưng phải là server thật xịn. Nếu chậm thì anh Daniel tinh chỉnh.",
+          "score": 8,
+          "explain_vi": "Vẫn chung chung, và một server là một điểm chết duy nhất. Hãy mô tả luồng xử lý (hàng đợi, worker).",
+          "better": "Each export job goes on a queue, and several workers build and email the PDFs.",
+          "better_vi": "Mỗi yêu cầu xuất báo cáo vào hàng đợi, và nhiều worker tạo rồi gửi PDF qua email.",
+          "next": "lb"
         }
       ]
     },
@@ -121,8 +139,8 @@
       "guide_vi": "Redundancy = dự phòng, có hai của mọi thứ quan trọng. Failover = tự chuyển sang máy dự phòng khi máy chính hỏng. Khi được chỉ ra điểm yếu, cảm ơn rồi đề xuất cách sửa.",
       "choices": [
         {
-          "text": "Good catch. A load balancer in front of two API servers, and at least three workers. If one dies, the others keep taking jobs from the queue.",
-          "text_vi": "Hỏi hay đấy. Đặt một bộ cân bằng tải (load balancer) trước hai server API, và ít nhất ba worker. Một con chết thì mấy con còn lại vẫn lấy job từ hàng đợi.",
+          "text": "Good catch. A load balancer, two API servers and at least three workers. If one dies, the others continue.",
+          "text_vi": "Bắt lỗi hay. Một bộ cân bằng tải, hai API server và ít nhất ba worker. Một máy chết thì các máy kia vẫn chạy tiếp.",
           "score": 25,
           "rep": {
             "team": 1
@@ -138,8 +156,8 @@
           "next": "teach"
         },
         {
-          "text": "It won't die. It's a new server, and we tested it last week on staging. If it does die, we'll just restart it quickly.",
-          "text_vi": "Nó không chết đâu. Server mới mà, tuần trước tụi mình test trên staging rồi. Mà có chết thì khởi động lại nhanh là xong.",
+          "text": "It won't die. It's a new server, and we tested it on staging last week.",
+          "text_vi": "Nó không chết đâu. Server mới, mà tuần trước mình đã test trên staging rồi.",
           "score": 8,
           "explain_vi": "Máy mới cũng chết. Thường là vào sáng thứ Hai. Hãy thiết kế cho trường hợp xấu.",
           "react": "New servers die too, mate. Usually on a Monday. Usually at nine.",
@@ -149,37 +167,46 @@
           "next": "teach"
         },
         {
-          "text": "Then Suga restarts it in the morning. Suga knows the console, and it usually takes only a few minutes to fix.",
-          "text_vi": "Thì sáng ra anh Suga khởi động lại. Anh Suga rành console, thường chỉ mất vài phút là sửa xong.",
+          "text": "Then someone restarts it by hand. Daniel knows the console, and it only takes a few minutes.",
+          "text_vi": "Thì sẽ có người khởi động lại bằng tay. Anh Daniel rành console, chỉ mất vài phút thôi.",
           "score": 2,
-          "explain_vi": "Suga đang ngủ. Suga luôn đang ngủ. Đó không phải là failover. 😴",
-          "react": "Suga? Mate, Suga's alarm clock needs its own alarm clock. Have another go.",
-          "react_vi": "Suga á? Đồng hồ báo thức của Suga còn cần một cái báo thức riêng. Thử lại đi.",
+          "explain_vi": "Dựa vào một người khởi động lại bằng tay lúc 9 giờ sáng thứ Hai không phải là failover. Hệ thống phải tự chịu được khi một máy chết. 😴",
+          "react": "By hand? Daniel has a life, mate. And a cat. Have another go.",
+          "react_vi": "Bằng tay á? Daniel còn có cuộc sống riêng. Và một con mèo. Thử lại đi.",
           "retry": true
         }
       ]
     },
     {
       "id": "teach",
-      "npcLine": "Daniel almost smiles. 'Redundancy. Two of everything that matters, a load balancer in front, and automatic failover, so nobody has to wake up.' He looks at Suga's empty chair. 'Especially not Suga.' So, how would you change it?",
-      "npcLine_vi": "Daniel gần như mỉm cười. \"Dự phòng. Hai bản của mọi thứ quan trọng, một bộ cân bằng tải ở phía trước, và tự động chuyển sang máy dự phòng (failover), để không ai phải thức dậy.\" Cậu ấy nhìn chiếc ghế trống của Suga. \"Nhất là Suga.\" Vậy em sẽ sửa thiết kế thế nào?",
+      "npcLine": "Daniel almost smiles. 'Redundancy. Two of everything that matters, a load balancer in front, and automatic failover, so nobody has to wake up.' He points at himself. 'Especially not me.' So, how would you change it?",
+      "npcLine_vi": "Daniel gần như mỉm cười. \"Dự phòng. Hai bản của mọi thứ quan trọng, một bộ cân bằng tải ở phía trước, và tự động chuyển sang máy dự phòng (failover), để không ai phải thức dậy.\" Cậu ấy chỉ vào mình. \"Nhất là tôi.\" Vậy em sẽ sửa thiết kế thế nào?",
       "choices": [
         {
-          "text": "A load balancer in front of two API servers, and at least three workers. If one dies, the others keep going. Thanks, Daniel.",
-          "text_vi": "Một bộ cân bằng tải (load balancer) trước hai server API, và ít nhất ba worker. Một con chết thì mấy con kia vẫn chạy tiếp. Cảm ơn Daniel nhé.",
+          "text": "A load balancer, two API servers, three workers. If one dies, the others keep going. Thanks, Daniel.",
+          "text_vi": "Một bộ cân bằng tải, hai API server, ba worker. Một máy chết thì các máy khác vẫn chạy. Cảm ơn anh Daniel.",
           "score": 25,
           "explain_vi": "Áp dụng ngay lời góp ý và cảm ơn người góp ý. Học nhanh là phẩm chất của Senior.",
           "next": "twist"
         },
         {
-          "text": "Okay, two of everything. I'll update the diagram tonight and add a second box for each part, and we can check it again next week.",
-          "text_vi": "Ok, cái gì cũng hai cái. Tối nay mình sẽ cập nhật sơ đồ, thêm một hộp thứ hai cho mỗi phần, rồi tuần sau mình xem lại.",
+          "text": "Okay, two of everything. I'll add a second box for each part of the diagram tonight, and we check it again next week.",
+          "text_vi": "Vâng, mỗi thứ hai bản. Tối nay em thêm một hộp thứ hai cho mỗi phần của sơ đồ, rồi tuần sau mình kiểm tra lại.",
           "score": 10,
           "explain_vi": "Đúng ý nhưng còn mơ hồ: \"hai của mọi thứ\" là gì, đặt ở đâu? Hãy nêu cụ thể load balancer, API server và worker.",
           "react": "'Two of everything' sounds like my lunch order. Which boxes, and where?",
           "react_vi": "'Mỗi thứ hai cái' nghe như đơn gọi đồ trưa của anh. Hộp nào, đặt ở đâu?",
           "better": "A load balancer in front of two API servers, and at least three workers.",
           "better_vi": "Một bộ cân bằng tải (load balancer) trước hai server API, và ít nhất ba worker.",
+          "next": "twist"
+        },
+        {
+          "text": "Okay, we will add more server and one load balancer, so if one die, other server can continue the work.",
+          "text_vi": "Vâng, mình sẽ thêm server và một bộ cân bằng tải, để nếu một máy chết thì máy khác vẫn tiếp tục chạy.",
+          "score": 10,
+          "explain_vi": "Ý đúng nhưng nhiều lỗi: \"more server\" → \"more servers\"; \"if one die\" → \"if one dies\"; \"other server\" → \"the other servers\".",
+          "better": "Okay: a load balancer and more servers, so if one dies, the others keep working.",
+          "better_vi": "Vâng: một bộ cân bằng tải và thêm server, để nếu một máy chết thì các máy khác vẫn chạy.",
           "next": "twist"
         }
       ]
@@ -191,8 +218,8 @@
       "guide_vi": "Memory leak = rò rỉ bộ nhớ. Cách xử lý thực tế: khởi động lại worker sau N job, theo dõi bộ nhớ, và tìm bản sửa lâu dài. Đừng hứa \"sửa ngay\" nếu chưa rõ nguyên nhân.",
       "choices": [
         {
-          "text": "Good to know now, not in production. Short term, each worker restarts after a hundred jobs and we alert on memory. Long term, Jungkook, could you check for a fixed version?",
-          "text_vi": "May mà biết bây giờ, chứ không phải trên production. Trước mắt, mỗi worker tự khởi động lại sau một trăm job và mình đặt cảnh báo về bộ nhớ. Lâu dài thì Jungkook ơi, bạn kiểm tra xem có bản đã sửa lỗi chưa nhé?",
+          "text": "Good to know now, not in production. Short term, workers restart every hundred jobs. Long term, Jungkook, can you find a fixed version?",
+          "text_vi": "May mà biết bây giờ, chứ không phải trên production. Trước mắt, worker tự khởi động lại sau mỗi trăm job. Lâu dài, Jungkook, cậu tìm giúp một bản đã sửa lỗi được không?",
           "score": 25,
           "rep": {
             "team": 1
@@ -201,8 +228,8 @@
           "next": "cost"
         },
         {
-          "text": "Then let's switch to a different PDF library before the rollout. This one leaks memory, and I wouldn't trust it with forty branches. Jungkook, can you pick one today? I'd like it done before Friday.",
-          "text_vi": "Vậy mình đổi sang thư viện PDF khác trước đợt triển khai đi. Thư viện này rò rỉ bộ nhớ, mình không dám giao bốn mươi chi nhánh cho nó. Jungkook, hôm nay bạn chọn một cái được không? Mình muốn xong trước thứ Sáu.",
+          "text": "Then let's switch PDF libraries before the rollout. I wouldn't trust this one with forty branches. Jungkook, can you pick one?",
+          "text_vi": "Vậy mình đổi thư viện PDF trước khi triển khai. Em không tin cái này chịu nổi bốn mươi chi nhánh. Jungkook, cậu chọn một cái nhé?",
           "score": 12,
           "explain_vi": "Có thể, nhưng đổi thư viện một tháng trước khi triển khai là rủi ro lớn. Cần một giải pháp ngắn hạn trước.",
           "react": "New library a month before launch? Bold. My heart rate has concerns.",
@@ -212,8 +239,8 @@
           "next": "cost"
         },
         {
-          "text": "Jungkook, just test with fewer reports. Your three reports worked fine, so maybe we don't need such a big stress test before the release.",
-          "text_vi": "Jungkook, bạn test với ít báo cáo hơn thôi. Ba báo cáo của bạn chạy ngon mà, chắc mình không cần stress test lớn vậy trước khi release đâu.",
+          "text": "Jungkook, just test with fewer reports. Your three reports worked fine.",
+          "text_vi": "Jungkook, cứ test với ít báo cáo hơn thôi. Ba báo cáo của cậu chạy ổn mà.",
           "score": 2,
           "explain_vi": "Test ít đi thì bug vẫn ở đó, chỉ là không ai thấy. Đến thứ Hai khách hàng sẽ thấy. 🙈",
           "react": "Fewer tests means fewer bugs found, not fewer bugs. Try again, mate.",
@@ -229,8 +256,8 @@
       "guide_vi": "Bị hỏi con số khi chưa có đủ dữ liệu: đưa ra khoảng ước tính sơ bộ nếu có cơ sở, và hẹn thời điểm gửi con số chính xác. Đừng bịa.",
       "choices": [
         {
-          "text": "A rough range: eight hundred to fifteen hundred dollars a month, depending on autoscaling. We'll send an exact estimate by end of day.",
-          "text_vi": "Khoảng ước chừng: tám trăm đến một nghìn rưỡi đô một tháng, tùy mức tự động co giãn (autoscaling). Cuối ngày bên em sẽ gửi bản ước tính chính xác.",
+          "text": "Roughly $800 to $1,500 a month, depending on autoscaling. Exact estimate by end of day.",
+          "text_vi": "Khoảng 800 đến 1.500 đô một tháng, tùy mức tự động co giãn. Cuối ngày sẽ có bản ước tính chính xác.",
           "score": 25,
           "rep": {
             "boss": 1
@@ -239,15 +266,15 @@
           "next": "end"
         },
         {
-          "text": "I don't have that number yet, and I'd rather not guess. I'll send a proper estimate together with Daniel by end of day. I'd rather be a few hours late than give you a wrong number.",
-          "text_vi": "Em chưa có con số đó, và em không muốn đoán. Cuối ngày em sẽ cùng Daniel gửi một bản ước tính đàng hoàng. Em thà trễ vài tiếng còn hơn đưa anh một con số sai.",
+          "text": "I don't have that number yet, and I'd rather not guess. Daniel and I will send an estimate by end of day.",
+          "text_vi": "Em chưa có con số đó, và em không muốn đoán. Em và anh Daniel sẽ gửi bản ước tính trước cuối ngày.",
           "score": 20,
           "explain_vi": "Thật thà và có hạn chót. Bank thích người không đoán bừa.",
           "next": "end"
         },
         {
-          "text": "Not much. Cloud is cheap these days, and we only pay for what we use, so it's basically a few coffees a month.",
-          "text_vi": "Không nhiều đâu ạ. Giờ cloud rẻ lắm, dùng bao nhiêu trả bấy nhiêu, nên cũng cỡ vài ly cà phê một tháng thôi.",
+          "text": "Not much. Cloud is cheap these days, and we only pay for what we use, so it's basically a few coffees a month. Nothing to worry about.",
+          "text_vi": "Không nhiều đâu ạ. Cloud bây giờ rẻ, mà dùng bao nhiêu trả bấy nhiêu, nên cơ bản chỉ bằng vài ly cà phê một tháng. Không có gì phải lo.",
           "score": 6,
           "explain_vi": "Câu này từng khiến một hóa đơn cloud gấp ba. Bank nhớ hóa đơn đó.",
           "react": "Bank just put his pen down. Copter is typing the word 'coffees'. Not great.",

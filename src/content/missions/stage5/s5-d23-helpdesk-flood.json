@@ -22,126 +22,165 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "*yawn* the helpdesk is inundated. 23 people asked me if 'the internet is broken'. it's not. it's your reports thing. I was asleep at 8:46. at 8:47 I was not. what do I tell them? 😴",
-      "npcLine_vi": "*ngáp* helpdesk đang ngập lụt. 23 người hỏi anh \"có phải mạng bị hỏng không\". không phải. là vụ báo cáo của em. lúc 8:46 anh còn đang ngủ. đến 8:47 thì hết ngủ. anh trả lời họ thế nào? 😴",
-      "guide_vi": "Inundated = ngập trong (việc, câu hỏi). Canned response = câu trả lời soạn sẵn cho câu hỏi lặp lại. Trong sự cố, một thông báo chung tiết kiệm hàng chục lần trả lời riêng.",
+      "npcLine": "*yawn* the helpdesk is inundated. the VPN certificate expired at midnight. it's Monday, so 60 people are working from home and can't connect. 41 tickets: 'VPN broken'. half are from your team. I've pushed the new certificate, but everyone has to reconnect. what do I tell them? 😴",
+      "npcLine_vi": "*ngáp* helpdesk đang ngập lụt. chứng chỉ (certificate) VPN hết hạn lúc nửa đêm. hôm nay thứ Hai, 60 người làm ở nhà và không kết nối được. 41 ticket: \"VPN hỏng\". một nửa là từ team của em. anh đã đẩy chứng chỉ mới lên rồi, nhưng ai cũng phải kết nối lại. anh trả lời họ thế nào? 😴",
+      "guide_vi": "Inundated = ngập trong (việc, câu hỏi). Canned response = câu trả lời soạn sẵn cho câu hỏi lặp lại. Khi cả công ty gặp cùng một lỗi, một thông báo chung tiết kiệm hàng chục lần trả lời riêng.",
       "choices": [
         {
-          "text": "sorry Suga 🙏 let's write one canned response and pin it in #general, so people find the answer before they find you. I'll draft it now",
-          "text_vi": "em xin lỗi anh Suga 🙏 mình viết một câu trả lời soạn sẵn (canned response) rồi ghim lên #general, để mọi người tìm thấy câu trả lời trước khi tìm thấy anh. em soạn ngay đây",
+          "text": "sorry Suga 🙏 let's pin one canned response in #general, so people find the steps before they find you. I'll draft it",
+          "text_vi": "em xin lỗi anh Suga 🙏 mình ghim một câu trả lời soạn sẵn ở #general, để mọi người thấy các bước trước khi tìm tới anh. em soạn nhé",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Xin lỗi, đưa giải pháp một-lần-cho-tất-cả và tự nhận việc soạn. Suga mở được nửa con mắt.",
+          "explain_vi": "Đưa giải pháp một-lần-cho-tất-cả và tự nhận việc soạn. Suga mở được nửa con mắt.",
           "next": "canned"
         },
         {
-          "text": "tell them to restart their laptops, that usually works. most 'internet problems' disappear after a reboot, and it keeps them busy for ten minutes",
-          "text_vi": "anh bảo họ khởi động lại laptop đi, thường là được. phần lớn 'sự cố mạng' biến mất sau khi khởi động lại, mà còn giữ chân họ được mười phút",
+          "text": "tell them to restart their laptops. most VPN problems disappear after a reboot",
+          "text_vi": "anh bảo họ khởi động lại laptop đi. phần lớn lỗi VPN biến mất sau khi khởi động lại",
           "score": 6,
-          "explain_vi": "Mạng không hỏng, laptop cũng không hỏng. Khởi động lại chỉ làm mất thêm mười phút của 23 người.",
-          "react": "restart 23 laptops. sure. what could go wrong. *types very slowly*",
-          "react_vi": "khởi động lại 23 cái laptop. ừ. thì có gì sai được đâu. *gõ thật chậm*",
-          "better": "let's write one canned response and pin it in #general. I'll draft it now",
-          "better_vi": "mình viết một câu trả lời soạn sẵn (canned response) rồi ghim lên #general. em soạn ngay đây",
+          "explain_vi": "Chứng chỉ hết hạn thì khởi động lại cũng không giúp gì: chỉ làm mất thêm mười phút của 41 người.",
+          "react": "restart 41 laptops. sure. what could go wrong. *types very slowly*",
+          "react_vi": "khởi động lại 41 cái laptop. ừ. thì có gì sai được đâu. *gõ thật chậm*",
+          "better": "let's write one canned response with the steps and pin it in #general. I'll draft it now",
+          "better_vi": "mình viết một câu trả lời soạn sẵn có các bước rồi ghim lên #general. em soạn ngay đây",
           "next": "restart"
         },
         {
-          "text": "just set your status to 'touching grass' and mute everything. they'll stop asking when it works 🌱",
-          "text_vi": "anh cứ đặt trạng thái 'đi chạm cỏ' rồi tắt hết thông báo đi. khi nào chạy lại thì họ tự thôi hỏi 🌱",
+          "text": "can you help me check which people in my team is affected? then I tell them",
+          "text_vi": "anh kiểm tra giúp em xem những ai trong team em bị ảnh hưởng được không? rồi em báo họ",
+          "score": 10,
+          "explain_vi": "Ý tốt nhưng vẫn bắt Suga làm thêm việc. Hai lỗi hay gặp: \"help me check\" là kiểu dịch từ tiếng Việt → \"could you check\"; \"which people... is\" → \"are\" (số nhiều).",
+          "better": "could you check which people in my team are affected? I'll message them the steps",
+          "better_vi": "anh kiểm tra xem những ai trong team em bị ảnh hưởng được không? em sẽ nhắn các bước cho họ",
+          "next": "canned"
+        },
+        {
+          "text": "just set your status to 'touching grass' and mute every channel. they'll stop asking once the VPN works again 🌱",
+          "text_vi": "anh cứ đặt trạng thái 'đi chạm cỏ' rồi tắt thông báo mọi kênh. khi VPN chạy lại thì họ sẽ thôi hỏi 🌱",
           "score": 3,
-          "explain_vi": "Tắt hết thông báo và \"đi chạm cỏ\" đúng lúc cả công ty đang hỏi! Không ai trả lời thì 23 người sẽ thành 46 người, rồi họ đến tận bàn. Suga sẽ phải đứng dậy. 😱",
-          "react": "I'd love to touch grass. but 23 people would follow me to the grass.",
-          "react_vi": "anh cũng muốn đi chạm cỏ lắm. nhưng 23 người sẽ theo anh ra tận bãi cỏ.",
+          "explain_vi": "Tắt hết thông báo đúng lúc cả công ty đang hỏi! Không ai trả lời thì 41 người sẽ thành 60 người, rồi họ gọi điện. Suga sẽ phải nghe máy. 😱",
+          "react": "I'd love to touch grass. but 41 people would follow me to the grass.",
+          "react_vi": "anh cũng muốn đi chạm cỏ lắm. nhưng 41 người sẽ theo anh ra tận bãi cỏ.",
           "retry": true
         }
       ]
     },
     {
       "id": "restart",
-      "npcLine": "...I said that. 23 people restarted. one of them was Bank. during a call with an investor 😐 he's not happy. he sent me a smiley emoji. upside down 🙃 what do I really tell them?",
-      "npcLine_vi": "...anh đã nói vậy. 23 người khởi động lại máy. một trong số đó là Bank. đang giữa cuộc gọi với nhà đầu tư 😐 anh ấy không vui. anh ấy gửi anh emoji mặt cười. lộn ngược 🙃 thật ra anh nên nói gì?",
+      "npcLine": "...I said that. 41 people restarted. their laptops took five minutes to boot. the certificate is still old. now I have 41 tickets that say 'still broken' and 3 that say 'my laptop is updating' 😐 what do I really tell them?",
+      "npcLine_vi": "...anh đã nói vậy. 41 người khởi động lại máy. mỗi máy mất năm phút mới lên. chứng chỉ thì vẫn là cái cũ. giờ anh có 41 ticket ghi \"vẫn hỏng\" và 3 ticket ghi \"laptop đang cập nhật\" 😐 thật ra anh nên nói gì?",
       "choices": [
         {
-          "text": "sorry, bad advice 😬 let's write one canned response and pin it in #general. I'll draft it now, and I'll apologise to Bank myself",
-          "text_vi": "em xin lỗi, lời khuyên tệ quá 😬 mình viết một câu trả lời soạn sẵn rồi ghim lên #general. em soạn ngay đây, và em sẽ tự xin lỗi anh Bank",
+          "text": "sorry, bad advice 😬 let's pin one canned response with the real steps in #general. drafting it now",
+          "text_vi": "em xin lỗi, khuyên sai rồi 😬 mình ghim một câu trả lời soạn sẵn với các bước đúng ở #general. em soạn ngay đây",
           "score": 25,
-          "explain_vi": "Nhận lỗi, sửa hướng, và tự đi xin lỗi Bank. Suga đánh giá cao phần cuối.",
+          "explain_vi": "Nhận lỗi, sửa hướng, và tự nhận việc soạn. Suga đánh giá cao.",
           "next": "canned"
         },
         {
-          "text": "tell them to clear their cache? sometimes the browser keeps old data, and it's a quick thing for 23 people to try, so nobody calls you again",
-          "text_vi": "bảo họ xóa bộ nhớ đệm (cache) đi? đôi khi trình duyệt giữ dữ liệu cũ, mà 23 người làm cũng nhanh thôi, vậy là chẳng ai gọi anh nữa",
+          "text": "tell them to use their phone hotspot for now? it skips the VPN, so they can keep working while we wait for a fix",
+          "text_vi": "bảo mọi người tạm dùng điểm phát wifi từ điện thoại nhé? nó bỏ qua VPN, nên họ vẫn làm việc được trong lúc chờ sửa",
           "score": 6,
-          "explain_vi": "Lại thêm một việc vô ích cho 23 người. Lỗi nằm ở máy chủ, không phải ở trình duyệt.",
-          "react": "clear cache. so 23 people also lose their saved logins. Bank will send a second emoji",
-          "react_vi": "xóa bộ nhớ đệm (cache). vậy là 23 người mất luôn đăng nhập đã lưu. Bank sẽ gửi thêm một emoji nữa",
-          "better": "let's write one canned response and pin it in #general. I'll draft it now",
-          "better_vi": "mình viết một câu trả lời soạn sẵn rồi ghim lên #general. em soạn ngay đây",
+          "explain_vi": "Bỏ qua VPN để vào hệ thống nội bộ là vi phạm bảo mật, và cũng không sửa được chứng chỉ.",
+          "react": "skip the VPN? security will send me an email. in capitals.",
+          "react_vi": "bỏ qua VPN? bên bảo mật sẽ gửi email cho anh. viết hoa toàn bộ.",
+          "better": "let's write one canned response with the steps and pin it in #general. I'll draft it now",
+          "better_vi": "mình viết một câu trả lời soạn sẵn có các bước rồi ghim lên #general. em soạn ngay đây",
+          "next": "canned"
+        },
+        {
+          "text": "sorry 😬 let's post the steps in #general and pin it, so everybody know what to do without DMing Suga",
+          "text_vi": "em xin lỗi 😬 mình đăng các bước lên #general và ghim lại, để mọi người biết phải làm gì mà không cần nhắn riêng anh Suga",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng \"everybody\" đi với động từ số ít: \"everybody know\" → \"everybody knows\".",
+          "better": "sorry 😬 let's post the steps in #general and pin it, so everybody knows what to do without DMing Suga",
+          "better_vi": "em xin lỗi 😬 mình đăng các bước lên #general và ghim lại, để mọi người biết phải làm gì mà không cần nhắn riêng anh Suga",
           "next": "canned"
         }
-      ]
+      ],
+      "guide_vi": "Nhận lỗi ngắn gọn rồi đưa cách làm đúng: một thông báo chung có các bước cụ thể."
     },
     {
       "id": "canned",
-      "npcLine": "fine. most questions are: 'is it fixed', 'did I lose data', 'is it my laptop'. one person asked 'is it DNS'. that was Daniel. go",
-      "npcLine_vi": "được. hầu hết câu hỏi là: \"sửa xong chưa\", \"tôi có mất dữ liệu không\", \"có phải do laptop của tôi không\". một người hỏi \"có phải DNS không\". đó là Daniel. viết đi",
-      "guide_vi": "Câu trả lời soạn sẵn tốt: trả lời đúng các câu hỏi lặp lại, ngắn, rõ, có giờ cập nhật tiếp theo. 💬 \"FYI\" = for your information, thông báo để mọi người biết.",
+      "npcLine": "fine. most questions are: 'is it fixed', 'what do I click', 'is it my laptop'. one person asked 'is it DNS'. that was Daniel. go",
+      "npcLine_vi": "được. hầu hết câu hỏi là: \"sửa xong chưa\", \"tôi phải bấm gì\", \"có phải do laptop của tôi không\". một người hỏi \"có phải DNS không\". đó là Daniel. viết đi",
+      "guide_vi": "Câu trả lời soạn sẵn tốt: trả lời đúng các câu hỏi lặp lại, ngắn, rõ, có từng bước. 💬 \"FYI\" = for your information, thông báo để mọi người biết.",
       "choices": [
         {
-          "text": "FYI: reports were slow 8:47-9:27. Fixed. No data lost, not your laptop. Failed reports are being resent. Questions? #incident, not the helpdesk 🙏",
-          "text_vi": "Thông báo: báo cáo bị chậm từ 8:47-9:27. Đã sửa. Không mất dữ liệu, không phải do laptop của bạn. Báo cáo lỗi đang được gửi lại. Có câu hỏi? Vào #incident, đừng hỏi helpdesk nhé 🙏",
+          "text": "FYI: the VPN certificate expired last night. Fixed: quit the VPN app, reopen it, accept the new certificate. Stuck? #it-help 🙏",
+          "text_vi": "Thông báo: chứng chỉ VPN đã hết hạn đêm qua. Đã sửa: thoát ứng dụng VPN, mở lại, chấp nhận chứng chỉ mới. Vẫn kẹt? Vào #it-help 🙏",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Trả lời đúng ba câu hỏi phổ biến, có mốc thời gian, và chỉ đường cho câu hỏi tiếp theo. Suga không phải trả lời thêm câu nào.",
+          "explain_vi": "Trả lời đúng ba câu hỏi phổ biến, có các bước cụ thể, và chỉ đường cho câu hỏi tiếp theo. Suga không phải trả lời thêm câu nào.",
           "next": "pinned"
         },
         {
-          "text": "there was a problem but it's ok now. we're looking into it, and we'll share more when we know more. sorry for any inconvenience this may have caused",
-          "text_vi": "có trục trặc nhưng giờ ổn rồi. bên mình đang tìm hiểu, biết thêm sẽ chia sẻ thêm. xin lỗi vì mọi bất tiện có thể đã gây ra",
+          "text": "there was a problem with the VPN this morning but it's ok now. please try again later, and sorry for any inconvenience",
+          "text_vi": "sáng nay VPN có trục trặc nhưng giờ ổn rồi. vui lòng thử lại sau, và xin lỗi vì sự bất tiện",
           "score": 10,
-          "explain_vi": "Quá mơ hồ. Mọi người vẫn sẽ hỏi \"có mất dữ liệu không?\".",
-          "react": "'we'll share more when we know more' gets me 23 new questions. I counted last time",
-          "react_vi": "'khi nào biết thêm sẽ báo' sẽ mang về cho anh 23 câu hỏi mới. lần trước anh đếm rồi",
-          "better": "Reports were slow from 8:47 to 9:27. It's fixed. No data was lost, and it wasn't your laptop.",
-          "better_vi": "Báo cáo bị chậm từ 8:47 đến 9:27. Đã sửa xong. Không có dữ liệu nào bị mất, và không phải do laptop của bạn.",
+          "explain_vi": "Quá mơ hồ: không nói phải làm gì. Mọi người vẫn sẽ hỏi \"tôi phải bấm gì?\".",
+          "react": "'try again later' gets me 41 new tickets. I counted last time",
+          "react_vi": "'lát nữa thử lại' sẽ mang về cho anh 41 ticket mới. lần trước anh đếm rồi",
+          "better": "The VPN certificate expired. It's fixed: quit the VPN app, reopen it and accept the new certificate.",
+          "better_vi": "Chứng chỉ VPN đã hết hạn. Đã sửa: thoát ứng dụng VPN, mở lại và chấp nhận chứng chỉ mới.",
+          "next": "pinned"
+        },
+        {
+          "text": "FYI: the VPN is broken. we're working on it. please don't DM Suga 🙏",
+          "text_vi": "Thông báo: VPN đang hỏng. bên mình đang xử lý. vui lòng đừng nhắn riêng cho anh Suga 🙏",
+          "score": 8,
+          "explain_vi": "Ngắn, nhưng sai sự thật (đã sửa rồi) và không có các bước để kết nối lại. Mọi người vẫn sẽ hỏi.",
+          "better": "FYI: the VPN certificate expired. Fixed: quit the VPN app, reopen it, accept the new certificate.",
+          "better_vi": "Thông báo: chứng chỉ VPN đã hết hạn. Đã sửa: thoát ứng dụng VPN, mở lại, chấp nhận chứng chỉ mới.",
           "next": "pinned"
         }
       ]
     },
     {
       "id": "pinned",
-      "npcLine": "pinned. shared. 23 tickets closed in one minute 🎉 new helpdesk record. next incident, can you post this before people find me? I'm hard to find. on purpose",
-      "npcLine_vi": "đã ghim. đã chia sẻ. 23 ticket đóng trong một phút 🎉 kỷ lục mới của helpdesk. sự cố lần sau, em đăng cái này trước khi mọi người tìm đến anh được không? anh rất khó tìm. là cố ý đấy",
-      "guide_vi": "Pinned message = tin nhắn được ghim lên đầu kênh. Biến bài học thành quy trình: thêm bước \"đăng thông báo\" vào sổ tay vận hành (runbook) xử lý sự cố.",
+      "npcLine": "pinned. shared. 38 tickets closed in ten minutes 🎉 new helpdesk record. next year, can someone notice before the certificate expires? I'm hard to find. on purpose",
+      "npcLine_vi": "đã ghim. đã chia sẻ. 38 ticket đóng trong mười phút 🎉 kỷ lục mới của helpdesk. năm sau, có ai để ý trước khi chứng chỉ hết hạn được không? anh rất khó tìm. là cố ý đấy",
+      "guide_vi": "Pinned message = tin nhắn được ghim lên đầu kênh. Biến bài học thành quy trình: nhắc lịch gia hạn chứng chỉ, và đăng thông báo sớm khi có sự cố.",
       "choices": [
         {
-          "text": "deal. I'm adding 'post a pinned message in the first ten minutes' to our incident runbook. you won't hear about it until it's over 😴",
-          "text_vi": "chốt. em sẽ thêm 'đăng một tin nhắn ghim trong mười phút đầu' vào sổ tay xử lý sự cố (runbook). xong xuôi anh mới nghe tới 😴",
+          "text": "deal. all certificate expiry dates go in the shared calendar, with a reminder two weeks before",
+          "text_vi": "chốt. mọi ngày hết hạn chứng chỉ đều đưa vào lịch chung, có nhắc trước hai tuần",
           "score": 25,
-          "explain_vi": "Biến lời phàn nàn thành một bước trong quy trình. Suga cảm động. Chỉ một chút.",
+          "explain_vi": "Biến lời phàn nàn thành một bước trong quy trình, có nhắc trước và có người làm. Suga cảm động. Chỉ một chút.",
           "next": "end"
         },
         {
-          "text": "I'll try to remember. I'm sure it will stay in my head, because this morning was really stressful for everybody. I'll probably remind myself sometime.",
-          "text_vi": "em sẽ cố nhớ. chắc nó sẽ nằm lại trong đầu em thôi, vì sáng nay ai cũng căng thẳng thật. chắc lúc nào đó em sẽ tự nhắc mình.",
+          "text": "I'll try to remember. it was really stressful this morning, so I'm sure it will stay in my head",
+          "text_vi": "em sẽ cố nhớ. sáng nay căng thẳng thật, nên chắc nó sẽ nằm lại trong đầu em thôi",
           "score": 10,
-          "explain_vi": "\"Cố nhớ\" thì sẽ quên. Hãy ghi vào sổ tay vận hành (runbook).",
-          "react": "'I'll try to remember' is how I forgot my own birthday. put it in the runbook",
-          "react_vi": "'mình sẽ cố nhớ' là cách anh quên luôn sinh nhật của chính anh. ghi vào sổ tay vận hành (runbook) đi",
-          "better": "deal. I'm adding 'post a pinned message in the first ten minutes' to our incident runbook",
-          "better_vi": "chốt. em sẽ thêm 'đăng một tin nhắn ghim trong mười phút đầu' vào sổ tay xử lý sự cố (runbook)",
+          "explain_vi": "\"Cố nhớ\" thì sẽ quên. Hãy đặt lời nhắc tự động.",
+          "react": "'I'll try to remember' is how I forgot my own birthday. put it in a calendar",
+          "react_vi": "'mình sẽ cố nhớ' là cách anh quên luôn sinh nhật của chính anh. ghi vào lịch đi",
+          "better": "deal. let's put the expiry date in the shared calendar with a reminder two weeks before",
+          "better_vi": "chốt. mình đưa ngày hết hạn vào lịch chung, có nhắc trước hai tuần",
           "next": "end"
+        },
+        {
+          "text": "next year the certificate will expire again. we can fix it the same way, it took only one hour",
+          "text_vi": "năm sau chứng chỉ lại hết hạn thôi. mình sửa y như vậy, chỉ mất một tiếng",
+          "score": 3,
+          "explain_vi": "Một tiếng của 60 người là 60 giờ làm việc. Sự cố biết trước ngày thì nên được ngăn trước.",
+          "react": "one hour times 60 people. that's 60 hours. and my whole morning 😴",
+          "react_vi": "một tiếng nhân 60 người. là 60 giờ. và cả buổi sáng của anh 😴",
+          "better": "let's put the expiry date in the shared calendar, with a reminder two weeks before",
+          "better_vi": "mình đưa ngày hết hạn vào lịch chung, có nhắc trước hai tuần",
+          "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "good. back to monitoring. with my eyes closed. it's a technique 😴 ...oh. ticket 24 just came in: 'is the internet broken?' it's from Jungkook. his Wi-Fi is switched off. I'm not answering that one. have you tried turning it on?",
-      "npcLine_vi": "tốt. quay lại giám sát hệ thống. với hai mắt nhắm. đó là một kỹ thuật 😴 ...ồ. ticket thứ 24 vừa tới: \"có phải mạng bị hỏng không?\". của Jungkook. Wi-Fi của cậu ấy đang tắt. anh không trả lời cái này đâu. đã thử bật nó lên chưa?",
+      "npcLine": "good. back to my queue. with my eyes closed. it's a technique 😴 ...oh. ticket 42 just came in: 'VPN broken?' it's from Jungkook. his Wi-Fi is switched off. I'm not answering that one. have you tried turning it on?",
+      "npcLine_vi": "tốt. quay lại hàng đợi ticket. với hai mắt nhắm. đó là một kỹ thuật 😴 ...ồ. ticket thứ 42 vừa tới: \"VPN hỏng à?\". của Jungkook. Wi-Fi của cậu ấy đang tắt. anh không trả lời cái này đâu. đã thử bật nó lên chưa?",
       "end": true
     }
   ]

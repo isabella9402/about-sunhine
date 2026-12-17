@@ -20,13 +20,13 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Daniel, calm, because panic doesn't scale: \"Mara's checkout has been failing for twenty minutes. Roughly one payment in five. Suga's tailing the logs, I've got dashboards, Jungkook's on his way with two coffees. You're the PM. What do you need from me first?\"",
-      "npcLine_vi": "Daniel nói bình tĩnh, vì hoảng loạn không giúp được gì: \"Trang thanh toán của Mara lỗi hai mươi phút rồi. Khoảng một trên năm giao dịch. Suga đang theo dõi log, mình xem bảng theo dõi (dashboard), Jungkook đang tới với hai ly cà phê. Bạn là PM. Bạn cần gì ở mình trước tiên?\"",
+      "npcLine": "Daniel, calm, because panic doesn't scale: \"Mara's checkout has been failing for twenty minutes. Roughly one payment in five. Jimin's tailing the logs, I've got dashboards, Jungkook's on his way with two coffees. You're the PM. What do you need from me first?\"",
+      "npcLine_vi": "Daniel nói bình tĩnh, vì hoảng loạn không giúp được gì: \"Trang thanh toán của Mara lỗi hai mươi phút rồi. Khoảng một trên năm giao dịch. Jimin đang theo dõi log, mình xem bảng theo dõi (dashboard), Jungkook đang tới với hai ly cà phê. Bạn là PM. Bạn cần gì ở mình trước tiên?\"",
       "guide_vi": "Ba việc đầu tiên khi có sự cố: blast radius (phạm vi ảnh hưởng), containment (khoanh vùng, chặn thiệt hại), và một kênh liên lạc chung (bridge call). Sửa tận gốc để sau. 💬 \"tailing the logs\" = theo dõi log trực tiếp.",
       "choices": [
         {
-          "text": "First, the blast radius: which customers, and how many payments? And can we contain it now, rather than fix it properly later?",
-          "text_vi": "Trước hết là phạm vi ảnh hưởng (blast radius): khách hàng nào, và bao nhiêu giao dịch? Và mình có khoanh vùng (contain) nó ngay được không, thay vì để sau mới sửa tận gốc?",
+          "text": "First, the blast radius: which customers, how many payments? And can we contain it now, and fix it properly later?",
+          "text_vi": "Trước hết là phạm vi ảnh hưởng (blast radius): khách hàng nào, bao nhiêu giao dịch? Và mình có khoanh vùng (contain) nó ngay được không, rồi sửa tận gốc sau?",
           "score": 25,
           "rep": {
             "team": 1
@@ -35,8 +35,8 @@
           "next": "scope"
         },
         {
-          "text": "Let's open a bridge call with you, Suga and Jungkook, so we have one channel. Meanwhile, what changed in the last hour?",
-          "text_vi": "Mình mở một cuộc gọi xử lý sự cố (bridge call) với bạn, anh Suga và Jungkook, để có một kênh duy nhất. Trong lúc đó, trong một giờ qua có gì thay đổi?",
+          "text": "Let's open a bridge call with you, Jimin and Jungkook, so we have one channel. Meanwhile, what changed in the last hour?",
+          "text_vi": "Mình mở một cuộc gọi xử lý sự cố (bridge call) với bạn, Jimin và Jungkook, để có một kênh duy nhất. Trong lúc đó, trong một giờ qua có gì thay đổi?",
           "score": 22,
           "explain_vi": "Một kênh chung và câu hỏi kinh điển \"cái gì vừa thay đổi?\". Rất chuyên nghiệp.",
           "next": "scope"
@@ -56,9 +56,9 @@
           "text": "Have you tried turning it off and on again?",
           "text_vi": "Bạn thử tắt đi bật lại chưa?",
           "score": 2,
-          "explain_vi": "Câu đùa kinh điển của IT, nhưng không phải lúc khách đang mất tiền. Daniel không cười. Suga cũng không, dù anh ấy đang ngủ gật. 😐",
-          "react": "Classic. Suga laughed in his sleep. I didn't. What do you need first?",
-          "react_vi": "Kinh điển. Suga cười trong lúc ngủ. Mình thì không. Bạn cần gì trước?",
+          "explain_vi": "Câu đùa kinh điển của IT, nhưng không phải lúc khách đang mất tiền. Daniel không cười. Jimin cũng không, dù cậu ấy đang ngủ gật. 😐",
+          "react": "Classic. Jimin laughed in his sleep. I didn't. What do you need first?",
+          "react_vi": "Kinh điển. Jimin cười trong lúc ngủ. Mình thì không. Bạn cần gì trước?",
           "better": "What's the blast radius, and can we contain it now?",
           "better_vi": "Phạm vi ảnh hưởng (blast radius) tới đâu, và mình có khoanh vùng (contain) nó ngay được không?",
           "retry": true
@@ -67,8 +67,8 @@
     },
     {
       "id": "scope",
-      "npcLine": "Daniel: \"Bridge is open. Suga joined in his pyjama hoodie. Card payments only, mostly mobile. About 400 failed orders. One thing changed: we deployed a config at 9:40, new fraud rules for Mara's security team. Rollback takes five minutes, but they lose the new rules for now.\"",
-      "npcLine_vi": "Daniel: \"Cuộc gọi xử lý sự cố (bridge call) đã mở. Suga tham gia với cái hoodie ngủ. Chỉ thanh toán thẻ, chủ yếu trên điện thoại. Khoảng 400 đơn lỗi. Có một thay đổi: mình deploy một cấu hình lúc 9:40, quy tắc chống gian lận mới cho team bảo mật của Mara. Quay về bản cũ (rollback) mất năm phút, nhưng họ tạm thời mất quy tắc mới.\"",
+      "npcLine": "Daniel: \"Bridge is open. Jimin joined in his pyjama hoodie. Card payments only, mostly mobile. About 400 failed orders. One thing changed: we deployed a config at 9:40, new fraud rules for Mara's security team. Rollback takes five minutes, but they lose the new rules for now.\"",
+      "npcLine_vi": "Daniel: \"Cuộc gọi xử lý sự cố (bridge call) đã mở. Jimin tham gia với cái hoodie ngủ. Chỉ thanh toán thẻ, chủ yếu trên điện thoại. Khoảng 400 đơn lỗi. Có một thay đổi: mình deploy một cấu hình lúc 9:40, quy tắc chống gian lận mới cho team bảo mật của Mara. Quay về bản cũ (rollback) mất năm phút, nhưng họ tạm thời mất quy tắc mới.\"",
       "guide_vi": "Containment trước, tò mò sau. Rollback (quay lại phiên bản cũ) là cách khoanh vùng nhanh nhất khi nghi ngờ thay đổi gần nhất.",
       "choices": [
         {
@@ -103,19 +103,19 @@
     },
     {
       "id": "twist",
-      "npcLine": "Two minutes later. Daniel stares at the graph. \"Fraud rules are off. Error rate is... still twenty percent. It wasn't us.\" Suga, suddenly awake: \"Found it. Mara's IT team changed a firewall rule at 9:38. It's blocking the payment gateway's callbacks.\" Daniel: \"It's not DNS. It's their firewall. I'll take it.\"",
-      "npcLine_vi": "Hai phút sau. Daniel nhìn chằm chằm vào biểu đồ. \"Đã tắt quy tắc chống gian lận. Tỉ lệ lỗi... vẫn hai mươi phần trăm. Không phải do mình.\" Suga bỗng tỉnh hẳn: \"Tìm ra rồi. Team IT của Mara đổi một quy tắc tường lửa lúc 9:38. Nó chặn các callback của cổng thanh toán.\" Daniel: \"Không phải DNS. Là tường lửa của họ. Mình chấp nhận.\"",
+      "npcLine": "Two minutes later. Daniel stares at the graph. \"Fraud rules are off. Error rate is... still twenty percent. It wasn't us.\" Jimin, suddenly awake: \"Found it. Mara's IT team changed a firewall rule at 9:38. It's blocking the payment gateway's callbacks.\" Daniel: \"It's not DNS. It's their firewall. I'll take it.\"",
+      "npcLine_vi": "Hai phút sau. Daniel nhìn chằm chằm vào biểu đồ. \"Đã tắt quy tắc chống gian lận. Tỉ lệ lỗi... vẫn hai mươi phần trăm. Không phải do mình.\" Jimin bỗng tỉnh hẳn: \"Tìm ra rồi. Team IT của Mara đổi một quy tắc tường lửa lúc 9:38. Nó chặn các callback của cổng thanh toán.\" Daniel: \"Không phải DNS. Là tường lửa của họ. Mình chấp nhận.\"",
       "guide_vi": "Twist thật: nghi phạm đầu tiên không phải thủ phạm. Đừng mất thời gian ăn mừng hay đổ lỗi. Đưa đúng người (IT của khách) vào bridge call để khoanh vùng, và ghi lại dòng thời gian. 💬 \"callback\" = lời gọi ngược từ cổng thanh toán báo kết quả giao dịch.",
       "choices": [
         {
-          "text": "Great find, Suga. Let's get Mara's IT lead on the bridge and ask them to revert that rule. Keep our fraud rules off until checkout is stable, and log the timeline.",
-          "text_vi": "Phát hiện hay lắm anh Suga. Mình mời trưởng nhóm IT bên chị Mara vào cuộc gọi (bridge) và nhờ họ hoàn tác quy tắc đó. Tạm tắt quy tắc chống gian lận của mình cho tới khi thanh toán ổn định, và ghi lại dòng thời gian.",
+          "text": "Great find, Jimin. Let's get Mara's IT lead on the bridge to revert that rule. Our fraud rules stay off until checkout is stable.",
+          "text_vi": "Phát hiện hay lắm Jimin. Mình mời trưởng nhóm IT bên chị Mara vào cuộc gọi (bridge) để hoàn tác quy tắc đó. Quy tắc chống gian lận của mình tạm tắt cho tới khi thanh toán ổn định.",
           "score": 25,
           "rep": {
             "client": 1,
             "team": 1
           },
-          "explain_vi": "Cảm ơn người tìm ra, kéo đúng người vào, giữ nguyên trạng thái an toàn, và ghi lại mốc thời gian. Không một lời đổ lỗi.",
+          "explain_vi": "Cảm ơn người tìm ra, kéo đúng người vào, và giữ nguyên trạng thái an toàn. Không một lời đổ lỗi.",
           "next": "comms"
         },
         {
@@ -156,8 +156,8 @@
       "guide_vi": "Status page = trang công bố tình trạng hệ thống. Nguyên tắc: khách hàng nghe từ bạn trước khi nghe từ người dùng của họ. Sếp nhận tóm tắt ngắn trước, báo cáo đầy đủ sau.",
       "choices": [
         {
-          "text": "Mara hears it from me first: impact, cause, and that it's fixed. The status page goes up now. Bank gets two lines, and a full report by five.",
-          "text_vi": "Chị Mara phải nghe từ mình trước: tác động, nguyên nhân, và việc đã khắc phục. Trang trạng thái (status page) đăng ngay bây giờ. Anh Bank nhận hai dòng, và báo cáo đầy đủ trước năm giờ.",
+          "text": "Mara hears it from me first: impact, cause, and the fix. The status page goes up now. Bank gets two lines, and a report by five.",
+          "text_vi": "Chị Mara phải nghe từ mình trước: tác động, nguyên nhân, và cách đã khắc phục. Trang trạng thái (status page) đăng ngay bây giờ. Anh Bank nhận hai dòng, và báo cáo trước năm giờ.",
           "score": 25,
           "rep": {
             "client": 1,
@@ -219,6 +219,15 @@
           "better": "That's on me. I'll call Mara now, and the status page goes up immediately.",
           "better_vi": "Lỗi của mình. Mình gọi chị Mara ngay, và trang trạng thái (status page) đăng ngay lập tức.",
           "next": "money"
+        },
+        {
+          "text": "That's my fault. I call Mara right now: the impact, the cause and next steps. And status page will go up immediately.",
+          "text_vi": "Lỗi của mình. Mình gọi chị Mara ngay: tác động, nguyên nhân và các bước tiếp theo. Và trang trạng thái sẽ đăng ngay lập tức.",
+          "score": 10,
+          "explain_vi": "Ý đúng, nhưng: \"I call Mara right now\" → \"I'll call Mara right now\" (quyết định ngay lúc nói dùng will); \"status page will go up\" → \"the status page will go up\" (cần the).",
+          "better": "That's my fault. I'll call Mara right now: the impact, the cause and next steps. And the status page will go up immediately.",
+          "better_vi": "Lỗi của mình. Mình gọi chị Mara ngay: tác động, nguyên nhân và các bước tiếp theo. Và trang trạng thái sẽ đăng ngay lập tức.",
+          "next": "money"
         }
       ]
     },
@@ -229,8 +238,8 @@
       "guide_vi": "Escalate = báo lên cấp có quyền quyết định. Tiền của khách bị treo thì phải báo ngay, kèm đề xuất. Và trấn an đồng đội: buổi phân tích sự cố (postmortem) không đổ lỗi.",
       "choices": [
         {
-          "text": "Nobody's in trouble, Jungkook, your rules weren't the cause. I'll escalate the 60 charges to Bank and Mara's finance lead now, and propose automatic refunds within 24 hours.",
-          "text_vi": "Không ai gặp rắc rối đâu Jungkook, quy tắc của bạn không phải nguyên nhân. Mình sẽ báo cáo lên (escalate) vụ 60 khoản bị trừ tiền cho anh Bank và trưởng bộ phận tài chính bên chị Mara ngay, và đề xuất hoàn tiền tự động trong vòng 24 giờ.",
+          "text": "Nobody's in trouble, Jungkook, your rules weren't the cause. I'll escalate the 60 charges to Bank now and propose refunds within 24 hours.",
+          "text_vi": "Không ai gặp rắc rối đâu Jungkook, quy tắc của bạn không phải nguyên nhân. Mình sẽ báo cáo lên (escalate) vụ 60 khoản bị trừ tiền cho anh Bank ngay, và đề xuất hoàn tiền trong vòng 24 giờ.",
           "score": 25,
           "rep": {
             "team": 1,
@@ -240,10 +249,10 @@
           "next": "end"
         },
         {
-          "text": "Could you export the list of charged-but-no-order payments? I'll take it to Bank in ten minutes, with a refund proposal. And Jungkook, relax: blameless postmortem.",
-          "text_vi": "Bạn xuất giúp mình danh sách các giao dịch bị trừ tiền mà không có đơn hàng được không? Mười phút nữa mình mang tới anh Bank, kèm đề xuất hoàn tiền. Còn Jungkook, bình tĩnh: buổi phân tích sau sự cố không đổ lỗi (blameless postmortem) mà.",
+          "text": "Could you export the list of charged-but-no-order payments? I'll take it to Bank in ten minutes, with a refund proposal.",
+          "text_vi": "Bạn xuất giúp mình danh sách các giao dịch bị trừ tiền mà không có đơn hàng được không? Mười phút nữa mình mang tới anh Bank, kèm đề xuất hoàn tiền.",
           "score": 22,
-          "explain_vi": "Có dữ liệu trước khi báo cáo, có đề xuất, và trấn an Jungkook.",
+          "explain_vi": "Có dữ liệu trước khi báo cáo, và có đề xuất hoàn tiền.",
           "next": "end"
         },
         {
@@ -261,8 +270,8 @@
     },
     {
       "id": "end",
-      "npcLine": "Bank replies in four words: \"Do it. Tell me more.\" The status page turns green. 🟢 Refunds go out at six. Daniel starts the incident timeline. \"For the record: it wasn't DNS. It wasn't us. It was a firewall.\" Behind him, Suga is asleep on the beanbag, still wearing his headset. \"Let him be. He earned it.\"",
-      "npcLine_vi": "Bank trả lời bốn chữ: \"Làm đi. Báo thêm.\" Trang trạng thái chuyển xanh. 🟢 Tiền hoàn sẽ được trả lúc sáu giờ. Daniel bắt đầu viết dòng thời gian sự cố. \"Ghi lại nhé: không phải DNS. Không phải mình. Là tường lửa.\" Phía sau, Suga đã ngủ trên ghế lười, vẫn đeo tai nghe. \"Để cậu ấy ngủ. Cậu ấy xứng đáng.\"",
+      "npcLine": "Bank replies in four words: \"Do it. Tell me more.\" The status page turns green. 🟢 Refunds go out at six. Daniel starts the incident timeline. \"For the record: it wasn't DNS. It wasn't us. It was a firewall.\" Behind him, Jimin is asleep on the beanbag, still wearing his headset. \"Let him be. He earned it.\"",
+      "npcLine_vi": "Bank trả lời bốn chữ: \"Làm đi. Báo thêm.\" Trang trạng thái chuyển xanh. 🟢 Tiền hoàn sẽ được trả lúc sáu giờ. Daniel bắt đầu viết dòng thời gian sự cố. \"Ghi lại nhé: không phải DNS. Không phải mình. Là tường lửa.\" Phía sau, Jimin đã ngủ trên ghế lười, vẫn đeo tai nghe. \"Để cậu ấy ngủ. Cậu ấy xứng đáng.\"",
       "end": true
     }
   ]

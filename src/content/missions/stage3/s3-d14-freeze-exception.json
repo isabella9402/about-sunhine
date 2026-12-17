@@ -27,7 +27,7 @@
       "guide_vi": "Make an exception = phá lệ, cho ngoại lệ. Trước khi đồng ý, luôn hỏi: thay đổi gì, vì sao không chờ được, và nếu hỏng thì sao. \"Một dòng\" chưa chắc đã nhỏ.",
       "choices": [
         {
-          "text": "Hmm, we're in code freeze. What's the change, and what happens if it waits until tomorrow?",
+          "text": "Hmm, we're in code freeze. What's the change, and what if it waits until tomorrow?",
           "text_vi": "Hmm, mình đang trong giai đoạn đóng băng code (code freeze). Thay đổi là gì, và nếu để đến mai thì sao?",
           "score": 25,
           "rep": {
@@ -66,6 +66,17 @@
           "text_vi": "Đúng rồi, dừng lại đã! Code thanh toán sau giai đoạn đóng băng cần xem kỹ hơn. Thay đổi là gì?",
           "score": 22,
           "explain_vi": "Dừng kịp lúc và hỏi lại. Tốt hơn muộn còn hơn không.",
+          "next": "what"
+        },
+        {
+          "text": "Yes, please wait! Payment code after freeze need a review. What is the change exactly?",
+          "text_vi": "Đúng rồi, chờ đã! Code thanh toán sau giai đoạn đóng băng cần được review. Chính xác thì thay đổi là gì?",
+          "score": 12,
+          "explain_vi": "Phản xạ đúng, nhưng hai lỗi: \"after freeze\" → \"after the freeze\" (thiếu mạo từ); \"Payment code ... need\" → \"needs\" (code là danh từ không đếm được, động từ số ít).",
+          "react": "ok ok waiting 🙏 (\"needs\" btw. even my code needs reviews. especially my code)",
+          "react_vi": "ok ok đợi đây 🙏 (mà là \"needs\" nha. code của mình cũng cần review. nhất là code của mình)",
+          "better": "Yes, please wait! Payment code after the freeze needs a review. What's the change?",
+          "better_vi": "Đúng rồi, chờ đã! Code thanh toán sau giai đoạn đóng băng cần được review. Thay đổi là gì?",
           "next": "what"
         },
         {
@@ -108,8 +119,8 @@
           "next": "config"
         },
         {
-          "text": "No. Freeze is freeze. We made the rule together so nobody can make exceptions, not even for small things. Try again after the release tomorrow.",
-          "text_vi": "Không. Đóng băng là đóng băng. Tụi mình cùng đặt luật để không ai được ngoại lệ, kể cả chuyện nhỏ. Mai phát hành xong rồi thử lại.",
+          "text": "No. Freeze is freeze. No exceptions, not even small ones. Ask me after the release.",
+          "text_vi": "Không. Đóng băng là đóng băng. Không ngoại lệ, kể cả chuyện nhỏ. Phát hành xong rồi hỏi lại.",
           "score": 10,
           "explain_vi": "Đúng luật, nhưng khách đang mất giao dịch. Hãy tìm cách an toàn thay vì chỉ nói không.",
           "react": "ok... but 3 customers can't pay rn. the rule doesn't feel that 😬",
@@ -130,6 +141,17 @@
           "text_vi": "Tuyệt, vậy không phải sửa code và không cần build mới. Mình nhờ Daniel đổi rồi theo dõi các giao dịch thanh toán nhé.",
           "score": 22,
           "explain_vi": "Chọn cách an toàn nhất và nhớ theo dõi kết quả.",
+          "next": "cherry"
+        },
+        {
+          "text": "Perfect, so no code change and no new build need. Let's ask Daniel to change it.",
+          "text_vi": "Tuyệt, vậy không phải sửa code và không cần build mới. Mình nhờ Daniel đổi nhé.",
+          "score": 12,
+          "explain_vi": "Thiếu dạng bị động: \"no new build need\" → \"no new build needed\" (\"needed\" = cần đến). Nên nói thêm việc theo dõi thanh toán sau khi đổi.",
+          "react": "yes!! (\"needed\" 😅 sorry, release day makes me a grammar cop)",
+          "react_vi": "đúng!! (\"needed\" 😅 xin lỗi, ngày release làm mình thành cảnh sát ngữ pháp)",
+          "better": "Perfect, so no code change and no new build needed. Let's ask Daniel and watch the payments.",
+          "better_vi": "Tuyệt, vậy không phải sửa code và không cần build mới. Mình nhờ Daniel rồi theo dõi thanh toán nhé.",
           "next": "cherry"
         },
         {
@@ -158,6 +180,17 @@
           "next": "cherry"
         },
         {
+          "text": "Great! Daniel, go ahead. We'll tell J-Hope after, if it works.",
+          "text_vi": "Tuyệt! Daniel, làm đi. Nếu ổn thì mình báo anh J-Hope sau.",
+          "score": 10,
+          "explain_vi": "Đổi config là nhanh, nhưng trong giai đoạn đóng băng mọi ngoại lệ vẫn phải được J-Hope biết trước. \"Báo sau nếu ổn\" nghĩa là không ai biết nếu nó không ổn.",
+          "react": "and if it doesn't work, we tell him... never? 😬 let's post in #release first",
+          "react_vi": "còn nếu không ổn thì mình báo anh ấy... không bao giờ à? 😬 đăng vào #release trước đã",
+          "better": "Great! Let's tell J-Hope in #release first, then Daniel can change it.",
+          "better_vi": "Tuyệt! Mình báo anh J-Hope trong #release trước, rồi Daniel đổi.",
+          "next": "cherry"
+        },
+        {
           "text": "let's do it in ninja mode 🥷 nobody tells J-Hope, and if he asks, it was always 60 seconds",
           "text_vi": "làm kiểu ninja đi 🥷 không ai báo anh J-Hope, nếu anh ấy hỏi thì nó vốn là 60 giây từ đầu",
           "score": 3,
@@ -177,8 +210,8 @@
       "guide_vi": "💬 \"Cherry-pick\" = chọn một commit cụ thể từ nhánh này đưa sang nhánh khác (ví dụ đưa bản sửa vào nhánh hotfix).",
       "choices": [
         {
-          "text": "Yes, merge it to main for the next release, and cherry-pick it into tomorrow's hotfix branch. Then nothing gets lost.",
-          "text_vi": "Có, merge nó vào main cho bản phát hành sau, và cherry-pick nó vào nhánh sửa nóng (hotfix) ngày mai. Vậy không mất gì cả.",
+          "text": "Yes, merge it to main, and cherry-pick it into tomorrow's hotfix branch. Then nothing gets lost.",
+          "text_vi": "Có, merge nó vào main, và cherry-pick nó vào nhánh sửa nóng (hotfix) ngày mai. Vậy không mất gì cả.",
           "score": 25,
           "rep": {
             "team": 1
@@ -191,6 +224,17 @@
           "text_vi": "Có, mai merge, sau khi phát hành. Mình sẽ tạo ticket để khỏi quên, rồi Daniel review.",
           "score": 20,
           "explain_vi": "Đúng thời điểm. Có thể nhắc thêm nhánh hotfix.",
+          "next": "end"
+        },
+        {
+          "text": "Not needed, I think. The config works now, so the code can stay at 30 seconds. Nobody looks at that file.",
+          "text_vi": "Chắc không cần đâu. Giờ config chạy rồi, code cứ để 30 giây. Có ai xem file đó đâu.",
+          "score": 8,
+          "explain_vi": "Config nói 60, code nói 30: lần deploy sau, ai đó sẽ \"sửa\" về 30 và thanh toán lại lỗi. Giữ code và config khớp nhau.",
+          "react": "until the next deploy resets it to 30 and payments fail again 💀 let's keep them the same",
+          "react_vi": "cho đến lần deploy sau nó reset về 30 và thanh toán lại lỗi 💀 giữ hai cái giống nhau đi",
+          "better": "Yes, merge it to main, and cherry-pick it into the hotfix branch.",
+          "better_vi": "Có, merge nó vào main, và cherry-pick vào nhánh hotfix.",
           "next": "end"
         }
       ]

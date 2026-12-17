@@ -34,8 +34,8 @@
           "next": "roles"
         },
         {
-          "text": "Before we assign anything: when exactly did it start, and what changed around that time? A deploy, a config change, more traffic, a certificate? I'd like facts first.",
-          "text_vi": "Trước khi phân việc: chính xác là lỗi bắt đầu lúc nào, và quanh thời điểm đó có gì thay đổi? Một lần deploy, thay đổi cấu hình, lưu lượng tăng, hay chứng chỉ (certificate)? Mình muốn có dữ kiện trước.",
+          "text": "Facts first: when exactly did it start, and what changed around then? A deploy, a config change, more traffic?",
+          "text_vi": "Dữ kiện trước: chính xác lúc nào bắt đầu, và quanh lúc đó có gì thay đổi? Một lần deploy, đổi cấu hình, lưu lượng tăng?",
           "score": 22,
           "explain_vi": "Hai câu hỏi vàng khi điều tra sự cố: bắt đầu lúc nào, và thay đổi gì gần đó.",
           "next": "clues"
@@ -52,8 +52,8 @@
           "next": "chaos"
         },
         {
-          "text": "Who broke it? Let's find them first. If we know who changed something, we can ask exactly what they did, and then fix it.",
-          "text_vi": "Ai làm hỏng? Tìm người đó trước đã. Biết ai đã thay đổi gì thì mình hỏi chính xác họ đã làm gì, rồi sửa.",
+          "text": "Who broke it? Let's find them first and ask exactly what they did.",
+          "text_vi": "Ai làm hỏng? Tìm người đó trước đã rồi hỏi chính xác họ đã làm gì.",
           "score": 2,
           "explain_vi": "Tìm người để đổ lỗi giữa lúc sự cố đang diễn ra? Khách hàng vẫn đang chờ. 😐",
           "react": "Blame doesn't lower error rates. I've checked the graphs. Again, commander.",
@@ -68,21 +68,30 @@
       "npcLine_vi": "Mọi người đã xem mọi thứ. Giờ ba người đang khởi động lại cùng một máy chủ, và Jungkook vừa khởi động lại máy của mình. Khi mình đang nói dở câu. 😐 Thử lại, có phân vai nhé?",
       "choices": [
         {
-          "text": "Sorry, my mistake. I'll coordinate. Daniel leads the investigation, Jungkook checks recent changes, and nobody restarts anything without telling Daniel.",
-          "text_vi": "Xin lỗi, lỗi của mình. Mình điều phối. Daniel dẫn dắt điều tra, Jungkook kiểm tra các thay đổi gần đây, và không ai được khởi động lại thứ gì mà không báo Daniel.",
+          "text": "Sorry, my mistake. I'll coordinate, Daniel leads the investigation, and nobody restarts anything without telling him.",
+          "text_vi": "Xin lỗi, lỗi của em. Em điều phối, anh Daniel dẫn dắt việc điều tra, và không ai khởi động lại gì mà không báo anh ấy.",
           "score": 25,
           "explain_vi": "Nhận lỗi nhanh và thiết lập lại trật tự, kèm một quy tắc rất thực tế.",
           "next": "roles"
         },
         {
-          "text": "Okay, everyone stop restarting things. Whoever restarted the server, please say so now, and let's check what that restart changed. Then we'll find out who did what.",
-          "text_vi": "Ok, mọi người ngừng khởi động lại đi. Ai vừa khởi động lại server thì nói ngay bây giờ nhé, rồi mình xem lần khởi động lại đó thay đổi gì. Sau đó mình sẽ tìm ra ai đã làm gì.",
+          "text": "Okay, everyone stop restarting things right now. Whoever restarted the server, please say so, so we know what changed.",
+          "text_vi": "Được rồi, mọi người dừng khởi động lại ngay. Ai đã khởi động lại server thì nói nhé, để mình biết cái gì đã thay đổi.",
           "score": 10,
           "explain_vi": "Dừng hỗn loạn là tốt, nhưng vẫn chưa ai biết mình làm gì.",
           "react": "Stopping the restarts, good. Hunting the restarter, less good. Give us roles.",
           "react_vi": "Dừng khởi động lại, tốt. Truy tìm người khởi động lại, không tốt lắm. Phân vai cho bọn mình đi.",
           "better": "I'll coordinate. Daniel leads the investigation, and Jungkook checks recent changes.",
           "better_vi": "Mình điều phối. Daniel dẫn dắt điều tra, và Jungkook kiểm tra các thay đổi gần đây.",
+          "next": "roles"
+        },
+        {
+          "text": "Sorry. From now, nobody restart anything. Daniel lead the investigation.",
+          "text_vi": "Xin lỗi. Từ giờ không ai khởi động lại gì nữa. Anh Daniel dẫn dắt việc điều tra.",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng thiếu -s: \"nobody restart\" → \"nobody restarts\"; \"Daniel lead\" → \"Daniel leads\". \"From now\" → \"From now on\".",
+          "better": "Sorry, my mistake. From now on, nobody restarts anything, and Daniel leads the investigation.",
+          "better_vi": "Xin lỗi, lỗi của em. Từ giờ không ai khởi động lại gì nữa, và anh Daniel dẫn dắt việc điều tra.",
           "next": "roles"
         }
       ]
@@ -93,8 +102,8 @@
       "npcLine_vi": "Bản năng tốt. Lỗi bắt đầu lúc 8:47. Quanh thời điểm đó: Jungkook deploy lúc 8:40, một bản sao lưu (backup) cơ sở dữ liệu lúc 8:45, và lượng truy cập thứ Hai như mọi khi. Và không, mình kiểm tra rồi. Không phải DNS. Lần này thôi. Giờ, ai làm gì?",
       "choices": [
         {
-          "text": "I'll coordinate and handle updates. Daniel, take the database and the backup. Jungkook, check whether your deploy is involved.",
-          "text_vi": "Mình điều phối và lo việc cập nhật. Daniel nhận phần cơ sở dữ liệu và bản sao lưu. Jungkook kiểm tra xem lần deploy của bạn có liên quan không.",
+          "text": "I'll coordinate. Daniel, take the database and the backup. Jungkook, check whether your deploy is involved.",
+          "text_vi": "Em điều phối. Anh Daniel lo cơ sở dữ liệu và bản sao lưu. Jungkook, kiểm tra xem bản deploy của cậu có liên quan không.",
           "score": 25,
           "explain_vi": "Mỗi manh mối có một người phụ trách. Gọn gàng.",
           "next": "roles"
@@ -109,6 +118,17 @@
           "better": "Daniel, you take the database and the backup. Jungkook, check whether your deploy is involved.",
           "better_vi": "Daniel nhận phần cơ sở dữ liệu và bản sao lưu. Jungkook kiểm tra xem lần deploy của bạn có liên quan không.",
           "next": "roles"
+        },
+        {
+          "text": "Let's restart everything and see if the errors stop. It's the fastest way.",
+          "text_vi": "Mình khởi động lại tất cả rồi xem lỗi có hết không. Đó là cách nhanh nhất.",
+          "score": 4,
+          "explain_vi": "Vừa có dữ kiện về thời điểm thì lại bỏ qua. Khởi động lại mọi thứ sẽ xóa luôn manh mối.",
+          "react": "Restart everything? Then we'll never know what happened. 😐",
+          "react_vi": "Khởi động lại hết? Vậy thì mình sẽ không bao giờ biết chuyện gì đã xảy ra. 😐",
+          "better": "I'll coordinate. Daniel, take the database and the backup. Jungkook, check your deploy.",
+          "better_vi": "Em điều phối. Anh Daniel lo cơ sở dữ liệu và bản sao lưu. Jungkook, kiểm tra bản deploy của cậu.",
+          "retry": true
         }
       ]
     },
@@ -119,8 +139,8 @@
       "guide_vi": "Mitigate = giảm thiểu tác động. Trong sự cố, ưu tiên dừng thiệt hại cho khách trước, tìm nguyên nhân gốc và \"ai làm\" để sau. Đi theo bằng chứng, đừng đi theo nghi phạm quen thuộc. 💬 \"Rollback\" = quay lại phiên bản trước.",
       "choices": [
         {
-          "text": "Evidence points to the backup, not the deploy. Mitigate first: pause the backup now. Jungkook, keep your rollback as plan B. Why it moved can wait.",
-          "text_vi": "Bằng chứng chỉ về bản sao lưu, không phải lần deploy. Giảm thiểu thiệt hại trước: tạm dừng sao lưu ngay. Jungkook giữ phương án rollback làm kế hoạch B. Chuyện tại sao bị dời để sau.",
+          "text": "Evidence points to the backup. Mitigate first: pause it now. Jungkook, keep your rollback as plan B. The 'why' can wait.",
+          "text_vi": "Bằng chứng chỉ vào bản sao lưu. Giảm thiểu trước: tạm dừng nó ngay. Jungkook, giữ phương án rollback làm kế hoạch B. Chuyện 'tại sao' để sau.",
           "score": 25,
           "rep": {
             "team": 1
@@ -136,8 +156,8 @@
           "next": "risk"
         },
         {
-          "text": "First, let's find out who moved it. If we understand who and why, we can make sure it never happens again, and talk to them before we touch anything.",
-          "text_vi": "Trước hết, tìm xem ai đã dời lịch. Hiểu được ai và tại sao thì mình đảm bảo chuyện này không bao giờ lặp lại, và nói chuyện với người đó trước khi đụng vào thứ gì.",
+          "text": "First, let's find out who moved it and why, and talk to them before we touch anything.",
+          "text_vi": "Trước hết, tìm xem ai đã dời lịch và vì sao, rồi nói chuyện với họ trước khi đụng vào bất cứ thứ gì.",
           "score": 8,
           "explain_vi": "Sẽ tìm ra, nhưng sau. Khách hàng vẫn đang gặp lỗi.",
           "react": "'Who' can wait. The customers can't. Neither can my blood pressure.",
@@ -147,8 +167,8 @@
           "next": "focus"
         },
         {
-          "text": "Roll back everything we deployed this month! Then we're sure we have a clean system, and we can add things back one by one.",
-          "text_vi": "Rollback hết mọi thứ mình deploy trong tháng này! Vậy là chắc chắn hệ thống sạch, rồi thêm lại từng cái một.",
+          "text": "Roll back everything we deployed this month! Then we add things back one by one.",
+          "text_vi": "Rollback mọi thứ đã deploy trong tháng này! Rồi thêm lại từng cái một.",
           "score": 3,
           "explain_vi": "Quay về bản cũ (rollback) cả tháng vì một job backup? Daniel thở dài sâu đến mức laptop tự tắt. 😮‍💨",
           "react": "Roll back a month? Even Jungkook's green button? He'll cry.",
@@ -163,21 +183,30 @@
       "npcLine_vi": "Để sau. Đổ lỗi thì không bao giờ: các buổi phân tích sự cố (postmortem) của chúng ta không đổ lỗi. Ngay lúc này khách hàng vẫn đang gặp lỗi. Mara vừa hỏi khi nào xong lần thứ ba. Vậy?",
       "choices": [
         {
-          "text": "You're right. Pause the backup now, keep the rollback as plan B, and I'll tell Mara we found the likely cause.",
-          "text_vi": "Bạn nói đúng. Tạm dừng sao lưu ngay, giữ rollback làm kế hoạch B, và mình sẽ báo Mara là đã tìm ra nguyên nhân khả dĩ.",
+          "text": "Agreed. Pause the backup now, rollback as plan B, and I'll tell Mara we found the likely cause.",
+          "text_vi": "Đồng ý. Tạm dừng sao lưu ngay, rollback làm kế hoạch B, và em sẽ báo Mara là đã tìm ra nguyên nhân khả dĩ.",
           "score": 25,
           "explain_vi": "Quay lại đúng ưu tiên và nhớ cả việc cập nhật khách hàng.",
           "next": "mitigated"
         },
         {
-          "text": "Okay, pause it. Then let's watch the error rate for a few minutes before we say anything to anybody. Mara can wait a few minutes.",
-          "text_vi": "Ok, tạm dừng đi. Rồi mình theo dõi tỉ lệ lỗi vài phút trước khi nói gì với ai. Mara đợi vài phút cũng được.",
+          "text": "Okay, pause it. Then we watch the error rate for a few minutes, just to be sure, before we tell anybody outside.",
+          "text_vi": "Vâng, tạm dừng nó. Rồi mình theo dõi tỉ lệ lỗi vài phút cho chắc, trước khi báo cho ai bên ngoài.",
           "score": 12,
           "explain_vi": "Đúng hành động, nhưng quên cập nhật cho Mara, người đã hỏi ba lần.",
           "react": "Right move. But Mara has asked three times. Email number four will be in capitals.",
           "react_vi": "Đúng hướng. Nhưng Mara hỏi ba lần rồi. Email thứ tư sẽ viết toàn chữ in hoa đấy.",
           "better": "Pause the backup now, and I'll tell Mara we've found the likely cause.",
           "better_vi": "Tạm dừng sao lưu ngay, và mình sẽ báo Mara là đã tìm ra nguyên nhân khả dĩ.",
+          "next": "mitigated"
+        },
+        {
+          "text": "Right. We pause the backup now, Jungkook keeps the rollback ready, and I inform to Mara about it.",
+          "text_vi": "Đúng rồi. Mình tạm dừng sao lưu ngay, Jungkook chuẩn bị sẵn rollback, và em báo cho Mara.",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng \"inform\" không đi với \"to\": \"inform to Mara\" → \"inform Mara\" (hoặc \"tell Mara\").",
+          "better": "Right. Let's pause the backup now, and I'll tell Mara we found the likely cause.",
+          "better_vi": "Đúng rồi. Mình tạm dừng sao lưu ngay, và em sẽ báo Mara là đã tìm ra nguyên nhân khả dĩ.",
           "next": "mitigated"
         }
       ]
@@ -204,6 +233,17 @@
           "better": "Then pause it now, and we'll rerun the backup tonight at 3 a.m.",
           "better_vi": "Vậy thì tạm dừng ngay, và tối nay 3 giờ sáng mình chạy lại sao lưu.",
           "next": "mitigated"
+        },
+        {
+          "text": "Then let's not pause it. A backup is more important than a few slow reports.",
+          "text_vi": "Vậy đừng dừng nữa. Bản sao lưu quan trọng hơn vài báo cáo chậm.",
+          "score": 4,
+          "explain_vi": "Bản sao lưu hôm qua vẫn an toàn, còn khách hàng đang gặp lỗi ngay lúc này. Giảm thiểu ảnh hưởng tới khách trước.",
+          "react": "A few? Forty branches are refreshing like it's a game show.",
+          "react_vi": "Vài báo cáo á? Bốn mươi chi nhánh đang bấm tải lại như chơi gameshow.",
+          "better": "Then pause it now, and rerun the backup tonight at 3 a.m.",
+          "better_vi": "Vậy tạm dừng ngay, và chạy lại sao lưu lúc 3 giờ sáng nay.",
+          "retry": true
         }
       ]
     },
@@ -214,8 +254,8 @@
       "guide_vi": "Không thay đổi lớn giữa lúc sự cố. Ghi nhận ý tưởng và đưa vào buổi phân tích sự cố (postmortem) hoặc backlog. Từ chối nhẹ nhàng, nhất là với thực tập sinh.",
       "choices": [
         {
-          "text": "Thanks, Hana, I love the energy! But no big changes during an incident. Could you write the idea down for the postmortem? We'll look at it when it's calm.",
-          "text_vi": "Cảm ơn em nha Hana, mình thích năng lượng này lắm! Nhưng không thay đổi lớn trong lúc đang có sự cố. Em ghi ý tưởng lại cho buổi postmortem được không? Khi nào yên ổn mình sẽ xem.",
+          "text": "Thanks, Hana, love the energy! But no big changes during an incident. Write it down for the postmortem?",
+          "text_vi": "Cảm ơn Hana, chị/anh thích sự nhiệt tình đó! Nhưng không thay đổi lớn giữa lúc có sự cố. Em ghi ý tưởng lại cho buổi postmortem nhé?",
           "score": 25,
           "rep": {
             "team": 1
@@ -224,8 +264,8 @@
           "next": "bank"
         },
         {
-          "text": "No. Please leave the room. This is not the time for ideas from videos, and we are all tired and need to concentrate. Maybe next time. Close the door on your way out.",
-          "text_vi": "Không. Em ra ngoài giúp nhé. Giờ không phải lúc cho mấy ý tưởng lấy từ video, ai cũng mệt và cần tập trung. Để lần sau. Ra thì đóng cửa giùm.",
+          "text": "No. Please leave the room. This is not the time for ideas from videos.",
+          "text_vi": "Không. Em ra ngoài đi. Giờ không phải lúc cho ý tưởng từ video.",
           "score": 8,
           "explain_vi": "Đúng là không nên, nhưng quá cộc với thực tập sinh. Lần sau Hana sẽ ngại lên tiếng, kể cả khi cô ấy đúng.",
           "react": "Right answer, cold delivery. Hana just left like a sad puppy holding a notebook.",
@@ -235,8 +275,8 @@
           "next": "bank"
         },
         {
-          "text": "Sure, why not? We're already here, a bigger server would probably solve a lot of our performance problems, and the whole team is in the room.",
-          "text_vi": "Được chứ, sao không? Đằng nào cũng đang ở đây, server to hơn chắc giải quyết được khối vấn đề hiệu năng, mà cả team đều đang có mặt.",
+          "text": "Sure, why not? A bigger server would probably solve a lot of problems, and the whole team is here anyway.",
+          "text_vi": "Được thôi, sao không? Server to hơn chắc giải quyết được nhiều vấn đề, mà đằng nào cả team cũng đang ở đây.",
           "score": 2,
           "explain_vi": "Chuyển database giữa lúc sự cố! Daniel bắt đầu soạn đơn nghỉ việc. 😱",
           "react": "A database migration. Now. Because of a video. I need to sit down.",
@@ -252,8 +292,8 @@
       "guide_vi": "Point person = người đầu mối. Khi chỉ huy rời phòng, phải bàn giao rõ ràng: ai phụ trách, theo dõi gì, và khi nào thì gọi bạn.",
       "choices": [
         {
-          "text": "I'll go to Bank. Daniel, you're the point person here. Keep watching the error rate, and call me if it goes above one percent.",
-          "text_vi": "Mình sẽ qua gặp anh Bank. Daniel, bạn là đầu mối ở đây nhé. Cứ theo dõi tỉ lệ lỗi, vượt một phần trăm thì gọi mình.",
+          "text": "I'll go to Bank. Daniel, you're the point person. Call me if the error rate goes above one percent.",
+          "text_vi": "Em sẽ lên gặp anh Bank. Anh Daniel, anh là đầu mối. Nếu tỉ lệ lỗi vượt một phần trăm thì gọi em.",
           "score": 25,
           "rep": {
             "team": 1,
@@ -263,14 +303,23 @@
           "next": "end"
         },
         {
-          "text": "I'll go. You'll be fine without me. The error rate is zero, and if anything happens you can solve it together. Just do what you think is right.",
-          "text_vi": "Mình đi đây. Không có mình mọi người vẫn ổn thôi. Tỉ lệ lỗi bằng không, có chuyện gì thì cùng nhau giải quyết. Cứ làm theo cái mọi người thấy đúng.",
+          "text": "I'll go. You'll be fine without me. If anything happens, just do what you think is right.",
+          "text_vi": "Em đi đây. Không có em mọi người vẫn ổn. Có chuyện gì thì cứ làm theo những gì mọi người thấy đúng.",
           "score": 10,
           "explain_vi": "Thiếu bàn giao. Ai phụ trách? Khi nào cần gọi bạn?",
           "react": "'Do what you think is right' is not a handover. Who's in charge here?",
           "react_vi": "'Cứ làm điều các anh thấy đúng' không phải là bàn giao. Ai phụ trách ở đây?",
           "better": "Daniel, you're the point person while I'm away. Call me if the error rate goes above one percent.",
           "better_vi": "Daniel, bạn là đầu mối trong lúc mình đi vắng nhé. Tỉ lệ lỗi vượt một phần trăm thì gọi mình.",
+          "next": "end"
+        },
+        {
+          "text": "Can Bank come here instead? I'd rather stay in the war room until everything is perfect again, just in case.",
+          "text_vi": "Anh Bank qua đây được không? Em muốn ở lại phòng xử lý sự cố đến khi mọi thứ hoàn hảo trở lại, phòng khi có chuyện.",
+          "score": 8,
+          "explain_vi": "Không thể bắt CEO tới chỗ mình, và sự cố đã ổn định. Hãy giao người phụ trách tại chỗ rồi đi báo cáo.",
+          "better": "I'll go to Bank. Daniel, you're the point person here. Call me if errors go above one percent.",
+          "better_vi": "Em sẽ lên gặp anh Bank. Anh Daniel, anh là đầu mối ở đây. Nếu lỗi vượt một phần trăm thì gọi em.",
           "next": "end"
         }
       ]

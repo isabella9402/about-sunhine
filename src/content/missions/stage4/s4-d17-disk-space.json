@@ -4,8 +4,8 @@
   "day": 17,
   "kind": "side",
   "type": "conversation",
-  "title": "A full disk at 6 a.m.",
-  "title_vi": "Ổ đĩa đầy lúc 6 giờ sáng",
+  "title": "No space left on device",
+  "title_vi": "Hết dung lượng ổ đĩa",
   "npc": "suga",
   "location": "it_helpdesk",
   "vocab": [
@@ -18,25 +18,34 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "*yawn* ...Your laptop sent me an alert at 6 a.m. It says \"disk full\". I was sleeping. Now I'm awake. And sad. What did you put on it?",
-      "npcLine_vi": "*ngáp* ...Laptop của em gửi cảnh báo cho anh lúc 6 giờ sáng. Nó ghi \"ổ đĩa đầy\". Anh đang ngủ. Giờ anh tỉnh rồi. Và buồn. Em đã cho gì vào đó vậy?",
-      "guide_vi": "Xin lỗi trước, rồi nói nguyên nhân bạn nghĩ tới. \"Disk space\" = dung lượng ổ đĩa.",
+      "npcLine": "*yawn* ...Let me guess. Your Docker build failed during stand-up. \"No space left on device.\" *turns his screen* The endpoint report says your laptop disk is 99% full. Yellow for a week. Red since this morning. What did you put on it?",
+      "npcLine_vi": "*ngáp* ...Để anh đoán nhé. Bản build Docker của em lỗi ngay lúc stand-up. \"No space left on device\" (hết dung lượng trên thiết bị). *xoay màn hình qua* Báo cáo quản lý thiết bị (endpoint report) ghi ổ đĩa laptop của em đầy 99%. Vàng cả tuần nay. Đỏ từ sáng. Em đã cho gì vào đó vậy?",
+      "guide_vi": "Nói rõ lỗi gặp phải, rồi nói nguyên nhân bạn nghĩ tới. \"Disk space\" = dung lượng ổ đĩa. \"No space left on device\" = thông báo lỗi khi ổ đĩa đã đầy.",
       "choices": [
         {
-          "text": "Sorry for waking you! 😅 I think it's Docker. I pulled lots of images for the pipeline yesterday.",
-          "text_vi": "Xin lỗi vì làm anh thức giấc! 😅 Em nghĩ là do Docker. Hôm qua em kéo (pull) rất nhiều image cho pipeline.",
+          "text": "Yes, that's the one. 😅 I think it's Docker. I pulled lots of images yesterday.",
+          "text_vi": "Dạ, đúng lỗi đó ạ. 😅 Em nghĩ là do Docker. Hôm qua em kéo (pull) rất nhiều image.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Xin lỗi, đoán đúng nguyên nhân, giải thích ngắn gọn.",
+          "explain_vi": "Xác nhận đúng lỗi, đoán đúng nguyên nhân, giải thích ngắn gọn.",
           "next": "docker"
         },
         {
-          "text": "Sorry! I'm not sure. Can you show me what's using the most space?",
-          "text_vi": "Em xin lỗi! Em không chắc ạ. Anh chỉ em xem cái gì chiếm nhiều dung lượng nhất được không?",
+          "text": "I'm not sure. Can you show me what's using the most space?",
+          "text_vi": "Em không chắc ạ. Anh chỉ em xem cái gì chiếm nhiều dung lượng nhất được không?",
           "score": 20,
           "explain_vi": "Thành thật và muốn xem dữ liệu. Tốt.",
+          "next": "scan"
+        },
+        {
+          "text": "Yes, my build is fail because the disk full. Can you help me check what is using the space?",
+          "text_vi": "Dạ, bản build của em bị lỗi vì ổ đĩa đầy. Anh kiểm tra giúp em cái gì đang chiếm dung lượng được không?",
+          "score": 10,
+          "explain_vi": "Ý đúng, nhưng sai ngữ pháp: \"is fail\" → \"failed\" (The build failed); \"the disk full\" thiếu động từ → \"the disk is full\". \"Help me check\" là kiểu nói dịch từ tiếng Việt; tự nhiên hơn: \"Could you take a look?\"",
+          "better": "My build failed because the disk is full. Could you take a look at what's using the space?",
+          "better_vi": "Bản build của em lỗi vì ổ đĩa đầy. Anh xem giúp em cái gì đang chiếm dung lượng được không?",
           "next": "scan"
         },
         {
@@ -46,16 +55,16 @@
           "explain_vi": "\"Laptop chắc đang có chuyện buồn\" không phải câu trả lời. Đổ cho máy mà không kiểm tra gì thì ổ đĩa cũng không vơi đi. Suga không tin. 😴",
           "react": "Your laptop isn't sad. It's full. Like me after lunch.",
           "react_vi": "Laptop của em không buồn. Nó đầy. Như anh sau bữa trưa.",
-          "better": "Sorry for waking you! I think it's Docker. The old containers are still there.",
-          "better_vi": "Xin lỗi vì làm anh thức giấc! Em nghĩ là do Docker. Mấy container cũ vẫn còn đó.",
+          "better": "I think it's Docker. The old containers and images are still there.",
+          "better_vi": "Em nghĩ là do Docker. Mấy container và image cũ vẫn còn đó.",
           "retry": true
         }
       ]
     },
     {
       "id": "scan",
-      "npcLine": "*types very slowly* ...Docker: 38 gigabytes. And a folder called \"node_modules backup backup FINAL\". 9 gigabytes. ...Why. Just why. How will you free up space?",
-      "npcLine_vi": "*gõ rất chậm* ...Docker: 38 gigabyte. Và một thư mục tên \"node_modules backup backup FINAL\". 9 gigabyte. ...Tại sao. Tại sao chứ. Em sẽ giải phóng dung lượng thế nào?",
+      "npcLine": "*clicks very slowly* ...The report says: Docker, 38 gigabytes. And a folder called \"node_modules backup backup FINAL\". 9 gigabytes. ...Why. Just why. How will you free up space?",
+      "npcLine_vi": "*bấm chuột rất chậm* ...Báo cáo ghi: Docker, 38 gigabyte. Và một thư mục tên \"node_modules backup backup FINAL\". 9 gigabyte. ...Tại sao. Tại sao chứ. Em sẽ giải phóng dung lượng thế nào?",
       "guide_vi": "\"Free up space\" = giải phóng dung lượng. \"Container\" = môi trường chạy ứng dụng của Docker; container đã dừng và image cũ vẫn chiếm ổ cứng. 💬 \"prune\" = dọn bớt (lệnh docker system prune).",
       "choices": [
         {
@@ -69,8 +78,8 @@
           "next": "end"
         },
         {
-          "text": "I'll delete the old images I don't need, and that old backup folder too. It's called FINAL, so it must be safe to delete.",
-          "text_vi": "Em sẽ xóa các image cũ không cần nữa, và cả thư mục backup cũ đó. Nó tên là FINAL, nên chắc xóa an toàn.",
+          "text": "I'll delete the old images I don't need, and that backup folder too. It says FINAL, so it must be safe.",
+          "text_vi": "Em sẽ xóa các image cũ không cần nữa, và cả thư mục backup đó. Nó ghi FINAL, nên chắc xóa an toàn.",
           "score": 20,
           "explain_vi": "Đúng hướng, nhưng xóa thư mục backup chỉ vì tên có chữ 'FINAL' mà chưa mở ra kiểm tra thì hơi liều.",
           "next": "end"
@@ -95,8 +104,8 @@
       "guide_vi": "\"Free up space\" = giải phóng dung lượng. \"Container\" = môi trường chạy ứng dụng của Docker; container đã dừng và image cũ vẫn chiếm ổ cứng. 💬 \"prune\" = dọn bớt (lệnh docker system prune).",
       "choices": [
         {
-          "text": "I'll run docker system prune to remove stopped containers and old images, and keep the ones I need this week.",
-          "text_vi": "Em sẽ chạy docker system prune để xóa các container đã dừng và image cũ, và giữ lại những cái em cần tuần này.",
+          "text": "I'll run docker system prune to remove stopped containers and old images, but keep the ones I use now.",
+          "text_vi": "Em sẽ chạy docker system prune để xóa các container đã dừng và image cũ, nhưng giữ lại những cái em đang dùng.",
           "score": 25,
           "rep": {
             "team": 1
@@ -105,8 +114,8 @@
           "next": "end"
         },
         {
-          "text": "I'll delete the old images I don't need, and that old backup folder too. I'll check what's inside it first, just in case.",
-          "text_vi": "Em sẽ xóa các image cũ không cần nữa, và cả thư mục backup cũ đó. Em sẽ xem bên trong có gì trước, cho chắc.",
+          "text": "I'll delete the old images I don't need, and check the old backup folder before I delete it, just in case.",
+          "text_vi": "Em sẽ xóa các image cũ không cần nữa, và xem thư mục backup cũ trước khi xóa, cho chắc.",
           "score": 20,
           "explain_vi": "Đúng hướng, dễ hiểu, và có kiểm tra trước khi xóa. Chỉ thiếu lệnh cụ thể.",
           "next": "end"
@@ -126,8 +135,8 @@
     },
     {
       "id": "end",
-      "npcLine": "Good. Forty-seven gigabytes free. That's more free space than my calendar. ...Now please leave quietly. Like a background process.",
-      "npcLine_vi": "Tốt. Trống bốn mươi bảy gigabyte. Còn trống hơn cả lịch của anh. ...Giờ thì làm ơn rời đi thật nhẹ nhàng. Như một tiến trình chạy nền.",
+      "npcLine": "Good. Forty-seven gigabytes free. Your build will pass now. That's more free space than my calendar. ...I'll set the report to warn you at 85% next time. Now please leave quietly. Like a background process.",
+      "npcLine_vi": "Tốt. Trống bốn mươi bảy gigabyte. Bản build của em sẽ chạy được rồi. Còn trống hơn cả lịch của anh. ...Lần sau anh cài cho báo cáo cảnh báo em khi đầy 85%. Giờ thì làm ơn rời đi thật nhẹ nhàng. Như một tiến trình chạy nền.",
       "end": true
     }
   ]

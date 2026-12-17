@@ -63,8 +63,8 @@
       "guide_vi": "Một PR \"nhỏ\" hóa ra lớn. 💬 \"split up\" = chia nhỏ. 💬 \"LGTM\" = looks good to me, duyệt rồi. Đừng nói LGTM khi chưa đọc.",
       "choices": [
         {
-          "text": "40 files is a lot to review well 😅 could you split it? one PR for the date picker fix, one for the folders and colours",
-          "text_vi": "40 file thì khó review kỹ lắm 😅 bạn tách ra được không? một PR sửa bộ chọn ngày (date picker), một PR cho thư mục và màu",
+          "text": "could you split it? one PR for the date picker fix, one for the folders and colors. 40 files is a lot 😅",
+          "text_vi": "bạn tách ra được không? một PR cho phần sửa date picker, một PR cho thư mục và màu. 40 file nhiều quá 😅",
           "score": 25,
           "rep": {
             "team": 1
@@ -73,14 +73,14 @@
           "next": "twist"
         },
         {
-          "text": "ok, I'll try to review all 40 files today. I'll skim the folder moves, and look closely at the date picker only",
+          "text": "ok, I will try review all 40 files today. I'll skim the folder moves and look closely only the date picker",
           "text_vi": "ok, hôm nay mình sẽ cố review hết 40 file. phần chuyển thư mục mình lướt qua, chỉ xem kỹ bộ chọn ngày thôi",
           "score": 10,
-          "explain_vi": "Tốt bụng, nhưng review 40 file trong một buổi chiều thì chắc chắn sẽ sót, nhất là khi chỉ lướt qua một phần. Nên đề nghị chia nhỏ.",
+          "explain_vi": "Review 40 file một lượt thì dễ bỏ sót lỗi; tách PR mới là giải pháp. Thêm hai lỗi hay gặp: \"try review\" → \"try to review\"; \"look closely only the date picker\" → \"look closely only at the date picker\" (look at).",
           "react": "skim?? the colours are renamed. skimming is how 'blue' becomes 'bleu' 😅",
           "react_vi": "lướt á?? màu bị đổi tên hết đó. lướt là cách 'blue' biến thành 'bleu' 😅",
-          "better": "40 files is a lot to review well. could you split it? one PR for the date picker, one for the rest",
-          "better_vi": "40 file thì khó review kỹ lắm. bạn tách ra được không? một PR cho bộ chọn ngày, một PR cho phần còn lại",
+          "better": "ok, I'll try to review all 40 files, but could you split it? that's safer",
+          "better_vi": "ok, mình sẽ cố review cả 40 file, nhưng bạn tách ra được không? như vậy an toàn hơn",
           "next": "twist"
         },
         {
@@ -143,8 +143,8 @@
       "guide_vi": "Pha bất ngờ: thay đổi \"nhỏ\" chạm vào trang thanh toán. Hãy tách riêng thay đổi rủi ro và nhờ QA kiểm tra. 💬 \"side effect\" = tác dụng phụ. 💬 \"ship it\" = phát hành đi.",
       "choices": [
         {
-          "text": "good thing you noticed! that could affect checkout. let's keep the Button change out of this PR and ask V to test it first",
-          "text_vi": "may mà bạn để ý! cái đó có thể ảnh hưởng trang thanh toán. mình bỏ thay đổi Button ra khỏi PR này và nhờ V test trước nhé",
+          "text": "good catch! that could affect checkout. let's keep the Button change out of this PR and ask V to test it",
+          "text_vi": "phát hiện hay đấy! cái đó có thể ảnh hưởng tới trang thanh toán. mình để thay đổi Button ra khỏi PR này và nhờ V test trước",
           "score": 25,
           "rep": {
             "team": 1
@@ -195,6 +195,15 @@
           "better": "V is right. let's take the Button change out and ask him to test checkout first",
           "better_vi": "V nói đúng. mình bỏ thay đổi Button ra và nhờ cậu ấy test trang thanh toán trước nhé",
           "retry": true
+        },
+        {
+          "text": "ok, sorry. let's remove the Button change, and V will tests the checkout first",
+          "text_vi": "ok, xin lỗi. mình bỏ thay đổi Button ra, và V sẽ test trang thanh toán trước",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng sai động từ: sau \"will\" là động từ nguyên mẫu: \"will tests\" → \"will test\".",
+          "better": "ok, V is right 😅 let's take the Button change out and ask him to test checkout first",
+          "better_vi": "ok, V nói đúng 😅 mình bỏ thay đổi Button ra và nhờ anh ấy test trang thanh toán trước",
+          "next": "pixel"
         }
       ]
     },
@@ -205,7 +214,7 @@
       "guide_vi": "\"Pixel-perfect\" = chuẩn từng pixel. Biết ưu tiên: demo cần chạy ổn định, chi tiết nhỏ có thể làm ticket riêng.",
       "choices": [
         {
-          "text": "for the demo it doesn't need to be pixel-perfect, it needs to work. let's merge PR 1 today and ticket the 1 pixel",
+          "text": "for the demo it doesn't need to be pixel-perfect, it needs to work. let's merge PR 1 today and make a ticket for the 1 pixel",
           "text_vi": "cho demo thì không cần hoàn hảo đến từng pixel (pixel-perfect), chỉ cần chạy được. hôm nay mình merge PR 1 và tạo ticket cho 1 pixel kia",
           "score": 25,
           "rep": {

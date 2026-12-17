@@ -5,8 +5,8 @@
   "kind": "side",
   "type": "conversation",
   "channel": "slack",
-  "title": "Tabs vs spaces: 47 comments on release day",
-  "title_vi": "Tab hay dấu cách: 47 bình luận đúng ngày release",
+  "title": "Reviewing a PR: blocking comments vs nits",
+  "title_vi": "Review PR: góp ý bắt buộc sửa (blocking) và góp ý nhỏ (nit)",
   "npc": "jimin",
   "location": "open_space",
   "vocab": [
@@ -19,81 +19,150 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "help 😭 my PR has 47 comments. 46 are Jungkook and me arguing tabs vs spaces. the other one is Kevin 🐛 (V added him). it's release day",
-      "npcLine_vi": "cứu 😭 PR của mình có 47 bình luận. 46 cái là mình với Jungkook cãi nhau tab hay dấu cách. cái còn lại là Kevin 🐛 (V thêm vào). hôm nay là ngày release",
-      "guide_vi": "💬 \"Bikeshedding\" = cãi nhau rất lâu về chuyện nhỏ (như màu của nhà để xe đạp) trong khi chuyện lớn bị bỏ quên. Settle an argument = giải quyết tranh cãi. Cách tốt: dựa vào style guide (quy chuẩn viết code), không dựa vào ý kiến.",
+      "npcLine": "hey 🙏 can you be the second reviewer on PR #510? the date filter for PDF export, 40 lines. Jungkook already left 9 comments, all about names 😭 release is at 4",
+      "npcLine_vi": "hey 🙏 bạn làm người review thứ hai cho PR #510 được không? bộ lọc ngày cho xuất PDF, 40 dòng. Jungkook đã để 9 bình luận rồi, toàn về đặt tên 😭 4 giờ là release",
+      "guide_vi": "💬 Khi review code, ghi rõ góp ý nào bắt buộc sửa trước khi merge (\"blocking\") và góp ý nào chỉ là chi tiết nhỏ, sửa hay không cũng được (\"nit\"). Người nhận sẽ biết sửa gì trước.",
       "choices": [
         {
-          "text": "Let's settle it with the style guide, not opinions. What does our style guide say about indentation?",
-          "text_vi": "Mình phân xử bằng quy chuẩn viết code (style guide), không phải ý kiến cá nhân. Style guide của mình nói gì về thụt lề?",
+          "text": "Sure, looking now! I'll mark each comment \"blocking\" or \"nit\", so you know what to fix first.",
+          "text_vi": "Được chứ, mình xem ngay! Mình sẽ đánh dấu từng góp ý là \"blocking\" hay \"nit\", để bạn biết sửa gì trước.",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Chuyển cuộc tranh cãi từ ý kiến cá nhân sang quy chuẩn chung. Không ai thua.",
-          "next": "guide"
+          "explain_vi": "Nhận việc ngay và hứa một cách review rõ ràng: phân loại góp ý. Rất hợp với ngày release.",
+          "next": "found"
         },
         {
-          "text": "Classic bikeshedding 😅 Could we let the formatter decide? The release is at 4.",
-          "text_vi": "Đúng kiểu cãi nhau chuyện vặt (bikeshedding) 😅 Để công cụ định dạng (formatter) quyết được không? 4 giờ là release rồi.",
+          "text": "On it! Which comments are you most worried about?",
+          "text_vi": "Mình xem ngay! Bạn lo nhất góp ý nào?",
           "score": 22,
-          "explain_vi": "Gọi đúng tên vấn đề một cách vui vẻ, và nhắc ưu tiên của hôm nay.",
-          "next": "guide"
+          "explain_vi": "Hỏi đúng điều người viết PR đang lo. Ngắn, thân thiện.",
+          "next": "found"
         },
         {
-          "text": "Tabs. Obviously. Fight me. Tabs are more flexible, and anyone who uses spaces is just wrong. Jungkook can quote me.",
-          "text_vi": "Tab. Hiển nhiên. Cãi tay đôi đi. Tab linh hoạt hơn, ai dùng dấu cách là sai. Jungkook cứ trích lời mình.",
-          "score": 2,
-          "explain_vi": "Giờ PR có 48 bình luận. Và Jungkook đang gõ. ⌨️",
-          "react": "comment #48 😭 jungkook is typing. he's been typing for a minute.",
-          "react_vi": "bình luận thứ 48 😭 jungkook đang gõ. gõ cả phút rồi.",
-          "better": "Let's settle it with the style guide. What does it say about indentation?",
-          "better_vi": "Mình phân xử bằng style guide nhé. Nó nói gì về thụt lề?",
+          "text": "Sure, I will review it now, before the release. But first, can you explain me what is the change about?",
+          "text_vi": "Được, mình review ngay, trước giờ release. Nhưng trước tiên, bạn giải thích cho mình thay đổi này là gì được không?",
+          "score": 12,
+          "explain_vi": "Lỗi người Việt hay gặp: \"explain me\" → \"explain TO me\"; và \"what is the change about\" → \"what the change is about\" (câu hỏi lồng không đảo trợ động từ).",
+          "react": "explain TO me 😄 and \"what the change is about\". it's a date filter! the PR title says it",
+          "react_vi": "explain TO me nha 😄 và \"what the change is about\". là bộ lọc ngày đó! tiêu đề PR có ghi mà",
+          "better": "Sure, I'll review it now. Can you explain to me what the change is about?",
+          "better_vi": "Được, mình review ngay. Bạn giải thích cho mình thay đổi này là gì được không?",
+          "next": "found"
+        },
+        {
+          "text": "lgtm 👍 approved without opening it. 40 lines, what could go wrong?",
+          "text_vi": "lgtm 👍 duyệt luôn khỏi mở. 40 dòng thì sai được gì?",
+          "score": 3,
+          "explain_vi": "Duyệt mà không đọc là bỏ việc của người review. Ngày release càng cần đọc kỹ.",
+          "react": "...the second reviewer is there to read it 😭 please?",
+          "react_vi": "...người review thứ hai là để đọc nó mà 😭 đọc giúp mình đi?",
+          "better": "Sure, looking now! I'll mark each comment blocking or nit.",
+          "better_vi": "Được chứ, mình xem ngay! Mình sẽ đánh dấu từng góp ý là blocking hay nit.",
           "retry": true
         }
       ]
     },
     {
-      "id": "guide",
-      "npcLine": "checked... the style guide says \"2 spaces\". written by... Jungkook. in 2022. 😶 he's typing...",
-      "npcLine_vi": "kiểm tra rồi... bộ quy tắc viết code (style guide) ghi \"2 dấu cách\". người viết... Jungkook. năm 2022. 😶 anh ấy đang gõ...",
-      "guide_vi": "Có quy chuẩn rồi thì chốt, và tự động hóa (formatter trong CI) để không ai phải cãi lại lần nữa.",
+      "id": "found",
+      "npcLine": "(You open PR #510. Jungkook's 9 comments: getDate vs fetchDate vs loadDate. Jimin replied to every one. Nobody noticed that an empty date range crashes the export.) jimin: so? 👀",
+      "npcLine_vi": "(Bạn mở PR #510. 9 bình luận của Jungkook: getDate hay fetchDate hay loadDate. Jimin trả lời từng cái. Không ai để ý rằng nếu khoảng ngày trống thì chức năng xuất bị sập.) jimin: sao rồi? 👀",
+      "guide_vi": "\"Bikeshedding\" = cãi rất lâu về chuyện nhỏ (như tên hàm) trong khi chuyện lớn (một lỗi sập) bị bỏ qua. Người review giỏi chỉ ra lỗi lớn trước.",
       "choices": [
         {
-          "text": "Then it's settled: 2 spaces. Let's add the formatter to CI so nobody argues again. Can you two approve now?",
-          "text_vi": "Vậy là xong: 2 dấu cách. Mình thêm formatter vào CI để không ai cãi nữa. Giờ hai bạn approve được chưa?",
+          "text": "The naming debate is bikeshedding. The real issue: an empty date range crashes the export. That's blocking. Can you add a check and a unit test?",
+          "text_vi": "Vụ đặt tên là cãi chuyện vặt (bikeshedding) thôi. Vấn đề thật: khoảng ngày trống làm chức năng xuất bị sập. Cái đó là blocking. Bạn thêm phần kiểm tra và một unit test được không?",
           "score": 25,
           "rep": {
             "team": 1
           },
-          "explain_vi": "Chốt bằng quy chuẩn, tự động hóa để không cãi lại, và đưa PR về đích. Ba việc trong một tin nhắn.",
-          "next": "end"
+          "explain_vi": "Gọi đúng tên vấn đề, chỉ ra lỗi thật, ghi rõ \"blocking\", và đề xuất cách sửa có test.",
+          "next": "guide"
         },
         {
-          "text": "Ha! Then Jungkook already agreed, in 2022. Let's merge it now. The release is at 4, so we don't have much time to argue.",
-          "text_vi": "Ha! Vậy là Jungkook đã đồng ý từ năm 2022 rồi. Merge luôn đi. 4 giờ release, không còn nhiều thời gian để cãi.",
-          "score": 20,
-          "explain_vi": "Vui và đúng. Có thể đề xuất thêm formatter để không cãi lại.",
-          "next": "end"
+          "text": "Blocking: an empty date range crashes the export, so please add a check and a test. The names are just nits.",
+          "text_vi": "Blocking: khoảng ngày trống làm chức năng xuất bị sập, nên bạn thêm kiểm tra và test nhé. Mấy cái tên chỉ là nit thôi.",
+          "score": 22,
+          "explain_vi": "Rõ ràng, phân loại đúng. Có thể nhẹ nhàng hơn một chút với người viết PR.",
+          "next": "guide"
         },
         {
-          "text": "Just ignore him and merge. The style guide is clear, so we don't need his approval for this, and the release is soon.",
-          "text_vi": "Kệ cậu ấy, merge đi. Style guide rõ ràng rồi, không cần cậu ấy approve, mà sắp release rồi.",
+          "text": "Looks fine to me! Let's merge it now and fix the crash after the release.",
+          "text_vi": "Mình thấy ổn! Merge luôn rồi sửa lỗi sập sau khi release.",
           "score": 3,
-          "explain_vi": "Gộp code khi người review chưa duyệt chỉ làm cuộc chiến to hơn.",
-          "react": "merge without his approve? he'll write a style guide about ME 😰",
-          "react_vi": "merge khi ảnh chưa duyệt (approve)? ảnh sẽ viết hẳn một bộ quy tắc (style guide) về mình đó 😰",
-          "better": "Then it's settled: 2 spaces. Let's add the formatter to CI so nobody argues again.",
-          "better_vi": "Vậy là xong: 2 dấu cách. Mình thêm formatter vào CI để không ai cãi nữa.",
+          "explain_vi": "Biết có lỗi sập mà vẫn merge vào ngày release: đây đúng là loại lỗi \"blocking\".",
+          "react": "merge a crash on release day?? Tomás will find it in 4 minutes 😭",
+          "react_vi": "merge một lỗi sập đúng ngày release?? Tomás sẽ tìm ra trong 4 phút 😭",
+          "better": "Blocking: an empty date range crashes the export. Can you add a check and a test?",
+          "better_vi": "Blocking: khoảng ngày trống làm chức năng xuất bị sập. Bạn thêm kiểm tra và test được không?",
+          "retry": true
+        },
+        {
+          "text": "I think Jungkook is right, the names are important. Let's discuss about fetchDate first, and then I review the other parts.",
+          "text_vi": "Mình nghĩ Jungkook đúng, tên quan trọng mà. Mình bàn về fetchDate trước, rồi mình review các phần khác.",
+          "score": 10,
+          "explain_vi": "Hai lỗi: \"discuss about\" → \"discuss\" (discuss không đi với about); \"then I review\" → \"then I'll review\". Và bạn đang tham gia cãi chuyện tên trong khi có lỗi sập.",
+          "react": "please not a 10th naming comment 😭 (and just \"discuss fetchDate\", no \"about\")",
+          "react_vi": "xin đừng thêm bình luận đặt tên thứ 10 😭 (mà chỉ \"discuss fetchDate\" thôi, không có \"about\")",
+          "better": "Names are nits. The real issue is that an empty date range crashes the export.",
+          "better_vi": "Tên chỉ là nit. Vấn đề thật là khoảng ngày trống làm chức năng xuất bị sập.",
+          "next": "guide"
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "npcLine": "test added ✅ crash fixed! but Jungkook still wants fetchDate. i checked the style guide: \"get\" for local values, \"fetch\" for API calls. getDate reads a local value 🤔 how do we settle it?",
+      "npcLine_vi": "đã thêm test ✅ sửa xong lỗi sập! nhưng Jungkook vẫn muốn fetchDate. mình xem style guide rồi: \"get\" cho giá trị cục bộ, \"fetch\" cho lời gọi API. getDate đọc giá trị cục bộ 🤔 mình phân xử sao đây?",
+      "guide_vi": "Settle = giải quyết dứt điểm một tranh cãi. Có quy chuẩn chung (style guide) thì dựa vào đó, không dựa vào ý kiến cá nhân.",
+      "choices": [
+        {
+          "text": "Then the style guide settles it: getDate is right. Let's resolve the nits and ask Jungkook to approve.",
+          "text_vi": "Vậy style guide đã phân xử rồi: getDate là đúng. Mình đóng các góp ý nhỏ và nhờ Jungkook approve nhé.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Dựa vào quy chuẩn chung, không ai thua. Và đưa PR về đích trước giờ release.",
+          "next": "end"
+        },
+        {
+          "text": "Ha, the style guide wins. Can you link it in the thread? I'll approve now, the test looks good.",
+          "text_vi": "Ha, style guide thắng. Bạn dán link nó vào thread được không? Mình approve luôn, test ổn rồi.",
+          "score": 20,
+          "explain_vi": "Vui và đúng. Dán link quy chuẩn giúp kết thúc tranh cãi nhanh.",
+          "next": "end"
+        },
+        {
+          "text": "Just rename it to fetchDate. It's faster than arguing, and then Jungkook will finally be happy and stop commenting.",
+          "text_vi": "Cứ đổi thành fetchDate đi. Nhanh hơn cãi nhau, rồi Jungkook cũng vui mà thôi bình luận.",
+          "score": 8,
+          "explain_vi": "Nhanh, nhưng đi ngược style guide: lần sau người khác lại cãi đúng chuyện này. Quy chuẩn chỉ có ích khi mình theo nó.",
+          "react": "but then the code breaks the style guide 😶 and the next PR has the same fight",
+          "react_vi": "nhưng vậy là code sai style guide 😶 rồi PR sau lại cãi đúng chuyện này",
+          "better": "The style guide settles it: getDate is right. Let's resolve the nits.",
+          "better_vi": "Style guide đã phân xử: getDate là đúng. Mình đóng các góp ý nhỏ nhé.",
+          "next": "end"
+        },
+        {
+          "text": "Ignore Jungkook and merge. My approval is enough.",
+          "text_vi": "Kệ Jungkook, merge đi. Mình approve là đủ.",
+          "score": 3,
+          "explain_vi": "Merge khi người review khác còn ý kiến chưa đóng chỉ làm tranh cãi to hơn.",
+          "react": "merge over his comments? he'll open a PR about ME 😰",
+          "react_vi": "merge đè lên bình luận của ảnh? ảnh sẽ mở PR về MÌNH luôn đó 😰",
+          "better": "The style guide settles it: getDate is right. Can you approve, Jungkook?",
+          "better_vi": "Style guide đã phân xử: getDate là đúng. Jungkook approve giúp nhé?",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "approved 🤝 Jungkook replied \"fine.\" one minute later he opened a new PR: \"Update style guide: use tabs\". 12 comments already. Kevin 🐛 voted for spaces 🍿",
-      "npcLine_vi": "duyệt rồi 🤝 Jungkook trả lời \"được thôi.\" một phút sau anh ấy mở PR mới: \"Cập nhật style guide: dùng tab\". đã có 12 bình luận. Kevin 🐛 bỏ phiếu cho dấu cách 🍿",
-      "guide_vi": "Tranh cãi về phong cách code: dựa vào style guide, để công cụ tự định dạng, và giữ tập trung vào việc quan trọng.",
+      "npcLine": "approved 🤝 merged at 2:10! Jungkook: \"fine. style guide wins.\" then he opened a PR to add \"load\" to the style guide 🙃 Kevin 🐛 is the first reviewer",
+      "npcLine_vi": "duyệt rồi 🤝 merge lúc 2:10! Jungkook: \"được thôi. style guide thắng.\" rồi ảnh mở một PR để thêm \"load\" vào style guide 🙃 Kevin 🐛 là người review đầu tiên",
+      "guide_vi": "Review tốt: lỗi lớn trước, ghi rõ blocking hay nit, dựa vào style guide để chốt chuyện nhỏ.",
       "end": true
     }
   ]

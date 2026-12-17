@@ -44,8 +44,8 @@
           "next": "logs"
         },
         {
-          "text": "Yes! So the pipeline is wrong, not my code. Can you restart the pipeline? I think it's just having a bad day.",
-          "text_vi": "Đúng! Vậy là pipeline sai, không phải code của mình. Bạn chạy lại pipeline được không? Chắc nó đang có một ngày tệ thôi.",
+          "text": "Yes! So the pipeline is wrong, not my code. Can you restart it? It's just having a bad day.",
+          "text_vi": "Đúng! Vậy là pipeline sai, không phải code của mình. Bạn chạy lại được không? Chắc nó đang có một ngày tệ thôi.",
           "score": 3,
           "explain_vi": "Quy trình CI (pipeline) hiếm khi sai. Và Daniel đang đứng ngay đây. 😐",
           "react": "Pipelines don't have bad days. I do. Today is becoming one.",
@@ -63,8 +63,8 @@
       "guide_vi": "\"Stack trace\" = danh sách các hàm đang chạy khi lỗi xảy ra, đọc để tìm chỗ lỗi. Chênh 7 tiếng = Việt Nam (UTC+7) so với UTC: đây là lỗi múi giờ (time zone).",
       "choices": [
         {
-          "text": "It's a time zone bug! My code uses the server's local time: UTC+7 on my laptop, UTC in CI. That's why it only passes locally.",
-          "text_vi": "Là bug múi giờ! Code của mình dùng giờ địa phương của server: trên laptop mình là UTC+7, trên CI là UTC. Vì vậy nó chỉ qua ở máy mình.",
+          "text": "It's a time zone bug! My code uses local time: UTC+7 on my laptop, UTC in CI.",
+          "text_vi": "Lỗi múi giờ! Code của em dùng giờ địa phương: UTC+7 trên laptop của em, UTC trên CI.",
           "score": 25,
           "rep": {
             "team": 1
@@ -99,8 +99,8 @@
       "guide_vi": "\"Flaky test\" = test lúc qua lúc không, thường do phụ thuộc thời gian thật hoặc mạng. Cách sửa: lưu thời gian theo UTC, đổi sang múi giờ người dùng khi hiển thị, và dùng đồng hồ giả (fake clock) trong test. \"Re-run\" = chạy lại.",
       "choices": [
         {
-          "text": "I'll store times in UTC and convert to each user's time zone. In the test, I'll use a fake clock, so it never depends on real time.",
-          "text_vi": "Mình sẽ lưu thời gian theo UTC rồi chuyển sang múi giờ của từng người dùng. Trong test, mình dùng đồng hồ giả (fake clock), để nó không bao giờ phụ thuộc vào giờ thật.",
+          "text": "I'll store times in UTC, convert per user, and use a fake clock in the test, so it never depends on real time.",
+          "text_vi": "Em sẽ lưu thời gian theo UTC, đổi sang múi giờ của từng người dùng, và dùng đồng hồ giả trong test, để nó không bao giờ phụ thuộc giờ thật.",
           "score": 25,
           "rep": {
             "team": 1
@@ -151,6 +151,15 @@
           "better": "Fair point. I'll fix the time zone handling properly and use a fake clock in the test.",
           "better_vi": "Có lý. Mình sẽ xử lý múi giờ cho đàng hoàng và dùng fake clock trong test.",
           "retry": true
+        },
+        {
+          "text": "You're right. I will fixing the time zone code and keep the test.",
+          "text_vi": "Anh nói đúng. Em sẽ sửa code múi giờ và giữ lại bài test.",
+          "score": 12,
+          "explain_vi": "Ý đúng, nhưng sai động từ: \"will fixing\" → \"will fix\" (sau will là động từ nguyên mẫu).",
+          "better": "You're right. I'll fix the time zone code properly and keep the test.",
+          "better_vi": "Anh nói đúng. Em sẽ sửa code múi giờ cho đúng và giữ lại bài test.",
+          "next": "twist"
         }
       ]
     },
@@ -197,8 +206,8 @@
       "guide_vi": "\"Deploy key\" = khóa để quy trình CI (pipeline) có quyền triển khai. Danh sách kiểm tra (checklist) trước khi deploy: CI xanh, deploy lên staging, kiểm tra bằng dữ liệu thật.",
       "choices": [
         {
-          "text": "Green tests in CI first. Then staging, and test reports for London and Hanoi: both should arrive at 8 a.m. their time.",
-          "text_vi": "Trước tiên test trên CI phải xanh. Sau đó lên staging, rồi test báo cáo cho London và Hà Nội: cả hai phải đến lúc 8 giờ sáng theo giờ địa phương.",
+          "text": "I don't think so, but let me check. ...My diff only touches the scheduler. Could it be the deploy key?",
+          "text_vi": "Em nghĩ là không, nhưng để em kiểm tra. ...Diff của em chỉ đụng tới bộ lập lịch. Có phải do deploy key không anh?",
           "score": 25,
           "rep": {
             "team": 1

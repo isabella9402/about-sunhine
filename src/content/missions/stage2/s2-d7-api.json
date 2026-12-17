@@ -77,14 +77,25 @@
           "next": "machine"
         },
         {
-          "text": "Your API is broken. I sent the request and I got an error. I tried a few times, and it's the same every time. Please fix it today.",
-          "text_vi": "API của bạn hỏng rồi. Mình gửi request thì bị lỗi. Mình thử vài lần, lần nào cũng vậy. Hôm nay bạn sửa giúp nhé.",
+          "text": "Your API is broken. I sent the request and I got an error. I tried a few times, same every time. Please fix it.",
+          "text_vi": "API của bạn hỏng rồi. Mình gửi request và bị lỗi. Mình thử mấy lần, lần nào cũng vậy. Bạn sửa đi.",
           "score": 8,
           "explain_vi": "Không có thông tin gì để gỡ lỗi, và nghe như đang trách. Hãy mô tả cụ thể.",
           "react": "\"An error\". There are like 60 kinds, bro. Which one? Which URL?",
           "react_vi": "\"Một lỗi\". Có tầm 60 loại lỗi lận đó. Lỗi nào? URL nào?",
           "better": "I'm getting a 404 from /api/reset-password on staging with a POST request. Can you take a look?",
           "better_vi": "Mình bị lỗi 404 từ /api/reset-password trên staging khi gửi POST request. Bạn xem giúp được không?",
+          "next": "defensive"
+        },
+        {
+          "text": "it's 404 😭 pls help",
+          "text_vi": "nó báo 404 😭 cứu mình với",
+          "score": 8,
+          "explain_vi": "Thiếu thông tin: gọi endpoint nào, môi trường nào, gửi gì. Người hỗ trợ cần đủ chi tiết để tái hiện lỗi.",
+          "react": "404 from where? What did you send?",
+          "react_vi": "404 từ đâu? Bạn gửi cái gì?",
+          "better": "Jungkook, I'm getting a 404 from /api/reset-password on staging. Can you take a look?",
+          "better_vi": "Jungkook, mình bị 404 khi gọi /api/reset-password trên staging. Bạn xem giúp được không?",
           "next": "defensive"
         }
       ]
@@ -115,6 +126,17 @@
           "better": "I sent a POST request to /api/reset-password on staging, and I got a 404.",
           "better_vi": "Mình gửi POST request tới /api/reset-password trên staging, và bị lỗi 404.",
           "next": "machine"
+        },
+        {
+          "text": "Sorry 😅 I send a email to the endpoint and get 404.",
+          "text_vi": "Xin lỗi 😅 mình gửi email tới endpoint và bị 404.",
+          "score": 12,
+          "explain_vi": "Đúng hướng nhưng hai lỗi: chuyện vừa xảy ra dùng quá khứ (\"I sent\", \"got\"); \"a email\" → \"an email\" (trước nguyên âm dùng \"an\").",
+          "react": "You sent an email to... which endpoint? On staging?",
+          "react_vi": "Bạn gửi email tới... endpoint nào? Trên staging à?",
+          "better": "Sorry, bad wording! I sent a request with an email to /api/reset-password on staging, and I got a 404.",
+          "better_vi": "Xin lỗi, mình dùng từ chưa khéo! Mình gửi request kèm email tới /api/reset-password trên staging và bị 404.",
+          "next": "machine"
         }
       ]
     },
@@ -143,6 +165,17 @@
           "react_vi": "Rồi rồi, mình viết sai chính tả 😭 nhưng làm ơn đừng đăng lên kênh. Mẹ mình cũng ở trong kênh đó.",
           "better": "I think the endpoint in your code is \"reset-pasword\", with one \"s\". Which one should we keep?",
           "better_vi": "Hình như endpoint trong code của bạn là \"reset-pasword\", chỉ có một chữ \"s\". Mình nên giữ cái nào?",
+          "next": "ratelimit"
+        },
+        {
+          "text": "Found it! Typo in your code 😄",
+          "text_vi": "Tìm ra rồi! Code bạn gõ sai chính tả 😄",
+          "score": 14,
+          "explain_vi": "Tìm ra lỗi là tốt, nhưng nói cụ thể chỗ sai và hỏi nên giữ tên nào, để không biến thành \"bắt lỗi\" đồng nghiệp.",
+          "react": "My code? Where? 😳",
+          "react_vi": "Code mình á? Chỗ nào? 😳",
+          "better": "I think I found it! The endpoint in your code is \"reset-pasword\", with one \"s\". Which one should we keep?",
+          "better_vi": "Hình như mình tìm ra rồi! Endpoint trong code bạn là \"reset-pasword\", thiếu một chữ \"s\". Mình giữ tên nào?",
           "next": "ratelimit"
         }
       ]

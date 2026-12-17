@@ -7,6 +7,19 @@ import Portrait, { PlayerPortrait } from './Portrait';
 const COLORS = ['#ff5fd2', '#ffd25f', '#7ff5e6', '#6b9bff', '#4dff88', '#ff8a5c'];
 
 /** Màn thăng chức: danh thiếp mới, đồ mới trên bàn, cả công ty chúc mừng trên Slack */
+/** Ngoài đời thăng chức mất vài tháng tới vài năm: mỗi lần lên chức là một cú "tua nhanh" thời gian */
+const TIME_SKIP: Record<number, string> = {
+  2: '3 tháng sau, hết thực tập…',
+  3: '6 tháng sau…',
+  4: '1 năm sau…',
+  5: '1 năm rưỡi sau…',
+  6: '1 năm sau…',
+  7: '1 năm sau…',
+  8: '1 năm rưỡi sau…',
+  9: '1 năm rưỡi sau…',
+  10: '2 năm sau…',
+};
+
 export default function Ceremony() {
   const stage = useGame((s) => s.ceremony);
   const profile = useGame((s) => s.profile);
@@ -60,6 +73,7 @@ export default function Ceremony() {
         {confetti.map((c, i) => (
           <i key={i} className="confetti" style={{ left: `${c.left}%`, background: c.color, animationDelay: `${c.delay}s`, animationDuration: `${c.dur}s` }} />
         ))}
+        {!finale && TIME_SKIP[stage] && <div className="time-skip">⏩ {TIME_SKIP[stage]}</div>}
         <div className="px-font big">{finale ? 'THE END?' : 'PROMOTED!'}</div>
         <div className="biz-card">
           <div className="co">SUNSHINE SOFTWARE</div>

@@ -7,8 +7,8 @@
   "day": 0,
   "type": "conversation",
   "channel": "talk",
-  "title": "Leaving a conversation gracefully",
-  "title_vi": "Rời cuộc trò chuyện duyên dáng",
+  "title": "Leaving a conversation gracefully at a conference",
+  "title_vi": "Rời cuộc trò chuyện duyên dáng ở hội thảo",
   "npc": "celeste",
   "location": "evening",
   "vocab": [
@@ -21,52 +21,56 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Tonight, the art of escape. At a client gala, Mr. Pemberton has explained his cryptocurrency to you for twenty-five minutes. Your client, the reason you came, leaves in ten. I'm Mr. Pemberton. Exit.",
-      "npcLine_vi": "Tối nay là nghệ thuật thoát thân. Ở tiệc gala của khách hàng, ông Pemberton đã giải thích về đồng tiền mã hóa của ông ấy cho em suốt hai mươi lăm phút. Khách hàng của em, lý do em đến đây, mười phút nữa sẽ về. Cô là ông Pemberton. Rút lui đi.",
+      "npcLine": "Tonight, the art of escape. At the evening reception of the AWS Summit, a vendor, Mr. Pemberton, has explained his blockchain platform to you for twenty-five minutes. The client you came to meet leaves in ten. I'm Mr. Pemberton. Exit.",
+      "npcLine_vi": "Tối nay, nghệ thuật thoát thân. Ở tiệc giao lưu buổi tối của AWS Summit, một người bán giải pháp, ông Pemberton, đã giải thích nền tảng blockchain của ông cho em suốt hai mươi lăm phút. Vị khách hàng em đến để gặp sẽ về sau mười phút nữa. Cô là ông Pemberton. Thoát đi.",
       "guide_vi": "💬 \"Monopolise\" = chiếm hết (thời gian, sự chú ý của ai). Câu kinh điển: \"I mustn't monopolise you\" = tôi không nên giữ anh lâu quá. Rời đi thanh lịch: nhận phần \"lỗi\" về mình, một lý do nhẹ nhàng, lời chúc. Không nói dối lố, không biến mất.",
       "choices": [
         {
-          "text": "I mustn't monopolise you, Mr. Pemberton. It's been fascinating. Enjoy the rest of your evening.",
-          "text_vi": "Tôi không nên giữ ông lâu quá, thưa ông Pemberton. Câu chuyện rất thú vị. Chúc ông buổi tối vui vẻ.",
+          "text": "I mustn't monopolise you, Mr. Pemberton. Enjoy your evening.",
+          "text_vi": "Tôi không nên giữ ông lâu quá, ông Pemberton. Chúc ông buổi tối vui vẻ.",
           "score": 25,
-          "explain_vi": "\"I mustn't monopolise you\" biến việc bạn muốn đi thành sự chu đáo dành cho ông ấy. Thanh lịch tuyệt đối.",
+          "explain_vi": "Nhận phần \"lỗi\" về mình (I mustn't monopolise you), khen nhẹ, chúc vui. Ông ấy được rời đi với thể diện. Lưu ý: \"monopolise\" là chính tả Anh; tiếng Anh Mỹ viết \"monopolize\".",
           "next": "handover"
         },
         {
-          "text": "This has been quite an education. I promised to catch my client before she leaves. Lovely talking with you.",
-          "text_vi": "Hôm nay tôi được học hỏi nhiều lắm. Tôi đã hứa gặp khách hàng trước khi cô ấy về. Rất vui được nói chuyện với ông.",
-          "score": 22,
-          "explain_vi": "Một lý do có thật, ngắn gọn, và lời chào ấm áp. Rất lịch sự.",
+          "text": "Sorry, I must go now. I have a little busy tonight. See you again next time!",
+          "text_vi": "Xin lỗi, tôi phải đi bây giờ. Tối nay tôi hơi bận. Hẹn gặp lại lần sau!",
+          "score": 10,
+          "explain_vi": "Rời đi là đúng, nhưng \"I have a little busy\" là dịch từ \"tôi hơi bận\": sai ngữ pháp, phải là \"I'm a little busy\". Và câu hơi đột ngột; thêm một lời cảm ơn hoặc chúc vui cho mềm.",
+          "react": "A little busy? You've been standing here for twenty-five minutes.",
+          "react_vi": "Hơi bận á? Cậu đã đứng đây hai mươi lăm phút rồi mà.",
+          "better": "I mustn't monopolise you, Mr. Pemberton. Enjoy your evening.",
+          "better_vi": "Tôi không nên giữ ông lâu quá, ông Pemberton. Chúc ông buổi tối vui vẻ.",
           "next": "handover"
         },
         {
-          "text": "Oh! My phone's ringing. It's... my mother. Gotta go, bye!",
-          "text_vi": "Ồ! Điện thoại tôi đang reo. Là... mẹ tôi. Phải đi rồi, tạm biệt!",
-          "score": 4,
-          "explain_vi": "Nói dối vụng về ai cũng nhận ra. Một lời rút lui thật thà và lịch sự tốt hơn nhiều.",
-          "react": "Your phone is face up, on silent. A duke once fled me with 'Darling, I see my wife!' He was a widower. No lies, please.",
-          "react_vi": "Điện thoại em đang ngửa lên, để im lặng. Có lần một công tước chạy trốn cô bằng câu 'Em yêu, tôi thấy vợ tôi kìa!' Ông ấy góa vợ. Đừng nói dối nhé.",
-          "better": "I mustn't monopolise you, Mr. Pemberton. Enjoy the rest of your evening.",
-          "better_vi": "Tôi không nên giữ ông lâu quá, thưa ông Pemberton. Chúc ông buổi tối vui vẻ.",
-          "retry": true
+          "text": "Oh, sorry, I have to take this call. It's very important, sorry!",
+          "text_vi": "Ồ, xin lỗi, tôi phải nghe cuộc gọi này. Quan trọng lắm, xin lỗi nhé!",
+          "score": 9,
+          "explain_vi": "Lời nói dối nhỏ quen thuộc, nhưng điện thoại của em không đổ chuông, và ông ấy thấy em đi thẳng đến chỗ khách hàng. Một câu rời đi lịch sự, thật lòng thì không cần diễn.",
+          "react": "Your phone is face up. It isn't ringing. He noticed.",
+          "react_vi": "Điện thoại của em đang ngửa lên. Nó không đổ chuông. Ông ấy thấy rồi.",
+          "better": "I mustn't monopolise you, Mr. Pemberton. Enjoy your evening.",
+          "better_vi": "Tôi không nên giữ ông lâu quá, ông Pemberton. Chúc ông buổi tối vui vẻ.",
+          "next": "handover"
         },
         {
-          "text": "Okay, I zoned out ten minutes ago. I'm going to go now.",
-          "text_vi": "Thôi, tôi đã ngừng nghe từ mười phút trước rồi. Giờ tôi đi đây.",
+          "text": "Okay, I zoned out ten minutes ago, to be honest. I'm going to go now. Bye.",
+          "text_vi": "Thôi, nói thật là tôi mất tập trung từ mười phút trước rồi. Tôi đi đây. Chào.",
           "score": 3,
           "explain_vi": "Thật thà đến mức thô lỗ. Rời đi được, nhưng phải để người kia giữ thể diện.",
           "react": "Honest, efficient, and he'll describe you as 'that rude one' for years.",
           "react_vi": "Thật thà, hiệu quả, và ông ấy sẽ gọi em là 'đứa thô lỗ đó' suốt nhiều năm.",
-          "better": "This has been quite an education. I promised to catch my client before she leaves.",
-          "better_vi": "Hôm nay tôi được học hỏi nhiều lắm. Tôi đã hứa gặp khách hàng trước khi cô ấy về.",
+          "better": "I mustn't monopolise you, Mr. Pemberton. Enjoy your evening.",
+          "better_vi": "Tôi không nên giữ ông lâu quá, ông Pemberton. Chúc ông buổi tối vui vẻ.",
           "retry": true
         }
       ]
     },
     {
       "id": "handover",
-      "npcLine": "Better. Now harder: Ms. Chen, a lovely but very chatty board member, has you cornered by the canapes. Exit, but leave her with someone, not alone.",
-      "npcLine_vi": "Tốt hơn rồi. Giờ khó hơn: bà Chen, một thành viên hội đồng quản trị dễ mến nhưng rất nói nhiều, đang dồn em vào góc bàn bánh khai vị. Rút lui đi, nhưng để bà ấy lại với ai đó, đừng để bà ấy một mình.",
+      "npcLine": "Better. Now harder: Ms. Chen, your client's lovely but very chatty partner manager, has you cornered by the coffee stand. Exit, but leave her with someone, not alone.",
+      "npcLine_vi": "Khá hơn rồi. Giờ khó hơn: chị Chen, quản lý đối tác dễ mến nhưng rất nói nhiều của khách hàng, đang giữ em lại bên quầy cà phê. Thoát ra đi, nhưng để chị ấy lại với một người khác, đừng để chị ấy một mình.",
       "guide_vi": "Cách rời đi tử tế nhất: giới thiệu người kia cho một người khác trước khi đi. Không ai bị bỏ lại một mình. Nhớ thêm một điểm chung để họ nói chuyện.",
       "choices": [
         {
@@ -77,22 +81,26 @@
           "next": "excuse"
         },
         {
-          "text": "Let me introduce you to my colleague first; you two have so much in common. Then I must find my client.",
-          "text_vi": "Để tôi giới thiệu bà với đồng nghiệp của tôi trước đã; hai người có nhiều điểm chung lắm. Sau đó tôi phải đi tìm khách hàng.",
-          "score": 22,
-          "explain_vi": "Lo cho bà trước, rồi nói lý do của mình. Chu đáo.",
+          "text": "Ms. Chen, this is Mr. Daniel, my colleague. Okay, you two talk, I'll leave you to it.",
+          "text_vi": "Chị Chen, đây là anh Daniel, đồng nghiệp em. Rồi, hai người nói chuyện nhé, em đi đây.",
+          "score": 10,
+          "explain_vi": "Giới thiệu là đúng hướng, nhưng \"Mr. Daniel\" là cách gọi \"anh Daniel\" kiểu Việt: Mr. đi với HỌ, còn tên thì gọi trống (Daniel). Và chưa có điểm chung, nên hai người sẽ đứng nhìn nhau.",
+          "react": "Mr. Daniel and Ms. Chen, alone, with nothing in common. They're both studying the coffee menu.",
+          "react_vi": "\"Ông Daniel\" và chị Chen, đứng đó, không có điểm chung. Cả hai đang chăm chú đọc menu cà phê.",
+          "better": "Ms. Chen, have you met Daniel? He's just back from Kyoto too. Daniel, Ms. Chen adores gardens.",
+          "better_vi": "Chị Chen, chị đã gặp Daniel chưa? Anh ấy cũng vừa từ Kyoto về. Daniel, chị Chen rất mê các khu vườn.",
           "next": "excuse"
         },
         {
-          "text": "Wow, look at the time! Bye!",
-          "text_vi": "Ôi, muộn thế này rồi! Tạm biệt!",
-          "score": 4,
-          "explain_vi": "Bỏ người ta lại một mình bên bàn ăn là phép lịch sự tối thiểu bị bỏ qua. Hãy nối bà ấy với một người khác.",
-          "react": "She's now alone with a tray of prawns, and the prawns are leaving too.",
-          "react_vi": "Giờ bà ấy đứng một mình với khay tôm, và cả khay tôm cũng đang rời đi.",
-          "better": "Ms. Chen, have you met Daniel? He's just back from Kyoto too.",
-          "better_vi": "Bà Chen, bà đã gặp Daniel chưa ạ? Anh ấy cũng vừa từ Kyoto về.",
-          "retry": true
+          "text": "Ms. Chen, I need to go and see my client now. Lovely talking to you!",
+          "text_vi": "Chị Chen, giờ em phải đi gặp khách hàng. Nói chuyện với chị vui lắm ạ!",
+          "score": 11,
+          "explain_vi": "Thật lòng và lịch sự, nhưng chị Chen bị bỏ lại một mình bên quầy cà phê. Cách tử tế nhất là giới thiệu chị cho một người khác trước khi đi.",
+          "react": "Polite. And she's alone with a croissant. Look, she's waving at you again.",
+          "react_vi": "Lịch sự đấy. Và chị ấy đứng một mình với chiếc bánh sừng bò. Nhìn kìa, chị lại vẫy em rồi.",
+          "better": "Ms. Chen, have you met Daniel? He's just back from Kyoto too. Daniel, Ms. Chen adores gardens.",
+          "better_vi": "Chị Chen, chị đã gặp Daniel chưa? Anh ấy cũng vừa từ Kyoto về. Daniel, chị Chen rất mê các khu vườn.",
+          "next": "excuse"
         },
         {
           "text": "Sorry, I have to go and talk to someone more important. Business, you know.",
@@ -101,16 +109,16 @@
           "explain_vi": "Ngầm nói bà ấy không quan trọng. Lý do rời đi không bao giờ được hạ thấp người ở lại.",
           "react": "'More important.' Ms. Chen sits on the board. She'll remember who's important.",
           "react_vi": "'Quan trọng hơn.' Bà Chen ngồi trong hội đồng quản trị. Bà ấy sẽ nhớ ai là người quan trọng.",
-          "better": "Let me introduce you to my colleague first. Then I must find my client.",
-          "better_vi": "Để tôi giới thiệu bà với đồng nghiệp của tôi trước đã. Sau đó tôi phải đi tìm khách hàng.",
+          "better": "Ms. Chen, have you met Daniel? He's just back from Kyoto too. Daniel, Ms. Chen adores gardens.",
+          "better_vi": "Bà Chen, bà đã gặp Daniel chưa ạ? Anh ấy cũng vừa từ Kyoto về. Daniel, bà Chen rất mê vườn cảnh.",
           "retry": true
         }
       ]
     },
     {
       "id": "excuse",
-      "npcLine": "Now the reverse: you're seated at a table of four and you need the restroom. The host is mid-story, a long anecdote about a storm on his boat.",
-      "npcLine_vi": "Giờ ngược lại: em đang ngồi ở bàn bốn người và cần đi vệ sinh. Chủ tiệc đang kể dở một giai thoại dài về cơn bão trên chiếc thuyền của ông ấy.",
+      "npcLine": "Now the reverse: you're at the speakers' dinner, seated at a table of four, and you need the restroom. The host is mid-story, a long anecdote about a storm on his boat.",
+      "npcLine_vi": "Giờ ngược lại: em đang ở bữa tối của các diễn giả, ngồi bàn bốn người, và em cần đi vệ sinh. Chủ tiệc đang kể dở một chuyện dài về cơn bão trên du thuyền của ông.",
       "guide_vi": "💬 \"Excuse oneself\" = xin phép rời đi một lát. Chờ chỗ ngắt câu, nói ngắn \"Would you excuse me for a moment?\", không giải thích lý do.",
       "choices": [
         {
@@ -121,10 +129,25 @@
           "next": "goodbye"
         },
         {
+          "text": "Sorry, sorry, I go to the toilet a little bit.",
+          "text_vi": "Xin lỗi, xin lỗi, em đi vệ sinh chút.",
+          "score": 10,
+          "explain_vi": "Dịch thẳng từ \"em đi vệ sinh chút\": nói rõ đi đâu là thừa, và \"I go\" nên là \"I'll be back in a moment\". Câu chuẩn chỉ cần: \"Would you excuse me for a moment?\"",
+          "react": "Everyone now knows exactly where you're going. The storm story has paused for this.",
+          "react_vi": "Giờ ai cũng biết chính xác em đi đâu. Chuyện cơn bão phải tạm dừng vì việc này.",
+          "better": "Would you excuse me for a moment? Please, do carry on.",
+          "better_vi": "Xin phép mọi người cho tôi đi một lát. Mọi người cứ tiếp tục nhé.",
+          "next": "goodbye"
+        },
+        {
           "text": "Forgive me, I'll be right back. Don't let him reach the storm without me.",
           "text_vi": "Thứ lỗi cho tôi, tôi quay lại ngay. Đừng để ông ấy kể đến đoạn cơn bão khi tôi chưa về nhé.",
-          "score": 22,
-          "explain_vi": "Xin phép kèm một câu đùa thể hiện bạn đang rất muốn nghe tiếp. Chủ tiệc sẽ rất vui.",
+          "score": 12,
+          "explain_vi": "Dễ thương, nhưng chen một câu đùa vào giữa câu chuyện kéo mọi ánh nhìn về em. Lúc rời bàn, câu xin phép càng ngắn càng tốt.",
+          "react": "Charming. But now the host has stopped the storm to wait for you. Everyone's waiting.",
+          "react_vi": "Duyên đấy. Nhưng giờ chủ tiệc dừng cơn bão lại để chờ em. Cả bàn đang chờ.",
+          "better": "Would you excuse me for a moment? Please, do carry on.",
+          "better_vi": "Xin phép mọi người cho tôi đi một lát. Mọi người cứ tiếp tục nhé.",
           "next": "goodbye"
         },
         {
@@ -137,50 +160,43 @@
           "better": "Would you excuse me for a moment? Please, do carry on.",
           "better_vi": "Mọi người cho phép tôi đi một lát nhé? Xin cứ tiếp tục ạ.",
           "retry": true
-        },
-        {
-          "text": "Hold that thought! Actually, don't, I'll probably miss the end anyway.",
-          "text_vi": "Khoan đã! À thôi, khỏi, đằng nào tôi cũng lỡ đoạn kết.",
-          "score": 3,
-          "explain_vi": "Cắt ngang câu chuyện và còn nói mình không quan tâm đoạn kết. Chờ chỗ ngắt và xin phép nhẹ nhàng.",
-          "react": "He'll tell the end of the storm story to everyone except you. Forever.",
-          "react_vi": "Ông ấy sẽ kể đoạn kết chuyện cơn bão cho tất cả mọi người, trừ em. Mãi mãi.",
-          "better": "Forgive me, I'll be right back. Don't let him reach the storm without me.",
-          "better_vi": "Thứ lỗi cho tôi, tôi quay lại ngay. Đừng để ông ấy kể đến đoạn cơn bão khi tôi chưa về nhé.",
-          "retry": true
         }
       ]
     },
     {
       "id": "goodbye",
-      "npcLine": "You've mingled beautifully for two hours. Time to go home. The hostess, Mrs. Vu, is mid-conversation with three guests. Say goodbye properly.",
-      "npcLine_vi": "Em đã giao lưu rất đẹp suốt hai tiếng. Đến lúc về rồi. Bà chủ tiệc, bà Vu, đang nói chuyện với ba vị khách. Em chào tạm biệt cho đúng phép đi.",
+      "npcLine": "You've mingled beautifully for two hours. Time to go back to the hotel. Mrs. Vu, the client's country director who invited you, is mid-conversation with three guests. Say goodbye properly.",
+      "npcLine_vi": "Em đã giao lưu rất khéo suốt hai tiếng. Đến lúc về khách sạn rồi. Chị Vu, giám đốc quốc gia của khách hàng, người đã mời em, đang nói chuyện dở với ba vị khách. Chào tạm biệt cho đúng cách đi.",
       "guide_vi": "💬 \"Mingle\" = đi giao lưu, trò chuyện với nhiều người trong buổi tiệc. Khi ra về, luôn chào chủ nhà: xin lỗi vì cắt ngang, cảm ơn một điều cụ thể, ngắn gọn.",
       "choices": [
         {
-          "text": "So sorry to interrupt. Thank you for a wonderful evening, Mrs. Vu. The music was perfect.",
-          "text_vi": "Xin lỗi đã cắt ngang ạ. Cảm ơn bà vì một buổi tối tuyệt vời, thưa bà Vu. Âm nhạc thật hoàn hảo.",
+          "text": "So sorry to interrupt. Thank you for a wonderful evening, Mrs. Vu.",
+          "text_vi": "Xin lỗi vì cắt ngang ạ. Cảm ơn chị Vu vì một buổi tối tuyệt vời.",
           "score": 25,
-          "explain_vi": "Xin lỗi vì cắt ngang, cảm ơn, khen một điều cụ thể. Mười giây, và bà Vu nhớ bạn.",
+          "explain_vi": "Xin lỗi vì cắt ngang, cảm ơn chủ tiệc, gọn gàng. Mười giây, rồi để chị ấy quay lại với khách.",
           "next": "end"
         },
         {
-          "text": "Mrs. Vu, I'm off, but thank you. I met so many interesting people tonight.",
-          "text_vi": "Thưa bà Vu, tôi xin phép về, nhưng cảm ơn bà nhiều. Tối nay tôi được gặp bao nhiêu người thú vị.",
-          "score": 22,
-          "explain_vi": "Ngắn, ấm áp, và khen đúng điều chủ tiệc tự hào: khách mời của bà.",
-          "next": "end"
-        },
-        {
-          "text": "Eh, she's busy. I'll just slip out quietly and send her a thank-you text tomorrow. Or a meme.",
-          "text_vi": "Thôi, bà ấy bận. Mình cứ lặng lẽ chuồn về rồi mai nhắn tin cảm ơn. Hoặc gửi một cái meme.",
-          "score": 4,
-          "explain_vi": "Lặng lẽ biến mất mà không chào chủ nhà là thiếu lễ độ. Ba mươi giây chào hỏi là đủ.",
-          "react": "A meme. To a woman who still sends handwritten cards on every birthday.",
-          "react_vi": "Một cái meme. Gửi cho một người vẫn viết thiệp tay vào mỗi dịp sinh nhật.",
+          "text": "She's busy. I'll slip out quietly and send her a thank-you message tomorrow.",
+          "text_vi": "Chị ấy đang bận. Mình lặng lẽ về rồi mai nhắn cảm ơn vậy.",
+          "score": 9,
+          "explain_vi": "Tin nhắn cảm ơn ngày mai là tốt, nhưng về mà không chào người đã mời mình thì thiếu lịch sự. Cắt ngang mười giây để chào không làm phiền ai cả.",
+          "react": "Tomorrow she'll ask her team, 'Did they leave early?' Not the impression you want.",
+          "react_vi": "Mai chị ấy sẽ hỏi team: \"Họ về sớm à?\" Không phải ấn tượng em muốn đâu.",
           "better": "So sorry to interrupt. Thank you for a wonderful evening, Mrs. Vu.",
-          "better_vi": "Xin lỗi đã cắt ngang ạ. Cảm ơn bà vì một buổi tối tuyệt vời, thưa bà Vu.",
-          "retry": true
+          "better_vi": "Xin lỗi vì cắt ngang ạ. Cảm ơn chị Vu vì một buổi tối tuyệt vời.",
+          "next": "end"
+        },
+        {
+          "text": "Excuse me, Mrs. Vu, I go home first. Thank you for inviting. Good night!",
+          "text_vi": "Xin phép chị Vu, em về trước ạ. Cảm ơn chị đã mời. Chúc chị ngủ ngon!",
+          "score": 10,
+          "explain_vi": "Chào là đúng, nhưng \"I go home first\" là dịch từ \"em về trước\", và \"for inviting\" thiếu tân ngữ → \"Thank you for inviting me\". Thêm một điều cụ thể em thích ở buổi tối.",
+          "react": "First? Before whom? It's not a race, darling.",
+          "react_vi": "Về trước? Trước ai cơ? Đây có phải cuộc đua đâu, cưng.",
+          "better": "So sorry to interrupt. Thank you for a wonderful evening, Mrs. Vu.",
+          "better_vi": "Xin lỗi vì cắt ngang ạ. Cảm ơn chị Vu vì một buổi tối tuyệt vời.",
+          "next": "end"
         },
         {
           "text": "Bye, everyone! Great party! Who's coming to the after-party? Mrs. Vu, are you coming?",
@@ -189,16 +205,16 @@
           "explain_vi": "Ra về ồn ào và rủ tăng hai ngay giữa tiệc của người khác. Chào ngắn gọn và kín đáo.",
           "react": "You've just announced an after-party at her party. She's now hosting two.",
           "react_vi": "Em vừa thông báo tăng hai ngay tại bữa tiệc của bà ấy. Giờ bà ấy phải làm chủ hai bữa tiệc.",
-          "better": "Mrs. Vu, I'm off, but thank you. I met so many interesting people tonight.",
-          "better_vi": "Thưa bà Vu, tôi xin phép về, nhưng cảm ơn bà nhiều. Tối nay tôi được gặp bao nhiêu người thú vị.",
+          "better": "So sorry to interrupt. Thank you for a wonderful evening, Mrs. Vu.",
+          "better_vi": "Xin lỗi vì cắt ngang ạ. Cảm ơn chị Vu vì một buổi tối tuyệt vời.",
           "retry": true
         }
       ]
     },
     {
       "id": "end",
-      "npcLine": "Marvellous. You escaped a crypto enthusiast, rescued Ms. Chen, survived the storm story and thanked the hostess. A kind word, a soft reason, and never leave anyone alone with the prawns.",
-      "npcLine_vi": "Tuyệt vời. Em đã thoát khỏi một người mê tiền mã hóa, cứu bà Chen, sống sót qua chuyện cơn bão và cảm ơn chủ tiệc. Một lời tử tế, một lý do nhẹ nhàng, và đừng bao giờ bỏ ai lại một mình với khay tôm.",
+      "npcLine": "Marvellous. You escaped a blockchain enthusiast, rescued Ms. Chen, survived the storm story and thanked your host. A kind word, a soft reason, and never leave anyone alone with the croissants.",
+      "npcLine_vi": "Tuyệt diệu. Em thoát khỏi một người mê blockchain, giải cứu chị Chen, sống sót qua chuyện cơn bão và cảm ơn chủ tiệc. Một lời tử tế, một lý do nhẹ nhàng, và đừng bao giờ bỏ ai lại một mình với đĩa bánh sừng bò.",
       "guide_vi": "Rời cuộc trò chuyện: I mustn't monopolise you. Giới thiệu người kia cho người khác trước khi đi. Xin phép: Would you excuse me for a moment? Ra về: luôn chào và cảm ơn chủ tiệc.",
       "end": true
     }

@@ -69,6 +69,17 @@
           "next": "flagoff"
         },
         {
+          "text": "Yes, I turned on PDF preview flag at 10:00. Let's turn off it and watch the CPU.",
+          "text_vi": "Có, lúc 10:00 mình bật cờ xem trước PDF. Mình tắt nó đi rồi theo dõi CPU nhé.",
+          "score": 12,
+          "explain_vi": "Hai lỗi: thiếu mạo từ \"the PDF preview flag\"; \"turn off it\" → \"turn it off\" (đại từ phải đứng giữa cụm động từ).",
+          "react": "Turning it off. (\"Turn it off\", by the way. I'm a DevOps person, I correct things.)",
+          "react_vi": "Đang tắt đây. (\"Turn it off\" nha. Dân DevOps mà, thấy gì sai là sửa.)",
+          "better": "Yes, I turned on the PDF preview flag at 10:00. Let's turn it off and watch the CPU.",
+          "better_vi": "Có, lúc 10:00 mình bật cờ xem trước PDF. Mình tắt nó đi rồi theo dõi CPU nhé.",
+          "next": "flagoff"
+        },
+        {
           "text": "Hmm, not that I remember. Maybe it's a problem with the server itself? I only did small things this morning.",
           "text_vi": "Hmm, mình không nhớ có gì. Hay là do chính server có vấn đề? Sáng nay mình chỉ làm mấy việc nhỏ thôi.",
           "score": 3,
@@ -130,6 +141,17 @@
           "next": "cron"
         },
         {
+          "text": "Maybe it is schedule in UTC time? 3 a.m. UTC is 10 a.m. in here.",
+          "text_vi": "Có khi nó được hẹn giờ theo UTC? 3 giờ sáng UTC là 10 giờ sáng ở đây.",
+          "score": 12,
+          "explain_vi": "Ý rất đúng, nhưng hai lỗi: \"it is schedule\" → \"it is scheduled\" (bị động); \"in here\" → \"here\" (không cần \"in\").",
+          "react": "Good guess. And it's \"scheduled\". Checking the cron now.",
+          "react_vi": "Đoán hay đấy. Mà là \"scheduled\" nhé. Mình đang kiểm tra cron đây.",
+          "better": "Maybe it's scheduled in UTC? 3 a.m. UTC is 10 a.m. here.",
+          "better_vi": "Có khi nó được hẹn giờ theo UTC? 3 giờ sáng UTC là 10 giờ sáng ở đây.",
+          "next": "cron"
+        },
+        {
           "text": "Maybe it likes mornings. Or maybe the job is just really big and slow.",
           "text_vi": "Chắc nó thích buổi sáng. Hoặc chắc job đó to và chậm thôi.",
           "score": 3,
@@ -159,6 +181,17 @@
           "next": "fix"
         },
         {
+          "text": "Just delete the job. Who reads nightly reports anyway?",
+          "text_vi": "Xóa luôn job đó đi. Mà ai đọc báo cáo hằng đêm đâu?",
+          "score": 3,
+          "explain_vi": "Xóa một tác vụ mà bạn chưa biết ai dùng là tạo ra sự cố mới. Hỏi trước, sửa giờ chạy sau.",
+          "react": "Finance does. Every morning. With coffee. Let's not delete things before lunch.",
+          "react_vi": "Phòng Tài chính đọc. Mỗi sáng. Với cà phê. Đừng xóa gì trước giờ trưa nhé.",
+          "better": "Let's move it to 20:00 UTC, which is 3 a.m. here. I can write the ticket.",
+          "better_vi": "Mình dời nó sang 20:00 UTC, tức 3 giờ sáng ở đây nhé. Mình viết ticket cho.",
+          "retry": true
+        },
+        {
           "text": "Time zones are hard. Can we change it to Vietnam time? I'm not sure which hour, but anything at night should be fine.",
           "text_vi": "Múi giờ khó thật. Mình đổi sang giờ Việt Nam được không? Mình không chắc giờ nào, nhưng cứ ban đêm là ổn.",
           "score": 20,
@@ -181,6 +214,17 @@
             "team": 1
           },
           "explain_vi": "Đủ bốn ý trong hai câu. Không ai cần hỏi Daniel nữa. Kể cả Hana.",
+          "next": "end"
+        },
+        {
+          "text": "Hi all, the server is not dying 🙂 The CPU problem this morning came from a job, and Daniel is fixing it now, so please don't worry and don't ping him.",
+          "text_vi": "Chào mọi người, server không sắp chết đâu 🙂 Vụ CPU sáng nay là do một tác vụ, và Daniel đang sửa rồi, nên mọi người đừng lo và đừng ping anh ấy nhé.",
+          "score": 14,
+          "explain_vi": "Thân thiện, nhưng thiếu thông tin chính: tác vụ nào, vì sao (UTC), đã dời sang mấy giờ, và có ảnh hưởng người dùng không.",
+          "react": "Nice and calm. Hana will still ask which job, though. With a numbered list.",
+          "react_vi": "Bình tĩnh, dễ thương. Nhưng Hana vẫn sẽ hỏi là tác vụ nào. Kèm danh sách đánh số.",
+          "better": "Heads-up: the 10:00 CPU spike was the nightly report job running on UTC. Daniel is moving it to 3 a.m. our time. No user impact.",
+          "better_vi": "Thông báo: đợt CPU tăng lúc 10:00 là do job báo cáo hằng đêm chạy theo UTC. Daniel đang dời nó sang 3 giờ sáng giờ mình. Không ảnh hưởng người dùng.",
           "next": "end"
         },
         {

@@ -31,8 +31,8 @@
       "guide_vi": "\"Proposal\" = đề xuất. Một đề xuất kỹ thuật tốt: giải pháp cụ thể + con số ước tính. \"Cache\" = lưu lại để dùng lại, khỏi tải lại. \"Run in parallel\" = chạy song song.",
       "choices": [
         {
-          "text": "Hi Daniel,\nMy proposal: cache dependencies between runs, and run the three test suites in parallel. Estimate: 40 minutes down to about 15.\nThanks",
-          "text_vi": "Chào Daniel,\nĐề xuất của mình: lưu đệm (cache) các thư viện phụ thuộc giữa các lần chạy, và chạy ba bộ test song song. Ước tính: từ 40 phút xuống khoảng 15.\nCảm ơn bạn",
+          "text": "Hi Daniel,\nMy proposal: cache dependencies, and run the three test suites in parallel. Estimate: 40 minutes down to about 15.\nThanks",
+          "text_vi": "Chào anh Daniel,\nĐề xuất của em: lưu cache các thư viện phụ thuộc, và chạy song song ba bộ test. Ước tính: từ 40 phút xuống còn khoảng 15.\nCảm ơn anh",
           "score": 25,
           "rep": {
             "team": 1
@@ -87,6 +87,15 @@
           "better": "Hi Daniel,\nHere's my proposal: cache dependencies between runs, and run the three test suites in parallel. My estimate: about 15 minutes.\nThanks",
           "better_vi": "Chào Daniel,\nĐây là đề xuất của mình: cache các thư viện phụ thuộc giữa các lần chạy, và chạy ba bộ test song song. Mình ước tính: khoảng 15 phút.\nCảm ơn bạn",
           "retry": true
+        },
+        {
+          "text": "Hi Daniel,\nYes, we can make it faster with same servers: cache and parallel tests. I will send you soon.\nThanks",
+          "text_vi": "Chào anh Daniel,\nDạ, mình có thể làm nhanh hơn với server hiện có: cache và chạy test song song. Em sẽ gửi anh sớm.\nCảm ơn anh",
+          "score": 10,
+          "explain_vi": "Hai lỗi hay gặp: \"with same servers\" thiếu mạo từ → \"with the same servers\"; \"I will send you soon\" thiếu tân ngữ → \"I'll send you the details soon\".",
+          "better": "Hi Daniel,\nYes, with the same servers: cache dependencies and run tests in parallel. I'll send you the details today.\nThanks",
+          "better_vi": "Chào anh Daniel,\nDạ được, với server hiện có: cache thư viện và chạy test song song. Hôm nay em sẽ gửi anh chi tiết.\nCảm ơn anh",
+          "next": "numbers"
         }
       ]
     },
@@ -97,8 +106,8 @@
       "guide_vi": "Giải thích con số từ dữ liệu đo được (log của pipeline), không phải cảm giác.",
       "choices": [
         {
-          "text": "Hi Daniel,\nFrom the last ten runs: installing dependencies takes 12 minutes, and the three test suites run one after another, 9 minutes each. With a cache, installs take about 2. In parallel, tests take 9, not 27. So roughly 15.\nThanks",
-          "text_vi": "Chào Daniel,\nTừ mười lần chạy gần nhất: cài thư viện phụ thuộc mất 12 phút, và ba bộ test chạy lần lượt, mỗi bộ 9 phút. Có cache thì cài đặt chỉ mất khoảng 2 phút. Chạy song song thì test mất 9 phút, không phải 27. Nên khoảng 15.\nCảm ơn bạn",
+          "text": "Hi Daniel,\nFrom the last ten runs: installs take 12 minutes, and three test suites run one after another, 9 minutes each. Cached installs take about 2, parallel tests 9. So roughly 15.\nThanks",
+          "text_vi": "Chào anh Daniel,\nTheo mười lần chạy gần nhất: cài thư viện mất 12 phút, và ba bộ test chạy lần lượt, mỗi bộ 9 phút. Có cache thì cài mất khoảng 2 phút, test song song mất 9. Vậy là khoảng 15.\nCảm ơn anh",
           "score": 25,
           "rep": {
             "boss": 1
@@ -107,8 +116,8 @@
           "next": "twist"
         },
         {
-          "text": "Hi Daniel,\nI checked the last ten runs: 12 minutes for dependencies and 27 for tests. Caching and parallel tests should save about 25 minutes. I also looked at last month, and the numbers are very similar, so it's a safe estimate.\nThanks",
-          "text_vi": "Chào Daniel,\nMình đã xem mười lần chạy gần nhất: 12 phút cho thư viện phụ thuộc và 27 phút cho test. Cache và chạy test song song sẽ tiết kiệm khoảng 25 phút. Mình cũng xem số liệu tháng trước, rất giống, nên đây là ước tính an toàn.\nCảm ơn bạn",
+          "text": "Hi Daniel,\nI checked the last ten runs: 12 minutes for dependencies and 27 for tests. Caching and parallel tests should save about 25 minutes. Last month looks the same, so it's a safe estimate.\nThanks",
+          "text_vi": "Chào anh Daniel,\nEm đã xem mười lần chạy gần nhất: 12 phút cho thư viện và 27 phút cho test. Cache và chạy test song song sẽ tiết kiệm khoảng 25 phút. Tháng trước số liệu cũng vậy, nên đây là ước tính an toàn.\nCảm ơn anh",
           "score": 22,
           "explain_vi": "Có số liệu thật. Ngắn gọn.",
           "next": "twist"
@@ -169,8 +178,8 @@
       "guide_vi": "\"Pros and cons\" = ưu và nhược điểm. Nói thật về nhược điểm làm đề xuất đáng tin hơn. 💬 \"What's the catch?\" = có điều gì không ổn được giấu đi không?",
       "choices": [
         {
-          "text": "Hi Daniel,\nPros: about 25 minutes saved per run, and no new servers. Cons: parallel tests use more memory, and two tests share a database, so I must separate them first: half a day.\nThanks",
-          "text_vi": "Chào Daniel,\nƯu điểm: tiết kiệm khoảng 25 phút mỗi lần chạy, và không cần server mới. Nhược điểm: test song song tốn nhiều bộ nhớ hơn, và có hai test dùng chung một cơ sở dữ liệu, nên mình phải tách chúng ra trước: mất nửa ngày.\nCảm ơn bạn",
+          "text": "Hi Daniel,\nPros: 25 minutes saved per run, no new servers. Cons: more memory, and two tests share a database, so I must separate them first: half a day.\nThanks",
+          "text_vi": "Chào anh Daniel,\nƯu: mỗi lần chạy tiết kiệm 25 phút, không cần server mới. Nhược: tốn bộ nhớ hơn, và hai bài test dùng chung một cơ sở dữ liệu, nên em phải tách chúng ra trước: mất nửa ngày.\nCảm ơn anh",
           "score": 25,
           "rep": {
             "boss": 1
@@ -188,6 +197,15 @@
           "better": "Hi Daniel,\nPros: about 25 minutes saved per run. Cons: two tests share a database, so I must separate them first.\nThanks",
           "better_vi": "Chào Daniel,\nƯu điểm: tiết kiệm khoảng 25 phút mỗi lần chạy. Nhược điểm: có hai test dùng chung một cơ sở dữ liệu, nên mình phải tách chúng ra trước.\nCảm ơn bạn",
           "next": "rollout"
+        },
+        {
+          "text": "Hi Daniel,\nPros: it's more faster and cheap. Cons: it need some setup work.\nThanks",
+          "text_vi": "Chào anh Daniel,\nƯu: nhanh hơn và rẻ. Nhược: cần chút công cài đặt.\nCảm ơn anh",
+          "score": 8,
+          "explain_vi": "Quá chung chung cho anh Bank, lại có hai lỗi hay gặp: \"more faster\" → \"faster\" (không dùng more với tính từ đã có -er); \"it need\" → \"it needs\" (chủ ngữ số ít).",
+          "better": "Hi Daniel,\nPros: 25 minutes saved per run, no new servers. Cons: half a day of setup to separate two tests.\nThanks",
+          "better_vi": "Chào anh Daniel,\nƯu: mỗi lần chạy tiết kiệm 25 phút, không cần server mới. Nhược: mất nửa ngày cài đặt để tách hai bài test.\nCảm ơn anh",
+          "next": "rollout"
         }
       ]
     },
@@ -198,8 +216,8 @@
       "guide_vi": "\"Rollout\" = triển khai dần. An toàn nhất: chạy song song cái cũ và cái mới, so sánh, rồi mới chuyển; luôn có đường quay lại.",
       "choices": [
         {
-          "text": "Hi Daniel,\nLet's run both pipelines side by side for a week and compare. If the results match, we switch. If anything breaks, we go back with one click.\nThanks",
-          "text_vi": "Chào Daniel,\nMình chạy song song cả hai pipeline trong một tuần rồi so sánh. Nếu kết quả khớp thì chuyển. Có gì hỏng thì quay lại bằng một cú click.\nCảm ơn bạn",
+          "text": "Hi Daniel,\nLet's run both pipelines side by side for a week. If the results match, we switch. If anything breaks, one click takes us back.\nThanks",
+          "text_vi": "Chào anh Daniel,\nMình chạy song song cả hai pipeline trong một tuần. Nếu kết quả khớp, mình chuyển hẳn. Nếu có gì hỏng, một cú bấm là quay lại.\nCảm ơn anh",
           "score": 25,
           "rep": {
             "team": 1

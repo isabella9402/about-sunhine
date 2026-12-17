@@ -22,13 +22,13 @@
   "nodes": [
     {
       "id": "start",
-      "npcLine": "Sit. Copter tells me the reports were broken for forty minutes. I have a call with Mara's CEO, Mrs. Lan, in fifteen minutes. Give me the bottom line. In plain English. If I hear the word 'Kubernetes', you're buying lunch. For the floor.",
-      "npcLine_vi": "Ngồi đi. Copter nói báo cáo bị hỏng bốn mươi phút. Mười lăm phút nữa anh có cuộc gọi với CEO của Mara, bà Lan. Cho anh kết luận chính. Bằng ngôn ngữ đời thường. Nếu anh nghe thấy chữ \"Kubernetes\", em sẽ bao bữa trưa. Cho cả tầng.",
+      "npcLine": "Sit. Copter tells me the reports were broken for forty minutes. I have a call with Mara's COO, Mrs. Lan, in fifteen minutes. Give me the bottom line. In plain English. If I hear the word 'Kubernetes', you're buying lunch. For the floor.",
+      "npcLine_vi": "Ngồi đi. Copter nói báo cáo bị hỏng bốn mươi phút. Mười lăm phút nữa anh có cuộc gọi với giám đốc vận hành (COO) bên Mara, bà Lan. Cho anh kết luận chính. Bằng ngôn ngữ đời thường. Nếu anh nghe thấy chữ \"Kubernetes\", em sẽ bao bữa trưa. Cho cả tầng.",
       "guide_vi": "Bottom line = điều quan trọng nhất, kết luận chính. In plain English = bằng lời lẽ đơn giản, không thuật ngữ. Với CEO: chuyện gì xảy ra, ảnh hưởng ra sao, đã ổn chưa, và làm gì để không lặp lại.",
       "choices": [
         {
-          "text": "Bottom line: a maintenance job ran at the wrong time and slowed the reports for forty minutes. Nothing was lost. It's fixed, with a new alarm.",
-          "text_vi": "Tóm lại (bottom line): một job bảo trì chạy sai giờ và làm báo cáo chậm trong bốn mươi phút. Không mất gì cả. Đã sửa xong, có thêm một cảnh báo mới.",
+          "text": "Bottom line: a job ran at the wrong time and slowed reports for forty minutes. Nothing was lost. It's fixed, with a new alarm.",
+          "text_vi": "Tóm lại: một tác vụ chạy sai giờ và làm báo cáo chậm bốn mươi phút. Không mất gì cả. Đã sửa xong, có thêm cảnh báo mới.",
           "score": 25,
           "rep": {
             "boss": 2
@@ -37,8 +37,8 @@
           "next": "impact"
         },
         {
-          "text": "Before I explain: what will Mrs. Lan care about most? I'd like to answer her real question first, and keep it short for the call. I don't want to say anything wrong.",
-          "text_vi": "Trước khi em giải thích: bà Lan sẽ quan tâm điều gì nhất ạ? Em muốn trả lời đúng câu hỏi thật của bà ấy trước, và nói ngắn gọn cho cuộc gọi. Em không muốn nói gì sai.",
+          "text": "Before I explain: what will Mrs. Lan care about most? I'd like to answer her real question first.",
+          "text_vi": "Trước khi em giải thích: bà Lan sẽ quan tâm điều gì nhất ạ? Em muốn trả lời đúng câu hỏi thật của bà ấy trước.",
           "score": 22,
           "explain_vi": "Hỏi người nghe cuối cùng cần gì. Bank nhướn mày, theo hướng tích cực.",
           "next": "care"
@@ -71,8 +71,8 @@
       "npcLine_vi": "...Cron. Postgres. 500. Copter, ghi chữ \"bữa trưa\". 😐 Copter nói vọng vào: \"Ghi rồi ạ. Hai lần.\" Lại nào. Hãy tưởng tượng em giải thích cho mẹ anh. Bà rất thông minh và rất thiếu kiên nhẫn. Chủ yếu là thiếu kiên nhẫn.",
       "choices": [
         {
-          "text": "Sorry. A maintenance job started at the wrong time and slowed the reports for forty minutes. Nothing was lost. It's fixed, with a new alarm.",
-          "text_vi": "Em xin lỗi. Một job bảo trì bắt đầu sai giờ và làm báo cáo chậm trong bốn mươi phút. Không mất gì cả. Đã sửa xong, có thêm một cảnh báo mới.",
+          "text": "Sorry. A job started at the wrong time and slowed the reports for forty minutes. Nothing was lost, and it's fixed.",
+          "text_vi": "Em xin lỗi. Một tác vụ chạy sai giờ và làm báo cáo chậm bốn mươi phút. Không mất gì cả, và đã sửa xong.",
           "score": 25,
           "explain_vi": "Lần này dễ hiểu với mọi người, kể cả mẹ của Bank.",
           "next": "impact"
@@ -87,6 +87,15 @@
           "better": "A maintenance job started at the wrong time and slowed the reports for forty minutes. Nothing was lost, and it's fixed.",
           "better_vi": "Một job bảo trì bắt đầu sai giờ và làm báo cáo chậm trong bốn mươi phút. Không mất gì cả, và đã sửa xong.",
           "next": "impact"
+        },
+        {
+          "text": "Sorry. Simply say: a job started too late, and it make the reports slow forty minutes.",
+          "text_vi": "Xin lỗi anh. Nói đơn giản: một tác vụ chạy trễ, và làm báo cáo chậm bốn mươi phút.",
+          "score": 12,
+          "explain_vi": "Đơn giản hơn rồi, nhưng: \"it make\" → \"it made\" (chuyện đã xảy ra); \"slow forty minutes\" → \"slow for forty minutes\". \"Simply say\" nên là \"Simply put\" hoặc \"In short\".",
+          "better": "Sorry. In short: a job started at the wrong time and made the reports slow for forty minutes.",
+          "better_vi": "Xin lỗi anh. Nói ngắn gọn: một tác vụ chạy sai giờ và làm báo cáo chậm suốt bốn mươi phút.",
+          "next": "impact"
         }
       ]
     },
@@ -96,15 +105,15 @@
       "npcLine_vi": "Câu hỏi hay. Với mọi chuyện bà ấy chỉ hỏi một câu: \"Chúng ta có mất gì không?\" Xe hơi, cái ô, báo cáo của chúng ta. Có lần bà gọi cho anh vì mất một cây bút. Đó là một cây bút đẹp.",
       "choices": [
         {
-          "text": "Then lead with that: nothing was lost. A maintenance job ran at the wrong time and slowed the reports for forty minutes. It's fixed, with an alarm added.",
-          "text_vi": "Vậy mình mở đầu bằng điều đó: không mất gì cả. Một job bảo trì chạy sai giờ và làm báo cáo chậm trong bốn mươi phút. Đã sửa xong, có thêm cảnh báo.",
+          "text": "Then lead with that: nothing was lost. A job ran at the wrong time and slowed reports for forty minutes. It's fixed.",
+          "text_vi": "Vậy mở đầu bằng ý đó: không mất gì cả. Một tác vụ chạy sai giờ và làm báo cáo chậm bốn mươi phút. Đã sửa xong.",
           "score": 25,
           "explain_vi": "Mở đầu bằng điều khách hàng quan tâm nhất. Sắp xếp thông tin theo người nghe là kỹ năng giao tiếp cao cấp.",
           "next": "impact"
         },
         {
-          "text": "Okay. Tell her nothing was lost. I think that's the only thing she cares about, so the details will only confuse her, and she can call us if she has questions.",
-          "text_vi": "Dạ vâng. Anh cứ nói với bà ấy là không mất gì cả. Em nghĩ đó là điều duy nhất bà ấy quan tâm, chi tiết chỉ làm bà ấy rối thêm, có thắc mắc gì thì bà ấy gọi mình.",
+          "text": "Okay. Just tell her nothing was lost. That's all she really cares about, and the details will only confuse her.",
+          "text_vi": "Vâng. Anh cứ nói với bà ấy là không mất gì. Bà ấy chỉ thật sự quan tâm điều đó, chi tiết chỉ làm bà ấy rối thêm.",
           "score": 12,
           "explain_vi": "Đúng điều cần nói, nhưng Bank cũng cần biết chuyện gì đã xảy ra.",
           "react": "Good line for her. But I'm the one on the call. Tell me the rest.",
@@ -112,6 +121,17 @@
           "better": "Nothing was lost. A maintenance job ran at the wrong time and slowed the reports for forty minutes. It's fixed.",
           "better_vi": "Không mất gì cả. Một job bảo trì chạy sai giờ và làm báo cáo chậm trong bốn mươi phút. Đã sửa xong.",
           "next": "impact"
+        },
+        {
+          "text": "Then tell her we lost nothing, and skip the forty minutes. She doesn't need to know.",
+          "text_vi": "Vậy anh nói với bà ấy là không mất gì, bỏ qua chuyện bốn mươi phút. Bà ấy không cần biết.",
+          "score": 3,
+          "explain_vi": "Giấu một phần sự thật với khách hàng là mất niềm tin. Mara đã biết rồi, và bà Lan sẽ biết.",
+          "react": "Skip it? Mara has a screenshot. Mrs. Lan has Mara.",
+          "react_vi": "Bỏ qua á? Mara có ảnh chụp màn hình. Bà Lan thì có Mara.",
+          "better": "Then lead with that: nothing was lost. A job ran at the wrong time and slowed reports for forty minutes.",
+          "better_vi": "Vậy mở đầu bằng ý đó: không mất gì cả. Một tác vụ chạy sai giờ và làm báo cáo chậm bốn mươi phút.",
+          "retry": true
         }
       ]
     },
@@ -122,8 +142,8 @@
       "guide_vi": "Customer-facing = khách hàng nhìn thấy, tiếp xúc trực tiếp. Đưa con số thật, nói rõ nguồn và mức độ chắc chắn.",
       "choices": [
         {
-          "text": "Twenty-three of the forty branches exported during those forty minutes. About one in three requests failed, and every failed report was resent by 10 a.m.",
-          "text_vi": "Hai mươi ba trên bốn mươi chi nhánh có xuất báo cáo trong bốn mươi phút đó. Khoảng một phần ba yêu cầu bị lỗi, và mọi báo cáo lỗi đã được gửi lại trước 10 giờ sáng.",
+          "text": "Twenty-three of forty branches. About one in three requests failed, and every failed report was resent by 10 a.m.",
+          "text_vi": "Hai mươi ba trên bốn mươi chi nhánh. Khoảng một phần ba số yêu cầu bị lỗi, và mọi báo cáo lỗi đều đã được gửi lại trước 10 giờ sáng.",
           "score": 25,
           "rep": {
             "boss": 1
@@ -132,14 +152,23 @@
           "next": "speaker"
         },
         {
-          "text": "Some of them. Not many, I think. Probably a handful of managers, and most of them just refreshed the page and it worked, so the impact was small. Nobody counted exactly.",
-          "text_vi": "Một số người thôi ạ. Em nghĩ không nhiều. Chắc vài quản lý, mà phần lớn chỉ cần tải lại trang là chạy, nên ảnh hưởng nhỏ thôi. Chưa ai đếm chính xác.",
+          "text": "Some of them. Not many, I think. Most managers just refreshed the page and it worked, so the impact was quite small.",
+          "text_vi": "Một số thôi ạ. Em nghĩ là không nhiều. Phần lớn quản lý chỉ tải lại trang là được, nên ảnh hưởng khá nhỏ.",
           "score": 8,
           "explain_vi": "Bank vừa nói bà Lan không tin vào chữ \"some\".",
           "react": "'Some.' I just felt Mrs. Lan sigh from across the city.",
           "react_vi": "'Một số.' Anh vừa cảm nhận được tiếng thở dài của bà Lan từ bên kia thành phố.",
           "better": "Twenty-three of the forty branches were affected, and every failed report was sent again by 10 a.m.",
           "better_vi": "Hai mươi ba trên bốn mươi chi nhánh bị ảnh hưởng, và mọi báo cáo lỗi đã được gửi lại trước 10 giờ sáng.",
+          "next": "speaker"
+        },
+        {
+          "text": "Twenty-three branches was affected, and around one third of requests is failed.",
+          "text_vi": "Hai mươi ba chi nhánh bị ảnh hưởng, và khoảng một phần ba số yêu cầu bị lỗi.",
+          "score": 12,
+          "explain_vi": "Có con số, tốt! Nhưng: \"branches was\" → \"branches were\" (số nhiều); \"is failed\" → \"failed\" (fail không dùng bị động, và chuyện đã qua).",
+          "better": "Twenty-three branches were affected, and about one in three requests failed.",
+          "better_vi": "Hai mươi ba chi nhánh bị ảnh hưởng, và khoảng một phần ba số yêu cầu bị lỗi.",
           "next": "speaker"
         }
       ]
@@ -148,11 +177,11 @@
       "id": "speaker",
       "npcLine": "Bank presses a button on his phone. 'Good. Mrs. Lan has been listening on speaker for the last minute. Early, as always.' A calm voice: 'Thank you. One question. Why should I trust your system next Monday?' Bank leans back. Your call.",
       "npcLine_vi": "Bank bấm một nút trên điện thoại. \"Tốt. Bà Lan đã nghe qua loa ngoài được một phút rồi. Vẫn đến sớm như mọi khi.\" Một giọng nói điềm tĩnh: \"Cảm ơn. Một câu hỏi. Tại sao tôi nên tin hệ thống của các bạn vào thứ Hai tới?\" Bank ngả lưng ra sau. Đến lượt bạn.",
-      "guide_vi": "Bất ngờ: CEO khách hàng đang nghe! Chào ngắn, trả lời thẳng câu hỏi bằng việc cụ thể đã làm. Đừng hứa \"không bao giờ\".",
+      "guide_vi": "Bất ngờ: giám đốc vận hành (COO) của khách hàng đang nghe! Chào ngắn, trả lời thẳng câu hỏi bằng việc cụ thể đã làm. Đừng hứa \"không bao giờ\".",
       "choices": [
         {
-          "text": "Good morning, Mrs. Lan. Fair question. Three changes: the job is back at 3 a.m., an alarm warns us if it moves, and I'll watch Monday's first exports.",
-          "text_vi": "Chào buổi sáng bà Lan. Câu hỏi rất hợp lý. Có ba thay đổi: job đã về lại lịch 3 giờ sáng, một cảnh báo sẽ báo cho chúng tôi nếu lịch bị dời, và tôi sẽ trực tiếp theo dõi những lượt xuất báo cáo đầu tiên sáng thứ Hai.",
+          "text": "Good morning, Mrs. Lan. Three changes: the job is back at 3 a.m., an alarm warns us if it moves, and I'll watch Monday's exports.",
+          "text_vi": "Chào buổi sáng bà Lan. Có ba thay đổi: job đã về lại lịch 3 giờ sáng, một cảnh báo sẽ báo cho chúng tôi nếu lịch bị dời, và tôi sẽ trực tiếp theo dõi các lượt xuất báo cáo sáng thứ Hai.",
           "score": 25,
           "rep": {
             "client": 2,
@@ -185,19 +214,19 @@
     },
     {
       "id": "ever",
-      "npcLine": "A pause. 'Young person, every vendor says \"never\". Then it happens on a Monday.' Bank raises one eyebrow. Later he'll say: 'I don't say \"never\" to CEOs. I only say it to decaf.' What can you actually promise?",
-      "npcLine_vi": "Im lặng một chút. \"Bạn trẻ à, nhà cung cấp nào cũng nói 'không bao giờ'. Rồi nó xảy ra vào một ngày thứ Hai.\" Bank nhướn một bên mày. Sau này anh ấy sẽ nói: \"Anh không nói 'không bao giờ' với CEO. Anh chỉ nói câu đó với cà phê không caffeine.\" Bạn thực sự hứa được gì?",
+      "npcLine": "A pause. 'Young person, every vendor says \"never\". Then it happens on a Monday.' Bank raises one eyebrow. Later he'll say: 'I don't say \"never\" to COOs. I only say it to decaf.' What can you actually promise?",
+      "npcLine_vi": "Im lặng một chút. \"Bạn trẻ à, nhà cung cấp nào cũng nói 'không bao giờ'. Rồi nó xảy ra vào một ngày thứ Hai.\" Bank nhướn một bên mày. Sau này anh ấy sẽ nói: \"Anh không nói 'không bao giờ' với COO. Anh chỉ nói câu đó với cà phê không caffeine.\" Bạn thực sự hứa được gì?",
       "choices": [
         {
-          "text": "You're right. What I can promise: the job is back at 3 a.m., an alarm warns us if it moves, and I'll watch Monday's exports myself.",
-          "text_vi": "Bà nói đúng. Điều tôi có thể cam kết là: job đã về lại lịch 3 giờ sáng, một cảnh báo sẽ báo cho chúng tôi nếu lịch bị dời, và chính tôi sẽ theo dõi các lượt xuất báo cáo sáng thứ Hai.",
+          "text": "What I can promise: the job is back at 3 a.m., an alarm warns us if it moves, and I'll watch Monday's exports.",
+          "text_vi": "Điều tôi hứa được: job đã về lại lịch 3 giờ sáng, có cảnh báo nếu lịch bị dời, và tôi sẽ theo dõi các lượt xuất báo cáo sáng thứ Hai.",
           "score": 25,
           "explain_vi": "Nhận lời góp ý và thay lời hứa suông bằng hành động cụ thể.",
           "next": "contingency"
         },
         {
-          "text": "We'll try our best, Mrs. Lan. Our team is very motivated and we take quality seriously, so I'm sure you will see an improvement soon.",
-          "text_vi": "Chúng tôi sẽ cố gắng hết sức, thưa bà Lan. Team chúng tôi rất có động lực và rất coi trọng chất lượng, nên tôi chắc bà sẽ sớm thấy sự cải thiện.",
+          "text": "We'll try our very best, Mrs. Lan. Our team takes quality seriously, so you'll see a real improvement in the next few weeks.",
+          "text_vi": "Chúng tôi sẽ cố gắng hết sức, thưa bà Lan. Team chúng tôi rất coi trọng chất lượng, nên trong vài tuần tới bà sẽ thấy cải thiện rõ.",
           "score": 10,
           "explain_vi": "Lịch sự nhưng mơ hồ. Cần hành động cụ thể.",
           "react": "'Motivated' isn't a plan. My gym membership was motivated too.",
@@ -205,6 +234,17 @@
           "better": "The job is back at 3 a.m., an alarm warns us if it moves, and I'll watch Monday's exports myself.",
           "better_vi": "Job đã về lại lịch 3 giờ sáng, một cảnh báo sẽ báo cho chúng tôi nếu lịch bị dời, và chính tôi sẽ theo dõi các lượt xuất báo cáo sáng thứ Hai.",
           "next": "contingency"
+        },
+        {
+          "text": "Okay, maybe not never. Almost never. Let's say 99.9% never.",
+          "text_vi": "Vâng, có lẽ không phải 'không bao giờ'. Gần như không bao giờ. Cứ cho là 99,9% không bao giờ.",
+          "score": 4,
+          "explain_vi": "Mặc cả con số không có cơ sở vẫn là một lời hứa suông. Hãy hứa những việc cụ thể bạn làm được.",
+          "react": "99.9% never. Copter, write that on my tombstone.",
+          "react_vi": "99,9% không bao giờ. Copter, khắc câu đó lên bia mộ của anh.",
+          "better": "What I can promise: the job is back at 3 a.m., an alarm warns us, and I'll watch Monday's exports.",
+          "better_vi": "Điều tôi hứa được: job về lại lịch 3 giờ sáng, có cảnh báo, và tôi sẽ theo dõi các lượt xuất báo cáo sáng thứ Hai.",
+          "retry": true
         }
       ]
     },
@@ -215,8 +255,8 @@
       "guide_vi": "Contingency plan = kế hoạch dự phòng khi có sự cố. Nên có: chuẩn bị trước, người trực, và một phương án thay thế để buổi demo vẫn chạy được.",
       "choices": [
         {
-          "text": "Three things: we freeze changes two days before the demo, Daniel and I are on standby, and we prepare the demo reports the night before, as a backup.",
-          "text_vi": "Ba việc ạ: mình đóng băng thay đổi (code freeze) hai ngày trước buổi demo, em và Daniel trực sẵn sàng, và mình chuẩn bị sẵn báo cáo demo từ tối hôm trước để dự phòng.",
+          "text": "A change freeze two days before the demo, Daniel and I on standby, and demo reports prepared the night before.",
+          "text_vi": "Đóng băng thay đổi hai ngày trước buổi demo, em và anh Daniel trực sẵn, và báo cáo demo chuẩn bị từ tối hôm trước.",
           "score": 25,
           "rep": {
             "boss": 1
@@ -225,14 +265,23 @@
           "next": "end"
         },
         {
-          "text": "We'll be extra careful that week. Everyone will double-check their work, we'll try to avoid risky changes, and I'll remind the team. Nothing will go wrong, I'm sure.",
-          "text_vi": "Tuần đó mình sẽ cẩn thận gấp đôi. Mọi người sẽ kiểm tra lại việc của mình, cố tránh những thay đổi rủi ro, và em sẽ nhắc team. Em chắc chắn sẽ không có gì trục trặc đâu.",
+          "text": "We'll be extra careful that week and avoid any risky changes. Nothing will go wrong this time, I'm sure of it.",
+          "text_vi": "Tuần đó tụi em sẽ cực kỳ cẩn thận và tránh mọi thay đổi rủi ro. Lần này sẽ không có gì sai đâu, em chắc chắn.",
           "score": 10,
           "explain_vi": "\"Cẩn thận hơn\" không phải là kế hoạch. Cần việc cụ thể.",
           "react": "'Extra careful' is what I said right before I lost my car keys. Specifics.",
           "react_vi": "'Cẩn thận hơn' là câu anh nói ngay trước khi làm mất chìa khóa xe. Cụ thể đi.",
           "better": "We freeze changes before the demo, Daniel and I are on standby, and we prepare the demo reports the night before.",
           "better_vi": "Mình đóng băng thay đổi (code freeze) trước buổi demo, em và Daniel trực sẵn sàng, và mình chuẩn bị sẵn báo cáo demo từ tối hôm trước.",
+          "next": "end"
+        },
+        {
+          "text": "We'll test everything twice that week, and I'll ask the team to stay late if needed.",
+          "text_vi": "Tuần đó tụi em sẽ test mọi thứ hai lần, và em sẽ nhờ team ở lại muộn nếu cần.",
+          "score": 8,
+          "explain_vi": "Test kỹ là tốt, nhưng đó không phải kế hoạch dự phòng: nếu vẫn hỏng giữa buổi demo thì sao?",
+          "better": "A change freeze two days before, Daniel and me on standby, and demo reports prepared the night before.",
+          "better_vi": "Đóng băng thay đổi hai ngày trước, em và anh Daniel trực sẵn, và báo cáo demo chuẩn bị từ tối hôm trước.",
           "next": "end"
         }
       ]

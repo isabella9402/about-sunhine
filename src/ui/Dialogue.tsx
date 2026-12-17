@@ -10,7 +10,7 @@ import { bestMatch, wordCheck } from '../systems/answerMatch';
 import { reviewWriting, type WritingReview } from '../systems/writingCoach';
 import { answerScore, shuffledOrder } from '../systems/answers';
 import { listen, sttAvailable } from '../speech/stt';
-import { channelOf, idleLine, isDayComplete, missionsOfDay, progressOf, xpShortForReview } from '../systems/missions';
+import { roleOf, channelOf, idleLine, isDayComplete, missionsOfDay, progressOf, xpShortForReview } from '../systems/missions';
 import { PLAYER_VOICE, speak, speakKo, stopSpeaking, ttsAvailable, voiceForNpc } from '../speech/tts';
 import Portrait from './Portrait';
 
@@ -121,12 +121,13 @@ function IdleDialogue({ npcId }: { npcId: string }) {
 
 function Header({ npcId }: { npcId: string }) {
   const npc = NPCS[npcId];
+  const stage = useGame((s) => s.stage);
   return (
     <div className="who" style={{ ['--accent' as string]: npc.palette.accent ?? npc.palette.shirt }}>
       <Portrait look={npc.look} tint={npc.palette.accent ?? npc.palette.shirt} />
       <div className="name-box">
         <div className="name px-font">{npc.name.toUpperCase()}</div>
-        <div className="role">{npc.role}</div>
+        <div className="role">{roleOf(npc, stage)}</div>
         <div className="tagline" title={npc.tagline_vi}>“{npc.tagline}”</div>
       </div>
     </div>

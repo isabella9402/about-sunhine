@@ -28,8 +28,8 @@
       "guide_vi": "Triage = phân loại bug (có phải bug không, nghiêm trọng đến đâu, ai xử lý). By design = cố ý thiết kế như vậy. Muốn biết là bug hay không: so với yêu cầu (spec).",
       "choices": [
         {
-          "text": "Let's triage it. What does the spec say about the date format? If it says day first, it's a bug.",
-          "text_vi": "Mình phân loại (triage) nó nhé. Đặc tả (spec) nói gì về định dạng ngày? Nếu nó ghi ngày trước thì đây là bug.",
+          "text": "Let's triage it. What does the spec say about the date format?",
+          "text_vi": "Mình phân loại (triage) nó nhé. Đặc tả (spec) nói gì về định dạng ngày?",
           "score": 25,
           "rep": {
             "team": 1
@@ -106,6 +106,17 @@
           "next": "severity"
         },
         {
+          "text": "One cause: the server format the dates in UTC and in US style. Fix it once, and both bug are gone.",
+          "text_vi": "Một nguyên nhân: server định dạng ngày theo UTC và kiểu Mỹ. Sửa một lần là cả hai bug đều hết.",
+          "score": 12,
+          "explain_vi": "Đúng hoàn toàn, nhưng hai lỗi: \"the server format\" → \"formats\" (ngôi thứ ba số ít); \"both bug\" → \"both bugs\" (số nhiều).",
+          "react": "One cause, two grammar bugs 🕵️ \"formats\" and \"both bugs\". I'm logging them too.",
+          "react_vi": "Một nguyên nhân, hai bug ngữ pháp 🕵️ \"formats\" và \"both bugs\". Mình cũng ghi ticket luôn.",
+          "better": "One cause: the server formats the dates in UTC and in US style. Fix it once, and both bugs are gone.",
+          "better_vi": "Một nguyên nhân: server định dạng ngày theo UTC và kiểu Mỹ. Sửa một lần là cả hai bug đều hết.",
+          "next": "severity"
+        },
+        {
           "text": "Two bugs, two tickets, two weeks. Let's keep them separate, so each one has its own owner and its own test, and Jimin and Jungkook can both work.",
           "text_vi": "Hai bug, hai ticket, hai tuần. Tách riêng ra, để mỗi cái có người phụ trách và test riêng, Jimin với Jungkook đều có việc.",
           "score": 8,
@@ -171,6 +182,17 @@
             "team": 2
           },
           "explain_vi": "Chủ động nhận việc, giải thích vì sao là phần của mình, và vẫn kéo người liên quan vào. Kết thúc cuộc chiến số 2.",
+          "next": "end"
+        },
+        {
+          "text": "I can take it. The fix is in server side, where we make the PDF.",
+          "text_vi": "Để mình nhận. Chỗ cần sửa nằm ở phía server, nơi tạo PDF.",
+          "score": 12,
+          "explain_vi": "Chủ động tốt, nhưng sai giới từ: \"in server side\" → \"on the server side\" (hoặc \"on the server\").",
+          "react": "Owner: you ✅ (\"on the server side\". I fix prepositions for free.)",
+          "react_vi": "Người phụ trách: bạn ✅ (\"on the server side\" nha. Sửa giới từ mình làm miễn phí.)",
+          "better": "I'll take it. The fix is on the server side, where we make the PDF.",
+          "better_vi": "Để mình nhận. Chỗ cần sửa nằm ở phía server, nơi tạo PDF.",
           "next": "end"
         },
         {
