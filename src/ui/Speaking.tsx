@@ -69,6 +69,9 @@ export default function Speaking() {
   const [level, setLevel] = useState(0);
   const [err, setErr] = useState('');
   const [res, setRes] = useState<Result | null>(null);
+  // chế độ "tự nói": chỉ hiện ý tiếng Việt, người chơi tự nói ra tiếng Anh như ngoài đời
+  const [recall, setRecall] = useState(() => localStorage.getItem('oq-speak-recall') === '1');
+  const [shown, setShown] = useState(false);
   const rec = useRef<Recording | null>(null);
   const stopRef = useRef<(() => void) | null>(null);
   const resRef = useRef<HTMLDivElement>(null);
@@ -84,6 +87,7 @@ export default function Speaking() {
     setRes(null);
     setPhase('idle');
     setErr('');
+    setShown(false);
     if (!line) return;
     let live = true;
     loadClip(line.url)
@@ -160,9 +164,13 @@ export default function Speaking() {
       const deaf = stt && !heard.length;
       const missed = c ? c.words.filter((w) => !w.ok).map((w) => w.text) : [];
       const scores = [p.intonation, p.rhythm, ...(c ? [c.score] : deaf ? [0] : [])];
-      const total = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+      // tự nói: nội dung (rõ chữ) quan trọng hơn giai điệu
+      const free = recall && !shown && !!line.vi;
+      const total = free && c
+        ? Math.round(c.score * 0.6 + ((p.intonation + p.rhythm) / 2) * 0.4)
+        : Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
       let xp = 0;
-      if (total >= 70) xp = practiceWord(true, `speak:${line.en}`);
+      if (total >= (free ? 60 : 70)) xp = practiceWord(true, `${free ? 'recall' : 'speak'}:${line.en}`);
       setRes({
         intonation: p.intonation,
         rhythm: p.rhythm,
@@ -192,13 +200,31 @@ export default function Speaking() {
     speak(line.en, { voice: PLAYER_VOICE, then: () => rec.current && setTimeout(() => playRecording(rec.current!), 350) });
   };
   const next = () => setPos((p) => p + 1);
+  const hideEn = recall && !!line.vi && !shown && !res;
+  const toggleRecall = () => {
+    const v = !recall;
+    setRecall(v);
+    setShown(false);
+    setRes(null);
+    localStorage.setItem('oq-speak-recall', v ? '1' : '0');
+  };
 
   return (
     <div className="speak">
-      <p className="vi hint-small">Nghe mẫu 🔊, rồi bấm 🎙️ và đọc to theo đúng giai điệu. Đường tím là ngữ điệu mẫu, đường cam là của bạn.</p>
+      <div className="tabs speak-modes">
+        <button className={!recall ? 'on' : ''} onClick={() => recall && toggleRecall()}>🔊 Đọc theo</button>
+        <button className={recall ? 'on' : ''} onClick={() => !recall && toggleRecall()}>🧠 Tự nói</button>
+      </div>
+      <p className="vi hint-small">
+        {recall
+          ? 'Đọc ý tiếng Việt, tự nói ra bằng tiếng Anh như đang nói với đồng nghiệp. Không cần giống y câu mẫu, chữ đỏ là chỗ khác câu mẫu.'
+          : 'Nghe mẫu 🔊, rồi bấm 🎙️ và đọc to theo đúng giai điệu. Đường tím là ngữ điệu mẫu, đường cam là của bạn.'}
+      </p>
       <div className="speak-card">
         <div className="speak-en">
-          {res?.words
+          {hideEn ? (
+            <button className="link-btn" onClick={() => setShown(true)}>👁 Xem câu mẫu</button>
+          ) : res?.words
             ? res.words.map((w, i) => (
                 <span key={i} className={w.ok ? 'w-ok' : 'w-miss'}>
                   {w.text}{' '}
@@ -208,11 +234,13 @@ export default function Speaking() {
         </div>
         {line.vi && <div className="vi speak-vi">{line.vi}</div>}
       </div>
-      <PitchChart ref_={ref} me={res?.me ?? null} />
+      {!hideEn && <PitchChart ref_={ref} me={res?.me ?? null} />}
       <div className="row-btns speak-btns">
-        <button className="btn" onClick={listenRef} disabled={phase === 'recording'}>
-          🔊 Nghe mẫu
-        </button>
+        {!hideEn && (
+          <button className="btn" onClick={listenRef} disabled={phase === 'recording'}>
+            🔊 Nghe mẫu
+          </button>
+        )}
         {phase === 'recording' ? (
           <button className="btn rec-on" onClick={() => stopRef.current?.()}>
             ⏹ Dừng <span className="meter" style={{ width: `${Math.round(level * 100)}%` }} />

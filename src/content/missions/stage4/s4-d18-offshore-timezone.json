@@ -1,0 +1,219 @@
+{
+  "id": "s4-d18-offshore-timezone",
+  "stage": 4,
+  "day": 18,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Working with a client in another time zone",
+  "title_vi": "Làm việc với khách hàng ở múi giờ khác",
+  "npc": "mara",
+  "location": "meeting_room",
+  "vocab": [
+    "time-zone",
+    "overlap-hours",
+    "handover",
+    "blocker"
+  ],
+  "xp": 35,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Mara has moved to San Francisco for two months. It's 8:30 p.m. in Hanoi, 6:30 a.m. for her. She messages: \"Morning! Your night is my morning. I only see you at weird hours. When can we actually sync?\"",
+      "npcLine_vi": "Mara chuyển sang San Francisco hai tháng. Ở Hà Nội là 8:30 tối, bên chị ấy là 6:30 sáng. Chị nhắn: \"Chào buổi sáng! Đêm của em là sáng của chị. Chị chỉ thấy em vào những giờ kỳ cục. Khi nào mình thật sự họp đồng bộ được?\"",
+      "guide_vi": "Khách ở múi giờ khác (time zone): thống nhất một khung giờ chồng nhau (overlap hours) cố định thay vì họp bất cứ lúc nào. BrSE (Bridge System Engineer) là người làm cầu nối giữa khách và nhóm.",
+      "choices": [
+        {
+          "text": "Anytime is fine for me. I can wait for you, even at midnight. I don't mind at all.",
+          "text_vi": "Giờ nào em cũng được. Em có thể đợi chị, kể cả lúc nửa đêm. Em không ngại chút nào.",
+          "score": 9,
+          "explain_vi": "Tận tụy, nhưng \"giờ nào cũng được\" nghĩa là bạn không có ranh giới. Vài tuần sau sẽ kiệt sức.",
+          "better": "Let's set a daily overlap: 8 to 9 p.m. our time, 6 to 7 a.m. yours.",
+          "better_vi": "Mình đặt một khung giờ chồng nhau mỗi ngày: 8 đến 9 giờ tối bên em, 6 đến 7 giờ sáng bên chị.",
+          "next": "handoff"
+        },
+        {
+          "text": "Let's set a daily overlap: 8 to 9 p.m. our time, 6 to 7 a.m. yours. Our BrSE will join.",
+          "text_vi": "Mình đặt khung giờ chồng nhau mỗi ngày: 8 đến 9 giờ tối bên em, 6 đến 7 giờ sáng bên chị. Anh BrSE bên em sẽ tham gia.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Một khung giờ cố định, nêu giờ cả hai bên, có BrSE hỗ trợ. Rõ ràng và bền vững.",
+          "next": "handoff"
+        },
+        {
+          "text": "Please write everything in Jira. We don't do calls at night, because the team goes home.",
+          "text_vi": "Chị cứ viết hết vào Jira. Bên em không họp vào buổi tối, vì cả nhóm đã về nhà.",
+          "score": 3,
+          "explain_vi": "Từ chối họp hoàn toàn khiến khách thấy bị bỏ rơi. Nên đề xuất khung giờ chung.",
+          "react": "Jira is great. But Jira has never replied \"lol okay\" to me.",
+          "react_vi": "Jira rất tốt. Nhưng Jira chưa bao giờ trả lời chị \"ha ha được rồi\".",
+          "better": "Let's set a daily overlap, 8 to 9 p.m. our time, and our BrSE will join.",
+          "better_vi": "Mình đặt khung giờ chồng nhau mỗi ngày, 8 đến 9 giờ tối bên em, và anh BrSE sẽ tham gia.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "npcLine": "\"Nice. And what happens when you finish work at 6 p.m. and I wake up? I don't want to read twenty commits to know what happened.\"",
+      "npcLine_vi": "\"Tốt. Còn khi em tan làm lúc 6 giờ chiều và chị thức dậy thì sao? Chị không muốn đọc hai mươi commit mới biết chuyện gì xảy ra.\"",
+      "guide_vi": "Làm việc xuyên múi giờ cần ghi chú cuối ngày (end-of-day handover): đã xong, đang làm, bị chặn, và cần gì từ khách.",
+      "choices": [
+        {
+          "text": "You can read the commits. The commit messages explain everything.",
+          "text_vi": "Chị cứ đọc commit. Nội dung commit giải thích hết rồi.",
+          "score": 3,
+          "explain_vi": "Commit nói \"đã làm gì\", không nói \"đang kẹt ở đâu\" hay \"cần chị quyết gì\". Khách phải tự đoán.",
+          "react": "\"Fix stuff\" and \"fix stuff 2\". Very explanatory.",
+          "react_vi": "\"Sửa lung tung\" và \"sửa lung tung 2\". Rất rõ ràng.",
+          "better": "I'll post an end-of-day note: done, in progress, blocked, and what I need from you.",
+          "better_vi": "Em sẽ đăng ghi chú cuối ngày: đã xong, đang làm, bị chặn, và em cần gì từ chị.",
+          "retry": true
+        },
+        {
+          "text": "I will send you an email when I will finish my work every day.",
+          "text_vi": "Mỗi ngày em sẽ gửi email cho chị khi em sẽ xong việc.",
+          "score": 12,
+          "explain_vi": "Sau \"when\" dùng thì hiện tại: \"when I finish\", không dùng \"will\". Nên nói cả nội dung ghi chú.",
+          "better": "I'll send you a note when I finish: done, in progress, blocked.",
+          "better_vi": "Em sẽ gửi chị ghi chú khi em xong việc: đã xong, đang làm, bị chặn.",
+          "next": "pop"
+        },
+        {
+          "text": "I'll post an end-of-day note: done, in progress, blocked, and what I need.",
+          "text_vi": "Em sẽ đăng ghi chú cuối ngày: đã xong, đang làm, bị chặn, và em cần gì.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Có cấu trúc rõ, gắn với giờ khách bắt đầu làm. Khách không phải đoán.",
+          "next": "pop"
+        }
+      ]
+    },
+    {
+      "id": "pop",
+      "npcLine": "Next morning, a message from Mara at her 7 a.m.: \"The login page feels flat. Please make the button pop. Thanks!\" She goes offline. You have no idea what pop means.",
+      "npcLine_vi": "Sáng hôm sau, tin nhắn của Mara lúc 7 giờ sáng bên chị: \"Trang đăng nhập nhìn phẳng quá. Làm cái nút nổi bật lên nhé. Cảm ơn!\" Chị offline mất. Bạn không biết \"pop\" nghĩa là gì.",
+      "guide_vi": "Yêu cầu mơ hồ gửi từ múi giờ khác: hỏi lại bằng một câu xác nhận kèm ảnh chụp, để khách trả lời được ngay khi online. Mỗi lần hỏi sai = mất một ngày.",
+      "choices": [
+        {
+          "text": "Okay, I'll make it pop. Bigger button, brighter color, and a nice shadow, like a premium app.",
+          "text_vi": "Được, em sẽ làm nổi bật. Nút to hơn, màu sáng hơn, thêm bóng đẹp như ứng dụng cao cấp.",
+          "score": 10,
+          "explain_vi": "Tự đoán rồi làm có thể sai hướng, và lần sửa tiếp theo mất thêm một ngày vì lệch múi giờ.",
+          "better": "To confirm: does pop mean bigger and brighter? Here are two options.",
+          "better_vi": "Xác nhận lại: nổi bật nghĩa là to hơn và sáng hơn phải không? Đây là hai phương án.",
+          "next": "blocker"
+        },
+        {
+          "text": "Mara is offline, so I'll ignore it and work on something else.",
+          "text_vi": "Chị Mara đang offline nên em bỏ qua và làm việc khác.",
+          "score": 3,
+          "explain_vi": "Bỏ qua yêu cầu thì sáng hôm sau chị ấy thấy chưa làm gì. Phải để lại câu hỏi để chị có thể trả lời đúng lúc.",
+          "react": "Ignoring is a strategy. Not a good one. But a strategy.",
+          "react_vi": "Bỏ qua cũng là một chiến lược. Không hay, nhưng vẫn là chiến lược.",
+          "better": "To confirm: does pop mean bigger and brighter? Here are two options.",
+          "better_vi": "Xác nhận lại: nổi bật nghĩa là to hơn và sáng hơn phải không? Đây là hai phương án.",
+          "retry": true
+        },
+        {
+          "text": "To confirm: does \"pop\" mean bigger and brighter? I'll send two options.",
+          "text_vi": "Xác nhận lại: \"pop\" nghĩa là to hơn và sáng hơn phải không ạ? Em sẽ gửi hai phương án.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Một câu hỏi xác nhận, kèm lựa chọn có sẵn, trả lời một chữ là xong.",
+          "next": "blocker"
+        }
+      ]
+    },
+    {
+      "id": "blocker",
+      "npcLine": "Fourteen hours pass. No reply yet. Now it's day two, and you've lost a whole day on one question. Your BrSE, who joined the call, says: \"With time zones, a blocker can cost a full day. What's your plan?\"",
+      "npcLine_vi": "Mười bốn tiếng trôi qua. Chưa có hồi âm. Giờ đã sang ngày thứ hai, và bạn mất cả một ngày vì một câu hỏi. Anh BrSE, người vừa tham gia cuộc họp, nói: \"Lệch múi giờ thì một blocker có thể tốn cả ngày. Kế hoạch của em là gì?\"",
+      "guide_vi": "Khi làm việc xuyên múi giờ: hỏi sớm, đưa sẵn phương án và một mặc định (default), để khách chỉ cần trả lời một chữ. Nếu chưa trả lời thì làm tiếp theo mặc định.",
+      "choices": [
+        {
+          "text": "I'll ask early, with options and a default: \"Plan 1 or 2? If no reply, I'll continue with plan 1.\"",
+          "text_vi": "Em sẽ hỏi sớm, kèm các phương án và mặc định: \"A hay B? Nếu chưa trả lời, em làm tiếp theo A.\"",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Không bị chặn: có mặc định, có hạn chót. Khách vẫn kiểm soát vì có thể đổi hướng.",
+          "next": "time"
+        },
+        {
+          "text": "I'll wait until she answers. It's okay if it takes one day, we can do other tasks.",
+          "text_vi": "Em sẽ chờ chị ấy trả lời. Mất một ngày cũng không sao, mình làm việc khác được.",
+          "score": 8,
+          "explain_vi": "Chờ thụ động làm chậm cả nhóm. Hãy đưa phương án mặc định để tiếp tục làm.",
+          "better": "I'll ask early, with a default: \"If no reply, I'll continue with plan 1.\"",
+          "better_vi": "Em sẽ hỏi sớm, kèm mặc định: \"Nếu chưa trả lời, em làm tiếp theo phương án 1.\"",
+          "next": "time"
+        },
+        {
+          "text": "I'll just guess and fix it later.",
+          "text_vi": "Em cứ đoán rồi sửa sau.",
+          "score": 3,
+          "explain_vi": "Đoán không thông báo cho khách là cách nhanh nhất để làm sai. Nói ra giả định của mình thì mới an toàn.",
+          "react": "Guess and fix later? That's called a bug. With extra steps.",
+          "react_vi": "Đoán rồi sửa sau á? Cái đó gọi là lỗi. Có thêm vài bước.",
+          "better": "I'll ask early, with options and a default, and continue with plan 1 if there's no reply.",
+          "better_vi": "Em sẽ hỏi sớm, kèm phương án và mặc định, và làm tiếp theo phương án 1 nếu chưa có trả lời.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "npcLine": "Friday. Mara writes: \"Can we do the demo Monday at 9 a.m. my time? That's very late for you, I know. Sorry!\"",
+      "npcLine_vi": "Thứ Sáu. Mara viết: \"Mình làm demo thứ Hai lúc 9 giờ sáng giờ của chị được không? Chị biết là rất muộn với em. Xin lỗi nhé!\"",
+      "guide_vi": "Khi giờ họp bất tiện: nói thẳng giới hạn, đề xuất giờ khác và dùng BrSE tóm tắt. Gửi lời mời lịch hiển thị cả hai múi giờ để tránh nhầm.",
+      "choices": [
+        {
+          "text": "It's late for us, but okay. I will join even if I will be tired, it's no problem.",
+          "text_vi": "Với bên em thì muộn, nhưng được. Em sẽ tham gia dù em sẽ mệt, không sao đâu.",
+          "score": 12,
+          "explain_vi": "Chấp nhận ngay thì lịch sự nhưng không bền. Lỗi ngữ pháp: \"even if I am tired\" (không dùng will).",
+          "better": "It's late for us. Could we move it one hour earlier on your side?",
+          "better_vi": "Bên em hơi muộn. Mình dời sớm hơn một tiếng bên chị được không?",
+          "next": "end"
+        },
+        {
+          "text": "It's late for us. Could we start an hour earlier? Our BrSE will summarize after.",
+          "text_vi": "Bên em hơi muộn. Mình bắt đầu sớm hơn một tiếng được không? Anh BrSE sẽ tóm tắt sau đó.",
+          "score": 25,
+          "rep": {
+            "client": 1,
+            "team": 1
+          },
+          "explain_vi": "Nói thẳng khó khăn, đưa giải pháp, và cho cả nhóm nắm nội dung dù không dự họp.",
+          "next": "end"
+        },
+        {
+          "text": "No. We don't work at that hour. Please choose another time.",
+          "text_vi": "Không. Bên em không làm việc giờ đó. Chị chọn giờ khác đi.",
+          "score": 3,
+          "explain_vi": "Từ chối cụt lủn với khách là mất thiện chí. Nên đề xuất giờ cụ thể.",
+          "react": "I didn't even ask you to work at 3 a.m. Just 11 p.m. Details.",
+          "react_vi": "Chị chưa hề bảo em làm lúc 3 giờ sáng. Chỉ là 11 giờ đêm thôi. Chi tiết nhỏ.",
+          "better": "That's late for us. Could we start one hour earlier? Our BrSE can write the summary.",
+          "better_vi": "Bên em hơi muộn. Mình bắt đầu sớm hơn một tiếng được không? Anh BrSE sẽ viết tóm tắt.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good. Fixed overlap hours, clear handovers, and questions with defaults. You work across time zones better than my last team worked across one floor. Also, San Francisco coffee is overrated. Hanoi coffee wins. Don't tell anyone I said that.",
+      "npcLine_vi": "Tốt lắm. Khung giờ chồng nhau cố định, bàn giao rõ ràng, và câu hỏi kèm mặc định. Em làm việc xuyên múi giờ giỏi hơn cả nhóm cũ của chị làm việc trên cùng một tầng. Với lại, cà phê San Francisco bị đánh giá quá cao. Cà phê Hà Nội thắng. Đừng nói với ai là chị nói nhé.",
+      "end": true
+    }
+  ]
+}

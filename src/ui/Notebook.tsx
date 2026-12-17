@@ -1,7 +1,7 @@
 import { WordDetail } from './WordCard';
 import { useMemo, useState } from 'react';
 import { VOCAB } from '../content';
-import { practiceXpOf, useGame } from '../store/gameStore';
+import { practiceXpOf, srsToday, useGame } from '../store/gameStore';
 import { speak, ttsAvailable } from '../speech/tts';
 import Speaking from './Speaking';
 import { ClassPicker } from './Evening';
@@ -18,7 +18,7 @@ const shuffle = <T,>(a: T[]) => {
 export default function Notebook() {
   const vocab = useGame((s) => s.vocab);
   const srs = useGame((s) => s.srs);
-  const day = useGame((s) => s.day);
+  const day = useGame(srsToday);
   const setPanel = useGame((s) => s.setPanel);
   const due = vocab.filter((v) => (srs[v]?.due ?? day) <= day);
   const boost = useGame((s) => practiceXpOf(s) > 3);
@@ -98,12 +98,29 @@ function WordList() {
   );
 }
 
-/** Ôn tập: nhìn từ tiếng Anh, chọn nghĩa tiếng Việt đúng. Đúng thì lâu mới hỏi lại, sai thì hỏi lại vào ngày mai. */
+/** so đáp án gõ: bỏ hoa/thường, dấu câu, gạch nối; cho sai 1 ký tự với từ dài */
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+export function typedOk(input: string, term: string): boolean {
+  const a = norm(input);
+  const b = norm(term);
+  if (!a) return false;
+  if (a === b || a.replace(/ /g, '') === b.replace(/ /g, '')) return true;
+  if (b.length < 6 || Math.abs(a.length - b.length) > 1) return false;
+  // khoảng cách sửa chữ <= 1
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const rest = (x: string, y: string) => x === y;
+  return rest(a.slice(i + 1), b.slice(i + 1)) || rest(a.slice(i), b.slice(i + 1)) || rest(a.slice(i + 1), b.slice(i));
+}
+
+/** Ôn tập: nhìn từ tiếng Anh chọn nghĩa; từ đã thuộc (★★ trở lên) thì nhìn nghĩa tiếng Việt, tự gõ từ tiếng Anh. Đúng thì lâu mới hỏi lại, sai thì hỏi lại vào ngày mai. */
 function Review({ dueIds, practice = false }: { dueIds: string[]; practice?: boolean }) {
   const vocab = useGame((s) => s.vocab);
   const reviewWord = useGame((s) => s.reviewWord);
   const practiceWord = useGame((s) => s.practiceWord);
   const slow = useGame((s) => s.settings.slowSpeech);
+  const srs = useGame((s) => s.srs);
+  const [typed, setTyped] = useState('');
   // Chốt danh sách câu hỏi khi mở tab (tối đa 10 từ)
   const [queue] = useState(() => shuffle(dueIds).slice(0, 10));
   const [i, setI] = useState(0);
@@ -117,6 +134,11 @@ function Review({ dueIds, practice = false }: { dueIds: string[]; practice?: boo
     const others = shuffle(vocab.filter((v) => v !== id)).slice(0, 3);
     return shuffle([id, ...others]);
   }, [id, vocab]);
+
+  // gõ lại từ: thẻ đã thuộc, hoặc xen kẽ khi luyện thêm
+  // chốt theo câu hỏi: trả lời xong box đổi, không được lật sang dạng chọn đáp án
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const recall = useMemo(() => (srs[id]?.box ?? 0) >= 2 || (practice && i % 2 === 1), [id, i, practice]);
 
   if (vocab.length < 4) return <p className="vi">Cần ít nhất 4 từ trong sổ để ôn tập.</p>;
   if (queue.length === 0) return <p className="vi">🎉 Hôm nay không còn từ nào cần ôn. Quay lại vào ngày mai nhé!</p>;
@@ -156,13 +178,58 @@ function Review({ dueIds, practice = false }: { dueIds: string[]; practice?: boo
       <div className="progress">
         Câu {i + 1}/{queue.length}
       </div>
+      {recall ? (
+        <>
+          <div className="q">
+            <b>{v.vi}</b>
+            <span className="ipa" style={{ color: '#c9cdf2' }}>
+              ✍️ Gõ từ tiếng Anh ({v.term.split(' ').map((w) => w[0] + '…').join(' ')})
+            </span>
+          </div>
+          <form
+            className="recall-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!picked && typed.trim()) choose(typedOk(typed, v.term) ? id : '__wrong');
+            }}
+          >
+            <input
+              className={`recall-in ${picked ? (picked === id ? 'right' : 'wrong') : ''}`}
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              disabled={!!picked}
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
+              autoFocus
+              placeholder="Gõ từ…"
+            />
+            {!picked && (
+              <button className="btn" type="submit">
+                OK
+              </button>
+            )}
+            {!picked && (
+              <button className="link-btn" type="button" onClick={() => choose('__wrong')}>
+                Chịu
+              </button>
+            )}
+          </form>
+          {picked && (
+            <p className={picked === id ? 'recall-ok' : 'recall-no'}>
+              {picked === id ? '✅' : '❌'} <b>{v.term}</b> <span className="ipa">{v.ipa}</span>
+            </p>
+          )}
+        </>
+      ) : (
       <div className="q">
         <b>{v.term}</b>
         <span className="ipa" style={{ color: '#c9cdf2' }}>
           {v.ipa}
         </span>
       </div>
-      {options.map((o) => (
+      )}
+      {!recall && options.map((o) => (
         <button
           key={o}
           className={`opt ${picked && o === id ? 'right' : ''} ${picked === o && o !== id ? 'wrong' : ''}`}
@@ -178,6 +245,7 @@ function Review({ dueIds, practice = false }: { dueIds: string[]; practice?: boo
             className="btn primary wide"
             onClick={() => {
               setPicked(null);
+              setTyped('');
               setI(i + 1);
             }}
           >

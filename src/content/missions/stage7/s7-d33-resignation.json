@@ -1,0 +1,218 @@
+{
+  "id": "s7-d33-resignation",
+  "stage": 7,
+  "day": 33,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Your key developer resigns: handover plan",
+  "title_vi": "Lập trình viên chủ chốt xin nghỉ: kế hoạch bàn giao",
+  "npc": "jungkook",
+  "location": "meeting_room",
+  "vocab": [
+    "resignation",
+    "notice-period",
+    "handover",
+    "knowledge-transfer"
+  ],
+  "xp": 45,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Jungkook knocks on the meeting room door and sits down, very straight. \"I handed in my resignation to Jin this morning. My last day is in thirty days. I wanted you to hear it from me, not from the rumor mill.\" He pauses. \"The rumor mill is faster than Slack.\"",
+      "npcLine_vi": "Jungkook gõ cửa phòng họp rồi ngồi xuống, lưng rất thẳng. \"Sáng nay mình nộp đơn nghỉ việc cho Jin. Ngày làm cuối cùng là sau ba mươi ngày. Mình muốn bạn nghe từ chính mình, không phải từ tin đồn.\" Cậu ấy dừng lại. \"Tin đồn nhanh hơn cả Slack.\"",
+      "guide_vi": "Khi một người chủ chốt nghỉ việc (resignation): cảm ơn họ đã nói trực tiếp, giữ thái độ tôn trọng, và nhanh chóng chuyển sang kế hoạch bàn giao. Không hoảng loạn, không trách móc.",
+      "choices": [
+        {
+          "text": "Thirty days?! The release is next month. This is a disaster for the project.",
+          "text_vi": "Ba mươi ngày á?! Tháng sau là release. Thế này là thảm họa cho dự án.",
+          "score": 3,
+          "explain_vi": "Phản ứng bằng hoảng loạn làm người ra đi thấy có lỗi và mất thiện chí hợp tác trong tháng cuối, đúng lúc cần họ nhất.",
+          "react": "Thanks. That makes me feel wonderful about my life choices.",
+          "react_vi": "Cảm ơn nhé. Nghe vậy mình thấy tuyệt vời về những lựa chọn của đời mình.",
+          "better": "Thank you for telling me in person. I'm sorry to see you go, and let's make your last month smooth.",
+          "better_vi": "Cảm ơn bạn đã nói trực tiếp. Mình tiếc khi bạn đi, và mình sẽ cùng làm tháng cuối thật suôn sẻ.",
+          "retry": true
+        },
+        {
+          "text": "Are you sure? We can offer you more money. Please reconsider before it's final, we need you.",
+          "text_vi": "Bạn chắc chứ? Bên mình có thể đề nghị mức lương cao hơn. Xin cân nhắc lại trước khi chốt, bên mình cần bạn.",
+          "score": 10,
+          "explain_vi": "Một counter-offer có thể được cân nhắc, nhưng đưa ra ngay trước khi nghe lý do thì thiếu tôn trọng quyết định của họ.",
+          "better": "Thank you for telling me in person. I'm sorry to see you go.",
+          "better_vi": "Cảm ơn bạn đã nói trực tiếp. Mình tiếc khi bạn ra đi.",
+          "next": "why"
+        },
+        {
+          "text": "Thank you for telling me in person. I'm sorry to see you go. Let's make your last month smooth.",
+          "text_vi": "Cảm ơn bạn đã nói trực tiếp. Mình tiếc khi bạn ra đi. Mình cùng làm tháng cuối thật suôn sẻ.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Biết ơn, chân thành, và hướng về việc có ích. Tạo nền cho cuộc bàn giao tốt.",
+          "next": "why"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "npcLine": "\"It's not money, and nobody is angry with me. I want to try machine learning, and there's no path to it here. I'll miss you all. Also the free fruit.\"",
+      "npcLine_vi": "\"Không phải vì tiền, và cũng không ai làm mình giận. Mình muốn thử máy học (machine learning), mà ở đây không có đường đi tới đó. Mình sẽ nhớ mọi người. Và cả trái cây miễn phí nữa.\"",
+      "guide_vi": "Lý do nghỉ việc là thông tin quý cho công ty (exit feedback). Ghi nhận thành thật, không tranh luận, và hỏi xem công ty có thể hỗ trợ gì cho tháng cuối.",
+      "choices": [
+        {
+          "text": "Thanks for being honest. That's useful feedback, and I'm happy for you.",
+          "text_vi": "Cảm ơn bạn đã thẳng thắn. Đó là góp ý hữu ích, và mình mừng cho bạn.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ghi nhận lý do, chúc mừng thật lòng, rồi hỏi về hỗ trợ. Giữ quan hệ tốt cho tương lai.",
+          "next": "kt"
+        },
+        {
+          "text": "Okay, I understand. Can we focus on the handover now? We have little time.",
+          "text_vi": "Được, mình hiểu. Giờ mình tập trung vào bàn giao nhé? Mình còn ít thời gian.",
+          "score": 13,
+          "explain_vi": "Thực tế, nhưng lướt qua lý do và cảm xúc của người ra đi. Một câu ghi nhận sẽ giữ được thiện chí.",
+          "better": "Thanks for being honest. That's useful feedback. Now, let's plan your handover.",
+          "better_vi": "Cảm ơn bạn đã thẳng thắn. Đó là góp ý hữu ích. Giờ mình lên kế hoạch bàn giao nhé.",
+          "next": "kt"
+        },
+        {
+          "text": "Machine learning is overhyped. You'll regret leaving a stable job.",
+          "text_vi": "Máy học bị thổi phồng quá. Bạn sẽ hối hận vì bỏ một công việc ổn định.",
+          "score": 3,
+          "explain_vi": "Bình phẩm quyết định cá nhân của người khác làm họ bực mình, và không giúp gì cho việc bàn giao.",
+          "react": "I'll put that on my list: reasons I will not regret. Number one: unsolicited advice.",
+          "react_vi": "Mình sẽ ghi vào danh sách: những điều mình sẽ không hối hận. Số một: lời khuyên không ai xin.",
+          "better": "Thanks for being honest. That's useful feedback, and I'm happy for you.",
+          "better_vi": "Cảm ơn bạn đã thẳng thắn. Đó là góp ý hữu ích, và mình mừng cho bạn.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "kt",
+      "npcLine": "\"Okay, the handover. Here's what only I know: the billing module, the nightly reconciliation job, and the deployment keys. The docs are... a living document. Meaning it's dead.\"",
+      "npcLine_vi": "\"Được rồi, bàn giao. Những thứ chỉ mình biết: module thanh toán, job đối soát hằng đêm, và các khóa deploy. Tài liệu thì... là một tài liệu 'sống'. Nghĩa là nó đã chết.\"",
+      "guide_vi": "Chuyển giao kiến thức (knowledge transfer) hiệu quả: liệt kê vùng rủi ro cao trước, rồi dùng nhiều hình thức (buổi hướng dẫn, video ghi lại, tài liệu cập nhật), theo thứ tự ưu tiên.",
+      "choices": [
+        {
+          "text": "Please write documentation for everything. We'll review it before you leave.",
+          "text_vi": "Bạn viết tài liệu cho mọi thứ nhé. Bên mình sẽ review trước khi bạn đi.",
+          "score": 11,
+          "explain_vi": "\"Mọi thứ\" trong ba mươi ngày là không khả thi. Ưu tiên theo rủi ro và kết hợp nhiều cách truyền đạt.",
+          "better": "Let's list the critical areas, then plan walkthroughs, recorded videos, and updated docs by risk.",
+          "better_vi": "Mình liệt kê các vùng quan trọng, rồi lên kế hoạch hướng dẫn trực tiếp, video ghi lại và tài liệu cập nhật theo mức rủi ro.",
+          "next": "successor"
+        },
+        {
+          "text": "One long meeting on your last day should be enough, then you can enjoy your farewell lunch.",
+          "text_vi": "Một buổi họp dài vào ngày cuối của bạn là đủ, rồi bạn có thể thoải mái ăn bữa trưa chia tay.",
+          "score": 3,
+          "explain_vi": "Bàn giao dồn vào một ngày thì sẽ quên và không thể kiểm tra lại. Cần học dần, có thời gian hỏi.",
+          "react": "One meeting. For three years of code. I'll bring snacks, and a time machine.",
+          "react_vi": "Một buổi họp. Cho ba năm code. Mình sẽ mang đồ ăn vặt, và cả cỗ máy thời gian.",
+          "better": "Let's list the critical areas, then plan walkthroughs and updated docs by risk.",
+          "better_vi": "Mình liệt kê các vùng quan trọng, rồi lên kế hoạch hướng dẫn trực tiếp và cập nhật tài liệu theo rủi ro.",
+          "retry": true
+        },
+        {
+          "text": "Let's list the critical areas, then plan walkthroughs, videos, and docs by risk.",
+          "text_vi": "Mình liệt kê các vùng quan trọng, rồi lên kế hoạch hướng dẫn, video và tài liệu theo rủi ro.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Ưu tiên theo rủi ro, dùng nhiều hình thức, kế hoạch có thứ tự.",
+          "next": "successor"
+        }
+      ]
+    },
+    {
+      "id": "successor",
+      "npcLine": "\"Fine. Who takes over? I can't teach everyone at once. And I'd like whoever it is to understand billing, not just copy my commands.\"",
+      "npcLine_vi": "\"Được. Ai nhận lại? Mình không thể dạy tất cả cùng lúc. Và mình muốn người đó hiểu phần thanh toán, chứ không chỉ chép lại lệnh của mình.\"",
+      "guide_vi": "Chọn người kế nhiệm sớm, và chuyển giao theo ba bước: quan sát (shadow), cùng làm, rồi người mới làm còn người cũ quan sát (reverse shadow).",
+      "choices": [
+        {
+          "text": "Let's pair a successor with you this week: shadow first, then reverse shadow.",
+          "text_vi": "Mình ghép một người kế nhiệm với bạn từ tuần này: quan sát trước, rồi đổi vai.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Quy trình ba bước, người mới thật sự làm được trước khi người cũ đi. Có bằng chứng bàn giao thành công.",
+          "next": "access"
+        },
+        {
+          "text": "Hana can take over billing. She learns quickly, she's available now, and she wants to grow.",
+          "text_vi": "Hana có thể nhận phần thanh toán. Cô ấy học nhanh, đang rảnh, và muốn phát triển.",
+          "score": 9,
+          "explain_vi": "Hana là thực tập sinh cũ, phần thanh toán rủi ro cao. Chọn theo năng lực và kinh nghiệm, không chỉ vì \"đang rảnh\".",
+          "better": "Let's pair a successor with you this week, and plan shadow then reverse shadow.",
+          "better_vi": "Mình ghép một người kế nhiệm với bạn từ tuần này, rồi lên kế hoạch quan sát và đổi vai.",
+          "next": "access"
+        },
+        {
+          "text": "We'll hire a replacement. The new person can read the code and learn from the docs.",
+          "text_vi": "Bên mình sẽ tuyển người thay thế. Người mới đọc code và đọc tài liệu là học được.",
+          "score": 3,
+          "explain_vi": "Tuyển người mất vài tháng, trong khi nghỉ chỉ sau một tháng. Code không giải thích được vì sao.",
+          "react": "Read the code? It's beautiful. It's also a murder mystery.",
+          "react_vi": "Đọc code á? Nó đẹp lắm. Nhưng nó cũng là một vụ án bí ẩn.",
+          "better": "Let's pair a successor with you this week: shadow first, then reverse shadow.",
+          "better_vi": "Mình ghép một người kế nhiệm với bạn từ tuần này: quan sát trước, rồi đổi vai.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "npcLine": "\"One more thing, an awkward one: I have production access and some shared credentials. Jin said to ask you. I won't do anything weird. I promise. I'm not even good at weird.\"",
+      "npcLine_vi": "\"Thêm một việc, hơi khó xử: mình có quyền vào production và một số thông tin đăng nhập dùng chung. Jin bảo hỏi bạn. Mình sẽ không làm gì kỳ lạ đâu. Hứa đấy. Mình còn không giỏi làm chuyện kỳ lạ.\"",
+      "guide_vi": "An ninh khi nhân viên nghỉ: không phải vì không tin, mà là quy trình chuẩn. Đổi (rotate) thông tin dùng chung và thu hồi quyền truy cập vào ngày cuối, cùng IT.",
+      "choices": [
+        {
+          "text": "I trust you. Keep the access, in case we need you after you leave. No problem at all.",
+          "text_vi": "Mình tin bạn. Cứ giữ quyền truy cập, phòng khi cần bạn sau khi bạn đi. Không vấn đề gì cả.",
+          "score": 3,
+          "explain_vi": "Giữ quyền sau khi nghỉ là rủi ro bảo mật, kể cả với người đáng tin. Cũng gây rắc rối cho chính bạn.",
+          "react": "I appreciate it. But my access should leave when I do. Like my stapler.",
+          "react_vi": "Mình cảm kích. Nhưng quyền truy cập nên đi cùng mình. Như cái dập ghim.",
+          "better": "Standard process: we rotate shared credentials and remove your access on your last day, with IT.",
+          "better_vi": "Theo quy trình chuẩn: bên mình đổi thông tin dùng chung và thu hồi quyền của bạn vào ngày cuối, cùng với IT.",
+          "retry": true
+        },
+        {
+          "text": "It's standard process: we rotate shared credentials and remove your access on your last day, with IT.",
+          "text_vi": "Đó là quy trình chuẩn: bên mình đổi thông tin dùng chung và thu hồi quyền của bạn vào ngày cuối, cùng với IT.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nói rõ đây là quy trình, không phải vì không tin. Cụ thể, có thời điểm, có IT.",
+          "next": "end"
+        },
+        {
+          "text": "Okay. We'll remove your access after you leave, when we have time. IT is busy now.",
+          "text_vi": "Được. Bên mình sẽ thu hồi quyền sau khi bạn đi, khi có thời gian. IT đang bận.",
+          "score": 9,
+          "explain_vi": "\"Khi có thời gian\" nghĩa là không bao giờ. Quyền truy cập phải thu hồi vào đúng ngày cuối, không phải sau đó.",
+          "better": "We rotate the credentials and remove your access on your last day.",
+          "better_vi": "Bên mình đổi thông tin đăng nhập và thu hồi quyền của bạn vào ngày cuối.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good. A calm reaction, a plan by risk, a successor in training, and a clean access handoff. This is how you keep a friend and a codebase. I left one more gift: the comments in billing. Some of them are even true.",
+      "npcLine_vi": "Tốt. Phản ứng bình tĩnh, kế hoạch theo rủi ro, người kế nhiệm được đào tạo, và thu hồi quyền sạch sẽ. Đó là cách giữ được một người bạn và một codebase. Mình để lại thêm một món quà: các bình luận trong module thanh toán. Vài cái trong đó còn đúng nữa.",
+      "end": true
+    }
+  ]
+}

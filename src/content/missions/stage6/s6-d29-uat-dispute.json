@@ -1,0 +1,220 @@
+{
+  "id": "s6-d29-uat-dispute",
+  "stage": 6,
+  "day": 29,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "UAT dispute: \"bug\" or \"change request\"?",
+  "title_vi": "Tranh cãi UAT: \"lỗi\" hay \"yêu cầu thay đổi\"?",
+  "npc": "mara",
+  "location": "meeting_room",
+  "vocab": [
+    "change-request",
+    "sign-off",
+    "goodwill",
+    "acceptance-criteria"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Mara drops her laptop on the table. \"UAT failed. Item 14: the report export gives me a CSV, not a PDF. Your team says it's a 'change request'. I think it's a bug. We pay you to fix bugs, right? So... free?\" She is smiling. It's not a friendly smile.",
+      "npcLine_vi": "Mara đặt laptop xuống bàn. \"UAT không đạt. Mục 14: xuất báo cáo ra file CSV chứ không phải PDF. Nhóm của em bảo đó là 'yêu cầu thay đổi' (change request). Chị nghĩ đó là lỗi. Chị trả tiền để em sửa lỗi, đúng không? Vậy là... miễn phí?\" Chị đang cười. Không phải nụ cười thân thiện.",
+      "guide_vi": "UAT (User Acceptance Testing) là bước khách tự kiểm tra trước khi nghiệm thu. Tranh cãi \"lỗi hay thay đổi\" thường xoay quanh tài liệu yêu cầu đã ký. Đừng cãi bằng cảm giác, hãy cùng nhìn bằng chứng.",
+      "choices": [
+        {
+          "text": "It's definitely a change request. Your side forgot to write PDF.",
+          "text_vi": "Đây chắc chắn là yêu cầu thay đổi. Bên chị quên ghi PDF rồi.",
+          "score": 3,
+          "explain_vi": "Đổ lỗi ngay là cách nhanh nhất để mất thiện chí, dù bạn có đúng. Hãy cùng tra tài liệu trước.",
+          "react": "Wow. I came with coffee and you came with a courtroom.",
+          "react_vi": "Trời. Chị mang cà phê tới còn em mang cả tòa án.",
+          "better": "Let's check the signed requirement together. Which document says PDF, and which version?",
+          "better_vi": "Mình cùng kiểm tra yêu cầu đã ký nhé. Tài liệu nào ghi PDF, và phiên bản nào?",
+          "retry": true
+        },
+        {
+          "text": "Let's check the signed requirement together. Which document mentions PDF?",
+          "text_vi": "Mình cùng kiểm tra yêu cầu đã ký nhé. Tài liệu nào nhắc tới PDF?",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Chuyển cuộc tranh cãi thành việc cùng tra bằng chứng. Không ai bị buộc tội.",
+          "next": "evidence"
+        },
+        {
+          "text": "I understand your frustration. Let me see with my team and reply you, if that's okay.",
+          "text_vi": "Em hiểu sự bực bội của chị. Để em xem với nhóm rồi trả lời chị, được không ạ?",
+          "score": 12,
+          "explain_vi": "\"Reply you\" sai: \"reply to you\". \"See with my team\" nên là \"check with my team\". Và nên hẹn một thời điểm cụ thể.",
+          "better": "I understand. Let me check with my team and reply to you by 3 p.m.",
+          "better_vi": "Em hiểu ạ. Để em kiểm tra với nhóm và trả lời chị trước 3 giờ chiều.",
+          "next": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "npcLine": "\"Fine. The email from March says 'export the report'. Not CSV. Not PDF. Just 'export'. So it's open to interpretation, but my interpretation is PDF.\"",
+      "npcLine_vi": "\"Được. Email hồi tháng Ba ghi 'xuất báo cáo'. Không ghi CSV. Không ghi PDF. Chỉ 'xuất'. Vậy là còn tùy cách hiểu, nhưng cách hiểu của chị là PDF.\"",
+      "guide_vi": "Yêu cầu mơ hồ là lỗi của cả hai bên. Thừa nhận phần mình cũng chưa hỏi rõ thì khách dễ nhượng bộ hơn.",
+      "choices": [
+        {
+          "text": "The spec says 'export', and CSV is an export. So technically we are right, and that is in writing.",
+          "text_vi": "Tài liệu ghi 'xuất', và CSV cũng là xuất. Vậy về mặt kỹ thuật bên em đúng, và điều đó có trong văn bản.",
+          "score": 8,
+          "explain_vi": "Đúng về chữ nghĩa nhưng thắng cãi không giúp khách nghiệm thu. Nên thừa nhận phần chưa rõ chung.",
+          "better": "Fair. The word 'export' was open to interpretation, and we didn't ask. Let's look at your sign-off.",
+          "better_vi": "Công bằng. Từ 'xuất' còn mơ hồ, và bên em đã không hỏi lại. Mình xem lại biên bản chị đã ký.",
+          "next": "fix"
+        },
+        {
+          "text": "Fair. 'Export' was open to interpretation, and we didn't ask. Let's check the sign-off.",
+          "text_vi": "Công bằng. Từ 'xuất' còn mơ hồ, và bên em đã không hỏi lại. Mình xem biên bản ký duyệt.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Nhận phần trách nhiệm của mình, rồi dựa vào tài liệu: cách thể hiện sự chuyên nghiệp.",
+          "next": "fix"
+        },
+        {
+          "text": "That's your fault for not being specific. We built what was written.",
+          "text_vi": "Đó là lỗi của chị vì không nói cụ thể. Bên em làm đúng những gì ghi trong tài liệu.",
+          "score": 3,
+          "explain_vi": "Đúng về pháp lý nhưng đẩy hết lỗi cho khách là cách nhanh nhất để mất khách.",
+          "react": "Fault. Funny. I was going to say the same thing about you.",
+          "react_vi": "\"Lỗi\". Buồn cười nhỉ. Chị cũng định nói đúng từ đó về em.",
+          "better": "Fair. Export was open to interpretation, and we didn't ask. Let's check the sign-off.",
+          "better_vi": "Công bằng. Từ 'xuất' còn mơ hồ, và bên em đã không hỏi lại. Mình xem biên bản ký duyệt.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "npcLine": "\"Okay. It's unclear, I admit. But I need the PDF before launch. What now? And please say something other than 'it'll cost more'.\"",
+      "npcLine_vi": "\"Được rồi. Đúng là chưa rõ, chị công nhận. Nhưng chị cần PDF trước khi ra mắt. Giờ làm sao? Và đừng chỉ nói 'sẽ tốn thêm tiền' nhé.\"",
+      "guide_vi": "Giải quyết tranh chấp: chia sẻ trách nhiệm, đưa số liệu, xin cấp trên linh hoạt (goodwill) thay vì từ chối hay cho không.",
+      "choices": [
+        {
+          "text": "It'll cost full price. There's no discussion, and that's what the contract says.",
+          "text_vi": "Sẽ tính đủ giá. Không bàn cãi, và hợp đồng ghi như vậy.",
+          "score": 3,
+          "explain_vi": "Dùng đúng câu khách đã bảo đừng nói, và đóng cửa thương lượng. Họ sẽ nhờ cấp trên của em.",
+          "react": "I said 'please don't'. I even said please.",
+          "react_vi": "Chị đã nói 'đừng'. Chị còn nói cả 'làm ơn'.",
+          "better": "Both sides missed it. Let's estimate the PDF today, and I'll ask Bank about covering part of it.",
+          "better_vi": "Cả hai bên đều bỏ sót. Hôm nay mình ước lượng PDF, và em sẽ hỏi anh Bank về việc chịu một phần.",
+          "retry": true
+        },
+        {
+          "text": "We can do it for free this time. Don't worry about it, I'll take care of everything.",
+          "text_vi": "Lần này bên em làm miễn phí. Chị đừng lo, em sẽ lo mọi thứ.",
+          "score": 9,
+          "explain_vi": "Cho không mà chưa hỏi cấp trên là vượt quyền và tạo tiền lệ: lần sau khách sẽ gọi mọi thứ là lỗi.",
+          "better": "Both sides missed it. I'll ask Bank if we can absorb part of the cost.",
+          "better_vi": "Cả hai bên đều bỏ sót. Em sẽ hỏi anh Bank xem bên em có thể chịu một phần chi phí không.",
+          "next": "prevent"
+        },
+        {
+          "text": "Both sides missed it. Let's estimate the PDF today, and I'll ask Bank about goodwill.",
+          "text_vi": "Cả hai bên đều bỏ sót. Hôm nay mình ước lượng PDF, và em sẽ hỏi anh Bank về thiện chí.",
+          "score": 25,
+          "rep": {
+            "client": 1,
+            "boss": 1
+          },
+          "explain_vi": "Nhận chung trách nhiệm, đề xuất bước tiếp theo, và không hứa quá quyền hạn.",
+          "next": "prevent"
+        }
+      ]
+    },
+    {
+      "id": "prevent",
+      "npcLine": "\"That sounds fair. But how do I know this won't happen again? Last time it was a date format. Before that, a button color.\"",
+      "npcLine_vi": "\"Nghe hợp lý. Nhưng làm sao chị biết chuyện này không lặp lại? Lần trước là định dạng ngày. Trước đó là màu nút.\"",
+      "guide_vi": "Chặn tái diễn bằng quy trình: mỗi yêu cầu có ví dụ hoặc mockup, tiêu chí nghiệm thu được ký trước sprint, và các ca UAT chốt từ đầu.",
+      "choices": [
+        {
+          "text": "Every requirement gets a mockup and a sign-off before the sprint.",
+          "text_vi": "Mỗi yêu cầu có mockup và được ký duyệt trước sprint.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Cải tiến cụ thể, kiểm chứng được, nhắm đúng vào gốc rễ: yêu cầu mơ hồ.",
+          "next": "signoff"
+        },
+        {
+          "text": "It won't happen again. Just trust us, we've learned our lesson and we are careful now.",
+          "text_vi": "Sẽ không lặp lại. Chị cứ tin bên em, bên em đã rút kinh nghiệm và giờ rất cẩn thận.",
+          "score": 3,
+          "explain_vi": "\"Tin em\" không phải biện pháp. Khách đã bị ba lần, họ cần thấy quy trình thay đổi.",
+          "react": "Trust. Lovely word. I have a folder of 'trust us' emails.",
+          "react_vi": "\"Tin\". Từ đẹp đấy. Chị có cả một thư mục email 'cứ tin bên em'.",
+          "better": "Each requirement will get a mockup and a sign-off before the sprint starts.",
+          "better_vi": "Mỗi yêu cầu sẽ có mockup và được ký duyệt trước khi sprint bắt đầu.",
+          "retry": true
+        },
+        {
+          "text": "Next time we will more careful about to write the requirements, we promise.",
+          "text_vi": "Lần sau bên em sẽ cẩn thận hơn về việc viết yêu cầu, bên em hứa.",
+          "score": 11,
+          "explain_vi": "Sai: \"will be more careful when writing\". Và \"cẩn thận hơn\" chưa phải biện pháp: cần quy trình cụ thể.",
+          "better": "Next time we'll add a mockup and a sign-off before each sprint.",
+          "better_vi": "Lần sau bên em sẽ thêm mockup và ký duyệt trước mỗi sprint.",
+          "next": "signoff"
+        }
+      ]
+    },
+    {
+      "id": "signoff",
+      "npcLine": "\"Good. Last thing: I need written sign-off for the other thirteen items so I can tell my boss we're on track. What do you propose?\"",
+      "npcLine_vi": "\"Tốt. Việc cuối: chị cần biên bản nghiệm thu bằng văn bản cho mười ba mục còn lại để báo sếp là mình đúng tiến độ. Em đề xuất thế nào?\"",
+      "guide_vi": "Biên bản nghiệm thu (sign-off) bằng văn bản là bằng chứng cho cả hai bên. Ký phần đã đạt, mục tranh chấp ghi riêng kèm kế hoạch.",
+      "choices": [
+        {
+          "text": "Let's just sign everything now and fix item fourteen later. It's simpler, and everyone goes home happy.",
+          "text_vi": "Mình ký hết bây giờ và sửa mục mười bốn sau. Đơn giản hơn, và ai cũng vui vẻ ra về.",
+          "score": 8,
+          "explain_vi": "Ký cả mục chưa đạt làm mất ý nghĩa của nghiệm thu, và về sau không ai nhớ mục 14 chưa xong.",
+          "better": "I'll send the sign-off list tonight: thirteen passed, item 14 as a change request.",
+          "better_vi": "Tối nay em gửi danh sách nghiệm thu: mười ba mục đạt, mục 14 là yêu cầu thay đổi.",
+          "next": "end"
+        },
+        {
+          "text": "A verbal OK is enough. We trust each other now, and the project is going well.",
+          "text_vi": "Đồng ý bằng miệng là đủ. Giờ mình tin nhau rồi, và dự án đang tiến triển tốt.",
+          "score": 3,
+          "explain_vi": "Chính sự việc vừa rồi cho thấy chuyện miệng dễ hiểu khác nhau. Cần văn bản.",
+          "react": "I trust you. I also trust seat belts.",
+          "react_vi": "Chị tin em. Chị cũng tin dây an toàn.",
+          "better": "I'll send the sign-off list tonight, and you can confirm by reply.",
+          "better_vi": "Tối nay em gửi danh sách nghiệm thu, và chị xác nhận bằng cách trả lời.",
+          "retry": true
+        },
+        {
+          "text": "I'll send the sign-off list tonight: thirteen passed, item 14 as a change request.",
+          "text_vi": "Tối nay em gửi danh sách nghiệm thu: mười ba mục đạt, mục 14 là yêu cầu thay đổi.",
+          "score": 25,
+          "rep": {
+            "client": 1,
+            "boss": 1
+          },
+          "explain_vi": "Biên bản rõ, tách phần tranh chấp, có ước lượng. Khách trình sếp ngay được.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Okay. That's the most professional dispute I've had this year, and I've had four. Thirteen items passed, item 14 handled fairly, and a mockup before each sprint. Send me the list. And please, no more 'tiny' requests. Ever. Even from me.",
+      "npcLine_vi": "Được rồi. Đây là vụ tranh cãi chuyên nghiệp nhất chị gặp trong năm nay, mà chị đã gặp bốn vụ. Mười ba mục đạt, mục 14 xử lý công bằng, và có mockup trước mỗi sprint. Gửi chị danh sách nhé. Và làm ơn, từ nay đừng có yêu cầu 'nhỏ xíu' nữa. Không bao giờ. Kể cả từ chị.",
+      "end": true
+    }
+  ]
+}

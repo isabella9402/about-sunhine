@@ -1,0 +1,220 @@
+{
+  "id": "s5-d23-2am-hotfix",
+  "stage": 5,
+  "day": 23,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "A 2 a.m. production call: roll back or hotfix?",
+  "title_vi": "Cuộc gọi lúc 2 giờ sáng: rollback hay hotfix?",
+  "npc": "daniel",
+  "location": "open_space",
+  "vocab": [
+    "rollback",
+    "hotfix",
+    "on-call",
+    "blameless"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "2:07 a.m. Your phone buzzes. It's Daniel, on a bridge call. Behind him you hear keyboards and a very sad coffee machine. \"Sorry to wake you. You're on-call. Checkout has been failing since the 1:40 release. I checked DNS. It's not DNS. I'm slightly disappointed.\"",
+      "npcLine_vi": "2:07 sáng. Điện thoại bạn rung. Là Daniel, đang họp trên bridge call. Phía sau anh ấy là tiếng bàn phím và một cái máy pha cà phê rất buồn. \"Xin lỗi đánh thức em. Em đang trực (on-call). Thanh toán lỗi từ bản release 1:40. Anh kiểm tra DNS rồi. Không phải DNS. Anh hơi thất vọng.\"",
+      "guide_vi": "Khi bị gọi dậy lúc 2 giờ sáng: đừng hoảng. Hỏi ba điều trước: ảnh hưởng (impact) là gì, bắt đầu từ lúc nào, và thay đổi gần nhất là gì.",
+      "choices": [
+        {
+          "text": "What happening? Why did you deploy at night? I will check now.",
+          "text_vi": "Chuyện gì đang xảy ra? Sao anh deploy ban đêm? Em sẽ kiểm tra ngay.",
+          "score": 11,
+          "explain_vi": "\"What happening\" thiếu trợ động từ: \"What's happening?\". Và trách người khác lúc đang có sự cố chỉ làm mất thời gian.",
+          "better": "I'm up. What's the impact, and since when? I'll check the last deploy.",
+          "better_vi": "Em dậy rồi. Ảnh hưởng thế nào, và từ lúc nào? Em sẽ xem bản deploy gần nhất.",
+          "next": "triage"
+        },
+        {
+          "text": "I'm up. What's the impact, and since when? I'll check the last deploy.",
+          "text_vi": "Em dậy rồi. Ảnh hưởng thế nào, và từ lúc nào? Em sẽ xem bản deploy gần nhất.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Câu hỏi đúng thứ tự: ảnh hưởng, thời điểm, thay đổi gần nhất. Ngắn, bình tĩnh.",
+          "next": "triage"
+        },
+        {
+          "text": "It's not my service. I'll check it in the morning at 8.",
+          "text_vi": "Đó không phải dịch vụ của em. 8 giờ sáng em sẽ xem.",
+          "score": 3,
+          "explain_vi": "Thanh toán lỗi nghĩa là mất doanh thu từng phút. Người đang trực không thể để đến sáng.",
+          "react": "Eight a.m. The checkout will be fixed by then. Or abandoned. Hard to say.",
+          "react_vi": "8 giờ sáng. Lúc đó thanh toán sẽ sửa xong. Hoặc bị bỏ rơi. Khó nói.",
+          "better": "I'm up. What's the impact, and since when? I'll check the last deploy.",
+          "better_vi": "Em dậy rồi. Ảnh hưởng thế nào, và từ lúc nào? Em sẽ xem bản deploy gần nhất.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "triage",
+      "npcLine": "\"Error rate is 60% since 1:40, and payments are failing for everyone. We have two options. One: roll back the release, about ten minutes. Two: ship a hotfix, which I think I can write in thirty. The rollback includes a database migration. What do you recommend?\"",
+      "npcLine_vi": "\"Tỷ lệ lỗi 60% từ 1:40, thanh toán lỗi với tất cả mọi người. Có hai hướng. Một: rollback bản release, khoảng mười phút. Hai: đẩy một bản vá nóng (hotfix), anh nghĩ viết trong ba mươi phút. Bản release có kèm migration cơ sở dữ liệu. Em đề nghị gì?\"",
+      "guide_vi": "Khi dịch vụ đang sập: khôi phục trước (rollback), điều tra nguyên nhân sau. Hotfix lúc 2 giờ sáng dễ gây thêm lỗi. Hỏi xem migration có đảo ngược được không.",
+      "choices": [
+        {
+          "text": "Roll back first, find the root cause in daylight. Is the migration reversible?",
+          "text_vi": "Rollback trước, tìm nguyên nhân gốc vào ban ngày. Migration có đảo ngược được không?",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Khôi phục dịch vụ là ưu tiên số một. Câu hỏi về migration cho thấy bạn thấy rủi ro.",
+          "next": "comms"
+        },
+        {
+          "text": "Let's do the hotfix. I think I know the bug, and thirty minutes is fine. I'll start now.",
+          "text_vi": "Mình làm hotfix. Em nghĩ em biết lỗi, và ba mươi phút cũng ổn. Em bắt đầu ngay.",
+          "score": 10,
+          "explain_vi": "Hotfix lúc 2 giờ sáng là đánh cược: ít ngủ, ít review, dễ lỗi mới. Dịch vụ vẫn hỏng thêm 30 phút.",
+          "better": "Roll back first, find the root cause in daylight.",
+          "better_vi": "Rollback trước, tìm nguyên nhân gốc ban ngày.",
+          "next": "comms"
+        },
+        {
+          "text": "Restart all servers and hope. Restarting fixes most things.",
+          "text_vi": "Khởi động lại tất cả server rồi hy vọng. Khởi động lại sửa được phần lớn mọi thứ.",
+          "score": 3,
+          "explain_vi": "Khởi động lại không sửa lỗi nằm trong code mới. Bạn mất thêm thời gian và không hiểu gì thêm.",
+          "react": "\"Hope\" is not a deployment strategy. Please sit down.",
+          "react_vi": "\"Hy vọng\" không phải chiến lược deploy. Em ngồi xuống đi.",
+          "better": "Roll back first, restore service, then find the root cause in daylight.",
+          "better_vi": "Rollback trước, khôi phục dịch vụ, rồi tìm nguyên nhân gốc vào ban ngày.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "comms",
+      "npcLine": "\"Rolling back now. Meanwhile, Support is asking what to tell customers. Bank is awake and asking too. Nobody knows who should talk to whom.\"",
+      "npcLine_vi": "\"Đang rollback. Trong lúc đó, bên Support hỏi nên nói gì với khách. Anh Bank cũng thức và đang hỏi. Không ai biết ai nên nói với ai.\"",
+      "guide_vi": "Trong sự cố, một người cập nhật thông tin cho mọi người (single voice): đã biết gì, ảnh hưởng gì, và khi nào có cập nhật tiếp. Không nói những gì chưa chắc.",
+      "choices": [
+        {
+          "text": "I'll send everyone all the informations we have, so nobody is surprised or confused at 3 a.m.",
+          "text_vi": "Em sẽ gửi mọi thông tin mình có cho tất cả mọi người để không ai bất ngờ hay bối rối lúc 3 giờ sáng.",
+          "score": 10,
+          "explain_vi": "\"Information\" không đếm được nên không có \"s\". Và gửi mọi thứ lung tung thì thành nhiễu; cần một bản cập nhật ngắn.",
+          "better": "I'll send one short status update: what we know, the impact, and the next update time.",
+          "better_vi": "Em sẽ gửi một bản cập nhật ngắn: đã biết gì, ảnh hưởng gì, và khi nào cập nhật tiếp.",
+          "next": "after"
+        },
+        {
+          "text": "Say nothing until it's fixed. No need to scare people at this hour, they should sleep.",
+          "text_vi": "Đừng nói gì cho đến khi sửa xong. Không cần làm mọi người sợ vào giờ này, để họ ngủ.",
+          "score": 3,
+          "explain_vi": "Im lặng làm khách và sếp thấy bị giấu, rồi tự đoán và đồn đại. Giao tiếp sớm là một phần của xử lý.",
+          "react": "Silence at 2 a.m. is how rumors write themselves.",
+          "react_vi": "Im lặng lúc 2 giờ sáng là cách tin đồn tự viết ra.",
+          "better": "I'll post a short status update in the incident channel: impact, what we know, next update in 30 minutes.",
+          "better_vi": "Em sẽ đăng bản cập nhật ngắn trong kênh sự cố: ảnh hưởng, đã biết gì, 30 phút nữa cập nhật tiếp.",
+          "retry": true
+        },
+        {
+          "text": "I'll post one short update: impact, what we know, and when the next one comes.",
+          "text_vi": "Em sẽ đăng một cập nhật ngắn: ảnh hưởng, đã biết gì, và khi nào có cập nhật tiếp.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Một nguồn thông tin, ngắn, có giờ hẹn cập nhật. Support và Bank đều biết phải chờ gì.",
+          "next": "after"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "npcLine": "2:51 a.m. \"Rollback done. Error rate is back to zero. Orders are coming in. Everybody wants to go to sleep. Can we close the incident?\"",
+      "npcLine_vi": "2:51 sáng. \"Rollback xong. Tỷ lệ lỗi về không. Đơn hàng đang vào. Ai cũng muốn đi ngủ. Mình đóng sự cố được chưa?\"",
+      "guide_vi": "Đừng đóng sự cố ngay khi lỗi biến mất: theo dõi (monitoring) thêm một lúc để chắc chắn, rồi mới đóng và lập hậu kiểm.",
+      "choices": [
+        {
+          "text": "Close it, then deploy the fix right now before we forget.",
+          "text_vi": "Đóng lại, rồi deploy bản sửa ngay để khỏi quên.",
+          "score": 3,
+          "explain_vi": "Deploy vội vào lúc 3 giờ sáng sau một sự cố là cách tạo ra sự cố thứ hai.",
+          "react": "Please don't touch the Deploy button. I will personally hide it.",
+          "react_vi": "Em đừng đụng vào nút Deploy. Anh sẽ tự tay giấu nó.",
+          "better": "Not yet. Let's watch it for thirty minutes, confirm payments, then close it.",
+          "better_vi": "Chưa. Mình theo dõi ba mươi phút, xác nhận thanh toán, rồi đóng.",
+          "retry": true
+        },
+        {
+          "text": "Yes, close it. We all need sleep and the problem is solved, so let's go home.",
+          "text_vi": "Được, đóng đi. Ai cũng cần ngủ và vấn đề đã được giải quyết, về nhà thôi.",
+          "score": 8,
+          "explain_vi": "Quá sớm. Nếu lỗi quay lại lúc 3:30, mọi người sẽ phải thức dậy lần nữa.",
+          "better": "Not yet. Let's monitor for thirty minutes, then close it.",
+          "better_vi": "Chưa. Mình theo dõi ba mươi phút rồi đóng.",
+          "next": "next"
+        },
+        {
+          "text": "Not yet. Let's monitor for thirty minutes, confirm payments, then close.",
+          "text_vi": "Chưa. Mình theo dõi ba mươi phút, xác nhận thanh toán, rồi đóng.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Kiểm chứng trước khi tuyên bố xong. Nghĩ xa tới bước postmortem.",
+          "next": "next"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "npcLine": "\"Thirty minutes of silence. Beautiful. Okay, last thing before I pass out: who writes the postmortem, and what do we do about the hotfix?\"",
+      "npcLine_vi": "\"Ba mươi phút yên ắng. Đẹp. Thôi, việc cuối trước khi anh ngất: ai viết hậu kiểm (postmortem), và hotfix thì sao?\"",
+      "guide_vi": "Hậu kiểm không đổ lỗi (blameless): tập trung vào quy trình và hệ thống, không hỏi \"ai gây ra\". Bản sửa thật sự đi qua quy trình review bình thường.",
+      "choices": [
+        {
+          "text": "I will write it next week, when I will have more time and everyone is less tired.",
+          "text_vi": "Em sẽ viết vào tuần sau, khi em sẽ có nhiều thời gian hơn và mọi người bớt mệt hơn.",
+          "score": 12,
+          "explain_vi": "Sau \"when\" dùng hiện tại: \"when I have more time\". Và nên bắt đầu dòng thời gian ngay khi còn nhớ.",
+          "better": "I'll start the timeline now while it's fresh, and we'll review it tomorrow.",
+          "better_vi": "Em sẽ bắt đầu dòng thời gian ngay khi còn nhớ, và mai mình xem lại.",
+          "next": "end"
+        },
+        {
+          "text": "I'll draft the timeline now. Blameless postmortem tomorrow, fix through normal review.",
+          "text_vi": "Em sẽ viết nháp dòng thời gian ngay. Mai họp hậu kiểm không đổ lỗi, bản sửa đi qua review bình thường.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Ghi lại khi còn mới, không đổ lỗi, và giữ quy trình. Ngủ ngon.",
+          "next": "end"
+        },
+        {
+          "text": "Let's find out who approved this release and talk to them first thing tomorrow.",
+          "text_vi": "Mình tìm xem ai đã duyệt bản release này rồi nói chuyện với họ ngay sáng mai.",
+          "score": 3,
+          "explain_vi": "Tìm người để đổ lỗi làm mọi người giấu thông tin lần sau. Hậu kiểm tốt tìm lỗ hổng trong quy trình.",
+          "react": "If we blame a person, the next bug will be hidden. Let's blame the process.",
+          "react_vi": "Nếu mình đổ lỗi một người, lỗi sau sẽ bị giấu. Hãy đổ lỗi cho quy trình.",
+          "better": "We'll do a blameless postmortem tomorrow and review the fix normally.",
+          "better_vi": "Mai mình họp hậu kiểm không đổ lỗi và review bản sửa như bình thường.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good call. Roll back, communicate, monitor, no blame. I'm going to sleep for what's left of the night. If my phone rings again, I'll assume it's DNS. Goodnight.",
+      "npcLine_vi": "Quyết định tốt. Rollback, thông báo, theo dõi, không đổ lỗi. Anh đi ngủ nốt phần còn lại của đêm. Nếu điện thoại anh lại reo, anh sẽ cho là do DNS. Chúc em ngủ ngon.",
+      "end": true
+    }
+  ]
+}

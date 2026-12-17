@@ -1,0 +1,219 @@
+{
+  "id": "s8-d37-rfp-discovery",
+  "stage": 8,
+  "day": 37,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Presales: an RFP and a discovery call",
+  "title_vi": "Presales: RFP và cuộc gọi tìm hiểu nhu cầu",
+  "npc": "bank",
+  "location": "ceo_office",
+  "vocab": [
+    "discovery-call",
+    "proposal",
+    "assumption",
+    "negotiate"
+  ],
+  "xp": 45,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Bank slides a folder across the desk. It is very thick. \"Sales got an RFP from Vanterra Logistics. Forty pages. Their discovery call is in one hour, and they want a response in two days. Sales wants you on the call.\" He glances at the cookie jar. \"Prepare, please.\"",
+      "npcLine_vi": "Bank đẩy một tập hồ sơ qua bàn. Nó rất dày. \"Bên Sales nhận được RFP từ Vanterra Logistics. Bốn mươi trang. Cuộc gọi tìm hiểu (discovery call) diễn ra sau một giờ, và họ muốn nhận phản hồi trong hai ngày. Sales muốn anh dự cuộc gọi.\" Anh liếc về hũ bánh quy. \"Hãy chuẩn bị đi.\"",
+      "guide_vi": "RFP (Request for Proposal) là tài liệu khách gửi để mời các công ty đề xuất giải pháp. Trước cuộc gọi tìm hiểu, đọc kỹ để tìm yêu cầu bắt buộc và điểm đáng ngờ, và lập danh sách câu hỏi.",
+      "choices": [
+        {
+          "text": "Let's reuse the proposal from the last client and change the logo. It saves time.",
+          "text_vi": "Mình dùng lại đề xuất của khách trước và đổi logo. Tiết kiệm thời gian.",
+          "score": 10,
+          "explain_vi": "Tái sử dụng khung là tốt, nhưng chỉ đổi logo thì không trả lời đúng vấn đề của khách. Cần đọc RFP trước.",
+          "better": "I'll read the RFP for must-haves and red flags, and list questions for the call.",
+          "better_vi": "Tôi sẽ đọc RFP để tìm yêu cầu bắt buộc và điểm đáng ngờ, rồi lập danh sách câu hỏi cho cuộc gọi.",
+          "next": "call"
+        },
+        {
+          "text": "I'll read the RFP for must-haves and red flags, then list our questions for the call.",
+          "text_vi": "Tôi sẽ đọc RFP để tìm yêu cầu bắt buộc và điểm đáng ngờ, rồi lập danh sách câu hỏi cho cuộc gọi.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Chuẩn bị có hệ thống: biết khách cần gì, biết điều mình chưa hiểu.",
+          "next": "call"
+        },
+        {
+          "text": "We'll say yes to every requirement. We can figure out the details later.",
+          "text_vi": "Mình sẽ nói có với mọi yêu cầu. Chi tiết tính sau.",
+          "score": 3,
+          "explain_vi": "Hứa mọi thứ khi chưa hiểu là cách chắc chắn nhất để thắng thầu rồi lỗ vốn khi thực hiện.",
+          "react": "I said 'prepare', not 'improvise'. The cookie jar is watching you.",
+          "react_vi": "Anh bảo 'chuẩn bị', không phải 'ứng biến'. Hũ bánh quy đang nhìn em.",
+          "better": "I'll read the RFP for must-haves and red flags, then list questions for the call.",
+          "better_vi": "Tôi sẽ đọc RFP để tìm yêu cầu bắt buộc và điểm đáng ngờ, rồi lập danh sách câu hỏi cho cuộc gọi.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "npcLine": "On the call, Vanterra's director says: \"We need a tracking platform in three months. The budget is fixed. Can you do it?\" Sales looks at you, hopeful. Bank, who joined silently, folds his arms.",
+      "npcLine_vi": "Trong cuộc gọi, giám đốc Vanterra nói: \"Chúng tôi cần một nền tảng theo dõi vận chuyển trong ba tháng. Ngân sách cố định. Các bạn làm được chứ?\" Bên Sales nhìn bạn đầy hy vọng. Bank, người tham gia lặng lẽ, khoanh tay.",
+      "guide_vi": "Trong cuộc gọi tìm hiểu, đừng trả lời \"được\" hay \"không\" ngay. Hỏi về vấn đề kinh doanh cần giải và cách đo thành công. Hiểu \"vì sao\" trước khi bàn \"bao lâu, bao nhiêu\".",
+      "choices": [
+        {
+          "text": "Can you explain me the reason for the three months timeline? Is there a hard date?",
+          "text_vi": "Anh giải thích cho tôi lý do cho mốc ba tháng được không? Có ngày cứng nào không?",
+          "score": 10,
+          "explain_vi": "Sai: \"explain me\" thiếu \"to\" hoặc đổi thành \"explain the reason ... to me\". Cũng nên hỏi vấn đề kinh doanh trước.",
+          "better": "Before we propose anything, what business problem should this solve, and how will you measure success?",
+          "better_vi": "Trước khi đề xuất gì, nền tảng này cần giải quyết vấn đề kinh doanh nào, và các bạn đo thành công thế nào?",
+          "next": "price"
+        },
+        {
+          "text": "Three months is no problem. We can start immediately, and our team is ready.",
+          "text_vi": "Ba tháng không thành vấn đề. Chúng tôi có thể bắt đầu ngay, và đội của chúng tôi đã sẵn sàng.",
+          "score": 3,
+          "explain_vi": "Cam kết thời gian khi chưa biết phạm vi là rủi ro lớn, nhất là với ngân sách cố định.",
+          "react": "Great. I'll tell the delivery team they have three months. They will not be happy. I will not be happy.",
+          "react_vi": "Tuyệt. Anh sẽ báo đội triển khai là có ba tháng. Họ sẽ không vui. Anh cũng không vui.",
+          "better": "Before we propose anything, what business problem should this solve?",
+          "better_vi": "Trước khi đề xuất gì, nền tảng này cần giải quyết vấn đề kinh doanh nào?",
+          "retry": true
+        },
+        {
+          "text": "What business problem should this solve, and how will you measure success?",
+          "text_vi": "Nền tảng này cần giải quyết vấn đề kinh doanh nào, và các bạn đo thành công thế nào?",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Câu hỏi khám phá đúng bản chất: vấn đề và thước đo. Khách thấy bạn là đối tác, không phải nhà thầu chỉ báo giá.",
+          "next": "price"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "npcLine": "After the call, Sales whispers: \"The client likes you. We need to win this. Let's offer a fixed price for everything. Fixed price wins deals.\"",
+      "npcLine_vi": "Sau cuộc gọi, bên Sales thì thầm: \"Khách thích anh. Mình cần thắng thầu này. Hãy chào giá cố định cho toàn bộ. Giá cố định giúp thắng thầu.\"",
+      "guide_vi": "Giá cố định chỉ an toàn khi phạm vi đã rõ. Với phần chưa rõ, đề xuất giai đoạn khám phá có tính phí hoặc mô hình time-and-materials để chia sẻ rủi ro.",
+      "choices": [
+        {
+          "text": "Let's quote the lowest price, then add change requests later to recover the margin, quietly.",
+          "text_vi": "Mình chào giá thấp nhất, rồi thêm yêu cầu thay đổi sau để bù lợi nhuận, lặng lẽ thôi.",
+          "score": 3,
+          "explain_vi": "Chào giá thấp rồi \"bù bằng CR\" phá hủy lòng tin của khách, và thường dẫn đến tranh cãi như UAT.",
+          "react": "That is how you win a project and lose a client. Please don't do it.",
+          "react_vi": "Đó là cách thắng một dự án và mất một khách hàng. Đừng làm vậy.",
+          "better": "Fixed price for the clearly defined phase, and time-and-materials for the rest.",
+          "better_vi": "Giá cố định cho giai đoạn đã xác định rõ, và time-and-materials cho phần còn lại.",
+          "retry": true
+        },
+        {
+          "text": "Fixed price only for a clearly defined phase. For the rest, a paid discovery first.",
+          "text_vi": "Giá cố định chỉ cho giai đoạn đã xác định rõ. Phần còn lại, khám phá có tính phí trước.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Giữ cho cả hai bên an toàn: khách có giá chắc chắn nơi rõ ràng, công ty không gánh rủi ro vô hạn.",
+          "next": "ask"
+        },
+        {
+          "text": "Fixed price is risky, but if Sales says so, we can try it.",
+          "text_vi": "Giá cố định thì rủi ro, nhưng nếu Sales muốn thì mình thử.",
+          "score": 8,
+          "explain_vi": "Nhận rủi ro mà không đề xuất cách giảm rủi ro thì bạn đang bỏ trách nhiệm. Hãy đề xuất phương án thay thế.",
+          "better": "Fixed price only for a clearly defined phase, and the rest on time-and-materials.",
+          "better_vi": "Giá cố định chỉ cho giai đoạn rõ ràng, phần còn lại theo time-and-materials.",
+          "next": "ask"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "npcLine": "Second call. The director asks: \"One more thing. Do you have experience in logistics? We've been burned before by vendors who did not.\"",
+      "npcLine_vi": "Cuộc gọi thứ hai. Giám đốc hỏi: \"Một điều nữa. Các bạn có kinh nghiệm trong logistics không? Chúng tôi từng bị thiệt vì các nhà cung cấp không có.\"",
+      "guide_vi": "Trung thực khi thiếu kinh nghiệm trực tiếp: nêu điều bạn có (dự án gần giống), và đề xuất cách bù (chuyên gia ngành, nghiên cứu điển hình).",
+      "choices": [
+        {
+          "text": "Yes, we've built logistics systems for many years, for several large clients in Europe.",
+          "text_vi": "Có, chúng tôi đã xây hệ thống logistics trong nhiều năm, cho vài khách hàng lớn ở châu Âu.",
+          "score": 3,
+          "explain_vi": "Nói dối trong thầu có thể bị phát hiện khi họ kiểm tra tham chiếu. Mất hợp đồng và mất uy tín.",
+          "react": "Logistics experience: three emails, one spreadsheet, and my cousin's trucks. Maybe not that.",
+          "react_vi": "Kinh nghiệm logistics: ba email, một bảng tính và mấy chiếc xe tải của em họ anh. Có lẽ đừng nói thế.",
+          "better": "We've delivered two supply-chain projects. Logistics is new for us, so we'd bring a domain expert.",
+          "better_vi": "Chúng tôi từng làm hai dự án chuỗi cung ứng. Logistics còn mới với chúng tôi, nên chúng tôi sẽ có chuyên gia ngành.",
+          "retry": true
+        },
+        {
+          "text": "Yes, we have lot of experience in logistics. Many projects, many happy clients, all good.",
+          "text_vi": "Có, chúng tôi có rất nhiều kinh nghiệm trong logistics. Nhiều dự án, nhiều khách hàng hài lòng, đều tốt.",
+          "score": 8,
+          "explain_vi": "Sai: \"a lot of experience\" (thiếu \"a\"); và quan trọng hơn, nói quá. Hãy nêu số dự án thật.",
+          "better": "We've delivered two supply-chain projects. Logistics is new for us, so we'd bring a domain expert.",
+          "better_vi": "Chúng tôi từng làm hai dự án chuỗi cung ứng. Logistics còn mới với chúng tôi, nên chúng tôi sẽ có chuyên gia ngành.",
+          "next": "close"
+        },
+        {
+          "text": "We've delivered two supply-chain projects. Logistics is new for us, so we'd bring in a domain expert.",
+          "text_vi": "Chúng tôi từng làm hai dự án chuỗi cung ứng. Logistics còn mới với chúng tôi, nên chúng tôi sẽ mời một chuyên gia ngành.",
+          "score": 25,
+          "rep": {
+            "client": 1,
+            "boss": 1
+          },
+          "explain_vi": "Trung thực, có bằng chứng liên quan, và có giải pháp bù đắp. Khách tin hơn lời \"có hết\".",
+          "next": "close"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "npcLine": "\"Thank you. Before we hang up, what are next steps? We need to know who sends what, and when.\"",
+      "npcLine_vi": "\"Cảm ơn. Trước khi kết thúc, các bước tiếp theo là gì? Chúng tôi cần biết ai gửi gì, và khi nào.\"",
+      "guide_vi": "Cuối cuộc gọi: chốt các bước tiếp theo bằng văn bản. Gửi bản tóm tắt những gì đã nghe, các giả định (assumptions) và mốc thời gian trong 24 giờ.",
+      "choices": [
+        {
+          "text": "Within 24 hours I'll send a summary and our assumptions. A draft by Friday.",
+          "text_vi": "Trong 24 giờ tôi sẽ gửi bản tóm tắt và các giả định. Bản nháp sẽ có vào thứ Sáu.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Cụ thể, có hạn chót, và bản tóm tắt giúp tránh hiểu lầm sớm.",
+          "next": "end"
+        },
+        {
+          "text": "No summary needed. The RFP already covers everything.",
+          "text_vi": "Không cần tóm tắt. RFP đã bao gồm tất cả rồi.",
+          "score": 3,
+          "explain_vi": "Cuộc gọi vừa nảy sinh nhiều điều RFP không có. Không ghi lại sẽ dẫn đến hiểu khác nhau.",
+          "react": "Everything? I've read the RFP. It covers the weather in Rotterdam. Not the budget.",
+          "react_vi": "Tất cả á? Anh đã đọc RFP. Nó có cả thời tiết ở Rotterdam. Không có ngân sách.",
+          "better": "Within 24 hours I'll send a summary of what we heard and our assumptions.",
+          "better_vi": "Trong vòng 24 giờ tôi sẽ gửi bản tóm tắt những gì chúng tôi đã nghe và các giả định.",
+          "retry": true
+        },
+        {
+          "text": "We'll send everything soon. Maybe next week, if the team has time and the budget.",
+          "text_vi": "Chúng tôi sẽ gửi mọi thứ sớm thôi. Có thể tuần sau, nếu nhóm có thời gian và ngân sách.",
+          "score": 8,
+          "explain_vi": "\"Soon\" và \"maybe\" không phải cam kết. Hạn phản hồi của khách là hai ngày, nên tuần sau là quá muộn.",
+          "better": "Within 24 hours I'll send a summary. A draft response comes by Friday.",
+          "better_vi": "Trong 24 giờ tôi sẽ gửi bản tóm tắt. Bản nháp phản hồi sẽ có vào thứ Sáu.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good. Discovery before pricing, honesty about experience, and a clear follow-up. Sales is smiling, which scares me a little. Here, take a cookie. Don't tell Copter it's your third.",
+      "npcLine_vi": "Tốt. Khám phá trước khi báo giá, trung thực về kinh nghiệm, và theo dõi rõ ràng. Bên Sales đang cười, làm anh hơi sợ. Đây, lấy một cái bánh quy. Đừng nói với Copter đó là cái thứ ba của em.",
+      "end": true
+    }
+  ]
+}

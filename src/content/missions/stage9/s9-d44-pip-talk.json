@@ -1,0 +1,220 @@
+{
+  "id": "s9-d44-pip-talk",
+  "stage": 9,
+  "day": 44,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "A performance improvement plan with Jimin",
+  "title_vi": "Kế hoạch cải thiện hiệu suất với Jimin",
+  "npc": "jimin",
+  "location": "open_space",
+  "vocab": [
+    "performance-improvement-plan",
+    "workload",
+    "check-in",
+    "constructive"
+  ],
+  "xp": 50,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "The small meeting room. Jimin walks in and sees two chairs taken: yours, and Jin's, with a folder. His mug says \"1 pixel off = 0 sleep\". He sits very slowly. \"Okay. HR is here. That's... not a coffee chat. Am I being fired?\"",
+      "npcLine_vi": "Phòng họp nhỏ. Jimin bước vào và thấy hai chiếc ghế đã có người: ghế của bạn, và ghế của Jin, cùng một tập hồ sơ. Chiếc cốc của cậu ấy in dòng \"lệch 1 pixel = 0 giấc ngủ\". Cậu ngồi xuống rất chậm. \"Được rồi. Có cả HR. Đây không phải buổi cà phê. Mình sắp bị đuổi à?\"",
+      "guide_vi": "Cuộc nói chuyện về hiệu suất (performance conversation): mở đầu bằng cách trả lời ngay nỗi lo lớn nhất, giải thích vì sao có HR, và nói rõ mục tiêu là giúp, không phải kết tội.",
+      "choices": [
+        {
+          "text": "Let's not use that word. It's just a conversation about some concerns I've noticed lately.",
+          "text_vi": "Đừng dùng từ đó. Chỉ là cuộc nói chuyện về vài mối lo mình để ý thấy dạo gần đây.",
+          "score": 10,
+          "explain_vi": "Né tránh khiến người nghe càng lo hơn. Trả lời thẳng \"có hay không\" mới làm họ bình tĩnh lại.",
+          "better": "No. This is a performance conversation, not a termination. Jin is here to make it fair.",
+          "better_vi": "Không. Đây là cuộc nói chuyện về hiệu suất, không phải chấm dứt hợp đồng. Jin có mặt để đảm bảo công bằng.",
+          "next": "facts"
+        },
+        {
+          "text": "Your name came up in the leadership meeting. Not in a good way.",
+          "text_vi": "Tên bạn được nhắc trong cuộc họp lãnh đạo. Không phải theo hướng tốt.",
+          "score": 3,
+          "explain_vi": "Câu nói mơ hồ, dựa vào hội nghị mà họ không có mặt, làm họ phòng thủ và lo lắng hơn, mà không có thông tin hữu ích.",
+          "react": "So I'm the topic of the meeting I wasn't invited to. Great. Love that.",
+          "react_vi": "Vậy mình là chủ đề của cuộc họp mình không được mời. Tuyệt. Thích ghê.",
+          "better": "No. This is a performance conversation, not a termination. Jin is here to make it fair.",
+          "better_vi": "Không. Đây là cuộc nói chuyện về hiệu suất, không phải chấm dứt hợp đồng. Jin có mặt để đảm bảo công bằng.",
+          "retry": true
+        },
+        {
+          "text": "No. This is a performance conversation, not a termination. Jin is here to keep it fair.",
+          "text_vi": "Không. Đây là cuộc nói chuyện về hiệu suất, không phải chấm dứt hợp đồng. Jin có mặt để đảm bảo công bằng.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Trả lời thẳng nỗi sợ, nêu mục tiêu hỗ trợ, và giải thích vai trò HR.",
+          "next": "facts"
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "npcLine": "Jimin breathes out. \"Okay. Then tell me what the problem is. Please be specific. I do better with specifics. And pixels.\"",
+      "npcLine_vi": "Jimin thở ra. \"Được. Vậy nói mình nghe vấn đề là gì. Làm ơn nói cụ thể. Mình xử lý tốt hơn khi có chi tiết. Và pixel.\"",
+      "guide_vi": "Nêu sự việc cụ thể, có thời điểm và con số: SBI (Situation, Behavior, Impact). Tránh \"luôn luôn\", \"lúc nào cũng\" và lời đồn.",
+      "choices": [
+        {
+          "text": "Three of your last five deliverables slipped by a week or more. Checkout shipped two weeks late.",
+          "text_vi": "Ba trong năm sản phẩm gần nhất của bạn trễ từ một tuần trở lên. Trang thanh toán giao trễ hai tuần.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Sự việc cụ thể, có ngày tháng và con số, không phán xét con người. Người nghe có thể kiểm chứng.",
+          "next": "listen"
+        },
+        {
+          "text": "You're always late, and the quality is not good enough lately. People are starting to notice it.",
+          "text_vi": "Bạn lúc nào cũng trễ, và dạo này chất lượng không đủ tốt. Mọi người bắt đầu để ý rồi.",
+          "score": 9,
+          "explain_vi": "\"Luôn luôn\" và \"không đủ tốt\" là nhận xét chung chung, dễ bị bác bỏ. Cần ví dụ cụ thể có ngày tháng.",
+          "better": "Three of your five deliverables slipped by a week or more. The checkout redesign was due March 4 and shipped March 18.",
+          "better_vi": "Ba trong năm sản phẩm bàn giao của bạn trễ từ một tuần trở lên. Thiết kế trang thanh toán hạn 4 tháng Ba, giao ngày 18 tháng Ba.",
+          "next": "listen"
+        },
+        {
+          "text": "People say you don't really care about your work anymore. I've heard it from several people.",
+          "text_vi": "Mọi người nói bạn không còn thật sự quan tâm công việc nữa. Mình nghe từ nhiều người rồi.",
+          "score": 3,
+          "explain_vi": "\"Mọi người nói\" là tin đồn, và suy đoán về thái độ là không công bằng. Phải dựa trên sự việc.",
+          "react": "\"People\". Which people? I want names. And a pixel count.",
+          "react_vi": "\"Mọi người\". Ai cơ? Mình muốn tên. Và số pixel.",
+          "better": "Three of your five deliverables slipped by a week or more. The checkout redesign was due March 4 and shipped March 18.",
+          "better_vi": "Ba trong năm sản phẩm bàn giao của bạn trễ từ một tuần trở lên. Thiết kế trang thanh toán hạn 4 tháng Ba, giao ngày 18 tháng Ba.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "npcLine": "Jimin is quiet. Then: \"My scope doubled after Linh left. I do pixel fixes for three teams now, and nobody told me what to drop. I thought... if I say it's too much, I'll look weak.\"",
+      "npcLine_vi": "Jimin im lặng. Rồi: \"Phạm vi việc của mình tăng gấp đôi sau khi Linh nghỉ. Giờ mình sửa pixel cho ba nhóm, và không ai bảo mình bỏ việc nào. Mình nghĩ... nếu nói là quá tải, mình sẽ trông yếu.\"",
+      "guide_vi": "Lắng nghe bối cảnh: khối lượng việc (workload) và hiệu suất (performance) là hai chuyện khác nhau. Nếu nguyên nhân do tổ chức, hãy nhận phần trách nhiệm của mình.",
+      "choices": [
+        {
+          "text": "Excuses won't change the numbers. Let's focus on results, because the deadlines are real.",
+          "text_vi": "Lý do không thay đổi được con số. Mình tập trung vào kết quả, vì hạn chót là thật.",
+          "score": 3,
+          "explain_vi": "Gọi bối cảnh là \"lý do\" làm bạn mất cơ hội biết nguyên nhân gốc, và người đối diện sẽ không nói thật nữa.",
+          "react": "Excuses. Noted. I'll file my entire year under that heading.",
+          "react_vi": "Lý do. Đã ghi nhận. Mình sẽ xếp cả năm của mình vào mục đó.",
+          "better": "Thank you for telling me. Let's separate workload from performance, and look at what I should have fixed.",
+          "better_vi": "Cảm ơn bạn đã nói. Mình tách khối lượng việc ra khỏi hiệu suất, và xem mình lẽ ra phải sửa gì.",
+          "retry": true
+        },
+        {
+          "text": "Thank you for telling me. Let's separate workload from performance.",
+          "text_vi": "Cảm ơn bạn đã nói. Mình tách khối lượng việc ra khỏi hiệu suất.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Công nhận bối cảnh, nhận một phần trách nhiệm là người quản lý. Cuộc nói chuyện trở nên công bằng.",
+          "next": "plan"
+        },
+        {
+          "text": "Everyone is busy. We all have the same workload, so that isn't unusual. Let's move on.",
+          "text_vi": "Ai cũng bận. Ai cũng có khối lượng việc như nhau, nên chuyện đó không bất thường. Mình đi tiếp.",
+          "score": 8,
+          "explain_vi": "Không đúng sự thật (ba nhóm so với một) và làm nhỏ đi vấn đề thật. Hãy kiểm tra số liệu thay vì phủ nhận.",
+          "better": "Thank you for telling me. Let's look at how your workload actually changed.",
+          "better_vi": "Cảm ơn bạn đã nói. Mình xem khối lượng việc của bạn thật sự thay đổi thế nào.",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "npcLine": "\"So what happens now? Is there a plan, or is it just 'try harder'? Because I tried harder. That's why the pixels are so sharp.\"",
+      "npcLine_vi": "\"Vậy giờ sao? Có kế hoạch gì, hay chỉ là 'cố hơn nữa'? Vì mình đã cố hơn rồi. Nên các pixel mới sắc nét thế.\"",
+      "guide_vi": "Kế hoạch cải thiện hiệu suất (performance improvement plan, PIP) tốt có mục tiêu đo được, thời hạn (30-60-90 ngày), kiểm tra định kỳ, và hỗ trợ cụ thể từ quản lý.",
+      "choices": [
+        {
+          "text": "If you improve, no problem. If not, we will see what will happen.",
+          "text_vi": "Nếu bạn cải thiện thì không sao. Nếu không, mình sẽ xem chuyện gì sẽ xảy ra.",
+          "score": 9,
+          "explain_vi": "Mơ hồ như một lời đe dọa, và \"what will happen\" sai: \"what happens\". Người ta cần biết mục tiêu và hậu quả rõ ràng.",
+          "better": "Let's agree on a 60-day plan: two clear goals, weekly check-ins, and support from me.",
+          "better_vi": "Mình thống nhất một kế hoạch 60 ngày: hai mục tiêu rõ ràng, họp kiểm tra hằng tuần, và có sự hỗ trợ từ mình.",
+          "next": "docs"
+        },
+        {
+          "text": "A 60-day plan: two clear goals, weekly check-ins, and I'll take two teams off your queue.",
+          "text_vi": "Một kế hoạch 60 ngày: hai mục tiêu rõ ràng, họp kiểm tra hằng tuần, và mình gỡ hai nhóm khỏi hàng việc của bạn.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Mục tiêu đo được, nhịp kiểm tra, và hành động cụ thể từ quản lý để giảm tải.",
+          "next": "docs"
+        },
+        {
+          "text": "You must deliver 100% on time from now on, or the plan ends in dismissal, simple as that.",
+          "text_vi": "Từ giờ bạn phải giao đúng hạn 100%, nếu không kế hoạch sẽ kết thúc bằng sa thải, đơn giản vậy thôi.",
+          "score": 3,
+          "explain_vi": "Mục tiêu 100% là phi thực tế, và đe dọa mà không hỗ trợ khiến PIP chỉ còn là thủ tục chuẩn bị sa thải.",
+          "react": "100%. Even NASA says 98. I need a hug and a scope change.",
+          "react_vi": "100% á. NASA còn nói 98. Mình cần một cái ôm và một thay đổi phạm vi.",
+          "better": "A 60-day plan: two clear goals, weekly check-ins, and my support to reduce your load.",
+          "better_vi": "Một kế hoạch 60 ngày: hai mục tiêu rõ ràng, họp kiểm tra hằng tuần, và mình hỗ trợ giảm tải cho bạn.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "npcLine": "Jin opens the folder. \"We'll put this in writing. Jimin, we'd like you to read it and sign to confirm that you received it. How should we handle the timing?\"",
+      "npcLine_vi": "Jin mở tập hồ sơ. \"Mình sẽ ghi lại bằng văn bản. Jimin, bên mình muốn bạn đọc và ký để xác nhận đã nhận. Mình xử lý thời gian thế nào?\"",
+      "guide_vi": "Văn bản hóa là bảo vệ cả hai bên. Cho người kia thời gian đọc, quyền đặt câu hỏi, và nói rõ ký nhận không có nghĩa là đồng ý với mọi điều.",
+      "choices": [
+        {
+          "text": "Nothing in writing yet. Let's keep it informal, in case things change after your next delivery.",
+          "text_vi": "Chưa ghi gì cả. Cứ để không chính thức, phòng khi mọi thứ thay đổi sau lần giao sản phẩm tiếp theo của bạn.",
+          "score": 3,
+          "explain_vi": "Không có văn bản thì mục tiêu dễ bị hiểu khác nhau, và nếu sau này cần quyết định, không có căn cứ công bằng.",
+          "react": "Informal. My favorite word. It also means 'unprotected'.",
+          "react_vi": "Không chính thức. Từ yêu thích của mình. Nó cũng có nghĩa là 'không được bảo vệ'.",
+          "better": "Jin will send the written plan today. Please read it, and tell us if anything is unclear or unfair.",
+          "better_vi": "Jin sẽ gửi kế hoạch bằng văn bản hôm nay. Bạn đọc kỹ, và cho bọn mình biết nếu có gì chưa rõ hoặc chưa công bằng.",
+          "retry": true
+        },
+        {
+          "text": "Please sign here now. Then we can all go back to work, we have a lot to do today.",
+          "text_vi": "Bạn ký ở đây luôn nhé. Rồi cả bọn quay lại làm việc, hôm nay còn nhiều việc lắm.",
+          "score": 9,
+          "explain_vi": "Ép ký ngay không cho họ thời gian đọc, làm người ta nghĩ họ bị đẩy vào thế bí.",
+          "better": "Jin will send the plan today. Please read it first, then we'll sign together.",
+          "better_vi": "Jin sẽ gửi kế hoạch hôm nay. Bạn đọc kỹ trước, rồi mình cùng ký.",
+          "next": "end"
+        },
+        {
+          "text": "Jin will send the plan today. Read it, and tell us if anything is unfair.",
+          "text_vi": "Jin sẽ gửi kế hoạch hôm nay. Bạn đọc kỹ, và nói với bọn mình nếu có gì chưa công bằng.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Văn bản rõ ràng, thời gian để đọc, quyền phản hồi, và lời cam kết đứng về phía họ.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Jimin picks up his mug and looks at it. \"1 pixel off... I think the real pixel was the workload. Okay. Send it, I'll read it tonight.\" He stops at the door. \"Thank you for not starting with 'you're always late'. I was ready for that.\"",
+      "npcLine_vi": "Jimin cầm cốc lên và nhìn nó. \"Lệch 1 pixel... chắc pixel thật sự là khối lượng việc. Được rồi. Gửi đi, tối nay mình đọc.\" Cậu dừng lại ở cửa. \"Cảm ơn bạn đã không mở đầu bằng 'bạn luôn trễ'. Mình đã sẵn sàng nghe câu đó.\"",
+      "end": true
+    }
+  ]
+}

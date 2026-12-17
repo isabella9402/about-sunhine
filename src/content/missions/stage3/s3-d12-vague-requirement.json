@@ -1,0 +1,218 @@
+{
+  "id": "s3-d12-vague-requirement",
+  "stage": 3,
+  "day": 12,
+  "kind": "main",
+  "type": "conversation",
+  "title": "\"Smart search\": what does done look like?",
+  "title_vi": "\"Tìm kiếm thông minh\": thế nào là xong?",
+  "npc": "mara",
+  "location": "meeting_room",
+  "vocab": [
+    "clarify",
+    "acceptance-criteria",
+    "ballpark",
+    "scope-creep"
+  ],
+  "xp": 35,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "Mara pops into the meeting room with her laptop. \"Quick one! Users should be able to do a smart search on the dashboard. How long will it take? I have eleven more quick ones after this.\"",
+      "npcLine_vi": "Mara bước vào phòng họp với laptop. \"Hỏi nhanh! Người dùng cần tìm kiếm thông minh (smart search) trên dashboard. Làm mất bao lâu? Sau câu này em còn mười một câu hỏi nhanh nữa.\"",
+      "guide_vi": "Yêu cầu mơ hồ như \"smart search\": đừng ước lượng ngay. Hỏi lại để làm rõ (clarify): \"What does done look like?\" Ước lượng trên nền mơ hồ sẽ sai.",
+      "choices": [
+        {
+          "text": "Quick answer: about two weeks. I'll add a buffer in case it's bigger than we think.",
+          "text_vi": "Trả lời nhanh: khoảng hai tuần. Em cộng thêm thời gian dự phòng phòng khi nó lớn hơn mình nghĩ.",
+          "score": 3,
+          "explain_vi": "Con số bịa ra trên một yêu cầu chưa rõ sẽ thành lời hứa. Hỏi trước, ước lượng sau.",
+          "react": "Two weeks. Great. I'll tell the client two weeks. Please don't make me a liar.",
+          "react_vi": "Hai tuần. Tuyệt. Chị sẽ báo khách hai tuần. Đừng để chị thành kẻ nói dối nhé.",
+          "better": "Happy to help! Before I estimate, what does done look like for smart search?",
+          "better_vi": "Em sẵn lòng giúp! Trước khi ước lượng, với smart search thì thế nào là xong ạ?",
+          "retry": true
+        },
+        {
+          "text": "Can you explain me what is smart search?",
+          "text_vi": "Chị giải thích cho em smart search là gì được không?",
+          "score": 12,
+          "explain_vi": "Sai: \"explain me\" và \"what is\". Dùng \"explain what ... means\" (không có \"me\", trật tự câu kể).",
+          "better": "Can you explain what you mean by smart search? What does done look like?",
+          "better_vi": "Chị giải thích smart search nghĩa là gì được không? Thế nào là xong ạ?",
+          "next": "detail"
+        },
+        {
+          "text": "Happy to help! Before I estimate, what does done look like for the user?",
+          "text_vi": "Em sẵn lòng giúp! Trước khi ước lượng, với người dùng thì thế nào là xong ạ?",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Hỏi về kết quả cuối cùng, theo góc nhìn người dùng. Đó là cách làm rõ phạm vi nhanh nhất.",
+          "next": "detail"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "npcLine": "\"Smart means smart! Like Google. Users type, and magic happens.\" Mara waves her hands. \"You know. Magic.\"",
+      "npcLine_vi": "\"Smart là thông minh! Như Google ấy. Người dùng gõ, và phép màu xảy ra.\" Mara vẫy tay. \"Em biết mà. Phép màu.\"",
+      "guide_vi": "Khi nghe từ mơ hồ, đưa ra ví dụ cụ thể để khách chọn: tìm theo trường nào? Có chịu lỗi gõ không?",
+      "choices": [
+        {
+          "text": "Got it! Should it search names only, or notes and tags too? And should typos still work?",
+          "text_vi": "Em hiểu rồi! Chỉ tìm theo tên, hay cả ghi chú và thẻ? Và có cần tìm được khi gõ sai chính tả không?",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Câu hỏi đóng, có lựa chọn: khách trả lời nhanh, em ghi được ngay.",
+          "next": "criteria"
+        },
+        {
+          "text": "Google has thousands of engineers. We can't build that. Let's be realistic.",
+          "text_vi": "Google có hàng nghìn kỹ sư. Mình không làm được vậy đâu. Thực tế chút đi.",
+          "score": 3,
+          "explain_vi": "Phản bác trước khi hiểu. Khách sẽ thấy bạn khó và không giúp họ nói rõ điều cần.",
+          "react": "Realistic. That's a word I use before I cancel the fun.",
+          "react_vi": "\"Thực tế\" là từ chị dùng trước khi hủy mọi niềm vui.",
+          "better": "Got it! Should it search names only, or notes and tags too?",
+          "better_vi": "Em hiểu rồi! Chỉ tìm theo tên, hay cả ghi chú và thẻ nữa?",
+          "retry": true
+        },
+        {
+          "text": "Do you want search by name? Or all data? I am confused.",
+          "text_vi": "Chị muốn tìm theo tên? Hay tất cả dữ liệu? Em bị rối.",
+          "score": 10,
+          "explain_vi": "Hướng đúng nhưng câu hỏi chưa rõ và hơi bị động. Đưa ra lựa chọn cụ thể (tên, ghi chú, thẻ) sẽ dễ trả lời hơn.",
+          "better": "Got it! Should it search names only, or notes and tags too?",
+          "better_vi": "Em hiểu rồi! Chỉ tìm theo tên, hay cả ghi chú và thẻ nữa?",
+          "next": "criteria"
+        }
+      ]
+    },
+    {
+      "id": "criteria",
+      "npcLine": "\"Names, tags and notes. Typos would be nice. Please don't write a ticket yet, just start! I trust you.\" Mara smiles. It is a dangerous smile.",
+      "npcLine_vi": "\"Tên, thẻ và ghi chú. Chịu lỗi gõ thì tốt. Đừng viết ticket vội, cứ bắt đầu đi! Chị tin em.\" Mara mỉm cười. Đó là một nụ cười nguy hiểm.",
+      "guide_vi": "Mọi thỏa thuận miệng nên được ghi lại thành acceptance criteria (tiêu chí nghiệm thu) và gửi khách xác nhận.",
+      "choices": [
+        {
+          "text": "Sure, I'll keep the details in my head. I have a really good memory, so no problem.",
+          "text_vi": "Được ạ, em sẽ nhớ chi tiết trong đầu. Trí nhớ em rất tốt nên không sao đâu.",
+          "score": 3,
+          "explain_vi": "Thỏa thuận chỉ nằm trong đầu một người sẽ biến thành \"em tưởng chị nói...\" khi nghiệm thu.",
+          "react": "Famous last words. My memory is great too. I forgot why I said that.",
+          "react_vi": "Câu nói cuối cùng nổi tiếng đấy. Trí nhớ chị cũng tốt lắm. Chị quên mất vì sao chị nói vậy.",
+          "better": "I'll write this down as acceptance criteria and send it to you to confirm.",
+          "better_vi": "Em sẽ ghi lại thành tiêu chí nghiệm thu và gửi chị xác nhận.",
+          "retry": true
+        },
+        {
+          "text": "I'll write it as acceptance criteria and send it to you to confirm.",
+          "text_vi": "Em sẽ ghi lại thành tiêu chí nghiệm thu và gửi chị xác nhận.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Ghi rõ ra giấy để cả hai cùng thấy. Hứa thời gian ngắn giúp khách dễ đồng ý.",
+          "next": "estimate"
+        },
+        {
+          "text": "Okay, I'll start now and we can talk about the details later, once I have something to show.",
+          "text_vi": "Được ạ, em bắt đầu luôn và mình bàn chi tiết sau, khi em có sản phẩm cho chị xem.",
+          "score": 9,
+          "explain_vi": "Tinh thần hợp tác tốt, nhưng bắt đầu mà chưa chốt tiêu chí thì rủi ro làm lại rất cao.",
+          "better": "I'll write it as acceptance criteria and send it to you to confirm first.",
+          "better_vi": "Em sẽ ghi lại thành tiêu chí nghiệm thu và gửi chị xác nhận trước.",
+          "next": "estimate"
+        }
+      ]
+    },
+    {
+      "id": "estimate",
+      "npcLine": "Ten minutes later, Mara confirms the list on Slack. \"Looks right! Okay, now it's clear. So how long?\"",
+      "npcLine_vi": "Mười phút sau, Mara xác nhận danh sách trên Slack. \"Đúng rồi! Giờ thì rõ rồi. Vậy mất bao lâu?\"",
+      "guide_vi": "Ước lượng sau khi đã rõ phạm vi: đưa con số \"ballpark\" kèm điều kiện, và nói phần nào tính riêng.",
+      "choices": [
+        {
+          "text": "About five days. But if you add more features, the time will be increase.",
+          "text_vi": "Khoảng năm ngày. Nhưng nếu chị thêm tính năng thì thời gian sẽ tăng lên.",
+          "score": 12,
+          "explain_vi": "\"Will be increase\" sai: dùng \"will increase\" (động từ nguyên mẫu, không có \"be\").",
+          "better": "About five days. If you add more features, the time will increase.",
+          "better_vi": "Khoảng năm ngày. Nếu chị thêm tính năng thì thời gian sẽ tăng.",
+          "next": "creep"
+        },
+        {
+          "text": "Five days. Exactly. I promise.",
+          "text_vi": "Năm ngày. Chính xác. Em hứa.",
+          "score": 3,
+          "explain_vi": "Ước lượng không phải lời hứa. \"Chính xác\" cho một việc chưa làm là quá tự tin.",
+          "react": "Exactly five days? Even my taxes aren't that exact.",
+          "react_vi": "Chính xác năm ngày á? Thuế của chị còn không chính xác đến vậy.",
+          "better": "About five days for names, tags and notes. Typo search is extra, ballpark two more.",
+          "better_vi": "Khoảng năm ngày cho tên, thẻ và ghi chú. Tìm khi gõ sai tính riêng, ước chừng thêm hai ngày.",
+          "retry": true
+        },
+        {
+          "text": "Ballpark: five days for names, tags and notes. Typo search is extra.",
+          "text_vi": "Ước chừng: năm ngày cho tên, thẻ và ghi chú. Tìm khi gõ sai tính riêng.",
+          "score": 25,
+          "rep": {
+            "client": 1,
+            "boss": 1
+          },
+          "explain_vi": "Con số \"ballpark\" rõ ràng, tách phần \"nice to have\" ra khỏi phần chính.",
+          "next": "creep"
+        }
+      ]
+    },
+    {
+      "id": "creep",
+      "npcLine": "\"Perfect! Oh, one tiny thing: can it also do voice search? Tiny. Super tiny.\"",
+      "npcLine_vi": "\"Hoàn hảo! À, thêm một việc nhỏ xíu: nó có tìm kiếm bằng giọng nói được không? Nhỏ thôi. Siêu nhỏ.\"",
+      "guide_vi": "Phần mới ngoài phạm vi đã thỏa thuận: ghi nhận ý tưởng, tách riêng và ước lượng sau, đừng nhận luôn.",
+      "choices": [
+        {
+          "text": "Let me think. I will discuss about it with my team and tell you.",
+          "text_vi": "Để em nghĩ. Em sẽ bàn với nhóm về nó rồi báo chị.",
+          "score": 12,
+          "explain_vi": "\"Discuss\" không đi với \"about\": nói \"discuss it with my team\".",
+          "better": "Good idea! Let me discuss it with my team and tell you.",
+          "better_vi": "Ý hay đấy! Để em bàn việc này với nhóm rồi báo chị.",
+          "next": "end"
+        },
+        {
+          "text": "Sure, tiny. I'll add it. No problem.",
+          "text_vi": "Được, nhỏ mà. Em thêm vào. Không sao.",
+          "score": 3,
+          "explain_vi": "Nhận thêm việc không ghi, không tính thời gian chính là scope creep: phạm vi phình dần.",
+          "react": "\"Tiny\" is the most expensive word in software. Remember that.",
+          "react_vi": "\"Nhỏ xíu\" là từ đắt nhất trong ngành phần mềm. Nhớ nhé.",
+          "better": "Good idea! It's outside what we agreed. Let's log it as a separate item.",
+          "better_vi": "Ý hay đấy! Nó nằm ngoài những gì mình đã thống nhất. Mình ghi thành một mục riêng nhé.",
+          "retry": true
+        },
+        {
+          "text": "Good idea! That's outside what we agreed, so let's log it separately.",
+          "text_vi": "Ý hay đấy! Cái đó nằm ngoài những gì mình đã thống nhất, nên mình ghi riêng nhé.",
+          "score": 25,
+          "rep": {
+            "client": 1
+          },
+          "explain_vi": "Khen ý tưởng, giữ phạm vi, đề xuất bước tiếp theo. Khách vẫn thấy được tôn trọng.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "That's the way. Ask what done looks like, write it down, estimate, and keep new ideas separate. I'll tell my eleven other quick ones to book a longer meeting.",
+      "npcLine_vi": "Đúng là cách làm. Hỏi thế nào là xong, ghi ra giấy, ước lượng, và tách các ý tưởng mới ra riêng. Chị sẽ bảo mười một câu hỏi nhanh kia đặt cuộc họp dài hơn.",
+      "end": true
+    }
+  ]
+}

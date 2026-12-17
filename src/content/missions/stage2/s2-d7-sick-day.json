@@ -1,0 +1,180 @@
+{
+  "id": "s2-d7-sick-day",
+  "stage": 2,
+  "day": 7,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "slack",
+  "title": "Calling in sick before stand-up",
+  "title_vi": "Báo ốm trước giờ stand-up",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "sick-leave",
+    "day-off",
+    "handover",
+    "work-from-home"
+  ],
+  "xp": 30,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "6:40 a.m. You wake up with a fever and a headache. You open Slack to tell J-Hope. He is already online. J-Hope does not sleep, he just refreshes. He types: \"Morning! You're up early. Everything okay?\"",
+      "npcLine_vi": "6:40 sáng. Bạn thức dậy với cơn sốt và đau đầu. Bạn mở Slack để báo anh J-Hope. Anh ấy đã online rồi. Anh J-Hope không ngủ, anh ấy chỉ làm mới trang thôi. Anh gõ: \"Chào buổi sáng! Dậy sớm thế. Ổn không em?\"",
+      "guide_vi": "Báo ốm cho trưởng nhóm: nói sớm, nói rõ vấn đề và việc bạn sẽ làm. Đừng chỉ nhắn \"em ốm\" rồi im lặng.",
+      "choices": [
+        {
+          "text": "Hi J-Hope, I am feeling not well, so I will absent today. Sorry for the trouble, I hope it's okay.",
+          "text_vi": "Chào anh J-Hope, em thấy không khỏe nên hôm nay em vắng mặt. Xin lỗi vì làm phiền, mong anh thông cảm.",
+          "score": 12,
+          "explain_vi": "\"Absent\" là tính từ, không dùng làm động từ. Nói \"I'm not feeling well\" và \"I'll be off today\".",
+          "better": "Hi J-Hope, I'm not feeling well, so I'll be off today. Sorry!",
+          "better_vi": "Chào anh J-Hope, em thấy không khỏe nên hôm nay em nghỉ. Xin lỗi anh!",
+          "next": "tasks"
+        },
+        {
+          "text": "Hi J-Hope, I have a fever, so I can't come in today. I'll update you at 10.",
+          "text_vi": "Chào anh J-Hope, em bị sốt nên hôm nay không đến được. 10 giờ em sẽ báo lại anh.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Báo sớm, nêu lý do ngắn và hẹn thời điểm cập nhật tiếp theo. Quản lý không phải đoán.",
+          "next": "tasks"
+        },
+        {
+          "text": "morning. sick today. bye",
+          "text_vi": "chào buổi sáng. hôm nay ốm. tạm biệt",
+          "score": 3,
+          "explain_vi": "Quá cụt lủn, không có lời chào hay kế hoạch. Anh J-Hope sẽ phải hỏi lại nhiều lần.",
+          "react": "Bye? I was going to send soup emojis. Now I'm sad.",
+          "react_vi": "Tạm biệt á? Anh định gửi emoji bát súp mà. Giờ anh buồn rồi.",
+          "better": "Hi J-Hope, I have a fever, so I can't come in today. I'll update you at 10.",
+          "better_vi": "Chào anh J-Hope, em bị sốt nên hôm nay không đến được. 10 giờ em sẽ báo lại anh.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "npcLine": "\"Oh no, feel better! Quick question: today is stand-up, and you have a PR waiting for review. What should we do?\"",
+      "npcLine_vi": "\"Ôi, mau khỏe nhé! Hỏi nhanh: hôm nay có stand-up, và em đang có một PR chờ review. Mình xử lý sao?\"",
+      "guide_vi": "Khi nghỉ đột xuất, hãy bàn giao việc gấp: ai làm thay và ghi chú ở đâu.",
+      "choices": [
+        {
+          "text": "I'm sick, so I can't do anything today. Everything will have to wait until I come back on Monday.",
+          "text_vi": "Em ốm nên hôm nay không làm được gì. Mọi thứ phải chờ đến khi em quay lại vào thứ Hai.",
+          "score": 3,
+          "explain_vi": "Bắt cả nhóm chờ một PR là không cần thiết. Hãy đề xuất người làm thay.",
+          "react": "Wait? The PR will be older than my sourdough.",
+          "react_vi": "Chờ á? Cái PR sẽ già hơn cả bột bánh mì chua của anh.",
+          "better": "I'll post my stand-up update now. Jungkook can take the PR. I left notes in the ticket.",
+          "better_vi": "Em sẽ đăng cập nhật stand-up ngay. Jungkook có thể nhận PR. Em đã để ghi chú trong ticket.",
+          "retry": true
+        },
+        {
+          "text": "I'll post my stand-up update now. Jungkook can take the PR, and I left notes in the ticket.",
+          "text_vi": "Em sẽ đăng cập nhật stand-up ngay. Jungkook có thể nhận PR, và em đã để ghi chú trong ticket.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Có đủ ba thứ: cập nhật, người thay thế, ghi chú. Nhóm không bị chậm vì bạn ốm.",
+          "next": "leave"
+        },
+        {
+          "text": "Maybe somebody can review it. I don't know. Sorry.",
+          "text_vi": "Chắc ai đó review được. Em không biết. Xin lỗi.",
+          "score": 10,
+          "explain_vi": "Xin lỗi thì lịch sự, nhưng \"ai đó\" nghĩa là chưa có ai. Hãy nêu tên và nói ghi chú ở đâu.",
+          "better": "I'll post my update now. Jungkook can take the PR, and I left notes in the ticket.",
+          "better_vi": "Em sẽ đăng cập nhật ngay. Jungkook có thể nhận PR, và em đã để ghi chú trong ticket.",
+          "next": "leave"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "npcLine": "\"Got it, thanks. Do you want to take sick leave, or work from home if you feel better later?\"",
+      "npcLine_vi": "\"Anh hiểu rồi, cảm ơn em. Em muốn nghỉ ốm, hay làm việc ở nhà (work from home) nếu lát nữa thấy khỏe hơn?\"",
+      "guide_vi": "Sick leave (nghỉ ốm) là không tính ngày phép. Sức khỏe trước, deadline sau. \"Sick leave\" không đếm được: không có \"a\".",
+      "choices": [
+        {
+          "text": "I'll take a sick leave today. I'll send the doctor's note after.",
+          "text_vi": "Hôm nay em nghỉ ốm. Em sẽ gửi giấy bác sĩ sau.",
+          "score": 14,
+          "explain_vi": "\"Sick leave\" là danh từ không đếm được: bỏ \"a\". Nói \"I'll take sick leave\".",
+          "better": "I'll take sick leave today. I'll send the doctor's note after.",
+          "better_vi": "Hôm nay em nghỉ ốm. Em sẽ gửi giấy bác sĩ sau.",
+          "next": "hr"
+        },
+        {
+          "text": "I'll work from home all day, even with this fever. I'm a hero, and heroes don't need sleep.",
+          "text_vi": "Em sẽ làm việc ở nhà cả ngày, dù đang sốt. Em là anh hùng, và anh hùng không cần ngủ.",
+          "score": 3,
+          "explain_vi": "Làm việc khi đang ốm hại sức khỏe và dễ sai sót. Công ty cũng không mong bạn làm vậy.",
+          "react": "Heroes rest too. Even the ones in capes. Especially the ones in capes.",
+          "react_vi": "Anh hùng cũng cần nghỉ. Kể cả người mặc áo choàng. Nhất là người mặc áo choàng.",
+          "better": "Sick leave, please. If I feel better this afternoon, I'll check Slack.",
+          "better_vi": "Cho em nghỉ ốm ạ. Nếu chiều nay em khỏe hơn, em sẽ xem Slack.",
+          "retry": true
+        },
+        {
+          "text": "Sick leave, please. If I feel better later, I'll check Slack.",
+          "text_vi": "Cho em nghỉ ốm ạ. Nếu lát nữa khỏe hơn, em sẽ xem Slack.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Chọn rõ phương án, vẫn để ngỏ khả năng hỗ trợ nhẹ mà không bị ép làm việc.",
+          "next": "hr"
+        }
+      ]
+    },
+    {
+      "id": "hr",
+      "npcLine": "\"Okay, rest. One more thing: please tell Jin too. HR needs a doctor's note if you're off for two days or more.\"",
+      "npcLine_vi": "\"Được rồi, nghỉ ngơi nhé. Thêm một việc nữa: em báo cả Jin nữa. HR cần giấy của bác sĩ nếu em nghỉ từ hai ngày trở lên.\"",
+      "guide_vi": "\"Information\" không có \"s\". Quy trình thường là: báo quản lý trước, rồi báo HR; nghỉ từ 2 ngày trở lên cần giấy bác sĩ.",
+      "choices": [
+        {
+          "text": "Sure. I'll message Jin now and send a doctor's note if I'm off two days or more.",
+          "text_vi": "Vâng ạ. Em sẽ nhắn Jin ngay và gửi giấy bác sĩ nếu em nghỉ từ hai ngày trở lên.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Hiểu quy định và hành động ngay. Ngắn gọn, đủ ý.",
+          "next": "end"
+        },
+        {
+          "text": "Sure, I'll send HR all informations about my sick day tomorrow, after I feel better and check my email.",
+          "text_vi": "Vâng ạ, mai em sẽ gửi HR mọi thông tin về ngày nghỉ ốm, sau khi em khỏe hơn và xem email.",
+          "score": 12,
+          "explain_vi": "\"Information\" không đếm được nên không có \"s\". Và nên báo HR hôm nay, không đợi ngày mai.",
+          "better": "Sure. I'll message Jin now and send all the information if I'm off two days or more.",
+          "better_vi": "Vâng ạ. Em sẽ nhắn Jin ngay và gửi đủ thông tin nếu em nghỉ từ hai ngày trở lên.",
+          "next": "end"
+        },
+        {
+          "text": "I don't think HR needs to know. It's only a fever.",
+          "text_vi": "Em nghĩ HR không cần biết đâu. Chỉ là sốt thôi mà.",
+          "score": 3,
+          "explain_vi": "Nghỉ làm thì HR phải ghi nhận. Bỏ qua bước này có thể thành nghỉ không phép.",
+          "react": "Jin counts everything. Jin counts the paper clips. He will find out.",
+          "react_vi": "Jin đếm mọi thứ. Jin đếm cả kẹp giấy. Anh ấy sẽ biết thôi.",
+          "better": "Sure. I'll message Jin now and send a doctor's note if I'm off two days or more.",
+          "better_vi": "Vâng ạ. Em sẽ nhắn Jin ngay và gửi giấy bác sĩ nếu em nghỉ từ hai ngày trở lên.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Perfect. You told me early, you covered your work, and you followed the process. Now drink water, sleep, and close the laptop. I'll know if you open it. I always know.",
+      "npcLine_vi": "Quá tốt. Em báo sớm, sắp xếp xong việc, và làm đúng quy trình. Giờ uống nước, đi ngủ, và đóng laptop lại. Anh sẽ biết nếu em mở nó. Anh luôn biết.",
+      "end": true
+    }
+  ]
+}

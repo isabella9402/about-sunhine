@@ -1,0 +1,218 @@
+{
+  "id": "s6-d28-raise-talk",
+  "stage": 6,
+  "day": 28,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Asking for a raise and talking Tet bonus",
+  "title_vi": "Xin tăng lương và nói chuyện thưởng Tết",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "pay-raise",
+    "benchmark",
+    "bonus",
+    "negotiate"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "J-Hope looks up from a spreadsheet. \"You asked for a one-on-one? Last time somebody asked for a one-on-one, it was about the printer.\" He closes the laptop. \"Okay. I'm listening.\"",
+      "npcLine_vi": "Anh J-Hope ngẩng lên khỏi bảng tính. \"Em xin họp 1-1 à? Lần trước có người xin họp 1-1 là chuyện cái máy in.\" Anh gập laptop lại. \"Được rồi. Anh nghe đây.\"",
+      "guide_vi": "Xin tăng lương không phải chuyện ngẫu hứng: xin lịch riêng, nói rõ mục đích ngay từ đầu, và chuẩn bị bằng chứng trước khi vào phòng.",
+      "choices": [
+        {
+          "text": "I want to discuss about my salary. I think it's too low now, compared to my work.",
+          "text_vi": "Em muốn bàn về lương của em. Em nghĩ hiện tại nó thấp quá so với công việc của em.",
+          "score": 11,
+          "explain_vi": "\"Discuss\" không đi với \"about\": nói \"discuss my salary\". Và nên nói về giá trị đóng góp thay vì chỉ \"thấp quá\".",
+          "better": "Thanks for making time. I'd like to discuss my compensation and my growth.",
+          "better_vi": "Cảm ơn anh đã dành thời gian. Em muốn bàn về lương thưởng và sự phát triển của em.",
+          "next": "evidence"
+        },
+        {
+          "text": "I'll be direct: my friend at another company earns double. So...",
+          "text_vi": "Em nói thẳng: bạn em ở công ty khác lương gấp đôi. Nên...",
+          "score": 3,
+          "explain_vi": "So sánh với bạn bè không có bối cảnh (vị trí, trách nhiệm, địa điểm) thì không thuyết phục, nghe như đòi hỏi.",
+          "react": "Double? Tell your friend to send me a resume. And a recipe.",
+          "react_vi": "Gấp đôi à? Bảo bạn em gửi anh CV. Và công thức nữa.",
+          "better": "Thanks for making time. I'd like to discuss my compensation and growth.",
+          "better_vi": "Cảm ơn anh đã dành thời gian. Em muốn bàn về lương thưởng và sự phát triển của em.",
+          "retry": true
+        },
+        {
+          "text": "Thanks for making time. I'd like to talk about my compensation and growth.",
+          "text_vi": "Cảm ơn anh đã dành thời gian. Em muốn bàn về lương thưởng và sự phát triển của em.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Nêu rõ chủ đề, tôn trọng thời gian của sếp. Mở đầu rất chuyên nghiệp.",
+          "next": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "npcLine": "\"Sure. Make your case. What's changed since your last review?\"",
+      "npcLine_vi": "\"Được. Em trình bày đi. Từ lần đánh giá trước, có gì thay đổi?\"",
+      "guide_vi": "Lý lẽ tốt dựa trên tác động (impact) có số liệu: bạn đã làm gì, kết quả ra sao. Thâm niên và lòng trung thành chỉ là phần phụ.",
+      "choices": [
+        {
+          "text": "I have worked here a long time, and I'm very loyal to the company.",
+          "text_vi": "Em làm ở đây lâu rồi, và em rất trung thành với công ty.",
+          "score": 9,
+          "explain_vi": "Thâm niên và lòng trung thành là điểm cộng, nhưng sếp cần thấy kết quả cụ thể để thuyết phục cấp trên.",
+          "better": "This year I led two releases, mentored Hana, and cut deployment time by 30%.",
+          "better_vi": "Năm nay em dẫn hai bản release, kèm Hana, và giảm 30% thời gian deploy.",
+          "next": "ask"
+        },
+        {
+          "text": "This year I led two releases, mentored Hana, and cut deployment time by 30%.",
+          "text_vi": "Năm nay em dẫn hai bản release, kèm Hana, và giảm 30% thời gian deploy.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Bằng chứng cụ thể có số liệu, và gắn với thay đổi cấp độ trách nhiệm.",
+          "next": "ask"
+        },
+        {
+          "text": "Daniel told me his salary. It's higher than mine, so I should earn the same as him.",
+          "text_vi": "Daniel nói cho em lương anh ấy. Cao hơn em, nên em phải bằng anh ấy.",
+          "score": 3,
+          "explain_vi": "Dùng thông tin lương của đồng nghiệp tạo căng thẳng, và vai trò hai người khác nhau. Dùng dữ liệu thị trường thay thế.",
+          "react": "Please never say that sentence near HR. Jin has ears like radar.",
+          "react_vi": "Đừng bao giờ nói câu đó gần HR. Jin có đôi tai như radar.",
+          "better": "This year I led two releases, mentored Hana, and cut deployment time by 30%.",
+          "better_vi": "Năm nay em dẫn hai bản release, kèm Hana, và giảm 30% thời gian deploy.",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "npcLine": "\"Those are real results. I'll say it: you've grown. What number do you have in mind?\"",
+      "npcLine_vi": "\"Đó là kết quả thật. Anh phải nói: em đã trưởng thành. Em đang nghĩ tới con số nào?\"",
+      "guide_vi": "Nêu một khoảng (range) dựa trên dữ liệu thị trường, không phải một con số cố định hay \"anh thấy sao cũng được\".",
+      "choices": [
+        {
+          "text": "Double. Or I'll have to look at other companies, and I already have two offers.",
+          "text_vi": "Gấp đôi. Nếu không em phải xem công ty khác, và em đã có hai lời mời rồi.",
+          "score": 3,
+          "explain_vi": "Ultimatum khi chưa thử thương lượng thường kết thúc không tốt, và quan hệ với sếp sẽ khó lại.",
+          "react": "Interesting. I'll mark that down under \"threat\". Next to \"printer\".",
+          "react_vi": "Thú vị. Anh sẽ ghi lại vào mục \"đe dọa\". Cạnh mục \"máy in\".",
+          "better": "Based on market data for my role and scope, I'm aiming for 15 to 20 percent.",
+          "better_vi": "Dựa trên dữ liệu thị trường cho vị trí và phạm vi của em, em hướng tới tăng 15 đến 20 phần trăm.",
+          "retry": true
+        },
+        {
+          "text": "Based on market data, I'm aiming for a 15 to 20 percent increase.",
+          "text_vi": "Dựa trên dữ liệu thị trường, em hướng tới mức tăng 15 đến 20 phần trăm.",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Khoảng cụ thể có cơ sở, kèm câu hỏi mở. Dễ thương lượng và dễ trình HR.",
+          "next": "budget"
+        },
+        {
+          "text": "Whatever you think is fair. I'll trust your decision, you know what's best.",
+          "text_vi": "Anh thấy thế nào là công bằng cũng được. Em tin quyết định của anh, anh biết điều gì tốt nhất.",
+          "score": 8,
+          "explain_vi": "Khiêm tốn nhưng bạn bỏ mất cơ hội định hướng. Nếu không đưa số, con số thường thấp hơn bạn mong.",
+          "better": "Based on market data, I'm aiming for a 15 to 20 percent increase.",
+          "better_vi": "Dựa trên dữ liệu thị trường, em hướng tới mức tăng 15 đến 20 phần trăm.",
+          "next": "budget"
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "npcLine": "\"Reasonable range. But honest answer: the budget is tight. Raises are decided at the year-end review, and the Tet bonus depends on how the company does. I can't promise anything today.\"",
+      "npcLine_vi": "\"Khoảng hợp lý. Nhưng nói thật: ngân sách đang eo hẹp. Tăng lương được quyết ở đợt đánh giá cuối năm, và thưởng Tết phụ thuộc vào kết quả công ty. Hôm nay anh không hứa được gì.\"",
+      "guide_vi": "Khi sếp chưa thể đồng ý ngay: đừng giận dỗi. Hỏi điều kiện cụ thể (cần đạt gì) và hẹn thời điểm xem xét lại.",
+      "choices": [
+        {
+          "text": "So no raise now? That's disappointing. I'll think about my options.",
+          "text_vi": "Vậy bây giờ không tăng? Thất vọng thật. Em sẽ cân nhắc các lựa chọn của mình.",
+          "score": 8,
+          "explain_vi": "Bực bội dễ hiểu, nhưng \"cân nhắc lựa chọn\" nghe như đe dọa nhẹ. Hỏi lộ trình sẽ có ích hơn.",
+          "better": "I understand. What would I need to show by the review? Can we set a date to revisit?",
+          "better_vi": "Em hiểu ạ. Em cần chứng minh điều gì trước kỳ đánh giá? Mình hẹn ngày xem lại được không?",
+          "next": "bonus"
+        },
+        {
+          "text": "I understand. What do you need to see by the review? Can we set a date?",
+          "text_vi": "Em hiểu ạ. Anh cần thấy gì ở em trước kỳ đánh giá? Mình hẹn ngày xem lại được không?",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Biến \"chưa\" thành kế hoạch có mục tiêu và mốc thời gian. Đó là cách tiến lên.",
+          "next": "bonus"
+        },
+        {
+          "text": "Then I want a bigger Tet bonus right now. Everyone gets one, so why not me?",
+          "text_vi": "Vậy em muốn thưởng Tết lớn hơn ngay bây giờ. Ai cũng được, sao em lại không?",
+          "score": 3,
+          "explain_vi": "Thưởng Tết phụ thuộc kết quả công ty, không phải thương lượng cá nhân kiểu \"ngay bây giờ\". Nghe như đòi quà.",
+          "react": "Right now? The Tet bonus is not a vending machine. Although Suga has one of those.",
+          "react_vi": "Ngay bây giờ á? Thưởng Tết không phải máy bán hàng tự động. Dù Suga có một cái như vậy.",
+          "better": "I understand. What would you need to see by the review, and can we set a date to revisit?",
+          "better_vi": "Em hiểu ạ. Anh cần thấy gì ở em trước kỳ đánh giá, và mình hẹn ngày xem lại được không?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "bonus",
+      "npcLine": "\"Good. We'll set goals and meet in January. Anything else before we finish?\"",
+      "npcLine_vi": "\"Tốt. Mình đặt mục tiêu và gặp lại vào tháng Một. Còn gì nữa trước khi kết thúc không?\"",
+      "guide_vi": "Hỏi về thưởng Tết (13th-month bonus) một cách trung lập: có đảm bảo không, dựa trên gì, khi nào biết. Không dựa vào tin đồn.",
+      "choices": [
+        {
+          "text": "Daniel says Bank gives three months of salary to his favorites. Is that true?",
+          "text_vi": "Daniel nói anh Bank thưởng ba tháng lương cho những người anh ấy ưa. Đúng không?",
+          "score": 3,
+          "explain_vi": "Dựa vào lời đồn để chất vấn sếp, nghe như buộc tội, và có thể gây rắc rối cho đồng nghiệp.",
+          "react": "I don't comment on rumors. Daniel gets a note.",
+          "react_vi": "Anh không bình luận về tin đồn. Daniel sẽ bị nhắc.",
+          "better": "Is the Tet bonus guaranteed, or based on performance? When will we know the amount?",
+          "better_vi": "Thưởng Tết có đảm bảo không, hay dựa trên hiệu quả? Khi nào mình biết số tiền?",
+          "retry": true
+        },
+        {
+          "text": "Can I know exactly how much I get the Tet bonus this year, so I can plan my money?",
+          "text_vi": "Em có thể biết chính xác em nhận thưởng Tết bao nhiêu năm nay không, để em lên kế hoạch chi tiêu?",
+          "score": 12,
+          "explain_vi": "\"Get the Tet bonus\" sai cấu trúc: \"how much Tet bonus I'll get\". Và hãy hỏi về tiêu chí, không chỉ số tiền.",
+          "better": "Is the Tet bonus guaranteed, or based on performance? When will we know?",
+          "better_vi": "Thưởng Tết có đảm bảo không, hay dựa trên hiệu quả? Khi nào mình biết?",
+          "next": "end"
+        },
+        {
+          "text": "Is the 13th-month bonus guaranteed, or based on performance? When will we know?",
+          "text_vi": "Lương tháng 13 có đảm bảo không, hay dựa trên hiệu quả? Khi nào mình biết?",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Hỏi về cơ chế và thời điểm, không phải số tiền. Trung lập, dễ trả lời.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "Good. The 13th-month pay is standard, the Tet bonus depends on the year, and your raise is a goal for January. You asked professionally, with results, and that is how people grow here. I'll write it up for Bank. Now go. And if your friend at the other company has that recipe, send it to me.",
+      "npcLine_vi": "Tốt. Lương tháng 13 là mặc định, thưởng Tết còn tùy năm, và việc tăng lương là mục tiêu cho tháng Một. Em đề xuất chuyên nghiệp, có kết quả, và đó là cách người ta phát triển ở đây. Anh sẽ viết lại gửi anh Bank. Giờ em đi đi. Và nếu bạn em ở công ty kia có công thức đó thì gửi anh nhé.",
+      "end": true
+    }
+  ]
+}

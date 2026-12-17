@@ -70,6 +70,9 @@ export interface GameState {
   /** Cấp bậc hiện tại (1 = Intern). Tăng khi qua Performance Review */
   stage: number;
   srs: Record<string, SrsCard>;
+  /** Đồng hồ ôn tập sau khi hết 50 ngày: chạy theo ngày thật (srsDate = ngày thật lần cuối cập nhật) */
+  srsDay?: number;
+  srsDate?: string;
   /** Phút trong ngày (09:00 = 540) */
   clock: number;
   xp: number;
@@ -119,6 +122,8 @@ export interface GameState {
   endDay: () => void;
   startNextDay: () => void;
   reviewWord: (id: string, correct: boolean) => void;
+  /** Hết game rồi: cho lịch ôn tập chạy tiếp theo ngày thật */
+  tickSrs: () => void;
   /** Luyện thêm từ đã học (không đổi lịch ôn): đúng được PRACTICE_XP */
   practiceWord: (correct: boolean, key?: string) => number;
   setPanel: (p: GameState['panel']) => void;
@@ -172,6 +177,13 @@ const slackReset = (sl: SlackState): SlackState => {
 let toastId = 1;
 
 /** XP mỗi câu đúng khi luyện thêm trong sổ tay (ít hơn ôn tập đúng lịch: 5) */
+/** "Hôm nay" của lịch ôn tập: ngày trong game, hoặc đồng hồ ngày thật khi đã chơi hết */
+export const srsToday = (s: { day: number; srsDay?: number }) => Math.max(s.day, s.srsDay ?? 0);
+const localDate = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
 export const PRACTICE_XP = 3;
 /** Trần XP luyện thêm mỗi ngày (khi không phải đang gỡ thiếu XP cho Review) */
 export const PRACTICE_CAP = 60;
@@ -323,14 +335,24 @@ export const useGame = create<GameState>()(
 
       reviewWord: (id, correct) =>
         set((s) => {
-          const card = s.srs[id] ?? { box: 0, due: s.day };
+          const today = srsToday(s);
+          const card = s.srs[id] ?? { box: 0, due: today };
           const box = correct ? Math.min(card.box + 1, SRS_INTERVALS.length - 1) : 0;
           const gain = correct ? 5 : 0;
           return {
-            srs: { ...s.srs, [id]: { box, due: s.day + SRS_INTERVALS[box] } },
+            srs: { ...s.srs, [id]: { box, due: today + SRS_INTERVALS[box] } },
             xp: s.xp + gain,
             dayStats: { ...s.dayStats, xp: s.dayStats.xp + gain },
           };
+        }),
+
+      tickSrs: () =>
+        set((s) => {
+          if (DAYS.some((d) => d.day === s.day + 1)) return {}; // còn ngày chơi: lịch theo ngày trong game
+          const today = localDate();
+          if (!s.srsDate) return { srsDate: today, srsDay: srsToday(s) };
+          const gap = Math.round((Date.parse(today) - Date.parse(s.srsDate)) / 86400000);
+          return gap > 0 ? { srsDate: today, srsDay: srsToday(s) + gap } : {};
         }),
 
       endDay: () => set({ screen: 'endOfDay', clock: 17 * 60 + 30, activeMission: null, idleNpc: null }),
@@ -386,7 +408,7 @@ export const useGame = create<GameState>()(
             incoming: null,
           };
         }),
-      resetAll: () => set({ ...initial, slack: undefined, gossip: undefined, incoming: null, dayStart: initialDayStart(), settings: get().settings, profile: get().profile, activeMission: null, idleNpc: null, panel: 'none' }),
+      resetAll: () => set({ ...initial, slack: undefined, gossip: undefined, srsDay: undefined, srsDate: undefined, incoming: null, dayStart: initialDayStart(), settings: get().settings, profile: get().profile, activeMission: null, idleNpc: null, panel: 'none' }),
       setLaptopTab: (laptopTab) => set({ laptopTab }),
       findGossip: (id) =>
         set((s) => {
@@ -442,6 +464,8 @@ export const useGame = create<GameState>()(
         day: s.day,
         stage: s.stage,
         srs: s.srs,
+        srsDay: s.srsDay,
+        srsDate: s.srsDate,
         clock: s.clock,
         xp: s.xp,
         completed: s.completed,

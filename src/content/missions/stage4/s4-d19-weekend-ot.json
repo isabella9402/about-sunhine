@@ -1,0 +1,219 @@
+{
+  "id": "s4-d19-weekend-ot",
+  "stage": 4,
+  "day": 19,
+  "kind": "main",
+  "type": "conversation",
+  "channel": "talk",
+  "title": "Asked to work this weekend: negotiating OT",
+  "title_vi": "Được nhờ làm cuối tuần: thương lượng OT",
+  "npc": "jhope",
+  "location": "meeting_room",
+  "vocab": [
+    "overtime",
+    "negotiate",
+    "compromise",
+    "must-have"
+  ],
+  "xp": 40,
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "npcLine": "J-Hope closes the meeting room door. \"Bad news first. The release is Monday and we're two days behind. I need some people to work this Saturday. Can you help?\" He looks at the floor. \"I'd rather not ask. But I'm asking.\"",
+      "npcLine_vi": "Anh J-Hope đóng cửa phòng họp. \"Tin xấu trước. Thứ Hai là release mà mình đang trễ hai ngày. Anh cần vài người làm thứ Bảy này. Em giúp được không?\" Anh nhìn xuống sàn. \"Anh không muốn nhờ. Nhưng anh đang nhờ.\"",
+      "guide_vi": "Khi sếp xin làm thêm (overtime, OT): không nhận ngay mà cũng không từ chối cụt. Hãy thể hiện thiện chí và thương lượng điều kiện: phạm vi việc, thời gian, ngày nghỉ bù.",
+      "choices": [
+        {
+          "text": "I will can come on Saturday, but I'm afraid I have a family event in the afternoon.",
+          "text_vi": "Em sẽ có thể đến thứ Bảy, nhưng e là buổi chiều em có việc gia đình.",
+          "score": 12,
+          "explain_vi": "\"Will can\" sai: không dùng hai trợ động từ liền nhau. Nói \"I can come\" hoặc \"I'll be able to come\".",
+          "better": "I can come on Saturday morning, but I have a family event in the afternoon.",
+          "better_vi": "Em đến được sáng thứ Bảy, nhưng chiều em có việc gia đình.",
+          "next": "scope"
+        },
+        {
+          "text": "Sorry, I never work on weekends. That's my personal time.",
+          "text_vi": "Xin lỗi, em không bao giờ làm cuối tuần. Đó là thời gian riêng của em.",
+          "score": 3,
+          "explain_vi": "Giữ ranh giới là đúng, nhưng từ chối cứng không đề xuất gì làm sếp bế tắc. Nên đưa phương án.",
+          "react": "Noted. I'll add \"never\" to the list of words that make my coffee cold.",
+          "react_vi": "Anh ghi nhận. Anh sẽ thêm \"không bao giờ\" vào danh sách những từ làm cà phê của anh nguội.",
+          "better": "I'd like to help. Can we agree on what's needed on Saturday, and a day off after?",
+          "better_vi": "Em muốn giúp. Mình thống nhất việc cần làm thứ Bảy và một ngày nghỉ bù được không?",
+          "retry": true
+        },
+        {
+          "text": "I'd like to help. Can we agree on the scope for Saturday and a day off after?",
+          "text_vi": "Em muốn giúp. Mình thống nhất phạm vi cho thứ Bảy và một ngày nghỉ bù sau đó được không?",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Đồng ý giúp, nhưng đặt điều kiện hợp lý: phạm vi rõ và nghỉ bù. Cả hai bên đều thắng.",
+          "next": "scope"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "npcLine": "\"Fair. Scope: finish the payment fixes and run regression. Maybe six hours. About the policy: weekend OT is either paid at 200% or a comp day, depending on what we agree. I need Bank to sign the OT form.\"",
+      "npcLine_vi": "\"Hợp lý. Phạm vi: xong các lỗi thanh toán và chạy kiểm thử hồi quy. Khoảng sáu tiếng. Về chính sách: làm thêm cuối tuần được trả 200% hoặc nghỉ bù, tùy mình thỏa thuận. Anh cần anh Bank ký phiếu OT.\"",
+      "guide_vi": "Ở nhiều công ty IT Việt Nam, OT cần phiếu đăng ký được duyệt trước. Hỏi rõ bằng văn bản: trả tiền hay nghỉ bù, ai duyệt.",
+      "choices": [
+        {
+          "text": "I'll work for free. Teamwork is more important than money.",
+          "text_vi": "Em làm không công. Tinh thần đồng đội quan trọng hơn tiền.",
+          "score": 3,
+          "explain_vi": "Làm không phiếu là vi phạm quy định, không được bảo vệ khi có tai nạn, và tạo tiền lệ xấu cho cả nhóm.",
+          "react": "Free work is how you end up with a bad habit and a worse back.",
+          "react_vi": "Làm không công là cách để có thói quen xấu và cái lưng còn tệ hơn.",
+          "better": "Thanks. Could you confirm in writing: pay or comp day, and who approves it?",
+          "better_vi": "Cảm ơn anh. Anh xác nhận bằng văn bản giúp em: trả tiền hay nghỉ bù, và ai duyệt?",
+          "retry": true
+        },
+        {
+          "text": "Thanks. Could you confirm in writing: OT pay or a comp day, and who approves it?",
+          "text_vi": "Cảm ơn anh. Anh xác nhận bằng văn bản giúp em: trả tiền OT hay nghỉ bù, và ai duyệt?",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Yêu cầu văn bản một cách lịch sự. Bảo vệ cả bạn lẫn công ty.",
+          "next": "team"
+        },
+        {
+          "text": "I hope the company can pay me overtime for Saturday, if it's possible.",
+          "text_vi": "Em mong công ty có thể trả em tiền làm thêm cho thứ Bảy, nếu được.",
+          "score": 11,
+          "explain_vi": "Câu ổn nhưng mơ hồ, và nên nói rõ bạn muốn trả tiền hay nghỉ bù. Cấu trúc chuẩn: \"pay me overtime\".",
+          "better": "Could you confirm in writing: OT pay or a comp day, and who approves it?",
+          "better_vi": "Anh xác nhận bằng văn bản giúp em: trả tiền OT hay nghỉ bù, và ai duyệt?",
+          "next": "team"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "npcLine": "\"Done, I'll ask Bank. Now a problem: Jungkook and Jimin said no. People are tired. How do we share the weekend fairly?\"",
+      "npcLine_vi": "\"Xong, anh sẽ hỏi anh Bank. Giờ có vấn đề: Jungkook và Jimin đã từ chối. Mọi người đều mệt. Mình chia cuối tuần sao cho công bằng?\"",
+      "guide_vi": "Công bằng khi chia việc OT: ưu tiên người tình nguyện, luân phiên, giới hạn giờ, ai làm thì được nghỉ bù. Đừng đoán ai \"rảnh\".",
+      "choices": [
+        {
+          "text": "Volunteers first, then rotate. Everyone gets a comp day.",
+          "text_vi": "Người tình nguyện trước, rồi luân phiên. Ai cũng được nghỉ bù.",
+          "score": 25,
+          "rep": {
+            "team": 1
+          },
+          "explain_vi": "Quy tắc rõ, công bằng, và có thể áp dụng cho lần sau.",
+          "next": "cut"
+        },
+        {
+          "text": "Jimin doesn't have kids. Just ask him. He's free.",
+          "text_vi": "Jimin không có con. Cứ nhờ cậu ấy. Cậu ấy rảnh mà.",
+          "score": 3,
+          "explain_vi": "Đoán đời sống riêng của đồng nghiệp là không công bằng, và sẽ gây bất mãn trong nhóm.",
+          "react": "Jimin's schedule is full of pixels. And a cat named Margin.",
+          "react_vi": "Lịch của Jimin đầy pixel. Và một con mèo tên Margin.",
+          "better": "Let's ask for volunteers first, then rotate fairly. Nobody works two weekends in a row.",
+          "better_vi": "Mình hỏi người tình nguyện trước, rồi luân phiên công bằng. Không ai làm hai cuối tuần liên tiếp.",
+          "retry": true
+        },
+        {
+          "text": "We can all work four hours on Saturday. Then the boss will thank us.",
+          "text_vi": "Tất cả mình làm bốn tiếng thứ Bảy. Rồi sếp sẽ cảm ơn mình.",
+          "score": 9,
+          "explain_vi": "Chia đều là một ý, nhưng ép tất cả thì mọi người đang mệt vẫn bị buộc đi làm. Nên bắt đầu bằng tình nguyện.",
+          "better": "Volunteers first, then rotate fairly, and everyone gets a comp day.",
+          "better_vi": "Ưu tiên người tình nguyện, rồi luân phiên công bằng, và ai cũng được nghỉ bù.",
+          "next": "cut"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "npcLine": "\"Good. Still, Saturday is six hours of work for three people. Bank wants everything in this release.\"",
+      "npcLine_vi": "\"Tốt. Nhưng thứ Bảy vẫn là sáu tiếng việc cho ba người. Anh Bank muốn mọi thứ đều nằm trong bản release này.\"",
+      "guide_vi": "Cách tốt nhất để giảm OT là giảm phạm vi: tách must-have (bắt buộc) và nice-to-have (có thì tốt), đẩy phần sau sang bản kế tiếp.",
+      "choices": [
+        {
+          "text": "Maybe we can ask Mara to move the release date. I think she may agree.",
+          "text_vi": "Có lẽ mình nhờ chị Mara dời ngày release. Em nghĩ chị ấy có thể đồng ý.",
+          "score": 11,
+          "explain_vi": "Dời ngày là một khả năng, nhưng chưa có lý do hay phương án rõ. Nên bắt đầu từ việc cắt phạm vi.",
+          "better": "What if we move the two nice-to-have items to the next release?",
+          "better_vi": "Hay mình chuyển hai mục nice-to-have sang bản release sau?",
+          "next": "wrap"
+        },
+        {
+          "text": "What if we move the two nice-to-have items to the next release?",
+          "text_vi": "Hay mình chuyển hai mục nice-to-have sang bản release sau?",
+          "score": 25,
+          "rep": {
+            "boss": 1
+          },
+          "explain_vi": "Giảm nhu cầu OT từ gốc: ưu tiên những gì khách thật sự cần.",
+          "next": "wrap"
+        },
+        {
+          "text": "Then let's skip testing on Saturday to finish faster.",
+          "text_vi": "Vậy thì thứ Bảy mình bỏ kiểm thử cho nhanh.",
+          "score": 3,
+          "explain_vi": "Bỏ test để kịp hạn là đổi OT lấy lỗi trên production. Còn tệ hơn cả cuối tuần mất đi.",
+          "react": "Skipping tests? That's not a plan. That's a ghost story.",
+          "react_vi": "Bỏ kiểm thử á? Đó không phải kế hoạch. Đó là truyện ma.",
+          "better": "What if we move the two nice-to-have items to the next release?",
+          "better_vi": "Hay mình chuyển hai mục nice-to-have sang bản release sau?",
+          "retry": true
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "npcLine": "\"Good idea. I'll bring it to Bank with the OT form and a comp day. Anything else before I go?\"",
+      "npcLine_vi": "\"Ý hay. Anh sẽ trình anh Bank cùng phiếu OT và ngày nghỉ bù. Em cần gì nữa không trước khi anh đi?\"",
+      "guide_vi": "Chốt lại bằng văn bản: phạm vi, số giờ, ai làm, nghỉ bù. Truyền đạt cho nhóm như một đề nghị, không phải mệnh lệnh.",
+      "choices": [
+        {
+          "text": "No. I'll tell everyone it's mandatory, so we don't need to discuss it with anybody.",
+          "text_vi": "Không. Em sẽ nói với mọi người là bắt buộc, để khỏi phải bàn bạc với ai.",
+          "score": 3,
+          "explain_vi": "Biến lời nhờ thành bắt buộc làm mất lòng tin, và bạn mất uy tín khi nhóm biết còn thương lượng được.",
+          "react": "Mandatory is how Fridays become Mondays. Don't do it.",
+          "react_vi": "\"Bắt buộc\" là cách để thứ Sáu biến thành thứ Hai. Đừng làm vậy.",
+          "better": "Please send the plan in writing: scope, hours, who's in, and the comp day.",
+          "better_vi": "Anh gửi kế hoạch bằng văn bản giúp em: phạm vi, số giờ, ai tham gia, và ngày nghỉ bù.",
+          "retry": true
+        },
+        {
+          "text": "Please send the plan in writing: scope, hours, who's in, and comp days.",
+          "text_vi": "Anh gửi kế hoạch bằng văn bản giúp em: phạm vi, số giờ, ai tham gia, và ngày nghỉ bù.",
+          "score": 25,
+          "rep": {
+            "team": 1,
+            "boss": 1
+          },
+          "explain_vi": "Mọi thứ rõ ràng, minh bạch, và em là cầu nối trung thực với đồng đội.",
+          "next": "end"
+        },
+        {
+          "text": "No, it's clear. But please don't call me on Sunday, I really need to rest. Thank you.",
+          "text_vi": "Không, rõ rồi ạ. Nhưng anh đừng gọi em vào Chủ nhật, em thật sự cần nghỉ ngơi. Em cảm ơn.",
+          "score": 10,
+          "explain_vi": "Ranh giới đúng, nhưng thiếu bước xác nhận bằng văn bản. Hãy chốt kế hoạch trước khi đi.",
+          "better": "Please send the plan in writing, so I can tell the team.",
+          "better_vi": "Anh gửi kế hoạch bằng văn bản giúp em để em báo nhóm.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "npcLine": "That's how you say yes and no at the same time. Scope, comp day, fair rotation, and a plan in writing. Bank signed the form in four minutes. He said, \"Also, bring pizza.\" I think that's a good sign.",
+      "npcLine_vi": "Đó là cách vừa nói có vừa nói không. Phạm vi, nghỉ bù, luân phiên công bằng, và kế hoạch bằng văn bản. Anh Bank ký phiếu trong bốn phút. Anh ấy bảo: \"Nhớ mua pizza nữa.\" Anh nghĩ đó là dấu hiệu tốt.",
+      "end": true
+    }
+  ]
+}

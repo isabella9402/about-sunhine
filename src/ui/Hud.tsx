@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
  
-import { useGame, formatClock } from '../store/gameStore';
+import { useGame, formatClock, srsToday } from '../store/gameStore';
 import { levelFromXp } from '../systems/progression';
 import { unreadCount } from '../systems/slack';
 import { inboxMissions } from '../systems/missions';
@@ -21,7 +22,10 @@ export default function Hud() {
   const srs = useGame((s) => s.srs);
   const unread = inboxMissions({ day, completed }).length;
   const slackUnread = useGame((s) => unreadCount(s.slack, s.day));
-  const due = vocab.filter((v) => (srs[v]?.due ?? day) <= day).length;
+  const today = useGame(srsToday);
+  const tickSrs = useGame((s) => s.tickSrs);
+  useEffect(() => tickSrs(), [tickSrs]);
+  const due = vocab.filter((v) => (srs[v]?.due ?? today) <= today).length;
 
   const stage = useGame((s) => s.stage);
   const profile = useGame((s) => s.profile);
