@@ -188,9 +188,10 @@ def main():
             if j < len(batches) - 1:
                 chunks.append(np.zeros(int(sr * 0.3), dtype=sm.dtype))
         samples = np.concatenate(chunks)
-        with tempfile.NamedTemporaryFile(suffix='.wav') as w:
-            sf.write(w.name, samples, sr)
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-b:a', a.bitrate,
+        with tempfile.TemporaryDirectory() as td:
+            wav_path = os.path.join(td, 'a.wav')
+            sf.write(wav_path, samples, sr)
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav_path, '-ac', '1', '-b:a', a.bitrate,
                             os.path.join(OUT, h + '.mp3')], check=True)
         if i % 25 == 0:
             print(f'{i + 1}/{len(todo)}', flush=True)
@@ -203,7 +204,7 @@ def main():
         for f in glob.glob(os.path.join(OUT, '*.mp3')):
             if os.path.basename(f)[:-4] not in items:
                 os.remove(f)
-    json.dump(sorted(items), open(MANIFEST, 'w'), indent=0)
+    json.dump(sorted(items), open(MANIFEST, 'w', encoding='utf-8', newline='\n'), indent=0)
     print('done', len(items))
 
 

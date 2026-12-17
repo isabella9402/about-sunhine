@@ -50,13 +50,14 @@ def main():
         style = tts.get_voice_style(a.voice)
         for i, (k, t) in enumerate(todo.items()):
             wav, _ = tts.synthesize(t, voice_style=style, lang='ko')
-            with tempfile.NamedTemporaryFile(suffix='.wav') as w:
-                sf.write(w.name, wav.squeeze(), tts.sample_rate)
-                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-b:a', a.bitrate,
+            with tempfile.TemporaryDirectory() as td:
+                wav_path = os.path.join(td, 'a.wav')
+                sf.write(wav_path, wav.squeeze(), tts.sample_rate)
+                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav_path, '-ac', '1', '-b:a', a.bitrate,
                                 os.path.join(OUT, k + '.mp3')], check=True)
             if i % 20 == 0:
                 print(f'{i + 1}/{len(todo)}', flush=True)
-    json.dump(sorted(items), open(MANIFEST, 'w'), indent=0)
+    json.dump(sorted(items), open(MANIFEST, 'w', encoding='utf-8', newline='\n'), indent=0)
     print('done', len(items))
 
 
