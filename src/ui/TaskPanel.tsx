@@ -1,6 +1,26 @@
 import { useGame } from '../store/gameStore';
-import { channelOf, dayDef, isDayComplete, isMainLike, missionMaxXp, missionsOfDay, nextHint, progressOf } from '../systems/missions';
+import { canGoTo, channelOf, dayDef, isDayComplete, isMainLike, missionMaxXp, missionsOfDay, navTargetNpc, nextHint, progressOf } from '../systems/missions';
 import { NPCS } from '../content';
+import { bus } from '../bus';
+
+/** Nút "🧭 Đi tới": nhân vật tự đi tới cạnh NPC rồi bắt chuyện (đóng bảng task nếu đang mở) */
+function GoToButton({ npc, className = '' }: { npc: string; className?: string }) {
+  return (
+    <button
+      className={`goto-btn ${className}`}
+      aria-label={`Đi tới ${NPCS[npc]?.name ?? npc}`}
+      title={`Đi tới ${NPCS[npc]?.name ?? npc}`}
+      onClick={(e) => {
+        e.stopPropagation();
+        const st = useGame.getState();
+        if (st.panel !== 'none') st.setPanel(st.panel);
+        bus.emit('go-to', npc);
+      }}
+    >
+      <span aria-hidden>🧭</span> Đi tới
+    </button>
+  );
+}
 
 /** Danh sách task trong ngày. `compact` = thẻ nhỏ luôn hiện trên bản đồ */
 export default function TaskPanel({ compact = false }: { compact?: boolean }) {
@@ -11,6 +31,7 @@ export default function TaskPanel({ compact = false }: { compact?: boolean }) {
   const guide = useGame((s) => s.settings.guide);
   const setPanel = useGame((s) => s.setPanel);
   const endDay = useGame((s) => s.endDay);
+  const nearNpc = useGame((s) => s.nearNpc);
 
   const missions = missionsOfDay(day);
   const main = missions.filter(isMainLike);
@@ -22,28 +43,41 @@ export default function TaskPanel({ compact = false }: { compact?: boolean }) {
 
   if (compact) {
     const current = main.find((m) => !completed.includes(m.id));
+    // đứng cạnh người cần gặp rồi thì nút "Talk" đã hiện, không cần "Đi tới"
+    const nav = navTargetNpc(p);
+    const goto = nav && nav !== nearNpc ? nav : null;
     return (
-      <button className="task-card" onClick={() => setPanel('tasks')}>
-        <div className="tc-head">
-          <small className="px-font">TODAY&apos;S TASK</small>
-          <span className="tc-dots" aria-label={`${doneMain}/${main.length}`}>
-            {main.map((m) => (
-              <i key={m.id} className={completed.includes(m.id) ? 'on' : ''} />
-            ))}
-          </span>
-          <small className="tc-count">
-            {doneMain}/{main.length}
-          </small>
-        </div>
-        {current ? (
-          <>
-            <span>{current.title}</span>
-            {showVi && hint && <em className="vi">💡 {hint}</em>}
-          </>
-        ) : (
-          <span>All tasks done! Time to clock out 🎉</span>
+      <div className={`tc-row ${goto ? 'has-goto' : ''}`}>
+        <button className="task-card" onClick={() => setPanel('tasks')}>
+          <div className="tc-head">
+            <small className="px-font">TODAY&apos;S TASK</small>
+            <span className="tc-dots" aria-label={`${doneMain}/${main.length}`}>
+              {main.map((m) => (
+                <i key={m.id} className={completed.includes(m.id) ? 'on' : ''} />
+              ))}
+            </span>
+            <small className="tc-count">
+              {doneMain}/{main.length}
+            </small>
+          </div>
+          {current ? (
+            <>
+              <span>{current.title}</span>
+              {showVi && hint && <em className="vi">💡 {hint}</em>}
+            </>
+          ) : (
+            <span>All tasks done! Time to clock out 🎉</span>
+          )}
+        </button>
+        {goto && <GoToButton npc={goto} className="tc-goto" />}
+        {!current && finished && (
+          // xong hết task: tan làm luôn từ thẻ, không phải mở 📋 rồi bấm thêm lần nữa
+          <button className="goto-btn tc-goto clockout-btn" onClick={endDay}>
+            <span>🏠</span>
+            Clock out
+          </button>
         )}
-      </button>
+      </div>
     );
   }
 
@@ -65,7 +99,7 @@ export default function TaskPanel({ compact = false }: { compact?: boolean }) {
           return (
             <li key={m.id} className={done ? 'done' : locked ? 'locked' : ''}>
               <span className="check">{done ? '✅' : locked ? '🔒' : '⬜'}</span>
-              <div>
+              <div className="task-main">
                 <b>{m.title}</b>{' '}
                 <span className={`tag ${m.kind === 'side' ? 'side' : 'main'}`}>
                   {m.kind === 'review' ? 'Review' : m.kind === 'main' ? 'Main' : 'Side'}
@@ -75,6 +109,7 @@ export default function TaskPanel({ compact = false }: { compact?: boolean }) {
                   {showVi ? ` · ${m.title_vi}` : ''}
                 </div>
               </div>
+              {canGoTo(m, p) && <GoToButton npc={m.npc} className="row-goto" />}
             </li>
           );
         })}

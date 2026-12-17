@@ -39,6 +39,10 @@ interface DayStats {
   gossip?: number;
   /** nhánh gossip đã tìm hôm nay (chơi lại ngày vẫn đếm lại được) */
   gossipIds?: string[];
+  /** XP luyện thêm (Sổ tay) hôm nay, có trần mỗi ngày */
+  practiceXp?: number;
+  /** câu luyện nói đã được thưởng hôm nay */
+  spoken?: string[];
   slack?: number;
   bugs?: number;
 }
@@ -100,6 +104,8 @@ export interface GameState {
   /** Vừa được thăng chức lên stage này: hiện màn ăn mừng (không lưu) */
   ceremony: number | null;
   evening: EveningState;
+  /** màn đang ở trước khi vào lớp tối (học xong thì quay lại đó): tổng kết ngày hoặc đang chơi (mở từ Sổ tay) */
+  eveningFrom?: Screen;
 
   // actions
   setScreen: (s: Screen) => void;
@@ -107,14 +113,14 @@ export interface GameState {
   setNearNpc: (id: string | null) => void;
   openNpc: (npcId: string, missionId: string | null) => void;
   closeDialogue: () => void;
-  recordAnswer: (score: number, firstTry: boolean, rep?: Partial<Record<RepKind, number>>, key?: string) => void;
+  recordAnswer: (score: number, firstTry: boolean, rep?: Partial<Record<RepKind, number>>, key?: string) => number;
   recordTranslation: () => void;
   completeMission: (id: string, bonusXp: number) => void;
   endDay: () => void;
   startNextDay: () => void;
   reviewWord: (id: string, correct: boolean) => void;
   /** Luyện thêm từ đã học (không đổi lịch ôn): đúng được PRACTICE_XP */
-  practiceWord: (correct: boolean) => void;
+  practiceWord: (correct: boolean, key?: string) => number;
   setPanel: (p: GameState['panel']) => void;
   setSetting: <K extends keyof GameState['settings']>(k: K, v: GameState['settings'][K]) => void;
   toast: (text: string, kind?: 'xp' | 'level' | 'info') => void;
@@ -167,6 +173,8 @@ let toastId = 1;
 
 /** XP mỗi câu đúng khi luyện thêm trong sổ tay (ít hơn ôn tập đúng lịch: 5) */
 export const PRACTICE_XP = 3;
+/** Trần XP luyện thêm mỗi ngày (khi không phải đang gỡ thiếu XP cho Review) */
+export const PRACTICE_CAP = 60;
 /** ngày review mà chưa đủ XP: luyện thêm được gấp ba để bắt kịp */
 export const practiceXpOf = (s: { day: number; completed: string[]; xp: number; stage: number }) =>
   reviewCatchUp(progressOf(s)) ? PRACTICE_XP * 3 : PRACTICE_XP;
@@ -195,7 +203,9 @@ export const useGame = create<GameState>()(
       openNpc: (npcId, missionId) => set(missionId ? { activeMission: missionId, panel: 'none' } : { idleNpc: npcId, panel: 'none' }),
       closeDialogue: () => set({ activeMission: null, idleNpc: null }),
 
-      recordAnswer: (score, firstTry, rep, key) =>
+      recordAnswer: (score, firstTry, rep, key) => {
+        // trả về số điểm thật sự được cộng (0 nếu câu này đã tính điểm rồi), để giao diện không hiện "+XP" ảo
+        let credited = 0;
         set((s) => {
           const earned = s.dayStats.earned ?? [];
           // câu này đã được điểm hôm nay rồi: không cộng lại (chống "farm" XP bằng cách tải lại trang)
@@ -206,6 +216,7 @@ export const useGame = create<GameState>()(
             const track = lesson.track ?? 'elite';
             const evEarned = s.evening.earned ?? [];
             if (evEarned.includes(key!) || s.evening.done.includes(lesson.id)) return {};
+            credited = score;
             return {
               evening: {
                 ...s.evening,
@@ -217,6 +228,7 @@ export const useGame = create<GameState>()(
           const correct = firstTry && score >= 20;
           const newRep = { ...s.rep };
           for (const [k, v] of Object.entries(rep ?? {})) newRep[k as RepKind] += v ?? 0;
+          credited = score;
           return {
             xp: s.xp + score,
             rep: newRep,
@@ -230,7 +242,9 @@ export const useGame = create<GameState>()(
               wrong: (s.dayStats.wrong ?? 0) + (score < 8 ? 1 : 0),
             },
           };
-        }),
+        });
+        return credited;
+      },
 
       recordTranslation: () =>
         set((s) => (s.activeMission && EVENING[s.activeMission] ? {} : {
@@ -247,14 +261,14 @@ export const useGame = create<GameState>()(
           const track = m.track ?? 'elite';
           set((s) => {
             const srs = { ...s.srs };
-            for (const v of m.vocab) if (!srs[v]) srs[v] = { box: 0, due: s.day + 1 };
+            m.vocab.forEach((v, i) => { if (!srs[v]) srs[v] = { box: 0, due: s.day + 1 + (i % 3) }; }); // rải từ mới ra 3 ngày cho đỡ dồn
             return {
               evening: { ...s.evening, night: s.day, done: [...s.evening.done, id], points: { ...s.evening.points, [track]: s.evening.points[track] + bonusXp } },
               vocab: [...new Set([...s.vocab, ...m.vocab])],
               srs,
             };
           });
-          get().toast(`🌙 ${m.title}  +${bonusXp} điểm lớp tối`, 'xp');
+          get().toast(`🌙 Xong bài: ${m.title} · thưởng +${bonusXp} điểm`, 'xp');
           const cert = newCert(ev, get().evening, track);
           if (cert) get().toast(`🎓 Chứng chỉ mới: ${cert.name} (${cert.name_vi})`, 'level');
           return;
@@ -265,7 +279,7 @@ export const useGame = create<GameState>()(
         const promoted = m.kind === 'review' && get().stage === m.stage && m.stage < STAGES.length;
         set((s) => {
           const srs = { ...s.srs };
-          for (const v of m.vocab) if (!srs[v]) srs[v] = { box: 0, due: s.day + 1 };
+          m.vocab.forEach((v, i) => { if (!srs[v]) srs[v] = { box: 0, due: s.day + 1 + (i % 3) }; }); // rải từ mới ra 3 ngày cho đỡ dồn
           return {
             completed: s.completed.includes(id) ? s.completed : [...s.completed, id],
             vocab: [...new Set([...s.vocab, ...m.vocab])],
@@ -290,10 +304,22 @@ export const useGame = create<GameState>()(
             : {},
         ),
 
-      practiceWord: (correct) =>
-        set((s) =>
-          correct ? { xp: s.xp + practiceXpOf(s), dayStats: { ...s.dayStats, xp: s.dayStats.xp + practiceXpOf(s) } } : {},
-        ),
+      practiceWord: (correct, key) => {
+        const s = get();
+        if (!correct) return 0;
+        const spoken = s.dayStats.spoken ?? [];
+        if (key && spoken.includes(key)) return 0;
+        const catchUp = reviewCatchUp(progressOf(s));
+        const used = s.dayStats.practiceXp ?? 0;
+        // trần mỗi ngày để không "cày" XP bằng quiz; đang thiếu XP cho Review thì bỏ trần (không thì kẹt ngày)
+        const gain = catchUp ? practiceXpOf(s) : Math.min(practiceXpOf(s), Math.max(0, PRACTICE_CAP - used));
+        if (!gain) return 0;
+        set({
+          xp: s.xp + gain,
+          dayStats: { ...s.dayStats, xp: s.dayStats.xp + gain, practiceXp: used + gain, spoken: key ? [...spoken, key] : spoken },
+        });
+        return gain;
+      },
 
       reviewWord: (id, correct) =>
         set((s) => {
@@ -373,7 +399,8 @@ export const useGame = create<GameState>()(
       recordBug: () => set((s) => ({ dayStats: { ...s.dayStats, bugs: (s.dayStats.bugs ?? 0) + 1 } })),
       closeCeremony: () => set({ ceremony: null }),
       // tối nay chỉ tính là đã học khi học xong bài (bấm "Để sau" giữa chừng thì vẫn học lại được)
-      startEvening: (id) => set({ screen: 'evening', activeMission: id, idleNpc: null, panel: 'none' }),
+      startEvening: (id) =>
+        set((s) => ({ screen: 'evening', eveningFrom: s.screen === 'evening' ? s.eveningFrom : s.screen, activeMission: id, idleNpc: null, panel: 'none' })),
       deliverSlack: (id) =>
         set((s) => {
           const cur = rollDay(s.slack, s.day);
@@ -411,7 +438,7 @@ export const useGame = create<GameState>()(
         return p as never;
       },
       partialize: (s) => ({
-        screen: s.screen === 'play' || s.screen === 'endOfDay' ? s.screen : s.screen === 'evening' ? 'endOfDay' : s.screen === 'title' || s.screen === 'character' ? 'title' : 'email',
+        screen: s.screen === 'play' || s.screen === 'endOfDay' ? s.screen : s.screen === 'evening' ? (s.eveningFrom === 'play' ? 'play' : 'endOfDay') : s.screen === 'title' || s.screen === 'character' ? 'title' : 'email',
         day: s.day,
         stage: s.stage,
         srs: s.srs,

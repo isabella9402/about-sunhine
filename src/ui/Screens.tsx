@@ -1,7 +1,7 @@
 import { VocabChip } from './WordCard';
 import { useEffect, useMemo, useState } from 'react';
 import { useGame } from '../store/gameStore';
-import { dayDef, hasNextDay, progressOf, xpShortForTomorrowReview } from '../systems/missions';
+import { dayDef, hasNextDay, missionsOfDay, progressOf, xpShortForTomorrowReview } from '../systems/missions';
 import { levelFromXp } from '../systems/progression';
 import { STAGES, MISSIONS, NPCS } from '../content';
 import { speak, stopSpeaking, ttsAvailable, voiceForSender } from '../speech/tts';
@@ -431,7 +431,9 @@ function TodayAtSunshine() {
   const profile = useGame((s) => s.profile);
   const st = useGame((s) => s.dayStats);
   const guide = useGame((s) => s.settings.guide);
-  const r = useMemo(() => buildRecap(day, profile?.name ?? 'The intern', profile?.vibe, st), [day, profile, st]);
+  const completed = useGame((s) => s.completed);
+  const slackDms = useMemo(() => missionsOfDay(day).filter((m) => m.channel === 'slack' && completed.includes(m.id)).length, [day, completed]);
+  const r = useMemo(() => buildRecap(day, profile?.name ?? 'The intern', profile?.vibe, { ...st, slackDms }), [day, profile, st, slackDms]);
   const [more, setMore] = useState(false);
   const lines = more ? r.lines : r.lines.slice(0, 2);
   return (

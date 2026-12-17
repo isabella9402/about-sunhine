@@ -72,7 +72,7 @@ export default function Hud() {
               {unread > 0 ? <span className="badge">{unread}</span> : slackUnread > 0 && <span className="badge pink">{slackUnread}</span>}
             </button>
             <button disabled={dialogueOpen} className={`icon-btn ${panel === 'notebook' ? 'on' : ''}`} onClick={() => setPanel('notebook')} aria-label="Notebook">
-              <PixelIcon name="book" />{due > 0 && <span className="badge blue">{due}</span>}
+              <PixelIcon name="book" />{due > 0 && <span className="badge blue">{Math.min(due, 10)}</span>}
             </button>
             <button disabled={dialogueOpen} className={`icon-btn ${panel === 'settings' ? 'on' : ''}`} onClick={() => setPanel('settings')} aria-label="Settings">
               <PixelIcon name="gear" />

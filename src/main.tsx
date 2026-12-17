@@ -1,14 +1,38 @@
-import { StrictMode } from 'react';
+import { Component, StrictMode, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles.css';
+
+/** Lỗi hiển thị bất ngờ: báo nhẹ nhàng thay vì để trắng màn hình (tiến trình vẫn được lưu) */
+class Boundary extends Component<{ children: ReactNode }, { err: boolean }> {
+  state = { err: false };
+  static getDerivedStateFromError() {
+    return { err: true };
+  }
+  componentDidCatch(e: unknown) {
+    console.error(e);
+  }
+  render() {
+    if (!this.state.err) return this.props.children;
+    return (
+      <div className="crash">
+        <p>😵 Ối, game vừa gặp lỗi. Tiến trình của bạn vẫn được lưu.</p>
+        <button className="btn primary" onClick={() => location.reload()}>
+          ↻ Tải lại game
+        </button>
+      </div>
+    );
+  }
+}
 
 // Chờ font pixel tải xong (nếu có mạng) để chữ hiển thị đúng ngay từ đầu.
 const fontReady = document.fonts?.load('10px "Press Start 2P"').catch(() => undefined);
 Promise.race([fontReady, new Promise((r) => setTimeout(r, 1500))]).finally(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <App />
+      <Boundary>
+        <App />
+      </Boundary>
     </StrictMode>,
   );
 });

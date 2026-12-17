@@ -164,3 +164,21 @@ describe('evening QA fixes', () => {
     expect(wentTonight(ev(20, 40), 40)).toBe(true);
   });
 });
+
+describe('evening class anytime (Notebook › Lớp tối)', () => {
+  beforeEach(() => useGame.getState().resetAll());
+  it('starting a lesson from play remembers to come back to play, any lesson, more than one a day', () => {
+    useGame.getState().setScreen('play');
+    const pick = EVENING_TRACKS.mc[5];
+    useGame.getState().startEvening(pick.id);
+    expect(useGame.getState().eveningFrom).toBe('play');
+    useGame.getState().completeMission(pick.id, 40);
+    useGame.getState().setScreen('play');
+    const second = EVENING_TRACKS.elite[2];
+    useGame.getState().startEvening(second.id);
+    useGame.getState().completeMission(second.id, 40);
+    const s = useGame.getState();
+    expect(s.evening.done).toEqual([pick.id, second.id]);
+    expect(s.evening.points).toEqual({ elite: 40, mc: 40 });
+  });
+});

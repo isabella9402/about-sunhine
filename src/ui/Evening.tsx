@@ -1,5 +1,5 @@
 // Lớp học buổi tối: thẻ mời đi học ở màn tổng kết ngày, và màn hình lớp học (dùng chung hộp thoại với task).
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NPCS, EVENING, EVENING_TRACKS } from '../content';
 import { useGame, type Track } from '../store/gameStore';
 import { CERTS, TRACK_INFO, certsOf, doneIn, tonight, wentTonight } from '../systems/evening';
@@ -13,6 +13,15 @@ export function EveningCard() {
   const t = tonight(ev, day);
   const went = wentTonight(ev, day);
   const ref = useRef<HTMLDivElement>(null);
+  const [pick, setPick] = useState(false);
+  const picker = (
+    <>
+      <button className="link-btn ev-pick" onClick={() => setPick(!pick)}>
+        {pick ? '▲ Thu gọn' : '📚 Tự chọn lớp / bài khác'}
+      </button>
+      {pick && <ClassPicker />}
+    </>
+  );
   // vừa học xong về: cuộn tới thẻ để thấy kết quả
   useEffect(() => {
     if (ev.night === day) ref.current?.scrollIntoView({ block: 'center' });
@@ -30,6 +39,7 @@ export function EveningCard() {
       <div className="evening-card done" ref={ref}>
         {banner}
         🎓 Bạn đã tốt nghiệp cả hai lớp buổi tối! <Progress />
+        {picker}
       </div>
     );
   }
@@ -38,6 +48,7 @@ export function EveningCard() {
       <div className="evening-card done" ref={ref}>
         {banner}
         🌙 Tối nay đã đi học rồi. Về nhà nghỉ ngơi thôi! <Progress />
+        {picker}
       </div>
     );
   }
@@ -65,6 +76,7 @@ export function EveningCard() {
         </button>
       </div>
       <Progress />
+      {picker}
     </div>
   );
 }
@@ -97,10 +109,11 @@ function Progress() {
 export function EveningScreen() {
   const active = useGame((s) => s.activeMission);
   const setScreen = useGame((s) => s.setScreen);
+  const from = useGame((s) => s.eveningFrom);
   const track = (Object.keys(EVENING_TRACKS) as Track[]).find((tr) => EVENING_TRACKS[tr].some((m) => m.id === active)) ?? 'elite';
   useEffect(() => {
-    if (!active) setScreen('endOfDay');
-  }, [active, setScreen]);
+    if (!active) setScreen(from === 'play' ? 'play' : 'endOfDay');
+  }, [active, setScreen, from]);
   const info = TRACK_INFO[track];
   return (
     <div className={`evening-screen ev-${track}`}>
@@ -111,6 +124,56 @@ export function EveningScreen() {
       <div className="dialog-wrap">
         <Dialogue />
       </div>
+    </div>
+  );
+}
+
+/** Sổ tay › Lớp tối: tự chọn lớp và bài để học bất cứ lúc nào (không giới hạn mỗi tối một bài).
+ *  Bài đã học có thể học lại để ôn (không cộng điểm lần nữa). */
+export function ClassPicker() {
+  const ev = useGame((s) => s.evening);
+  const startEvening = useGame((s) => s.startEvening);
+  const [track, setTrack] = useState<Track>(() => (doneIn(ev, 'elite') <= doneIn(ev, 'mc') ? 'elite' : 'mc'));
+  const info = TRACK_INFO[track];
+  const teacher = NPCS[info.teacher];
+  const next = EVENING_TRACKS[track].find((m) => !ev.done.includes(m.id));
+  return (
+    <div className="class-picker">
+      <p className="vi hint-small">Học thêm bất cứ lúc nào bạn muốn · điểm và chứng chỉ riêng, không ảnh hưởng thăng chức.</p>
+      <div className="cp-tracks">
+        {(['elite', 'mc'] as Track[]).map((tr) => (
+          <button key={tr} className={tr === track ? 'on' : ''} onClick={() => setTrack(tr)}>
+            {TRACK_INFO[tr].icon} {TRACK_INFO[tr].name}
+            <small>
+              {TRACK_INFO[tr].name_vi} · {doneIn(ev, tr)}/{EVENING_TRACKS[tr].length}
+            </small>
+          </button>
+        ))}
+      </div>
+      <div className="cp-teacher">
+        {teacher && <Portrait look={teacher.look} tint={teacher.palette.accent} size={36} />}
+        <span>
+          {teacher?.name} · {ev.points[track]} điểm
+          {certsOf(ev, track).length > 0 && <b> · 🎓 {certsOf(ev, track).slice(-1)[0].name}</b>}
+        </span>
+      </div>
+      <ul className="cp-list">
+        {EVENING_TRACKS[track].map((m) => {
+          const done = ev.done.includes(m.id);
+          return (
+            <li key={m.id} className={done ? 'done' : m === next ? 'next' : ''}>
+              <span className="cp-n">{done ? '✅' : m.n}</span>
+              <span className="cp-t">
+                {m.title}
+                <small>{m.title_vi}</small>
+              </span>
+              <button className={`btn ${m === next ? 'primary' : ''}`} onClick={() => startEvening(m.id)}>
+                {done ? '↺ Ôn lại' : '▶ Học'}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

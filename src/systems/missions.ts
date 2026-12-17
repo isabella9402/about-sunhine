@@ -95,9 +95,23 @@ export function isDayComplete(p: ProgressSnapshot): boolean {
     .every((m) => p.completed.includes(m.id));
 }
 
+/** Task chính (Main / Review) làm được ngay bây giờ: thẻ task, gợi ý và mũi tên chỉ đường cùng dựa vào đây */
+export function nextMainMission(p: ProgressSnapshot): Mission | null {
+  return missionsOfDay(p.day).find((m) => isMainLike(m) && available(m, p)) ?? null;
+}
+
+/** NPC cần tới gặp trực tiếp cho task chính tiếp theo (null nếu task đó nằm trên laptop hoặc đã hết task) */
+export function navTargetNpc(p: ProgressSnapshot): string | null {
+  const m = nextMainMission(p);
+  return m && channelOf(m) === 'talk' ? m.npc : null;
+}
+
+/** Task nói trực tiếp còn làm được (chưa xong, đã mở khóa): hiện nút "Đi tới" */
+export const canGoTo = (m: Mission, p: ProgressSnapshot) => channelOf(m) === 'talk' && available(m, p);
+
 /** Gợi ý tiếng Việt: nên làm gì tiếp theo */
 export function nextHint(p: ProgressSnapshot): string | null {
-  const next = missionsOfDay(p.day).find((m) => isMainLike(m) && available(m, p));
+  const next = nextMainMission(p);
   if (!next) {
     const review = missionsOfDay(p.day).find((m) => m.kind === 'review' && !p.completed.includes(m.id) && isUnlocked(m, p.completed));
     if (review && reviewLocked(review, p))

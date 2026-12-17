@@ -22,6 +22,8 @@ export default function PhaserGame() {
       scale: { mode: Phaser.Scale.NONE, width: ref.current.clientWidth * DPR, height: ref.current.clientHeight * DPR, zoom: 1 / DPR },
       scene: [OfficeScene],
       input: { activePointers: 2 },
+      // âm thanh do Web Audio riêng của game lo: không để Phaser mở thêm AudioContext chạy ngầm
+      audio: { noAudio: true },
       banner: false,
     });
     const el = ref.current;

@@ -4,6 +4,7 @@ import { VOCAB } from '../content';
 import { practiceXpOf, useGame } from '../store/gameStore';
 import { speak, ttsAvailable } from '../speech/tts';
 import Speaking from './Speaking';
+import { ClassPicker } from './Evening';
 
 const shuffle = <T,>(a: T[]) => {
   const b = [...a];
@@ -21,7 +22,7 @@ export default function Notebook() {
   const setPanel = useGame((s) => s.setPanel);
   const due = vocab.filter((v) => (srs[v]?.due ?? day) <= day);
   const boost = useGame((s) => practiceXpOf(s) > 3);
-  const [tab, setTab] = useState<'list' | 'review' | 'practice' | 'speak'>(due.length ? 'review' : 'list');
+  const [tab, setTab] = useState<'list' | 'review' | 'practice' | 'speak' | 'class'>(due.length ? 'review' : 'list');
 
   return (
     <div className="panel">
@@ -36,7 +37,7 @@ export default function Notebook() {
           Từ vựng
         </button>
         <button className={tab === 'review' ? 'on' : ''} onClick={() => setTab('review')}>
-          ☕ Ôn tập {due.length > 0 && `(${due.length})`}
+          ☕ Ôn tập {due.length > 0 && `(${Math.min(due.length, 10)})`}
         </button>
         <button className={tab === 'practice' ? 'on' : ''} onClick={() => setTab('practice')}>
           💪 Luyện thêm{boost && ' ×3'}
@@ -44,8 +45,11 @@ export default function Notebook() {
         <button className={tab === 'speak' ? 'on' : ''} onClick={() => setTab('speak')}>
           🎙️ Luyện nói
         </button>
+        <button className={tab === 'class' ? 'on' : ''} onClick={() => setTab('class')}>
+          🌙 Lớp tối
+        </button>
       </div>
-      {tab === 'list' ? <WordList /> : tab === 'review' ? <Review dueIds={due} /> : tab === 'speak' ? <Speaking /> : <Review key="practice" dueIds={vocab} practice />}
+      {tab === 'list' ? <WordList /> : tab === 'review' ? <Review dueIds={due} /> : tab === 'speak' ? <Speaking /> : tab === 'class' ? <ClassPicker /> : <Review key="practice" dueIds={vocab} practice />}
     </div>
   );
 }
@@ -99,13 +103,13 @@ function Review({ dueIds, practice = false }: { dueIds: string[]; practice?: boo
   const vocab = useGame((s) => s.vocab);
   const reviewWord = useGame((s) => s.reviewWord);
   const practiceWord = useGame((s) => s.practiceWord);
-  const pxp = useGame(practiceXpOf);
   const slow = useGame((s) => s.settings.slowSpeech);
   // Chốt danh sách câu hỏi khi mở tab (tối đa 10 từ)
   const [queue] = useState(() => shuffle(dueIds).slice(0, 10));
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
+  const [xpGot, setXpGot] = useState(0);
 
   const id = queue[i];
   const options = useMemo(() => {
@@ -123,7 +127,7 @@ function Review({ dueIds, practice = false }: { dueIds: string[]; practice?: boo
           <b>
             {score}/{queue.length}
           </b>
-          Hoàn thành buổi {practice ? 'luyện thêm' : 'ôn tập'}! +{score * (practice ? pxp : 5)} XP
+          Hoàn thành buổi {practice ? 'luyện thêm' : 'ôn tập'}! +{practice ? xpGot : score * 5} XP{practice && score > 0 && !xpGot ? ' (đã đủ trần XP luyện thêm hôm nay)' : ''}
         </div>
         <p className="vi">
           {practice
@@ -139,7 +143,10 @@ function Review({ dueIds, practice = false }: { dueIds: string[]; practice?: boo
     setPicked(opt);
     const ok = opt === id;
     if (ok) setScore((x) => x + 1);
-    if (practice) practiceWord(ok);
+    if (practice) {
+      const got = practiceWord(ok);
+      if (got) setXpGot((x) => x + got);
+    }
     else reviewWord(id, ok);
     if (ttsAvailable()) speak(v.term, { slow });
   };

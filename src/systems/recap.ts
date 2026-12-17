@@ -6,6 +6,8 @@ export interface RecapStats {
   firstTry?: number;
   wrong?: number;
   slack?: number;
+  /** số task qua Slack DM đã làm hôm nay (không phải tán gẫu nhưng vẫn là có dùng Slack) */
+  slackDms?: number;
   gossip?: number;
   bugs?: number;
 }
@@ -34,7 +36,8 @@ export function buildRecap(day: number, name: string, vibe: string | undefined, 
   // save cũ chưa có bộ đếm wrong: ước lượng bằng số câu không đúng ngay lần đầu
   const wrong = st.wrong ?? Math.max(0, st.answers - (st.firstTry ?? st.answers));
   if (st.answers > 0) lines.push(wrong === 0 ? L(pick(R.perfect)) : L(pick(R.wrong), wrong));
-  lines.push((st.slack ?? 0) > 0 ? L(pick(R.slack), st.slack) : L(pick(R.noSlack)));
+  if ((st.slack ?? 0) > 0) lines.push(L(pick(R.slack), st.slack));
+  else if (!st.slackDms) lines.push(L(pick(R.noSlack)));
   if ((st.gossip ?? 0) > 0) lines.push(L(pick(R.gossip), st.gossip));
   if ((st.bugs ?? 0) > 0) lines.push(L(pick(R.bugs), st.bugs));
   // tin văn phòng và tiêu đề xoay vòng theo ngày: hết một lượt mới lặp lại (không bốc ngẫu nhiên trùng hoài)

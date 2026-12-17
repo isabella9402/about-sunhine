@@ -178,12 +178,18 @@ const SOUNDS: { every: [number, number]; play: () => void }[] = [
 
 const rand = ([a, b]: [number, number]) => (a + Math.random() * (b - a)) * 1000;
 function loop(fn: () => number | void, every: [number, number]) {
+  let id = 0;
   const tick = () => {
     if (!running) return;
-    const busy = fn();
-    timers.push(window.setTimeout(tick, (typeof busy === 'number' ? busy * 1000 : 0) + rand(every)));
+    // tab ẩn / AudioContext đang ngủ: đừng xếp hàng âm thanh (mở lại sẽ phát dồn một lúc)
+    const busy = ctx && ctx.state === 'running' && !document.hidden ? fn() : undefined;
+    const i = timers.indexOf(id);
+    if (i >= 0) timers.splice(i, 1);
+    id = window.setTimeout(tick, (typeof busy === 'number' ? busy * 1000 : 0) + rand(every));
+    timers.push(id);
   };
-  timers.push(window.setTimeout(tick, rand([0.5, every[1]])));
+  id = window.setTimeout(tick, rand([0.5, every[1]]));
+  timers.push(id);
 }
 
 let murmurData: AudioBuffer | undefined;

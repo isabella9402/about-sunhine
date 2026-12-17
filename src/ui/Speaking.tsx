@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MISSIONS } from '../content';
 import type { Choice } from '../content/types';
-import { practiceXpOf, useGame } from '../store/gameStore';
+import { useGame } from '../store/gameStore';
 import { clarity, compareProsody, contour, displayWords, pronunciationTips, analyze, type Contour, type WordMark } from '../speech/prosody';
 import { loadClip, playRecording, record, recorderAvailable, stopRecordingPlayback, type Recording } from '../speech/recorder';
 import { listen, sttAvailable } from '../speech/stt';
@@ -60,7 +60,6 @@ export default function Speaking() {
   const completed = useGame((s) => s.completed);
   const slow = useGame((s) => s.settings.slowSpeech);
   const practiceWord = useGame((s) => s.practiceWord);
-  const pxp = useGame(practiceXpOf);
   const lines = useMemo(() => practiceLines(completed), [completed]);
   const [order] = useState(() => [...lines.keys()].sort(() => Math.random() - 0.5));
   const [pos, setPos] = useState(0);
@@ -72,7 +71,6 @@ export default function Speaking() {
   const [res, setRes] = useState<Result | null>(null);
   const rec = useRef<Recording | null>(null);
   const stopRef = useRef<(() => void) | null>(null);
-  const rewarded = useRef(new Set<string>());
   const resRef = useRef<HTMLDivElement>(null);
   // tăng mỗi khi đổi câu hoặc rời tab: lượt ghi âm cũ thấy số khác thì tự huỷ
   const seq = useRef(0);
@@ -164,11 +162,7 @@ export default function Speaking() {
       const scores = [p.intonation, p.rhythm, ...(c ? [c.score] : deaf ? [0] : [])];
       const total = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
       let xp = 0;
-      if (total >= 70 && !rewarded.current.has(line.en)) {
-        rewarded.current.add(line.en);
-        practiceWord(true);
-        xp = pxp;
-      }
+      if (total >= 70) xp = practiceWord(true, `speak:${line.en}`);
       setRes({
         intonation: p.intonation,
         rhythm: p.rhythm,

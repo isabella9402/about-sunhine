@@ -1,4 +1,5 @@
 import { TRACK_INFO } from '../systems/evening';
+import { MOBILE } from '../game/camera';
 import { VocabChip } from './WordCard';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MISSIONS, NPCS, missionById } from '../content';
@@ -149,6 +150,11 @@ interface Extra {
 interface Feedback extends Extra {
   choice: Choice;
   index: number;
+  /** điểm gốc của câu (trước khi chia đôi vì trả lời lại): dùng để xếp loại */
+  base: number;
+  /** điểm thật sự được cộng (0 nếu câu này đã tính điểm từ trước, ví dụ sau khi tải lại trang) */
+  credited: number;
+  firstTry: boolean;
 }
 
 function MissionDialogue({ missionId }: { missionId: string }) {
@@ -170,6 +176,8 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   const [tried, setTried] = useState<number[]>([]);
   const [showVi, setShowVi] = useState(false);
   const [showGuide, setShowGuide] = useState(guide === 'always');
+  const [showWhy, setShowWhy] = useState(false);
+  const shownAt = useRef(0);
   const [earned, setEarned] = useState(0);
   const [finished, setFinished] = useState(false);
 
@@ -185,6 +193,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
     if (sound) speak(node.npcLine, { voice: voiceForNpc(npc.id), slow });
     setShowVi(false);
     setShowGuide(guide === 'always');
+    setShowWhy(false);
     setTried([]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nodeId]);
@@ -198,24 +207,28 @@ function MissionDialogue({ missionId }: { missionId: string }) {
       // Đáp án sai (phải chọn lại) không được điểm.
       const score = answerScore(choice, firstTry);
       const bonus = score > 0 ? (extra.bonus ?? 0) : 0;
-      recordAnswer(score + bonus, firstTry, choice.rep, `${missionId}:${nodeId}`);
+      const credited = recordAnswer(score + bonus, firstTry, choice.rep, `${missionId}:${nodeId}`);
       if (isGossip(choice)) useGame.getState().findGossip(missionId);
-      setEarned((e) => e + score + bonus);
+      setEarned((e) => e + credited);
+      shownAt.current = Date.now();
       // Đọc to câu trả lời vừa chọn để luyện nghe
       // NPC phản ứng bằng lời (đúng tính cách) sau câu chưa tốt của người chơi
       const st = useGame.getState().settings;
       const reactNow = () => choice.react && speak(choice.react, { voice: voiceForNpc(npc.id), slow: st.slowSpeech });
       if (st.sound && !extra.said) speak(choice.text, { voice: PLAYER_VOICE, slow: st.slowSpeech, then: reactNow });
       else if (st.sound) reactNow();
-      setFeedback({ ...extra, bonus, choice: { ...choice, score }, index });
+      setFeedback({ ...extra, bonus, choice: { ...choice, score }, index, base: choice.score, credited, firstTry });
     },
     [feedback, tried, recordAnswer, missionId, nodeId, npc.id],
   );
 
   const proceed = useCallback(() => {
     if (!feedback) return;
+    // bấm đúp vào đáp án: cú bấm thứ hai rơi vào nút Continue, bỏ qua nó
+    if (Date.now() - shownAt.current < 350) return;
     const { choice, index } = feedback;
     setFeedback(null);
+    setShowWhy(false);
     if (choice.retry) {
       setTried((t) => [...t, index]);
       return;
@@ -230,7 +243,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
     close();
     const s = useGame.getState();
     if (mission.kind !== 'evening' && isDayComplete({ day: s.day, completed: s.completed })) {
-      s.toast('🎉 Bạn đã xong mọi task chính! Mở 📋 để Clock out.', 'info');
+      s.toast('🎉 Bạn đã xong mọi task chính! Bấm 🏠 Clock out để tan làm.', 'info');
     }
   }, [finished, completeMission, close, mission]);
 
@@ -259,18 +272,39 @@ function MissionDialogue({ missionId }: { missionId: string }) {
   // màn nhỏ: nhận xét + nút Tiếp tục nằm dưới mép hộp thoại, cuộn tới để người chơi thấy ngay
   const fbRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  // đáp án nằm dưới mép màn hình (điện thoại): hiện nút "▼ Chọn câu trả lời"
+  const ansRef = useRef<HTMLDivElement>(null);
+  const [ansHidden, setAnsHidden] = useState(false);
+  useEffect(() => {
+    const el = ansRef.current;
+    const root = boxRef.current;
+    setAnsHidden(false);
+    if (!el || !root || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([e]) => setAnsHidden(e.intersectionRect.height < Math.min(70, e.boundingClientRect.height)),
+      { root, threshold: [0, 0.05, 0.1, 0.2, 0.4] },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [nodeId, feedback]);
   useEffect(() => {
     if (feedback) fbRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [feedback]);
   useEffect(() => {
     boxRef.current?.scrollTo({ top: 0 });
   }, [nodeId]);
-  const grade = feedback ? gradeOf(feedback.choice.score) : null;
+  // xếp loại theo chất lượng câu trả lời (điểm gốc / kết quả chấm câu viết), không theo điểm đã trừ vì chọn lại
+  const grade = feedback ? (feedback.review?.grade ?? gradeOf(feedback.base)) : null;
   const gossip = !!feedback && isGossip(feedback.choice);
   const gossipFound = useGame((s) => s.gossip?.length ?? 0);
 
   return (
     <div className="dialog" ref={boxRef}>
+      {ansHidden && !feedback && !node.end && (
+        <button className="scroll-hint" onClick={() => ansRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })}>
+          ▼ Chọn câu trả lời
+        </button>
+      )}
       <div className="mission-title">
         <span className="px-font">
           {mission.kind === 'review' ? 'PERFORMANCE REVIEW' : mission.kind === 'main' ? 'MAIN TASK' : mission.kind === 'evening' ? `${TRACK_INFO[mission.track ?? 'elite'].icon} ${TRACK_INFO[mission.track ?? 'elite'].name.toUpperCase()} · LESSON ${mission.n}` : 'SIDE TASK'}
@@ -331,7 +365,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
                   🔊
                 </button>
               )}
-              {guide !== 'vocab-only' && feedback.choice.react_vi && <div className="react-vi">{feedback.choice.react_vi}</div>}
+              {(guide !== 'vocab-only' || showWhy) && feedback.choice.react_vi && <div className="react-vi">{feedback.choice.react_vi}</div>}
             </div>
           )}
           <div className="fb-head">
@@ -347,7 +381,14 @@ function MissionDialogue({ missionId }: { missionId: string }) {
                 {GRADE_UI[grade].icon} <b>{GRADE_UI[grade].title}</b>
               </>
             )}
-            {feedback.choice.score > 0 && <span className="fb-xp">+{feedback.choice.score} {unit}</span>}
+            {feedback.credited > 0 ? (
+              <span className="fb-xp">
+                +{feedback.credited} {unit}
+                {!feedback.firstTry && <small> (½ vì chọn lại)</small>}
+              </span>
+            ) : (
+              feedback.choice.score > 0 && <span className="fb-xp muted">đã tính điểm trước đó</span>
+            )}
           </div>
           {feedback.said !== undefined && feedback.marks ? (
             <div className="said">
@@ -399,7 +440,12 @@ function MissionDialogue({ missionId }: { missionId: string }) {
               {showVi && feedback.choice.text_vi && <small className="choice-vi">{feedback.choice.text_vi}</small>}
             </p>
           )}
-          {guide !== 'vocab-only' && !feedback.review && <p className="vi">{feedback.choice.explain_vi}</p>}
+          {!feedback.review && feedback.choice.explain_vi && (guide !== 'vocab-only' || showWhy) && <p className="vi">{feedback.choice.explain_vi}</p>}
+          {!feedback.review && feedback.choice.explain_vi && guide === 'vocab-only' && !showWhy && (
+            <button className="tip-btn" onClick={() => setShowWhy(true)}>
+              💡 Vì sao?
+            </button>
+          )}
           {!gossip && !feedback.review && feedback.model && feedback.model !== feedback.choice.text && (
             <p className="better">
               📝 Câu mẫu: “{feedback.model}”{' '}
@@ -438,8 +484,10 @@ function MissionDialogue({ missionId }: { missionId: string }) {
           </button>
         </div>
       ) : (
+        <div ref={ansRef}>
         <AnswerArea
           key={nodeId + ':' + tried.join(',')}
+          recipient={npc.name.split(' ')[0]}
           choices={node.choices!}
           channel={channel}
           order={order}
@@ -465,6 +513,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
         </div>
           )}
         />
+        </div>
       )}
     </div>
   );
@@ -489,6 +538,7 @@ function AnswerArea({
   tried,
   onChoose,
   renderPick,
+  recipient,
 }: {
   choices: Choice[];
   channel: 'talk' | 'slack' | 'email';
@@ -496,6 +546,7 @@ function AnswerArea({
   tried: number[];
   onChoose: (c: Choice, i: number, extra?: Extra) => void;
   renderPick: () => React.ReactNode;
+  recipient?: string;
 }) {
   const setSetting = useGame((s) => s.setSetting);
   const { mode, canSpeak, canWrite } = useAnswerMode();
@@ -510,6 +561,7 @@ function AnswerArea({
 
   return (
     <div className="answer-area">
+      {(canSpeak || canWrite) && (
       <div className="mode-tabs">
         {tabs.map((t) => (
           <button
@@ -524,9 +576,10 @@ function AnswerArea({
           </button>
         ))}
       </div>
+      )}
       {mode === 'pick' && renderPick()}
       {mode === 'speak' && <SpeakMode choices={choices} order={avail} great={great} onChoose={onChoose} />}
-      {mode === 'write' && <WriteMode choices={choices} channel={channel} onChoose={onChoose} />}
+      {mode === 'write' && <WriteMode choices={choices} channel={channel} onChoose={onChoose} recipient={recipient} />}
     </div>
   );
 }
@@ -593,13 +646,13 @@ function SpeakMode({ choices, order, great, onChoose }: { choices: Choice[]; ord
   );
 }
 
-function WriteMode({ choices, channel, onChoose }: { choices: Choice[]; channel: 'talk' | 'slack' | 'email'; onChoose: (c: Choice, i: number, e?: Extra) => void }) {
+function WriteMode({ choices, channel, onChoose, recipient }: { choices: Choice[]; channel: 'talk' | 'slack' | 'email'; onChoose: (c: Choice, i: number, e?: Extra) => void; recipient?: string }) {
   const [text, setText] = useState('');
   const [msg, setMsg] = useState('');
   const submit = () => {
     const t = text.trim();
     if (t.split(/\s+/).length < 2) return setMsg('Viết ít nhất một câu ngắn nhé.');
-    const review = reviewWriting(t, choices, channel);
+    const review = reviewWriting(t, choices, channel, { recipient });
     const great = choices.reduce((b, c) => (c.score > b.score ? c : b), choices[0]);
     const score = review.grade === 'great' ? great.score : review.grade === 'ok' ? Math.round(great.score * 0.5) : 0;
     const choice: Choice = {
@@ -620,8 +673,15 @@ function WriteMode({ choices, channel, onChoose }: { choices: Choice[]; channel:
         rows={3}
         placeholder="Type your reply in English…"
         onChange={(e) => setText(e.target.value)}
+        // bàn phím điện thoại bật lên: đẩy ô viết + nút Gửi vào vùng nhìn thấy
+        onFocus={(e) => {
+          const el = e.currentTarget;
+          setTimeout(() => el.closest('.write-mode')?.scrollIntoView({ block: 'end', behavior: 'smooth' }), 350);
+        }}
         onKeyDown={(e) => {
           e.stopPropagation();
+          // điện thoại: Enter xuống dòng (viết email nhiều dòng), gửi bằng nút Send; gõ tiếng Việt (IME) thì bỏ qua
+          if (e.nativeEvent.isComposing || MOBILE) return;
           if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
             submit();

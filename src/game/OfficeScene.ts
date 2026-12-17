@@ -13,7 +13,7 @@ import { DPR, baseZoomFor, clampZoom, fitZoomFor, snapZoom } from './camera';
 import { WALL_DECOR } from './wallDecor';
 import { MISSIONS, NPCS } from '../content';
 import { useGame } from '../store/gameStore';
-import { npcStatus, progressOf } from '../systems/missions';
+import { navTargetNpc, npcStatus, progressOf } from '../systems/missions';
 import { bus } from '../bus';
 import { OfficeFun, type Speaker } from './fun';
 import { OfficeLife } from './life';
@@ -103,6 +103,13 @@ export class OfficeScene extends Phaser.Scene {
   private following = true;
   private drag: { x: number; y: number; sx: number; sy: number; moved: boolean } | null = null;
   private pinch: { dist: number; zoom: number } | null = null;
+  /* ---- mũi tên chỉ đường tới NPC của task chính khi họ ở ngoài màn hình ---- */
+  /** NPC của task chính tiếp theo (cập nhật cùng dấu "!" trên đầu) */
+  private navNpc: string | null = null;
+  private navArrow?: Phaser.GameObjects.Image;
+  private navLabel?: Phaser.GameObjects.Text;
+  private navShown: string | null = null;
+  private navBob = { v: 0 };
 
   constructor() {
     super('office');
@@ -211,6 +218,7 @@ export class OfficeScene extends Phaser.Scene {
     this.tweens.add({ targets: this.target, alpha: 0.3, yoyo: true, repeat: -1, duration: 400 });
 
     this.setupInput();
+    this.makeNavArrow();
 
     const cam = this.cameras.main;
     cam.setRoundPixels(true);
@@ -234,6 +242,7 @@ export class OfficeScene extends Phaser.Scene {
     );
     this.unsub.push(bus.on('talk-request', () => this.tryTalk()));
     this.unsub.push(bus.on('map-overview', () => this.toggleOverview()));
+    this.unsub.push(bus.on('go-to', (id) => this.goTo(id as string)));
     this.unsub.push(
       bus.on('slack', (id) => {
         const n = this.npcs.get(id as string);
@@ -544,6 +553,7 @@ export class OfficeScene extends Phaser.Scene {
 
   private refreshMarkers() {
     const p = progressOf(useGame.getState());
+    this.navNpc = navTargetNpc(p);
     for (const n of this.npcs.values()) {
       const st = npcStatus(n.id, p);
       n.marker.setVisible(st !== 'idle');
@@ -927,6 +937,17 @@ export class OfficeScene extends Phaser.Scene {
     this.showTarget(path.length ? path[path.length - 1] : null);
   }
 
+  /** Nút "🧭 Đi tới": tự đi tới ô cạnh NPC (đang đi lại thì tới chỗ họ đang đứng, lệch thì đuổi theo) rồi bắt chuyện,
+   *  giống như chạm vào NPC trên bản đồ */
+  private goTo(id: string) {
+    const n = this.npcs.get(id);
+    if (!n || this.isBlocked()) return;
+    this.pendingTries = 0;
+    if (!this.following) this.resumeFollowing();
+    if (!this.moving && this.canTalkFrom(this.tile, n)) return this.talkTo(n);
+    this.goTalk(id);
+  }
+
   private tryTalk() {
     // đang nhìn về phía ghế của mình: ngồi xuống (ưu tiên hơn người ngồi cạnh)
     const f = DELTA[this.dir];
@@ -1060,6 +1081,7 @@ export class OfficeScene extends Phaser.Scene {
     this.life?.update();
     this.playerLabel?.setPosition(Math.round(this.player.x), Math.round(this.player.y - SPRITE_H));
     this.syncNpcTags();
+    this.updateNavArrow();
     if (this.isBlocked()) {
       this.path = [];
       this.pendingNpc = null;
@@ -1067,7 +1089,11 @@ export class OfficeScene extends Phaser.Scene {
       this.showTarget(null);
       return;
     }
-    if (this.moving) return;
+    if (this.moving) {
+      // đang tự đi theo đường (chạm bản đồ / "Đi tới"): người vừa đứng cạnh lúc nãy không còn ở cạnh, ẩn nút "Talk to …" cũ
+      if (this.path.length && useGame.getState().nearNpc) useGame.getState().setNearNpc(null);
+      return;
+    }
 
     const held = this.heldDir();
     if (held) {
@@ -1111,6 +1137,111 @@ export class OfficeScene extends Phaser.Scene {
       const near = this.nearestNpc()?.id ?? null;
       if (useGame.getState().nearNpc !== near) useGame.getState().setNearNpc(near);
     }
+  }
+
+  /* ------------------------------ chỉ đường ------------------------------ */
+  /** Mũi tên + bảng tên ở mép màn hình. Vẽ theo px màn hình (scrollFactor 0, scale 1/zoom) nên luôn cùng cỡ dù zoom/chụm */
+  private makeNavArrow() {
+    const S = Math.round(34 * DPR);
+    this.canvasTex('nav-arrow', S, S, (c) => {
+      // đĩa tối (nổi trên mọi nền sàn) + mũi tên vàng chỉ sang phải, viền tối kiểu pixel art của game
+      const m = S / 34;
+      c.beginPath();
+      c.arc(17 * m, 17 * m, 15.5 * m, 0, Math.PI * 2);
+      c.fillStyle = 'rgba(27,31,58,0.82)';
+      c.fill();
+      c.lineWidth = 1.5 * m;
+      c.strokeStyle = '#ffd166';
+      c.stroke();
+      c.beginPath();
+      c.moveTo(28 * m, 17 * m);
+      c.lineTo(10 * m, 8 * m);
+      c.lineTo(14.5 * m, 17 * m);
+      c.lineTo(10 * m, 26 * m);
+      c.closePath();
+      c.lineJoin = 'round';
+      c.fillStyle = '#ffd166';
+      c.fill();
+    }).setFilter(Phaser.Textures.FilterMode.LINEAR);
+    this.navArrow = this.add.image(0, 0, 'nav-arrow').setScrollFactor(0).setDepth(20000).setVisible(false);
+    this.navLabel = this.add
+      .text(0, 0, '', {
+        fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
+        fontSize: `${Math.round(11 * DPR)}px`,
+        fontStyle: '800',
+        color: '#ffd166',
+        backgroundColor: 'rgba(27,31,58,0.88)',
+        padding: { x: Math.round(5 * DPR), y: Math.round(2 * DPR) },
+      })
+      .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setDepth(20000)
+      .setVisible(false);
+    this.navLabel.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
+    document.fonts?.ready.then(() => this.navLabel?.active && this.navLabel.updateText());
+    this.tweens.add({ targets: this.navBob, v: 1, yoyo: true, repeat: -1, duration: 450, ease: 'Sine.inOut' });
+  }
+
+  private hideNav() {
+    if (this.navArrow?.visible) {
+      this.navArrow.setVisible(false);
+      this.navLabel!.setVisible(false);
+    }
+  }
+
+  /** Mỗi khung: NPC cần gặp nằm ngoài phần bản đồ nhìn thấy (giữa HUD trên và thẻ task dưới) thì hiện mũi tên ở mép
+   *  chỉ về phía họ. Chỉ tính số, không tạo object mới. */
+  private updateNavArrow() {
+    const arrow = this.navArrow;
+    const label = this.navLabel;
+    if (!arrow || !label) return;
+    const id = this.pendingNpc ?? this.navNpc;
+    const n = id ? this.npcs.get(id) : undefined;
+    if (!n || this.isBlocked()) return this.hideNav();
+    const cam = this.cameras.main;
+    const z = cam.zoom;
+    const { width: w, height: h } = this.scale.gameSize;
+    const top = this.hudPad;
+    const bottom = h - this.hudPadBottom;
+    // vị trí (px canvas) của thân NPC trên màn hình
+    const sx = (n.sprite.x - cam.worldView.x) * z;
+    const sy = (n.sprite.y - SPRITE_H * 0.6 - cam.worldView.y) * z;
+    const inset = 6 * DPR;
+    if (sx >= inset && sx <= w - inset && sy >= inset && sy <= h - inset) {
+      // trong khung hình và không bị HUD / thẻ task che: đã thấy rồi (có dấu "!" trên đầu), không cần mũi tên
+      const hr = this.hudRects;
+      let covered = false;
+      for (let i = 0; i < hr.length; i += 4) if (sx >= hr[i] && sx <= hr[i + 2] && sy >= hr[i + 1] && sy <= hr[i + 3]) covered = true;
+      if (!covered) return this.hideNav();
+    }
+    if (this.navShown !== id) {
+      this.navShown = id;
+      label.setText(NPCS[n.id]?.name ?? n.id);
+    }
+    // giao tia (tâm vùng nhìn thấy → NPC) với khung lùi vào trong một khoảng
+    const m = 24 * DPR;
+    const l = m, r = w - m, t = top + m, b = Math.max(t, bottom - m);
+    const cx = (l + r) / 2, cy = (t + b) / 2;
+    const dx = sx - cx, dy = sy - cy;
+    let k = Infinity;
+    if (dx > 0) k = Math.min(k, (r - cx) / dx);
+    else if (dx < 0) k = Math.min(k, (l - cx) / dx);
+    if (dy > 0) k = Math.min(k, (b - cy) / dy);
+    else if (dy < 0) k = Math.min(k, (t - cy) / dy);
+    if (!Number.isFinite(k)) return this.hideNav();
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len;
+    const bob = this.navBob.v * 4 * DPR;
+    const ax = cx + dx * k + ux * bob;
+    const ay = cy + dy * k + uy * bob;
+    // bảng tên nằm phía trong mũi tên, không tràn khỏi khung
+    const hw = label.width / 2 + 4 * DPR, hh = label.height / 2 + 4 * DPR;
+    const lx = Phaser.Math.Clamp(ax - ux * (20 * DPR + hw), hw, w - hw);
+    const ly = Phaser.Math.Clamp(ay - uy * (18 * DPR + hh), top + hh, Math.max(top + hh, bottom - hh));
+    // scrollFactor 0: camera vẫn phóng quanh tâm màn hình, đổi px màn hình → toạ độ trước khi phóng
+    const ox = w / 2, oy = h / 2;
+    arrow.setPosition(ox + (ax - ox) / z, oy + (ay - oy) / z).setRotation(Math.atan2(dy, dx)).setScale(1 / z).setVisible(true);
+    label.setPosition(ox + (lx - ox) / z, oy + (ly - oy) / z).setScale(1 / z).setVisible(true);
   }
 
   /* ------------------------------ camera ------------------------------ */
@@ -1182,9 +1313,17 @@ export class OfficeScene extends Phaser.Scene {
   private hudPad = 0;
   /** Chiều cao (px màn hình) thẻ nhiệm vụ / hộp thoại phía dưới đè lên canvas */
   private hudPadBottom = 0;
+  /** Khung (px canvas) các khối giao diện đè lên bản đồ: [x0, y0, x1, y1, …]; NPC nằm dưới đó coi như không nhìn thấy */
+  private hudRects: number[] = [];
   private measureHud() {
     if (typeof document === 'undefined') return;
     const c = this.game.canvas.getBoundingClientRect();
+    const rects: number[] = [];
+    document.querySelectorAll('.player-card, .hud-buttons, .bottom-left .tc-row, .dialog-wrap .dialog').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width && r.height) rects.push((r.left - c.left) * DPR, (r.top - c.top) * DPR, (r.right - c.left) * DPR, (r.bottom - c.top) * DPR);
+    });
+    this.hudRects = rects;
     let bottom = 0;
     document.querySelectorAll('.player-card, .hud-buttons').forEach((el) => {
       const r = el.getBoundingClientRect();

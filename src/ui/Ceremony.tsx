@@ -36,8 +36,10 @@ export default function Ceremony() {
   // Esc / Enter đóng như các panel khác
   useEffect(() => {
     if (!stage) return;
+    const openedAt = Date.now();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' || e.key === 'Enter') {
+      // bấm Enter liên tục từ màn Review: đợi một chút mới cho đóng, kẻo lỡ mất màn thăng chức
+      if (e.key === 'Escape' || (e.key === 'Enter' && Date.now() - openedAt > 1500)) {
         e.preventDefault();
         e.stopPropagation();
         close();

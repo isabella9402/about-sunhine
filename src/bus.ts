@@ -8,6 +8,8 @@ export type BusEvent =
   | 'talk-request'
   /** React → Phaser: bật/tắt chế độ xem toàn cảnh bản đồ */
   | 'map-overview'
+  /** React → Phaser: tự đi tới cạnh NPC (id) rồi bắt chuyện (nút "🧭 Đi tới" trên thẻ task / danh sách task) */
+  | 'go-to'
   /** React → Phaser: có tin Slack mới, người gửi (id NPC) đang gõ phím */
   | 'slack';
 

@@ -135,7 +135,11 @@ export function speak(text: string, opts: SpeakOpts = {}) {
     audio.src = `./audio/${k}.mp3`;
     audio.playbackRate = opts.slow ? 0.8 : 1;
     audio.preservesPitch = true;
-    audio.play().catch(() => speakSystem(text, voice, opts.slow));
+    const mine = speakSeq;
+    // play() bị huỷ (dừng / sang câu khác) thì thôi, chỉ đọc bằng giọng máy khi file thật sự lỗi
+    audio.play().catch((e) => {
+      if (e?.name !== 'AbortError' && mine === speakSeq) speakSystem(text, voice, opts.slow);
+    });
     return;
   }
   speakSystem(text, voice, opts.slow);
@@ -163,6 +167,8 @@ function speakSystem(text: string, voice: string, slow?: boolean) {
 
 export function stopSpeaking() {
   afterEnd = null;
+  // câu đang chờ tải bị bỏ: không cho nó "đọc bù" bằng giọng máy sau này
+  speakSeq++;
   if (audio) audio.pause();
   synth?.cancel();
 }
@@ -178,7 +184,10 @@ export function speakKo(text: string, opts: { then?: () => void } = {}) {
     hookAudio(audio);
     audio.src = `./audio/ko/${k}.mp3`;
     audio.playbackRate = 1;
-    audio.play().catch(() => speakKoSystem(text));
+    const mine = speakSeq;
+    audio.play().catch((e) => {
+      if (e?.name !== 'AbortError' && mine === speakSeq) speakKoSystem(text);
+    });
     return;
   }
   speakKoSystem(text);
