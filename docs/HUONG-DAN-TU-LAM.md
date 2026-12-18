@@ -114,12 +114,14 @@ Kiểm tra: `ffmpeg -version`, `git --version`, `gh --version`, `py -3.12 --vers
 
 ## 5. Chia việc với Claude để tiết kiệm token
 
+**Quy tắc:** việc nào bạn có thể tự làm thủ công, Claude phải **hỏi trước** và để bạn quyết định ai làm. Ví dụ: tạo giọng, deploy, chơi thử, nghe thử giọng mẫu, push/pull.
+
 | Việc | Ai làm | Ghi chú |
 |---|---|---|
 | Viết nội dung, code, test | Claude | Một agent viết nội dung, Claude làm code. Chỉ sửa đúng câu cần sửa để ít clip phải tạo lại |
 | Tạo giọng đọc | **Bạn** | Mục 1 |
 | Chạy toàn bộ test | Claude | Sau khi bạn push giọng |
-| Deploy | Bạn hoặc Claude | Mục 2 |
+| Deploy | **Bạn** | Mục 2. Claude không tự deploy, chỉ báo "test đạt, sẵn sàng deploy" |
 | Chơi thử và góp ý | **Bạn** | Mục 3, thay cho đội QA bằng agent |
 
 Mẹo: gom nhiều yêu cầu vào một tin nhắn, nói rõ "làm gọn" nếu không cần QA, và không cần Claude báo tiến độ giữa chừng.

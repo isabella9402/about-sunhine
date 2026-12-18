@@ -103,8 +103,10 @@ Mỗi bài có 4–6 nút quyết định. Đa số nút có 3 lựa chọn. Khu
 5. **Commit** lên nhánh `claude/stoic-gates-94ke85`.
 6. **Tạo giọng** trên máy Windows (xem `HUONG-DAN-TU-LAM.md`), push lên.
 7. **Chạy toàn bộ test** (phải đạt 100%) và `npx vite build`.
-8. **Deploy**: `git push origin claude/stoic-gates-94ke85:main`, rồi chờ Actions báo ✅.
+8. **Deploy (chủ game tự làm)**: `git push origin claude/stoic-gates-94ke85:main`, rồi chờ Actions báo ✅. Claude không tự deploy.
 9. **Chơi thử trên iPhone** theo checklist và góp ý. Góp ý sẽ vào đợt sau.
+
+**Việc làm thủ công được** (tạo giọng, deploy, chơi thử, nghe thử giọng mẫu…): Claude phải hỏi trước, chủ game quyết định ai làm.
 
 Muốn tách đợt (deploy riêng): đợt trước chưa lên main thì đợt sau chưa commit, hoặc khi deploy chỉ đưa các commit của đợt trước lên main.
 
