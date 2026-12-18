@@ -13,6 +13,7 @@ import { listen, sttAvailable } from '../speech/stt';
 import { roleOf, channelOf, idleLine, isDayComplete, missionsOfDay, progressOf, xpShortForReview } from '../systems/missions';
 import { PLAYER_VOICE, speak, speakKo, stopSpeaking, ttsAvailable, voiceForNpc } from '../speech/tts';
 import Portrait from './Portrait';
+import EveningPractice, { type KoChunk } from './EveningPractice';
 
 const GRADE_UI = {
   great: { icon: '✅', title: 'Great answer!' },
@@ -335,7 +336,7 @@ function MissionDialogue({ missionId }: { missionId: string }) {
         <p className={`line msg ${channel}`}>{node.npcLine}</p>
       )}
       {showVi && <p className="line-vi">{node.npcLine_vi}</p>}
-      {node.ko && <KoLine ko={node.ko} vi={node.ko_vi} />}
+      {node.ko && <KoLine ko={node.ko} vi={node.ko_vi} chunks={node.ko_chunks} />}
       <SpeechTools
         text={node.npcLine}
         voice={voiceForNpc(npc.id)}
@@ -468,6 +469,10 @@ function MissionDialogue({ missionId }: { missionId: string }) {
               {showVi && feedback.choice.better_vi && <small className="choice-vi">{feedback.choice.better_vi}</small>}
             </p>
           )}
+          {mission.kind === 'evening' && !feedback.choice.retry && !feedback.review && node.choices?.length ? (() => {
+            const best = node.choices.reduce((b: Choice, c: Choice) => (c.score > b.score ? c : b));
+            return <EveningPractice en={best.text} vi={best.text_vi} ko={node.ko} koVi={node.ko_vi} chunks={node.ko_chunks} />;
+          })() : null}
           <button className="btn primary wide" onClick={proceed}>
             {feedback.choice.retry ? 'Try again ↺' : 'Continue →'} <span className="key-hint">Enter</span>
           </button>
@@ -700,7 +705,8 @@ function WriteMode({ choices, channel, onChoose, recipient }: { choices: Choice[
 }
 
 /** Lớp MC song ngữ: câu tiếng Hàn (chữ Hangul + bản dịch), bấm 🔊 để nghe giọng tiếng Hàn */
-function KoLine({ ko, vi }: { ko: string; vi?: string }) {
+function KoLine({ ko, vi, chunks }: { ko: string; vi?: string; chunks?: KoChunk[] }) {
+  const [split, setSplit] = useState(false);
   return (
     <div className="ko-box">
       <div className="ko-row">
@@ -712,6 +718,23 @@ function KoLine({ ko, vi }: { ko: string; vi?: string }) {
         </button>
       </div>
       {vi && <div className="ko-vi">{vi}</div>}
+      {chunks && chunks.length > 1 && (
+        <button className="link-btn" onClick={() => setSplit((x) => !x)}>
+          {split ? '▲ Ẩn phân tích' : '🧩 Tách cụm tiếng Hàn'}
+        </button>
+      )}
+      {split && chunks && (
+        <div className="ko-chunks">
+          {chunks.map((c, i) => (
+            <span key={i} className="ko-chunk" lang="ko">
+              <b>{c.ko}</b>
+              <i>{c.rr}</i>
+              {c.vi}
+              {c.note_vi && <small>💡 {c.note_vi}</small>}
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

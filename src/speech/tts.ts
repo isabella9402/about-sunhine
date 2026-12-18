@@ -35,6 +35,11 @@ export const clipUrl = (voice: string, text: string) => {
   const k = audioKey(voice, text);
   return available.has(k) ? `./audio/${k}.mp3` : null;
 };
+/** clip tiếng Hàn thu sẵn (null nếu chưa có) */
+export const clipUrlKo = (text: string) => {
+  const k = audioKey('ko', text);
+  return availableKo.has(k) ? `./audio/ko/${k}.mp3` : null;
+};
 
 let audio: HTMLAudioElement | null = null;
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;

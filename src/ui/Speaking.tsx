@@ -7,12 +7,39 @@ import { useGame } from '../store/gameStore';
 import { clarity, compareProsody, contour, displayWords, pronunciationTips, analyze, type Contour, type WordMark } from '../speech/prosody';
 import { loadClip, playRecording, record, recorderAvailable, stopRecordingPlayback, type Recording } from '../speech/recorder';
 import { listen, sttAvailable } from '../speech/stt';
-import { PLAYER_VOICE, clipUrl, speak, stopSpeaking } from '../speech/tts';
+import { PLAYER_VOICE, clipUrl, speak, speakKo, stopSpeaking } from '../speech/tts';
 
-interface Line {
+export interface Line {
+  /** câu cần nói (tiếng Anh, hoặc tiếng Hàn khi lang = 'ko') */
   en: string;
   vi?: string;
   url: string;
+}
+
+/** Rõ chữ cho tiếng Hàn: so từng âm tiết Hangul (bỏ khoảng trắng, dấu câu); một từ đạt khi máy nghe ra ≥ 60% âm tiết */
+export function koClarity(target: string, heard: string[]): { words: WordMark[]; score: number } {
+  const syl = (t: string) => [...t.replace(/[^\uac00-\ud7a3]/g, '')];
+  const words = target.split(/\s+/).filter(Boolean);
+  const flat = words.flatMap((w, wi) => syl(w).map((c) => ({ c, wi })));
+  let best: boolean[] = flat.map(() => false);
+  for (const alt of heard) {
+    const h = syl(alt);
+    const L = Array.from({ length: flat.length + 1 }, () => new Array(h.length + 1).fill(0));
+    for (let i = flat.length - 1; i >= 0; i--)
+      for (let j = h.length - 1; j >= 0; j--) L[i][j] = flat[i].c === h[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const ok = flat.map(() => false);
+    for (let i = 0, j = 0; i < flat.length && j < h.length; ) {
+      if (flat[i].c === h[j]) { ok[i] = true; i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) i++;
+      else j++;
+    }
+    if (ok.filter(Boolean).length > best.filter(Boolean).length) best = ok;
+  }
+  const marks = words.map((w, wi) => {
+    const mine = flat.map((f, i) => (f.wi === wi ? best[i] : null)).filter((x) => x !== null);
+    return { text: w, ok: !mine.length || mine.filter(Boolean).length / mine.length >= 0.6 };
+  });
+  return { words: marks, score: flat.length ? Math.round((best.filter(Boolean).length / flat.length) * 100) : 0 };
 }
 
 /** Câu trả lời hay nhất ở các task đã làm (có giọng mẫu, 5–24 chữ); chưa làm task nào thì lấy task ngày 1 */
@@ -56,21 +83,24 @@ interface Result {
   xp: number;
 }
 
-export default function Speaking() {
+/** Tab Luyện nói. Truyền `fixed` để luyện đúng một câu (VD trong lớp tối); `lang = 'ko'` cho câu tiếng Hàn. */
+export default function Speaking({ fixed, lang = 'en' }: { fixed?: Line; lang?: 'en' | 'ko' } = {}) {
   const completed = useGame((s) => s.completed);
   const slow = useGame((s) => s.settings.slowSpeech);
   const practiceWord = useGame((s) => s.practiceWord);
   const lines = useMemo(() => practiceLines(completed), [completed]);
   const [order] = useState(() => [...lines.keys()].sort(() => Math.random() - 0.5));
   const [pos, setPos] = useState(0);
-  const line = lines[order[pos % Math.max(1, order.length)] ?? 0];
+  const line = fixed ?? lines[order[pos % Math.max(1, order.length)] ?? 0];
+  const ko = lang === 'ko';
   const [ref, setRef] = useState<Contour | null>(null);
   const [phase, setPhase] = useState<Phase>('idle');
   const [level, setLevel] = useState(0);
   const [err, setErr] = useState('');
   const [res, setRes] = useState<Result | null>(null);
   // chế độ "tự nói": chỉ hiện ý tiếng Việt, người chơi tự nói ra tiếng Anh như ngoài đời
-  const [recall, setRecall] = useState(() => localStorage.getItem('oq-speak-recall') === '1');
+  const [recallPref, setRecall] = useState(() => localStorage.getItem('oq-speak-recall') === '1');
+  const recall = recallPref && !fixed;
   const [shown, setShown] = useState(false);
   const rec = useRef<Recording | null>(null);
   const stopRef = useRef<(() => void) | null>(null);
@@ -136,6 +166,7 @@ export default function Speaking() {
       if (sttAvailable()) {
         sttDone = new Promise<void>((resolve) => {
           stopStt = listen({
+            lang: ko ? 'ko-KR' : 'en-US',
             onFinal: (alts) => heard.push(...alts),
             onError: () => resolve(),
             onEnd: () => resolve(),
@@ -159,7 +190,7 @@ export default function Speaking() {
       }
       const p = compareProsody(ref, me);
       const stt = sttAvailable();
-      const c = stt && heard.length ? clarity(line.en, heard) : null;
+      const c = stt && heard.length ? (ko ? koClarity(line.en, heard) : clarity(line.en, heard)) : null;
       // có nhận diện chữ mà không nghe ra chữ nào: tính Rõ chữ = 0 (không để giai điệu "gánh" điểm)
       const deaf = stt && !heard.length;
       const missed = c ? c.words.filter((w) => !w.ok).map((w) => w.text) : [];
@@ -177,7 +208,7 @@ export default function Speaking() {
         clear: c?.score ?? null,
         deaf,
         words: c?.words ?? null,
-        tips: [...pronunciationTips(missed), ...p.tips].slice(0, 4),
+        tips: [...(ko ? [] : pronunciationTips(missed)), ...p.tips].slice(0, 4),
         me,
         total,
         xp,
@@ -194,10 +225,11 @@ export default function Speaking() {
     }
   };
 
-  const listenRef = () => speak(line.en, { voice: PLAYER_VOICE, slow });
+  const say = (then?: () => void) => (ko ? speakKo(line.en, { then }) : speak(line.en, { voice: PLAYER_VOICE, slow, then }));
+  const listenRef = () => say();
   const compare = () => {
     stopRecordingPlayback();
-    speak(line.en, { voice: PLAYER_VOICE, then: () => rec.current && setTimeout(() => playRecording(rec.current!), 350) });
+    say(() => rec.current && setTimeout(() => playRecording(rec.current!), 350));
   };
   const next = () => setPos((p) => p + 1);
   const hideEn = recall && !!line.vi && !shown && !res;
@@ -211,10 +243,10 @@ export default function Speaking() {
 
   return (
     <div className="speak">
-      <div className="tabs speak-modes">
+      {!fixed && <div className="tabs speak-modes">
         <button className={!recall ? 'on' : ''} onClick={() => recall && toggleRecall()}>🔊 Đọc theo</button>
         <button className={recall ? 'on' : ''} onClick={() => !recall && toggleRecall()}>🧠 Tự nói</button>
-      </div>
+      </div>}
       <p className="vi hint-small">
         {recall
           ? 'Đọc ý tiếng Việt, tự nói ra bằng tiếng Anh như đang nói với đồng nghiệp. Không cần giống y câu mẫu, chữ đỏ là chỗ khác câu mẫu.'
@@ -282,9 +314,9 @@ export default function Speaking() {
           </div>
         </div>
       )}
-      <button className="link-btn" onClick={next} disabled={phase === 'recording' || phase === 'analyzing' || phase === 'starting'}>
+      {!fixed && <button className="link-btn" onClick={next} disabled={phase === 'recording' || phase === 'analyzing' || phase === 'starting'}>
         Câu khác ›
-      </button>
+      </button>}
     </div>
   );
 }

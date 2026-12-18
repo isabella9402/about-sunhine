@@ -32,6 +32,7 @@ export interface DialogueNode {
   /** Lớp MC song ngữ: câu tiếng Hàn hiện riêng (kịch bản MC, lời VIP...) và bản dịch */
   ko?: string;
   ko_vi?: string;
+  ko_chunks?: { ko: string; rr: string; vi: string; note_vi?: string }[];
   guide_vi?: string;
   choices?: Choice[];
   /** Node kết thúc mission */

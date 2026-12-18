@@ -11,6 +11,8 @@ export interface ListenHandlers {
   onFinal: (alternatives: string[]) => void;
   onError?: (code: string) => void;
   onEnd?: () => void;
+  /** ngôn ngữ nhận diện (mặc định en-US) */
+  lang?: string;
 }
 
 /** Bắt đầu nghe. Trả về hàm để dừng. */
@@ -20,7 +22,7 @@ export function listen(h: ListenHandlers): () => void {
     return () => {};
   }
   const rec = new Ctor();
-  rec.lang = 'en-US';
+  rec.lang = h.lang ?? 'en-US';
   rec.interimResults = true;
   rec.maxAlternatives = 3;
   rec.continuous = false;
