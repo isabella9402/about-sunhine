@@ -5,6 +5,7 @@ import { useGame, type Track } from '../store/gameStore';
 import { CERTS, TRACK_INFO, certsOf, doneIn, tonight, wentTonight } from '../systems/evening';
 import Dialogue from './Dialogue';
 import Portrait from './Portrait';
+import KoDeck from './KoDeck';
 
 export function EveningCard() {
   const ev = useGame((s) => s.evening);
@@ -137,6 +138,7 @@ export function ClassPicker() {
   const info = TRACK_INFO[track];
   const teacher = NPCS[info.teacher];
   const next = EVENING_TRACKS[track].find((m) => !ev.done.includes(m.id));
+  const [deck, setDeck] = useState(false);
   return (
     <div className="class-picker">
       <p className="vi hint-small">Học thêm bất cứ lúc nào bạn muốn · điểm và chứng chỉ riêng, không ảnh hưởng thăng chức.</p>
@@ -157,6 +159,12 @@ export function ClassPicker() {
           {certsOf(ev, track).length > 0 && <b> · 🎓 {certsOf(ev, track).slice(-1)[0].name}</b>}
         </span>
       </div>
+      {track === 'mc' && (
+        <button className={`btn wide ${deck ? 'primary' : ''}`} onClick={() => setDeck((d) => !d)}>
+          {deck ? '‹ Danh sách bài' : '🃏 Thẻ câu MC tiếng Hàn'}
+        </button>
+      )}
+      {track === 'mc' && deck ? <KoDeck /> : (
       <ul className="cp-list">
         {EVENING_TRACKS[track].map((m) => {
           const done = ev.done.includes(m.id);
@@ -174,6 +182,7 @@ export function ClassPicker() {
           );
         })}
       </ul>
+      )}
     </div>
   );
 }

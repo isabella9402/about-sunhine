@@ -106,6 +106,11 @@ describe('Korean voice clips', () => {
           const k = audioKey('ko', t);
           if (!have.has(k) || !existsSync(`public/audio/ko/${k}.mp3`)) missing.push(`${m.id}: ${t}`);
         }
+    const { default: deck } = await import('../src/content/ko-deck.json');
+    for (const c of deck) {
+      const k = audioKey('ko', c.ko);
+      if (!have.has(k) || !existsSync(`public/audio/ko/${k}.mp3`)) missing.push(`deck: ${c.ko}`);
+    }
     expect(missing).toEqual([]);
   });
 });

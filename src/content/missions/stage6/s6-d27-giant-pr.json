@@ -34,15 +34,15 @@
           "next": "split"
         },
         {
-          "text": "sure, but let's do it together: 30 minutes on a call, you walk me through it, and we decide how to split it",
+          "text": "sure, but let's do it together: 30 minutes on a call, you walk me through it, we decide how to split it",
           "text_vi": "được, nhưng mình làm cùng nhau nhé: gọi 30 phút, bạn dẫn mình đi qua code, rồi cùng quyết định chia thế nào",
           "score": 22,
           "explain_vi": "Cùng làm thay vì chỉ ra lệnh. Kèm cặp rất tốt.",
           "next": "split"
         },
         {
-          "text": "LGTM 👍 looks great to me, nice work on the sync spike. approved, go ahead and merge it whenever you're ready. no need to wait for anyone else",
-          "text_vi": "LGTM 👍 nhìn ổn lắm, spike đồng bộ làm tốt đấy. duyệt rồi, sẵn sàng thì cứ merge. khỏi đợi ai khác",
+          "text": "LGTM 👍 looks great, nice work on the sync spike. approved, merge whenever you're ready, no need to wait for anyone",
+          "text_vi": "LGTM 👍 nhìn ổn lắm, spike đồng bộ làm tốt đấy. duyệt rồi, sẵn sàng thì cứ merge, khỏi đợi ai",
           "score": 8,
           "explain_vi": "Duyệt 3.412 dòng trong 9 giây là \"rubber-stamp\", không phải review.",
           "react": "that was faster than my CI pipeline 😳 did you even scroll?",
@@ -70,15 +70,15 @@
       "npcLine_vi": "khoan, bạn duyệt 3.412 dòng trong 9 giây á? 😳 Daniel thấy rồi. anh ấy đang gõ. gõ lâu lắm rồi. dấu ba chấm cứ dừng rồi lại chạy",
       "choices": [
         {
-          "text": "ok, that was a rubber stamp 😅 removing my approval. let's break it into bite-sized PRs and i'll review each one properly today",
-          "text_vi": "ok, vừa rồi là đóng dấu cho có (rubber stamp) 😅 mình rút lại lượt duyệt. chia thành mấy PR vừa miệng nhé, hôm nay mình review từng cái cho đàng hoàng",
+          "text": "ok, that was a rubber stamp 😅 removing my approval. let's split it into small PRs and i'll review each one today",
+          "text_vi": "ok, vừa rồi là đóng dấu cho có (rubber stamp) 😅 mình rút lại lượt duyệt. chia thành mấy PR nhỏ nhé, hôm nay mình review từng cái",
           "score": 25,
           "explain_vi": "Nhận sai nhanh, rút lại, làm đúng. Daniel ngừng gõ.",
           "next": "split"
         },
         {
-          "text": "it's just a spike, it doesn't matter. nobody will run it in production, so a quick look was enough for now. we can review the real code later",
-          "text_vi": "chỉ là spike thôi mà, có sao đâu. chẳng ai chạy nó trên production, nên giờ xem lướt là đủ. code thật thì review sau",
+          "text": "it's just a spike, it doesn't matter. nobody will run it in production, so a quick look was enough",
+          "text_vi": "chỉ là spike thôi mà, có sao đâu. chẳng ai chạy nó trên production, nên xem lướt là đủ",
           "score": 10,
           "explain_vi": "Spike hôm nay là code chạy thật (production) tuần sau. Review đàng hoàng.",
           "react": "Daniel stopped typing. that's worse. that means he's calling you",
@@ -105,7 +105,7 @@
       "guide_vi": "Atomic commit = mỗi commit một thay đổi duy nhất, có thông điệp nói rõ lý do. 💬 \"package-lock.json\" = file khóa phiên bản thư viện, tự sinh ra, rất dài.",
       "choices": [
         {
-          "text": "ha, 500 is reviewable 😄 lockfile in its own commit, then atomic commits: one change each, with a message that says why",
+          "text": "ha, 500 is reviewable 😄 lockfile in its own commit, then atomic commits: one change each, with a why message",
           "text_vi": "ha, 500 dòng thì review được 😄 tách lockfile thành commit riêng, rồi làm commit nguyên tử (atomic commit): mỗi commit một thay đổi, kèm lời nhắn giải thích vì sao",
           "score": 25,
           "rep": {
@@ -115,8 +115,8 @@
           "next": "end"
         },
         {
-          "text": "it's fine, nobody reads commit messages. the diff shows what changed, and git blame is there if we ever need it, so a long message is just extra work for everyone, honestly",
-          "text_vi": "không sao, chẳng ai đọc thông điệp commit đâu. diff cho thấy thay đổi gì rồi, cần thì đã có git blame, nên viết thông điệp dài chỉ tốn công thêm cho mọi người, nói thật",
+          "text": "it's fine, nobody reads commit messages. the diff shows what changed, and git blame exists, so a long message is extra work",
+          "text_vi": "không sao, chẳng ai đọc thông điệp commit đâu. diff cho thấy thay đổi gì rồi, có git blame nữa, nên viết dài chỉ tốn công",
           "score": 10,
           "explain_vi": "Có người đọc: chính bạn, lúc 2 giờ sáng, khi đi tìm commit làm sập môi trường thật (production).",
           "react": "my commit called 'stuff' says hi. nobody knows what it did. not even me",
@@ -126,8 +126,8 @@
           "next": "end"
         },
         {
-          "text": "ok 500 lines is fine. but next time please make atomic commits, each commit should has only one change and a clear message",
-          "text_vi": "ok 500 dòng thì được. nhưng lần sau làm commit nguyên tử nhé, mỗi commit chỉ nên có đúng một thay đổi và lời nhắn rõ ràng",
+          "text": "ok 500 lines is fine. but next time please make atomic commits, each commit should has one change and a clear message",
+          "text_vi": "ok 500 dòng thì được. nhưng lần sau làm commit nguyên tử nhé, mỗi commit chỉ nên có một thay đổi và lời nhắn rõ ràng",
           "score": 12,
           "explain_vi": "Ý đúng, nhưng sau động từ khuyết thiếu \"should\" là động từ nguyên mẫu: \"should has\" → \"should have\".",
           "better": "ok 500 lines is fine. next time, atomic commits: each one should have one change and a clear message",

@@ -43,6 +43,11 @@ Tổng cộng 16 mission và 66 từ vựng IT. Tin nhắn Slack/email nằm tro
 - Hướng dẫn tiếng Việt giảm dần theo stage, có thể chỉnh trong ⚙️.
 - Tự lưu tiến trình (localStorage), cài được như app (PWA).
 
+## Tài liệu
+
+- `docs/CHI-DAN-TAO-GAME.md`: chỉ dẫn làm game đến stage cuối (nguyên tắc, cấu trúc, quy trình).
+- `docs/HUONG-DAN-TU-LAM.md`: tự tạo giọng đọc, deploy, chơi thử trên máy Windows.
+
 ## Cấu trúc
 
 ```

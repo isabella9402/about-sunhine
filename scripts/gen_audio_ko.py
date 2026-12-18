@@ -1,6 +1,6 @@
 """Tạo sẵn giọng đọc tiếng Hàn (MP3) cho lớp MC song ngữ bằng Supertonic (Supertone, ONNX, chạy trên CPU).
 
-Câu tiếng Hàn lấy từ trường `ko` của bài lớp tối (src/content/evening/**). File ra: public/audio/ko/<key>.mp3,
+Câu tiếng Hàn lấy từ trường `ko` của bài lớp tối (src/content/evening/**) và bộ thẻ câu MC (src/content/ko-deck.json). File ra: public/audio/ko/<key>.mp3,
 key = FNV-1a của "ko|câu" (giống audioKey('ko', câu) trong src/speech/tts.ts); danh sách ở src/content/audio-ko-manifest.json.
 Chỉ tạo câu mới hoặc đã sửa. Cần: pip install supertonic soundfile, và ffmpeg.
 Lần đầu chạy, gói supertonic tự tải model từ HuggingFace (đặt HF_HUB_DISABLE_XET=1 nếu mạng chặn máy chủ Xet).
@@ -30,6 +30,9 @@ def lines():
             for t in texts:
                 if t:
                     out[fnv1a(f'ko|{t}')] = t
+    # bộ thẻ câu MC (src/content/ko-deck.json)
+    for c in json.load(open(os.path.join(C, 'ko-deck.json'), encoding='utf-8')):
+        out[fnv1a(f"ko|{c['ko']}")] = c['ko']
     return out
 
 
