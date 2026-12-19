@@ -1,7 +1,7 @@
 # 📘 Chỉ dẫn tạo game Office Quest (từ Stage 1 đến Stage cuối)
 
 Tài liệu gốc để bất kỳ ai (người hay AI) tiếp tục làm game mà vẫn giữ đúng tinh thần, chất lượng và quy trình.
-Thiết kế ban đầu chi tiết ở `PLAN.md`. Hướng dẫn việc tự làm trên máy Windows ở `docs/HUONG-DAN-TU-LAM.md`.
+Thiết kế ban đầu chi tiết ở `PLAN.md`. Hướng dẫn việc tự làm trên máy Windows ở `docs/HUONG-DAN-TU-LAM.md`. Đội agent và skill ở `docs/STUDIO.md`.
 
 ---
 

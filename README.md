@@ -46,6 +46,7 @@ Tổng cộng 16 mission và 66 từ vựng IT. Tin nhắn Slack/email nằm tro
 ## Tài liệu
 
 - `docs/CHI-DAN-TAO-GAME.md`: chỉ dẫn làm game đến stage cuối (nguyên tắc, cấu trúc, quy trình).
+- `docs/STUDIO.md`: đội agent phát triển game (pm, game-designer, ui-ux, dev, qa, fun-qa) và skill.
 - `docs/HUONG-DAN-TU-LAM.md`: tự tạo giọng đọc, deploy, chơi thử trên máy Windows.
 
 ## Cấu trúc
